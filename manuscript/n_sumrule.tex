@@ -335,7 +335,7 @@ The effective second variation of the graft potential vanishes along every resid
 \item \emph{Twist minoration from relative holonomies.} Suppose that, uniformly in $a$, $V$, $R$, $j$ and $\lambda\in[0,1]$:
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
 \item $\phi_j\ge\delta\,\mathbf 1_{G_j}$ with $\delta>0$ and $G_j=\mathcal H_j^{-1}(B_j)$ saturated;
-\item $\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)\ge p_*>0$, where $\mathcal C_j$ is the $\sigma$-field of $V$ and of the graft coordinates other than $x_j$;
+\item $\nu^{\mathcal H}_\lambda(B_j\mid\mathcal F_{j-1})\ge p_*>0$, where $\mathcal F_{j-1}$ is the $\sigma$-field of $V$ and of the first $j-1$ graft coordinates in the fixed enumeration, so that the later grafts are integrated out. \emph{(Sequential form; corrected in v35 r12. The earlier form conditioned on the $\sigma$-field $\mathcal C_j$ of $V$ and of all graft coordinates other than $x_j$; it implies the present form by the tower property, but not conversely. See Remark~\ref{rem:thmDcond}.)}
 \item $|\mathcal E_{\partial R}|\le C_\partial R$.
 \end{enumerate}
 Then $-\log Z_{a,R}(V)\ge\delta p_*c_1R^2-C_\partial R$, uniformly in $a$ and $V$.
@@ -345,10 +345,21 @@ Then $-\log Z_{a,R}(V)\ge\delta p_*c_1R^2-C_\partial R$, uniformly in $a$ and $V
 \end{mainD}
 \begin{proof}
 (a) Theorem~\ref{thm:relhol}(ii), (v), (vi) and Theorem~\ref{thm:sumrule}(a).
-(b) Since $G_j$ is saturated, Theorem~\ref{thm:relhol}(i) gives $\nu_\lambda(G_j\mid\mathcal C_j)=\int\pi_h(G_j)\,\nu^{\mathcal H}_\lambda(dh\mid\mathcal C_j)=\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)\ge p_*$, because $\pi_h(G_j)=\mathbf 1_{B_j}(h)$. The $\sigma$-field $\mathcal F_{j-1}$ of the first $j-1$ grafts is contained in $\mathcal C_j$. By the tower property, $\nu_\lambda(G_j\mid\mathcal F_{j-1})=\E[\nu_\lambda(G_j\mid\mathcal C_j)\mid\mathcal F_{j-1}]\ge p_*$, which is clause~(ii) of Proposition~\ref{prop:bridge}. Clauses (i) and (iii) are assumed, and Proposition~\ref{prop:bridge} gives the bound.
+(b) Since $G_j$ is saturated, $\mathbf 1_{G_j}(x_j)=\mathbf 1_{B_j}(\mathcal H_j(x_j))$, so $\nu_\lambda(G_j\mid\mathcal F_{j-1})=\nu^{\mathcal H}_\lambda(B_j\mid\mathcal F_{j-1})\ge p_*$, which is clause~(ii) of Proposition~\ref{prop:bridge}. Clauses (i) and (iii) are assumed, and Proposition~\ref{prop:bridge} gives the bound. (Under the earlier form, Theorem~\ref{thm:relhol}(i) gives $\nu_\lambda(G_j\mid\mathcal C_j)=\int\pi_h(G_j)\,\nu^{\mathcal H}_\lambda(dh\mid\mathcal C_j)=\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)\ge p_*$, because $\pi_h(G_j)=\mathbf 1_{B_j}(h)$. The $\sigma$-field $\mathcal F_{j-1}$ of the first $j-1$ grafts is contained in $\mathcal C_j$. By the tower property, $\nu_\lambda(G_j\mid\mathcal F_{j-1})=\E[\nu_\lambda(G_j\mid\mathcal C_j)\mid\mathcal F_{j-1}]\ge p_*$, which is clause~(ii) of Proposition~\ref{prop:bridge}. So the earlier form implies the present one.)
 (c) Proposition~\ref{prop:TF} gives \textup{(F)} with $\rho=\tau/\ell^2$ and the bound on $\Re z(k)$. Theorem~\ref{w:thm:rho2} identifies \textup{(F)} with $\rho_2\ge\tau/\ell^2$, the electric-flux tension.
 (d) Corollary~\ref{cor:RHC}, Theorem~\ref{thm:relhol}(v), (vi) and Theorem~\ref{thm:stab}(iii).
 \end{proof}
+\begin{remark}[Which conditioning, and why it matters]\label{rem:thmDcond}
+\textup{(i)} \emph{The change.} Clause~(ii) of Theorem~D(b) is stated sequentially, given $\mathcal F_{j-1}$, with the later grafts integrated out. This changes the content of the hypothesis, not only its presentation. The earlier form, given $\mathcal C_j$, implies it by the tower property; the converse fails. The proof of Theorem~D(b) uses clause~(ii) only through clause~(ii) of Proposition~\ref{prop:bridge}, which is already sequential, so the conclusion is unchanged.
+\textup{(ii)} \emph{Why the stronger form is not expected uniformly in $a$} (heuristic). Given $\mathcal C_j$, nothing is integrated out: the conditional law of $\mathcal H_j(x_j)$ on $\mathcal M_j$ has the density of the bare action of the plaquettes that meet graft $j$, whose oscillation across a frustration event $B_j$ is of order $\beta(a)$. The resulting bound on $\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)$ is of order $e^{-c\beta(a)}$. Lemma~\ref{lem:FE}, through \textup{(FE2)}, and Theorem~\ref{thm:LF} also condition on $\omega_{\ne j}$; they remain valid sufficient conditions at each spacing, but the same remark applies to their uniformity.
+\textup{(iii)} \emph{What the sequential form asks.} With $\widetilde U_{a,j}=-\log Z_{a,j}$ and $Z_{a,j}(h)=\int e^{-S_\lambda(x_{<j},x_j,x_{>j};V)}\,d\rho_0(x_{>j})$ for any $x_j\in\mathcal H_j^{-1}(h)$, and with the reference law of $x_j$ under $\rho_0$ equal to $\Haar^{\otimes n_j}$ (Proposition~\ref{w:prop:fibercoord}(iii)), Lemma~\ref{lem:Kinv} gives $\nu^{\mathcal H}_\lambda(dh\mid\mathcal F_{j-1})\propto Z_{a,j}(h)\,(\mathcal H_j)_*\Haar(dh)$, hence
+\[
+\nu^{\mathcal H}_\lambda(B_j\mid\mathcal F_{j-1})\ \ge\ (\mathcal H_j)_*\Haar(B_j)\,\exp\Big(-\big[\sup_{B_j}\widetilde U_{a,j}-\inf_{\mathcal M_j}\widetilde U_{a,j}\big]\Big).
+\]
+A uniform bound on the bracket for grafts of physical size $\ell$ is OPEN. Classically the bracket is a thick-vortex cost of order $\beta(a)$; a uniform bound requires the cancellation discussed in Remark~\ref{tc:rem:status}(ii).
+\textup{(iv)} \emph{Dependencies.} Theorem~D(c) uses the conclusion of (b), not clause~(ii) itself, and still requires the passage to the torus form \textup{(TF)}, which is a separate open input. The note after Proposition~\ref{prop:bridge1}, the entry for Theorem~D in \S\ref{sec:map}, and Definition~\ref{def:UCG}, which cites Proposition~\ref{prop:bridge}, are unaffected.
+\end{remark}
+
 \noindent Parts (a) and (d) are theorems of the four-dimensional lattice theory at every coupling. Parts (b) and (c) are proved implications. Their inputs are the relative-holonomy cost (i), which is the pointwise form used by Proposition~\ref{prop:bridge} of the effective increment that \textup{(RHC)} supplies (Corollary~\ref{cor:RHC}); the relative-holonomy finite energy (ii); the boundary summability (iii); and, for (c), the passage from the block minoration to the torus form \textup{(TF)}. By (a) and (d), a graft-based argument cannot replace (i) with a cost carried by gauge-orbit directions, or by forest grafts.
 
 \input{n_avg}

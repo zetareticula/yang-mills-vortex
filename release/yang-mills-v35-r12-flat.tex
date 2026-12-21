@@ -11977,6 +11977,138 @@ Corollary~\ref{cor:finitewindow} is Reduction~A. The crossover hypothesis \textu
 The exchange removes convergence from the gap. \textup{(R3)} is still needed to identify the limit of the block theories (Corollary~\ref{cor:derivedscale}) and for \textup{\hlink{def:OL}{(OL)}}, but not for spectral isolation at each spacing. It does not remove the crossover. \textup{\hlink{hyp:WS}{(WS$_k$)}} asks that each blocking step map a set of interactions at coupling of order one into the next set, with Gibbsianness of the image included (Remark~\ref{rem:rgdomain}). It must hold uniformly in the torus and with remainders controlled in $\|\cdot\|_{\sharp,\gamma}$. No small parameter is available, and the Monte Carlo data of Remark~\ref{rem:dobclosure} show that the crossing scale of $\alpha^\sharp$ depends on the blocking scheme. \textup{\hlink{uv:P0}{(P$_0$)}} is an all-field ultraviolet statement of the type of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(i), with explicit constants. A proof of Reduction~A is therefore $K+1$ uniform estimates on the complete effective interaction, the form a computer-assisted proof would take. None of them is proved here.
 \end{remark}
 
+\subsubsection{Entry versus mechanism: the window form of \textup{(D$_\diamond$)}}\label{dw:sec}
+Hypothesis~\ref{hyp:Ddiamond} is an \emph{entry} statement: the effective interaction at one physical scale lies in the Dobrushin contraction region. It is not the mechanism that would put it there. This subsection separates the two. It states a weaker entry hypothesis that allows the entry scale to depend on $a$, proves that it gives the gap on block observables, and proves that two existing sufficient conditions imply it: the fixed-scale form, and Reduction~A of Corollary~\ref{cor:finitewindow}. It then records a second, distinct route through an additive decrement. Nothing here proves entry.
+
+Throughout, $\ell_j=L^j\ell_1$ for a fixed physical scale $\ell_1$ and blocking factor $L$, $\Phi^{(a)}_{\ell}$ is the effective block interaction at physical scale $\ell$ for bare spacing $a$, and $\alpha^\sharp$, $\alpha_m$, $\|\cdot\|_{\sharp,\gamma}$ are as in Corollary~\ref{cor:marginGap}.
+
+\begin{hypothesis}[\textup{(G$^{\mathrm{win}}$)}, Gibbs property on a window; OPEN]\label{dw:hyp:Gwin}
+There are physical scales $0<\ell_1\le\ell_2$ and $a_0>0$ such that for every $a\le a_0$ and every block scale $\ell\in[\ell_1,\ell_2]$ of the form $L^ja_*$, the block law of the Wilson measure at $\ell$, on every finite torus and with every boundary condition, is Gibbs for an interaction $\Phi^{(a)}_\ell$.
+\end{hypothesis}
+
+\begin{hypothesis}[\textup{(D$^{\mathrm{win}}_\diamond$)}, entry on a window; OPEN, conditional on \textup{(G$^{\mathrm{win}}$)}]\label{dw:hyp:Dwin}
+Assume \textup{(G$^{\mathrm{win}}$)}. There are $\delta>0$, $\gamma>0$ and $A_*<\infty$ such that for every $a\le a_0$ there is a block scale $\ell_\diamond(a)\in[\ell_1,\ell_2]$ with
+\[
+\alpha^\sharp\big(\Phi^{(a)}_{\ell_\diamond(a)}\big)\le1-\delta,\qquad \big\|\Phi^{(a)}_{\ell_\diamond(a)}\big\|_{\sharp,\gamma}\le A_*,
+\]
+both uniformly over finite tori and boundary conditions. One successful scale per bare spacing is required; the scale may depend on $a$, but only within $[\ell_1,\ell_2]$.
+\end{hypothesis}
+
+\begin{theorem}[Window entry $\Rightarrow$ gap on block observables; CONDITIONAL]\label{dw:thm:gap}
+Assume \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)}, and put
+\[
+m_{\mathrm W}:=\min\Big\{\gamma,\ \frac{\gamma\delta}{2A_*}\Big\}.
+\]
+Then for every $a\le a_0$, uniformly in $a$ and in the spatial volume:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\alpha_{m_{\mathrm W}}\big(\Phi^{(a)}_{\ell_\diamond(a)}\big)\le1-\delta/2$;
+\item for bounded block observables $F,G$ at scale $\ell_\diamond(a)$ with supports $S_F,S_G$, $|\Cov(F,G)|\le\frac2\delta\,|S_F|\,\|F\|_\infty\|G\|_\infty\,e^{-m_{\mathrm W}d(S_F,S_G)}$;
+\item $\Spec(H_a)\subset\{0\}\cup[m_{\mathrm W}/\ell_\diamond(a),\infty)$ on the closure of the centred block-observable vectors at scale $\ell_\diamond(a)$, and hence
+\[
+\inf_{a\le a_0}\ \frac{m_{\mathrm W}}{\ell_\diamond(a)}\ \ge\ \frac1{\ell_2}\min\Big\{\gamma,\frac{\gamma\delta}{2A_*}\Big\}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Fix $a\le a_0$ and write $\Phi=\Phi^{(a)}_{\ell_\diamond(a)}$. (i) As in the proof of Corollary~\ref{cor:marginGap}(i), $e^{md}-1\le\frac m\gamma(e^{\gamma d}-1)$ for $0<m\le\gamma$, so $\alpha_m(\Phi)\le\alpha^\sharp(\Phi)+\frac m\gamma\alpha_\gamma(\Phi)\le1-\delta+\frac m\gamma A_*\le1-\delta/2$ at $m=m_{\mathrm W}$, using $\alpha_\gamma(\Phi)\le\|\Phi\|_{\sharp,\gamma}\le A_*$. (ii) The proof of Corollary~\ref{cor:marginGap}(ii) uses only that the weighted row sums of the influence matrix are at most some $\alpha<1$, and the Gibbs property at the scale considered; here $\alpha=1-\delta/2$ and the Gibbs property is \textup{(G$^{\mathrm{win}}$)} at $\ell_\diamond(a)$, so $\sum_n C^n$ has weighted row sums at most $2/\delta$. (iii) The proof of Corollary~\ref{cor:marginGap}(iii) uses reflection positivity, Lemma~\ref{lem:slab} at the block scale and the spectral theorem, at the fixed spacing $a$; it applies with $\ell_\diamond$ replaced by $\ell_\diamond(a)$. The constants $m_{\mathrm W}$ and $2/\delta$ do not depend on $a$, and $\ell_\diamond(a)\le\ell_2$. None of the three steps uses the limit $\Phi^\infty_\diamond$ or the convergence \textup{(R3)}.
+\end{proof}
+
+\begin{proposition}[Fixed scale $\Rightarrow$ window; PROVED implication]\label{dw:prop:fixed}
+Assume \textup{\hlink{led:UV}{(UV)}}, \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} with constants $\delta,\gamma$, \textup{(R3)} and \textup{\hlink{uv:G}{(G)}}. Then \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)} hold with $\ell_1=\ell_2=\ell_\diamond$, margin $\delta/2$, and $A_*=\|\Phi^\infty_\diamond\|_{\sharp,\gamma}+\sup_{a\le a_0}\varepsilon_a$. With margin $\delta/2$, $m_{\mathrm W}$ equals the $m_{\mathrm D}=\min\{\gamma,\gamma\delta/(4A)\}$ of Corollary~\ref{cor:marginGap}, with $A$ replaced by its supremum over $a\le a_0$.
+\end{proposition}
+\begin{proof}
+\textup{(G)} is \textup{(G$^{\mathrm{win}}$)} with $\ell_1=\ell_2=\ell_\diamond$. The continuity step of Theorem~\ref{thm:dobclosure} gives $\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta/2$ for $a\le a_0$, and $\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le\|\Phi^\infty_\diamond\|_{\sharp,\gamma}+\varepsilon_a$, with $\varepsilon_a\to0$ by \textup{(R3)}, so the supremum is finite after shrinking $a_0$.
+\end{proof}
+
+\begin{proposition}[Reduction~A $\Rightarrow$ window; PROVED implication]\label{dw:prop:redA}
+Assume the hypotheses of Corollary~\ref{cor:finitewindow}: \hlink{uv:P0}{(P$_0$)} uniformly in $a\le a_0$, \hlink{hyp:WS}{(WS$_0$)}--\hlink{hyp:WS}{(WS$_{K-1}$)} and \textup{(F)}. Then \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)} hold with $\ell_1=\ell_2=\ell_\diamond=L^Ka_*$, the margin $\delta$ supplied by \textup{(F)}, and $A_*=\sup_{c\in B_K}\|A_c\|_{\sharp,\gamma}+\varepsilon_K$.
+\end{proposition}
+\begin{proof}
+Corollary~\ref{cor:finitewindow} gives, for every $a\le a_0$, $\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta$ and $\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le\sup_{c\in B_K}\|A_c\|_{\sharp,\gamma}+\varepsilon_K$. Each \hlink{hyp:WS}{(WS$_k$)} includes Gibbsianness of the image (Remark~\ref{rem:finitewindow}), which gives \textup{(G$^{\mathrm{win}}$)} at $\ell_\diamond$.
+\end{proof}
+
+\begin{lemma}[Affine contraction $\Rightarrow$ bounded entry; PROVED]\label{dw:lem:affine}
+Let $x_0,\dots,x_{J_0}$ be nonnegative numbers with $x_0\le A_0$, and suppose there are $0<\kappa\le1$ and $E\ge0$ with $x_{j+1}\le(1-\kappa)x_j+E$ for $0\le j<J_0$. Let $\varepsilon_*>0$ with $E\le\kappa\varepsilon_*/2$, put $c=\kappa\varepsilon_*/2$ and $J:=\lceil(A_0-\varepsilon_*)/c\rceil_+$. Then for $0\le j<J_0$: \textup{(AC1)} $x_{j+1}\le x_j-c$ whenever $x_j>\varepsilon_*$, and \textup{(AC2)} $x_j\le\varepsilon_*$ implies $x_{j+1}<\varepsilon_*$. If $J\le J_0$, then $x_j\le\varepsilon_*$ for every $j$ with $J\le j\le J_0$. The same conclusions hold, with $c=(\kappa-\eta)\varepsilon_*$, under the relative form $x_{j+1}\le(1-\kappa+\eta)x_j$, $0\le\eta<\kappa$, for $0\le j<J_0$. Nothing is asserted about indices beyond $J_0$.
+\end{lemma}
+\begin{proof}
+If $x_j>\varepsilon_*$, then $x_{j+1}\le x_j-\kappa x_j+\kappa\varepsilon_*/2\le x_j-\kappa\varepsilon_*/2$. If $x_j\le\varepsilon_*$, then $x_{j+1}\le(1-\kappa)\varepsilon_*+\kappa\varepsilon_*/2=(1-\kappa/2)\varepsilon_*<\varepsilon_*$, using $1-\kappa\ge0$. Suppose $J\le J_0$. If $x_i>\varepsilon_*$ for all $i<J$, then by \textup{(AC1)} $x_J\le A_0-Jc\le\varepsilon_*$; so some $j_*\le J$ has $x_{j_*}\le\varepsilon_*$, and \textup{(AC2)}, applied at the indices $j_*\le j<J_0$ where the recurrence holds, keeps $x_j\le\varepsilon_*$ for $j_*\le j\le J_0$. For the relative form, $x_{j+1}\le x_j-(\kappa-\eta)x_j$ gives the decrement $(\kappa-\eta)\varepsilon_*$ while $x_j\ge\varepsilon_*$, and $x_{j+1}\le x_j$ always.
+\end{proof}
+
+\begin{corollary}[A second route: persistence; CONDITIONAL]\label{dw:cor:persist}
+Let $\kappa,E,\varepsilon_*,A_0$ be independent of $a\le a_0$, with $E\le\kappa\varepsilon_*/2$ and $\varepsilon_*\le1-\delta$, and put $J=\lceil(A_0-\varepsilon_*)/c\rceil_+$, $c=\kappa\varepsilon_*/2$. Assume, for every $a\le a_0$: \textup{(G$^{\mathrm{win}}$)} at the scales $\ell_j$, $0\le j\le J$, so that $x_j(a):=\sup\alpha^\sharp\big(\Phi^{(a)}_{\ell_j}\big)$, the supremum over finite tori and boundary conditions, is defined there; $x_0(a)\le A_0$; the recurrence $x_{j+1}(a)\le(1-\kappa)x_j(a)+E$ for $0\le j<J$; and $\|\Phi^{(a)}_{\ell_J}\|_{\sharp,\gamma}\le A_*$. Then \textup{(D$^{\mathrm{win}}_\diamond$)} holds with $\ell_\diamond(a)=\ell_1=\ell_2=\ell_J=L^J\ell_1$. In particular the entry condition holds at the terminal scale $\ell_J$. The affine recurrence also gives persistence for subsequent blocking indices for which its hypotheses continue to hold.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{dw:lem:affine} with $J_0=J$, applied to $x_0(a),\dots,x_J(a)$ for each fixed $a$, gives $x_J(a)\le\varepsilon_*\le1-\delta$; take $\ell_\diamond(a)=\ell_J$. The norm bound at $\ell_J$ is assumed, and no estimate beyond $\ell_J$ is used.
+\end{proof}
+
+\begin{remark}[Two routes to window entry]\label{dw:rem:routes}
+The manuscript's existing finite-window mechanism is Reduction~A (Corollary~\ref{cor:finitewindow}, Remark~\ref{rem:finitewindow}). It replaces \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} and \textup{(R3)} by uniform estimates on the complete effective interaction across a window of fixed length $K$: an explicit chart box and remainder ball at $a_*$, $K$ one-step statements, and a scalar check. It tracks the interaction itself through explicit sets, and enters at the fixed scale $L^Ka_*$. Corollary~\ref{dw:cor:persist} is a different route. It tracks one scalar, $\alpha^\sharp$, through an affine decrement, uses no chart, and, under the recurrence up to index $J$, gives entry at the terminal scale $L^J\ell_1$; the first index at which $\alpha^\sharp\le\varepsilon_*$ may depend on $a$, but is at most $J$. Neither route is known to imply the other. Both lead to \textup{(D$^{\mathrm{win}}_\diamond$)} (Proposition~\ref{dw:prop:redA} and Corollary~\ref{dw:cor:persist}), and the hypotheses of both are OPEN: Remark~\ref{rem:finitewindow} records that those of Reduction~A are not proved.
+\end{remark}
+
+\begin{remark}[Status, and where the work is]\label{dw:rem:status}
+\textup{(i)} Proved: Theorem~\ref{dw:thm:gap}, Propositions~\ref{dw:prop:fixed} and~\ref{dw:prop:redA}, Lemma~\ref{dw:lem:affine} and Corollary~\ref{dw:cor:persist} as implications. OPEN: \textup{(G$^{\mathrm{win}}$)}, \textup{(D$^{\mathrm{win}}_\diamond$)}, the hypotheses of Reduction~A, and those of Corollary~\ref{dw:cor:persist}. A window hypothesis is not proved because a persistence mechanism is available; the affine estimate on the crossover window is the obligation.
+\textup{(ii)} \emph{The quantity being decreased.} $\alpha^\sharp$ measures oscillations of interaction terms, not curvature. A Hessian lower bound is neither necessary nor sufficient for its decrease, and such a bound fails somewhere on any compact configuration space (Theorem~\ref{thm:Dposition}(ii)(c)).
+\textup{(iii)} \emph{Gain and loss.} In the perturbative regime $\alpha^\sharp$ is proportional to the block coupling, and the additive decrement is the step $u_{k+1}=u_k-2b_0\log L+R_k$ of Lemma~\ref{uv:lem:stepcount}. In the second variation of the blocked potential, $D^2U_{j+1}=\E_j[D^2\Psi_j]-\Cov_j(D\Psi_j,D\Psi_j)+(\text{geometric terms})$, the part of the covariance that renormalizes the existing plaquette coupling downward is the source of this decrement (anti-screening), while the part that generates new multi-block terms is adverse. A budget for the affine estimate should count the first as gain and the second, with the Jacobian and large-field terms, as loss. This identification is heuristic.
+\textup{(iv)} The open content is the affine estimate on the crossover window, $x\in[\varepsilon_*,x(g_1)]$ in the notation of Lemma~\ref{uv:lem:stepcount}, where $\alpha^\sharp=O(1)$ and perturbation theory does not control the covariance; and the finiteness of $A_0$, which rests on the ultraviolet inputs \hlink{uv:P0}{(P$_0$)}, or \hlink{uv:hyp:Rem}{(Rem)} with \hlink{uv:hyp:scale}{(Scale)} and \hlink{uv:hyp:entry}{(Entry)}.
+\textup{(v)} \emph{Confinement is separate.} $(*)\Rightarrow c_*\Rightarrow\rho_2^{\mathrm{dens}}\ge q_*(1-\varepsilon)/\ell^2$, and independently ${\rhoT}>0\Rightarrow\sigma\ge{\rhoT}$; no bound from block data connects the two (Corollary~\ref{sh:cor:nobridge}). The full gap needs ${\rhoT}>0$ and \hlink{uv:N}{(N)} in addition (Corollary~\ref{cor:marginGap}(v)).
+\end{remark}
+
+\subsubsection{From a coupling decrement to a Dobrushin decrement}\label{cd:sec}
+This subsection converts a decrease of a chart parameter into a decrease of $\alpha^\sharp$, with an explicit bound on the loss caused by terms outside the chart. The conversion is proved. Its hypothesis, a uniform bound on the remainder outside the chart, is OPEN.
+
+Let $\{A_c\}_{c\in B}$ be a chart of block interactions, as in \hlink{uv:P0}{(P$_0$)} and \hlink{hyp:WS}{(WS$_k$)}, and put $w(c)=\alpha^\sharp(A_c)$. The Wilson chart is $A_\beta=\beta\,W$ with $W=\sum_p\sigma(U_p)$, $w(\beta)=\alpha^\sharp(\beta W)$. For $\varepsilon\ge0$ put
+\[
+\lambda_\varepsilon=\tfrac12\big(3e^{2\varepsilon}-1\big),\qquad q_\varepsilon=2\varepsilon e^{4\varepsilon}.
+\]
+
+\begin{proposition}[Chart decrement criterion; PROVED]\label{cd:prop:crit}
+Let $\Phi_j=A_{c_j}+R_j$ and $\Phi_{j+1}=A_{c_{j+1}}+R_{j+1}$ with $\|R_j\|_{\sharp,0},\|R_{j+1}\|_{\sharp,0}\le\varepsilon$, and $x=\alpha^\sharp(\Phi)$. Then
+\[
+x_{j+1}\le\lambda_\varepsilon\,w(c_{j+1})+q_\varepsilon,\qquad x_j\ge\frac{w(c_j)-q_\varepsilon}{\lambda_\varepsilon}.
+\]
+Consequently, for $c>0$,
+\[
+w(c_j)-\lambda_\varepsilon^2\,w(c_{j+1})\ \ge\ \lambda_\varepsilon c+q_\varepsilon(1+\lambda_\varepsilon)\qquad\Longrightarrow\qquad x_{j+1}\le x_j-c .
+\]
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:dobstab} with $A=A_{c_{j+1}}$, $R=R_{j+1}$ gives the first bound. The same lemma with $A=\Phi_j$ and $R=-R_j$, so that $A+R=A_{c_j}$ and $\|{-R_j}\|_{\sharp,0}\le\varepsilon$, gives $w(c_j)\le\lambda_\varepsilon x_j+q_\varepsilon$, the second bound. Then $x_{j+1}\le x_j-c$ follows from $\lambda_\varepsilon w(c_{j+1})+q_\varepsilon\le(w(c_j)-q_\varepsilon)/\lambda_\varepsilon-c$; multiply by $\lambda_\varepsilon>0$.
+\end{proof}
+
+\begin{corollary}[First-order loss]\label{cd:cor:loss}
+Put $\mathcal G_j=w(c_j)-w(c_{j+1})$. Since $\lambda_\varepsilon=1+3\varepsilon+O(\varepsilon^2)$ and $q_\varepsilon=2\varepsilon+O(\varepsilon^2)$, the criterion of Proposition~\ref{cd:prop:crit} reads
+\[
+\mathcal G_j\ \ge\ c+\mathcal L_j,\qquad \mathcal L_j=3\varepsilon\big(w(c_j)+w(c_{j+1})\big)+4\varepsilon+O(\varepsilon^2)+O(\varepsilon c),
+\]
+so $\mathcal L_j\approx6\varepsilon w+4\varepsilon$ when $w(c_j)\approx w(c_{j+1})\approx w$. With $w\approx14$ and $\mathcal G_j\approx0.5$, this requires $\varepsilon\lesssim0.5/88\approx5.7\times10^{-3}$, before any margin $c$.
+\end{corollary}
+\begin{proof}
+Expand $w(c_j)-\lambda_\varepsilon^2w(c_{j+1})-\lambda_\varepsilon c-q_\varepsilon(1+\lambda_\varepsilon)=\mathcal G_j-6\varepsilon w(c_{j+1})-c-4\varepsilon+O(\varepsilon^2+\varepsilon c)$, and write $6\varepsilon w(c_{j+1})=3\varepsilon(w(c_j)+w(c_{j+1}))-3\varepsilon\mathcal G_j$; the last term is absorbed on the left at first order.
+\end{proof}
+
+\begin{remark}[The Wilson response curve, SU(2), $d=4$; numerical]\label{cd:rem:curve}
+For the bare SU(2) Wilson specification the single-link law is $\propto e^{\beta\langle u,A\rangle}$ on $S^3$, $A$ the sum of the six staples, and each link has $18$ neighbours sharing a plaquette. Maximizing the total-variation influence numerically over staple configurations gives the following values, which are \emph{lower bounds} on $w(\beta)=\alpha^\sharp(\beta W)$:
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+$\beta$ & 0.01 & 0.05 & 0.1 & 0.2 & 0.5 & 1.0 & 2.3 & 2.5 & 4.0\\\hline
+$w_{\mathrm{num}}$ & 0.076 & 0.38 & 0.76 & 1.52 & 3.77 & 7.22 & 13.6 & 14.2 & 16.9
+\end{tabular}
+\end{center}
+The leading term at small $\beta$ is exact: $w(\beta)=18\cdot\frac4{3\pi}\beta+O(\beta^2)$, since the first-order influence is $\frac\beta2\E_{\mathrm{Haar}}|\langle u,A-A'\rangle|$, maximal at $|A-A'|=2$ with $\E|u_1|=\frac4{3\pi}$. Hence $\beta_D\approx\pi/24\approx0.13$ is a \emph{linearized} threshold estimate, not an established critical coupling. As $\beta\to\infty$, $w\to18$ (Proposition~\ref{w:prop:finefail}). Consequences: \textup{(i)} the numerical values establish failure of the Dobrushin condition wherever they exceed $1$; \textup{(ii)} they do not establish the location of the threshold; \textup{(iii)} a lower bound on $\mathcal G_j$ needs a lower bound on $w$ at $c_j$ and an upper bound at $c_{j+1}$, which numerical maximization does not supply; \textup{(iv)} near $\beta=2.5$ one blocking step at the one-loop rate ($L=2$, $\Delta\beta\approx0.26$) lowers $w_{\mathrm{num}}$ by about $0.5$, a relative decrease of about $0.03$, which tends to $0$ as $\beta\to\infty$. So an affine contraction in $\alpha^\sharp$ with a uniform $\kappa$ cannot hold above the crossover; there the controlled quantity is $u_k$ (Lemma~\ref{uv:lem:stepcount}).
+\end{remark}
+
+\begin{hypothesis}[\textup{(CR$_\varepsilon$)}, chart remainder on the crossover window; OPEN]\label{cd:hyp:CR}
+There are a finite-dimensional chart $\{A_c\}_{c\in B}$, a finite sequence of steps $k_1\le j<k_1+K$ starting where Lemma~\ref{uv:lem:stepcount} stops ($g_{k_1}\ge g_1$), and $\varepsilon>0$ such that, for every $a\le a_0$, every finite torus and every boundary condition, the exact blocked interaction satisfies $\Phi_j=A_{c_j}+R_j$ with $c_j\in B$, $\|R_j\|_{\sharp,0}\le\varepsilon$, the criterion of Proposition~\ref{cd:prop:crit} with a common $c>0$ at each step, $\alpha^\sharp(\Phi_{k_1+K})\le1-\delta$, and $\|\Phi_{k_1+K}\|_{\sharp,\gamma}\le A_*$.
+\end{hypothesis}
+
+\begin{remark}[Handoff, and the choice of chart]\label{cd:rem:handoff}
+\textup{(i)} \emph{Handoff.} Above the crossover the decrement is in $u_k$ (Lemma~\ref{uv:lem:stepcount}); on the crossover window it is in $\alpha^\sharp$ (Proposition~\ref{cd:prop:crit}). The two must apply at a common coupling $g_1$: it is not enough that the coupling estimate reaches $g_1$; the projected interaction must also satisfy the chart remainder bound at the first crossover step. Under \textup{(CR$_\varepsilon$)}, iterating Proposition~\ref{cd:prop:crit} gives $x_{k_1+K}\le x_{k_1}-Kc$, and \textup{(D$^{\mathrm{win}}_\diamond$)} holds at $\ell_{k_1+K}$ by the argument of Corollary~\ref{dw:cor:persist}.
+\textup{(ii)} \emph{Choice of chart.} With the Wilson chart, Corollary~\ref{cd:cor:loss} requires a remainder below about $0.6\%$ near $\beta=2.5$. At the crossover the exact blocking generates adjoint-type and larger-loop terms at order one, so for the Wilson chart such a bound is not expected. Enlarging the chart to a finite-dimensional family that contains these terms moves them from $R$ into $c$; the gain is then $w(c_j)-w(c_{j+1})$ on the chart, and the response function $w$ must be computed on that family. This is the chart structure of Reduction~A (Corollary~\ref{cor:finitewindow}).
+\textup{(iii)} \emph{What remains.} A nonperturbative bound on $\|R_{j+1}\|_{\sharp,0}$ for the exact blocked interaction, from the conditional fibre measure and its Jacobian, uniform in $a$, the volume and the boundary condition. This is the content of \hlink{hyp:WS}{(WS$_k$)} in quantitative form, and it is not proved.
+\end{remark}
+
+
+
 \begin{remark}[Which numbers are missing]\label{rem:WS}
 \textup{(F)} is a finite computation once $B_K$, $\varepsilon_K$ and $D$ are known (Lemma~\ref{lem:Dreduce}). \textup{\hlink{uv:P0}{(P$_0$)}} needs explicit values of the constants of Segment~1; the ultraviolet construction supplies them only as ``for $g_*$ small enough''. Each \textup{\hlink{hyp:WS}{(WS$_k$)}} asks for an enclosure of the coefficient map $c\mapsto c'$ on a box and a deterministic bound $\varepsilon_{k+1}$ on the part of $\mathrm{RG}(\Phi)$ outside the span of $\mathcal S$, together with Gibbsianness of the image. In the window the coupling is of order one, no convergent expansion bounds $\varepsilon_{k+1}$, and $\alpha^\sharp>1$ at the input of each step. The numbers missing for \textup{(IR)} are therefore $\varepsilon_{k+1}$ for $k<K$, and explicit $(B_0,\varepsilon_0)$.
 
@@ -14594,7 +14726,7 @@ The effective second variation of the graft potential vanishes along every resid
 \item \emph{Twist minoration from relative holonomies.} Suppose that, uniformly in $a$, $V$, $R$, $j$ and $\lambda\in[0,1]$:
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
 \item $\phi_j\ge\delta\,\mathbf 1_{G_j}$ with $\delta>0$ and $G_j=\mathcal H_j^{-1}(B_j)$ saturated;
-\item $\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)\ge p_*>0$, where $\mathcal C_j$ is the $\sigma$-field of $V$ and of the graft coordinates other than $x_j$;
+\item $\nu^{\mathcal H}_\lambda(B_j\mid\mathcal F_{j-1})\ge p_*>0$, where $\mathcal F_{j-1}$ is the $\sigma$-field of $V$ and of the first $j-1$ graft coordinates in the fixed enumeration, so that the later grafts are integrated out. \emph{(Sequential form; corrected in v35 r12. The earlier form conditioned on the $\sigma$-field $\mathcal C_j$ of $V$ and of all graft coordinates other than $x_j$; it implies the present form by the tower property, but not conversely. See Remark~\ref{rem:thmDcond}.)}
 \item $|\mathcal E_{\partial R}|\le C_\partial R$.
 \end{enumerate}
 Then $-\log Z_{a,R}(V)\ge\delta p_*c_1R^2-C_\partial R$, uniformly in $a$ and $V$.
@@ -14604,10 +14736,21 @@ Then $-\log Z_{a,R}(V)\ge\delta p_*c_1R^2-C_\partial R$, uniformly in $a$ and $V
 \end{mainD}
 \begin{proof}
 (a) Theorem~\ref{thm:relhol}(ii), (v), (vi) and Theorem~\ref{thm:sumrule}(a).
-(b) Since $G_j$ is saturated, Theorem~\ref{thm:relhol}(i) gives $\nu_\lambda(G_j\mid\mathcal C_j)=\int\pi_h(G_j)\,\nu^{\mathcal H}_\lambda(dh\mid\mathcal C_j)=\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)\ge p_*$, because $\pi_h(G_j)=\mathbf 1_{B_j}(h)$. The $\sigma$-field $\mathcal F_{j-1}$ of the first $j-1$ grafts is contained in $\mathcal C_j$. By the tower property, $\nu_\lambda(G_j\mid\mathcal F_{j-1})=\E[\nu_\lambda(G_j\mid\mathcal C_j)\mid\mathcal F_{j-1}]\ge p_*$, which is clause~(ii) of Proposition~\ref{prop:bridge}. Clauses (i) and (iii) are assumed, and Proposition~\ref{prop:bridge} gives the bound.
+(b) Since $G_j$ is saturated, $\mathbf 1_{G_j}(x_j)=\mathbf 1_{B_j}(\mathcal H_j(x_j))$, so $\nu_\lambda(G_j\mid\mathcal F_{j-1})=\nu^{\mathcal H}_\lambda(B_j\mid\mathcal F_{j-1})\ge p_*$, which is clause~(ii) of Proposition~\ref{prop:bridge}. Clauses (i) and (iii) are assumed, and Proposition~\ref{prop:bridge} gives the bound. (Under the earlier form, Theorem~\ref{thm:relhol}(i) gives $\nu_\lambda(G_j\mid\mathcal C_j)=\int\pi_h(G_j)\,\nu^{\mathcal H}_\lambda(dh\mid\mathcal C_j)=\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)\ge p_*$, because $\pi_h(G_j)=\mathbf 1_{B_j}(h)$. The $\sigma$-field $\mathcal F_{j-1}$ of the first $j-1$ grafts is contained in $\mathcal C_j$. By the tower property, $\nu_\lambda(G_j\mid\mathcal F_{j-1})=\E[\nu_\lambda(G_j\mid\mathcal C_j)\mid\mathcal F_{j-1}]\ge p_*$, which is clause~(ii) of Proposition~\ref{prop:bridge}. So the earlier form implies the present one.)
 (c) Proposition~\ref{prop:TF} gives \textup{(F)} with $\rho=\tau/\ell^2$ and the bound on $\Re z(k)$. Theorem~\ref{w:thm:rho2} identifies \textup{(F)} with $\rho_2\ge\tau/\ell^2$, the electric-flux tension.
 (d) Corollary~\ref{cor:RHC}, Theorem~\ref{thm:relhol}(v), (vi) and Theorem~\ref{thm:stab}(iii).
 \end{proof}
+\begin{remark}[Which conditioning, and why it matters]\label{rem:thmDcond}
+\textup{(i)} \emph{The change.} Clause~(ii) of Theorem~D(b) is stated sequentially, given $\mathcal F_{j-1}$, with the later grafts integrated out. This changes the content of the hypothesis, not only its presentation. The earlier form, given $\mathcal C_j$, implies it by the tower property; the converse fails. The proof of Theorem~D(b) uses clause~(ii) only through clause~(ii) of Proposition~\ref{prop:bridge}, which is already sequential, so the conclusion is unchanged.
+\textup{(ii)} \emph{Why the stronger form is not expected uniformly in $a$} (heuristic). Given $\mathcal C_j$, nothing is integrated out: the conditional law of $\mathcal H_j(x_j)$ on $\mathcal M_j$ has the density of the bare action of the plaquettes that meet graft $j$, whose oscillation across a frustration event $B_j$ is of order $\beta(a)$. The resulting bound on $\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)$ is of order $e^{-c\beta(a)}$. Lemma~\ref{lem:FE}, through \textup{(FE2)}, and Theorem~\ref{thm:LF} also condition on $\omega_{\ne j}$; they remain valid sufficient conditions at each spacing, but the same remark applies to their uniformity.
+\textup{(iii)} \emph{What the sequential form asks.} With $\widetilde U_{a,j}=-\log Z_{a,j}$ and $Z_{a,j}(h)=\int e^{-S_\lambda(x_{<j},x_j,x_{>j};V)}\,d\rho_0(x_{>j})$ for any $x_j\in\mathcal H_j^{-1}(h)$, and with the reference law of $x_j$ under $\rho_0$ equal to $\Haar^{\otimes n_j}$ (Proposition~\ref{w:prop:fibercoord}(iii)), Lemma~\ref{lem:Kinv} gives $\nu^{\mathcal H}_\lambda(dh\mid\mathcal F_{j-1})\propto Z_{a,j}(h)\,(\mathcal H_j)_*\Haar(dh)$, hence
+\[
+\nu^{\mathcal H}_\lambda(B_j\mid\mathcal F_{j-1})\ \ge\ (\mathcal H_j)_*\Haar(B_j)\,\exp\Big(-\big[\sup_{B_j}\widetilde U_{a,j}-\inf_{\mathcal M_j}\widetilde U_{a,j}\big]\Big).
+\]
+A uniform bound on the bracket for grafts of physical size $\ell$ is OPEN. Classically the bracket is a thick-vortex cost of order $\beta(a)$; a uniform bound requires the cancellation discussed in Remark~\ref{tc:rem:status}(ii).
+\textup{(iv)} \emph{Dependencies.} Theorem~D(c) uses the conclusion of (b), not clause~(ii) itself, and still requires the passage to the torus form \textup{(TF)}, which is a separate open input. The note after Proposition~\ref{prop:bridge1}, the entry for Theorem~D in \S\ref{sec:map}, and Definition~\ref{def:UCG}, which cites Proposition~\ref{prop:bridge}, are unaffected.
+\end{remark}
+
 \noindent Parts (a) and (d) are theorems of the four-dimensional lattice theory at every coupling. Parts (b) and (c) are proved implications. Their inputs are the relative-holonomy cost (i), which is the pointwise form used by Proposition~\ref{prop:bridge} of the effective increment that \textup{(RHC)} supplies (Corollary~\ref{cor:RHC}); the relative-holonomy finite energy (ii); the boundary summability (iii); and, for (c), the passage from the block minoration to the torus form \textup{(TF)}. By (a) and (d), a graft-based argument cannot replace (i) with a cost carried by gauge-orbit directions, or by forest grafts.
 
 %% begin n_avg
