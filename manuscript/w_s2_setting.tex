@@ -1,0 +1,38 @@
+\subsection{Detailed conventions for the block analysis}\label{w:sec:setting}
+The objects of \S\S1.1--1.2 are restated here in the form used from \S\ref{w:sec:rg} on: $\Lambda=\mathbb T^4_{L,a}$, $\beta=2N/g_0^2$, and the crossover depth $k_c$ with $\ell_{k_c}=\ell$ are as there.
+
+\subsubsection{Lattice and action}
+Let $\Lambda=(a\Z/L\Z)^4$ be a periodic lattice of spacing $a$ with $n=L/a$ sites per side; more generally we allow sides $L_0,\dots,L_3$ and write $n_\mu=L_\mu/a$. Direction $0$ is Euclidean time. Link variables $U_l\in SU(N)$ carry normalized Haar measure, and for an oriented plaquette $p$ we write $U_p$ for the ordered product around $p$. Put
+\[
+\sigma(U)=1-\tfrac1N\Re\Tr U\in[0,2],\qquad S(U)=\beta\sum_p\sigma(U_p),\qquad \beta=\frac{2N}{g_0^2},
+\]
+and $\mu=Z^{-1}e^{-S}\prod_ld\Haar(U_l)$. We use the Hilbert--Schmidt norm $|X|=(\Tr X^*X)^{1/2}$ and the bi-invariant metric $\langle X,Y\rangle=-\Tr XY$ on $\mathfrak{su}(N)$, with geodesic distance $d(\cdot,\cdot)$. For unitary $U$,
+\begin{equation}\label{w:eq:sigma}
+|U-\mathbf 1|^2=2N\sigma(U),\qquad \sigma(U)\le\frac{d(U,\mathbf 1)^2}{2N},
+\end{equation}
+since $|e^{i\theta}-1|\le|\theta|$ eigenvalue by eigenvalue.
+
+\subsubsection{Scales}
+Let $\ell_k=b^ka$ be the renormalization scales, $g_k$ the running coupling, and $b_0=11N/(48\pi^2)$, $b_1$ the first two coefficients of the beta function. The asymptotic-freedom trajectory is
+\[
+a\Lambda_{\mathrm{YM}}=\exp\Big(-\frac{1}{2b_0g_0^2}\Big)(b_0g_0^2)^{-b_1/(2b_0^2)}\big(1+O(g_0^2)\big),\qquad \beta(a)=4Nb_0\log\frac1{a\Lambda_{\mathrm{YM}}}\big(1+o(1)\big).
+\]
+Fix $g_*>0$ small. Let $k_*$ be the first step with $g_{k_*}\ge g_*$, $a_*=\ell_{k_*}$, and $k_c$ the step with $\ell_{k_c}=\ell$, a fixed physical scale. Then $k_*\sim\log(1/a)$, while $K=k_c-k_*$ and $\ell/a_*$ are bounded independently of $a$. Ultraviolet statements concern the steps $k<k_*$, where $g_k$ is small; the \emph{crossover} is the window $k_*\le k\le k_c$.
+
+\subsubsection{Twists}
+Let $z=e^{2\pi i/N}$. A \emph{twist} is a cochain $\omega\in C^2(\Lambda;\Z_N)$, and
+\[
+S^\omega(U)=\beta\sum_p\sigma\big(z^{\omega(p)}U_p\big),\qquad Z^\omega=\int e^{-S^\omega}\prod_l d\Haar(U_l),\qquad z^\omega=Z^\omega/Z^0.
+\]
+For distinct directions $\mu,\nu$ and fixed $t,c$, the \emph{'t~Hooft twist} $\omega_T=\omega^{(\mu\nu)}_T$ is the indicator of the $(\mu,\nu)$-plaquettes based at points with $x_\mu=t$, $x_\nu=c$, for all values of the other two coordinates. It satisfies $\delta\omega_T=0$ but is not a coboundary, and we write $z_T=Z^{\omega_T}/Z^0$; $z^{[k]}_{\mu\nu}$ denotes the ratio for $k\,\omega_T$. Unless stated otherwise $(\mu,\nu)=(0,3)$, so the twist sheet extends over $(x_1,x_2)$, and $\mathbb T^2_{03}$ denotes the $(0,3)$-coordinate torus with the cellular projection $\mathrm{pr}$, under which $\omega_T=\mathrm{pr}^*\mathbf 1_{f_0}$ for a face $f_0$.
+
+\begin{remark}[Flux sectors in a connected configuration space]\label{w:rem:fluxconnected}
+Since $SU(N)$ is compact, connected and simply connected, $SU(N)^{\Lambda_1}$ is connected and the Wilson action is bounded. A twist therefore does not split the link space into components. It is implemented by the modified weight $S^\omega$ on the plaquettes where $\omega\ne0$. The flux sectors are nevertheless well defined in pure gauge theory, labelled by the class of $\omega$ in $H^2(\mathbb T^4;\Z_N)$ (Lemma~\ref{w:lem:class}), and dually by the electric fluxes of Theorem~\ref{thm:fluxmeasure}. No matter field, and hence no reduced charge, is needed. Connectedness of $SU(N)^{\Lambda_1}$ does not remove the sectors.
+\end{remark}
+
+Two kinds of block occur, and they must not be confused.
+\begin{itemize}[leftmargin=*]
+\item An \emph{embedded block} $Q\subset\Lambda$ of physical side $\ell$, with exterior configuration $\eta$; its conditional measure $\mu_{Q,\eta}$ enters the coarse-variable reduction of \S\ref{w:sec:reduction}.
+\item A \emph{periodic block} $Q_{\mathrm{per}}$, the periodic lattice with the sides of $Q$, twisted by its full $(0,3)$-stack; $z^{\mathrm{per}}_Q$ is its twist ratio. It is used for twist costs.
+\end{itemize}
+For an embedded block and a twist $\omega$ supported on plaquettes $\mathcal S_Q$ that contain a link of $Q$, $z_Q^\omega(\eta)=Z^\omega_Q(\eta)/Z^0_Q(\eta)=\mathbb E_{Q,\eta}[e^{-Y}]$ with $Y=S^\omega-S^0$.

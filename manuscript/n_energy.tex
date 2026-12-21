@@ -1,0 +1,166 @@
+\paragraph{The energy obstruction.} The following three statements, from the analysis of the energy route, are the reason for Remark~\ref{rem:Hcorr}.
+By Jensen's inequality, $\mathbb E[e^{-Y}]\ge\mu(A)\exp(-\mathbb E[Y\mid A])$ for every event $A$. A lower bound on a twist ratio would follow from events of probability bounded below on which the twist energy has bounded conditional mean. We show that no such events exist as $a\to0$.
+
+\begin{lemma}\label{w:lem:affine}
+There is $C_N<\infty$ with $|\operatorname{Im}\Tr U|\le C_N\sigma(U)$ on $SU(N)$. Let $\theta=2\pi k/N\ne0$, $\gamma=(1-\cos\theta)/2$ and $c_N=N(1-\cos\theta)/(2(N(1-\cos\theta)+C_N))$. For the twist $\omega=k\mathbf 1_{P_*}$,
+\[
+\sum_{p\in P_*}\sigma(U_p)\le c_N|P_*|\ \Longrightarrow\ Y\ge\beta\gamma|P_*|,\qquad\text{and always}\quad Y\ge-2\beta|P_*|.
+\]
+\end{lemma}
+\begin{proof}
+Near $\mathbf 1$ write $U=e^{iX}$ with eigenphases $\lambda_j$, $\sum\lambda_j=0$; then $\operatorname{Im}\Tr U=-\frac16\sum\lambda_j^3+O(|\lambda|^5)$ and $\sigma(U)=\frac1{2N}\sum\lambda_j^2+O(|\lambda|^4)$, while away from $\mathbf 1$, $\sigma$ is bounded below; this gives $C_N$. Next, $\Re\Tr((1-z^k)U)=(1-\cos\theta)\Re\Tr U+\sin\theta\operatorname{Im}\Tr U\ge N(1-\cos\theta)-(N(1-\cos\theta)+C_N)\sigma(U)$. Sum over $P_*$ and multiply by $\beta/N$. The last bound uses $|\Tr((1-z^k)U)|\le2N$.
+\end{proof}
+
+\begin{lemma}[Plaquette energy]\label{w:lem:plaqenergy}
+On a symmetric torus in $d=4$, for every plaquette and every $\beta\ge1$,
+\[
+\langle\sigma(U_p)\rangle\le C'_N\,\frac{1+\log\beta}{\beta},\qquad C'_N=\max\Big\{\tfrac23(N^2-1),\ \tfrac43(N^2-1)\log(2\pi\sqrt N)+\tfrac{16}N\Big\},
+\]
+independently of the size of the torus.
+\end{lemma}
+\begin{proof}
+Let $H=\sum_p\sigma_p$, $\varphi(\beta)=\log\int e^{-\beta H}d\Haar\le0$, and $n_\ell$, $n_p$ the numbers of links and plaquettes, with $n_\ell/n_p=2/(d-1)$. By convexity, $\varphi(\beta/2)\ge\varphi(\beta)+\frac\beta2\langle H\rangle_\beta$, so $\frac\beta2\langle H\rangle_\beta\le-\varphi(\beta)$. The Ricci curvature of $SU(N)$ is $\frac N2>0$ (Lemma~\ref{w:lem:ricci}) and its diameter is at most $2\pi\sqrt N$, so Bishop--Gromov gives $\Haar(B_\varepsilon)\ge(\varepsilon/(2\pi\sqrt N))^{N^2-1}$. Restrict every link to $B_{\varepsilon}$ with $\varepsilon=\beta^{-1/2}$: then $d(U_p,\mathbf 1)\le4\varepsilon$ and $\sigma_p\le8\varepsilon^2/N$ by \eqref{w:eq:sigma}, so $\varphi(\beta)\ge-n_\ell(N^2-1)\big(\frac12\log\beta+\log(2\pi\sqrt N)\big)-8n_p/N$. All plaquettes are equivalent under the lattice symmetries, so $\langle\sigma_p\rangle=\langle H\rangle/n_p$.
+\end{proof}
+
+\begin{theorem}[The energy route is inconsistent]\label{w:thm:energy}
+Let $P_*$ be a set of plaquettes, $p\in(0,1]$, $C_0\ge0$, and $A$ any Borel set, possibly depending on $\beta$, $P_*$ and $L$, with $\mu(A)\ge p$ and $\mathbb E_\mu[Y\mid A]\le C_0$. With $s=\beta|P_*|$ and $s\gamma>C_0$,
+\[
+p\,\frac{\gamma-C_0/s}{\gamma+2}\le\frac{C'_N(1+\log\beta)}{c_N\beta}.
+\]
+Since $\beta(a)\to\infty$, no such family exists for small $a$.
+\end{theorem}
+\begin{proof}
+Let $G=\{\sum_{P_*}\sigma_p\ge c_N|P_*|\}$ and $\mu_A=\mu(\cdot\mid A)$. By Lemma~\ref{w:lem:affine}, $C_0\ge\mathbb E_{\mu_A}[Y]\ge s\gamma\mu_A(G^c)-2s\mu_A(G)=s\gamma-s(\gamma+2)\mu_A(G)$, so $\mu(G)\ge\mu(A)\mu_A(G)\ge p(\gamma-C_0/s)/(\gamma+2)$. By Markov's inequality and symmetry, $\mu(G)\le\langle\sigma_p\rangle/c_N$, and Lemma~\ref{w:lem:plaqenergy} bounds $\langle\sigma_p\rangle$.
+\end{proof}
+
+\paragraph{The pinned defect.} The following bound on the twisted action at the edge of a sheet is used in \S\ref{sec:edge}.
+\begin{proposition}[Thin monopole loop]\label{w:prop:monopole}
+Let $\mathcal C_\partial$ be the set of $3$-cubes $c$ with $(\delta\omega)(c)\ne0$, and $d'_N=2\sqrt N\sin(\pi/N)$. For every $c\in\mathcal C_\partial$ and every configuration, $\sum_{f\subset c}|z^{\omega(f)}U_f-\mathbf 1|\ge d'_N$. Let $\mathcal C'\subset\mathcal C_\partial$ be pairwise face-disjoint, call a face frozen if all its links lie outside $Q$, and suppose $\omega$ vanishes on frozen faces of each $c\in\mathcal C'$ and these faces satisfy $\sum_{f\text{ frozen}}|U_f(\eta)-\mathbf 1|\le d'_N/2$. Then for every interior configuration
+\[
+S^\omega_Q(U,\eta)\ge\frac{\beta\sin^2(\pi/N)}{72}\,|\mathcal C'|.
+\]
+For a twist sheet of side $\ell$ ending on $\partial Q$, $\mathcal C'$ can be taken of size $2\ell/a$.
+\end{proposition}
+\begin{proof}
+By the lattice Bianchi identity, a suitably ordered product of conjugates of $U_f^{\pm1}$ over the six faces of $c$ equals $\mathbf 1$, so replacing $U_f$ by $z^{\omega(f)}U_f$ multiplies the product by the central element $z^{(\delta\omega)(c)}\ne\mathbf 1$. The Hilbert--Schmidt distance to $\mathbf 1$ is conjugation invariant, satisfies $|V^{-1}-\mathbf 1|=|V-\mathbf 1|$ and $|VW-\mathbf 1|\le|V-\mathbf 1|+|W-\mathbf 1|$, and $|z^k-\mathbf 1|=2\sqrt N|\sin(\pi k/N)|\ge d'_N$. Under the frozen-face hypothesis some non-frozen face has $|z^{\omega(f)}U_f-\mathbf 1|\ge d'_N/12$, and on it $\sigma\ge(d'_N)^2/(288N)=\sin^2(\pi/N)/72$ by \eqref{w:eq:sigma}. Face-disjointness lets the contributions add.
+\end{proof}
+
+\subsubsection{Further obstructions}\label{w:sec:nogofurther}
+\begin{corollary}[Separation of the twisted measure]\label{w:cor:separation}
+Let $z_*=\mathbb E_\mu[e^{-Y}]$ and $\mu^\omega=z_*^{-1}e^{-Y}\mu$. Then $-\log z_*=\mathbb E_{\mu^\omega}[Y]+H(\mu^\omega\mid\mu)$. If $z_*\ge e^{-C}$ with $s\gamma>C$, then, with $q=(\gamma-C/s)/(\gamma+2)$,
+\[
+H(\mu^\omega\mid\mu)\ge q\log\frac{c_N\beta}{C'_N(1+\log\beta)}-\log2,\qquad \mathbb E_{\mu^\omega}[Y]\le C-H(\mu^\omega\mid\mu).
+\]
+\end{corollary}
+\begin{proof}
+The identity is $H(\mu^\omega\mid\mu)=\mathbb E_{\mu^\omega}[-Y]-\log z_*$. Since $H\ge0$, $\mathbb E_{\mu^\omega}[Y]\le C$, and the decomposition in the proof of Theorem~\ref{w:thm:energy} with $\mu^\omega$ in place of $\mu_A$ gives $\mu^\omega(G)\ge q$. By data processing for the partition $\{G,G^c\}$, $H\ge\mu^\omega(G)\log(1/\mu(G))-\log2$.
+\end{proof}
+
+\begin{remark}[The same argument at a physical scale]\label{w:rem:coarseenergy}
+Theorem~\ref{w:thm:energy} concerns the bare twist energy $Y$, which carries the factor $\beta(a)$. It does not apply to an event $A$ defined on coarse variables at the crossover scale, where the effective coupling is of order one: there Jensen's inequality gives $z\ge\mu(A)e^{-\mathbb E[Y^{\mathrm{eff}}\mid A]}$ with nothing divergent in sight. What that version needs is the following, and each item is part of the open problem.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=0pt]
+\item \emph{A sup-norm bound, not a probability bound.} A lower bound on the probability of $A$ under the effective measure requires the effective action to be bounded above on $A$ and the normalization to be controlled, which needs a lower bound on the effective action everywhere. That $A$ has positive Haar measure, by openness of the product map, gives neither; and a bound on the probability of the set where the effective action is large does not bound its supremum on $A$.
+\item \emph{Uniformity in $a$.} The effective action is the result of $\log(\ell/a)$ steps. Its boundedness at the step where the coupling is of order one is \hlink{w:hyp:Ustar}{(U$_*$)} together with the block estimate \hlink{w:hyp:CRK}{(C$_{R,K}$)}; it is not a consequence of the event being defined on a number of coarse plaquettes independent of $a$.
+\item \emph{The twist cost at the coarse scale.} The twisted measure, coarse-grained, has its own effective action. That it equals the untwisted one with the central element inserted on a coarse sheet, at a cost of order one on $A$, is the statement to be proved; on small fine fields the part of the twist that depends on the coarse field alone is the term $\beta\gamma|P_*|$ of Lemma~\ref{w:lem:affine}, and declaring it part of the effective action moves the difficulty and does not remove it.
+\item \emph{One-loop integration with an imposed mass.} Integrating the modes between $a$ and $\ell$ in a Gaussian approximation, with a mass $1/\ell$ put into the decomposition and not taken from the theory, is free of circularity, and the resulting kernels decay at scale $\ell$ uniformly in the background field by the diamagnetic inequality \cite{BFS79} (not by a conjugation: the covariant Laplacian in a background is conjugate to the free one only for a pure gauge). But the logarithm of the determinant is not bounded: it is the one-loop renormalization of the coupling, of order $b_0\log(\ell/a)$ times the coarse action, which is how $\beta(a)$ becomes the effective coupling; and the Gaussian approximation is controlled for large coupling constant $\beta$ only, which fails at the crossover.
+\end{enumerate}
+\end{remark}
+A twist ratio bounded below is therefore compatible with Theorem~\ref{w:thm:energy} only through configurations that the untwisted measure suppresses and $e^{-Y}$ rewards: the mean twist energy under the twisted measure tends to $-\infty$. The theorem excludes the energy route, not a lower bound on twist ratios. A thick vortex in which every twisted plaquette is close to $\mathbf 1$ does not have $Y=O(1)$; by Lemma~\ref{w:lem:affine}, $Y\ge\beta\gamma|P_*|$.
+
+\paragraph{Concentration on the fiber has the wrong sign.}
+Write $\delta Y=Y-\mathbb E[Y\mid V]$ for coarse variables $V$, so that $e^{-D(V)}=e^{-\mathbb E[Y\mid V]}\mathbb E[e^{-\delta Y}\mid V]$.
+
+\begin{theorem}[Fibre concentration and the twist cost]\label{w:thm:herbst}
+Let $\mu_V$ be a probability measure on a fibre $\mathcal F_V$ with metric $d$, and assume:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\operatorname{Ent}_{\mu_V}(f^2)\le\frac2\alpha\int|\nabla f|^2\,d\mu_V$ for all bounded Lipschitz $f$, with $\alpha>0$;
+\item $Y:\mathcal F_V\to\mathbb R$ is Lipschitz with $|\nabla Y|\le\Lambda_Y$ $\mu_V$-almost everywhere.
+\end{enumerate}
+Let $D(V)=-\log\int e^{-Y}\,d\mu_V$. Then
+\[
+\mathbb E_{\mu_V}[Y]-\frac{\Lambda_Y^2}{2\alpha}\ \le\ D(V)\ \le\ \mathbb E_{\mu_V}[Y].
+\]
+\end{theorem}
+\begin{proof}
+Upper bound. By Jensen's inequality, $\int e^{-Y}\,d\mu_V\ge\exp\big(-\mathbb E_{\mu_V}Y\big)$, so $D(V)\le\mathbb E_{\mu_V}Y$.
+
+Lower bound. Write $M(t)=\mathbb E_{\mu_V}[e^{-tY}]$ and $\psi(t)=\log M(t)$. Since $Y$ is bounded, $\psi$ is smooth with $\psi(0)=0$ and $\psi'(0)=-\mathbb E_{\mu_V}Y$. For $t>0$ apply (a) to $f=e^{-tY/2}$. Almost everywhere $|\nabla f|^2=\frac{t^2}{4}|\nabla Y|^2e^{-tY}\le\frac{t^2\Lambda_Y^2}{4}e^{-tY}$, so
+\[
+\operatorname{Ent}(e^{-tY})\le\frac{t^2\Lambda_Y^2}{2\alpha}M(t).
+\]
+Since $M'(t)=-\mathbb E[Ye^{-tY}]$, one has $\operatorname{Ent}(e^{-tY})=M(t)\big(t\psi'(t)-\psi(t)\big)$. Hence $t\psi'(t)-\psi(t)\le\frac{t^2\Lambda_Y^2}{2\alpha}$, that is,
+\[
+\frac{d}{dt}\Big(\frac{\psi(t)}t\Big)\le\frac{\Lambda_Y^2}{2\alpha},\qquad t>0.
+\]
+Integrate over $(0,1]$. Since $\psi(t)/t\to\psi'(0)=-\mathbb E Y$ as $t\to0$, this gives $\psi(1)+\mathbb E Y\le\frac{\Lambda_Y^2}{2\alpha}$. Thus $\log\mathbb E[e^{-Y}]\le-\mathbb E Y+\frac{\Lambda_Y^2}{2\alpha}$, and taking the negative logarithm gives $D(V)\ge\mathbb E Y-\frac{\Lambda_Y^2}{2\alpha}$.
+\end{proof}
+Uniform concentration of the fine fluctuations therefore forces $D\to\infty$ whenever the mean twist energy diverges. A lower bound on twist ratios requires the opposite of concentration: a heavy lower tail of $Y$ on the fiber.
+
+\paragraph{Compactness does not cross the crossover.}
+\begin{lemma}\label{w:lem:compact}
+For $F(W,D)=\log\int e^{-W-D}d\lambda-\log\int e^{-W}d\lambda$ on a probability space, $|F(W,D)-F(W',D')|\le2\|W-W'\|_\infty+\|D-D'\|_\infty$. Uniform sup-norm control of a family $(W_a,D_a)$ therefore gives uniform control of its twist free energies. The lemma has no converse, and compactness of the configuration space bounds each member of the family, not the family.
+\end{lemma}
+\begin{proof}
+Each logarithm changes by at most $\|W-W'\|_\infty+\|D-D'\|_\infty$ or $\|W-W'\|_\infty$.
+\end{proof}
+For example, the bare action $W_a=\beta(a)\sum_{p\le m}\sigma(V_p)$ on $SU(N)^m$ is continuous on a compact space for each $a$, but $\sup W_a=2m\beta(a)\to\infty$, and the probability that $\prod_pV_p$ lies near $z$ tends to $0$. Whether integrating out fluctuations replaces $\beta(a)$ by a coupling $\beta_{k_c}$ independent of $a$, with a bounded remainder, is the renormalization statement to be proved. Exact block-spin maps preserve no finite-dimensional family of actions, and closed bounded sets of polymer activities are not compact, so a ``finite-family'' hypothesis is as strong as the conclusion.
+
+
+\paragraph{Further closed routes.}
+\begin{remark}[Dilute vortex gases describe the wrong phase]\label{w:rem:dilute}
+In four dimensions center vortices are two-dimensional sheets. A convergent small-activity expansion in vortex sheets is the ordered phase of a $\Z_N$ gauge theory, in which twist costs grow with the transverse area and Wilson loops obey a perimeter law \cite{MMS79}. A small closed sheet links a loop $C$ only if it lies within its own diameter of $C$, so only sheets near $C$ contribute, which gives a perimeter law. The Tomboulis--Yaffe route needs the opposite: twist ratios tending to $1$, that is, condensed vortices with activity of order one. At strong coupling (\S\ref{w:sec:strong}) the small parameter multiplies electric-flux excitations, the variables dual to vortices. The weight $e^{-8\pi^2/g^2}$ is the instanton action \cite{BPST75,tH76}, not a vortex activity.
+\end{remark}
+
+\begin{remark}[Self-consistency bootstraps]\label{w:rem:bootstrap}
+An argument that ends in $f\ge F(f)$, for a twisted-block fraction $f$ and $F$ increasing, either has $F(0)>0$, in which case $f\ge F(0)$ directly and the input $F(0)>0$ is a twist-ratio bound uniform in $a$, or has $F(0)=0$, in which case $f=0$ is not excluded. Perturbation theory cannot decide between the two: a dimensionless lattice quantity equal to $r(a\Lambda_{\mathrm{YM}})^2$ with $r>0$ vanishes to all orders in $g_0^2$.
+\end{remark}
+
+\begin{lemma}[Weak-coupling flatness]\label{w:lem:flat0}
+Let $s>0$ and let $f$ be a function of the bare coupling with $|f(g_0)|\le C\,(a\Lambda_{\mathrm{YM}})^s$ along the trajectory of \S\ref{w:sec:setting}. Then $f(g_0)=O(g_0^k)$ as $g_0\to0$, for every $k$. In particular, if $f$ has an asymptotic expansion in powers of $g_0$, every coefficient vanishes; and if $f=r\,(a\Lambda_{\mathrm{YM}})^s$ with the two-loop form, then $f$ extends to a $C^\infty$ function on $[0,\infty)$ all of whose derivatives vanish at $g_0=0$.
+\end{lemma}
+\begin{proof}
+By the formula for $a\Lambda_{\mathrm{YM}}$, $|f|\le C'x^{p}e^{-cx}$ with $x=g_0^{-2}$, $c=s/(2b_0)>0$ and $p=sb_1/(2b_0^2)$, and $x^{p+k/2}e^{-cx}\to0$ as $x\to\infty$. Each derivative of $x^pe^{-cx}$ in $g_0$ is a polynomial in $g_0^{-1}$ times $g_0^{-2p}e^{-c/g_0^2}$, which tends to $0$.
+\end{proof}
+
+\begin{remark}[What flatness does and does not say]\label{w:rem:flat0}
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item \emph{Perturbation theory is blind to the scale.} Every physical quantity in lattice units is of this form: a mass $am$ ($s=1$), a string tension $a^2\sigma$ or a density of vortices per unit area $a^2\rho_2$ ($s=2$). No finite order of perturbation theory, and no resummation that produces a function analytic at $g_0=0$, can distinguish a positive value from zero.
+\item \emph{Flatness is not evidence of a gap.} The function $f\equiv0$ is flat. Compact $U(1)$ in four dimensions at weak coupling has no gap \cite{Gut80,FS82}, and its mass in lattice units has the same vanishing expansion. Lemma~\ref{w:lem:flat0} bounds what a proof may use; it proves nothing about the sign of $f$.
+\item \emph{Criteria algebraic in $\beta$.} The margins $\frac N2-\frac{24\beta}N$ and $1-18\beta e^m$ are algebraic in $\beta=2N/g_0^2$. At the bare scale they are negative on the trajectory (Theorem~\ref{w:thm:4dchain} and Proposition~\ref{w:prop:finefail}); and a positive margin uniform in $\beta$ would give a gap of order $1/a$ in physical units, the trivial limit (Proposition~\ref{w:prop:zenotrivial}). A bare-scale margin of the correct size $(a\Lambda_{\mathrm{YM}})^s$ would require cancellation between algebraic terms to exponential accuracy. This is why the criteria are imposed at a physical scale $a_\diamond$, after blocking, where the required margin is of order one.
+\item \emph{An illustration: a deformation invisible to perturbation theory.} Let $B$ be a gauge-invariant event for a block at a physical scale $\ell$ whose probability satisfies $\mu_a(B)\le C(a\Lambda_{\mathrm{YM}})^s$, for instance a neighbourhood of a nontrivial center element for a coarse holonomy, if such a bound holds, which is not proved here. Adding $\lambda\mathbf 1_B$ to the action changes every expectation by at most $2\mu_a(B)\|F\|_\infty$, a flat function of $g_0$ by the lemma, for every $\lambda\in[0,\infty]$; at $\lambda=\infty$ the event is forbidden. So two theories, in one of which $B$ never occurs, would agree to all orders. Such a deformation is not local in the fine field, so it is not a lattice gauge theory of the same class, and the example shows only what perturbation theory cannot see, not which case holds.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[A single-plaquette centre event does not control the staple sum]\label{rem:staplecentre}\emph{(proved)}
+A tempting route to $\mu_a(B)\le C(a\Lambda_{\mathrm{YM}})^s$ for a centre event $B=\{U_p\in\mathcal N_\delta(zI)\}$ is the action cost $\beta(1-\operatorname{Re}z-\delta)$ of the plaquette $p$, converted into a probability through a conditional bound uniform in the exterior. That conversion fails: by Lemma~\ref{sc:lem:onelink} the conditional law of a link tends to Haar measure as its staple sum $K_e$ tends to $0$, and for non-flat exterior data no positive local cost holds uniformly (Remark~\ref{mg:rem:frustrated}). Nor does the event control the staple sum. Let $e\in p$. The six plaquettes containing $e$ share only $e$, so the five staples of $e$ other than that of $p$ involve links outside $p$ and can be chosen freely. Choosing them equal to the staple of $p$ gives $\|K_e\|_{\rm HS}=6\sqrt N$ with $U_p\in\mathcal N_\delta(zI)$; choosing them to cancel gives $K_e$ small without $B$. So $B\not\subseteq\{\|K_e\|\le\varepsilon\}$ for $\varepsilon<6\sqrt N$, and conversely. Consequently a polynomial bound on $\mu_a(B)$ needs a hypothesis on the joint law of the plaquette and its staples; with such a hypothesis on a joint event $B'\supseteq B$, $\mu_a(B)\le\mu_a(B')$ transfers the bound.
+\end{remark}
+
+\begin{proposition}[UV freezing does not determine non-triviality]\label{prop:uvf}\emph{(proved)}
+Say a family of lattice measures $\mu_{a,L}$ satisfies \emph{UV freezing} if
+\[
+\textup{(UVF)}\qquad \sup_p\ \E_{\mu_{a,L}}\big[\sigma(U_p)\big]\longrightarrow0\qquad(a\downarrow0).
+\]
+There are families satisfying \textup{(UVF)} whose Wilson loops of fixed physical size have variance bounded below uniformly in $a$, and families satisfying \textup{(UVF)} whose Wilson loops are identically $1$.
+\end{proposition}
+\begin{proof}
+First family. Fix $X\in\mathfrak{su}(N)\setminus\{0\}$, let $\tau$ be uniform on $[0,1]$, and let $A^{(\tau)}=\tau X\sin(2\pi x_1/\ell_0)\,dx_2$ on the torus. Let $U_e$ be the parallel transport of $A^{(\tau)}$ along $e$, and $\mu^{(1)}_{a,L}$ the law of the resulting lattice field. Each plaquette satisfies $U_p=\exp(a^2F_{\mu\nu}+O(a^3))$ with $\|F\|_\infty\le2\pi|X|/\ell_0$; since $\Tr F=0$, $\sigma(U_p)=O(a^4\|F\|_\infty^2)$, which gives \textup{(UVF)}. All components of $A^{(\tau)}$ are multiples of $X$, so the holonomy of a lattice rectangle $\gamma$ in the $(1,2)$ plane is $\exp(\tau\Phi(\gamma)X)$, with $\Phi(\gamma)$ the flux of $\partial_1\big(\sin(2\pi x_1/\ell_0)\big)$ through $\gamma$. If $\Phi(\gamma)\ne0$, $W(\gamma)=\frac1N\operatorname{Re}\Tr\exp(\tau\Phi(\gamma)X)$ is a non-constant function of $\tau$, so $\Var W(\gamma)>0$, independently of $a$ once $\gamma$ is a lattice rectangle of fixed physical size. Second family: the point mass at $U\equiv\mathbf 1$, for which $\sigma(U_p)=0$ and $W\equiv1$.
+\end{proof}
+
+\begin{remark}
+Both families lie outside the Wilson family, so the proposition shows only that freezing and non-triviality are independent properties of measures. Along the trajectory the Wilson measures satisfy \textup{(UVF)} by the cited asymptotic-freedom input; whether they are of the first kind is the non-triviality input \textup{(ND)}, equivalently the bounded coarse action of Lemma~\ref{ct:lem:nontriv}. The in-family analogue of the second kind is the Zeno collapse of Proposition~\ref{w:prop:zenotrivial}. Non-triviality would still not give confinement: compact $U(1)$ at weak coupling is non-trivial and has no area law \cite{Gut80,FS82}.
+\end{remark}
+
+\begin{proposition}[UV freezing implies neither axiom]\label{prop:uvfnot}\emph{(proved)}
+\textup{(UVF)} implies neither $\hyperref[core:T]{(\mathfrak T)}$ nor $\hyperref[core:G]{(\mathfrak G)}$, the latter read with constants $C_{F,G}$ invariant under translating $G$. More precisely:
+\begin{enumerate}
+\item[(i)] If the Wilson family along the trajectory satisfies \textup{(UVF)}, so does the family of theories assigned to it by Theorem~\ref{thm:nogo}, and in that family ${\rhoT}=0$ at every spacing; so \textup{(UVF)}, even together with the periodic $U$-law of the Wilson theory, does not imply $\hyperref[core:T]{(\mathfrak T)}$.
+\item[(ii)] The first family of Proposition~\ref{prop:uvf} satisfies \textup{(UVF)} and violates $\hyperref[core:G]{(\mathfrak G)}$ for every $m_*>0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By Lemma~\ref{lem:sameUlaw} the two families have the same periodic $U$-law, and \textup{(UVF)} is a property of that law; by Lemma~\ref{lem:twinrho} the assigned family has ${\rhoT}=0$. (ii) The connection $A^{(\tau)}$ does not depend on $x_2$, so a lattice rectangle $\gamma$ in the $(1,2)$ plane and its translate $\gamma_d=\gamma+d\,\mathbf e_2$ have the same flux, and $W(\gamma_d)=W(\gamma)$ as functions of $\tau$. Hence $\Cov(W(\gamma),W(\gamma_d))=\Var W(\gamma)>0$ for every $d$, while $e^{-m_*d}\to0$; with $C_{F,G}$ invariant under translating $G$, no bound $|\Cov|\le Ce^{-m_*d}$ holds.
+\end{proof}
+
+\begin{remark}[Sign of the twist ratio, and what the axioms exclude]\label{rem:uvfnot}
+(i) A theory whose twisted and untwisted partition functions coincide has $z_T=1$, hence $-\log(1-z_T)=+\infty$ and ${\rhoT}=+\infty$: complete insensitivity to the twist counts as confinement in $\hyperref[core:T]{(\mathfrak T)}$. A counterexample to $\hyperref[core:T]{(\mathfrak T)}$ needs $z_T$ bounded away from $1$, as in the theory of Theorem~\ref{thm:nogo}, where $z=0$. Consequently $\hyperref[core:T]{(\mathfrak T)}$ does not by itself exclude a trivial limit, and non-triviality is a separate obligation, discharged conditionally by Corollary~\ref{ct:cor:dimH}. (ii) The family in (ii) is not reflection positive; within lattice gauge theory, compact $U(1)$ at weak coupling is a gapless example \cite{Gut80,FS82}. (iii) What establishing either axiom requires beyond \textup{(UVF)} is identified elsewhere: for $\hyperref[core:T]{(\mathfrak T)}$, information about how the twist acts on the theory (Corollary~\ref{cor:mustuse}); for $\hyperref[core:G]{(\mathfrak G)}$, decorrelation at the physical scale (Theorem~\ref{ct:thm:dyn}).
+\end{remark}

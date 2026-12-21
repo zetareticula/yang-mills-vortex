@@ -1,0 +1,354 @@
+\subsubsection{The gauge sum rule and relative holonomies}\label{sec:sumrule}
+This subsection is unconditional: every statement holds for all $a$, $\beta$, $V$, all conditionings, the twisted, untwisted and interpolated actions, and with the coarea density included. It determines which graft parameters can carry a twist cost. It shows that, outside that class, the root-plane Poincar\'e route to clause~(i) of Definition~\ref{def:UCG} is excluded, and that \textup{(FE1)} and \textup{\hlink{def:IR}{(IR$'$)}} hold trivially.
+
+\paragraph{Setting.} Work in the fibre coordinates of Proposition~\ref{w:prop:fibercoord}: $\Omega_0=SU(N)^{E^\bullet}\times\mathsf F_0^{\mathsf B}$ with $\rho_0=\Haar^{\otimes E^\bullet}\otimes m_0^{\otimes\mathsf B}$, where $m_0\propto J^{-1}d\mathcal H$ carries the coarea density (Lemma~\ref{w:lem:m0}). The graft coordinate is $x_j=(U_l)_{l\in\mathcal L_j}$ with $\mathcal L_j\subset E^\bullet$ (private links, Lemma~\ref{w:lem:private}); $\omega=\omega_{\ne j}$ are the other graft coordinates, and $y$ the remaining coordinates of $\Omega_0$. With $S_\lambda=S^0+\lambda(S^\eta-S^0)$ and $H=S_\lambda\circ\Psi_V$,
+\[
+\rho_x(dy)=Z_x^{-1}e^{-H(x,y)}\rho_0(dy),\qquad e^{-U_{j,\lambda}(x)}=\int e^{-H(x,y)}\rho_0(dy).
+\]
+Moving $m_0$ into the potential, as in Lemma~\ref{lem:force}, replaces $H$ by $H-\log J$ and leaves everything below unchanged, since $J$ depends only on the bond variables. For a curve $x(s)$ put $A(s)=U_{j,\lambda}(x(s))$ and $H_s=\partial_sH(x(s),y)$. Lemma~\ref{lem:force} gives
+\begin{equation}\label{eq:Ahess}
+A''(s)=\E_{\rho_{x(s)}}[H_{ss}]-\Var_{\rho_{x(s)}}(H_s).
+\end{equation}
+
+\begin{definition}[Pinned sites, residual gauge group, graft graph]\label{def:pinned}
+A site is \emph{pinned} if it is a base point of the coarse lattice or an endpoint of a link of $\mathcal L_{\ne j}$. Let $P$ be the set of pinned sites, and let $\mathcal K=\{h:\text{sites}\to SU(N):h|_P=\mathbf 1\}$ act by $(h\cdot U)_{xy}=h_xU_{xy}h_y^{-1}$. Let $\Gamma_j$ be the graph with edge set $\mathcal L_j$, and $\Gamma_j/P$ the graph in which all pinned vertices are identified to one vertex $*$. For each connected component $C$ of $\Gamma_j/P$ fix a spanning tree $T_C$, rooted at $*$ if $*\in C$, and let $c_1,\dots,c_{b(C)}$ be the fundamental cycles of the edges outside $T_C$, based at the root. Here $b(C)$ is the first Betti number of $C$. The \emph{holonomy map} is $\mathcal H_j(x)=(\mathrm{hol}_{c}(x))_{c}$, with values in
+\[
+\mathcal M_j=\prod_{C\ni*}SU(N)^{b(C)}\times\prod_{C\not\ni*}SU(N)^{b(C)}\big/\Ad,
+\]
+where $\Ad$ is simultaneous conjugation of the tuple. For $C\ni*$, $\mathrm{hol}_c$ is a holonomy between pinned frames: a \emph{relative holonomy}.
+\end{definition}
+
+\begin{lemma}[Invariance]\label{lem:Kinv}
+$\mathcal K$ acts on $\Omega_0$ by acting on the links of $E^\bullet$ and fixing every bond variable $k_b$. The action preserves $\rho_0$, the coordinates $\omega$, and $H$ for every $\lambda$, and $\Psi_V(h\cdot\omega_0)=h\cdot\Psi_V(\omega_0)$.
+\end{lemma}
+\begin{proof}
+The path holonomies $g_{b,r}$ run between base points, so $g_{b,r}(h\cdot U)=g_{b,r}(U)$. Hence goodness, $Q=V$ and $k_{b,r}=V_b^{-1}g_{b,r}$ are invariant. The designated link $u_{b,r}=P_{b,r}^{-1}V_bk_{b,r}R_{b,r}^{-1}$ transforms as a link, because $P_{b,r}$ and $R_{b,r}$ do; this gives the equivariance of $\Psi_V$. $\Haar$ is bi-invariant, and $m_0$ is untouched. The links of $\mathcal L_{\ne j}$ have both endpoints in $P$. Finally, $\Re\Tr(\eta_qhWh^{-1})=\Re\Tr(\eta_qW)$ for central $\eta_q$, so $S^0$, $S^\eta$ and $S_\lambda$ are invariant.
+\end{proof}
+
+\begin{lemma}[Orbits are parametrised by the cycle space]\label{lem:orbits}
+$\mathcal H_j$ is constant on $\mathcal K$-orbits in $SU(N)^{\mathcal L_j}$ and induces a bijection from the orbit space onto $\mathcal M_j$. In particular $\mathcal K$ is transitive on $SU(N)^{\mathcal L_j}$ if and only if $\Gamma_j/P$ is a forest. For a component $C\not\ni*$, the stabiliser of the trivialised tree acts on $\mathcal H_j$ by simultaneous conjugation; for $C\ni*$ it acts trivially.
+\end{lemma}
+\begin{proof}
+Process the edges of $T_C$ from the root outward. Each tree edge has a child endpoint $w\notin P$, and $h_w$ may be chosen to set that edge to $\mathbf 1$ without changing edges already processed. So every orbit meets the set where all tree edges equal $\mathbf 1$; there the value on a non-tree edge is the holonomy of its fundamental cycle. The elements of $\mathcal K$ that preserve this set are constant on each component, since the tree is connected. The constant is $\mathbf 1$ on components containing $*$, because $h|_P=\mathbf 1$, and arbitrary on the others, where it conjugates the tuple. Conversely, a holonomy based at a pinned site is $\mathcal K$-invariant, and one based at an unpinned site is conjugated.
+\end{proof}
+
+For $\xi\in\operatorname{Lie}\mathcal K$ let $\hat Y_\xi=\frac d{dt}\big|_0(e^{t\xi}\cdot)$ on $\Omega_0$, and split it as $\hat Y_\xi=Y^x_\xi+Z_\xi$, with $Y^x_\xi$ acting on $x_j$ and $Z_\xi$ on $y$. Then $Z_\xi=\sum_{s}\sum_{l\in y,\,l\ni s}\partial_{l,\pm\xi_l}$, with $\xi_l=\xi_s$ or $\Ad_{U_l}\xi_s$ according to the orientation of $l$. Each term is a left- or right-invariant field on its $SU(N)$ factor, hence divergence-free for $\Haar$. Moreover $|Z_\xi f|\le|Z_\xi|\,|\nabla_yf|$, where $|Z_\xi|^2=\sum_sm_s\|\xi_s\|^2$ and $m_s\le2d$ is the number of $y$-links at $s$. A curve $x(s)=e^{s\xi}\cdot x$ is an \emph{orbit curve}.
+
+\begin{theorem}[Gauge sum rule for the root-plane Poincar\'e estimate]\label{thm:sumrule}
+For every $a,V,j,\omega,\lambda$, every $x$ and every orbit curve:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $U_{j,\lambda}=\widetilde U_{j,\lambda}\circ\mathcal H_j$ for a function $\widetilde U_{j,\lambda}$ on $\mathcal M_j$. Hence $A$ is constant along orbit curves, and
+\begin{equation}\label{eq:sumrule}
+\E_{\rho_x}[H_{ss}]=\Var_{\rho_x}(H_s).
+\end{equation}
+\item \emph{Ward identity.} $H_s=-Z_\xi H$, $\E_{\rho_x}H_s=0$, and $\Var_{\rho_x}(H_s)=-\E_{\rho_x}[Z_\xi H_s]$.
+\item \emph{Root-plane Poincar\'e estimate.} Whenever $\E_{\rho_x}H_{ss}>0$,
+\begin{equation}\label{eq:RPI}
+\Var_{\rho_x}(H_s)\le\frac{|Z_\xi|^2}{\E_{\rho_x}[H_{ss}]}\,\E_{\rho_x}|\nabla_yH_s|^2 .
+\end{equation}
+\item \emph{No coercivity along orbits.} For every $C\ge0$ with $\Var_{\rho_x}(H_s)\le C\,\E_{\rho_x}|\nabla_yH_s|^2$,
+\[
+\E_{\rho_x}[H_{ss}]-C\,\E_{\rho_x}|\nabla_yH_s|^2\le0 .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By Lemma~\ref{lem:Kinv} and the substitution $y\mapsto h\cdot y$, which preserves $\rho_0$,
+\[
+e^{-U_{j,\lambda}(h\cdot x)}=\int e^{-H(h\cdot x,h\cdot y)}d\rho_0(y)=e^{-U_{j,\lambda}(x)} .
+\]
+So $U_{j,\lambda}$ is $\mathcal K$-invariant and factors through $\mathcal H_j$ by Lemma~\ref{lem:orbits}. Then $A''\equiv0$, and \eqref{eq:Ahess} gives \eqref{eq:sumrule}.
+(b) Invariance gives $\hat Y_\xi H=0$, i.e.\ $H_s=Y^x_\xi H=-Z_\xi H$. Since $Z_\xi$ is divergence-free for $\rho_0$, $\E_{\rho_x}[Z_\xi g]=\E_{\rho_x}[g\,Z_\xi H]$. Take $g=1$ for the mean, and $g=H_s$ for $\E[H_s^2]=-\E[H_s\,Z_\xi H]=-\E[Z_\xi H_s]$.
+(c) By (b) and Cauchy--Schwarz, $\Var(H_s)^2\le|Z_\xi|^2\E|\nabla_yH_s|^2$. Divide by $\Var(H_s)=\E H_{ss}$.
+(d) $\E H_{ss}-C\E|\nabla_yH_s|^2\le\E H_{ss}-\Var(H_s)=0$.
+\end{proof}
+\noindent Theorem~\ref{thm:sumrule} is a statement about the second variation along the orbit curve $s\mapsto e^{s\xi}\cdot x$, not about a null direction of a coordinate Hessian. In coordinates, $0=A''(s)=\dot x^{\mathsf T}D^2U_{j,\lambda}\,\dot x+\nabla U_{j,\lambda}\cdot\ddot x$, and the acceleration term vanishes only where $\nabla U_{j,\lambda}=0$. Equivalently, the Hessian of $\widetilde U_{j,\lambda}$ on the quotient $\mathcal M_j$ carries all the curvature. The tangent space of the orbit through $x$ is the image of the differential $d\alpha_x:\operatorname{Lie}\mathcal K\to T_xSU(N)^{\mathcal L_j}$ of the action $\alpha_x(h)=h\cdot x$. In the forest case $d\alpha_x$ is onto at every $x$: by the construction in the proof of Lemma~\ref{lem:orbits}, read infinitesimally, the generator $\xi_w$ at the child vertex of each tree edge prescribes that edge's variation. So every direction in $SU(N)^{\mathcal L_j}$ is an orbit direction, and \eqref{eq:sumrule} holds for every curve $s\mapsto e^{s\xi}\cdot x$, which by surjectivity covers all initial velocities.
+
+\begin{corollary}[Size of the constant]\label{cor:RPIsize}
+For $l\in\mathcal L_j$ with an endpoint $s\notin P$ and $\xi_s=X$,
+\[
+\E_{\rho_x}[H_{ss}]\ge\frac{2(d-1)\beta}N\|X\|^2\Big(1-\max_{p\ni l}\E_{\rho_x}\sqrt{2N\sigma(U_p)}\Big)
+\]
+when the twist avoids the plaquettes at $l$. Hence \eqref{eq:RPI} holds with $C_{\rm root}\le Nm_s/\big(2(d-1)\beta(1-\epsilon)\big)$ whenever $\E_{\rho_x}\sqrt{2N\sigma(U_p)}\le\epsilon<1$ at $l$. The constant tends to $0$ as $\beta\to\infty$.
+\end{corollary}
+\begin{proof}
+Differentiating Proposition~\ref{prop:graftforce}(i) once more gives\[\partial^2_{l,X}S=-\frac\beta N\sum_{p\ni l}\pm\Re\Tr(X^2W_{p,l}).\]Also $-\Re\Tr(X^2W)\ge\|X\|^2(1-\|W-\mathbf 1\|_{\mathrm{HS}})$ and $\|W-\mathbf 1\|^2_{\mathrm{HS}}=2N\sigma(W)$. Insert this in Theorem~\ref{thm:sumrule}(c).
+\end{proof}
+
+\begin{theorem}[Graft parameters that can carry a twist cost]\label{thm:relhol}
+For every $a,\beta,V,\omega$ and $\lambda\in[0,1]$, let $\mathcal C$ be the $\sigma$-field of $V$ and $\omega$, and $\nu_\lambda$ the interpolated fibre law.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Disintegration.} For $h\in\mathcal M_j$ let $\pi_h$ be the unique $\mathcal K$-invariant probability measure on the orbit $\mathcal H_j^{-1}(h)$. Then
+\[
+\nu_\lambda(x_j\in\cdot\mid\mathcal C)=\int_{\mathcal M_j}\pi_h(\cdot)\,\nu^{\mathcal H}_\lambda(dh\mid\mathcal C),
+\]
+with $\nu^{\mathcal H}_\lambda$ the conditional law of $\mathcal H_j(x_j)$. The kernel $\pi_h$ does not depend on $a,\beta,V,\omega,\lambda$ or the twist.
+\item \emph{Twist response.} For bounded $\phi$ on $SU(N)^{\mathcal L_j}$, with $\bar\phi(h)=\int\phi\,d\pi_h$,
+\[
+\E_{\nu_1}[\phi(x_j)\mid\mathcal C]-\E_{\nu_0}[\phi(x_j)\mid\mathcal C]=\int\bar\phi\;d\big(\nu^{\mathcal H}_1-\nu^{\mathcal H}_0\big)(\cdot\mid\mathcal C).
+\]
+All dependence of the graft sector on the twist is carried by $\psi_j=d\nu^{\mathcal H}_1/d\nu^{\mathcal H}_0$, the twist likelihood ratio of the relative holonomies.
+\item \emph{Finite energy without a force bound.} For every event $G_j$, $\nu_\lambda(G_j\mid\mathcal C)\ge\inf_h\pi_h(G_j)$. In particular, if $\inf_h\pi_h(G_j)\ge v_0$, the conclusion of Lemma~\ref{lem:FE} and Theorem~\ref{thm:LF} holds with $p_*=v_0$, without \textup{(LF)} or the Jacobian bound.
+\item \emph{Connected response along orbits.} For every orbit direction $\xi$, every $t$, and with $F^\xi_{t}=Y^x_\xi(S_{t,a}-\log J_a)$,
+\[
+\Cov_{\rho_{t,a}}(D_a,F^\xi_t)=\E_{\rho_{t,a}}[Y^x_\xi D_a],
+\]
+which is $0$ when the twist plaquettes avoid $\mathcal L_j$.
+\item \emph{Root-plane directions.} Let $C$ be a component of $\Gamma_j/P$ and $w=(\mathrm{hol}_c)_{c\subset C}$. If $*\notin C$, the root-plane variation $w\mapsto e^{sX}we^{-sX}$ is an orbit direction, and $\frac{d^2}{ds^2}U_{j,\lambda}=0$ along it. If $*\in C$, this variation is transverse to the orbits, and its second variation is $\frac{d^2}{ds^2}\widetilde U_{j,\lambda}(e^{sX}we^{-sX})$, about which $\mathcal K$ imposes no constraint.
+\item \emph{Forest case.} If $\Gamma_j/P$ is a forest, then $\mathcal M_j$ is a point and $\nu_\lambda(x_j\in\cdot\mid\mathcal C)=\Haar^{\otimes n_j}$ for every $\lambda$. Moreover: $U_{j,\lambda}$ is constant; \eqref{eq:sumrule} holds in every direction; \textup{(FE1)} holds with $p_*=\Haar^{\otimes n_j}(G_j)$; \textup{\hlink{def:IR}{(IR$'$)}} holds with constant $0$ when the twist avoids $\mathcal L_j$; and no function of $x_j$ has a twist-dependent conditional law.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By Lemma~\ref{lem:Kinv}, for bounded $\mathcal C$-measurable $G$ and $h\in\mathcal K$, $\E[\phi(h\cdot x_j)G]=\E[\phi(x_j)G]$. Averaging over the normalized Haar measure of the compact group $\mathcal K$ gives $\E[\phi(x_j)G]=\E[\bar\phi(\mathcal H_j(x_j))G]$. On each orbit, a compact homogeneous space, the average is integration against the unique invariant probability $\pi_h$ (Lemma~\ref{lem:orbits}). (ii) follows from (i). (iii) $\nu_\lambda(G_j\mid\mathcal C)=\int\pi_h(G_j)\,d\nu^{\mathcal H}_\lambda$. (iv) Theorem~\ref{thm:sumrule}(a) gives $Y^x_\xi U_t\equiv0$ for all $t$. Differentiating in $t$, as in the relative-force identity after Corollary~\ref{cor:barefe}, gives $0=\E_t[Y^x_\xi D_a]-\Cov_t(D_a,F^\xi_t)$. (v) For $*\notin C$, the element of $\mathcal K$ equal to $e^{sX}$ at every vertex of $C$ and $\mathbf 1$ elsewhere (admissible, since $C$ contains no pinned vertex) conjugates every holonomy in $C$, hence $w$; so the curve is an orbit curve and Theorem~\ref{thm:sumrule}(a) applies. For $*\in C$, Lemma~\ref{lem:orbits} shows that $\mathcal K$ fixes $w$. (vi) Lemma~\ref{lem:orbits} and (i)--(iv).
+\end{proof}
+
+\begin{corollary}[The graft problem reduces to one quantity]\label{cor:RHC}
+Clause~(i) of Definition~\ref{def:UCG} can be obtained from a root-plane second variation of the graft potential only through the reduced potential $\widetilde U_{j,\lambda}$ on the relative holonomies, i.e.\ the components $C\ni*$. Precisely, consider:
+\begin{description}[itemsep=1pt,leftmargin=1.2em]
+\item[\textup{(RHC)}] \emph{Relative-holonomy coercivity, with irreducibility margin.} The graft event satisfies $G_j\subseteq\{\lambda_{\mathrm{red}}(V,\omega)\ge\lambda_{\mathrm{red},0}\}$ for some $\lambda_{\mathrm{red},0}>0$ (Definition~\ref{def:stab}). There are $s_0,\lambda_0>0$, depending on $\lambda_{\mathrm{red},0}$ but independent of $a,V,j,\omega,\lambda$, such that on $G_j$, for the relative holonomy $w$ of a component $C\ni*$, every unit root-plane direction $X$ at $w$, and $0\le s\le s_0$,
+\[
+\tfrac{d}{ds}\widetilde U_{j,\lambda}(e^{sX}we^{-sX})\big|_{s=0}=0,\qquad \tfrac{d^2}{ds^2}\widetilde U_{j,\lambda}(e^{sX}we^{-sX})\ge\lambda_0 .
+\]
+\end{description}
+Without the margin the statement is false. If every $V_b$ and every conditioned $U_l$ lie in one maximal torus $T$, then $\mathcal Z(V,\omega)\supseteq T\ne\Z_N$ and $\lambda_{\mathrm{red}}=0$. For $X\in\mathfrak t$ with $[X,w]\ne0$, the curve $s\mapsto e^{sX}we^{-sX}$ leaves $\widetilde U_{j,\lambda}$ constant (Theorem~\ref{thm:stab}(iii)), so the second variation is $0$. By Theorem~\ref{thm:stab}(iv), at fixed $a$ it is also small near the reducible locus. The first-derivative condition is part of the hypothesis. It is not implied by saturation or irreducibility.
+\textup{(RHC)} gives the increment $\widetilde U_{j,\lambda}(e^{s_0X}we^{-s_0X})-\widetilde U_{j,\lambda}(w)\ge\delta:=\lambda_0s_0^2/2$ of the reduced potential, for every unit root-plane direction $X$. Clause~(i) of Proposition~\ref{prop:bridge} is the pointwise form $\phi_j\ge\delta\mathbf 1_{G_j}$ of this cost, for the share $\phi_j$ of the action increment carried by graft $j$. The passage from the effective increment to the pointwise form is part of that input and is not supplied by \textup{(RHC)}. \textup{(RHC)} is directional: a lower bound on the trace $\Tr_{\mathfrak p_\alpha}D^2\widetilde U_{j,\lambda}$ does not imply it. For example, $\frac12(Mx_1^2+(\lambda_0-M)x_2^2)$ has trace $\lambda_0$ for every $M$, but negative curvature along $x_2$ once $M>\lambda_0$. Every root-plane coercivity of $U_{j,\lambda}$ is an instance of \textup{(RHC)}. Components without $*$ contribute $0$ (Theorem~\ref{thm:relhol}(v)), and forest grafts contribute nothing at all (Theorem~\ref{thm:relhol}(vi)). For an event $G_j$ that is a union of orbits, clause~(ii) reduces by Theorem~\ref{thm:relhol}(i) to the lower bound $\nu^{\mathcal H}_\lambda(\mathcal H_j(G_j)\mid\mathcal C)\ge p_*$ on the relative holonomies; for an event determined within orbits, it is supplied by Theorem~\ref{thm:relhol}(iii).
+\end{corollary}
+\begin{proof}
+$U_{j,\lambda}=\widetilde U_{j,\lambda}\circ\mathcal H_j$ by Theorem~\ref{thm:sumrule}(a). Taylor's formula with integral remainder gives $A(s_0)-A(0)=\int_0^{s_0}(s_0-s)A''(s)\,ds\ge\lambda_0s_0^2/2$. The remaining statements are Theorem~\ref{thm:relhol}(iii), (v) and (vi).
+\end{proof}
+
+\begin{remark}[The transverse tensor]\label{rem:tensorgauge}
+For a graft family placed in a common root gauge with root $r$, the common rotation $X$ in $\sum_i\|\ad_{f_i}X\|^2$ (Theorem~\ref{thm:graft}, Corollary~\ref{cor:transverse}) is the gauge transformation $h_r=e^{X}$. If $r\notin P$, the bare coercivity $\lambda_*$ is cancelled exactly by the fluctuation term of \eqref{eq:Ahess}, by \eqref{eq:sumrule}. The effective tensor is carried by rotations relative to pinned frames, which are the variations of \textup{(RHC)}. Across the twisted slab these are the frames on either side, between which the twist imposes the mismatch. The splitting criterion (Proposition~\ref{prop:splitting}) and the Dirichlet domains of the centre (Lemma~\ref{lem:dirichlet}) apply to the relative holonomies $w$ unchanged.
+\end{remark}
+
+\paragraph{The full residual group.} The group $\mathcal K$ of Definition~\ref{def:pinned} is the part of the gauge group that fixes the pinned sites pointwise. The conditional measure has in general a larger symmetry group. Conditioning on a link value ties the frames at its two endpoints together but does not fix them, and the coarse field fixes the frames at the base points only up to its own stabiliser.
+\begin{definition}[Stabiliser of the conditioning data]\label{def:stab}
+For a coarse field $V$ and conditioned graft values $\omega=(U_l)_{l\in\mathcal L_{\ne j}}$, let $\mathcal S(V,\omega)$ be the set of gauge transformations $h$ such that $h_xU_lh_y^{-1}=U_l$ for every conditioned link $l=(x,y)$, and $h_bV_bh_{b'}^{-1}=V_b$ for every coarse bond $(b,b')$. Let $\mathcal Z(V,\omega)\subseteq SU(N)$ be the set of constant elements of $\mathcal S(V,\omega)$. This is the centraliser of the family $\mathfrak F(V,\omega)=\{V_b\}\cup\{U_l:l\in\mathcal L_{\ne j}\}$. Put
+\[
+\lambda_{\mathrm{red}}(V,\omega)=\min_{P\ne0,\mathbf 1}\ \sum_{W\in\mathfrak F(V,\omega)}\|[P,W]\|_{\mathrm{HS}}^2 ,
+\]
+the minimum taken over orthogonal projections.
+\end{definition}
+
+\begin{theorem}[Invariance under the stabiliser, and the reducibility obstruction]\label{thm:stab}
+For every $a,\beta,\lambda,V,\omega$, in the version of the conditional law given by Proposition~\ref{w:prop:fibercoord}:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\mathcal K\subseteq\mathcal S(V,\omega)$. The fibre measure and $U_{j,\lambda}$ are $\mathcal S(V,\omega)$-invariant, and Theorem~\ref{thm:sumrule} holds along every $\mathcal S(V,\omega)$-orbit curve.
+\item $\mathcal Z(V,\omega)\ne\Z_N$ if and only if $\lambda_{\mathrm{red}}(V,\omega)=0$, i.e.\ if and only if the family $\mathfrak F(V,\omega)$ is reducible, with an invariant orthogonal splitting $\C^N=E\oplus E^\perp$.
+\item If $\mathcal Z(V,\omega)\ne\Z_N$, then for every relative holonomy $w$ and every $X\in\operatorname{Lie}\mathcal Z(V,\omega)$ the root-plane variation $s\mapsto e^{sX}we^{-sX}$ leaves $\widetilde U_{j,\lambda}$ constant. So \textup{(RHC)} fails at $(V,\omega)$ in every direction $[X,w]\ne0$.
+\item At fixed $a$, the effective second variation along these curves depends continuously on $(V,\omega)$. Hence the constant $\lambda_0$ of \textup{(RHC)} can be positive only if the graft events keep $(V,\omega)$ away from the reducible locus, i.e.\ only if $\inf_{G_j}\lambda_{\mathrm{red}}>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\mathcal K\subseteq\mathcal S$, because elements of $\mathcal K$ are trivial on base points and on the endpoints of conditioned links. Let $h\in\mathcal S(V,\omega)$. Gauge invariance of $S_\lambda$ (central twist), bi-invariance of Haar measure and invariance of goodness hold as in Lemma~\ref{lem:Kinv}. Moreover $g_{b,r}(h\cdot U)=h_bg_{b,r}h_{b'}^{-1}$, so $A_b\mapsto h_bA_bh_{b'}^{-1}$, and the determinant-normalised polar map is equivariant under left and right multiplication by $SU(N)$. Hence $Q(h\cdot U)=(h_bV_bh_{b'}^{-1})=V$. In the coordinates of Proposition~\ref{w:prop:fibercoord}, $k_{b,r}=V_b^{-1}g_{b,r}\mapsto V_b^{-1}h_bg_{b,r}h_{b'}^{-1}=h_{b'}k_{b,r}h_{b'}^{-1}$, using $h_bV_b=V_bh_{b'}$. Simultaneous conjugation preserves $m_0$, because $\Haar^{19}$, goodness and $\Pi$ are conjugation-equivariant. The conditioned values $\omega$ are preserved by definition. So $h$ preserves the fibre density, and the proofs of Theorems~\ref{thm:sumrule} and~\ref{thm:relhol}(i) apply verbatim with $\mathcal S$ in place of $\mathcal K$.
+(ii) Schur's lemma. A unitary family has a non-scalar unitary in its commutant if and only if it leaves a proper subspace $E$ invariant, and then $E^\perp$ is invariant too. If $C$ is such a commutant element, the spectral projection $P$ of one eigenvalue lies in the commutant, and $e^{i\theta P}$, normalised to determinant one, is a non-central element of $\mathcal Z$. Conversely, a non-central element of $\mathcal Z$ is non-scalar. Finally $\lambda_{\mathrm{red}}=0$ if and only if some proper $P$ commutes with every $W$; the minimum is attained because the proper projections form finitely many compact Grassmannians.
+(iii) The constant gauge transformation $g=e^{sX}$ lies in $\mathcal S(V,\omega)$ and acts on relative holonomies by $w\mapsto gwg^{-1}$. Apply (i).
+(iv) At fixed $a$ the fibre density is continuous in $(V,\omega,x)$ and bounded above and below on a compact space. So $\E[H_{ss}]$ and $\Var(H_s)$ in \eqref{eq:Ahess} are continuous, by dominated convergence. They agree on the reducible locus by (iii), and $\lambda_{\mathrm{red}}$ is continuous.
+\end{proof}
+
+\begin{lemma}[Infinitesimal freeness of conjugation on relative holonomies]\label{lem:infree}
+For $w=(w_1,\dots,w_m)\in SU(N)^m$ let $\mathcal D_w:\mathfrak{su}(N)\to\mathfrak{su}(N)^m$, $X\mapsto([X,w_k]w_k^{-1})_k$, be the derivative of simultaneous conjugation, and $\sigma(w)=\min_{|X|=1}\|\mathcal D_wX\|^2$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0pt]
+\item $\sigma(w)=0$ if and only if the family $\{w_k\}$ is reducible, i.e.\ $\lambda_{\mathrm{red}}(\{w_k\})=0$ in the notation of Definition~\ref{def:stab}.
+\item For every $\theta>0$ there is $c(\theta)>0$, depending only on $N$ and $m$, with $\sigma(w)\ge c(\theta)$ whenever $\lambda_{\mathrm{red}}(\{w_k\})\ge\theta$.
+\item Irreducibility of the conditioning data, $\mathcal Z(V,\omega)=\Z_N$, does not imply $\sigma(w)>0$. If $\sigma(w)=0$ and $X\in\ker\mathcal D_w$, the curve $s\mapsto e^{sX}we^{-sX}$ is constant, so $\kappa_X(w)=0$ for every potential.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\mathcal D_wX=0$ means that $X$ commutes with every $w_k$. A nonzero traceless anti-Hermitian $X$ in the commutant has a spectral projection $P\ne0,\mathbf 1$ that commutes with every $w_k$, so the family is reducible. Conversely, if $P$ is a proper invariant projection, $X=i(P-\frac{\Tr P}N\mathbf 1)$ is nonzero and commutes with every $w_k$. (ii) $\sigma$ and $\lambda_{\mathrm{red}}$ are continuous on the compact set $\{\lambda_{\mathrm{red}}\ge\theta\}\subset SU(N)^m$, and $\sigma>0$ there by (i). (iii) Take $w_k=\mathbf 1$ for all $k$: then $\mathcal D_w=0$, whatever $(V,\omega)$ is. The second claim is immediate.
+\end{proof}
+\begin{remark}[Two margins, and freeness is not coercivity]\label{rem:infree}
+\textup{(i)} \textup{(RHC)} involves two distinct reducible loci: that of the conditioning family $\mathfrak F(V,\omega)$, which controls the invariance of the law (Theorem~\ref{thm:stab}), and that of the relative holonomies $w$ themselves, which controls whether the conjugation curves move at all (Lemma~\ref{lem:infree}). A uniform pointwise bound needs the graft event to keep both away from their reducible loci. The irreducibility margin of Corollary~\ref{cor:RHC} is the first. The second is implicit in the phrase ``root-plane direction at $w$'' and is made quantitative by $c(\theta)$.
+
+\textup{(ii)} Infinitesimal freeness says that the orbit map is an immersion at $w$. It says nothing about the potential. If the conditional law of $w$ is conjugation invariant, then $\widetilde U$ is constant on orbits and $\kappa_X\equiv0$, at free and non-free points alike (Theorem~G(iii)). Quantitative coercivity is a property of $\widetilde U$ along free orbits, and it is \textup{(RHC)} or one of its mean forms (Remark~\ref{rem:Gmatrix}).
+\end{remark}
+\begin{lemma}[Margin necessary, not sufficient: the adjoint model]\label{lem:adjmodel}
+For $N=2$ let $R(w)\in SO(3)$ be the adjoint image of $w$, let $\mathfrak F=\{A_i=i\,a_i\cdot\sigma,\ B_i=i\,b_i\cdot\sigma\}$ with unit vectors $a_i,b_i$, and let $\widetilde U(w)=-\beta\sum_ia_i\cdot R(w)b_i=-\beta\Tr\big(R(w)\mathsf N\big)$ with $\mathsf N=\sum_ib_ia_i^{\mathsf T}$. This potential is jointly invariant under conjugation. Let $\mu\propto e^{-\widetilde U}d\Haar$ and $\mathcal C_{kl}=\Cov_\mu(\partial_{X_k}\widetilde U,\partial_{X_l}\widetilde U)$ over the conjugation directions. Then $\lambda_{\min}(\mathcal C)=0$ if and only if $\mathsf N$ commutes with a nonzero element of $\mathfrak{so}(3)$. In particular $\lambda_{\mathrm{red}}(\mathfrak F)=0$ implies $\lambda_{\min}(\mathcal C)=0$. The converse fails: for $a_i=b_i=e_i$, $i=1,2,3$, the family is irreducible with $\lambda_{\mathrm{red}}=8$, while $\mathsf N=I$ and $\mathcal C=0$.
+\end{lemma}
+\begin{proof}
+Conjugation by $e^{sX}$ acts on $R$ by $R\mapsto e^{s\Omega_X}Re^{-s\Omega_X}$, so $\partial_X\widetilde U=-\beta\Tr(R[\mathsf N,\Omega_X])$. $\mathcal C$ is singular in direction $X$ if and only if this function is $\mu$-a.s.\ constant. Since $\mu$ has full support and $SO(3)$ spans $M_3(\R)$, that happens if and only if $[\mathsf N,\Omega_X]=0$. If all $a_i,b_i$ are parallel to one axis $u$, then $\mathsf N\propto uu^{\mathsf T}$ commutes with $\Omega_u$. For $a_i=b_i=e_i$, a projection $P_n=\frac12(1+n\cdot\sigma)$ has $\sum_W\|[P_n,W]\|^2_{\mathrm{HS}}=2\sum_W|n\times w|^2=8$ for every unit $n$.
+\end{proof}
+
+\begin{remark}[Numerical test of the margin near the reducible locus]\label{rem:rhcnum}
+In the model of Lemma~\ref{lem:adjmodel}, take three pairs $a_i=\cos t\,u+\sin t\,p_i$ and $b_i=\cos t\,u+\sin t\,q_i$, normalized, with fixed generic $p_i,q_i\perp u$. These reach the reducible locus as $t\to0$. Importance-sampled Haar integration with $2\times10^6$ points (effective sample size at least $4\times10^4$, script \texttt{anc/rhc.py}) gives:
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $\lambda_{\mathrm{red}}$ & $\lambda_{\min}(\mathcal C)/\beta^2$, $\beta=\frac12$ & $\beta=2$ & $\beta=8$\\\midrule
+$1$ & $4.78$ & $2.42\times10^{-1}$ & $1.06\times10^{-1}$ & $8.39\times10^{-3}$\\
+$1/4$ & $0.519$ & $5.22\times10^{-2}$ & $2.50\times10^{-2}$ & $6.90\times10^{-3}$\\
+$1/16$ & $3.33\times10^{-2}$ & $3.47\times10^{-3}$ & $1.66\times10^{-3}$ & $4.78\times10^{-4}$\\
+$1/64$ & $2.09\times10^{-3}$ & $2.18\times10^{-4}$ & $1.04\times10^{-4}$ & $3.00\times10^{-5}$\\\bottomrule
+\end{tabular}
+\end{center}
+Near the locus $\lambda_{\min}(\mathcal C)=c(\beta)\lambda_{\mathrm{red}}(1+o(1))$, with fitted exponent $0.998$ at each $\beta$, and $c(\beta)\approx0.026$, $0.20$, $0.92$ at $\beta=\frac12$, $2$, $8$. So in this model the margin controls the covariance linearly, as Theorem~\ref{thm:stab}(iv) requires. Away from the locus the relation is not monotone (compare $t=1$ and $t=1/4$ at $\beta=8$). By Lemma~\ref{lem:adjmodel}, a margin on the conditioning family alone cannot give a lower bound on $\lambda_{\min}(\mathcal C)$. Any proof of \textup{(RHC)} must use an effective non-degeneracy of $\widetilde U_{j,\lambda}$ itself, such as triviality of the commutant of its coupling tensors, in addition to $\lambda_{\mathrm{red}}\ge\lambda_{\mathrm{red},0}$.
+\end{remark}
+\begin{remark}[Center symmetry of relative holonomies]\label{rem:centerrel}
+On the torus, let $\Sigma$ be a closed hyperplane of the dual lattice, i.e.\ the set of links crossing a fixed time slice, and suppose that no conditioned link and no path of the coarse map crosses $\Sigma$. Then multiplying every link crossing $\Sigma$ by $z\in\Z_N$ preserves the untwisted and twisted actions, since every plaquette contains either no crossing link or two with opposite orientations. It also preserves Haar measure and the conditioning data. A relative holonomy $w$ whose path crosses $\Sigma$ an odd number of times is thereby mapped to $zw$, so $\widetilde U_{j,\lambda}(zw)=\widetilde U_{j,\lambda}(w)$ and $\E[w]=0$ in the fundamental representation. The coercivity in \textup{(RHC)} is unaffected, since $e^{sX}(zw)e^{-sX}=z\,e^{sX}we^{-sX}$. It is detected by $N$-ality-zero data, such as the adjoint matrix $\Ad_w$, and not by $\E[w]$.
+\end{remark}
+\begin{remark}[Scope of Definition~\ref{def:pinned}]\label{rem:pinscope}
+Every statement proved for $\mathcal K$ in this subsection remains true, since $\mathcal K\subseteq\mathcal S$. However, declaring the endpoints of conditioned links to be pinned is conservative. A conditioned link, or more generally a conditioned forest, leaves a free rotation of the frames it joins. A frame is genuinely fixed only by conditioning data that contain cycles with an irreducible family of holonomies. Accordingly, the relative holonomies that can carry a cost are the $\mathcal S(V,\omega)$-invariants, not merely the $\mathcal K$-invariants. In particular, the graft event $G_j$ in \textup{(RHC)} must contain the irreducibility margin $\lambda_{\mathrm{red}}(V,\omega)\ge\lambda_{\mathrm{red},0}>0$, and $\lambda_0$ depends on $\lambda_{\mathrm{red},0}$. This is the coarse-field counterpart of the splitting margin $\lambda_{\mathrm{sp}}$ of Proposition~\ref{prop:splitting}: both measure the distance of a family from an invariant orthogonal splitting.
+\end{remark}
+
+\begin{proposition}[Pr\'ekopa transfer, coarea included]\label{prop:prekopa}
+In the gauge-fixed fine coordinates of \S\ref{sec:fine}, let $K$ be convex, and let $\widetilde H=H-\log J$ be $C^2$ on $[0,s_0]\times K$ with $s$ a transverse parameter, as in \textup{(RHC)}. Suppose
+\[
+\textup{(JC)}\qquad(s,y)\mapsto\widetilde H(s,y)-\tfrac{\lambda_0}2s^2\ \text{ is convex on }[0,s_0]\times K .
+\]
+Then $A_K(s)=-\log\int_Ke^{-\widetilde H(s,y)}dy$ satisfies $A_K''\ge\lambda_0$. If moreover $\nabla_y^2\widetilde H>0$ on $K$, then
+\[
+A_K''(s)\ge\E_{\rho^K_s}\big[\widetilde H_{ss}-\langle\nabla_y\widetilde H_s,(\nabla^2_y\widetilde H)^{-1}\nabla_y\widetilde H_s\rangle\big],
+\]
+and \eqref{eq:RPI} holds on $K$ for every function, with $C=\kappa_{\mathrm{eff}}^{-1}$ and $\kappa_{\mathrm{eff}}=\kappa-\sup_K\|\nabla_y^2\log J\|$ under \textup{(H-fine)}.
+\end{proposition}
+\begin{proof}
+$e^{-(\widetilde H-\lambda_0s^2/2)}\mathbf 1_K$ is log-concave, so by Pr\'ekopa's theorem its $y$-marginal $e^{-A_K+\lambda_0s^2/2}$ is log-concave. For the second claim, apply \eqref{eq:Ahess} to the measure restricted to $K$ (the set $K$ does not depend on $s$), and use the Brascamp--Lieb inequality $\Var(f)\le\E\langle\nabla f,(\nabla^2\widetilde H)^{-1}\nabla f\rangle$ with $f=\widetilde H_s$. The last claim is the same inequality with $\nabla^2_y\widetilde H\ge\kappa_{\mathrm{eff}}$. The supremum $\sup\|\nabla^2\log J\|$ is finite and depends only on $N$ and the stencil, because $J$ is smooth on a neighbourhood of the compact all-good set, where $G_j\ge\frac1{19}$ (Lemma~\ref{lem:Josc}).
+\end{proof}
+\noindent \textup{(JC)} fails in orbit directions, since $\widetilde H$ is constant along them. This is consistent with Theorem~\ref{thm:sumrule}, and it is why \textup{(H-fine)} is posed in gauge-fixed coordinates. In the double-well measure $e^{-n(1-\cos2\theta)}d\theta$ on $S^1$, the full Poincar\'e constant grows like $e^{cn}$ while the Gram bounds are constant. Gram bounds therefore do not imply a uniform full Poincar\'e inequality. In orbit directions, however, the restricted estimate \eqref{eq:RPI} for the force holds by Theorem~\ref{thm:sumrule}(c).
+
+\paragraph{Mixed derivatives in the fibre chart.} For the restricted Poincar\'e route to (RHC), take $x=(x_1,x_2)$ orthonormal coordinates of a real root plane at the graft, $F_r=\partial_{x_r}H$, and $M_{ir}=\partial_{y_i}\partial_{x_r}H$ for the fibre coordinates $y_i$. Let $\mu_*$ be the largest number of occurrences of one coordinate of $E^\bullet$ in the word $(\Psi_V\omega)_p$ of a plaquette. It is finite and depends only on the stencil, since a designated link expands as $u_{b,r}=P_{b,r}^{-1}V_bk_{b,r}R_{b,r}^{-1}$ along one path.
+\begin{lemma}[Mixed-derivative matrix in the coordinates of Proposition~\ref{w:prop:fibercoord}]\label{lem:mixfibre}
+Let $x$ and $y_i$ be coordinates of links in $E^\bullet$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{No coarea or fibre-volume term.} The coarea density lies in the reference measure $m_0$ of the bond coordinates $k_b$, and $J=J(k)$ (Lemma~\ref{w:lem:m0}). Hence $\partial_{y_i}\partial_{x}\log J=0$, and $\rho_0$ is a product measure that does not depend on $x$.
+\item \emph{Locality.} $M_{ir}=\sum_p\partial_{y_i}\partial_{x_r}\Phi^V_{p,\lambda}$, where the sum runs over the plaquettes with $x,y_i\in\mathrm{supp}(p)$. There are at most $192$ such plaquettes, and at most $192\cdot4(L+4)$ coordinates $y_i$ have $M_{ir}\ne0$ \eqref{w:eq:rangefiber}.
+\item \emph{Size.} For unit generators $|\partial_{y_i,Y}\partial_{x,X}\Phi^V_{p,\lambda}|\le\frac\beta N\mu_*^2$. Summing over an orthonormal basis of $\mathfrak{su}(N)$ at each link,
+\[
+\sum_i|M_{ir}|^2\le 768(L+4)(N^2-1)\Big(\frac{192\,\mu_*^2\,\beta}{N}\Big)^2 .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Proposition~\ref{w:prop:fibercoord} and Lemma~\ref{w:lem:m0}. (ii) $\Phi^V_{p,\lambda}$ depends only on $\mathrm{supp}(p)$, and \eqref{w:eq:rangefiber} applies. (iii) The mixed derivative of $\Re\Tr(\eta_pW)$ is a sum, over pairs of occurrences of $x$ and $y_i$ in the word, of terms $\Re\Tr(AXBYC)$ with $A,B,C$ unitary. Each term is at most $\|X\|_{\mathrm{HS}}\|Y\|_{\mathrm{HS}}$ in absolute value. Combine with (ii).
+\end{proof}
+\noindent In the fibre chart of Proposition~\ref{w:prop:fibercoord}, therefore, the coarea and fibre-volume contributions to $M$ vanish identically. This is a statement about the chart, not about the geometry. The change of variables $\Psi_V$ moves the coarea dependence into the Wilson term $S_\lambda\circ\Psi_V$, through the designated links $u_{b,r}=P_{b,r}^{-1}V_bk_{b,r}R_{b,r}^{-1}$, and Lemma~\ref{lem:mixfibre}(ii)--(iii) bounds that transformed term. In the alternative chart, which keeps private links of the tube as coordinates of the bond fibre, the same geometry appears instead as the trace formula
+\[
+\partial_{y}\partial_{x}\log J_b=\tfrac12\Tr\big(G_b^{-1}\partial_y\partial_xG_b-G_b^{-1}\partial_yG_b\,G_b^{-1}\partial_xG_b\big).
+\]
+That formula is finite-range, with $\|G_b^{-1}\|\le19$ on the all-good set (Lemma~\ref{lem:Josc}). The bound of Lemma~\ref{lem:mixfibre}(iii) is of order $\beta(a)^2$. A uniform bound must therefore be posed for the effective interaction at the crossover scale, consistent with Corollary~\ref{cor:barefe}.
+
+\begin{proposition}[Root-force coercivity from restricted fibre relaxation]\label{prop:URFC}
+Let $H$ be the complete negative log-density of the conditional fibre measure relative to $\rho_0$. At the bare scale this is $S_\lambda\circ\Psi_V$, exactly. At a crossover depth $k$ it is the effective conditional Hamiltonian $H^{\mathrm{eff}}_{a,k}$, including every induced interaction, the boundary terms, the twist terms and, in a chart other than that of Proposition~\ref{w:prop:fibercoord}, the coarea and fibre-volume densities. The normalization $Z_x$ is excluded; it does not depend on $y$. Suppose that, uniformly in $a,V,j,\omega,\lambda$ and $x$ in the graft window:
+\begin{description}[itemsep=1pt,leftmargin=1.2em]
+\item[\textup{(P1)}]\phantomsection\label{sumrule:P1} every one-block conditional law $\nu_i$ of the fibre satisfies $\Var_{\nu_i}(g)\le c_{\mathrm{loc}}\E_{\nu_i}|\nabla_ig|^2$;
+\end{description}
+and, for every unit vector $v\in\mathfrak p_\alpha$, with $F_v=D_vH$ and $M_{iv}=\partial_{y_i}D_vH$:
+\begin{description}[itemsep=1pt,leftmargin=1.2em]
+\item[\textup{(FG)}] $\Var_{\nu_x}(F_v)\le\gamma_{\mathrm{force}}^{-1}\sum_i\E_{\nu_x}\Var_{\nu_i}(F_v)$;
+\item[\textup{(MIX)}] $\sum_i\E_{\nu_x}|M_{iv}|^2\le M_*^2$;
+\item[\textup{(MH)}] $\E_{\nu_x}[D_v^2H]\ge h_*$.
+\end{description}
+Then, for every unit $v\in\mathfrak p_\alpha$,
+\[
+D_v^2U_{j,\lambda}\ \ge\ h_*-\frac{c_{\mathrm{loc}}M_*^2}{\gamma_{\mathrm{force}}}.
+\]
+If $v$ is tangent to a residual gauge orbit at $x$ (for instance whenever $\Gamma_j/P$ is a forest), then
+\[
+h_*\le\frac{c_{\mathrm{loc}}M_*^2}{\gamma_{\mathrm{force}}},
+\]
+so the right-hand side is never positive. A positive right-hand side, uniform over the root-plane directions at relative holonomies and over $0\le s\le s_0$, therefore gives \textup{(RHC)} with $\lambda_0=h_*-c_{\mathrm{loc}}M_*^2/\gamma_{\mathrm{force}}$. If the four inputs hold only after summing over an orthonormal basis $v_1,v_2$ of $\mathfrak p_\alpha$, the same proof gives only the trace bound $\Tr_{\mathfrak p_\alpha}D^2U_{j,\lambda}\ge h_*-2c_{\mathrm{loc}}M_*^2/\gamma_{\mathrm{force}}$, which does not imply \textup{(RHC)}.
+\end{proposition}
+\begin{proof}
+Apply \textup{\hlink{sumrule:P1}{(P1)}} to $g=F_v$ for each block $i$, then \textup{(FG)} and \textup{(MIX)}: $\Var(F_v)\le\gamma_{\mathrm{force}}^{-1}c_{\mathrm{loc}}\E\sum_i|\partial_{y_i}F_v|^2\le c_{\mathrm{loc}}M_*^2/\gamma_{\mathrm{force}}$. Now use \eqref{eq:Ahess} along $s\mapsto x+sv$ together with \textup{(MH)}. In orbit directions \eqref{eq:sumrule} gives $\E[D_v^2H]=\Var(F_v)\le c_{\mathrm{loc}}M_*^2/\gamma_{\mathrm{force}}$, and \textup{(MH)} then gives the stated inequality for $h_*$.
+\end{proof}
+\noindent By \eqref{eq:Ahess}, the direct target $\E[D_v^2H]-\Var(F_v)\ge\lambda_0$, imposed for every unit $v\in\mathfrak p_\alpha$ at relative holonomies, coincides with \textup{(RHC)}. A force-variance bound $\Var(F_v)\le K_{\mathrm{force}}$ is the part of it that controls fluctuations, and it must be compared with the mean curvature $\E[D_v^2H]$ in the same direction. Splitting $F_v=\sum_bF_{v,b}$ over $19$-path tubes reduces that bound to a local covariance over tube pairs at distance at most $R$, plus the tail $\sum_{d(b,c)>R}\Cov(F_{v,b},F_{v,c})$. For the tail, Theorem~\ref{w:thm:strongfiber} gives exponential decay at $\beta\le\beta_0(L)$, and Proposition~\ref{prop:fine}(a) gives it on the small-field set under \textup{(H-fine)}.
+
+\begin{remark}[The bare chart cannot give \textup{(RHC)} uniformly, even on small fields]\label{rem:barechart}
+At a configuration where all plaquettes at the graft are trivial, the mixed derivative of a plaquette term does not vanish. For the plaquette $U_1U_2U_3^*U_4^*$, $\partial_{1,X}\partial_{2,Y}\Re\Tr(U_p)=\Re\Tr(XY)=-\langle X,Y\rangle$, which equals $-\|X\|^2\ne0$ for $Y=X$. Hence on any small-field set the inputs of Proposition~\ref{prop:URFC} in the bare chart scale as
+\[
+h_*=O(\beta),\qquad M_*^2\asymp\beta^2\quad(\text{not }O(\beta^2r^2)),
+\]
+and the margin $h_*-c_{\mathrm{loc}}M_*^2/\gamma_{\mathrm{force}}$ has the form $\beta\,[c-\beta\,c_{\mathrm{loc}}C/\gamma_{\mathrm{force}}]$. It is positive only when $\beta c_{\mathrm{loc}}/\gamma_{\mathrm{force}}$ is small, i.e.\ at strong bare coupling, or when $c_{\mathrm{loc}}\lesssim1/\beta$. A bound of that size on the one-block Poincaré constant is a renormalized statement. A uniform \textup{(RHC)} therefore has to be posed for the effective conditional Hamiltonian at the crossover depth, with effective coupling $O(1)$. That is the content of \textup{(U)} and is not supplied by the bare chart.
+\end{remark}
+
+\begin{corollary}[At the crossover depth, flatness gives \textup{\hlink{sumrule:P1}{(P1)}} and \textup{(FG)}]\label{cor:flatP1FG}
+Let $H=H^{\mathrm{eff}}_{a,k}$ be the effective conditional Hamiltonian at a depth $k$ where the effective interaction $\Phi^\diamond$ on the block variables satisfies $\alpha_0(\Phi^\diamond)\le\alpha_*<1$ and $\sup_b\sum_{X\ni b}\|\Phi^\diamond_X\|_\infty\le M$, with $\alpha_*,M$ independent of $a$. Then, for every graft $x$, every boundary condition, and every function $f$ of the fibre variables:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \textup{(FG)}, for all functions: $\Var_{\nu_x}(f)\le(1-\alpha_*)^{-1}\sum_i\E_{\nu_x}\Var_{\nu_i}(f)$;
+\item \textup{\hlink{sumrule:P1}{(P1)}}: every one-block conditional law satisfies $\Var_{\nu_i}(g)\le c_{\mathrm{loc}}\E_{\nu_i}|\nabla_ig|^2$ with $c_{\mathrm{loc}}=\frac N{N^2-1}e^{2M}$.
+\end{enumerate}
+Consequently, by Proposition~\ref{prop:URFC}, \textup{(RHC)} at depth $k$ follows from \textup{(MIX)} and \textup{(MH)} for $H^{\mathrm{eff}}_{a,k}$ in the relative-holonomy directions, provided
+\[
+h_*>\frac{N e^{2M}}{(N^2-1)(1-\alpha_*)}\,M_*^2 .
+\]
+\end{corollary}
+\begin{proof}
+(i) Conditioning on the graft is a boundary condition for $\Phi^\diamond$. Lemma~\ref{w:lem:dobPI} gives $\Var_\mu f\le(1-\alpha_0)^{-1}\mathcal E(f,f)$ with $\mathcal E(f,f)=\sum_b\mu(\Var_{\gamma_b}f)$, for every boundary condition. (ii) A one-block conditional density relative to $\Haar$ is $e^{-W}/Z$ with $\operatorname{osc}W\le2\sum_{X\ni b}\|\Phi^\diamond_X\|_\infty\le2M$. Haar measure on $SU(N)$ has gradient Poincaré constant $N/(N^2-1)$, in the normalisation of Theorem~\ref{w:thm:4dchain}(iv). The Holley--Stroock perturbation lemma multiplies it by at most $e^{\operatorname{osc}W}$.
+\end{proof}
+\noindent At the crossover, therefore, the content of \textup{(RHC)} beyond flatness is a pair of estimates on second derivatives of $H^{\mathrm{eff}}$: an upper bound $M_*$ on the mixed derivatives and a lower bound $h_*$ on the mean curvature in relative-holonomy directions, with the stated margin. The mixed derivative of a plaquette-type term does not vanish at trivial plaquettes (Remark~\ref{rem:barechart}). So $M_*$ cannot be made small by restricting to small fields, and the margin is a genuine inequality between $O(1)$ constants of the effective theory. At strong coupling, $\alpha_*$ and $M$ are supplied by Theorem~\ref{w:thm:SCclosure}. On the trajectory they, $M_*$ and $h_*$ are open.
+
+\begin{definition}[$C^2$-weighted interaction norm; \textup{(Flat$^{(2)}_\diamond$)}]\label{def:C2norm}
+For an interaction $\Phi=(\Phi_X)$ of block variables in $SU(N)$, let $\nabla$ denote left-invariant derivatives along unit generators, one block at a time, and put
+\[
+n_2(\Phi)=\sup_b\sum_{X\ni b}|X|\,\|\nabla^2\Phi_X\|_\infty ,
+\]
+where $\|\nabla^2\Phi_X\|_\infty$ is the supremum over configurations of the operator norm of the Hessian of $\Phi_X$ in all variables of $X$. \textup{\hlink{def:C2norm}{(Flat$^{(2)}_\diamond$)}} is the hypothesis that at the crossover depth $k$ the effective interaction satisfies $n_2(\Phi^\diamond)\le\kappa_2$, with $\kappa_2$ independent of $a$, the volume and the boundary condition. The Dobrushin seminorm $\alpha_m$ controls oscillations only, so \textup{\hlink{def:C2norm}{(Flat$^{(2)}_\diamond$)}} is not implied by \textup{\hlink{w:hyp:flat}{(Flat$_\diamond$)}}.
+\end{definition}
+
+\begin{lemma}[$C^2$ flatness gives \textup{(MIX)}]\label{lem:C2MIX}
+Let $H=\sum_X\Phi^\diamond_X$, with the graft coordinate $x$ and the fibre coordinates $y_i$ being generator directions of block variables. Then, pointwise and hence in expectation, for every unit root-plane direction $v$,
+\[
+\sum_i|\partial_{y_i}D_vH|^2\le(N^2-1)\,n_2(\Phi^\diamond)^2 .
+\]
+For the bare Wilson action, $n_2\le96\beta/N$.
+\end{lemma}
+\begin{proof}
+Write $a_X=\|\nabla^2\Phi^\diamond_X\|_\infty$. Then $|\partial_{y_i}D_vH|\le\sum_{X\ni x,\,i}a_X=:s_i$, and $\sum_is_i^2\le(\max_is_i)\sum_is_i$. Here $\max_is_i\le n_2$. Each $X\ni x$ contains at most $(N^2-1)|X|$ generator directions $i$, so $\sum_is_i\le(N^2-1)\sum_{X\ni x}|X|a_X\le(N^2-1)n_2$. For the Wilson action, each $4\times4$ block of the plaquette Hessian has norm at most $\beta/N$ (Lemma~\ref{w:lem:plaqhess}). Hence $\|\nabla^2(\beta\sigma_p)\|\le4\beta/N$, and a link lies in $6$ plaquettes of size $4$, giving $n_2\le6\cdot4\cdot4\beta/N$.
+\end{proof}
+
+\begin{corollary}[Reduction of \textup{(RHC)} at the crossover to the mean curvature]\label{cor:RHCmean}
+Assume, at the crossover depth and uniformly in $a$, the volume and the boundary condition: $\alpha_0(\Phi^\diamond)\le\alpha_*<1$; $\sup_b\sum_{X\ni b}\|\Phi^\diamond_X\|_\infty\le M$; and \textup{\hlink{def:C2norm}{(Flat$^{(2)}_\diamond$)}} with constant $\kappa_2$. Then \textup{(RHC)} in the relative-holonomy directions, on $\{\lambda_{\mathrm{red}}\ge\lambda_{\mathrm{red},0}\}$, follows from the mean-curvature bound \textup{(MH)}, $\E_{\nu_x}[D_v^2H^{\mathrm{eff}}]\ge h_*$, provided
+\[
+h_*>\frac{N\,e^{2M}}{1-\alpha_*}\,\kappa_2^2 ,
+\qquad\text{with }\lambda_0=h_*-\frac{N e^{2M}\kappa_2^2}{1-\alpha_*}.
+\]
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:flatP1FG} gives \textup{(FG)} with $\gamma_{\mathrm{force}}=1-\alpha_*$ and \textup{\hlink{sumrule:P1}{(P1)}} with $c_{\mathrm{loc}}=Ne^{2M}/(N^2-1)$. Lemma~\ref{lem:C2MIX} gives \textup{(MIX)} with $M_*^2=(N^2-1)\kappa_2^2$. Proposition~\ref{prop:URFC} then gives $D_v^2U\ge h_*-c_{\mathrm{loc}}M_*^2/\gamma_{\mathrm{force}}$.
+\end{proof}
+\noindent The only inputs at the crossover left open by Corollary~\ref{cor:RHCmean} are four: \textup{(AC)}, which gives flatness by Proposition~\ref{w:prop:ACentry}; the $C^2$ flatness \textup{\hlink{def:C2norm}{(Flat$^{(2)}_\diamond$)}}, a statement about the renormalization-group map in the norm $n_2$; the mean-curvature bound \textup{(MH)} in relative-holonomy directions; and the margin. For the bare Wilson action the margin condition reads $h_*\gtrsim\beta^2$ against $h_*=O(\beta)$, which is the scaling of Remark~\ref{rem:barechart}. The point of the crossover is that $\kappa_2$ and $h_*$ are both $O(1)$ there.
+
+\begin{lemma}[Linear form: Schur complement]\label{lem:schur2}
+Let $A+s\mathbf 1=\begin{pmatrix}M&B^*\\B&D\end{pmatrix}$ on $\mathcal H_{\mathrm c}\oplus\mathcal H_{\mathrm f}$, with $A\ge0$ self-adjoint, $s>0$, and $M,D>0$. Put $T=D^{-1/2}BM^{-1/2}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item The Schur complement is $S=M-B^*D^{-1}B=M^{1/2}(\mathbf 1-T^*T)M^{1/2}$ and satisfies $0<S\le M$. Here $\|T\|<1$ holds because $A+s\mathbf 1>0$.
+\item $S^{-1}-M^{-1}=M^{-1/2}T^*T(\mathbf 1-T^*T)^{-1}M^{-1/2}\ \ge\ M^{-1/2}T^*TM^{-1/2}\ge0$.
+\item For a Gaussian measure with precision $A+s\mathbf 1$, the marginal on $\mathcal H_{\mathrm c}$ has precision $S$. The curvature lost by integrating out the fibre is $M-S=B^*D^{-1}B$, which is the linear form of $\Var(F_v)$ in \eqref{eq:Ahess}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Factorize $S$, and note that $\langle(f,g),(A+s)(f,g)\rangle>0$ for every $(f,g)\neq0$. With $g=-D^{-1}Bf$ this gives $\langle f,Sf\rangle>0$, hence $\|T\|<1$. (ii) Invert the factorization, and use $X(\mathbf 1-X)^{-1}\ge X$ for $0\le X<\mathbf 1$. (iii) Complete the square in $g$: $\langle f,Mf\rangle+2\Re\langle g,Bf\rangle+\langle g,Dg\rangle$ is minimized at $g=-D^{-1}Bf$. Moreover $\langle v,B^*D^{-1}Bv\rangle=\Var(\langle Bv,y\rangle)$ for $y\sim N(0,D^{-1})$, where $F_v-\E F_v=\langle Bv,y\rangle$.
+\end{proof}
+\noindent The integrated curvature always drops: $S\le M$, and \eqref{eq:Ahess} subtracts $\Var(F_v)\ge0$. Whereas the resolvent increases, $S^{-1}\ge M^{-1}$. Coercivity after one step therefore needs $M-B^*D^{-1}B$, or its nonlinear form $\E[D_v^2H]-\Var(F_v)$, to stay bounded below in the relative-holonomy directions. This is \textup{(RHC)}, and Proposition~\ref{prop:prekopa} gives it from \textup{(JC)} on the small-field set. Bounding $\Var(F_v)$ by a scalar Poincar\'e inequality, $\Var(F_v)\le\gamma^{-1}\E|\nabla_yF_v|^2$, loses too much: in the Gaussian test of Remark~\ref{w:rem:gcc}(vii) the scalar margin $h-M^2/\gamma$ is $-696\beta$ where the exact Schur margin is $+7.88\beta$. The operator (Brascamp--Lieb) form $\Var(F_v)\le\E\langle\nabla_yF_v,(\nabla^2_yH)^{-1}\nabla_yF_v\rangle$ is exact at Gaussian order.
+
+\subsubsection{The reduction theorem}\label{sec:thmD}
+Let $\Delta S_{a,R}=\sum_{j=1}^{M_R}\phi_j+\mathcal E_{\partial R}$ be the decomposition of the twisted action increment over the grafts of a slab of transverse side $R$, as in Proposition~\ref{prop:bridge}, with $c_1R^2\le M_R\le c_2R^2$. A graft event $G_j$ is \emph{saturated} if it is a union of $\mathcal K$-orbits, i.e.\ $G_j=\mathcal H_j^{-1}(B_j)$ for a Borel set $B_j\subset\mathcal M_j$.
+
+\begin{mainD}
+Let $d=4$, $G=SU(N)$ with $N\ge2$, and take the Wilson action.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=2pt]
+\item \emph{Unconditional, for every $\beta$, volume, coarse field and conditioning.} For every graft $j$ and bounded $\phi$ on $SU(N)^{\mathcal L_j}$,
+\[
+\E_{\nu_1}[\phi(x_j)\mid\mathcal C]-\E_{\nu_0}[\phi(x_j)\mid\mathcal C]=\int_{\mathcal M_j}\bar\phi\,d\big(\nu^{\mathcal H}_1-\nu^{\mathcal H}_0\big)(\cdot\mid\mathcal C).
+\]
+The effective second variation of the graft potential vanishes along every residual gauge orbit. If $\Gamma_j/P$ is a forest, the conditional law of $x_j$ is $\Haar^{\otimes n_j}$ in both the twisted and the untwisted theory.
+\item \emph{Twist minoration from relative holonomies.} Suppose that, uniformly in $a$, $V$, $R$, $j$ and $\lambda\in[0,1]$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\phi_j\ge\delta\,\mathbf 1_{G_j}$ with $\delta>0$ and $G_j=\mathcal H_j^{-1}(B_j)$ saturated;
+\item $\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)\ge p_*>0$, where $\mathcal C_j$ is the $\sigma$-field of $V$ and of the graft coordinates other than $x_j$;
+\item $|\mathcal E_{\partial R}|\le C_\partial R$.
+\end{enumerate}
+Then $-\log Z_{a,R}(V)\ge\delta p_*c_1R^2-C_\partial R$, uniformly in $a$ and $V$.
+\item \emph{Flux tension.} If the minoration of \textup{(b)} holds in the torus form \textup{(TF)} with rate $\tau$, then electric flux has tension at least $\tau/\ell^2$, uniformly in $a$, i.e.\ $\rho_2\ge\tau/\ell^2$. Moreover $\Re z(k)\ge1-2(N^3-1)Ce^{-\tau R^2+CR}$ for every $k\in\Z_N^3$.
+\item \emph{Necessity of \textup{(RHC)}.} Any lower bound on the effective second variation of $U_{j,\lambda}$ in a root-plane direction is a lower bound on the second variation of $\widetilde U_{j,\lambda}$ on the relative holonomies of the components of $\Gamma_j/P$ that contain $*$, i.e.\ an instance of \textup{(RHC)}. Components without $*$, and forest grafts, contribute zero, and so does every relative holonomy at a reducible conditioning $(V,\omega)$ (Theorem~\ref{thm:stab}).
+\end{enumerate}
+\end{mainD}
+\begin{proof}
+(a) Theorem~\ref{thm:relhol}(ii), (v), (vi) and Theorem~\ref{thm:sumrule}(a).
+(b) Since $G_j$ is saturated, Theorem~\ref{thm:relhol}(i) gives $\nu_\lambda(G_j\mid\mathcal C_j)=\int\pi_h(G_j)\,\nu^{\mathcal H}_\lambda(dh\mid\mathcal C_j)=\nu^{\mathcal H}_\lambda(B_j\mid\mathcal C_j)\ge p_*$, because $\pi_h(G_j)=\mathbf 1_{B_j}(h)$. The $\sigma$-field $\mathcal F_{j-1}$ of the first $j-1$ grafts is contained in $\mathcal C_j$. By the tower property, $\nu_\lambda(G_j\mid\mathcal F_{j-1})=\E[\nu_\lambda(G_j\mid\mathcal C_j)\mid\mathcal F_{j-1}]\ge p_*$, which is clause~(ii) of Proposition~\ref{prop:bridge}. Clauses (i) and (iii) are assumed, and Proposition~\ref{prop:bridge} gives the bound.
+(c) Proposition~\ref{prop:TF} gives \textup{(F)} with $\rho=\tau/\ell^2$ and the bound on $\Re z(k)$. Theorem~\ref{w:thm:rho2} identifies \textup{(F)} with $\rho_2\ge\tau/\ell^2$, the electric-flux tension.
+(d) Corollary~\ref{cor:RHC}, Theorem~\ref{thm:relhol}(v), (vi) and Theorem~\ref{thm:stab}(iii).
+\end{proof}
+\noindent Parts (a) and (d) are theorems of the four-dimensional lattice theory at every coupling. Parts (b) and (c) are proved implications. Their inputs are the relative-holonomy cost (i), which is the pointwise form used by Proposition~\ref{prop:bridge} of the effective increment that \textup{(RHC)} supplies (Corollary~\ref{cor:RHC}); the relative-holonomy finite energy (ii); the boundary summability (iii); and, for (c), the passage from the block minoration to the torus form \textup{(TF)}. By (a) and (d), a graft-based argument cannot replace (i) with a cost carried by gauge-orbit directions, or by forest grafts.
+
+\input{n_avg}

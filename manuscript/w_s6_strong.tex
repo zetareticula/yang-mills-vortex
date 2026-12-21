@@ -1,0 +1,177 @@
+\subsection{Strong coupling}\label{w:sec:strong}
+
+This section proves Theorem~B. Throughout, $\beta$ is fixed and small; nothing approaches the continuum, but block sizes may grow.
+
+\subsubsection{Polymer expansion}
+Write $e^{-\beta\sigma(U)}=e^{-\beta}(1+f(U))$, so that $|f|\le u:=e^\beta-1$; the twisted weight uses $f(z^{\omega(p)}U_p)$. Expanding $\prod_p(1+f_p)$ and splitting into link-connected components gives a polymer gas: a polymer $\gamma$ is a link-connected set of plaquettes, with weight $w(\gamma)=\int\prod_{p\in\gamma}f_p$, $|w(\gamma)|\le u^{|\gamma|}$, and polymers are compatible if they share no link. In $d=4$ each plaquette has $4$ links, each link lies in $6$ plaquettes, each plaquette has at most $D=20$ neighbours, and there are at most $(eD)^n$ connected sets of $n$ plaquettes containing a given one.
+
+\begin{lemma}[Koteck\'y--Preiss]\label{w:lem:KP}
+Let $a_0,b>0$ with $24x/(1-x)\le a_0$, where $x=20e^{1+a_0+b}u$. Then $\log Z=\sum_X\Phi(X)$ converges absolutely and for every plaquette $p$, $\sum_{X\ni p,\ \|X\|\ge n}|\Phi(X)|\le a_0e^{-bn}$; likewise for twisted gases. With $a_0=1$ one may take $b=\sigma(\beta):=\log(1/u)-8.3$, and $\sigma(\beta)\ge1$ for $\beta\le\beta_0=9\times10^{-5}$.
+\end{lemma}
+\begin{proof}
+Apply \cite{KP86} to the weights $|w|e^{b|\cdot|}$ with $a(\gamma)=a_0|\gamma|$. A polymer incompatible with $\gamma$ shares one of the at most $4|\gamma|$ links of $\gamma$, each in $6$ plaquettes, so $\sum_{\gamma'\not\sim\gamma}|w(\gamma')|e^{(a_0+b)|\gamma'|}\le24|\gamma|\sum_nx^n\le a_0|\gamma|$. A cluster containing $p$ is incompatible with $\{p\}$. For $a_0=1$ the condition reads $e^b\le1/(500e^2u)$, and $\log(500e^2)<8.3$.
+\end{proof}
+
+\begin{lemma}[Topological cancellation]\label{w:lem:topo}
+\textup{(a)} If a polymer $\gamma$ misses some face of $\mathbb T^2_{03}$, then $w^{\omega_T}(\gamma)=w(\gamma)$.
+\textup{(b)} Let $C$ be a loop in a $(0,3)$-plane bounding a region $D$, and $Y$ a set of plaquettes missing a face in $D$ and a face outside $D$. Then $\int\Tr U_C\prod_{p\in Y}f_p=0$.
+\end{lemma}
+\begin{proof}
+(a) A dual path in $\mathbb T^2_{03}$ from $f_0$ to a missed face $f$ gives $\bar m$ with $\delta\bar m=\mathbf 1_{f_0}-\mathbf 1_f$. For $m=\mathrm{pr}^*\bar m$, $\delta m=\omega_T-\mathrm{pr}^*\mathbf 1_f$, which equals $\omega_T$ on $\gamma$; the substitution of Lemma~\ref{w:lem:class} turns the twisted integrand on $\gamma$ into the untwisted one. (b) Take $\delta\bar m=\mathbf 1_f-\mathbf 1_g$ with $f\in D$, $g\notin D$ missed. Then $\delta m=0$ on $Y$, while $\Tr U_C\mapsto z^{\langle m,C\rangle}\Tr U_C$ with $\langle m,C\rangle=\langle\delta\bar m,D\rangle=1$, so the integral equals $z$ times itself.
+\end{proof}
+
+\subsubsection{Twist ratios, electric flux and the area law}
+\begin{theorem}[Tomboulis--Yaffe rate at strong coupling]\label{w:thm:TY}
+On a periodic lattice with $n_0,\dots,n_3$ sites per side and $\beta\le\beta_0$,
+\[
+0\le1-z_T\le2n_1n_2\,e^{-\sigma(\beta)n_0n_3}.
+\]
+\end{theorem}
+\begin{proof}
+The cluster coefficients of $\log Z^0$ and $\log Z^{\omega_T}$ coincide, and by Lemma~\ref{w:lem:topo}(a), $\Phi^{\omega_T}(X)=\Phi(X)$ unless $X$ contains a polymer covering every face of $\mathbb T^2_{03}$. Such a polymer has at least $n_0n_3$ plaquettes and contains one of the $n_1n_2$ plaquettes of $\operatorname{supp}\omega_T$. Lemma~\ref{w:lem:KP} gives $|\log z_T|\le2n_1n_2e^{-\sigma n_0n_3}$, and $z_T\in(0,1]$ by Lemma~\ref{w:lem:trace}, so $1-z_T\le|\log z_T|$.
+\end{proof}
+
+The mechanism is cancellation, not suppression: clusters that touch the twist without wrapping $\mathbb T^2_{03}$ contribute identically to both sectors. The sheet area $n_1n_2$ enters only as a prefactor, and the exponent is the area of the complementary plane.
+
+\begin{corollary}[Electric flux at strong coupling]\label{w:cor:fluxstrong}
+For $\beta\le\beta_0$ and every $e\ne0$, $Z_e/Z^0\le(2/c_N)\,n_1n_2e^{-\sigma(\beta)n_0n_3}$, and the lowest energy in the flux-$e$ sector exceeds the vacuum energy by at least $\sigma(\beta)n_3$ in lattice units.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{w:lem:eflux} and Theorem~\ref{w:thm:TY}; the prefactor does not depend on $n_0$.
+\end{proof}
+
+\begin{theorem}[Area law at strong coupling]\label{w:thm:area}
+Let $C$ be a loop in a $(0,3)$-plane with $|C|$ links bounding $A$ plaquettes, and $A'=\min(A,n_0n_3-A)$. For $\beta\le3\times10^{-5}$,
+\[
+|\langle W(C)\rangle|\le e^{4.41|C|}(40e^2u)^{A'},\qquad\text{so the string tension is at least }\log\frac1{40e^2u}\ge4.7.
+\]
+\end{theorem}
+\begin{proof}
+Write $Z\langle W\rangle=\sum_Yw_C(Y)Z_K$, where $Y$ is the union of components touching $C$, $w_C(Y)=\int\frac1N\Tr U_C\prod_{p\in Y}f_p$ with $|w_C(Y)|\le u^{|Y|}$, and $Z_K$ is the gas of polymers link-disjoint from $K=Y\cup C$. By Lemma~\ref{w:lem:topo}(b), $w_C(Y)\ne0$ only if $|Y|\ge A'$. Lemma~\ref{w:lem:KP} with $a_0=1/24$, $b=0$, valid for $u\le3\times10^{-5}$, gives $|\log(Z_K/Z)|\le6a_0(4|Y|+|C|)$. Each component of $Y$ contains one of at most $6|C|$ plaquettes sharing a link with $C$. With $x=ue^{24a_0}=eu$ and $2eDxy=1$,
+\[
+\sum_{|Y|\ge A'}x^{|Y|}\le y^{-A'}\prod_{\text{anchors}}\Big(1+\sum_n(eDxy)^n\Big)\le(2eDx)^{A'}2^{6|C|}.
+\]
+The perimeter factor is $e^{|C|/4}2^{6|C|}\le e^{4.41|C|}$, and $2eDx=40e^2u$.
+\end{proof}
+
+\begin{theorem}[Area law at strong coupling, for every loop]\label{w:thm:areaU}
+Let $C$ be any closed loop on a periodic lattice with all sides at least $3$, and let
+\[
+s_N(C)=\min\big\{|\operatorname{supp}S|:\ S\in C_2(\Lambda;\Z_N),\ \partial S=[C]\big\},
+\]
+with $s_N(C)=\infty$ if no such $S$ exists. For $\beta\le3\times10^{-5}$,
+\[
+|\langle W(C)\rangle|\le e^{4.41|C|}(40e^2u)^{s_N(C)} .
+\]
+In particular $\langle W(C)\rangle=0$ unless $[C]$ is a $\Z_N$-boundary, and for a loop in a coordinate $(\mu,\nu)$-plane $s_N(C)\ge\min(A,n_\mu n_\nu-A)$, which recovers Theorem~\ref{w:thm:area} in every coordinate plane.
+\end{theorem}
+\begin{proof}
+The proof of Theorem~\ref{w:thm:area} uses the plane only through Lemma~\ref{w:lem:topo}(b), which gives $w_C(Y)=0$ unless $|Y|\ge A'$. Replace it by the following. Let $K$ be the complex with links $L(Y)\cup L(C)$ and plaquettes $Y$. If $[C]\notin B_1(K;\Z_N)$, then, since the annihilator of $Z^1(K;\Z_N)$ is $B_1(K;\Z_N)$ (proof of Proposition~\ref{w:prop:TD1}(b)), there is $m$ on the links of $K$ with $\delta m=0$ on $Y$ and $\langle m,[C]\rangle\not\equiv0$. The substitution $U_l\mapsto z^{m_l}U_l$ preserves Haar measure and every $f_p$, $p\in Y$, and multiplies $\Tr U_C$ by $z^{\langle m,[C]\rangle}\ne1$; so $w_C(Y)=0$. Hence $w_C(Y)\ne0$ forces a $\Z_N$-filling of $[C]$ supported in $Y$, and $|Y|\ge s_N(C)$. The rest of the proof is unchanged. For a coordinate-plane loop, the projection $\pi$ to the $(\mu,\nu)$ two-torus is a chain map under which only $(\mu,\nu)$-plaquettes map to $2$-cells. A filling $S$ maps to a $2$-chain $a$ with $\partial a=\pi_*[C]=\partial\mathbf 1_D$, so $a=\mathbf 1_D+k\mathbf 1$ with $k\in\Z_N$. Its support is $D$, its complement, or everything, and each face of the support is hit by a plaquette of $S$. So $|\operatorname{supp}S|\ge\min(A,n_\mu n_\nu-A)$.
+\end{proof}
+
+\begin{remark}[Scope and constants of Theorem~\ref{w:thm:areaU}]\label{w:rem:areaU}
+\textup{(i)} \emph{Constants.} The proofs of Lemma~\ref{w:lem:KP} and Theorem~\ref{w:thm:area} bound the number of connected plaquette sets of size $n$ through a given plaquette by $(eD)^n$, $D=20$. The standard bound $(eD)^{n-1}$ gains a factor $eD$ in each place. With it, the Koteck\'y--Preiss condition at $a_0=1/24$, $b=0$ reads $24x/(eD(1-x))\le a_0$ with $x=eDe^{a_0}u$, which holds for $u\le1.52\times10^{-3}$. The anchored sum then gives the perimeter factor $e^{|C|/4}e^{6|C|/(eD)}\le e^{0.361|C|}$, and the bound becomes $e^{0.361|C|}(40e^2u)^{s_N(C)}$ with $\log\frac1{40e^2u}\ge0.79$. The printed constants are kept in the statement; this sharpening uses the same counting lemma in its standard form. A self-contained count avoids citing it: the breadth-first spanning tree of a connected set through $p$, with children ordered by a fixed order on neighbours, determines the set; a rooted ordered tree on $n$ vertices has $C_{n-1}\le4^{n-1}$ shapes, and each non-root vertex is one of at most $D$ neighbours of its parent, so there are at most $(4D)^{n-1}=80^{n-1}$ such sets. With this count the Koteck\'y--Preiss condition at $a_0=1/24$ holds for $u\le1.462\times10^{-3}$, and the bound reads $e^{0.325|C|}(160e\,u)^{s_N(C)}$, with $\log\frac1{160eu}\ge0.45$. In both versions the plaquette-rooted bound needed for $|\log(Z_K/Z)|$ is the Koteck\'y--Preiss conclusion for clusters incompatible with the one-plaquette polymer $\{p\}$, as in the proof of Lemma~\ref{w:lem:KP}; and $\langle W\rangle=\sum_Yw_C(Y)Z_K/Z$ needs only the ratio $Z_K/Z$ of two positive partition functions, not a lower bound on a signed sum.
+
+\textup{(ii)} \emph{What it does not give.} The exponent $s_N(C)$ counts plaquettes at fixed $\beta$; it is a lattice statement with no continuum content, since $\beta(a)\to\infty$ along the trajectory. Converting $s_N(C)$ into a physical area for non-planar loops needs a filling inequality $s_N(C)\ge c\,\mathrm{Area}(C)/a^2$, which is open. Coordinate-projection bounds of the kind used above give $s_N(C)\ge\min_k\#\{f:w(f)+k\not\equiv0\}$ for each plane, where $\pi_*[C]=\partial w$. They are blind to loops whose projections to all six planes are trivial, so they do not settle the non-planar case (register entry~[R19]).
+
+\textup{(iii)} \emph{Factorization fails.} No bound $|\langle W(C)\rangle|\le\prod_i|\langle W(C_i)\rangle|$ over a decomposition of $C$ can hold: for the backtracking loop $C_1C_1^{-1}$, $W=1$ identically while the product is $|\langle W(C_1)\rangle|^2<1$. The homological argument avoids decomposition.
+\end{remark}
+
+\input{n_sc_add}
+
+\paragraph{Anchored surface count and spanning cost on the torus.}\label{dr:surf}
+
+\begin{lemma}[Anchored surface count at strong coupling]\label{dr:lem:surf}
+Let $C$ be a closed loop, $P_C$ the set of plaquettes containing a link of $C$, and $N_C(s)$ the number of sets $Y$ of $s$ plaquettes every link-connected component of which contains a plaquette of $P_C$. Then for $0<t<1/(20e)$
+\[
+\sum_{s\ge0}N_C(s)\,t^s\ \le\ \exp\Big(\frac{|P_C|\,t}{1-20e\,t}\Big),\qquad\text{in particular}\qquad N_C(s)\le(40e)^s\,e^{6|C|/(20e)}.
+\]
+Consequently, for $u\le u_\sharp$, the surfaces that carry a nonzero weight $w_C(Y)$ satisfy
+\[
+\sum_{Y:\,w_C(Y)\ne0}(eu)^{|Y|}\ \le\ e^{0.1104|C|}\,(40e^2u)^{s_N(k[C])}.
+\]
+So the entropy $\log(40e)\approx4.689$ per plaquette is beaten by the weight $eu$ per plaquette with margin $-\log(40e^2u)\ge0.799$.
+\end{lemma}
+\begin{proof}
+A set $Y$ of the stated kind is the disjoint union of its distinct link-components $\gamma_1,\dots,\gamma_k$, each a connected plaquette set meeting $P_C$. Hence $\sum_Yt^{|Y|}\le\sum_k\frac1{k!}Z^k=e^Z$, with $Z=\sum_\gamma t^{|\gamma|}$ over connected $\gamma$ meeting $P_C$. Rooting each $\gamma$ at one of its plaquettes in $P_C$ and applying Lemma~\ref{sa:lem:animals} gives $Z\le|P_C|\sum_{n\ge1}(20e)^{n-1}t^n=|P_C|\,t/(1-20et)$. Taking $t=1/(40e)$, so that $20et=\frac12$, and $|P_C|\le6|C|$ gives $N_C(s)t^s\le e^{6|C|/(20e)}$.
+
+For the second display, $w_C(Y)\ne0$ forces every component of $Y$ to meet $P_C$, since components of a polymer family that do not touch $C$ are not in $Y$ by the definition of $Y$ in the proof of Theorem~\ref{w:thm:area}. It also forces $|Y|\ge s=s_N(k[C])$ by the proof of Theorem~\ref{w:thm:areaU}. With $t=1/(40e)$ and $y'=t/(eu)\ge1$, we have $(eu)^{|Y|}=t^{|Y|}y'^{-|Y|}\le t^{|Y|}y'^{-s}$ for $|Y|\ge s$. So the sum is at most $y'^{-s}\sum_Yt^{|Y|}\le(40e^2u)^se^{6|C|/(20e)}$, and $6/(20e)<0.1104$.
+\end{proof}
+
+\begin{proposition}[Spanning cost on the torus]\label{dr:prop:span}
+Let blocks have side $n=\ell/a$, let $c\in Z_1(\Lambda;\mathbb Z_N)$ be a $\mathbb Z_N$-cycle, for instance $c=k[C]$ for a closed loop $C$, and let $\operatorname{Span}(c)$ be as in \S\ref{dr:sel}.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item $\operatorname{Span}(c)<\infty$ if and only if $c\in B_1(\Lambda;\mathbb Z_N)$, that is, iff the class of $c$ in $H_1(T^4;\mathbb Z_N)\cong\mathbb Z_N^4$ vanishes. This class is the vector of the four $\mathbb Z_N$ winding numbers of $c$.
+\item If $c\in B_1(\Lambda;\mathbb Z_N)$, then $\operatorname{Span}(c)\ge s_N(c)\,/\,\big(6n^2(n+1)^2\big)$, where $s_N(c)$ is the least support of a $\mathbb Z_N$ $2$-chain with boundary $c$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) If $c\in B_1(\Lambda)$, take a filling $S$ and let $X$ be the set of blocks whose regions contain a plaquette of $S$ or a link of $c$, enlarged by a path of blocks to make it link-connected. Then $c\in B_1(K_X)$, so $\operatorname{Span}(c)<\infty$. Conversely $B_1(K_X)\subseteq B_1(\Lambda)$. For the winding numbers, let $m_\mu\in C^1(\Lambda;\mathbb Z_N)$ be the indicator of the $\mu$-links from $x_\mu=x_0$ to $x_\mu=x_0+1$, for a fixed $x_0$. A $(\mu,\nu)$-plaquette contains either none or two such links, with opposite orientations, and other plaquettes contain none. So $\delta m_\mu=0$ and $\langle m_\mu,\partial p\rangle=0$ for every $p$. Thus $w_\mu(c)=\langle m_\mu,c\rangle$ vanishes on $B_1(\Lambda)$. Conversely, by the standard computation of the cellular cohomology of the cubical torus, $H^1(T^4;\mathbb Z_N)\cong\mathbb Z_N^4$ is generated by the classes of the $m_\mu$. So every cocycle is $m=\delta f+\sum_\mu a_\mu m_\mu$, and for a cycle $c$ with all $w_\mu(c)=0$ we get $\langle m,c\rangle=\langle f,\partial c\rangle=0$. Hence $c$ lies in the annihilator of $Z^1(\Lambda;\mathbb Z_N)$, which is $B_1(\Lambda;\mathbb Z_N)$ by the duality used in Proposition~\ref{dr:prop:sel}.
+
+(b) If $c\in B_1(K_X)$ it bounds a $2$-chain supported in $P(X)$, so $s_N(c)\le|P(X)|$. A closed block region is a closed $4$-cube of side $n$, which contains $6n^2(n+1)^2$ plaquettes: $6$ planes, $n^2$ positions in the plane and $(n+1)^2$ in the two transverse coordinates. So $|P(X)|\le6n^2(n+1)^2|X|$.
+\end{proof}
+
+\begin{remark}[Why strong coupling does not give a block-scale rate]\label{dr:rem:span}
+Lemma~\ref{dr:lem:surf} and Proposition~\ref{dr:prop:span} are the spanning-cost definition and the surface count at strong coupling. Part (b) loses the factor $6n^2(n+1)^2\sim6(\ell/a)^4$. So a strong-coupling bound in fine units does not give a block-scale rate uniform in $a$. A block-scale rate needs a per-block suppression, which strong coupling does not provide once $\ell/a$ is large. Neither statement proves a physical-scale estimate.
+\end{remark}
+
+\subsubsection{Block twists}
+\begin{theorem}[Periodic blocks: uniform in the block size]\label{w:thm:unifnQ}
+For a periodic block with sides $n_0,\dots,n_3$ and $\beta\le\beta_0$, $0\le-\log z^{\mathrm{per}}_Q\le2n_1n_2e^{-\sigma n_0n_3}$. For a cubic block of side $n_Q$ this is at most $2/(e\sigma)$ for every $n_Q$, and tends to $0$ as $n_Q\to\infty$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{w:thm:TY} and $\max_{x\ge0}xe^{-\sigma x}=1/(e\sigma)$.
+\end{proof}
+
+For fixed boundary the situation is opposite. Let $Q=[0,n_Q]^4$, $n_Q\ge2$, with exterior links fixed to $\mathbf 1$; let $S$ be the $(0,3)$-plaquettes of $Q$ at $(x_0,x_3)=(t,c)$, with $t,c$ interior, split as $S=P_*\sqcup B$, where $P_*$ consists of the plaquettes with an interior link and $B$ of those lying in $\partial Q$, so $|B|\asymp4n_Q$. We use the normalized expansion $e^{-\beta\sigma(U)}=c_0(\beta)(1+g(U))$, $g=\sum_{r\ne0}d_ra_r(\beta)\chi_r$, $|g|\le u':=e^{2\beta}-1$, for which Lemma~\ref{w:lem:KP} holds with $u'$ in place of $u$; $a(\beta)$ is the fundamental coefficient.
+
+\begin{theorem}[Edge line tension]\label{w:thm:edge}
+Let $\Delta H_{\mathrm{fixed}}=-\log(Z^{\omega}_Q(\mathbf 1)/Z^0_Q(\mathbf 1))$ with the twist on $P_*$. There are $\beta_1(N)>0$ and $0<c_N'\le C_N''$ such that for $\beta\le\beta_1$,
+\[
+c'_N\,a(\beta)^5\big(1-\cos\tfrac{2\pi}N\big)|B|\le\Delta H_{\mathrm{fixed}}\le C''_N\,a(\beta)^5|B|.
+\]
+If the plaquettes of $B$ are also twisted and counted in the action, the deterministic term $\beta(1-\cos\frac{2\pi}N)|B|$ is added. Either way $\Delta H_{\mathrm{fixed}}$ grows linearly in $n_Q$.
+\end{theorem}
+\begin{proof}
+\emph{The twist is a boundary flux.} $\mathbf 1_S$ is a cocycle on $Q$: each $(0,1,3)$- or $(0,2,3)$-cube of $Q$ in the slab has both of its $(0,3)$-faces in $S$, with opposite orientations. Since $Q$ is contractible, $\mathbf 1_S=\delta m$, and Theorem~\ref{w:thm:voltage} gives $Z^\omega_Q(\mathbf 1)=Z^0_Q(\eta')$ with $\eta'=z^{m}$ on $\partial Q$, whose plaquette values differ from those of $\mathbf 1$ exactly on $B$.
+
+\emph{Detection.} If the boundary links contained in plaquettes of a polymer $\gamma$ carry a center gauge function $k$ with $z^{\delta k}=\eta'$ there, then $w_{\eta'}(\gamma)=w_{\mathbf 1}(\gamma)$. A $\Z_N$-valued $1$-cochain on a graph is a coboundary if and only if its holonomy around every cycle vanishes, so $\gamma$ detects the flux only if its boundary links contain a cycle linking the dual curve of $B$ in $\partial Q$; such a cycle has length at least $4$, with equality only for $\partial b$, $b\in B$. Each link of $\partial b$ lies in exactly one dynamical plaquette, the one perpendicular to the face; every interior link of $\gamma$ must lie in at least two plaquettes of $\gamma$, since $\int\chi_r(UX)\,dU=0$ for $r\ne0$; so a fifth plaquette, the top of the cube on $b$, is needed. A detecting polymer has at least $5$ plaquettes, with equality only for $\gamma_b$, the five dynamical faces of the cube of $Q$ resting on $b$.
+
+\emph{Leading order: the five-plaquette integral.} Let the cube on $b$ have bottom face $b\subset\partial Q$ with boundary links $b_1,\dots,b_4$ (fixed), four vertical links $v_1,\dots,v_4$ and four top links $t_1,\dots,t_4$; the vertical and top links are the eight interior links of $\gamma_b$. Orient the five faces as part of the boundary of the cube, so that every interior link occurs in exactly two of them, with opposite orientations. The integrand $\prod_{p\in\gamma_b}g(U_p)$ is invariant under gauge transformations at the four top vertices, which are interior, so we may set $v_1=\dots=v_4=\mathbf 1$. Then the side faces are $U_{p_i}=b_it_i^{-1}$ up to cyclic order, and the top face is a product $t_1t_2t_3t_4$ in the induced order. Expand each $g(U_p)=\sum_{r\ne0}d_ra_r\chi_r(U_p)$. By
+\[
+\textstyle\int\chi_r(XU)\chi_s(U^{-1}Y)\,dU=\delta_{rs}\,\chi_r(XY)/d_r,
+\]
+integrating $t_i$ forces the representation of side face $i$ to equal that of the top face, and replaces $\chi_r(b_it_i^{-1})\chi_r(t_iY)$ by $\chi_r(b_iY)/d_r$. After the four integrations,
+\[
+w_\eta(\gamma_b)=\sum_{r\ne0}d_r^5a_r^5\cdot d_r^{-4}\chi_r(\eta_b)=\sum_{r\ne0}d_r\,a_r(\beta)^5\,\chi_r(\eta_b),
+\]
+where $\eta_b$ is the holonomy around $\partial b$. Expanding $e^{(\beta/N)\Re\Tr U}$ gives $a_f(\beta)=a_{\bar f}(\beta)=\beta/(2N^2)+O(\beta^2)$ for $N\ge3$, $a_f(\beta)=\beta/4+O(\beta^2)$ for $N=2$, and $a_r=O(\beta^2)$ for every other $r\ne0$, uniformly in the finitely many $r$ of each fixed size. With $a=a_f$ this gives
+\[
+w_\eta(\gamma_b)=\kappa_N\,a^5\,2\Re\chi_f(\eta_b)+O(a^6),\qquad\kappa_N=\begin{cases}N,&N\ge3,\\1,&N=2,\end{cases}
+\]
+since for $N\ge3$ the terms $r=f$ and $r=\bar f$ each contribute $Na^5\chi_f(\eta_b)$ and its conjugate, while for $N=2$, $f=\bar f$ contributes $2a^5\chi_f(\eta_b)$ once. For $\eta_b=\mathbf 1$ and $\eta_b=z\mathbf 1$, $2\Re\chi_f=2N$ and $2N\cos\frac{2\pi}N$. Therefore
+\[
+w_{\mathbf 1}(\gamma_b)-w_{\eta'}(\gamma_b)=2N\kappa_N\,a^5\big(1-\cos\tfrac{2\pi}N\big)+O(a^6)\qquad\text{for each }b\in B,
+\]
+and the $O(a^6)$ term is bounded by $C_Nu'^6$, because the sum over $r$ converges absolutely for $|g|\le u'$.
+
+\emph{Remainder.} A detecting cluster with $\|X\|\ge6$ contains a plaquette on a cycle linking the dual curve of $B$; such a cycle at distance $r$ from $B$ has length $\gtrsim r$, so Lemma~\ref{w:lem:KP} bounds the sum of the differences over these clusters by $C|B|(Ku')^6$, which is $o(a^5)|B|$ for small $\beta$ since $a(\beta)\asymp u'\asymp\beta$. There is no wrapping term, since $Q$ has no torus. Since $\Delta H_{\mathrm{fixed}}=\sum_X(\Phi_{\mathbf 1}(X)-\Phi_{\eta'}(X))$ over clusters, the single-polymer clusters $\{\gamma_b\}$ give $2N\kappa_Na^5(1-\cos\frac{2\pi}N)|B|$, and the theorem follows with $c'_N=N\kappa_N$ and $C''_N=6N\kappa_N$ (using $1-\cos\frac{2\pi}N\le2$) once $\beta_1(N)$ is small enough that the remainders are at most half the leading term.
+\end{proof}
+
+By Theorem~\ref{w:thm:voltage}, the fixed-boundary ratio is the expectation of an 't~Hooft loop of length $|B|$ on $\partial Q$. In an area-law phase 't~Hooft loops obey a perimeter law, so linear growth is expected: the fixed-boundary ratio is the wrong observable, not a sign of a perimeter-law phase.
+
+\begin{theorem}[Block bounds at strong coupling]\label{w:thm:H1strong}
+Let $\beta\le\beta_0$, let $Q$ be an embedded block of side $n_Q$ and $n_P$ the number of plaquettes meeting an interior link of $Q$.
+\begin{enumerate}[(i)]
+\item With $C_3=2\beta n_P$, every exterior configuration is good: $G_Q^c=\varnothing$.
+\item With $V$ the holonomy of a loop of interior links of $Q$, each used once, $\nu=\Haar$, and $\sup_{\mathcal A_z}W^0_\eta-\inf W^0_\eta\le2\beta n_P$ for every $\eta$. Hence the holonomy fraction of Proposition~\ref{w:prop:density}(b) is at least $\nu(\mathcal A_z)e^{-2\beta n_P}$ at fixed $n_Q$.
+\item $z^{\mathrm{per}}_Q\ge e^{-2/(e\sigma)}$ uniformly in $n_Q$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i), (ii): $0\le S\le2\beta n_P$ on $Q$, so $0\le W^0_\eta\le2\beta n_P$ after integrating against probability kernels; $\nu=\Haar$ because $V=U_{l_1}\cdot(\text{rest})$ with $U_{l_1}$ Haar-distributed and independent of the rest. (iii) Theorem~\ref{w:thm:unifnQ}.
+\end{proof}
+Since $n_P\asymp n_Q^4$, (ii) is not uniform as $n_Q=\ell/a\to\infty$; (iii) is.
+
+\subsubsection{Gap and functional inequalities}
+Gap and clustering: \cite{OS78}. LSI for $\beta<N^2/(16(d-1))$: \cite{SZZ23} (\S\ref{w:sec:curv}). At fixed $\beta\le\beta_0$ the expansion of \S\ref{w:sec:strong} gives \hlink{w:hyp:P1}{(P1$'$)}, for source families of bounded support (Remark~\ref{w:rem:mobiusP1}(iii)), and \hlink{w:hyp:P2}{(P2)} with $\ell=a$; on the trajectory, no regime is known where they hold. Area law for $U(N)$, $\beta\le\beta_0(d)$, uniformly in $N$: \cite{CNS25}.

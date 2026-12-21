@@ -1,0 +1,621 @@
+\section*{The four-dimensional theorem}\addcontentsline{toc}{section}{The four-dimensional theorem}\label{sec:final}
+\theoremstyle{plain}\newtheorem{finthm}{Theorem}\renewcommand{\thefinthm}{\Roman{finthm}}
+\theoremstyle{definition}\newtheorem{finrem}[finthm]{Remark}\theoremstyle{plain}
+\paragraph{Setting.} $G=SU(N)$, $N\ge2$, with center $\Z_N$. The Wilson measure lives on the torus $\mathbb T^4_{L,a}$, and the coupling $\beta=\beta(a)$ runs along the trajectory of \textup{\hlink{cont:C1}{(C1)}}, $g_0(a)^{-2}/\log(1/a)\to2b_0$. $\cA$ is the algebra of Wilson loops $W_R(C)=d_R^{-1}\chi_R(U_C)$ (\S\ref{w:sec:rg}), and $\cA^\tau$ is the algebra of spatially flowed loops at physical flow time $\tau$ (\S\ref{w:sec:gap}). For a physical length $\ell$, $\Lambda_\ell$ denotes the lattice of blocks of side $\ell$. The polymer estimate \textup{\hlink{w:hyp:P1}{(P1$'$)}} and the central covariance \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$ are Hypotheses~\ref{w:hyp:P1} and~\ref{w:hyp:P2}.
+
+\begin{finthm}[What holds without hypotheses]\label{thm:final0}
+For every $N\ge2$, the following hold.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Strong coupling.} For $\beta\le\beta_0=2\times10^{-6}$ (the range of Proposition~\ref{w:prop:TGstrong} with $b=\tfrac1{10}$), \textup{\hlink{w:hyp:P1}{(P1$'$)}}, for source families of bounded support (Remark~\ref{w:rem:mobiusP1}(iii)), and \textup{\hlink{w:hyp:P2}{(P2)}} hold on the original lattice with $\ell=a$. In addition, $0\le1-z_T\le2n_1n_2e^{-\sigma(\beta)n_0n_3}$, and every nonzero electric-flux sector costs at least $\sigma(\beta)n_3$ in lattice units. For $\beta\le3\times10^{-5}$ the Wilson loop has string tension at least $4.7$ in lattice units (Theorem~\ref{w:thm:area}); its proof uses only the plaquette polymer gas of Lemma~\ref{w:lem:KP}, with constant $40e^2u<1$, and not the sourced bound of Proposition~\ref{w:prop:TGstrong}.
+\item \emph{Invariants, at every $\beta$ and $a$.} Twist partition functions depend only on the cohomology class of the twist (Lemma~\ref{w:lem:class}). The twist ratio is unchanged by blocking and is a reverse martingale along the tower (Theorem~\ref{thm:exact}). Block averaging intertwines closed central substitutions (Lemma~\ref{w:lem:covstep}). The twist ratios are the Fourier transform of a probability law on $\Z_N^3$ (Theorem~\ref{thm:fluxmeasure}). The $19$-path map satisfies $\frac1{19}\le D_bD_b^*\le\frac{16}{171}$ (Proposition~\ref{w:prop:gram}), and the fibre log-Sobolev constant is $2/N$ (Theorem~\ref{thm:lsi}).
+\item \emph{Continuum limits.} For every $\tau>0$ there are subsequential, reflection-positive limits of the flowed-loop functionals. They are invariant under dyadic translations and the cubic group. Every such limit falls in exactly one of three classes: trivial, gapless, or gapped (Proposition~\ref{w:prop:limits}(a), Corollary~\ref{w:cor:classify}).
+\item \emph{Spectral transfer.} Decay on a dense set implies isolation (Lemma~\ref{w:lem:gap}). Compression to a subspace containing the vacuum, and powers, do not decrease isolation (Lemma~\ref{lem:compress}). A uniform integrated-correlation bound is equivalent to isolation (Lemma~\ref{lem:suscgap}).
+\item \emph{Obstructions.} Along the trajectory, \textup{\hlink{w:hyp:P1}{(P1$'$)}} fails when $\ell\propto a$ and $b$ is uniform. Single-site Dobrushin uniqueness fails for all large $\beta$, with $\sup_b\sum_{b'}C_{bb'}\to18$ (Theorem~\ref{thm:Dposition}(ii)).
+\end{enumerate}
+\end{finthm}
+
+\begin{lemma}[Continuum step count and scale obstruction]\label{lem:fixed-scale-steps}
+Fix a physical scale $\ell>0$, and let $a>0$ be the lattice spacing along the trajectory, with blocking factor $b_{\mathrm{block}}>1$ and polymer decay exponent $b>0$ as in \textup{\hlink{w:hyp:P1}{(P1$'$)}}.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item The blocking depth $k_c(a)=\lceil\log_{b_{\mathrm{block}}}(\ell/a)\rceil$ tends to $+\infty$ as $a\to0^+$.
+\item Along $\ell=ca$ with fixed $c>0$ and uniform $b$, the bound that Theorem~A(a) would give, $C\|\Theta_a\|_\infty^2e^{-b|x-y|/(2ca)}$, tends to $0$ as $a\to0^+$ at every fixed physical separation $|x-y|>0$, since $\|\Theta_a\|_\infty$ grows at most polynomially in $1/a$. This contradicts $S_{\Theta\Theta}(r)\ne0$ in \textup{\hlink{cont:C5}{(C5)}}, so $\ell$ must be a fixed physical scale and the ultraviolet scales must be integrated out.
+\item For every fixed threshold $\beta_D>0$, the starting action lies outside $\{\beta\le\beta_D\}$ for all small $a$. Strong-coupling results, including Corollary~\ref{cor:P1strong}, therefore apply at the end of the flow and never at its start.
+\item If a remainder obeys only $\|R_{k+1}\|\le\|R_k\|+r$ with $r>0$ independent of $a$ and $k$, the bound after $k_c(a)$ steps is $k_c(a)\,r\to\infty$. Uniform exit control therefore needs contraction, $\lambda<1$ as in Hypothesis~\ref{hyp:I1-revised}, or a window \textup{\hlink{hyp:WS}{(WS$_0$)}}--\textup{\hlink{hyp:WS}{(WS$_{K-1}$)}} with $K$ independent of $a$ (\S\ref{sec:windowstep}). On such a window contraction is not needed: if $\varepsilon_{k+1}\le\lambda_k\varepsilon_k+r_k$ with $\lambda_k\le\bar\lambda$ and $r_k\le\bar r$, then $\varepsilon_K\le\bar\lambda^K\varepsilon_0+\bar r\sum_{j<K}\bar\lambda^j$ is bounded independently of $a$ for any $\bar\lambda\ge0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For fixed $\ell>0$ and $b_{\mathrm{block}}>1$, $\log_{b_{\mathrm{block}}}(\ell/a)\to+\infty$ as $a\to0^+$. (ii) If $\|\Theta_a\|_\infty\le C'a^{-p}$, the bound is at most $CC'^2a^{-2p}e^{-b|x-y|/(2ca)}$, which tends to $0$ as $a\to0^+$ for fixed $|x-y|,b,c>0$, because exponential decay in $1/a$ dominates polynomial growth. (iii) Along the trajectory $\beta(a)\to\infty$ as $a\to0$, while $\beta_D<\infty$ is fixed. (iv) From $R_0=0$, induction gives $\|R_k\|\le kr$, and $k_c(a)\to\infty$ by (i); under the hypotheses of Corollary~\ref{cor:X1-exit-scale}, more precisely $k_c(a)=\log_3(\ell_{k_c}/a)=\log_3\frac1{a\Lambda}+O(1)$, since $\ell_{k_c}\in[\ell_-,\ell_+]$.
+\end{proof}
+
+\begin{remark}[Remaining inputs and obligations]\label{rem:roadmap-inputs-summary}
+The open dependencies of the Roadmap organize around five inputs: \textup{(J1)} a per-step evolution inequality for the local norm $\|\Phi_k\|_0$ inside a class of Wilson-like actions (Remark~\ref{w:rem:FED}, Theorem~\ref{w:thm:nocontract}); \textup{(J2)} ultraviolet conditional mixing and quasi-locality, which is \textup{(X3)}; \textup{(J3)} a physical exit scale, which is \textup{(X1)}; \textup{(J4)} \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)}; \textup{(J5)} Euclidean-invariance and clustering estimates. \textup{(J1)} is the deepest. Nothing here changes a status in the paper.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{\textup{(J1)}--\textup{(J3)} and \textup{(X1)}--\textup{(X3)}.} By Theorem~\ref{w:thm:crossred}, \textup{(X1)}--\textup{(X3)} give clustering and the lattice gap, and every continuum limit is trivial or gapped, provided \textup{(X3)} also holds for the flowed loops. They do not exclude the trivial limit, for which \textup{(J4)} is needed. \textup{(X1)} with controlled one-loop running is the content of \textup{(O1)}. \textup{(X2)}, Dobrushin at the exit, is where \textup{(J1)} enters. Confinement, meaning the area law and the electric-flux tension, further needs the exit criterion \textup{(O3)}, which supplies \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} for Theorem~\ref{thm:final}.
+\item \emph{\textup{(J4)}, \textup{(O6)} and \textup{(O7)}.} Nontriviality \textup{(O6)} rests on \hlink{hyp:NT}{(NT$_\ell$)}. The two-sided relations of Proposition~\ref{prop:conditional-o7} assume \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}}, \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)}. The lower bounds $b/2\ell\le m_A$ and $b/\ell^2\le{\rhoT}$ come from \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}}, not from \textup{(J4)}.
+\item \emph{\textup{(J5)} and \textup{(O5)}.} \textup{(J5)} supplies the Euclidean-invariance and clustering estimates of \textup{(O5)}. \textup{(O5)} also needs regularity and a measure on distributional fields.
+\end{itemize}
+\emph{Status.} \textup{(J1)}--\textup{(J5)} are all open along the trajectory. \textup{(J2)} is proved only for $\beta\le3\times10^{-6}$. The strong-coupling exit statement behind \textup{(O3)} is proved only for the Wilson action (Theorem~\ref{thm:final0}(a)).
+\end{remark}
+
+\begin{corollary}[\textup{(P1$'$)} at strong coupling]\label{cor:P1strong}
+For every $N\ge2$ and every $\beta\le2\times10^{-6}$, the estimate of \textup{\hlink{w:hyp:P1}{(P1$'$)}} holds on the lattice with $\ell=a$, for source families of bounded support (Remark~\ref{w:rem:mobiusP1}(iii)).
+\end{corollary}
+\begin{proof}
+This is Theorem~\ref{thm:final0}(a).
+\end{proof}
+\noindent\emph{Scope.} The statement is at fixed $\beta$ and fixed $a$. It is not \textup{\hlink{w:hyp:P1}{(P1$'$)}} along the trajectory, which requires $\ell$ physical and $a\to0$ (Lemma~\ref{lem:fixed-scale-steps}).
+
+\begin{hypothesis}[\textup{(J1)} Per-step evolution of the effective interaction]\label{hyp:I1-revised}
+Fix $N\ge2$, blocking factor $3$ ($n_{k+1}=n_k/81$), the action $S=\beta S_{\mathrm W}$ with $S_{\mathrm W}=\sum_P\sigma(W_P)$, $\sigma\in[0,2]$, $\beta=2N/g^2$, and $b_0=\frac{11N}{48\pi^2}$. Let $\beta(\cdot)$ be a fixed continuous, strictly decreasing function of physical scale, with $\beta(\ell)\to\infty$ as $\ell\to0$, $\beta(\ell)\to0$ as $\ell\to\infty$, and $\beta(3\ell)\ge\psi(\beta(\ell))$ for an increasing $\psi$ with $\psi>0$ on $(0,\infty)$. \textup{(J1)} asserts that there are a class $\mathcal W$ of gauge-invariant interactions, exponents $m'>m>0$, $\lambda\in(0,1)$, constants $C_{\mathrm{traj}},r_*<\infty$, and $\beta_D>C_{\mathrm{traj}}$, $\varepsilon_D>0$ with $\alpha_m(\beta S_{\mathrm W})\le1-2\varepsilon_D$ for $\beta\le\beta_D$, such that, uniformly in $a\le a_1$ and in the volume, along the trajectory with $R_0=0$, writing $\Phi_k=\beta_kS_{\mathrm W}+R_k$:
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item \emph{Closure.} The blocking map sends $\mathcal W$ into $\mathcal W$.
+\item \emph{Running.} $|\beta_k-\beta(3^ka)|\le C_{\mathrm{traj}}$, and $k_c:=\min\{k\ge1:\beta_k\le\beta_D\}$ is finite.
+\item \emph{Remainder.} With $\|\Phi\|_m=\sup_b\sum_{X\ni b}e^{m\,\mathrm{diam}X}\operatorname{osc}\Phi_X$, for $k<k_c$, $\|R_{k+1}\|_{m'}\le\lambda\|R_k\|_{m'}+r_k$ with $\sup_kr_k\le r_*$.
+\end{enumerate}
+\end{hypothesis}
+\noindent\emph{Relation to the window step.} Items (1) and (3) are the one-shape case of \textup{\hlink{hyp:WS}{(WS$_k$)}} of \S\ref{sec:windowstep}, with $\mathcal S$ the plaquette alone, $B_k=\{\beta_k\}$ and $\varepsilon_k$ the bound on $\|R_k\|$, up to the choice of norm ($\|\cdot\|_{m'}$ here, $\|\cdot\|_{\sharp,\gamma}$ there). Lemma~\ref{lem:I1-exit-and-margin}(2) is the corresponding case of the final check \textup{(F)}, and Proposition~\ref{prop:WS} with Theorem~\ref{thm:dobclosure} is the more general form, with finitely many loop shapes, already connected to \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}. Hypothesis~\ref{hyp:I1-revised} is recorded for its explicit link to \textup{(X1)} (Corollary~\ref{cor:X1-exit-scale}) and to Theorem~\ref{thm:I-chain}; it is not a separate formulation of the open problem.
+
+\begin{lemma}[Exit remainder, Dobrushin margin and exit scale under \textup{(J1)}]\label{lem:I1-exit-and-margin}
+Assume Hypothesis~\ref{hyp:I1-revised}, and write $\ell_k=3^ka$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item $\|R_{k_c}\|_{m'}\le r_*/(1-\lambda)$.
+\item There is $c_{m,m'}<\infty$ with $\alpha_m(\Phi_{k_c})\le\alpha_m(\beta_{k_c}S_{\mathrm W})+c_{m,m'}\|R_{k_c}\|_{m'}$. Hence, if $c_{m,m'}r_*/(1-\lambda)<\varepsilon_D$, then $\alpha_m(\Phi_{k_c})<1-\varepsilon_D$.
+\item $\beta(\ell_{k_c})\in\big[\psi(\beta_D-C_{\mathrm{traj}}),\ \beta_D+C_{\mathrm{traj}}\big]$, an interval in $(0,\infty)$ independent of $a$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) From $R_0=0$, induction gives $\|R_{k_c}\|_{m'}\le\sum_{j<k_c}\lambda^{k_c-1-j}r_j\le r_*/(1-\lambda)$.
+(2) $\delta$ is subadditive, so $\alpha_m(\Phi+R)\le\alpha_m(\Phi)+\alpha_m(R)$ with $\alpha_m$ as in Lemma~\ref{w:lem:dobcov}. Since $\alpha_m(R)$ is a weighted sum of $\delta(R_X)$ with a factor at most polynomial in $|X|$, and $|X|$ is at most polynomial in $\mathrm{diam}X$, $\alpha_m(R)\le c_{m,m'}\|R\|_{m'}$ for $m'>m$. With (1) and $\beta_{k_c}\le\beta_D$, $\alpha_m(\Phi_{k_c})\le1-2\varepsilon_D+c_{m,m'}r_*/(1-\lambda)<1-\varepsilon_D$.
+(3) Upper: $\beta(\ell_{k_c})\le\beta_{k_c}+C_{\mathrm{traj}}\le\beta_D+C_{\mathrm{traj}}$. Lower: by minimality $\beta_{k_c-1}>\beta_D$, so $\beta(\ell_{k_c-1})>\beta_D-C_{\mathrm{traj}}>0$, and $\beta(\ell_{k_c})=\beta(3\ell_{k_c-1})\ge\psi(\beta(\ell_{k_c-1}))\ge\psi(\beta_D-C_{\mathrm{traj}})>0$.
+\end{proof}
+
+\begin{corollary}[Physical exit scale \textup{(X1)}]\label{cor:X1-exit-scale}
+Under Hypothesis~\ref{hyp:I1-revised}, $\ell_{k_c}\in[\ell_-,\ell_+]$ with $\ell_-=\beta^{-1}(\beta_D+C_{\mathrm{traj}})$ and $\ell_+=\beta^{-1}(\psi(\beta_D-C_{\mathrm{traj}}))$, both independent of $a$. This is \textup{(X1)} of Theorem~\ref{w:thm:crossred}.
+\end{corollary}
+\begin{proof}
+$\beta(\cdot)$ is a continuous strictly decreasing bijection onto $(0,\infty)$, so $\beta^{-1}$ maps the interval of Lemma~\ref{lem:I1-exit-and-margin}(3) onto $[\ell_-,\ell_+]$.
+\end{proof}
+
+\begin{remark}[Remainder requirement and window-step exit condition]\label{rem:betaD-remainder-bottleneck}
+By Lemma~\ref{lem:I1-exit-and-margin}(2), preserving $\alpha_m(\Phi_{k_c})<1-\varepsilon_D$ in the one-shape (plaquette-only) setting requires the absolute per-step remainder bound
+\[
+r_*<\frac{(1-\lambda)\,\varepsilon_D}{c_{m,m'}} .
+\]
+In four dimensions each link lies in $6$ plaquettes, each with $3$ other links, and $\delta(\beta\sigma)=2\beta$, so Lemma~\ref{w:lem:dobcov} gives $\sum_{b'}C_{bb'}\le\frac12\cdot6\cdot3\cdot2\beta=18\beta$. The plaquette-only Dobrushin threshold is therefore $\beta_D\approx1/18$, somewhat smaller with the weights $e^{md}$. It is not the Koteck\'y--Preiss range $2\times10^{-6}$ of Theorem~\ref{thm:final0}(a). Hypothesis~\ref{hyp:I1-revised} also needs $C_{\mathrm{traj}}<\beta_D$: the trajectory must be tracked to an accuracy below $\beta_D$ down to the exit.
+
+In the window-step form of \S\ref{sec:windowstep} there is no single threshold $\beta_D$. The exit condition is \textup{(F)} on the final error $\varepsilon_K$ over a box $B_K\subset\R^{\mathcal S}$ of loop-shape couplings,
+\[
+\tfrac12\big(3e^{2\varepsilon_K}-1\big)\sup_{c\in B_K}\bar\alpha(c)+2\varepsilon_Ke^{4\varepsilon_K}\le1-\delta,
+\]
+so the available margin is governed by $1-\delta-\sup_{c\in B_K}\bar\alpha(c)$, not by $\beta_D$. Intermediate errors $\varepsilon_k$ may be larger, provided each step \textup{\hlink{hyp:WS}{(WS$_k$)}} maps $(B_k,\varepsilon_k)$ into $(B_{k+1},\varepsilon_{k+1})$ across the $K$ steps from $a_*$ to $\ell_\diamond$, using non-abelian structure (Corollary~\ref{w:cor:abelian}).
+
+Closure of the interaction class, an absolute remainder bound meeting these exit conditions, and the trajectory accuracy $C_{\mathrm{traj}}<\beta_D$ are the open content of \textup{(J1)}, and the window-step form of the first two is the content of \textup{(O2)}. Perturbative bounds of order $\beta_k^{-1}$ supply none of them at order-one coupling. By Corollary~\ref{cor:X1-exit-scale}, \textup{(J3)} is not a separate input: it follows from \textup{(J1)}(2).
+\end{remark}
+
+\begin{theorem}[From the inputs to \textup{(P1$'$)}, conditional]\label{thm:I-chain}
+Assume, uniformly in $a\le a_1$ and in the torus volume:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \textup{(J1)} at the exit: the effective interaction $S_{k_c(a)}=\sum_X\Phi_X$ is gauge invariant and $\alpha_m(\Phi)<1-\varepsilon$, with $\alpha_m$ as in Lemma~\ref{w:lem:dobcov};
+\item \textup{(J3)}, that is \textup{(X1)}, and \textup{(J2)}, that is \textup{(X3)}, of Theorem~\ref{w:thm:crossred};
+\item \textup{(O3)}: the blocked measure at scale $k_c(a)$ admits a Haar-local polymer representation satisfying the Kotecký--Preiss condition uniformly.
+\end{enumerate}
+Then \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} hold at scale $\ell_+$, and the conclusions of Theorem~\ref{thm:final} hold.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{w:prop:HTnorm}(b) and Lemma~\ref{w:lem:dobcov}, (a) gives \textup{(X2)} with weight $e^{md}$. With (b), all of \textup{(X1)}--\textup{(X3)} hold. With (c), the final clause of Theorem~\ref{w:thm:crossred} gives \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell_+$, and Theorem~\ref{thm:final} applies.
+\end{proof}
+\noindent\emph{Status.} The implication is proved. Its hypotheses (a)--(c) are open along the trajectory, so \textup{\hlink{w:hyp:P1}{(P1$'$)}} remains open there.
+
+\noindent\emph{Via the window.} Hypothesis (a) of Theorem~\ref{thm:I-chain} may be replaced by \textup{(O2)} together with \textup{(R3)} and \textup{\hyperref[uv:G]{(G)}} at $\ell_\diamond$: by Proposition~\ref{prop:WS} these give \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}, and Remark~\ref{rem:Ddiamond-to-X2} gives \textup{(X2)}. \textup{(X1)}, \textup{(X3)} and \textup{(O3)} are still required.
+
+\subsection{Continuum coupling trajectory and regulator requirements}
+
+Along the four-dimensional $\mathrm{SU}(N)$ continuum scaling trajectory with physical scale $\Lambda$, the bare lattice coupling scales as
+\begin{equation}
+\label{eq:beta-trajectory}
+  \beta(a) \;=\; \frac{11N^2}{12\pi^2}\log\!\left(\frac{1}{a\Lambda}\right) + O\!\left(\log\log\frac{1}{a\Lambda}\right) \;\xrightarrow{\;a \to 0^+\;}\; \infty.
+\end{equation}
+A blocking window from a reference scale $a_*$ to a crossover exit scale $\ell_\diamond$ spans $K=O\big(\log(\ell_\diamond/a_*)\big)$ renormalization-group steps. This $K$ is independent of $a$ when $a_*$ and $\ell_\diamond$ are fixed physical scales.
+
+An infrared scale $1/\ell$ may be imposed in the block decomposition, so the regulator is a kinematical parameter and no spectral gap is assumed. A regulator argument of this kind also needs the resolvent of the covariant Laplacian to be dominated by the free massive kernel. For scalar ($\mathrm{U}(1)$) connections this is the classical diamagnetic inequality. For $\mathrm{SU}(N)$ connections we do not establish an analogue. We record it as an open requirement:
+\begin{equation}
+\label{eq:diamagnetic-bound}
+  \textup{(DIA)}\qquad
+  \bigl|\bigl((-D_A^2 + m_\ell^2)^{-1} f\bigr)(x)\bigr|
+  \;\le\;
+  \bigl((-\Delta + m_\ell^2)^{-1} |f|\bigr)(x),
+  \qquad m_\ell \sim \ell^{-1},
+\end{equation}
+required uniformly over background configurations. (DIA) is not used as established anywhere below.
+
+\subsection{One-loop determinant expansion and non-Abelian separation ($b_0>0$)}
+
+Expanding the blocked action around a background configuration $U^*$ to one loop gives the background-dependent structure of Proposition~\textup{\texttt{w:prop:oneloop}}:
+\begin{equation}
+\label{eq:oneloop-expansion}
+  S_{k+1}(V)
+  \;=\;
+  \beta_k\, S_W(U^*)
+  + \frac{1}{2}\log\det\nolimits'\mathcal{H}_\perp(U^*)
+  - \frac{1}{2}\log\det\Delta^{\mathrm{D}}_{U^*}
+  + \mathcal{R}_{\mathrm{loop}}(U^*, V)
+  + O(\beta_k^{-1}),
+\end{equation}
+where $\mathcal{H}_\perp(U^*)$ and $\Delta^{\mathrm{D}}_{U^*}$ are the transverse Hessian and the Dirichlet/gauge-fixed fluctuation operator in background $U^*$.
+\begin{itemize}
+  \item \textbf{Abelian $\mathrm{U}(1)$ regime.} Parallel-transport commutators vanish, so $\mathcal{H}_\perp$ and $\Delta^{\mathrm{D}}$ are background-independent up to $O(\beta_k^{-1})$. No $\log(\ell/a)$-driven decrement along $S_W$ is generated at leading order. This is consistent with Corollary~\textup{\texttt{w:cor:abelian}}.
+  \item \textbf{Non-Abelian $\mathrm{SU}(N)$ regime.} Commutators in $\mathcal{H}_\perp(U^*)$ and $\Delta^{\mathrm{D}}_{U^*}$ produce a background-proportional term
+  \begin{equation}
+  \label{eq:b0-decrement}
+    \delta_{\mathrm{1\text{-}loop}} S_{k+1}
+    \;=\;
+    -4N b_0 (\log 3)\, S_W(U^*) + \cdots,
+    \qquad b_0 > 0,
+  \end{equation}
+  which is the asymptotic-freedom step decrement. The one-loop step is perturbative. At crossover or strong coupling ($\beta_k=O(1)$) the perturbative control is lost, and the interaction class is not closed beyond a single strong-coupling step. The disordered fibre lower bound \textup{(FED)} is group-blind at one step, by the conditional-averaging identity $e^{-S_{k+1}(W)}=\mathbb{E}_{\mathrm{Haar}}[e^{-S_k}\mid Q=W]$. Its control at the exit is to be supplied by \textup{(J1)} and Proposition~\textup{\texttt{w:prop:HTnorm}\textup{(a)}}; this is not yet shown.
+\end{itemize}
+
+\subsection{Finite-window error propagation and \textup{(D$_\diamond$)} $\Rightarrow$ \textup{(X2)}}
+
+Along a window of $K$ steps independent of $a$, suppose remainders $\varepsilon_j\ge0$ satisfy $\varepsilon_{j+1}\le\lambda_j\varepsilon_j+r_j$ with $\lambda_j\le\bar\lambda$ and $r_j\le\bar r$ for $0\le j<K$. Induction gives
+\begin{equation}
+\label{eq:finite-window-bound}
+  \varepsilon_K
+  \;\le\;
+  \bar\lambda^K\varepsilon_0 + \bar r\sum_{j=0}^{K-1}\bar\lambda^j.
+\end{equation}
+This is bounded independently of $a$ whenever $\varepsilon_0$, $\bar r$ and $K$ are, and $\bar\lambda\ge0$ is fixed (Lemma~0.8(iv)). It does not supply the contraction ruled out by Theorem~\textup{\texttt{w:thm:nocontract}}; it uses only the fixed length of the window.
+
+\subsubsection{Dobrushin influence at the exit}
+
+Using $\|\Phi\|_{\sharp,\gamma}=\sup_x\sum_{X\ni x}|X|\,\|\Phi_X\|_\infty\,e^{\gamma\operatorname{diam}X}$ and $\alpha_m=\sup_x\sum_{y\ne x}C_{xy}e^{m\,d(x,y)}$ with $\alpha^\sharp=\alpha_0$, Lemma~\textup{\texttt{lem:dobstabm}} gives
+\begin{equation}
+\label{eq:dobstabm}
+  \alpha_m(A_c+R)
+  \;\le\;
+  e^{m r_{\mathcal{S}}}\cdot \tfrac{1}{2}\bigl(3e^{2\varepsilon}-1\bigr)\,\bar\alpha(c)
+  + 2\|R\|_{\sharp,m}\,e^{4\varepsilon},
+  \qquad \varepsilon=\|R\|_{\sharp,0},
+\end{equation}
+with shape range $r_{\mathcal S}$. The right-hand side is at most $1-\delta/2$ under the smallness condition
+\begin{equation}
+\label{eq:SM}
+  \textup{(SM)}\qquad
+  e^{m r_{\mathcal S}}\cdot \tfrac12\bigl(3e^{2\varepsilon}-1\bigr)\,\bar\alpha(c)
+  + 2\|R\|_{\sharp,m}e^{4\varepsilon}\;\le\;1-\frac{\delta}{2},
+\end{equation}
+together with $\bar\alpha(c)\le 1-\delta$ from (F). (SM) is a hypothesis. The estimates in this section do not derive it from (F), because the remainder term is not bounded in terms of $\varepsilon$ alone.
+
+Under (R3) ($\Phi^{(a)}_\diamond\to\Phi^\infty_\diamond$ in $\|\cdot\|_{\sharp,\gamma}$) and (G) (Gibbsianness of the block law at $\ell_\diamond$), Corollary~\textup{\texttt{cor:marginGap}(i)} gives the weighted exit bound from the unweighted one:
+\begin{equation}
+\label{eq:ddiamond-to-x2}
+  \textup{(D$_\diamond$)} + \textup{(R3)} + \textup{(G)}
+  \;\Longrightarrow\;
+  \textup{(X2)}:\quad \alpha_{m_{\mathrm D}}(\Phi^{(a)}_\diamond)\le 1-\frac{\delta}{4},
+  \qquad m_{\mathrm D}=\min\Big\{\gamma,\frac{\gamma\delta}{4A}\Big\},
+\end{equation}
+uniformly for $a\le a_0$.
+
+\subsubsection{Free-boundary M\"obius reduction and conditional closure of (P1$'$)}
+
+For the free-boundary M\"obius activities
+\begin{equation}
+\label{eq:free-mobius}
+  \Phi_{\mathrm{fr}}(X;J)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log Z_Y(J),
+  \qquad
+  \Delta\Phi_{\mathrm{fr}}(X;J)=\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0),
+\end{equation}
+Theorem~\textup{\texttt{w:thm:freeMob}\textup{(iv)}} establishes central covariance (P2) for $\Phi_{\mathrm{fr}}$. The remaining free-boundary input has two parts:
+\begin{itemize}
+  \item \textbf{(NV)} non-vanishing of $Z_Y(J)$ for $|J|\le r$, so that $\log Z_Y(J)$ is analytic on the source domain. This is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i);
+  \item \textbf{(DD)} the bound of (P1$'$) for $\Delta\Phi_{\mathrm{fr}}(X;J)$ with at most two sources at scale $\ell$. This is a spanning-disc decay statement for $\Phi_{\mathrm{fr}}$, and by Remark~\textup{\texttt{w:rem:freeMob}(ii)} it is equivalent in content to the area law.
+\end{itemize}
+(NV) and (DD) together are \textup{(TD$^{\mathrm{free}}_\ell$)}, and by Remark~\textup{\texttt{w:rem:freeMob}(i)} they give (P1$'$)+(P2) directly, since $\Phi_{\mathrm{fr}}$ represents the measure itself. (DD) is the (P1$'$) bound for this family, so the route reduces (P1$'$) to one estimate and does not prove it.
+
+\begin{theorem}[Conditional closure of (P1$'$)]
+\label{thm:conditional-p1prime-enriched}
+Let $\beta(a)\to\infty$ as $a\to0^+$ in four-dimensional $\mathrm{SU}(N)$ lattice gauge theory.
+\begin{enumerate}
+  \item \textbf{Crossover route.} Assume \textup{(O2)} (via \textup{(P$_0$)}, \textup{(WS$_0$)}--\textup{(WS$_{K-1}$)} on a fixed-$K$ window, and (F)), together with \textup{(R3)}, \textup{(G)}, \textup{(X1)}, \textup{(X3)} and \textup{(O3)}. Then \textup{(P1$'$)} and \textup{(P2)} hold at scale $\ell_+$, and Theorem~\textup{\texttt{thm:final}} gives the gap in every nontrivial limit. Excluding the trivial limit needs \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
+  \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P1$'$) and (P2) hold at scale $\ell$ (Remark~\textup{\texttt{w:rem:freeMob}(i)}). Since (DD) contains the (P1$'$) bound, this is a reduction, not an independent proof.
+\end{enumerate}
+Unconditional closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}, or else (DD).
+\end{theorem}
+
+\begin{proposition}[Sub-obligation split of \textup{(TD$^{\mathrm{free}}_\ell$)}]
+\label{prop:td-free-subobligations}
+\textup{(TD$^{\mathrm{free}}_\ell$)} holds if and only if both of the following hold:
+\begin{enumerate}
+  \item \textbf{Zero-freeness \textup{(TD-ZF)}} \textup{(}$=$\textup{(NV))}: every $Z_Y(J)$, including $Z_Y(0)$, is non-vanishing for all sources satisfying the budget of \textup{(P1$'$)}, so that $\Phi_{\mathrm{fr}}(X;J)$ and $\Delta\Phi_{\mathrm{fr}}(X;J)$ are defined without branch ambiguity;
+  \item \textbf{Spanning-disc decay \textup{(TD-SD)}} \textup{(}$=$\textup{(DD))}: $\Delta\Phi_{\mathrm{fr}}(X;J)$, for families of at most two sources, satisfies the \textup{(P1$'$)} bound \textup{(}Remark~\textup{\texttt{w:rem:freeMob}(ii)}\textup{)}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+This is the definition of \textup{(TD$^{\mathrm{free}}_\ell$)} in Remark~\textup{\texttt{w:rem:freeMob}(i)}, split into its two clauses. Non-vanishing makes each $\log Z_Y(J)$ well defined on the source domain, and the subtraction at $J=0$ isolates $\Delta\Phi_{\mathrm{fr}}(X;J)$.
+\end{proof}
+
+\begin{theorem}[Conditional reduction via \textup{(TD$^{\mathrm{free}}_\ell$)}]
+\label{thm:td-free-conditional-closure}
+Assume \textup{(TD-ZF)} and \textup{(TD-SD)}. Then:
+\begin{enumerate}
+  \item \textup{(P2)} holds for $\Phi_{\mathrm{fr}}$, by Theorem~\textup{\texttt{w:thm:freeMob}(iv)}; and
+  \item \textup{(P1$'$)} holds for $\Phi_{\mathrm{fr}}$ at scale $\ell$, by \textup{(TD-SD)}, so the pair \textup{(P1$'$)+(P2)} holds without a separate proof of \textup{(P2)} for non-covariant exit expansions.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Item 1 is Theorem~\textup{\texttt{w:thm:freeMob}(iv)}. Item 2 is \textup{(TD-SD)}, which is well posed by \textup{(TD-ZF)}.
+\end{proof}
+\noindent\emph{Status.} \textup{(TD-ZF)} is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i). \textup{(TD-SD)} is open along $\beta(a)\to\infty$. \textup{(TD-SD)} contains the \textup{(P1$'$)} bound, so this theorem is a reduction, not a proof of \textup{(P1$'$)}. The crossover route of Theorem~\ref{thm:conditional-p1prime-enriched} is an alternative sufficient condition; the two routes are not shown to be equivalent.
+
+\begin{proposition}[Disc-support reduction of \textup{(TD-SD)}]
+\label{prop:disc-support}
+Let $C=\partial D$ be a planar loop, $R$ a representation with $k(R)\not\equiv0\pmod N$, and $\omega=e^{2\pi i k(R)/N}$, of order $N'>1$. Consider the source family $J\,W_R(C)$, with $|J|\le r$. Call a set of blocks $Y$ \emph{open for $C$} if either $C\not\subseteq L(Y)$, or $C\subseteq L(Y)$ and the projection of $R(Y)$ misses one fine face inside $D$ and one outside $D$. Otherwise $Y$ \emph{closes a disc}. For a function $g$ of $J$, define its charged part
+\[
+  P_{\mathrm{ch}}\,g(J)=g(J)-\frac1{N'}\sum_{j=0}^{N'-1}g(\omega^jJ).
+\]
+\begin{enumerate}
+\item \emph{Support rule \textup{(proved, using \textup{(TD-ZF)}, which holds for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i))}.} If $X$ is open for $C$, then $P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)=0$.
+\item \emph{Reduced bound \textup{(open)}.} \textup{(TD-SD)} for the charged part is equivalent to
+\[
+  \sup_{|J|\le r}\sum_{\substack{X\ni v\\ X\text{ closes a disc}}}\bigl|P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)\bigr|\,e^{b|X|}\le a_0 .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Openness is inherited by subsets: $R(Y)\subseteq R(X)$ for $Y\subseteq X$, so a missed face stays missed, and $C\not\subseteq L(X)$ implies $C\not\subseteq L(Y)$. Let $F_Y(J)=\log Z_Y(J)-\log Z_Y(0)$, defined by \textup{(TD-ZF)}. If $C\not\subseteq L(Y)$, then $F_Y\equiv0$, because in Theorem~\ref{w:thm:freeMob} a source enters $Z_Y$ only when its support lies in $L(Y)$. If $C\subseteq L(Y)$ and $Y$ is open, the cochain of Lemma~\ref{w:lem:centralcancel} used in Remark~\ref{w:rem:freeMob}(ii) gives $m$ with $\delta m=0$ on $P(Y)$ and $\langle m,C\rangle=1$. The substitution $U_l\mapsto z^{m_l}U_l$ in the proof of Theorem~\ref{w:thm:freeMob}(iv) then gives $Z_Y(\omega J)=Z_Y(J)$. Hence $F_Y(\omega J)=F_Y(J)$ and $P_{\mathrm{ch}}F_Y=0$. Since $P_{\mathrm{ch}}$ is linear,
+\[
+  P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}P_{\mathrm{ch}}F_Y(J)=0 .
+\]
+(2) By (1), only polymers that close a disc contribute to the charged sum, so the restricted bound is the charged part of \textup{(TD-SD)}.
+\end{proof}
+
+\begin{remark}[Why the decay cannot be topological]
+\label{rem:disc-noarea}
+Part (1) of Proposition~\ref{prop:disc-support} uses only a cohomological invariant: it decides which polymers can carry the loop, but not how large their contribution is. By Corollary~\ref{w:cor:noarea}, twist free energies depend only on the boundary of the twist surface and carry no area term, so no invariant of this kind yields $e^{-\sigma\,\mathrm{Area}}$. The bound in (2), that a disc closes only at a cost exponential in the number of blocks it needs, is an energetic estimate. It is the switch-on statement of Remark~\ref{w:rem:freeMob}(ii), equivalent in content to confinement, and it is open along the trajectory. The neutral part $(1-P_{\mathrm{ch}})$, including powers $W_R^n$ with $N'\mid n$, is not covered by (1) and needs the neutral-sector mixing of Remark~\ref{w:rem:freeMob}(iv).
+\end{remark}
+
+\begin{theorem}[Source normalization and zero-freeness of the free-boundary activities]\label{w:thm:wJ}
+Let $Z_J(Y)$ be the free-boundary partition function of Theorem~\ref{w:thm:freeMob}, in which a source $J_iF_i$ enters if and only if $\operatorname{supp}F_i\subseteq L(Y)$. Consider at most two sources $F_1,F_2\in\cA$ with the budget of \hlink{w:hyp:P1}{(P1$'$)}. Every source support meets at least one block, so the budget at that block gives $|J_i|\,\|F_i\|_\infty\le r$ for each $i$, and hence $\|\sum_iJ_iF_i\|_\infty\le2r$. Put $I(Y)=\{i:\operatorname{supp}F_i\subseteq L(Y)\}$ and
+\[
+  w_J(Y)=\frac{Z_J(Y)}{Z_0(Y)}=\mathbb E^{\mathrm{fr}}_{Y}\Big[\exp\Big(\sum_{i\in I(Y)}J_iF_i\Big)\Big],\qquad w_J(\varnothing)=1,
+\]
+where $\mathbb E^{\mathrm{fr}}_Y$ is the free-boundary Wilson measure on $L(Y)$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Zero-freeness.} If $r<\tfrac12\log2$, then $|w_J(Y)-1|\le e^{2r}-1<1$ for every $Y$, at every $\beta$, every $a$ and every volume. Hence $Z_J(Y)=Z_0(Y)\,w_J(Y)\ne0$, and \textup{(TD-ZF)} holds.
+\item \emph{Source-normalized M\"obius identity.} With $\log w_J$ the principal branch,
+\[
+  \Delta\Phi_{\mathrm{fr}}(X;J)=\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log w_J(Y).
+\]
+The vacuum and interface free energies of Lemma~\ref{w:lem:unsub} do not appear.
+\item \emph{Support.} $\Delta\Phi_{\mathrm{fr}}(X;J)=0$ unless $I(X)\ne\varnothing$ and $X$ is connected for the adjacency in which two blocks are adjacent when their closed cubes intersect. A nonzero activity is therefore anchored at the sources; there can be arbitrarily many such $X$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $Z_0(Y)>0$, since its integrand is positive. For complex $z$, $|e^z-1|\le e^{|z|}-1$, and $|\sum_{i\in I(Y)}J_iF_i|\le|J_1|\,\|F_1\|_\infty+|J_2|\,\|F_2\|_\infty\le2r$. So $|w_J(Y)-1|\le\mathbb E^{\mathrm{fr}}_Y|e^{\sum J_iF_i}-1|\le e^{2r}-1$, which is less than $1$ when $r<\tfrac12\log2$. Then $\operatorname{Re}w_J(Y)>0$, the principal logarithm is analytic on the source domain, and it agrees with continuation from $J=0$. (ii) $\log Z_J(Y)=\log Z_0(Y)+\log w_J(Y)$, and the M\"obius transform is linear. (iii) If $I(X)=\varnothing$, then $w_J(Y)=1$ for every $Y\subseteq X$. The connectivity clause is the first statement of Theorem~\ref{w:thm:freeMob}(ii), which holds at every $J$, applied at $J$ and at $0$.
+\end{proof}
+\noindent\emph{Status.} Theorem~\ref{w:thm:wJ} is proved. Part (i) closes the zero-freeness clause \textup{(TD-ZF)} $=$ \textup{(NV)} of \textup{(TD$^{\mathrm{free}}_\ell$)} for every source radius $r<\tfrac12\log2$; \hlink{w:hyp:P1}{(P1$'$)} asks only for some $r>0$. The remaining clause, \textup{(TD-SD)} $=$ \textup{(DD)}, is open, and so is \hlink{w:hyp:P1}{(P1$'$)}.
+
+\begin{hypothesis}[(B-neu) Activity smallness for the source-subtracted activities]\label{w:lem:wJsmall}
+\emph{(Open.)} There are $C_0<\infty$ and, for every $L'\ge1$, a number $\varepsilon(L')$ with $\varepsilon(L')\to0$ as $L'\to\infty$, all independent of $a\le a_*$, of the volume and of the sources, such that at scale $\ell'=L'\ell$, for $r<\tfrac12\log2$ and every connected $X$,
+\[
+  \sup_{|J|\le r}\big|(1-P_{\mathrm{ch}})\Delta\Phi_{\mathrm{fr}}(X;J)\big|
+  \;\le\;C_0\,\varepsilon(L')^{|X\setminus N_S|},
+  \tag{B-neu}
+\]
+where $N_S$ is the set of blocks met by the sources. The charged analogue \textup{(B-ch)} is the same bound for $P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}$. By Proposition~\ref{prop:disc-support} it concerns only disc-closing $X$, for which $|X\setminus N_S|\ge A'/\ell'^2-|N_S|$. So \textup{(B-ch)} contains the area law, and is a separate confinement input.
+\end{hypothesis}
+
+\noindent\emph{What \textup{(B-neu)} says.} By Theorem~\ref{w:thm:wJ}(ii), $\Delta\Phi_{\mathrm{fr}}(X;J)$ is the $|X|$-th mixed difference, over insertion of the blocks of $X$, of $\log\mathbb E^{\mathrm{fr}}_Y[e^{J\cdot F}]$. \textup{(B-neu)} asserts that every block of $X$ away from the sources must change a local source expectation, jointly with the others, and that each such block costs a factor $\varepsilon(L')$. A pairwise bound on single insertions gives only $2^{|X|}e^{-m\operatorname{diam}X}$ (Remark~\ref{w:rem:freeMob}(iii)), which does not have this form.
+
+\begin{remark}[Routes to \textup{(B-neu)}, and the truncation error]\label{w:rem:wJroutes}
+\emph{(Open.)} A proof of \textup{(B-neu)} from the finite-size theory must supply three steps, each with constants uniform in $a$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Mixing hypothesis on free-boundary unions of blocks.} Postulate~\ref{w:ext:OP} concerns the Gibbs specification of a finite-range interaction, with boundary-condition cross-ratios $\Theta_V$ (Definition~\ref{w:def:C1}). $\mathbb E^{\mathrm{fr}}_Y$ is a fine-lattice measure on a region of arbitrary topology with free boundary. Transferring \textup{(C1$_G$)} from a blocked interaction to these measures is itself open.
+\item \emph{Truncation.} If the blocked interaction $\Phi^{\mathrm{blk}}$ is used, it is quasi-local, not finite-range. With $\tau(R)=\sup_{a\le a_*}\sup_x\sum_{X\ni x,\ \operatorname{diam}X>R}\|\Phi^{\mathrm{blk}}_X\|_\infty$, the route must prove a bound of the following form. This is a \emph{target estimate}, not a consequence of the existing assumptions:
+\[
+  \varepsilon(L')\;\le\;\varepsilon_{\mathrm{mix}}(L')\;+\;c(L',M)\,\tau(R),
+\]
+with $c(L',M)$ explicit and uniform in $a$. The dependence of $c$ on $R$, on the source support and on the test-volume geometry must be controlled, and $R=R(L')$ must be chosen so that the second term tends to $0$ without destroying the finite-size mixing threshold. A bound that holds for each $a$ separately does not suffice.
+\item \emph{(F1).} Postulate~\ref{w:ext:OP} is proved only modulo the cardinality-uniformity (F1) (Remark~\ref{w:rem:F1}).
+\end{enumerate}
+The interaction bound $M$ of Postulate~\ref{w:ext:OP} is of order $\beta(a)$ on the fine lattice, so the route must pass through the blocked interaction, and hence through \textup{(G)} and \textup{(J1)}. Remark~\ref{w:rem:singleK} records that the finite-size step needs one fixed cube size, not a decay rate.
+\end{remark}
+
+\paragraph{From blocked-specification cross-ratios to source-subtracted activities.}
+Throughout, $\Phi$ is a finite-range interaction on the block lattice $\Lambda_*$ satisfying the hypotheses of Postulate~\ref{w:ext:OP}, $\mathcal V$ is a finite family of $K$-cubes, and $\tau$ is a fixed configuration of all bonds of $\Lambda_*$, used as boundary condition. For $\mathcal D\subseteq\mathcal V$ write $Z(\mathcal D\mid\tau)=Z(\cup\mathcal D\mid\tau)$, with the volume convention \textup{(E$^+$)} below, and $Z(\varnothing\mid\tau)=1$. \cite{BCO12} is written for site spins on $\Z^d$; we use it through the following encoding.
+
+\emph{Site encoding.} Orient every bond of $\Lambda_*$ in the positive coordinate direction and assign to each vertex $y$ the composite spin $\sigma_y=(V_{(y,y+\hat\mu)})_{\mu=1}^d\in G^d$. Every bond is the forward bond of exactly one vertex, so $V\mapsto\sigma$ is a bijection of configurations, and it carries the product Haar measure on bonds to the product over vertices of the normalized Haar measure of the compact group $G^d$. For a bond set $X$ let $\iota(X)$ be the set of lower endpoints of its bonds; bonds of $X$ with a common lower endpoint give one site of $\iota(X)$. The site interaction is $\tilde\Phi_Y=\sum_{X:\,\iota(X)=Y}\Phi_X$, a function of $(\sigma_y)_{y\in Y}$. Its range is at most $R+1$. With the norm $\|\Phi\|=\sup_b\sum_{X\ni b}\|\Phi_X\|_\infty$ of \S\ref{w:sec:FS}, a supremum over single bonds, and since $y\in\iota(X)$ exactly when $X$ contains one of the $d$ forward bonds at $y$,
+\[
+\|\tilde\Phi\|=\sup_y\sum_{Y\ni y}\|\tilde\Phi_Y\|_\infty\le\sup_y\sum_{\mu=1}^d\sum_{X\ni(y,y+\hat\mu)}\|\Phi_X\|_\infty\le d\,\|\Phi\|.
+\]
+This is an upper bound from grouping and the union bound; the norm of an individual term is unchanged by the pullback.
+
+\emph{Volume convention.} For a set $\Lambda$ of sites put
+\[
+E^+(\Lambda)=\{(y,y+\hat\mu):\ y\in\Lambda,\ 1\le\mu\le d\},\tag{E$^+$}
+\]
+and let $Z(\Lambda\mid\tau)$ denote $Z_{E^+(\Lambda)}(\tau)$ in the sense of \S\ref{w:sec:FS}: the bonds of $E^+(\Lambda)$ are integrated, all other bonds are frozen at $\tau$, and the energy is $\sum_{X\cap E^+(\Lambda)\ne\varnothing}\Phi_X$ with exterior arguments at $\tau$. A bond lies in $E^+(\Lambda)$ exactly when its lower endpoint lies in $\Lambda$, so $X$ meets $E^+(\Lambda)$ exactly when $\iota(X)$ meets $\Lambda$, and the energy equals $\sum_{Y\cap\Lambda\ne\varnothing}\tilde\Phi_Y$. Since the bijection also carries the a priori measure on $E^+(\Lambda)$ to that on the sites of $\Lambda$, $Z(\Lambda\mid\tau)$ is exactly the site-system partition function on $\Lambda$ with exterior $\tilde\tau$. Bonds that cross a cube boundary in the positive direction belong to the cube of their lower endpoint; this fixes which bonds a cube $C_K$ of \S\ref{w:sec:FS} contains when the results of this block are used. The convention \textup{(E$^+$)} is adopted for this block only; other finite-volume constructions in the manuscript that use $V\in\mathcal V_K$ have not been checked against it. Postulate~\ref{w:ext:OP} is stated for any compact Lie group with normalized Haar measure, so it is applied to $\tilde\Phi$ with $G^d$ in place of $G$; that application is part of the postulate, not a result of \cite{BCO12}, which treats finite spins. From here on all sets are sets of sites, and \cite[\S2.1]{BCO12} is used verbatim: edges $\{x,y\}$ with $\|x-y\|_\infty=1$, of maximal degree $D=3^d-1$; tree length $\mathbb T(X)=\inf\{|E'|:(V,E')\text{ connected},\ V\supseteq X\}$; and the class $\mathbb F_K$ of finite unions of disjoint aligned cubes $Q_K(Kx)=\{y:Kx_i\le y_i\le Kx_i+K-1\}$. The cubes of $\mathcal V$ belong to this aligned grid, so each site, and through its lower endpoint each bond, lies in exactly one cube. For a finite set $X$ of sites let $c(X)\subseteq\mathcal V$ be the set of cubes containing a site of $X$. The form of the conclusion of Postulate~\ref{w:ext:OP}(1) used below is that of \cite[(2.10)--(2.11)]{BCO12}:
+\begin{enumerate}[label=\textup{(P-OP)},leftmargin=*]
+\item \emph{Consistent effective potentials with an anchored tree-length bound.} For every $\Lambda\in\mathbb F_K$ and every $\tau$, $\log Z(\Lambda\mid\tau)=\sum_{X\cap\Lambda\ne\varnothing}\psi_{X,\Lambda}(\tau)$, where:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt]
+\item \emph{consistency:} $X\cap\Lambda=X\cap\Lambda'$ implies $\psi_{X,\Lambda}=\psi_{X,\Lambda'}$;
+\item \emph{anchored bound:} for some $\kappa>0$, $b'\ge0$ and $C_*<\infty$, uniformly in $\Lambda$ and $\tau$,
+\[
+\sup_x\sum_{X\ni x}e^{\kappa\,\mathbb T(X)+b'\operatorname{diam}X}\,\|\psi_{X,\Lambda}\|_\infty\le C_*.
+\]
+\end{enumerate}
+\end{enumerate}
+\emph{Cube metric.} Let $\pi_K(x)=(\lfloor x_i/K\rfloor)_{i=1}^d$, so that $\pi_K(x)=z$ exactly when $x\in Q_K(Kz)$; we identify the cube $Q_K(Kz)$ with its index $z$. The \emph{cube graph} is $\Z^d$ with edges $\{z,w\}$, $\|z-w\|_\infty=1$; it has maximal degree $D=3^d-1$. For a finite set $X$ of sites put
+\[
+\mathbb T_c(X)=\inf\{|E'|:(V,E')\text{ a finite connected subgraph of the cube graph},\ V\supseteq\pi_K(X)\}.
+\]
+For $X\ni x$ write $Q_x$ for the cube containing $x$. Since $c(X)\subseteq\pi_K(X)$, $|c(X)|\le\mathbb T_c(X)+1$.
+
+\begin{lemma}[Cube metric versus lattice metric]\label{w:lem:Tc}
+$\mathbb T_c(X)\le\mathbb T(X)$ for every finite set $X$ of sites.
+\end{lemma}
+\begin{proof}
+Let $(V,E')$ be connected in the lattice graph, $V\supseteq X$, $|E'|=\mathbb T(X)$. If $\|x-y\|_\infty=1$, then $|\lfloor x_i/K\rfloor-\lfloor y_i/K\rfloor|\le1$ for every $i$, so $\pi_K(x)$ and $\pi_K(y)$ are equal or adjacent in the cube graph. The images of the edges of $E'$ whose endpoints have distinct images therefore form a subgraph of the cube graph on $\pi_K(V)\supseteq\pi_K(X)$, connected because every path in $(V,E')$ maps to a walk, and with at most $|E'|$ edges.
+\end{proof}
+
+By Lemma~\ref{w:lem:Tc}, and dropping the factor $e^{b'\operatorname{diam}X}\ge1$ (recall $b'\ge0$), \textup{(P-OP)}(b) implies its cube-metric form with the same rate:
+\begin{enumerate}[label=\textup{(P-OP$_c$)},leftmargin=*]
+\item $\displaystyle\sup_x\sum_{X\ni x}e^{\kappa_c\,\mathbb T_c(X)}\,\|\psi_{X,\Lambda}\|_\infty\le C_*$ for every $\Lambda\in\mathbb F_K$, uniformly in $\Lambda$ and $\tau$, with $\kappa_c=\kappa$.
+\end{enumerate}
+\textup{(P-OP)} in the lattice metric of \cite[(2.11)]{BCO12} remains the source hypothesis; \textup{(P-OP$_c$)} is used only as its consequence, with $\kappa_c=\kappa$. A cube-metric bound with a rate larger than $\kappa$ is a separate claim; see the note after Corollary~\ref{w:cor:POPstar}.
+
+Lemma~\ref{w:lem:OPmobius}(iii) below uses the stronger form
+\begin{enumerate}[label=\textup{(P-OP$^\ast$)},leftmargin=*]
+\item $\displaystyle\sup_x\sum_{X\ni x}e^{\kappa_\ast\mathbb T_c(X)}\,\|\psi_X\|\le C_*^\ast$, where $\|\psi_X\|=\sup_{\Lambda\in\mathbb F_K,\,\tau}\|\psi_{X,\Lambda}(\tau)\|$,
+\end{enumerate}
+in the cube metric, with the supremum over $\Lambda$ \emph{inside} the sum over $X$. \cite[(2.11)]{BCO12} has it outside: the bound holds for each $\Lambda$. Lemma~\ref{w:lem:POPstar} derives \textup{(P-OP$^\ast$)} from \textup{(P-OP$_c$)}, at the cost of a lower rate.
+
+\begin{lemma}[\textup{(P-OP)} implies \textup{(P-OP$^\ast$)} through its cube-metric consequence, with a loss in the tree-length rate]\label{w:lem:POPstar}
+In the site encoding, assume \textup{(P-OP)}(a) and \textup{(P-OP$_c$)} with constants $\kappa_c,C_*$. If $0\le \kappa'<\kappa_c$ and $q:=2eD\,e^{-(\kappa_c-\kappa')}<1$ with $D=3^d-1$, then \textup{(P-OP$^\ast$)} holds with $\kappa_\ast=\kappa'$ and $C_*^\ast=2C_*/(1-q)$. In particular this holds under \textup{(P-OP)} with $\kappa_c=\kappa$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: intersection types.} Since each site lies in exactly one cube, $X\subseteq\cup c(X)$, and for $\Lambda\in\mathbb F_K$, $X\cap\Lambda=X\cap\cup\mathcal S$ with $\mathcal S$ the set of cubes of $\Lambda$ lying in $c(X)$. The union $\cup\mathcal S$ is a union of disjoint aligned cubes, so it lies in $\mathbb F_K$, and by consistency $\psi_{X,\Lambda}=\psi_{X,\cup\mathcal S}$. If $\mathcal S=\varnothing$, then $X$ does not occur on $\Lambda$. Hence
+\[
+\sup_\Lambda\|\psi_{X,\Lambda}\|\le\sum_{\varnothing\ne\mathcal S\subseteq c(X)}\|\psi_{X,\cup\mathcal S}\|.
+\]
+\emph{Step 2: exchange of sums.} For a nonempty finite set $\mathcal S$ of cubes, let $t_{Q_x}(\mathcal S)$ be the least number of edges of a connected subgraph of the cube graph containing $Q_x$ and every cube of $\mathcal S$. If $X\ni x$ and $c(X)\supseteq\mathcal S$, then a connected subgraph of the cube graph containing $\pi_K(X)$ contains $Q_x$ and $\mathcal S$, so $\mathbb T_c(X)\ge t_{Q_x}(\mathcal S)$. Applying \textup{(P-OP$_c$)} at the single volume $\cup\mathcal S$ for each $\mathcal S$,
+\[
+\sum_{X\ni x}e^{\kappa'\mathbb T_c(X)}\sup_\Lambda\|\psi_{X,\Lambda}\|\le C_*\sum_{\mathcal S}e^{-(\kappa_c-\kappa')t_{Q_x}(\mathcal S)}.
+\]
+\emph{Step 3: counting.} A minimal subgraph realizing $t_{Q_x}(\mathcal S)=t$ is a tree in the cube graph with $t$ edges containing $Q_x$, and $\mathcal S$ is a subset of its $t+1$ vertices. The number of distinct tree subgraphs with $t$ edges containing a given vertex $x$ of a graph of maximal degree $D$ is at most $(eD)^t$. Indeed, every such subgraph is the image of a labelled tree on $\{0,\dots,t\}$ under a map sending $0$ to $x$ and tree edges to graph edges. By Cayley's formula there are $(t+1)^{t-1}$ labelled trees; for each, listing its vertices in breadth-first order from $0$, every later vertex is sent to a neighbour of the image of its parent, so there are at most $D^t$ maps; and each such subgraph arises from at least $t!$ pairs, one for each labelling of its non-root vertices. So the number is at most $(t+1)^{t-1}D^t/t!$. Now $(t+1)^{t-1}/t!=(t+1)^t/(t+1)!\le e^{t+1}/(t+1)$, using $k!\ge(k/e)^k$, and $e^{t+1}/(t+1)\le e^t$ for $t\ge2$; for $t=0,1$ the ratio is $1$. Hence
+\[
+\sum_{\mathcal S}e^{-(\kappa_c-\kappa')t_{Q_x}(\mathcal S)}\le\sum_{t\ge0}(eD)^t\,2^{t+1}e^{-(\kappa_c-\kappa')t}=\frac2{1-q}.\qedhere
+\]
+\end{proof}
+
+\noindent\emph{Provenance of \textup{(P-OP)}; nothing below upgrades it.}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item \cite{BCO12} \emph{assumes} (a) and (b); it does not derive them. It states that strong-mixing potentials satisfy the finite-size condition of \cite{Oli88,OP90}, which yields (a)--(b) for some $\kappa>0$ and some block size, and that \cite{Oli88,OP90} treat the torus; the extension to arbitrary volumes and boundary conditions is described there as not difficult, with references, and is not proved in \cite{BCO12}. We have not checked those references.
+\item \cite{BCO99} states the condition C1 with the threshold $\varepsilon(d)$ of Postulate~\ref{w:ext:OP} and cites \cite{Oli88,OP90} for the convergent cluster expansion; it does not restate that expansion. The size-decaying activities $|\zeta_R|<\varepsilon^{|R|}$ of its hard-core polymer gas belong to its renormalized system. They do not establish consistency (a) or the bound (b) for general effective potentials.
+\item Both papers work with a finite single-spin space. \textup{(P-OP)} for Haar spins is therefore not supplied by either, and \textup{(F1)} (Remark~\ref{w:rem:F1}) remains open.
+\item Neither paper establishes control for complex parameters. \cite{BCO12} notes that its hypotheses imply a Dobrushin--Shlosman complete-analyticity condition, which concerns complex perturbations of the potential; this is a candidate route to complex sources, not a proved bridge, and the Dobrushin--Shlosman equivalences are themselves stated for finite spins.
+\end{enumerate}
+
+\begin{lemma}[Frozen-boundary M\"obius activities from consistent potentials]\label{w:lem:OPmobius}
+Assume \textup{(P-OP)}, and let $\varphi_\tau(\mathcal C)=\sum_{\mathcal D\subseteq\mathcal C}(-1)^{|\mathcal C\setminus\mathcal D|}\log Z(\mathcal D\mid\tau)$ be the M\"obius activity of Lemma~\ref{w:lem:mobius} at fixed $\tau$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $\varphi_\tau(\mathcal C)=\sum_{X:\,c(X)\supseteq\mathcal C}\ \sum_{\mathcal D\subseteq\mathcal C}(-1)^{|\mathcal C\setminus\mathcal D|}\,\psi_{X,\cup\mathcal D}(\tau)$, with $\psi_{X,\cup\mathcal D}:=0$ when $X\cap\cup\mathcal D=\varnothing$;
+\item $|\varphi_\tau(\mathcal C)|\le2^{|\mathcal C|}\sum_{X:\,c(X)\supseteq\mathcal C}\|\psi_X\|$, where $\|\psi_X\|=\sup_{\Lambda,\tau}\|\psi_{X,\Lambda}\|_\infty$;
+\item if $b\ge0$ and \textup{(P-OP$^\ast$)} holds with $\kappa_\ast\ge b+\log3$, then for every cube $Q_0\in\mathcal V$,
+\[
+\sum_{\mathcal C\ni Q_0}|\varphi_\tau(\mathcal C)|\,e^{b|\mathcal C|}\le3e^b\,K^d\,C_*^\ast,
+\]
+where $K^d$ is the number of sites of a $K$-cube.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Insert the expansion. By consistency $\psi_{X,\cup\mathcal D}$ depends on $\mathcal D$ only through $\mathcal D\cap c(X)$. The M\"obius transform over $\mathcal D\subseteq\mathcal C$ of a function of $\mathcal D\cap c(X)$ vanishes unless $\mathcal C\subseteq c(X)$: for $Q\in\mathcal C\setminus c(X)$, the terms $\mathcal D$ and $\mathcal D\triangle\{Q\}$ cancel. (ii) There are $2^{|\mathcal C|}$ terms in the inner sum. (iii) By (ii), and exchanging sums, the left side is at most $\sum_{X:\,c(X)\ni Q_0}\|\psi_X\|\sum_{\mathcal C\subseteq c(X)}2^{|\mathcal C|}e^{b|\mathcal C|}\le\sum_{X:\,c(X)\ni Q_0}\|\psi_X\|\,(1+2e^b)^{|c(X)|}$. Since $|c(X)|\le\mathbb T_c(X)+1$ and $1+2e^b\le3e^b$ for $b\ge0$, $(1+2e^b)^{|c(X)|}\le3e^b\,e^{(b+\log3)\mathbb T_c(X)}$. If $\kappa_\ast\ge b+\log3$, this is at most $3e^be^{\kappa_\ast\mathbb T_c(X)}$. Finally, $X$ meets $Q_0$ only if it contains one of the $K^d$ sites of $Q_0$, and \textup{(P-OP$^\ast$)} bounds the sum over $X$ containing a given site by $C_*^\ast$.
+\end{proof}
+
+\begin{corollary}[Rate condition for the anchored activity bound]\label{w:cor:POPstar}
+Assume \textup{(P-OP)}(a) and \textup{(P-OP$_c$)} with constants $\kappa_c,C_*$. If $b\ge0$ and
+\[
+\kappa_c>b+\log3+\log(2eD),\qquad D=3^d-1,
+\]
+then, with $q=2eD\,e^{-(\kappa_c-b-\log3)}<1$, Lemma~\ref{w:lem:OPmobius}\textup{(iii)} holds with $C_*^\ast=2C_*/(1-q)$:
+\[
+\sum_{\mathcal C\ni Q_0}|\varphi_\tau(\mathcal C)|\,e^{b|\mathcal C|}\le\frac{6e^b\,K^d\,C_*}{1-q}.
+\]
+For $d=4$, $D=80$ and $\log(2eD)=\log(160e)\approx6.08$. Under \textup{(P-OP)} alone, $\kappa_c=\kappa$ and the condition is $\kappa>b+\log3+\log(160e)$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{w:lem:POPstar} with $\kappa'=b+\log3$, then Lemma~\ref{w:lem:OPmobius}(iii).
+\end{proof}
+
+\begin{lemma}[Anchored M\"obius activities from single-volume bounds]\label{w:lem:OPdirect}
+In the site encoding, assume \textup{(P-OP)}(a) and \textup{(P-OP$_c$)} with constants $\kappa_c,C_*$, and let $b\ge0$. If
+\[
+q':=2eD\,e^{-(\kappa_c-\log(1+e^b))}<1,\qquad D=3^d-1,
+\]
+then for every cube $Q_0$ and every $\tau$,
+\[
+\sum_{\mathcal C\ni Q_0}|\varphi_\tau(\mathcal C)|\,e^{b|\mathcal C|}\ \le\ \frac{2(1+e^b)\,K^d\,C_*}{1-q'} .
+\]
+No bound with the supremum over volumes inside the sum over $X$, \textup{(P-OP$^\ast$)}, is used.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: single volumes.} By Lemma~\ref{w:lem:OPmobius}(i) and the triangle inequality,
+\[
+|\varphi_\tau(\mathcal C)|\le\sum_{X:\,c(X)\supseteq\mathcal C}\ \sum_{\varnothing\ne\mathcal D\subseteq\mathcal C}\|\psi_{X,\cup\mathcal D}\|_\infty ,
+\]
+each term at the single volume $\cup\mathcal D\in\mathbb F_K$ (the term $\mathcal D=\varnothing$ vanishes). This replaces the bound $2^{|\mathcal C|}\sup_\Lambda\|\psi_{X,\Lambda}\|$ of Lemma~\ref{w:lem:OPmobius}(ii).
+
+\emph{Step 2: exchange of sums.} Multiply by $e^{b|\mathcal C|}$ and sum over $\mathcal C\ni Q_0$. A triple $(\mathcal C,X,\mathcal D)$ contributes only if $\mathcal D\subseteq\mathcal C\subseteq c(X)$ and $Q_0\in\mathcal C$. For fixed $X$ and $\mathcal D$,
+\[
+\sum_{\mathcal C:\ \mathcal D\subseteq\mathcal C\subseteq c(X)}e^{b|\mathcal C|}=e^{b|\mathcal D|}(1+e^b)^{|c(X)\setminus\mathcal D|}\le(1+e^b)^{|c(X)|}\le(1+e^b)\,e^{\log(1+e^b)\,\mathbb T_c(X)},
+\]
+using $|c(X)|\le\mathbb T_c(X)+1$. Since $Q_0\in c(X)$, $X$ contains one of the $K^d$ sites $x$ of $Q_0$. A connected subgraph of the cube graph containing $c(X)$ contains $Q_0$ and $\mathcal D$, so $\mathbb T_c(X)\ge t_{Q_0}(\mathcal D)$, with $t_{Q_0}$ as in the proof of Lemma~\ref{w:lem:POPstar}. Writing $\kappa''=\kappa_c-\log(1+e^b)>0$, we have $e^{\log(1+e^b)\mathbb T_c(X)}\le e^{\kappa_c\mathbb T_c(X)}e^{-\kappa''t_{Q_0}(\mathcal D)}$. Hence the left side of the lemma is at most
+\[
+(1+e^b)\sum_{\varnothing\ne\mathcal D}e^{-\kappa''t_{Q_0}(\mathcal D)}\ \sum_{x\in Q_0}\ \sum_{X\ni x}e^{\kappa_c\mathbb T_c(X)}\|\psi_{X,\cup\mathcal D}\|_\infty
+\le(1+e^b)\,K^d\,C_*\sum_{\varnothing\ne\mathcal D}e^{-\kappa''t_{Q_0}(\mathcal D)},
+\]
+by \textup{(P-OP$_c$)} applied at the single volume $\cup\mathcal D$ for each $\mathcal D$.
+
+\emph{Step 3: counting.} As in Step 3 of the proof of Lemma~\ref{w:lem:POPstar}, $\sum_{\mathcal D}e^{-\kappa''t_{Q_0}(\mathcal D)}\le\sum_{t\ge0}(eD)^t2^{t+1}e^{-\kappa''t}=2/(1-q')$.
+\end{proof}
+
+\noindent\emph{Comparison with Corollary~\ref{w:cor:POPstar}.} That corollary reaches the same bound through \textup{(P-OP$^\ast$)}, under $\kappa_c>b+\log3+\log(2eD)$, with constant $6e^bK^dC_*/(1-q)$. Lemma~\ref{w:lem:OPdirect} needs only $\kappa_c>\log(1+e^b)+\log(2eD)$. Since $1+e^b<3e^b$ for $b\ge0$, the condition is strictly weaker, by $\log\frac{3e^b}{1+e^b}\in[\log\frac32,\log3)$; for $d=4$, $b=0$, the threshold drops from $\log3+\log(160e)\approx7.18$ to $\log2+\log(160e)\approx6.77$. The dominant loss $\log(2eD)\approx6.08$, from counting the volumes $\cup\mathcal D$, remains. Removing it needs a per-cube activity bound for the Haar system, which is the open item of the rate obstruction; this lemma does not supply one.
+
+\noindent\emph{Scope.} The lemma concerns the frozen-boundary activities $\varphi_\tau$ on the route to \textup{(TD-SD)}. It does not bear on route \textup{(V)} through $E_{\mathrm{osc}}$: there the supremum over exteriors is required by Theorem~\ref{thm:vol} and cannot be moved or removed (Remark~\ref{rem:routeVinputs}).
+
+\noindent\emph{Open: a cube-unit rate from the Olivieri--Picco expansion.} The source hypothesis \textup{(P-OP)} carries a rate $\kappa$ per lattice step, and Lemma~\ref{w:lem:Tc} transfers it to the cube metric without gain. An expansion organized by clusters of $K$-cubes, with each cube costing a factor $\varepsilon$, would heuristically give $\kappa\approx\log(1/\varepsilon)/K$ in the lattice metric but $\kappa_c\approx\log(1/\varepsilon)$ in the cube metric, removing the factor $K$; with $\varepsilon$ of the order of the threshold $\varepsilon(4)\approx7\times10^{-13}$, $\log(1/\varepsilon)\approx28$. This is a heuristic, not a consequence of \cite{BCO99}, \cite{BCO12} or \cite{OP90} as checked here. A proof would need a quantitative per-cube activity bound for the Olivieri--Picco expansion of the Haar-spin system $G^d$, giving \textup{(P-OP$_c$)} directly with $\kappa_c>b+\log3+\log(160e)$. It is open.
+
+\begin{lemma}[Real-source subtraction]\label{w:lem:OPsource}
+Let $|J_i|\le r$ be real, with $r$ small enough that Lemma~\ref{w:lem:FSsource} preserves the margin, and suppose \textup{(P-OP)} and \textup{(P-OP$^\ast$)} hold for $\Phi$ and for $\Phi-\sum_iJ_iF_i$ with the same constants $\kappa,b',C_*$ and $\kappa_\ast,C_*^\ast$. Writing $\varphi_{\tau,J}$ for the activity of the source-perturbed interaction and $\Delta\varphi_\tau(\mathcal C;J)=\varphi_{\tau,J}(\mathcal C)-\varphi_{\tau,0}(\mathcal C)$, if $b\ge0$ and $\kappa_\ast\ge b+\log3$ then
+\[
+\sum_{\mathcal C\ni Q_0}|\Delta\varphi_\tau(\mathcal C;J)|\,e^{b|\mathcal C|}\le6e^b\,K^d\,C_*^\ast.
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{w:lem:OPmobius}(iii) for both interactions, and the triangle inequality.
+\end{proof}
+
+\begin{lemma}[Neutral projection]\label{w:lem:OPneutral}
+With $P_{\mathrm{ch}}$ as in Remark~\ref{w:rem:freeMob}\textup{(v)}, $P_{\mathrm{ch}}g(J)=g(J)-\frac1N\sum_{s\in\Z_N}g(z^sJ)$, one has $(1-P_{\mathrm{ch}})g(J)=\frac1N\sum_sg(z^sJ)$. Since $\varphi_{\tau,0}$ does not depend on $J$,
+\[
+(1-P_{\mathrm{ch}})\Delta\varphi_\tau(\mathcal C;J)=\frac1N\sum_{s\in\Z_N}\Delta\varphi_\tau(\mathcal C;z^sJ).
+\]
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item If the bound of Lemma~\ref{w:lem:OPsource} holds at every $z^sJ$, then $\sum_{\mathcal C\ni Q_0}|(1-P_{\mathrm{ch}})\Delta\varphi_\tau(\mathcal C;J)|\,e^{b|\mathcal C|}\le6e^b\,K^d\,C_*^\ast$.
+\item For $N=2$, $z=-1$ and $z^sJ$ is real, so \textup{(i)} holds under the hypotheses of Lemma~\ref{w:lem:OPsource}.
+\item For $N\ge3$, $z^sJ$ is complex for real $J\ne0$, and Lemma~\ref{w:lem:OPsource} does not supply the hypothesis of \textup{(i)}. The missing input is \textup{(P-OP)} for complex sources in the polydisc $D_r$, which is the upgrade from \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} to \hlink{w:hyp:P1}{(P1$'$)} recorded in Corollary~\ref{w:cor:P1R}\textup{(c)}. Provenance item (iv) does not supply it.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The identity is the definition. (i) An average of $N$ quantities, each bounded by the right side. (ii), (iii) are immediate.
+\end{proof}
+
+\noindent\emph{On the form of Postulate~\ref{w:ext:OP}, item (1).} The lemmas above use \textup{(P-OP)}, the form of \cite[(2.10)--(2.11)]{BCO12}: consistency in the volume and an anchored bound in tree length and diameter, uniform in $\Lambda$ and $\tau$. The bound $|\varphi(\mathcal C)|\le Ce^{-m\operatorname{diam}\mathcal C}$ stated in item (1) does not by itself make anchored sums over connected collections converge, since their number at fixed diameter grows faster than any exponential of the diameter. Where item (1) is used for such sums, it should be read in the form \textup{(P-OP)}, with $(\kappa,b',C_*)$ in place of $(C,m)$ in item (3).
+
+\noindent\emph{Status.} Lemma~\ref{w:lem:OPmobius}(i)--(ii) and Lemma~\ref{w:lem:POPstar} are proved, conditional on \textup{(P-OP)}; Lemma~\ref{w:lem:OPmobius}(iii) and Lemmas~\ref{w:lem:OPsource}--\ref{w:lem:OPneutral} are proved, conditional on \textup{(P-OP)} and \textup{(P-OP$^\ast$)}, and by Corollary~\ref{w:cor:POPstar} the latter follows from \textup{(P-OP)} when $\kappa>b+\log3+\log(2eD)$, or from a cube-metric bound \textup{(P-OP$_c$)} with $\kappa_c>b+\log3+\log(2eD)$. The anchored bound of Lemma~\ref{w:lem:OPmobius}(iii) itself also follows directly from \textup{(P-OP$_c$)}, without \textup{(P-OP$^\ast$)}, when $\kappa_c>\log(1+e^b)+\log(2eD)$ (Lemma~\ref{w:lem:OPdirect}, proved). Lemma~\ref{w:lem:Tc} is proved. The site encoding removes the need to compare the bond graph with the graph of \cite{BCO12}; it does not make \textup{(P-OP)} a consequence of the bound published there, which is an assumption of that paper; for $N\ge3$, Lemma~\ref{w:lem:OPneutral}(i) is further conditional on complex-source control. Within the cited framework, multi-region decay is the stated consequence of conditional cross-ratios on all subvolumes and boundary conditions, so no tree-decay hypothesis is added beyond \textup{(P-OP)} itself; but \textup{(P-OP)} is an assumption of \cite{BCO12}, with its derivation from \cite{Oli88,OP90} asserted there, not proved. Marginal pairwise factorization would not suffice: for $\mu_\lambda(s)=2^{-n}(1+\lambda\prod_is_i)$ every pair is independent, but conditioning on $s_3,\dots,s_n$ gives the cross-ratio $((1+\lambda)/(1-\lambda))^2$ at any separation, so \textup{(C1$_G$)} fails. Open: \textup{(P-OP)} for the Haar spins $G^d$, on arbitrary volumes and boundary conditions, including \textup{(F1)}; its complex-source version for $N\ge3$; the transfer from the frozen-boundary blocked activities $\varphi_\tau$ to the fine-lattice free-boundary activities $\Delta\Phi_{\mathrm{fr}}$ of \textup{(B-neu)}; the rate condition of Corollary~\ref{w:cor:POPstar}, $\kappa_c>b+\log3+\log(2eD)$, about $6.08+b+\log3$ in $d=4$, which nothing shows \textup{(P-OP)} delivers; in the lattice metric, where $\kappa_c=\kappa$, it is heuristically out of reach, and a direct cube-unit rate is the open quantitative estimate noted after Corollary~\ref{w:cor:POPstar}; the dependence on $K$, since the anchored bound carries $K^d$ and the constants $\kappa$, $C_*$ depend on $K$ in a way neither \cite{BCO99} nor \cite{BCO12} makes explicit, so enlarging $K$ does not by itself make it small; and, for Theorem~\ref{w:thm:wJsum}, the per-cube smallness of the activities, which the anchored bound of Lemma~\ref{w:lem:OPmobius}(iii) does not by itself provide.
+
+\begin{theorem}[Summation of the source-subtracted activities, given \textup{(B-neu)}]\label{w:thm:wJsum}
+Let $\Delta=3^4-1=80$, the number of blocks whose closed cube meets a given one in $d=4$. Assume \textup{(B-neu)} and
+\[
+  \theta:=e\,\Delta\,e^{b}\,\varepsilon(L')<1 .
+\]
+Then, for every block $v$ and every admissible source family,
+\[
+  \sup_{|J|\le r}\sum_{X\ni v}
+  \big|(1-P_{\mathrm{ch}})\Delta\Phi_{\mathrm{fr}}(X;J)\big|\,e^{b|X\setminus N_S|}
+  \;\le\;C_0\,(1+e\Delta)^{|N_S|}\,(1-\theta)^{-1}.
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{w:thm:wJ}(iii) only connected $X$ contribute. Write $X_S=X\cap N_S$ and $k=|X\setminus N_S|$. For each fixed pair $(X_S,k)$, the number of connected $X\ni v$ with $X\cap N_S=X_S$ and $|X\setminus N_S|=k$ is at most the number of connected sets of $|X_S|+k$ blocks containing $v$, which is at most $(e\Delta)^{|X_S|+k}$, a loose bound on lattice animals. Summing this over all $X_S\subseteq N_S$ overcounts, which is harmless for an upper bound. Each such $X$ contributes at most $C_0\,\varepsilon(L')^k e^{bk}$ by \textup{(B-neu)}. Summing,
+\[
+  \sum_{X_S\subseteq N_S}(e\Delta)^{|X_S|}\sum_{k\ge0}C_0\,\theta^k
+  =C_0\,(1+e\Delta)^{|N_S|}(1-\theta)^{-1}. \qedhere
+\]
+\end{proof}
+
+\noindent\emph{On the prefactor and the weight.} The bound carries $(1+e\Delta)^{|N_S|}$, exponential in the number of blocks met by the sources. With the weight $e^{b|X|}$ of \hlink{w:hyp:P1}{(P1$'$)} in place of $e^{b|X\setminus N_S|}$, the same proof gives $(1+e\Delta e^b)^{|N_S|}$. For sources of bounded support this is a constant, which suffices for clustering. For long Wilson loops it is the perimeter prefactor flagged as open in Remark~\ref{w:rem:mobiusP1}; this theorem does not remove it.
+
+\noindent\emph{Status.} Theorem~\ref{w:thm:wJ}(i)--(iii) are proved. Theorem~\ref{w:thm:wJsum} is proved given \textup{(B-neu)}. \textup{(B-neu)}, \textup{(B-ch)} and the routes of Remark~\ref{w:rem:wJroutes} are open. Nothing here proves \textup{(TD-SD)} or \hlink{w:hyp:P1}{(P1$'$)}: the logarithmic M\"obius activity $\Delta\Phi_{\mathrm{fr}}$ is bounded directly, every nonzero activity is anchored at the sources, and the whole open content is \textup{(B-neu)}.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.6\textwidth]{fig_block_geometry.pdf}
+\caption{Schematic: blocks of side $\ell$, a connected polymer $X$ (blue) and a bad block (red). Illustrative only; no bound is depicted.}\label{fig:block-geometry}
+\end{figure}
+
+
+
+
+\begin{remark}[Three-group organization of \textup{(O1)}--\textup{(O7)}]\label{rem:three-group-obligations}
+The obligations \textup{(O1)}--\textup{(O7)} group into three thematic blocks. They are not standing axioms like \textup{(MVM)} and \textup{(MVM-G)}, and no group is proved as a whole.
+\begin{description}[leftmargin=1.5em,itemsep=1pt]
+\item[Group I (Flow): \textup{(O1)}--\textup{(O3)}.] Ultraviolet recursion \textup{(O1)}, the crossover bridge \textup{(O2)}, for which no method is known, and the strong-coupling exit criterion \textup{(O3)}, extended from the Wilson action to $\mathscr A$. All three are open along the trajectory, with \textup{(J1)} at their core. By Theorem~\ref{thm:I-chain}, \textup{(J1)} at the exit, \textup{(X1)}, \textup{(X3)} and \textup{(O3)} give \textup{\hlink{w:hyp:P1}{(P1$'$)}}.
+\item[Group II (Symmetry and the continuum): \textup{(O4)}--\textup{(O5)}.] Central covariance \textup{\hlink{w:hyp:P2}{(P2)}} \textup{(O4)}, proved for $\Phi_{\mathrm{fr}}$ and open otherwise, and the continuum axioms \textup{(O5)}: $O(4)$ invariance, regularity, a measure on distributional fields, and clustering. Both are open.
+\item[Group III (Observables): \textup{(O6)}--\textup{(O7)}.] Nontriviality \textup{(O6)}, through \hlink{hyp:NT}{(NT$_\ell$)}, and the two-sided scaling relations \textup{(O7)}, conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}}, \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)}. Both are open.
+\end{description}
+\end{remark}
+
+\begin{finthm}[Mass gap, area law and confinement in four dimensions]\label{thm:final}
+Let $N\ge2$ and $\ell>0$. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, with constants $a_0,b,r>0$ independent of $a\le a_*$ and of the torus. Then \textup{(i)(a)}, \textup{(i)(b)} and \textup{(ii)(a)} hold. If \textup{\hlink{w:hyp:P2}{(P2)}} holds as well, then \textup{(i)(c)}, \textup{(i)(d)} and \textup{(ii)(b)} hold too.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item \emph{Lattice, uniformly in $a\le a_*$ and in the volume.}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $|\Cov(F,G)|\le 4r^{-2}n_Fa_0\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(F,G)/(2\ell)}$ for $F,G\in\cA$.
+\item $\Spec(H_a)\subset\{0\}\cup[\,b/(2\ell),\infty)$.
+\item For every representation $R$ of nonzero $N$-ality and every planar loop $C=\partial D$ of area $A$,
+\[
+|\langle W_R(C)\rangle|\le r^{-1}\big(c\,|C|/\ell+1\big)\,a_0\,e^{-(b/\ell^2)A'},\qquad A'=\min(A,L_\mu L_\nu-A),
+\]
+so the string tension is at least $b/\ell^2$.
+\item $E_e-E_0\ge(b/\ell^2)L_3$ for every electric flux $e\ne0$, hence ${\rhoT}\ge b/\ell^2$.
+\end{enumerate}
+\item \emph{Continuum.} Let $\langle\cdot\rangle$ be any limit of Theorem~\ref{thm:final0}(c) and $\mathscr H^\tau$ its Osterwalder--Schrader reconstruction from $\cA^\tau_+$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\|T_t|_{\Omega^\perp}\|\le e^{-bt/(2\ell)}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector. Hence the limit is either trivial, $\mathscr H^\tau=\C\Omega$, or has $\Spec(H)\subset\{0\}\cup[\,b/(2\ell),\infty)$.
+\item For every representation of nonzero $N$-ality and every planar dyadic loop of area $A$, $|\langle W_R(C)\rangle|\le r^{-1}(c|C|/\ell+1)a_0e^{-(b/\ell^2)A}$.
+\end{enumerate}
+\end{enumerate}
+\end{finthm}
+\begin{proof}
+(i) is Theorem~A. Its proof runs as follows. The polymer representation of \textup{\hlink{w:hyp:P1}{(P1$'$)}} with two real sources, and inclusion--exclusion, give (a); this step does not use \textup{\hlink{w:hyp:P2}{(P2)}}. Reflection positivity and Lemma~\ref{w:lem:gap} turn (a) into (b) (Theorem~\ref{w:thm:gapclus}). Central cancellation, Lemma~\ref{w:lem:centralcancel}, which uses only \textup{\hlink{w:hyp:P2}{(P2)}}, removes every cluster that does not cover the spanning surface, and this gives (c) and (d) (Theorem~\ref{w:thm:rho2}). (ii) is Proposition~\ref{w:prop:limits}(b) and Corollary~\ref{w:cor:P1gap}. The dichotomy in (ii)(a) is Corollary~\ref{w:cor:classify}, with the gapless class excluded by (a). Of the six statements, only (i)(c), (i)(d) and (ii)(b) pass through Lemma~\ref{w:lem:centralcancel}, so only they use \textup{\hlink{w:hyp:P2}{(P2)}}.
+\end{proof}
+
+\noindent\textbf{Split.} Theorem~\ref{thm:final} is the conjunction of Theorems~II-A and II-B below. Theorem~II-A uses \hlink{w:hyp:P1}{(P1$'$)} alone; Theorem~II-B adds \hlink{w:hyp:P2}{(P2)}. The two conclusions are independent: a mass gap does not give an area law, and the area law is not used to prove the gap.
+
+\newtheorem*{finA}{Theorem II-A (Mass gap and spectral isolation)}
+\newtheorem*{finB}{Theorem II-B (Area law and electric-flux tension)}
+
+\begin{finA}\label{thm:finalA}
+Let $N\ge2$ and $\ell>0$. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, with constants $a_0,b,r>0$ independent of $a\le a_*$ and of the torus. No use of \textup{\hlink{w:hyp:P2}{(P2)}} is made. Then:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item for all $F,G\in\cA$, $|\Cov(F,G)|\le 4r^{-2}n_Fa_0\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(F,G)/(2\ell)}$, uniformly in $a\le a_*$ and in the volume;
+\item $\Spec(H_a)\subset\{0\}\cup[\,b/(2\ell),\infty)$ for the reflection-positive transfer Hamiltonian;
+\item every subsequential reflection-positive continuum limit $\langle\cdot\rangle$ of Theorem~\ref{thm:final0}(c) satisfies $\|T_t|_{\Omega^\perp}\|\le e^{-bt/(2\ell)}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector. Here $T_t$ is the semigroup on $\mathscr H^\tau$ and $H$ its generator. The limit is either trivial, $\mathscr H^\tau=\C\Omega$, or has $\Spec(H)\subset\{0\}\cup[\,b/(2\ell),\infty)$.
+\end{enumerate}
+The conclusion permits the trivial representation $\mathscr H^\tau=\C\Omega$. Nontriviality of the continuum limit is not asserted here; it is an open item in the roadmap. Conditional: this theorem is conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, which is open at physical scale (see the status paragraph after Theorem~III); it is unconditional at strong coupling by Theorem~\ref{thm:final0}(a).
+\end{finA}
+
+\begin{finB}\label{thm:finalB}
+Let $N\ge2$, $\ell>0$, and assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$ with the constants of Theorem~II-A. Then:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item for every representation $R$ of nonzero $N$-ality and every planar loop $C=\partial D$ of area $A$,
+$|\langle W_R(C)\rangle|\le r^{-1}\big(c\,|C|/\ell+1\big)\,a_0\,e^{-(b/\ell^2)A'}$ with $A'=\min(A,L_\mu L_\nu-A)$, so the string tension is at least $b/\ell^2$;
+\item $E_e-E_0\ge(b/\ell^2)L_3$ for every nonzero electric-flux sector $e$, hence ${\rhoT}\ge b/\ell^2$;
+\item for every representation of nonzero $N$-ality and every planar dyadic loop of area $A$ in the continuum limit, $|\langle W_R(C)\rangle|\le r^{-1}(c|C|/\ell+1)a_0e^{-(b/\ell^2)A'}$ with $A'=\min(A,L_\mu L_\nu-A)$ as in (a).
+\end{enumerate}
+By the proof of Theorem~\ref{thm:final}, \hlink{w:hyp:P2}{(P2)} enters only through Lemma~\ref{w:lem:centralcancel}, and so only in (a), (b) and (c) above. Conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$; unconditional only at strong coupling.
+\end{finB}
+
+\begin{finthm}[Collapse of the named conditions]\label{thm:collapse}
+Every named condition of the paper other than \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} falls into one of the following classes.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Proved, at every coupling.} Clauses 1--2 of Condition~\ref{cond:S} on $E_{\mathrm{osc}}$ (Proposition~\ref{prop:coarseweight}); the averaged dilute-gas bound (Theorem~\ref{thm:avgdilute}); the equivalence \hlink{w:def:TG}{(TG)}$\Leftrightarrow$\hlink{w:def:ES}{(ES)} (Theorem~\ref{w:thm:TGES}); the isotropic vortex background (H3) (Lemma~\ref{lem:schur}); the fibre inequality (Theorem~\ref{thm:lsi}); and the invariants of Theorem~\ref{thm:final0}(b).
+\item \emph{Proved for $d=4$ and $\beta\le3\times10^{-6}$.} \hlink{w:hyp:Ustar}{(U$_*$)}, \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)}, \hlink{w:hyp:flat}{(Flat$_\diamond$)}, \hlink{w:hyp:PIstar}{(PI$_*$)} and \hlink{w:hyp:AC}{(AC)}, uniformly in the depth, the volume and the boundary condition (Theorems~\ref{w:thm:Ustrong}, \ref{w:thm:SCclosure}). For \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} this is the family of Theorem~\ref{w:thm:Ustrong}: fixed bare coupling $\beta\le3\times10^{-6}$, block interactions with exponentially decaying tails, and limit $\Phi_\infty=0$, the product Haar measure. It does not prove the finite-range hypothesis \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)} in $d=4$, and it is not a result along the continuum trajectory $\beta(a)\to\infty$. \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)} holds in $d=2$ (Theorem~\ref{w:thm:2dconv}); that result does not bear on $d=4$.
+\item \emph{Reduced to other conditions.} \hlink{cond:M}{(M)} and \hlink{cond:TC}{(TC)} follow from Condition~\ref{cond:S} and (H2) (Theorem~\ref{thm:closeH2}). Under the lower bound $Y_{k_c}\ge-C'$, (H2) is equivalent to \hlink{cond:M}{(M)} (Theorem~\ref{thm:equiv}), so for \hlink{cond:M}{(M)} this is a reformulation rather than a reduction; clause~3 of Condition~\ref{cond:S} enters only the upper bound in \hlink{cond:TC}{(TC)}. \hlink{w:hyp:CRK}{(C$_{R,K}$)} follows from \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} and $\alpha_m(\Phi_\infty)<1$ (Corollary~\ref{w:cor:CRKdob}); \hlink{hyp:Ddiamond}{(D$_\diamond$)} follows from \hlink{uv:P0}{(P$_0$)}, the window steps and (F) (Proposition~\ref{prop:WS}); \hlink{sumrule:P1}{(P1)} and (FG) follow from flatness at the crossover (Corollary~\ref{cor:flatP1FG}).
+\item \emph{Not used by Theorem~\ref{thm:final}.} All remaining conditions, among them \hlink{hyp:Ddiamond}{(D$_\diamond$)}, \hlink{def:OL}{(OL)}, the slab inputs and \hlink{def:axiomC}{(I1)}--\hlink{def:axiomC}{(I9)}, together with every condition in (a)--(c).
+\end{enumerate}
+Status of the inputs. \textup{\hlink{w:hyp:P2}{(P2)}}, the central covariance of Hypothesis~\ref{w:hyp:P2}, is exact for the bare Wilson action and is \emph{closed} for every covariant representation (Fork~F1 appendix, F1.AC, Theorem~7.19(i)), in particular for the free-boundary activity $\Phi_{\mathrm{fr}}$ (Theorem~\ref{w:thm:freeMob}(iv)); it is not claimed for representations that are not covariant. \textup{\hlink{w:hyp:P1}{(P1$'$)}}, the uniform summability input of Corollary~\ref{w:cor:P1gap}, holds at strong coupling for bounded-support families with $\ell=a$ (Theorem~\ref{thm:final0}(a)), and fails along the trajectory when $\ell\propto a$ with $b$ uniform (Theorem~\ref{thm:final0}(e)). \textbf{Status: OPEN} at one physical scale $\ell$; it is not proved: no uniform mixing bound for the constrained fibre measure, uniform in $\eta$, is established. Consequently Theorems~II-A and~II-B are conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, and are unconditional only at strong coupling. Neither is proved along the trajectory, and the covariance step alone does not establish them. For the free-boundary family $\Phi_{\mathrm{fr}}$ the open residual is \textup{(TD$^{\mathrm{free}}_\ell$)} (Remark~\ref{w:rem:freeMob}(i)), the \textup{\hlink{w:hyp:P1}{(P1$'$)}} bound for the source-subtracted activities $\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0)$. It contains the free-boundary plate area law (Remark~\ref{w:rem:TD1}(ii)). It is a different statement from the norm bound (O1) of Remark~7.15 in the Fork~F1 appendix, which concerns the bond family $\Phi^0_\sharp$. The two are separate open statements for separate families, and neither is proved.
+\end{finthm}
+\begin{proof}
+Items (a)--(c) are the cited results. Item (d) is a listing of conditions that the proof of Theorem~\ref{thm:final} does not use: that proof cites only \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}}, reflection positivity and results listed in Theorem~\ref{thm:final0}.
+\end{proof}
+
+\begin{finrem}[Why \textup{\hlink{w:hyp:P2}{(P2)}} is a locality statement and not a symmetry]\label{rem:P2local}
+\textup{(i)} If $R(X)$ is simply connected, every cochain closed on $R(X)$ is a coboundary there. Every loop $C_i\subset R(X)$ then has $\langle m,C_i\rangle=0$, so all $q_i(m)=0$ and \textup{\hlink{w:hyp:P2}{(P2)}} for $X$ is a tautology. The content of \textup{\hlink{w:hyp:P2}{(P2)}} lies in clusters whose region carries a loop of nonzero pairing, which are the annular clusters that Lemma~\ref{w:lem:centralcancel}(ii) removes.
+\textup{(ii)} For a contractible loop $C=\partial D$, every $m$ with $\langle m,C\rangle\ne0$ has $\langle\delta m,D\rangle=\langle m,C\rangle\ne0$, so $\delta m\ne0$ somewhere on $D$. No central substitution with $\langle m,C\rangle\ne0$ is therefore a symmetry of the full measure, and \textup{\hlink{w:hyp:P2}{(P2)}} cannot be deduced from a global symmetry. It asserts that each activity sees only the plaquettes of its own region. This holds for the bare action and at strong coupling, and is preserved by block averaging (Lemma~\ref{w:lem:covstep}), but must be checked for every localization in a renormalization step (Remark~\ref{w:rem:P2rest}).
+\textup{(iii)} By (ii), the cumulant activities of Theorem~\ref{w:thm:tails}, which are connected expectations in the full block measure, do not inherit \textup{\hlink{w:hyp:P2}{(P2)}} from the covariance of that measure. Closing \textup{\hlink{w:hyp:P2}{(P2)}} along the trajectory therefore needs a representation whose activities are local functionals, not merely small ones.
+\end{finrem}
+
+\paragraph{The route from the cutoff to the continuum.} \emph{Bare scale, $\ell=a$.} \textup{\hlink{w:hyp:P2}{(P2)}} is exact for the Wilson action. \textup{\hlink{w:hyp:P1}{(P1$'$)}} holds at strong coupling for bounded-support families, by Theorem~\ref{thm:final0}(a), and fails along the trajectory, by Theorem~\ref{thm:final0}(e).
+\emph{Ultraviolet segment, $a\to a_*$.} Block averaging preserves the central covariance exactly (Lemma~\ref{w:lem:covstep}), and the twist ratio exactly (Theorem~\ref{thm:exact}). Below a fixed physical scale the coupling is bounded by its renormalization condition (Lemma~\ref{lem:runcoup}).
+\emph{Crossover, $a_*\to\ell$.} The single hypothesis is \textup{\hlink{w:hyp:P1}{(P1$'$)}} at the physical scale $\ell$. Finite-size criteria reduce it to finitely many block estimates (Theorems~\ref{w:thm:FSred}, \ref{w:thm:dobFS}, and \S\ref{sec:windowstep}).
+\emph{Physical scale.} Theorem~\ref{thm:final}(i).
+\emph{Continuum.} Theorem~\ref{thm:final}(ii). Isolation is certified once, at $\ell$, and is not propagated from the cutoff (Remark~\ref{rem:compress}(iii)).
+
+\begin{finrem}[Scope of Theorem~\ref{thm:final}]\label{rem:final}
+\textup{(i)} The theorem is an implication. Its hypothesis, \textup{\hlink{w:hyp:P1}{(P1$'$)}}, with \textup{\hlink{w:hyp:P2}{(P2)}} for the confinement statements, at a physical scale, is the crossover estimate. It is not proved here, beyond strong coupling. Neither \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}, the slab inputs, the twisted sector, nor \textup{\hlink{def:OL}{(OL)}} is used.
+\textup{(ii)} The gap holds on the sector generated by flowed loops. Nontriviality of the limit, full $O(4)$ symmetry, and identification with the theory of \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} require \textup{\hlink{def:axiomC}{(I8)}} and \textup{\hlink{def:OL}{(OL)}} respectively.
+\textup{(iii)} \emph{The mechanism.} By Lemma~\ref{w:lem:class}, a twist free energy depends only on the class of the twist. It carries no area term. The area law of (i)(c) is a statement about electric flux, the Fourier dual of the twist ratios (Theorem~\ref{thm:fluxmeasure}).
+\textup{(iv)} \emph{Twists and the electric sector.} A twist free energy depends only on the boundary of the twist surface (Corollary~\ref{w:cor:noarea}), so it cannot satisfy $\Delta F\ge\sigma_*|A|-C|\partial A|$ with $\sigma_*>0$, and the theorem never asks it to. Twist ratios enter through their Fourier duality with the electric-flux sectors (Theorem~\ref{thm:fluxmeasure}), where cheap twists are the confinement signal, as in the 't~Hooft--Tomboulis--Yaffe picture \cite{TY85}. The physical statements rest on electric, sector and spectral bounds: central cancellation for (i)(c)--(d), and clustering with the transfer-matrix gap for (i)(a)--(b). All of them are conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}}, with \textup{\hlink{w:hyp:P2}{(P2)}} for confinement, at one physical scale.
+\textup{(v)} \emph{Other gauge groups.} The argument uses only that the center acts nontrivially on the probe representation. Where it does not, as for $SO(2m+1)$ and $G_2$, statement (i)(c) is void. For $U(1)$ in four dimensions the weak-coupling phase is massless \cite{Gut80,FS82}, so \textup{\hlink{w:hyp:P1}{(P1$'$)}} fails there at every physical scale.
+\end{finrem}

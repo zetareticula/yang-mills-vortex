@@ -1,0 +1,142 @@
+\subsection{The closure theorems}\label{sec:closures}
+Write $W=\beta_{k_c}S_{k_c}+\Phi_Q$ for the coarse weight of a block on $SU(N)^{O(1)}$.
+\noindent\emph{Constants.} The constants $c_0^{\mathrm S}$, $c_*^{\mathrm S}$ of this subsection use the two-sided bound of Condition~\ref{cond:S}; they agree with $c_0=c_{\Haar}e^{-2C}$ and $c_*=c_0e^{-C_0}$ of Proposition~\ref{prop:CA} when $C'=C$.
+\begin{condition}[S]\label{cond:S}
+For $\eta\in E_{\mathrm{osc}}$, uniformly in $a$ and $Q$, after subtracting from $W$ a function of $\eta$ alone (which leaves $\mu_{Q,\eta}$ unchanged): $W\ge-C'$ on $SU(N)^{O(1)}$, $W\le C$ on $A_z$, and $Y_{k_c}\ge-C'$. The first two clauses together say $\sup_{A_z}W-\inf_VW\le C+C'$.
+\end{condition}
+\textup{(H1)} denotes the conclusion of Theorem~\ref{thm:closeH1}; \textup{(H2)} is Lemma~\ref{lem:31}$(*)$; \textup{(H3)} is isotropy of the vortex background: $\int\rho(g)X\rho(g)^{-1}\,d\Haar(g)=(\Tr X/\dim V)\,I$ for the adjoint action on the fibre. It holds: it is Lemma~\ref{lem:schur}.
+
+\begin{theorem}[Closure of H1]\label{thm:closeH1}
+Under Condition~\ref{cond:S}, $\mu_{Q,\eta}(A_z)\ge c_{\Haar}e^{-C-C'}=:c_0^{\mathrm S}>0$, uniformly in $a$, $Q$ and $\eta\in E_{\mathrm{osc}}$.
+\end{theorem}
+\begin{proof}
+$Z_{Q,\eta}=\int e^{-W}d\Haar\le e^{C'}$ since $W\ge-C'$, and $e^{-W}\ge e^{-C}$ on $A_z$. Hence $\mu_{Q,\eta}(A_z)=Z^{-1}_{Q,\eta}\int_{A_z}e^{-W}d\Haar\ge e^{-C}\Haar(A_z)/e^{C'}\ge c_{\Haar}e^{-C-C'}$, with $\Haar(A_z)\ge c_{\Haar}$ independent of $a$ by openness of $\pi$ (\S\ref{sec:exact}, Remark~\ref{rem:haarconst}).
+\end{proof}
+
+\begin{theorem}[Closure of H2]\label{thm:closeH2}
+Under Condition~\ref{cond:S} and \textup{(H2)} with constant $C_0$: $z_Q(\eta)\ge c_*^{\mathrm S}:=c_0^{\mathrm S}e^{-C_0}>0$ and $z_Q(z')\le e^{C'}$ for every $z'\in\Z_N$, uniformly in $a$, $Q$, $\eta$; that is, \textup{\hlink{cond:M}{(M)}} and \textup{\hlink{cond:TC}{(TC)}} hold with $c_*^{\mathrm S}=c_{\Haar}e^{-C-C'-C_0}$ and twist constant $C_0+C+C'$. Moreover, with $\varepsilon=\sup_Q\mu(E_{\mathrm{osc}}(Q)^c)$,
+\[
+\rho_2\ge\rho_{\min}:=q_*(1-\varepsilon)/\ell^2>0,\qquad q_*=\frac{(N-1)c_*^{\mathrm S}}{1+(N-1)c_*^{\mathrm S}}\ge c_*^{\mathrm S}\quad\text{if }c_*^{\mathrm S}\le\tfrac{N-2}{N-1}.
+\]
+\end{theorem}
+\begin{proof}
+By the Gibbs step and Theorem~\ref{thm:exact}(iv), $z_Q(\eta)=\E_{Q,\eta}e^{-Y_Q}\ge\E_{Q,\eta}\big[\mathbf 1_{A_z}e^{-Y_{k_c}}\big]\ge e^{-C_0}\mu_{Q,\eta}(A_z)\ge e^{-C_0}c_0^{\mathrm S}$, by Theorem~\ref{thm:closeH1} and Theorem~\ref{thm:equiv}(i). The upper bound: $Y_{k_c}\ge-C'$ gives $z_Q(z')=\E e^{-Y_{k_c}}\le e^{C'}$. For the density, the twist sectors sum to $X=\sum_{w\ne1}z_Q^{(w)}\ge(N-1)c_*^{\mathrm S}$, and the conditional twist probability is $P(\sigma_Q\ne1\mid\eta)=X/(1+X)\ge q_*$, uniform in $a$. Theorem~\ref{thm:dilute}, with $\varepsilon=\sup_Q\mu(E_{\mathrm{osc}}(Q)^c)$, gives $\rho_2\ge q_*(1-\varepsilon)/\ell^2$. Finally $(N-1)c/(1+(N-1)c)\ge c$ iff $c\le\frac{N-2}{N-1}$.
+\end{proof}
+
+\subsection{Conditional twist-cost decomposition}\label{tc:sec}
+Fix a block $Q$ of physical side $\ell$ with $b^{k_c}a=\ell$, an exterior configuration $\eta$, and $z\in\mathbb Z_N\setminus\{1\}$, and let $P_*$ be the twist sheet, with $(\ell/a)^2$ plaquettes. Write $\mu=\mu_{Q,\eta}$ for the untwisted Gibbs measure on $Q$, $Y_Q=S^{(z)}-S$ and $z_Q(\eta)=\mathbb E_\mu[e^{-Y_Q}]$. Let $\mathcal G_0\supset\mathcal G_1\supset\dots\supset\mathcal G_{k_c}$ be the \emph{decreasing} filtration of block $\sigma$-algebras, with $\mathcal G_0$ the full fine configuration, and $Y_k=-\log\mathbb E[e^{-Y_Q}\mid\mathcal G_k]$, so that $\mathbb E[e^{-Y_k}]=z_Q(\eta)$ for every $k$ (Theorem~\ref{thm:exact}(i)). For each value $\omega$ of the $\mathcal G_{k_c}$-data let $\lambda_\omega$ be the disintegration of Haar measure along the fibre $\{\mathcal G_{k_c}\text{-data}=\omega\}$, so that $\mu(\cdot\mid\mathcal G_{k_c})=e^{-S}\lambda_\omega/\int e^{-S}\,d\lambda_\omega$. On a finite lattice $S$ and $S^{(z)}$ are bounded, so every exponential moment below is finite at fixed $a$; the issue throughout is uniformity in $a$.
+
+\begin{lemma}[Transport]\label{tc:lem:transport}
+Let $T$ be a measurable bijection that maps each $\mathcal G_{k_c}$-fibre onto itself and preserves $\lambda_\omega$. Then, with $Y_T:=S^{(z)}\circ T-S$,
+\[
+\mathbb E[e^{-Y_Q}\mid\mathcal G_{k_c}]=\mathbb E[e^{-Y_T}\mid\mathcal G_{k_c}].
+\]
+No invariance $S\circ T=S$ is required.
+\end{lemma}
+\begin{proof}
+The conditional expectation is taken against the Gibbs density $e^{-S}$, not against $\lambda_\omega$. Hence
+\[
+\int e^{-Y_T}e^{-S}\,d\lambda_\omega=\int e^{-S^{(z)}\circ T}\,d\lambda_\omega=\int e^{-S^{(z)}}\,d\lambda_\omega=\int e^{-Y_Q}e^{-S}\,d\lambda_\omega,
+\]
+the middle step by invariance of $\lambda_\omega$ under $T$. Divide by $\int e^{-S}\,d\lambda_\omega$. Proposition~\ref{prop:Yvar}(ii) is the Jensen lower estimate of the left side of this identity.
+\end{proof}
+
+\begin{lemma}[Transport with Jacobian]\label{tc:lem:jacobian}
+Let $T$ be a measurable bijection that maps each $\mathcal G_{k_c}$-fibre onto itself, with $T_\#^{-1}\lambda_\omega$ absolutely continuous with respect to $\lambda_\omega$ and $J_T=d(T^{-1}_\#\lambda_\omega)/d\lambda_\omega$, so that $\int g\circ T\,J_T\,d\lambda_\omega=\int g\,d\lambda_\omega$. Then, with $Y_T^J:=S^{(z)}\circ T-\log J_T-S$,
+\[
+\mathbb E[e^{-Y_Q}\mid\mathcal G_{k_c}]=\mathbb E[e^{-Y_T^J}\mid\mathcal G_{k_c}].
+\]
+Lemma~\ref{tc:lem:transport} is the case $J_T\equiv1$. Every statement of Proposition~\ref{tc:prop:decomp} holds with $Y_T$ replaced by $Y^J_T$.
+\end{lemma}
+\begin{proof}
+$\int e^{-Y^J_T}e^{-S}\,d\lambda_\omega=\int e^{-S^{(z)}\circ T}J_T\,d\lambda_\omega=\int e^{-S^{(z)}}\,d\lambda_\omega$.
+\end{proof}
+
+\begin{remark}[The open input hidden in the lemma]\label{tc:rem:existence}
+Lemma~\ref{tc:lem:transport} is useful only if some admissible $T$ spreads the twist. The hypothesis is restrictive: $T$ must leave every $\mathcal G_{k_c}$-variable unchanged. A gauge transformation that is trivial at the coarse sites does so, but it leaves $S$ and $S^{(z)}$ invariant and gains nothing. It is OPEN whether there is a fibre-preserving, $\lambda_\omega$-preserving $T$ for which $\mathbb E[Y_T\mid A_z]\le c_{\mathrm{tw}}\beta(a)+C$; we record it as
+\[
+\textup{(Tr)}\qquad\exists\,T\text{ as in Lemma~\ref{tc:lem:transport}}:\quad\mathbb E[Y_T\mid A_z]\le c_{\mathrm{tw}}\,\beta(a)+C,
+\]
+uniformly in $a$, $Q$ and $\eta\in E_{\mathrm{osc}}$. The constant $c_{\mathrm{tw}}$ is meant to be the classical action of a thick centre vortex of fixed physical profile divided by $\beta$; that this is independent of $a$ is four-dimensional scale invariance (Remark~\ref{rem:Yvar}(i), heuristic). \emph{Gauge covariance.} A thickening map must be gauge covariant. Left multiplication $U_l\mapsto B_lU_l$ by a fixed smooth non-central field $B$ is not: $\mu$ is gauge invariant, so in the plaquette of $BU$ each $B_l$ appears conjugated by a partial holonomy of $U$, which is not close to $1$ under $\mu$, and the factors $B_l$ no longer combine into a small curvature; only central factors pass through unchanged, and $\mathbb Z_N$ is discrete. So $T$ must be built covariantly from $U$ itself, for instance as the time-one map of a gauge-covariant flow with the Jacobian of Lemma~\ref{tc:lem:jacobian}; a covariant background is the object of the nonlinear part of \textup{(BP$_\ell$)} (defect (D1) in the annotation to II.7). This is heuristic and not checked against the blocking map.
+Whether the example of left multiplication by coarse-measurable group elements in Proposition~\ref{prop:Yvar}(ii) preserves the fibres depends on the blocking map and is not checked here.
+\end{remark}
+
+\begin{proposition}[Exact three-term decomposition]\label{tc:prop:decomp}
+Let $T$ be as in Lemma~\ref{tc:lem:transport}, $Y^T_k=-\log\mathbb E[e^{-Y_T}\mid\mathcal G_k]$ and $D_k=\mathbb E[Y^T_k\mid\mathcal G_{k+1}]-Y^T_{k+1}$ for $k<k_c$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $Y^T_0=Y_T$, $Y^T_{k_c}=Y_{k_c}$, $Y^T_{k+1}=-\log\mathbb E[e^{-Y^T_k}\mid\mathcal G_{k+1}]$ and $D_k\ge0$.
+\item $Y_{k_c}=\mathbb E[Y_T\mid\mathcal G_{k_c}]-\sum_{k<k_c}\mathbb E[D_k\mid\mathcal G_{k_c}]$.
+\item $D_k=\frac12\operatorname{Var}(Y^T_k\mid\mathcal G_{k+1})-R_k$ with
+\[
+R_k=\tfrac12\int_0^1(1-\lambda)^2\,\kappa_3^{(\lambda)}\big(Y^T_k\mid\mathcal G_{k+1}\big)\,d\lambda,
+\]
+where $\kappa_3^{(\lambda)}$ is the third conditional cumulant under the law tilted by $e^{-\lambda Y^T_k}$.
+\item For every $A\in\mathcal G_{k_c}$ with $\mu(A)>0$,
+\[
+\mathbb E[Y_{k_c}\mid A]=\underbrace{\mathbb E[Y_T\mid A]}_{\mathrm{(T1)}}-\underbrace{\tfrac12\sum_{k<k_c}\mathbb E\big[\operatorname{Var}(Y^T_k\mid\mathcal G_{k+1})\,\big|\,A\big]}_{\mathrm{(T2)}}+\underbrace{\sum_{k<k_c}\mathbb E[R_k\mid A]}_{\mathrm{(T3)}}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\mathcal G_0$ is the full configuration, so $Y^T_0=Y_T$; Lemma~\ref{tc:lem:transport} gives $Y^T_{k_c}=Y_{k_c}$; the recursion is the tower property, since $\mathcal G_{k+1}\subset\mathcal G_k$; and $D_k\ge0$ is conditional Jensen.
+(ii) Since $\mathcal G_{k_c}\subset\mathcal G_{k+1}$, $\mathbb E[D_k\mid\mathcal G_{k_c}]=\mathbb E[Y^T_k\mid\mathcal G_{k_c}]-\mathbb E[Y^T_{k+1}\mid\mathcal G_{k_c}]$; sum over $k<k_c$.
+(iii) Put $f(\lambda)=\log\mathbb E[e^{-\lambda Y^T_k}\mid\mathcal G_{k+1}]$, finite and smooth on $\mathbb R$ at fixed $a$. Then $f(0)=0$, $f(1)=-Y^T_{k+1}$, $f'(0)=-\mathbb E[Y^T_k\mid\mathcal G_{k+1}]$, $f''(0)=\operatorname{Var}(Y^T_k\mid\mathcal G_{k+1})$ and $f'''(\lambda)=-\kappa_3^{(\lambda)}$. Taylor's formula with integral remainder, $f(1)=f(0)+f'(0)+\frac12f''(0)+\frac12\int_0^1(1-\lambda)^2f'''(\lambda)\,d\lambda$, gives the claim. The integral form avoids a measurable choice of intermediate point.
+(iv) Take $\mathbb E[\cdot\mid A]$ in (ii) and insert (iii).
+\end{proof}
+
+\begin{corollary}[Conditional lower bound on the twist ratio]\label{tc:cor:zQ}
+Assume Condition~\ref{cond:S}, so that $\mu(A_z)\ge c_{\mathrm{Haar}}e^{-C-C'}$ (Theorem~\ref{thm:closeH1}), the probability being that of the measure $\mu$ above. If, uniformly in $a$, $Q$ and $\eta\in E_{\mathrm{osc}}$,
+\[
+\mathrm{(T1)}-\mathrm{(T2)}+\mathrm{(T3)}\ \le\ C_0\qquad\text{at }A=A_z,
+\]
+then Hypothesis~\ref{lem:31}$(*)$ holds with $A=A_z$, $z_Q(\eta)\ge c_{\mathrm{Haar}}e^{-C-C'-C_0}$, and Theorem~\ref{thm:closeH2} gives $\rho_2^{\mathrm{dens}}\ge q_*(1-\varepsilon)/\ell^2$. This is the density of Definition~\ref{def:rho2}, not the tension ${\rhoT}$; no $U$-determined bound passes from one to the other (Corollary~\ref{sh:cor:nobridge}).
+\end{corollary}
+\begin{proof}
+Proposition~\ref{tc:prop:decomp}(iv) and Theorem~\ref{thm:equiv}(i).
+\end{proof}
+
+\begin{remark}[Status of the three terms]\label{tc:rem:status}
+Lemma~\ref{tc:lem:transport}, Proposition~\ref{tc:prop:decomp} and Corollary~\ref{tc:cor:zQ} are PROVED and elementary. Everything they reduce to is OPEN.
+\textup{(0)} \emph{(T1) alone suffices.} Since $D_k\ge0$, Proposition~\ref{tc:prop:decomp}(iv) gives $\mathbb E[Y_{k_c}\mid A]\le\mathbb E[Y_T\mid A]$, the conditioned form of Proposition~\ref{prop:Yvar}(ii); the same holds for $Y^J_T$. So a uniform bound on the transported energy (T1) alone, however it is split, implies $(*)$. For a deterministic $\lambda_\omega$-preserving $T$ the classical part of (T1) is $c_{\mathrm{tw}}\beta(a)$ (Remark~\ref{rem:Yvar}(i)), and in the one-loop picture the logarithm is removed by the variance (T2), not by the mean; so this shortcut is expected to need a map with a non-trivial Jacobian, which carries entropy (Lemma~\ref{tc:lem:jacobian}). This expectation is heuristic. A finite value of a mean action difference at one spacing does not bear on uniformity: a logarithm in $a$ cannot be seen at a single $\beta$.
+\textup{(i)} (T1) requires \textup{(Tr)} of Remark~\ref{tc:rem:existence}, including a uniform bound on the fluctuation part of $\mathbb E[Y_T\mid A_z]$; only a fixed-lattice bound is available (Proposition~\ref{prop:twistsemiclass}).
+\textup{(ii)} For the sum to be $O(1)$, (T2) must cancel the logarithm $c_{\mathrm{tw}}\beta(a)\sim\log(1/a)$ of (T1), that is, heuristically, $\frac12\mathbb E[\operatorname{Var}(Y^T_k\mid\mathcal G_{k+1})\mid A_z]\approx c_{\mathrm{tw}}(\beta_k-\beta_{k+1})$ per step, with $\beta_k-\beta_{k+1}\approx4Nb_0\log b$. This is one-loop vacuum polarization in a centre-vortex background, step by step. It is not proved.
+\textup{(iii)} (T3) must be bounded after the per-step errors of order $g_k^2$, whose sum $\sim\log\log(1/a)$ is the two-loop term, are absorbed into the definition of $\Lambda$, as in \hlink{uv:hyp:scale}{(Scale)}. Not proved.
+\textup{(iii$'$)} \emph{Continuum bookkeeping (heuristic).} Write the transported field as $\mathcal B+A$ with $\mathcal B$ the vortex background, $f_{\mu\nu}=\bar D_\mu A_\nu-\bar D_\nu A_\mu$ and $q_{\mu\nu}=-i[A_\mu,A_\nu]$, so that $\mathcal F[\mathcal B+A]=\bar{\mathcal F}+f+q$ and $\frac1{2g_0^2}\int\Tr(\bar{\mathcal F}+f+q)^2$ splits into terms of degree $0,\dots,4$ in $A$. Since $q$ does not involve $\mathcal B$, the quartic term cancels in $Y_T$, which is of degree at most three in $A$. The linear term $\frac1{g_0^2}\int\Tr(\bar{\mathcal F}f)=-\frac2{g_0^2}\int\Tr\big((\bar D_\mu\bar{\mathcal F}_{\mu\nu})A_\nu\big)$, up to boundary terms on $Q$, vanishes only for a background that is stationary under the block constraints; its contribution to (T2) is classical relaxation of the vortex profile, not running. In background Feynman gauge the commutator $[\bar D_\mu,\bar D_\nu]=-i\,\mathrm{ad}\,\bar{\mathcal F}_{\mu\nu}$ inside $\Tr f^2$ supplies half of the spin coupling and $2\Tr(\bar{\mathcal F}q)$ the other half. In the standard one-loop computation the spin coupling gives the anti-screening part, $4$ of $\frac{11}3=4-\frac13$, the orbital part the screening $-\frac13$; this is the term (T2) must reproduce. On the lattice the expansion is not polynomial, and its tadpoles shift $g_0^{-2}$ by $O(1)$, which is the scheme freedom recorded after Definition~\ref{uv:def:projection}.
+\textup{(iv)} Thus $(*)$ is a twist-cost analogue of \hlink{uv:hyp:Rem}{(Rem)} and \hlink{uv:hyp:scale}{(Scale)}, but in a \emph{finite} background, a centre vortex, whereas Definition~\ref{uv:def:projection} uses an infinitesimal one.
+\textup{(v)} \emph{Shadow check.} $(*)$ and every term of Proposition~\ref{tc:prop:decomp} are computed from the $U$-field, so they are the same for a theory $T$ and its shadow $T'$ of Theorem~\ref{thm:nogo} (Proposition~\ref{sh:prop:invariant}). The shadow therefore does not test $(*)$; it tests the passage from the density to the tension, which no $U$-determined estimate provides (Corollary~\ref{sh:cor:nobridge}). An earlier version of this remark asserted that $T'$ violates $(*)$; that was a misreading of the proof of Theorem~\ref{thm:nogo}, where $Y_{k_c}=+\infty$ refers to the torus twist, not the block twist. For compact $U(1)$, $b_0=0$, so no per-step logarithm is available to (T2), and heuristically $Y_{k_c}\sim c_{\mathrm{tw}}\beta$ is unbounded as $\beta\to\infty$. A proof of uniform $(*)$ must therefore use $b_0>0$; a proof of ${\rhoT}>0$ must in addition use the twisted partition function of the full theory.
+\end{remark}
+
+
+\begin{theorem}[Closure of H3]\label{thm:closeH3}
+Assume \textup{(Mg)} and \textup{(Off)} of Definition~\ref{def:standing} and \textup{(CM)} (Hypothesis~\ref{hyp:CM}). Then:
+\textup{(i)} $\mu_L$ satisfies $\mathrm{LSI}(\bar\alpha)$ with $\bar\alpha\ge\frac12\min(\alpha_1,\alpha_1')>0$ uniformly in $L$ and $a$;
+\textup{(ii)} the Langevin generator $\mathcal L=-\Delta+\nabla S\cdot\nabla$ has $\Spec(\mathcal L)\subset\{0\}\cup[\bar\alpha,\infty)$.
+\end{theorem}
+\begin{proof}
+(i) Lemma~\ref{lem:margin}. An earlier version also assumed \textup{(Eg)}, which the proof does not use (Remark~\ref{rem:routeVinputs}). The couplings $J_{vw}$ decay with the mass $1/\ell$, never with $\sqrt{\rho_2}$, so there is no circularity. (ii) The LSI gives the spectral bound for the generator (\S11).
+\end{proof}
+\begin{remark}[Earlier form of the theorem]\label{rem:closeH3old}
+Earlier versions stated, under Condition~\ref{cond:S}, \textup{(H2)}, \textup{(H3)} and a margin $q_*(1-\varepsilon)\ge c_\sharp$, four conclusions: $\kappa_{\mathrm{eff}}=c_{\mathrm{adj}}\rho_2/2$; the volume LSI; the generator bound; and an area law with $\sigma\sim\rho_2(1-\cos\frac{2\pi}N)$. The first rested on the curvature identity of Remark~\ref{rem:fibrewithdrawn} and is withdrawn: in the invariant case the fibre constant is $N$, independent of $\rho_2$ (Theorem~\ref{thm:lsi}(c)), and no argument covers the anisotropic case. The second and third hold in the form above, with the single-block constant of Lemma~\ref{lem:HScoarse} in place of $\kappa_{\mathrm{eff}}$. The fourth is replaced by Theorem~\ref{thm:main}(ii).
+\end{remark}
+\noindent By Corollary~\ref{cor:bounded}, Condition~\ref{cond:S} together with the bound $Y_{k_c}=S^{(z)}_{k_c}-S_{k_c}\le C_0$ on $A_z\cap E_{\mathrm{osc}}$ yields \textup{(H2)} with constant $C_0$, and Theorems~\ref{thm:closeH1}--\ref{thm:closeH2} then apply.
+
+\begin{remark}[Bootstrap refinement of the constants]\label{rem:bootstrap}
+The lower bound on the coarse weight used in Theorem~\ref{thm:closeH1} needs no bootstrap. After subtracting $\inf_VW(\eta,\cdot)$, Proposition~\ref{prop:coarseweight} gives $0\le W\le C_W$ on $E_{\mathrm{osc}}$, which is the normalization of Condition~\ref{cond:S} with $C'=0$.
+
+The chain above uses the regulator $1/\ell$ for the decay of $J_{vw}$ and for $E_{\mathrm{osc}}$, so no constant depends on $\rho_2$ or $m_A$. Once Theorem~\ref{thm:closeH3} gives $\bar\alpha^{(0)}>0$ and a decay rate $m^{(0)}\ge1/\ell$, the constants that are computed from the decay rate may be recomputed with $m^{(0)}$ in place of $1/\ell$: $C_J$, the Dobrushin sum $\sup_v\sum_wc_{vw}$, and the tail $\mu(E_{\mathrm{osc}}^c)$, each of which is non-increasing in the rate. The refinement does not change Condition~\ref{cond:S} or Hypothesis~H, which enter the chain as inputs; it sharpens $C_J$, the Dobrushin sum and the rate. Two points limit it. First, the improvement is valid only when the rate is at least $1/\ell$. Write $q=\rho_2\ell^2$, and suppose $m\ell=\kappa_0\sqrt q$ for a constant $\kappa_0$ from Theorem~\ref{thm:closeH3}. Then the rate condition is $q\ge\kappa_0^{-2}$. Second, the map $q\mapsto F(q)$ given by one refinement step is nondecreasing, and $F(q)\to0$ as $q\to0$, because the constants blow up as the rate goes to zero. So $q=0$ is an attracting fixed point, and the iteration converges to a positive fixed point only if the initial $q$ already exceeds the unstable fixed point of $F$. Monotone boundedness gives convergence of the constants, but not positivity of $\rho_2$ in the limit. That threshold is not computed in this paper, so the positive fixed point is not established.
+\end{remark}
+\begin{remark}[Where the non-abelian input must enter]\label{rem:U1closure}
+Theorems~\ref{thm:closeH1} and~\ref{thm:closeH2} use no property of $SU(N)$ beyond compactness and the center, and they already give $\rho_2\ge\rho_{\min}>0$. For four-dimensional $U(1)$ at weak coupling the theory is in a Coulomb phase without flux tension \cite{Gut80,FS82}; hence, for $U(1)$ in that regime, Condition~\ref{cond:S} or Hypothesis~H fails. The non-abelian structure (the frustration count, Lemma~\ref{lem:frust}, and Theorem~\ref{thm:graft}) must therefore enter in the verification of the inputs H$_1$, H$_2$, not only in H$_3$.
+\end{remark}
+\noindent\emph{Dependency diagram.} $\text{Cond.~\ref{cond:S}}\Rightarrow\mu(A_z)\ge c_0^{\mathrm S}\overset{\text{Hyp.~H}}\Longrightarrow(\mathrm M),(\mathrm{TC}),\rho_2\ge\rho_{\min}$. Separately, $E_{\mathrm{osc}}\Rightarrow\alpha_1>0\overset{(\mathrm{Mg}),(\mathrm{Off})}\Longrightarrow\bar\alpha>0\overset{(\mathrm{Eg}),(\mathrm U)}\Longrightarrow$ isolation $\overset{\text{Rem.~\ref{rem:bootstrap}}}\circlearrowleft$ constants.
+
+\begin{remark}[Unconditional results]\label{rem:unconditional}
+The following hold without any hypothesis of \S\ref{sec:map}, each in its stated range.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item \emph{At every coupling, in every dimension, with the coarea density included.} The gauge sum rule and the root-plane Poincar\'e estimate along residual gauge orbits (Theorem~\ref{thm:sumrule}, Corollary~\ref{cor:RPIsize}). The exact Haar law of forest grafts, together with the disintegration of the graft sector over the relative holonomies (Theorem~\ref{thm:relhol}). The resulting exclusion of root-plane coercivity along gauge orbits, which reduces clause~(i) of \textup{\hlink{def:UCG}{(UCG)}} to \textup{(RHC)} (Corollary~\ref{cor:RHC}). Also unconditional: the grafted-tree coercivity (Theorem~\ref{thm:graft}), the Dirichlet domains (Lemma~\ref{lem:dirichlet}), the splitting criterion (Proposition~\ref{prop:splitting}), the force and finite-energy identities (Lemmas~\ref{lem:FE}--\ref{lem:Josc}), the interpolation bridge (Proposition~\ref{prop:bridge}) and the equivalence theorem (Theorem~\ref{thm:equiv}).
+\item \emph{Strong coupling, four dimensions.} The closure of \hlink{w:hyp:Ustar}{(U$_*$)}, \hlink{w:hyp:flat}{(Flat$_\diamond$)}, \hlink{w:hyp:PIstar}{(PI$_*$)} and (AC) for $\beta\le3\times10^{-6}$, uniformly in the depth, the volume and the boundary condition (Theorem~\ref{w:thm:SCclosure}). The Tomboulis--Yaffe rate (Theorem~\ref{w:thm:TY}); the area law with string tension at least $4.7$ (Theorem~\ref{w:thm:area}); periodic blocks, uniformly in the block size (Theorem~\ref{w:thm:unifnQ}); the edge line tension (Theorem~\ref{w:thm:edge}); the block bounds (Theorem~\ref{w:thm:H1strong}); and uniform fibre mixing (Theorem~\ref{w:thm:strongfiber}).
+\item \emph{Two dimensions, along the trajectory.} The exact block theory (Proposition~\ref{w:prop:2dblock}); the uniform activity bound (Proposition~\ref{w:prop:2dsmall}); convergence of the effective interaction (Theorem~\ref{w:thm:2dconv}); closure of the modified reduction (Theorem~\ref{w:thm:2dclose}); the entry depth (Proposition~\ref{w:prop:entrydepth}); and the continuum limit (Theorem~\ref{w:thm:2dlimit}).
+\end{enumerate}
+Theorem~D (\S\ref{sec:thmD}) collects the four-dimensional content of (1): along the trajectory, the graft route to the flux tension rests on the single named quantity \textup{(RHC)}.
+\end{remark}
+

@@ -1,0 +1,37 @@
+\subsection{The fine field given the block field}\label{sec:fine}
+Parts (ii) and (iii) of Hypothesis (X) ask that the fine field mix, given the block field $V$. Write $\mu_V$ for the conditional law of the fine field $\xi$ given $V$, $\mu_V(d\xi)\propto e^{-W_V(\xi)}d\xi$, indexed by the sites $i$ of the fine lattice, and $d(\cdot,\cdot)$ for distance in units of $\ell$.
+
+\paragraph{Regimes.} At strong coupling the statement is Theorem~\ref{w:thm:strongfiber}. At weak coupling the fibre is nearly Gaussian about a classical configuration; the constrained propagator decays exponentially, which is the core of the work of Ba{\l}aban \cite{Bal87,Bal88b}. That control exists only where the field is small. The proposition below makes the small-field statement precise, with constants, and isolates what the large-field region must supply.
+
+\begin{description}[itemsep=1pt,leftmargin=1.2em]
+\item[\textup{(H-fine)}] There is a convex set $K\ni0$ (the small-field set, $K\supseteq\{\|\xi\|_{W^{1,4}}\le M_0\}$) and constants $\kappa,C_H,c_H>0$, independent of $a$, the volume and $V$, such that on $K$
+\[
+\nabla^2W_V\ge\kappa,\qquad\big\|(\nabla^2W_V)_{ij}\big\|\le C_He^{-c_Hd(i,j)} ,\qquad\|\partial_{V_b}\nabla_{\xi_i}W_V\|\le C_He^{-c_Hd(i,b)} .
+\]
+\end{description}
+\textup{(H-fine)} is the quantitative form of the statements (Remark~\ref{rem:convexfibre}(i), with $\kappa=\beta'/(2\ell^2)$, and the decay of Remark~\ref{rem:convexfibre}(iv)); it is a hypothesis exactly as they are.
+
+\begin{proposition}[Mixing of the fine field on the small-field set]\label{prop:fine}
+Assume \textup{(H-fine)} and let $\nu_V=\mu_V(\cdot\mid K)$. There are $s>0$ and $C$ depending only on $\kappa,C_H,c_H$ such that:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item for $C^1$ functions $F,G$ depending on $\xi$ in sets $A,B$ of sites,
+\[
+|\Cov_{\nu_V}(F,G)|\le\frac2\kappa\,\|\nabla F\|_{L^2(\nu_V)}\|\nabla G\|_{L^2(\nu_V)}\,e^{-s\,d(A,B)};
+\]
+\item $f_F(V)=\E_{\nu_V}[F]$ satisfies, for $V=V'$ on the $R$-neighbourhood of $A$,
+\[
+|f_F(V)-f_F(V')|\le C\,\|\nabla F\|_\infty\,|A|\,e^{-sR}\,\operatorname{diam}(V) .
+\]
+\end{enumerate}
+The constants are independent of $a$, the volume and $V$. Parts (a), (b) are the Lipschitz forms of \textup{(X)(ii), (iii)} on $K$.
+\end{proposition}
+\begin{proof}
+\emph{(a)} By the Helffer--Sj\"ostrand representation, $\Cov_\nu(F,G)=\int\langle\nabla F,L_1^{-1}\nabla G\rangle\,d\nu$ with $L_1=-\Delta+\nabla W\!\cdot\!\nabla+\nabla^2W$ acting on vector fields; on $K$, which is convex, $\nabla^2W\ge\kappa$ and $L_1\ge\kappa$, so $\|L_1^{-1}\|\le1/\kappa$. Let $\varphi(i)=d(i,A)$ and $E_s$ the diagonal operator $e^{s\varphi(i)}$ on the vector index. $E_s$ commutes with $-\Delta+\nabla W\!\cdot\!\nabla$, so
+\[
+E_sL_1E_s^{-1}=L_1+\big(E_s\nabla^2W\,E_s^{-1}-\nabla^2W\big),
+\]
+and, since the off-diagonal entries of $\nabla^2W$ decay as $e^{-c_Hd}$, the bracket has norm $\le C's$ for $s\le c_H/2$ (Combes--Thomas \cite{CT73}), with $C'=C'(C_H,c_H)$. For $s\le s_0=\min(c_H/2,\kappa/(2C'))$ this gives $\|E_sL_1^{-1}E_s^{-1}\|\le2/\kappa$. Since $\nabla F$ is supported in $A$ and $\nabla G$ in $B$, $E_s\nabla F=\nabla F$ and $E_s^{-1}\nabla G$ has size $e^{-sd(A,B)}\|\nabla G\|$ on $B$. Take $s=s_0$.
+
+\emph{(b)} Differentiating, $\partial_{V_b}\E_{\nu_V}F=-\Cov_{\nu_V}(F,\partial_{V_b}W_V)$ (the set $K$ does not depend on $V$ in the ball, or is handled by the same formula with the boundary term vanishing under the reflecting condition). By (a) with $G=\partial_{V_b}W_V$, whose gradient in $\xi_i$ is $\le C_He^{-c_Hd(i,b)}$, $|\partial_{V_b}f_F|\le C\|\nabla F\|_\infty|A|e^{-s\,d(A,b)}$. If $V=V'$ on the $R$-neighbourhood of $A$, integrate along a path from $V$ to $V'$ in the compact $SU(N)^m$ changing only coordinates $b$ with $d(A,b)>R$, and sum over $b$ (the sum of $e^{-s\,d}$ over such $b$ is $O(e^{-sR})$ up to the change of $s$ by a factor).
+\end{proof}
+

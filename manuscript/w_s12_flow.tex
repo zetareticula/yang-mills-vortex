@@ -1,0 +1,319 @@
+\subsection{Toward strong mixing: flows of log-Sobolev constants}\label{w:sec:flow}
+
+Strong mixing with physical constants gives spectral isolation and, at fixed $a$, the area law (Proposition~\ref{w:prop:SM}). This section: what a multiscale LSI must supply; the elementary parts, proved; the obstructions. Model: the Polchinski flow \cite{BBD24}.
+
+\emph{Convention.} LSI($\alpha$) for $\nu$ on $SU(N)^V$: $\mathrm{Ent}_\nu(f^2)\le\frac2\alpha\mathbb E_\nu|\nabla f|^2$, $f$ gauge invariant, metric $-\Tr XY$ on each factor.
+
+\subsubsection{Two elementary facts}
+\begin{lemma}[Sources cost a bounded factor]\label{w:lem:HS}
+If $\nu$ satisfies LSI($\alpha$), $F_1,\dots,F_r$ are real functions with $|F_i|\le1$, and $J\in\R^r$, then $\nu_J=Z_J^{-1}e^{\sum_iJ_iF_i}\nu$ satisfies LSI($\alpha e^{-2\sum_i|J_i|}$).
+\end{lemma}
+\begin{proof}
+$\log(d\nu_J/d\nu)=\sum_iJ_iF_i-\log Z_J$ has oscillation at most $2\sum_i|J_i|$, and the Holley--Stroock perturbation lemma \cite{HS87} gives the claim.
+\end{proof}
+
+
+\begin{lemma}[Pushforward]\label{w:lem:push}
+Let $F:M\to M'$ be a smooth map of Riemannian manifolds with $\|dF\|\le\Lambda$. If $\nu$ satisfies LSI($\alpha$) on $M$, then $F_*\nu$ satisfies LSI($\alpha/\Lambda^2$).
+\end{lemma}
+\begin{proof}
+For $f$ on $M'$, $\mathrm{Ent}_{F_*\nu}(f^2)=\mathrm{Ent}_\nu((f\circ F)^2)\le\frac2\alpha\mathbb E_\nu|d(f\circ F)|^2\le\frac{2\Lambda^2}\alpha\mathbb E_{F_*\nu}|\nabla f|^2$.
+\end{proof}
+Hence LSI does not pass down the scales: in lattice units a fine-scale constant is $O((ma)^2)$, and a block map does not contract by $a$. A multiscale flow is needed.
+
+\subsubsection{Uniformity is free at a fixed physical scale}
+The obstruction of Proposition~\ref{w:prop:SM} is the number of fine plaquettes per physical block. On the block lattice at $a_*$ it disappears: constants in units of $a_*$ are physical.
+
+\begin{hypothesis}[(U$_*$) Ultraviolet input at $a_*$]\label{w:hyp:Ustar}
+Uniformly in $a\le a_*$, in the volume and in boundary conditions, with distances $d_*$ in units of $a_*$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item the law of the $a_*$-block variables $V$ is a Gibbs measure for a gauge-invariant interaction whose sup-norm decays exponentially in $d_*$;
+\item \emph{conditional mixing}: for bounded gauge-invariant fine-scale $F,G$ supported in block sets $A,B$, $|\Cov(F,G\mid V)|\le C_{\mathrm f}|A||B|\|F\|\|G\|e^{-\kappa_{\mathrm f}d_*(A,B)}$ for every $V$;
+\item \emph{quasi-locality of conditional means}: the conditional mean $f_F(V)=\mathbb E[F\mid V]$ satisfies
+\[
+|f_F(V)-f_F(V')|\le C_{\mathrm q}|A|\|F\|e^{-\kappa_{\mathrm q}R}
+\]
+whenever $V=V'$ on the $R$-neighbourhood $A^{(R)}$ of $A$.
+\end{enumerate}
+\end{hypothesis}
+
+\begin{remark}[What \hlink{w:hyp:Ustar}{(U$_*$)} requires: ultraviolet stability, not Dobrushin control]\label{w:rem:Ustarstructure}
+\hlink{w:hyp:Ustar}{(U$_*$)} cannot be reached by a Dobrushin induction from the bare scale. At weak coupling the influence coefficient between links sharing a plaquette tends to $1$ (Proposition~\ref{w:prop:finefail}), so $\alpha_m\approx18\beta\to\infty$ at the bare scale (Remark~\ref{w:rem:ACbare}). Small $g$ means low temperature, not small $\alpha_m$. What \hlink{w:hyp:Ustar}{(U$_*$)} requires is a multiscale ultraviolet analysis with four ingredients.
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=0pt]
+\item \emph{Field split.} At each scale $a_k$, a split into a small-field region, $\|\log U_p\|\le r$, where perturbation theory in $g_k$ applies, and a large-field region whose weight is $\le e^{-c/g_k^2}$. The split is in the field, not in the coupling.
+\item \emph{Small-field expansion.} An expansion of the effective action on the small-field region in $g_k$, with remainders bounded uniformly in $a$ because $g_k\le g(a_*)$.
+\item \emph{Large-field suppression.} Polymer bounds showing that large-field regions have density $\le e^{-c/g_k^2}$ and contribute negligibly to the effective interaction at $a_*$.
+\item \emph{Propagation.} Bounds that propagate from $a_k$ to $a_{k+1}$ with constants independent of $k$, over $K(a)=\log_L(a_*/a)$ steps.
+\end{enumerate}
+This is the programme of \cite{Bal87,Bal88b,Bal89a,Bal89b}. In four dimensions it gives ultraviolet stability of the effective actions for $SU(N)$ lattice gauge fields in a finite volume, uniformly in the lattice spacing, up to a scale where the running coupling is still small. \hlink{w:hyp:Ustar}{(U$_*$)} asks for more in three respects. The bounds must be uniform in the volume and in the boundary condition. The block law at $a_*$ must be Gibbsian with an exponentially decaying interaction, clause (i). And it must satisfy the conditional mixing and quasi-locality clauses (ii)--(iii), which are statements about the conditional law of the fine field given $V$, not about the effective action. These three are not supplied by the cited works and remain [H] on the trajectory. At strong bare coupling, \hlink{w:hyp:Ustar}{(U$_*$)} is Theorem~\ref{w:thm:Ustrong}.
+\end{remark}
+
+\begin{hypothesis}[(LSI$_*$) Boundary-uniform inequality at $a_*$]\label{w:hyp:LSIstar}
+There is $\alpha_*>0$ such that, uniformly in $a\le a_*$, in cubes of the block lattice and in boundary conditions, the conditional laws of the $a_*$-block variables satisfy LSI($\alpha_*a_*^{-2}$).
+\end{hypothesis}
+
+
+
+\begin{proposition}\label{w:prop:LSIstar}
+Assume \hlink{w:hyp:Ustar}{(U$_*$)}, and assume that the block variables satisfy, uniformly in boundary conditions, the strong-mixing bound $|\Cov(h,k)|\le C_{\mathrm b}|A'||B'|\|h\|\|k\|e^{-m_{\mathrm b}d_*(A',B')}$ for bounded gauge-invariant block functions. This bound follows from \hlink{w:hyp:LSIstar}{(LSI$_*$)} by \cite{SZ92,Zeg92}, once their hypotheses are checked for the block specification. Then, for bounded gauge-invariant fine-scale $F,G$ supported in disjoint block sets $A,B$, uniformly in $a\le a_*$ and in boundary conditions,
+\[
+|\Cov(F,G)|\le C_{\mathrm{SM}}\big(|A||B|+|A|+|B|\big)\|F\|\|G\|\,e^{-m_{\mathrm{SM}}d_*(A,B)},\qquad m_{\mathrm{SM}}=\min\Big\{\kappa_{\mathrm f},\frac{\kappa_{\mathrm q}}8,\frac{m_{\mathrm b}}4\Big\}.
+\]
+Hence (Clus) holds at physical rate $m_{\mathrm{SM}}/a_*$, and spectral isolation holds uniformly in $a$.
+\end{proposition}
+\begin{proof}
+Write $D=d_*(A,B)$ and $\Cov(F,G)=\mathbb E[\Cov(F,G\mid V)]+\Cov(f_F,f_G)$. The first term is bounded by (ii).
+
+For the second, take $R=\lfloor D/4\rfloor$, and let $f_F^{(R)}=\mathbb E[f_F\mid V_{A^{(R)}}]$, which is a local and gauge-invariant block function. By (iii), $\|f_F-f_F^{(R)}\|\le C_{\mathrm q}|A|\|F\|e^{-\kappa_{\mathrm q}R}$, and similarly for $G$. Since $|\Cov(X,Y)-\Cov(X',Y')|\le2\|X-X'\|\|Y\|+2\|X'\|\|Y-Y'\|$, replacing $f_F,f_G$ by the approximants costs $2C_{\mathrm q}(|A|+|B|)\|F\|\|G\|e^{-\kappa_{\mathrm q}R}$.
+
+For the approximants, $d_*(A^{(R)},B^{(R)})\ge D-2R\ge D/2$, and $|A^{(R)}|\le c_4|A|(1+R)^4$. Block mixing then gives at most $C_{\mathrm b}c_4^2|A||B|(1+R)^8\|F\|\|G\|e^{-m_{\mathrm b}D/2}$. For $D\ge8$ we have $R\ge D/8$; absorb the polynomial into half the rate. For $D<8$ use $|\Cov|\le2\|F\|\|G\|$. (Clus) concerns bounded gauge-invariant loop observables, so the constants $C_{F,G}$ allowed in Theorem~\ref{w:thm:gapclus} absorb the support factors.
+\end{proof}
+\subsubsection{A boundary-uniform spectral gap at one scale suffices}\label{w:sec:PIstar}
+A boundary-uniform heat-bath gap at one physical scale gives clustering and spectral isolation uniformly in $a$. External input: \hlink{w:hyp:Ustar}{(U$_*$)}(ii)--(iii) only. The heat-bath form needs no smoothness of $\Phi$; the gradient form \hlink{w:hyp:LSIstar}{(LSI$_*$)} is not known to imply it without smoothness.
+
+$\Phi$: an interaction on block bonds (\S\ref{w:sec:dobrushin}); $\mu$: its Gibbs measure on a finite bond set $V$ with boundary condition, or on a block torus; $\gamma_b(\cdot\mid\sigma)$: the single-bond conditional law; $\pi_bf=\int f\,d\gamma_b$;
+\[
+\mathcal E(f,f)=\sum_{b\in V}\mu\big(\mathrm{Var}_{\gamma_b}f\big),\qquad L=\sum_{b\in V}(\pi_b-1),\qquad P_t=e^{tL}.
+\]
+$\pi_b$ is an orthogonal projection in $L^2(\mu)$: $L$ is self-adjoint, $\le0$, $\mathcal E(f,f)=-\mu(fLf)$; gauge-invariant functions are preserved. $C_{bb'}$: Dobrushin coefficients (Lemma~\ref{w:lem:dobcov}).
+
+\begin{hypothesis}[(PI$_*$) and (LSI$^{\mathrm{hb}}_*$) Boundary-uniform heat-bath inequalities at $a_*$]\label{w:hyp:PIstar}
+\hlink{w:hyp:PIstar}{(PI$_*$)}: there is $\lambda>0$ such that, for every $a\le a_*$, every cube of the $a_*$-block lattice with every boundary condition, and every block torus, the block Gibbs measure satisfies $\mathrm{Var}_\mu f\le\lambda^{-1}\mathcal E(f,f)$ for all $f\in L^2(\mu)$.
+(LSI$^{\mathrm{hb}}_*$): the same, with $\mathrm{Ent}_\mu(f^2)\le2\lambda^{-1}\mathcal E(f,f)$.
+\end{hypothesis}
+
+
+
+\begin{lemma}[Transport of oscillations]\label{w:lem:osctransport}
+For bounded $f$ and $t\ge0$, entrywise, $\delta(P_tf)\le e^{t(C^{\mathsf T}-I)}\delta(f)$, where $\delta(f)=(\delta_b(f))_{b\in V}$.
+\end{lemma}
+\begin{proof}
+The kernel $\gamma_b(\cdot\mid\sigma)$ does not depend on $\sigma_b$, so $\delta_b(\pi_bf)=0$. If $\sigma,\sigma'$ differ only at $b'\ne b$, then
+\[
+\begin{aligned}
+|\pi_bf(\sigma)-\pi_bf(\sigma')|&\le\Big|\int\big(f(s,\sigma)-f(s,\sigma')\big)\gamma_b(ds\mid\sigma)\Big|\\&\quad+\Big|\int f(s,\sigma')\big(\gamma_b(ds\mid\sigma)-\gamma_b(ds\mid\sigma')\big)\Big|\\
+&\le\delta_{b'}(f)+C_{bb'}\delta_b(f),
+\end{aligned}
+\]
+since $|\int g\,d(p-q)|\le\operatorname{osc}(g)\,\|p-q\|_{\mathrm{TV}}$. With $n=|V|$ and $\Pi=\sum_b\pi_b$, this gives $\delta(\Pi f)\le((n-1)I+C^{\mathsf T})\delta(f)$. All entries are nonnegative and $\delta$ is subadditive and continuous in sup norm, so $\delta(e^{t\Pi}f)\le e^{t((n-1)I+C^{\mathsf T})}\delta(f)$, and $P_t=e^{-nt}e^{t\Pi}$.
+\end{proof}
+
+\begin{lemma}[Dobrushin implies \hlink{w:hyp:PIstar}{(PI$_*$)}]\label{w:lem:dobPI}
+If $\alpha_0(\Phi)<1$, then $\mathrm{Var}_\mu f\le(1-\alpha_0(\Phi))^{-1}\mathcal E(f,f)$ for every $V$ and boundary condition, and on every torus.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{w:lem:dobcov}, the row sums of $C$ are at most $\alpha_0<1$, so the column sums of $C^{\mathsf T}$ are too, and Lemma~\ref{w:lem:osctransport} gives $\sum_b\delta_b(P_tf)\le e^{-(1-\alpha_0)t}\sum_b\delta_b(f)$. Changing one variable at a time, $\|g-\mu g\|_\infty\le\operatorname{osc}g\le\sum_b\delta_b(g)$. Hence $\langle f-\mu f,P_t(f-\mu f)\rangle\le\|f-\mu f\|_\infty\sum_b\delta_b(f)\,e^{-(1-\alpha_0)t}$ for every bounded $f$, a dense set. Lemma~\ref{w:lem:gap}, applied to the positive self-adjoint contractions $P_t$, gives $\|P_t|_{1^\perp}\|\le e^{-(1-\alpha_0)t}$, which is the Poincaré inequality with constant $(1-\alpha_0)^{-1}$.
+\end{proof}
+
+\begin{corollary}[Dobrushin tensorization: the single statement and its scope]\label{w:cor:dobtensor}
+Let $\mu$ be a Gibbs measure on a finite product $\prod_b\Omega_b$ with single-site kernels $\gamma_b$, Dobrushin matrix $C$ and $\alpha=\sup_b\sum_{b'}C_{bb'}<1$. Let $\mathcal E(f,f)=\sum_b\E_\mu[\Var_{\gamma_b}(f)]$ be the heat-bath form.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=0pt]
+\item $\Var_\mu f\le(1-\alpha)^{-1}\mathcal E(f,f)$.
+\item If, in addition, each kernel satisfies $\Var_{\gamma_b(\cdot\mid\sigma)}(g)\le\lambda^{-1}\mathcal E_b(g,g\mid\sigma)$ for a local Dirichlet form $\mathcal E_b$, uniformly in $b$ and $\sigma$, then $\Var_\mu f\le\big(\lambda(1-\alpha)\big)^{-1}\sum_b\E_\mu[\mathcal E_b(f,f\mid\cdot)]$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) is Lemma~\ref{w:lem:dobPI}, whose proof uses only the row sums of $C$. (b) Apply the single-site inequality inside each term of $\mathcal E$.
+\end{proof}
+\begin{remark}[Which generator, which form]\label{w:rem:dobtensor}
+\textup{(i)} The constant $\lambda$ in (b) belongs to the local form $\sum_b\E_\mu\mathcal E_b$, for example the Langevin form $\sum_b\E_\mu|\nabla_bf|^2$. It does not belong to the heat-bath form, for which (a) is the statement. Writing (b) with $\mathcal E$ on the right conflates two Dirichlet forms.
+
+\textup{(ii)} Three generators occur in the paper and are not identified: the fibre diffusion of \S\ref{sec:sumrule}, the block heat-bath generator $L$ above, and the transfer-matrix Hamiltonian $H_a=-a^{-1}\log\mathsf T_a$. A gap for either of the first two is a statement about one Gibbs measure. It reaches $H_a$ only through clustering and reflection positivity (Theorem~\ref{w:thm:PIgap}), and the continuum only through \textup{\hlink{def:OL}{(OL)}} (Proposition~\ref{prop:contgap}).
+
+\textup{(iii)} Every use of Dobrushin's condition to obtain \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} goes through (a): the inequality step of Theorem~\ref{thm:dobclosure}, Corollary~\ref{cor:finitewindow}, and Lemma~\ref{lem:dobstabm}. The logarithmic Sobolev version, with single-site LSI and the same row-sum condition, is the Otto--Reznikoff/Marton tensorization quoted in \S\ref{sec:volLSI} \cite{OR07,Mar13}. It is used only where entropy is needed.
+\end{remark}
+
+\begin{lemma}[Log-Sobolev implies Poincaré]\label{w:lem:LSIPI}
+(LSI$^{\mathrm{hb}}_*$) with constant $\lambda$ implies \hlink{w:hyp:PIstar}{(PI$_*$)} with the same $\lambda$.
+\end{lemma}
+\begin{proof}
+For bounded $g$ with $\mu g=0$, apply the inequality to $f=1+\varepsilon g$. Then $\mathrm{Ent}_\mu(f^2)=2\varepsilon^2\mathrm{Var}_\mu g+O(\varepsilon^3)$ and $\mathcal E(f,f)=\varepsilon^2\mathcal E(g,g)$. Divide by $\varepsilon^2$, let $\varepsilon\to0$, and extend from bounded $g$ by density.
+\end{proof}
+
+\begin{proposition}[A spectral gap gives covariance decay]\label{w:prop:PIcov}
+Suppose $0<\alpha_m(\Phi)=:A_m<\infty$ for some $m>0$; no smallness is assumed. Suppose $\mathrm{Var}_\mu f\le\lambda^{-1}\mathcal E(f,f)$. Then for bounded $F,G$ supported in bond sets $A,B$ at distance $d$,
+\[
+|\Cov_\mu(F,G)|\le\Big(1+\frac{8|A|}{eA_m}\Big)\|F\|_\infty\|G\|_\infty\,e^{-m'd},\qquad m'=\min\Big(\frac{\lambda m}{2A_m},\frac m4\Big).
+\]
+\end{proposition}
+\begin{proof}
+Write $\tilde F=F-\mu F$ and similarly $\tilde G$. Then $\Cov(F,G)=\mu(\tilde FP_t\tilde G)+\mu(F(G-P_tG))$. By the spectral theorem and the Poincaré inequality, the first term is at most $e^{-\lambda t}\|\tilde F\|_2\|\tilde G\|_2\le e^{-\lambda t}\|F\|_\infty\|G\|_\infty$. For the second, $G-P_tG=-\int_0^tLP_sG\,ds$, so it equals $\int_0^t\mathcal E(F,P_sG)\,ds$ with $\mathcal E(F,h)=\sum_b\mu(\Cov_{\gamma_b}(F,h))$. Only $b\in A$ contribute, and $|\Cov_{\gamma_b}(F,h)|\le2\|F\|_\infty\delta_b(h)$. By Lemma~\ref{w:lem:osctransport}, $\delta_b(P_sG)\le2\|G\|_\infty\sum_{b'\in B}(e^{sC})_{b'b}$. The weighted column sums satisfy $\sum_xC_{xy}e^{md(x,y)}\le A_m$, by the computation of Lemma~\ref{w:lem:dobcov} with the roles of $b$ and $b'$ exchanged. They are submultiplicative, so $\sum_{b'\in B}(e^{sC})_{b'b}\le e^{sA_m-md}$. Hence the second term is at most $4|A|\,t\,e^{tA_m-md}\|F\|_\infty\|G\|_\infty$. Take $t=md/(2A_m)$. The first term becomes $e^{-\lambda md/(2A_m)}$. The second becomes $\frac{2md|A|}{A_m}e^{-md/2}\le\frac{8|A|}{eA_m}e^{-md/4}$, using $xe^{-x/4}\le4/e$.
+\end{proof}
+
+\begin{theorem}[Clustering and the gap from one boundary-uniform inequality]\label{w:thm:PIgap}
+Assume \hlink{w:hyp:Ustar}{(U$_*$)} and \hlink{w:hyp:PIstar}{(PI$_*$)}. Assume also that $\sup_k\alpha_m(\Phi_k)\le A<\infty$ for some $m>0$, which holds for instance when $\sup_k\|\Phi_k\|_{\kappa_*}<\infty$ with $\kappa_*>m$. Then, uniformly in $a\le a_*$ and the volume, (Clus) holds at physical rate $m_{\mathrm{SM}}/a_*$, with
+\[
+m_{\mathrm{SM}}=\min\Big\{\kappa_{\mathrm f},\frac{\kappa_{\mathrm q}}8,\frac{m_{\mathrm b}}4\Big\},\qquad m_{\mathrm b}=\min\Big(\frac{\lambda m}{2A},\frac m4\Big),
+\]
+and the transfer matrix has a gap at least $m_{\mathrm{SM}}/a_*$ on the closure of the loop vectors, in physical units: $-a^{-1}\log\big(\|\mathsf T_a|_{\Omega^\perp}\|/\|\mathsf T_a\|\big)\ge m_{\mathrm{SM}}/a_*$ there. Distances in \textup{(Clus)} are measured in blocks of side $a_*$, so the rate per fine lattice step is $m_{\mathrm{SM}}a/a_*$, not $m_{\mathrm{SM}}$. The same holds under (LSI$^{\mathrm{hb}}_*$), and under a uniform Dobrushin condition $\sup_k\alpha_m(\Phi_k)<1$, with $\lambda=1-\sup_k\alpha_0(\Phi_k)$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{w:prop:PIcov} applies to every cube, boundary condition and torus with the same constants. It gives the block strong-mixing hypothesis of Proposition~\ref{w:prop:LSIstar} with $C_{\mathrm b}=1+8/(eA)$ and rate $m_{\mathrm b}$, since $|A'|\le|A'||B'|$. Proposition~\ref{w:prop:LSIstar} gives (Clus), and Theorem~\ref{w:thm:gapclus} the gap. The bound $\alpha_m(\Phi)\le\|\Phi\|_{\kappa_*}/(2e(\kappa_*-m))$ is Lemma~\ref{w:lem:dobopen} with $\Phi'=0$. The last two statements follow from Lemmas~\ref{w:lem:LSIPI} and~\ref{w:lem:dobPI}.
+\end{proof}
+\begin{remark}
+Theorem~\ref{w:thm:PIgap} uses no finite-size criterion, polymer expansion or Input A; its regularity hypothesis is a bound, not smallness.
+\end{remark}
+\begin{remark}[Other gauge groups]\label{w:rem:PIgroups}
+The proof of Proposition~\ref{w:prop:PIcov} uses four things: a compact single-site space with a probability measure, a reversible heat-bath dynamics with Dirichlet form $\mathcal E$, the oscillation seminorms $\delta_b$, and the weighted Dobrushin sums $\alpha_m$. It uses no property of $SU(N)$, so it holds verbatim for any compact Lie group. Theorem~\ref{w:thm:PIgap} inherits this as an implication. Its hypotheses \textup{\hlink{w:hyp:Ustar}{(U$_*$)}} and \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} are stated for the blocking map and the group at hand, and whether they hold, with which constants, depends on the group and the coupling. The confinement statements are a separate matter. They need the centre to act nontrivially on the probe representation (Remark~\ref{rem:final}(v)).
+\end{remark}
+
+\subsubsection{The gradient form: Langevin dynamics}\label{w:sec:langevin}
+Analogue of Proposition~\ref{w:prop:PIcov} for the gradient form. Assumed: $\Phi\in C^2$ with summable mixed second derivatives; no smallness. Price: $C^1$ observables.
+
+$X^{(b)}_1,\dots,X^{(b)}_{n_G}$: left-invariant orthonormal frame at $b$; $\partial_{b,j}=X^{(b)}_j$; $\nabla_bf=(\partial_{b,j}f)_j$; $\Delta_b=\sum_j\partial_{b,j}^2$, which commutes with every $\partial_{c,i}$ (the Casimir is central). $[X_j,X_i]=\sum_kc_{jik}X_k$ with $c$ totally antisymmetric (ad-invariance). $\mu\propto e^{-H}d\Haar$ on $SU(N)^V$, $H=\sum_X\Phi_X$ including the frozen exterior. Put
+\[
+Lf=\sum_{b\in V}\big(\Delta_bf-\langle\nabla_bH,\nabla_bf\rangle\big),\qquad\mathcal E^\nabla(f,f)=\sum_b\mu|\nabla_bf|^2=-\mu(fLf),\qquad P_t=e^{tL}.
+\]
+$K_{bc}=\sup\|(\partial_{b,j}\partial_{c,i}H)_{j,i}\|_{\mathrm{op}}$ ($b\ne c$); $\kappa_b=\sup\|\mathrm{sym}(\partial_{b,j}\partial_{b,i}H)_{j,i}\|_{\mathrm{op}}$. Both are bounded by sums over $X$ and do not increase under restriction to a cube. For $\nu>0$,
+\[
+\gamma_\nu(\Phi)=\sup_b\Big(2\kappa_b+2\sum_{c\ne b}K_{bc}\,e^{\nu d(b,c)}\Big).
+\]
+
+\begin{hypothesis}[(PI$^\nabla_*$) Boundary-uniform gradient Poincaré inequality at $a_*$]\label{w:hyp:PIgrad}
+There is $\lambda>0$ such that, for every $a\le a_*$, every cube of the block lattice with every boundary condition, and every block torus, $\mathrm{Var}_\mu f\le\lambda^{-1}\mathcal E^\nabla(f,f)$ for all $C^1$ functions $f$. By the linearization of Lemma~\ref{w:lem:LSIPI}, which uses nothing about the Dirichlet form, \hlink{w:hyp:LSIstar}{(LSI$_*$)} of Hypothesis~\ref{w:hyp:LSIstar} implies it.
+\end{hypothesis}
+
+\begin{lemma}[Gradient transport]\label{w:lem:gradtransport}
+Let $H$ be $C^\infty$ and $f$ smooth. With $M_{bb}=2\kappa_b+\sum_{c\ne b}K_{bc}$ and $M_{bc}=K_{bc}$ for $c\ne b$, entrywise
+\[
+|\nabla_bP_tf|^2\le\sum_c(e^{tM})_{bc}\,P_t\big(|\nabla_cf|^2\big).
+\]
+\end{lemma}
+\begin{proof}
+$L$ is elliptic with smooth coefficients on a compact manifold, so $g=P_sf$ is smooth. Put $w_b=|\nabla_bg|^2$.
+
+\emph{Commutator.} Applying $\partial_{b,j}$ to $Lg$, using that $\partial_{b,j}$ commutes with each $\Delta_c$ and that $[\partial_{b,j},\partial_{c,i}]=\delta_{bc}\sum_kc_{jik}\partial_{b,k}$,
+\[
+\partial_{b,j}(Lg)=L(\partial_{b,j}g)-\sum_{c,i}(\partial_{b,j}\partial_{c,i}H)\,\partial_{c,i}g-\sum_{i,k}c_{jik}\,(\partial_{b,i}H)\,\partial_{b,k}g.
+\]
+
+\emph{Evolution of $w_b$.} We have $\partial_sw_b=2\sum_j\partial_{b,j}g\,\partial_{b,j}(Lg)$, and $L(u^2)=2uLu+2|\nabla u|^2$. Hence
+\[
+\partial_sw_b=Lw_b-2\sum_j|\nabla\partial_{b,j}g|^2-2\sum_{j}\sum_{c,i}\partial_{b,j}g\,(\partial_{b,j}\partial_{c,i}H)\,\partial_{c,i}g-2\sum_{i,j,k}c_{jik}\,(\partial_{b,i}H)\,\partial_{b,j}g\,\partial_{b,k}g.
+\]
+The last sum vanishes, because $c_{jik}$ is antisymmetric in $j,k$. In the third term, the part with $c=b$ sees only the symmetric part of $(\partial_{b,j}\partial_{b,i}H)$, since the antisymmetric part is $\sum_kc_{jik}\partial_{b,k}H$, which again cancels against $\partial_{b,j}g\,\partial_{b,i}g$. So it is at most $2\kappa_bw_b$. The part with $c\ne b$ is at most $2\sqrt{w_b}\sum_{c\ne b}K_{bc}\sqrt{w_c}\le\sum_{c\ne b}K_{bc}(w_b+w_c)$. Dropping the second term,
+\[
+\partial_sw_b\le Lw_b+\sum_cM_{bc}w_c.
+\]
+
+\emph{Comparison.} Fix $t$ and let $\phi_b(s)=P_{t-s}\big(w_b(s)\big)$ for $0\le s\le t$. Then $\phi_b'(s)=P_{t-s}(\partial_sw_b-Lw_b)\le\sum_cM_{bc}\phi_c(s)$, since $P_{t-s}$ is linear and positivity preserving and $M_{bc}\ge0$ for $c\ne b$. The matrix $M$ has nonnegative off-diagonal entries, so $e^{rM}\ge0$ entrywise for $r\ge0$, and $\psi(s)=e^{(t-s)M}\phi(s)$ satisfies $\psi'=e^{(t-s)M}(\phi'-M\phi)\le0$. Hence $\phi(t)\le e^{tM}\phi(0)$, which is the claim.
+\end{proof}
+
+\begin{proposition}[A gradient spectral gap gives covariance decay]\label{w:prop:PIgradcov}
+Let $H$ be $C^2$, and suppose $\gamma_\nu:=\gamma_\nu(\Phi)<\infty$ for some $\nu>0$ and $\mathrm{Var}_\mu f\le\lambda^{-1}\mathcal E^\nabla(f,f)$ for $C^1$ functions $f$. Let $F,G$ be $C^1$, supported in bond sets $A,B$ at distance $d$, and put $|\nabla F|_\infty=\max_b\|\nabla_bF\|_\infty$. Then
+\[
+|\Cov_\mu(F,G)|\le\|F\|_\infty\|G\|_\infty\,e^{-\lambda\nu d/(2\gamma_\nu)}+\frac{2|A|}{\gamma_\nu}\,|\nabla F|_\infty|\nabla G|_\infty\,e^{-\nu d/4}.
+\]
+In particular $|\Cov_\mu(F,G)|\le C(F,G)\,e^{-m'd}$ with $m'=\min(\lambda\nu/(2\gamma_\nu),\nu/4)$, uniformly over cubes, boundary conditions and tori.
+\end{proposition}
+\begin{proof}
+\emph{Smooth $H$.} As in Proposition~\ref{w:prop:PIcov}, $\Cov(F,G)=\mu(\tilde FP_t\tilde G)+\int_0^t\mathcal E^\nabla(F,P_sG)\,ds$, and the first term is at most $e^{-\lambda t}\|F\|_\infty\|G\|_\infty$. By density we may take $F,G$ smooth. Then $|\mathcal E^\nabla(F,P_sG)|\le\sum_{b\in A}\|\nabla_bF\|_\infty\|\nabla_bP_sG\|_\infty$. Let $M^+$ be $M$ with each diagonal entry replaced by its positive part. Then $0\le e^{sM}\le e^{sM^+}$ entrywise, by comparing $(I+sM/n)^n$ with $(I+sM^+/n)^n$ for large $n$. The weighted row sums satisfy $\sum_cM^+_{bc}e^{\nu d(b,c)}\le\gamma_\nu$ and are submultiplicative, so $(e^{sM})_{bc}\le e^{s\gamma_\nu-\nu d(b,c)}$. Lemma~\ref{w:lem:gradtransport} gives $\|\nabla_bP_sG\|_\infty\le|\nabla G|_\infty e^{(s\gamma_\nu-\nu d)/2}$ for $b\in A$. Integrating, the second term is at most $\frac{2|A|}{\gamma_\nu}|\nabla F|_\infty|\nabla G|_\infty e^{(t\gamma_\nu-\nu d)/2}$. Take $t=\nu d/(2\gamma_\nu)$.
+
+\emph{$C^2$ interactions.} Let $p_\varepsilon$ be the heat kernel of $SU(N)$ at time $\varepsilon$, a class function, and $H_\varepsilon(\sigma)=\int H(\sigma u)\prod_bp_\varepsilon(u_b)\,du$. Because $p_\varepsilon$ is invariant under conjugation, left-invariant derivatives commute with this convolution, so $H_\varepsilon$ is smooth, its constants $\kappa_b,K_{bc}$ are at most those of $H$, and $H_\varepsilon\to H$ uniformly. With $h=H_\varepsilon-H$, the measure $\mu_\varepsilon\propto e^{-h}\mu$ satisfies the Poincaré inequality with constant $\lambda e^{-2\operatorname{osc}h}$: indeed $\mathrm{Var}_{\mu_\varepsilon}f\le\mu_\varepsilon(f-\mu f)^2\le e^{\operatorname{osc}h}\mathrm{Var}_\mu f$ and $\mathcal E^\nabla_\mu\le e^{\operatorname{osc}h}\mathcal E^\nabla_{\mu_\varepsilon}$. Apply the smooth case to $\mu_\varepsilon$ and let $\varepsilon\to0$; covariances converge because the volume is finite.
+\end{proof}
+
+\begin{corollary}[The gap from the gradient inequality]\label{w:cor:PIgradgap}
+Assume \hlink{w:hyp:Ustar}{(U$_*$)}, \hlink{w:hyp:PIgrad}{(PI$^\nabla_*$)}, and $\sup_k\gamma_\nu(\Phi_k)<\infty$ for some $\nu>0$, with $C^2$ block interactions $\Phi_k$. Assume also the following $C^1$ form of \hlink{w:hyp:Ustar}{(U$_*$)}(iii): the local approximants $f_F^{(R)}$ in the proof of Proposition~\ref{w:prop:LSIstar} are $C^1$, with $|\nabla f_F^{(R)}|_\infty\le C_1|A|^{p}(1+R)^{p}\|F\|$ for some $C_1,p$ independent of $a$ and $R$. Then (Clus) and the gap of Theorem~\ref{w:thm:PIgap} hold, with $m_{\mathrm b}=\min(\lambda\nu/(2\sup_k\gamma_\nu),\nu/4)$ and the polynomial prefactors absorbed into half the rate.
+\end{corollary}
+\begin{proof}
+In the proof of Proposition~\ref{w:prop:LSIstar}, block mixing is applied only to the approximants $f_F^{(R)},f_G^{(R)}$. Proposition~\ref{w:prop:PIgradcov} gives it for them, with a prefactor polynomial in $|A|$, $|B|$ and $R=\lfloor D/4\rfloor$. That prefactor is absorbed into half the rate exactly as there.
+\end{proof}
+\begin{remark}
+The $C^1$ clause cannot be dropped: bounded functions are not uniformly approximable by functions with controlled gradients, and the conditional means $f_F$ of \hlink{w:hyp:Ustar}{(U$_*$)}(iii) are only bounded. The heat-bath form (Theorem~\ref{w:thm:PIgap}) has no such restriction.
+\end{remark}
+
+\begin{remark}[One renormalization step, and why it does not iterate]\label{w:rem:onestep}
+One step: if the fine measure satisfies (PI$^\nabla$) or LSI with $\lambda$ and $\|dQ\|^2\le C_L$, the image does with $\lambda/C_L$ (Lemma~\ref{w:lem:push}; $C_L$ from Proposition~\ref{w:prop:globalgram}). Three obstructions to \hlink{w:hyp:PIgrad}{(PI$^\nabla_*$)}:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item From $a$ to $a_*$ there are $k\approx\log_L(a_*/a)$ steps, and the bound after $k$ steps is $\lambda C_L^{-k}\to0$. A uniform constant needs steps that improve the inequality rather than merely preserve it up to a factor. That is the content of \hlink{w:hyp:MBE}{(MBE)} below.
+\item The coarse map is defined on the all-good region only. Lemma~\ref{w:lem:push} therefore controls the image of $\mu$ restricted to that region, not the block law, which also carries the bad-bond part.
+\item $\nabla_V\mathbb E[F\mid V]$ is a conditional covariance of $F$ with $\nabla_V\log\frac{d\nu_V}{d\mathcal H}$. So the $C^1$ clause of Corollary~\ref{w:cor:PIgradgap} does not follow from one step.
+\end{enumerate}
+\end{remark}
+
+\subsubsection{The curvature criterion, and why it is non-abelian}\label{w:sec:curv}
+Bakry--\'Emery \cite{BE85}, \cite[Ch.~5]{BGL14}: on a compact Riemannian manifold, $\mathrm{Ric}+\mathrm{Hess}\,H\ge\kappa g$, $\kappa>0$, implies $\mathrm{Ent}(f^2)\le\frac2\kappa\int|\nabla f|^2$ and $\mathrm{Var}f\le\frac1\kappa\int|\nabla f|^2$ for $e^{-H}d\mathrm{vol}/Z$. $\mathrm{Ric}_{SU(N)}=\frac N2g$ (Lemma~\ref{w:lem:ricci}); tori are flat. For lattice gauge theory: \cite{SZZ23}. Added here: general block interactions; the plaquette constant is sharp; $U(1)$ fails.
+
+For a $C^2$ function $\Phi_X$ on $SU(N)^X$, let $h(\Phi_X)$ be the largest negative part of its Hessian, $\sup\max\big(0,-\lambda_{\min}(\mathrm{Hess}\,\Phi_X)\big)$, for the product metric. Put $\eta(\Phi)=\sup_b\sum_{X\ni b}h(\Phi_X)$.
+
+\begin{proposition}[Curvature criterion]\label{w:prop:curv}
+For every finite set of bonds with any boundary condition, and every torus, the block Gibbs measure of $\Phi$ satisfies $\mathrm{Ric}+\mathrm{Hess}\,H\ge(\frac N2-\eta(\Phi))g$. Hence if $\eta(\Phi)<\frac N2$, it satisfies the log-Sobolev and gradient Poincaré inequalities with $\kappa=\frac N2-\eta(\Phi)$, uniformly in the volume and the boundary condition. In particular \hlink{w:hyp:PIgrad}{(PI$^\nabla_*$)} holds with $\lambda=\frac N2-\sup_k\eta(\Phi_k)$ whenever this is positive.
+\end{proposition}
+\begin{proof}
+The Ricci tensor of a product is the direct sum, so it is $\frac N2g$. For a tangent vector $v=(v_b)$, $\mathrm{Hess}\,H(v,v)=\sum_X\mathrm{Hess}\,\Phi_X(v|_X,v|_X)\ge-\sum_Xh(\Phi_X)\sum_{b\in X}|v_b|^2\ge-\eta(\Phi)|v|^2$. Frozen bonds carry $v_b=0$ and only decrease the sum. Apply the Bakry--\'Emery criterion.
+\end{proof}
+
+\begin{lemma}[Sharp plaquette Hessian]\label{w:lem:plaqhess}
+For the Wilson plaquette function $\sigma(U_p)=1-\frac1N\Re\Tr(U_1U_2U_3^{-1}U_4^{-1})$ on $SU(N)^4$ with the product metric, $\mathrm{Hess}\,\sigma\ge-\frac4Ng$. For even $N$ the constant $4$ is attained.
+\end{lemma}
+\begin{proof}
+Geodesics through $(U_l)$ are $t\mapsto U_le^{tX_l}$. Moving the exponentials to the left gives $U_p(t)=e^{tY_1}e^{tY_2}e^{tY_3}e^{tY_4}W$, with $W=U_p$ and $Y_i=\pm\mathrm{Ad}_{g_i}X_i$ for suitable $g_i$, so $|Y_i|=|X_i|$. The second derivative at $t=0$ is $-\frac1N\Re\Tr(AW)$ with $A=\sum_iY_i^2+2\sum_{i<j}Y_iY_j$. Since $W$ is unitary, $|\Re\Tr(AW)|\le\|A\|_1\le\sum_i|Y_i|^2+2\sum_{i<j}|Y_i||Y_j|=(\sum_i|Y_i|)^2\le4\sum_i|X_i|^2$, by Hölder's inequality for the trace norm and Cauchy--Schwarz. For even $N$, take $U_p=-\mathbf 1$ and all $Y_i$ equal to one $Y$. Then $A=16Y^2$ and the second derivative is $\frac{16}N\Tr Y^2=-\frac{16}N|Y|^2=-\frac4N\sum_i|X_i|^2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figs/fig_hessian.pdf}
+\caption{Distribution of $N\,\mathrm{Hess}\,\sigma_p(v,v)/|v|^2$ for Haar-random plaquette configurations and Gaussian tangent vectors, $2\times10^4$ samples for each $N$ (fixed seed), from the closed formula in the proof of Lemma~\ref{w:lem:plaqhess}. Random sampling rarely approaches the sharp bound $-4$; an adversarial Nelder--Mead search attains $-4.000$ for $N=2$ and $-3.9998$ for $N=3$.}\label{w:fig:hessian}
+\end{figure}
+
+A numerical search over configurations and directions finds the same value $-4/N$ for $N=3$, within $10^{-4}$.
+
+\begin{corollary}[The Wilson action]\label{w:cor:curvwilson}
+Let $d\mu\propto e^{-\beta\sum_p\sigma(U_p)}\prod d\Haar$ in dimension $d$. For every volume and boundary condition, \[\mathrm{Ric}+\mathrm{Hess}\ge\Big(\frac N2-\frac{8(d-1)\beta}N\Big)g.\] In four dimensions it therefore satisfies the log-Sobolev and gradient Poincaré inequalities whenever $\beta<N^2/48$. This is the threshold of Shen--Zhu--Zhu \cite{SZZ23}: their action $N\beta'\sum_p\Re\Tr U_p$ corresponds to $\beta=N^2\beta'$; Lemma~\ref{w:lem:plaqhess} shows that the plaquette bound behind it cannot be improved.
+\end{corollary}
+\begin{proof}
+Each link lies in $2(d-1)$ plaquettes, so $\eta\le2(d-1)\cdot\frac{4\beta}N$ by Lemma~\ref{w:lem:plaqhess}. Apply Proposition~\ref{w:prop:curv}.
+\end{proof}
+\noindent The same bound holds for the twisted action, and the Langevin semigroup consequences are Theorem~\ref{sh:thm:PW}.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig_thresholds.pdf}
+\caption{Rigorously controlled strong-coupling regions for the four-dimensional Wilson action, from exact formulas in this paper. (a) Largest $\beta$: the curvature criterion $N^2/48$ (Corollary~\ref{w:cor:curvwilson}, \cite{SZZ23}), the Dobrushin bound $1/18$ (Proposition~\ref{w:prop:FSstrong}), the cluster-expansion radius $\beta_0$ (Lemma~\ref{w:lem:KP}) and the area-law range of Theorem~\ref{w:thm:area}. (b) The same regions in the 't~Hooft coupling $\lambda=2N^2/\beta$. Only the curvature criterion, which uses the Ricci curvature of $SU(N)$, is uniform in $N$.}\label{w:fig:thresholds}
+\end{figure}
+
+\begin{remark}
+Dobrushin: $\beta<1/18$ for every compact group (Proposition~\ref{w:prop:FSstrong}). Curvature: $\beta<N^2/48$, larger for every $N\ge2$. In $\lambda=g^2N=2N^2/\beta$: curvature needs $\lambda>96$, Dobrushin $\lambda>36N^2$.
+\end{remark}
+
+\begin{proposition}[The criterion is non-abelian]\label{w:prop:curvU1}
+Let $G=U(1)$, and let $H$ be any smooth gauge-invariant function on $U(1)^E$, where $E$ is the set of free links of a finite set with at least one vertex all of whose links are free, or of a torus. Then $\mathrm{Ric}+\mathrm{Hess}\,H\ge\kappa g$ fails for every $\kappa>0$, at every configuration and every $\beta$.
+\end{proposition}
+\begin{proof}
+$U(1)^E$ is a flat torus, so $\mathrm{Ric}=0$. Let $\lambda$ be the indicator of such a vertex, or any nonconstant function on the vertices of the torus, and $v=d\lambda\ne0$. The curve $\theta+tv$ is a geodesic of the flat torus, and gauge invariance makes $H$ constant along it. Hence $\mathrm{Hess}\,H(v,v)=0$.
+\end{proof}
+\begin{remark}
+For $SU(N)$ gauge orbits are not geodesics, and the root planes supply $\frac N2$ in every direction, gauge directions included. Proposition~\ref{w:prop:curvU1} does not deny a gap for $U(1)$ at strong coupling (Lemma~\ref{w:lem:dobPI}, $\beta<1/9$); it says the curvature mechanism is non-abelian, as Remark~\ref{w:rem:monotone} requires. Like Dobrushin, it does not cross the window, where $\beta\asymp\log(1/a)$.
+\end{remark}
+
+\begin{lemma}[The curvature lives on the non-Cartan stratum]\label{w:lem:rootcurv}
+Write $\mathfrak{su}(N)=\mathfrak t\oplus\mathfrak m$, with $\mathfrak t$ the diagonal Cartan subalgebra and $\mathfrak m$ the sum of the root planes, orthogonal for $\langle X,Y\rangle=-\Tr XY$. For $X=i\,\mathrm{diag}(x_1,\dots,x_N)\in\mathfrak t$,
+\[
+\mathrm{Ric}(X,X)=\frac14\sum_{E\in\mathrm{ONB}(\mathfrak m)}|[X,E]|^2=\frac12\sum_{j<k}(x_j-x_k)^2=\frac N2|X|^2 .
+\]
+Each positive root $\alpha_{jk}(X)=x_j-x_k$ contributes $\frac12\alpha_{jk}(X)^2$, and the Cartan directions contribute nothing. Every sectional curvature of a plane in $\mathfrak t$ vanishes, and the maximal torus $T=\exp\mathfrak t$ is flat and totally geodesic.
+\end{lemma}
+\begin{proof}
+For a bi-invariant metric, $\mathrm{Ric}(X,X)=-\frac14B(X,X)=\frac14\sum_i|[X,E_i]|^2$ over an orthonormal basis $(E_i)$, and $K(X,Y)=\frac14|[X,Y]|^2/|X\wedge Y|^2$. Take the basis adapted to $\mathfrak t\oplus\mathfrak m$. $[X,H]=0$ for $H\in\mathfrak t$. For $j<k$, the root plane is spanned by $E^{(1)}_{jk}=(e_{jk}-e_{kj})/\sqrt2$ and $E^{(2)}_{jk}=i(e_{jk}+e_{kj})/\sqrt2$, and $\mathrm{ad}_X$ rotates it by the angle $x_j-x_k$. So $|[X,E^{(1)}_{jk}]|^2=|[X,E^{(2)}_{jk}]|^2=(x_j-x_k)^2$, and the plane contributes $\frac14\cdot2(x_j-x_k)^2$. Finally $\sum_{j<k}(x_j-x_k)^2=N\sum_jx_j^2-(\sum_jx_j)^2=N|X|^2$, because $\sum_jx_j=0$. Since $\mathfrak t$ is abelian, $K$ vanishes on its planes; $T$ is totally geodesic because $\exp$ of a subalgebra is a subgroup and one-parameter subgroups are geodesics.
+\end{proof}
+
+\begin{corollary}[The abelian projection carries no curvature]\label{w:cor:abelianproj}
+Let $T^r\subset SU(N)$ be any torus, for instance the maximal torus with $r=N-1$, and let $H$ be a smooth function on $(T^r)^E$, invariant under $T^r$-valued gauge transformations, with $E$ as in Proposition~\ref{w:prop:curvU1}. Then $\mathrm{Ric}+\mathrm{Hess}\,H\ge\kappa g$ fails for every $\kappa>0$.
+\end{corollary}
+\begin{proof}
+$(T^r)^E$ is a flat torus, and gauge lines $\theta+t\,d\lambda$ with $\lambda$ valued in $\mathfrak t$ are geodesics along which $H$ is constant, as in Proposition~\ref{w:prop:curvU1}.
+\end{proof}
+So the curvature budget $\frac N2$ of Proposition~\ref{w:prop:curv} is supplied, direction by direction, by the root planes, the non-Cartan stratum of $\mathfrak{su}(N)$. Projecting the links onto a maximal torus, the abelian projection, removes all of it.
+
+\subsubsection{A multiscale criterion}
+Polchinski flow \cite{BBD24}: $C=\int_0^\infty\dot C_tdt$; the LSI constant is controlled by a lower bound on $\mathrm{Hess}\,V_t$ of the renormalized potential, measured against $\dot C_t$ and integrated along the flow. The bare potential need not be convex; fluctuations must convexify $V_t$ fast enough.
+
+\begin{hypothesis}[(MBE) Multiscale Bakry--\'Emery condition]\label{w:hyp:MBE}
+There is a gauge-covariant renormalization flow from the $a_*$-block theory to scale $\ell$, defined on products of copies of $SU(N)$ or in local gauges compatible with the large-field decomposition, along which the renormalized potentials satisfy the multiscale Bakry--\'Emery criterion of \cite{BBD24} with constants independent of $a$, uniformly in boundary conditions.
+\end{hypothesis}
+
+\begin{remark}
+Given the extension of \cite{BBD24} from $\R^n$, \hlink{w:hyp:MBE}{(MBE)} $\Rightarrow$ \hlink{w:hyp:LSIstar}{(LSI$_*$)}. \hlink{w:hyp:MBE}{(MBE)} is not easier than the crossover: convexity of the effective action at scale $\ell$ is mass generation. Its merit is form: a pointwise Hessian bound, testable scale by scale.
+\end{remark}
+

@@ -1,0 +1,216 @@
+\section*{The centre-vortex picture: the invariant description of the paper}\addcontentsline{toc}{section}{The centre-vortex picture: the invariant description of the paper}\label{vx:sec}
+One geometric picture stands behind every statement of the paper. In four-dimensional Euclidean spacetime a centre vortex is a closed surface of codimension two. The vortex sheets form a network that fills space at the physical scale. A Wilson loop does not feel a sheet locally: it feels it only through an integer, the number of times the sheet pierces a surface spanning the loop, taken modulo $N$ and weighted by the $N$-ality of the representation. The lattice spacing $a$ is the scale below which the sheets are not resolved, and the physical block $\ell\gg a$ is the scale at which they are counted.
+
+The picture is a schematic, not a result. What the paper proves are the algebraic invariants that the picture carries. They are three, and the rest of this section lists them with their status.
+\begin{enumerate}[label=\textup{(\Roman*)},itemsep=1pt]
+\item \emph{Codimension two.} The sheet is the Poincar\'e dual of a $\Z_N$-valued $2$-cochain $\omega$ with $\delta\omega=0$ that is not a coboundary. This is topological: it does not depend on $a$ or on $\beta$, and it is why the twist ideal has height $2$ (\S\ref{sec:heightsec}).
+\item \emph{A $\Z_N$-valued intersection number.} For a central substitution $U\mapsto z^mU$, a Wilson loop in a representation of $N$-ality $k$ is multiplied by $z^{k\langle m,C\rangle}$. For a loop $C=\partial D$ one has $\langle m,C\rangle=\langle\delta m,D\rangle$, the signed number of sheets through the spanning surface $D$. Central covariance \textup{\hlink{w:hyp:P2}{(P2)}} is the statement that no activity attached to a region sees more than this number.
+\item \emph{Invariance under blocking.} The twist ratio $z$, which measures the cost of inserting one sheet through a block, is exactly invariant under blocking, and is a martingale along the tower (Theorem~\ref{thm:exact}). The sheet count is what is transported from $a$ to $\ell$.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.0]
+% Panel A: a Wilson loop C pierced once by a vortex sheet
+\begin{scope}
+\fill[violet!20,draw=violet!70!black,opacity=0.9]
+  (0.05,-1.45) .. controls (0.65,-0.55) and (-0.05,0.55) .. (0.45,1.55)
+  -- (1.75,1.25) .. controls (1.25,0.35) and (1.95,-0.65) .. (1.35,-1.75) -- cycle;
+\draw[very thick,blue!60!black] (-0.2,0.0) ellipse (2.0 and 0.75);
+\fill[violet!20,opacity=0.9] (0.85,-0.72) -- (0.92,-0.52) -- (1.18,-0.55) -- (1.15,-0.75) -- cycle;
+\draw[very thick,blue!60!black] (0.62,-0.75) arc (-95:-62:2.0 and 0.75);
+\fill[red!75!black] (1.02,-0.62) circle (0.055);
+\node[blue!60!black] at (-2.45,0.85) {$C$};
+\node[violet!70!black] at (1.85,1.55) {$\Sigma$};
+\node[font=\small,align=center] at (0.8,-2.15) {$\Sigma$ codimension $2$;\ $C$ pierces it once};
+\end{scope}
+% Panel B: a plaquette of the lattice that carries the sheet
+\begin{scope}[xshift=6.3cm]
+\foreach \x in {0,1,2} \draw[gray!70] (\x,-1) -- (\x,1);
+\foreach \y in {-1,0,1} \draw[gray!70] (0,\y) -- (2,\y);
+\fill[violet!25,opacity=0.9] (0,0) rectangle (1,1);
+\draw[thick] (0,0) rectangle (1,1);
+\fill[violet!75!black] (0.5,0.5) circle (0.06);
+\node[font=\small] at (0.5,1.28) {$\delta m(p)\neq0$};
+\node[font=\small,align=center] at (1.0,-1.55) {the sheet pierces $p$;\\ the weight $e^{-\beta\sigma(U_p)}$ becomes $e^{-\beta\sigma(z^{\delta m(p)}U_p)}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The invariant picture. Left: a codimension-$2$ vortex sheet $\Sigma$ and a Wilson loop $C$; the intersection number mod $N$ is the only datum the loop sees. Right: the same statement on the lattice, where a sheet is a set of plaquettes with $\delta m\ne0$. Schematic, drawn for this paper.}\label{vx:fig}
+\end{figure}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}}
+\caption{Dictionary between the picture and the paper.}\label{vx:tab}\\
+\hline Picture & Object in the paper & Status\\\hline\endfirsthead
+\hline Picture & Object in the paper & Status\\\hline\endhead
+Vortex sheet, codimension $2$
+& A twist $\omega\in C^2(\Lambda;\Z_N)$ with $\delta\omega=0$ and nonzero class; $\omega_T$ is the indicator of a $(\mu\nu)$-plane of plaquettes; height of the twist ideal equals its codimension $2$
+& Twist partition functions depend only on the class of $\omega$ (proved); height equals codimension (proved)\\
+Sheet through a block, cost of one sheet
+& Twist ratio $z_Q=Z^{(z)}_Q/Z^{(1)}_Q=\E[e^{-Y_Q}]$
+& Exact tower, reverse martingale (Theorem~\ref{thm:exact}, proved)\\
+Sheets fill space at the scale $\ell$
+& Positive density $\rho_2\ge c_*/\ell^2$; the $\Z_N$ one-form symmetry is not broken at scale $\ell$
+& Dilute-gas theorems: averaged two-sided form proved; (M) along the trajectory open\\
+Sheet piercing a Wilson loop, $W[C]\to\Z_N$
+& $W_R(C)\mapsto z^{k(R)\langle m,C\rangle}W_R(C)$; $\langle m,C\rangle=\langle\delta m,D\rangle$ for $C=\partial D$
+& Identity (proved); covariance of activities, \textup{\hlink{w:hyp:P2}{(P2)}}: proved for covariant representations (Theorem~\ref{mk:thm:closed}); \textup{(P1$'_{\mathrm{cov}}$)} open\\
+Loop in a representation of $N$-ality $0$
+& $q(m)=0$ for every $m$; the loop sees no sheet
+& Proved (definition of $q$); no area law for such loops\\
+Area law from sheet counting
+& $\sigma\sim\rho_2(1-\cos2\pi/N)$; $m_A\sim\sqrt\sigma$
+& Lower bounds under \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}}; two-sided relation conditional on two further inputs; strong coupling proved (Theorem~\ref{w:thm:area})\\
+Lattice spacing $a$, block $\ell$
+& Crossover window $K=O(1)$ steps from $a_*$ to $\ell$; the coarse variables live on $SU(N)^{O(1)}$
+& Finite window proved; uniformity along the trajectory open\\
+Sheets resolved by the coarse map
+& Good and curved bonds of the $19$-path map; the marking is invariant under $U\mapsto z^mU$ when $\delta m=0$ on the strips
+& Proved (Lemma~\ref{fa:lem:fillings}, Proposition~\ref{fa:prop:marking}, Theorem~\ref{mk:thm:cov})\\
+\hline
+\end{longtable}
+\noindent The first and last columns are the geometric reading; the middle column is the statement actually proved. Percolation of the sheets on $\mathbb R^4$ in the continuum limit is the content of the positivity $\rho_2>0$ at the physical scale, and is conditional in the paper exactly as stated in the \hyperref[sec:roadmap]{Roadmap}.
+
+\subsection*{Small sheets, percolating sheets}\label{vx:sec:perc}
+The picture shows two kinds of sheet: small closed rings, and a network that percolates through the volume. Their effects on a Wilson loop are different, and the difference is kinematic.
+
+\begin{lemma}[Small sheets act only near the loop]\label{vx:lem:local}
+Let $B$ be a cubical box of the lattice, let $\omega\in C^2(\Lambda;\Z_N)$ satisfy $\delta\omega=0$ with every plaquette of its support in $B$, and let $C=\partial D$. Then $\omega=\delta\mu$ for some $\mu\in C^1(\Lambda;\Z_N)$ supported on links of $B$, and $\langle\omega,D\rangle=\langle\mu,C\rangle$. In particular $\langle\omega,D\rangle=0$ if $C$ contains no link of $B$.
+\end{lemma}
+\begin{proof}
+The restriction of $\omega$ to the cubical complex $B$ is a cocycle, and $H^2(B;\Z_N)=0$ because $B$ is contractible. So $\omega=\delta\mu$ with $\mu$ a $1$-cochain on $B$, extended by zero. Then $\langle\delta\mu,D\rangle=\langle\mu,\partial D\rangle$.
+\end{proof}
+
+\begin{corollary}[Percolation is necessary for sheet counting to give an area law]\label{vx:cor:tube}
+Let $m\in C^1(\Lambda;\Z_N)$ and write $\delta m=\sum_i\omega_i$ with each $\omega_i$ closed and supported in a box $B_i$ of diameter at most $R$. Then the phase $z^{k\langle m,C\rangle}$ acquired by a Wilson loop of $N$-ality $k$ (item (II) above) depends only on the $\omega_i$ whose boxes contain a link of $C$, all of which lie within distance $R$ of $C$. Sheet systems with components of bounded size therefore act on $W(C)$ only through a tube of width $R$ around $C$, which is a perimeter-type effect. An area law from sheet counting needs components whose size grows with the loop.
+\end{corollary}
+\begin{proof}
+$\langle\delta m,D\rangle=\sum_i\langle\mu_i,C\rangle$ by Lemma~\ref{vx:lem:local}, and $\langle\mu_i,C\rangle=0$ unless $B_i$ contains a link of $C$.
+\end{proof}
+
+\begin{theorem}[Percolating sheets give an area law: conditional]\label{vx:thm:perc}
+Let $C=\partial D$ be a planar rectangle, and let $D$ be tiled by $n$ cells $D_j$ of side $s$ (in lattice units). Assume:
+\begin{enumerate}[label=\textup{(V\arabic*)},itemsep=1pt]
+\item \emph{Representation.} The Wilson measure is the law of $U=z^mU'$ for a pair $(m,U')$ with $m\in C^1(\Lambda;\Z_N)$ independent of $U'$.
+\item \emph{Charge conjugation.} The law of $m$ is invariant under $m\mapsto-m$.
+\item \emph{Independent piercing.} The cell numbers $n_j=\langle\delta m,D_j\rangle\bmod N$ are independent, with $\mathbb P(n_j\not\equiv0)\ge p$ and $\mathbb P(n_j\equiv0)\ge p$ for some $p>0$.
+\end{enumerate}
+Then for the fundamental Wilson loop, normalised so that $|W|\le1$,
+\[
+|\langle W(C)\rangle|\le\big(1-p\,c_N\big)^{n}=e^{-\sigma_v|D|},\qquad c_N=1-\cos\tfrac{2\pi}N,\quad \sigma_v=-s^{-2}\log(1-pc_N)>0.
+\]
+\end{theorem}
+\begin{proof}
+By (II) and (V1), $\langle W(C)\rangle=\E[z^{\sum_jn_j}]\,\langle W(C)(U')\rangle$, and by (V3) the first factor is $\prod_j\E[z^{n_j}]$. By (V2) each factor is real and equals $\sum_kp_k\cos\frac{2\pi k}N$. This is at most $1-pc_N$, because the classes $k\not\equiv0$ carry mass at least $p$ and have $\cos\frac{2\pi k}N\le\cos\frac{2\pi}N$. It is at least $2p-1\ge-(1-pc_N)$, because $c_N\le2$.
+\end{proof}
+
+\begin{remark}[Status of (V1)--(V3)]\label{vx:rem:V}
+Lemma~\ref{vx:lem:local} and Corollary~\ref{vx:cor:tube} are \textbf{PROVED}; they are Stokes's theorem on the lattice. Theorem~\ref{vx:thm:perc} is a \textbf{CONDITIONAL} implication, and all its content is in the hypotheses. (V1) is not canonical: a centre field $m$ is not a function of $U$, and any extraction depends on a choice of centre projection. (V3) asks that the percolating network decorrelate at the scale $s$, which is a dynamical property of the measure. Neither is proved for $SU(N)$ in this paper or, as far as we know, elsewhere.
+\end{remark}
+
+\subsection*{Four appearances of confinement to measurement}\label{vx:sec:four}
+Confinement is not an extra ingredient. It is a property of the same Wilson measure that the rest of the paper studies, and the paper's single measuring instrument for it is the twist ratio $z_T$ of a 't~Hooft twist through one coordinate $2$-plane, a face of the torus. The four readings below describe how that one number behaves. Each is a precise statement with its status; none adds an assumption.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item \emph{Homogeneity.} The twist partition functions depend only on the cohomology class of the twist, not on where the sheet is placed or how it is shaped: moving the sheet is the change of variables $U\mapsto z^mU$, which preserves Haar measure. So the cost of a sheet is a single number per class and face. \textbf{PROVED} (Table~\ref{vx:tab}, first row).
+\item \emph{Equilibrium.} The cost of a sheet is an equilibrium expectation of the untwisted measure, $z^n=\E_\mu e^{-Y_n}$, with $Y_n$ supported on one plane of plaquettes and no volume term, and this identity is exact under blocking (Proposition~\ref{prop:heighttower}, Theorem~\ref{thm:exact}). \textbf{PROVED}.
+\item \emph{Hysteresis, read as memory of the boundary twist.} Following 't~Hooft \cite{tH79}, three behaviours of $z_T$ as the face area $A$ grows are distinguished: (a) $1-z_T\le Ce^{-\rho A}$, the twist is forgotten exponentially in the face area, which is the confining behaviour and gives an area law through the Tomboulis--Yaffe inequality \cite{TY85,Kan08}; (b) $z_T$ tends to a constant strictly between $0$ and $1$, partial memory, the Coulomb behaviour of the $U(1)$ case of Proposition~\ref{sc:prop:nogo} \cite{Guth80}; (c) $z_T\le e^{-\sigma'A}$, the twist is rejected, the Higgs or deconfined behaviour. Behaviour (a) is \textbf{PROVED} at strong coupling (Theorem~\ref{w:thm:TY}); along the trajectory it is \textbf{OPEN}. The classification itself is \textbf{CITED}, not re-derived. ``Hysteresis'' here means memory of boundary data. No metastability along a parameter path is claimed.
+\item \emph{Chaos, read as mixing.} The only dynamical input of Theorem~\ref{vx:thm:perc} is (V3): distant piercings must decorrelate. This is a mixing property of the sheet ensemble, not sensitivity to initial data, since there is no dynamics in a Euclidean measure. The clustering of Theorem~A(a), conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}}, concerns local gauge-invariant observables. Piercing numbers are nonlocal and depend on the projection, so no implication from clustering to (V3) is proved. \textbf{OPEN}.
+\end{enumerate}
+\noindent The four readings are one phenomenon seen through one number. The kinematics, (i) and (ii), are proved. The dynamics, (a) of (iii) and (iv), are what confinement asserts, and in this paper they rest on \textup{(P1$'_{\mathrm{cov}}$)} (Remark~\ref{mk:rem:closing}).
+
+\subsection*{Thin vortices, twist memory, and a minimum viable model of confinement}\label{vx:sec:mvm}
+This subsection joins three threads: the thin-vortex picture, the reading of confinement as loss of memory of a boundary twist (item~(iii) above), and the condensation rate ${\rhoT}$. It ends with a minimum viable model, in which confinement is a theorem under one stated axiom, and with the list of hypotheses of the paper that this axiom makes unnecessary for confinement. Throughout, $\omega=e^{2\pi i/N}$, the lattice is finite and periodic, and each plaquette weight is expanded in characters, $e^{-\beta\sigma(U)}=\sum_Ra_R(\beta)\chi_R(U)$, with $a_R$ real (the weight is real and invariant under $U\mapsto U^{-1}$) and the series absolutely convergent (the weight is smooth). For a configuration $R$ of irreducible representations on the plaquettes, $k_R=\sum_pk_{R_p}\,p\in C_2(\Lambda;\Z_N)$ is its $N$-ality chain.
+
+\begin{lemma}[Centre selection: the thin vortex is a closed $\Z_N$-cycle]\label{vx:lem:select}
+Let $I(R)=\int\prod_p\chi_{R_p}(U_p)\,dU$. Then $I(R)=0$ unless $\partial k_R=0\bmod N$. With a Wilson source $\chi_Q(U_C)$ of $N$-ality $q$, the integral vanishes unless $\partial k_R=-q[C]\bmod N$, with $[C]$ the $1$-chain of $C$ in its orientation; equivalently $\partial k_R=q[\bar C]$ for the reversed loop.
+\end{lemma}
+\begin{proof}
+Substitute $U_\ell\mapsto zU_\ell$ at one link $\ell$, with $z$ the generator of the centre. Haar measure is invariant, each $U_p$ with $p\ni\ell$ is multiplied by $z^{\epsilon_{\ell p}}$, and $\chi_R(zU)=\omega^{k_R}\chi_R(U)$. Hence $I(R)=\omega^{\sum_{p\ni\ell}\epsilon_{\ell p}k_{R_p}}I(R)$, so $I(R)=0$ unless the exponent, the $\ell$-component of $\partial k_R$, vanishes. A source on $C$ adds $\omega^{q\epsilon_{\ell C}}$ for $\ell\in C$.
+\end{proof}
+
+\begin{proposition}[A twist is a pairing with the vortex cycle]\label{vx:prop:pairing}
+For a twist $2$-cochain $B$ with values in $\Z_N$, $Z^{(B)}=\sum_R\prod_pa_{R_p}\,I(R)\,\omega^{\langle B,k_R\rangle}$. If $B'=B+\delta m$, then $Z^{(B')}=Z^{(B)}$.
+\end{proposition}
+\begin{proof}
+$\chi_R(z^{B_p}U)=\omega^{B_pk_R}\chi_R(U)$ on each plaquette gives the formula. Only cycles contribute (Lemma~\ref{vx:lem:select}), and for them $\langle\delta m,k_R\rangle=\langle m,\partial k_R\rangle=0$.
+\end{proof}
+\noindent This re-derives homogeneity, item~(i), from the vortex picture. The weights $\prod a\cdot I(R)$ are complex in general, so the twist ratio is not an average over a probability law on vortex cycles; the gauge-invariant probability law is the flux law $\nu$ of Theorem~\ref{thm:fluxmeasure}.
+
+\begin{corollary}[Charged sheets span the loop]\label{vx:cor:span}
+If $q\not\equiv0$, every configuration contributing to $\langle W_Q(C)\rangle$ has at least $s_N(qC)$ plaquettes of nontrivial $N$-ality, with $s_N$ the least support of a $\Z_N$ $2$-chain bounded by $q[C]$, as in Theorem~\ref{w:thm:areaU}.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{vx:lem:select}, $\partial k_R=-q[C]$, so $k_R$ is bounded by $\pm q[C]$, and $k_{R_p}\ne0$ forces $R_p$ nontrivial.
+\end{proof}
+\noindent This is the relative systolic bound of the thin-vortex picture, exact in the character expansion. Converting $s_N$ to a physical area for non-planar loops is the open filling inequality (Theorem~\ref{w:thm:areaU}, remark (ii)).
+
+\begin{theorem}[Twist memory, flux suppression and confinement are one statement]\label{vx:thm:memory}
+Fix $a$ and the spatial torus, and let $L_0\to\infty$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item The memory $1-z_T$ of the boundary twist decays exponentially in the face area $L_0L_3$ if and only if ${\rhoT}>0$.
+\item With $\mathcal N_k=\nu\{e:e\cdot k\ne0\}$, $(1-\cos\frac{2\pi}N)\mathcal N_k\le1-z(k)\le2\mathcal N_k$, so ${\rhoT}$ is also the exponential rate of suppression of the charged flux sectors.
+\item ${\rhoT}=\min_{e\ne0}(E_e-E_0)/L_3$.
+\item If ${\rhoT}>0$, the Wilson-loop string tension satisfies $\sigma\ge{\rhoT}$.
+\item At strong coupling ${\rhoT}\ge\sigma(\beta)>0$ (behaviour (a)); in the Maxwell theory and in the $\Z_2$ theory at large $\beta$, ${\rhoT}=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) is Definition~\ref{w:def:rho2}. (ii) is Lemma~\ref{lem:twistfe}(a); its constants do not depend on $L_0$. (iii) is Theorem~\ref{w:thm:rho2}. (iv) is Proposition~\ref{prop:torusroute}(iii), through \cite{TY85,Kan08}. (v) is Corollary~\ref{w:cor:rho2}(a),(c).
+\end{proof}
+
+\begin{proposition}[Piercing intensity does not give memory loss]\label{vx:prop:pairs}
+A positive density of thin-vortex piercings does not imply decay of the twist phase; decay is a property of the law of the total charge modulo $N$, which contains every connected correlation.
+\end{proposition}
+\begin{proof}
+Take $N=2$ and let the number of piercings of a face of area $A$ be $n=2M$ with $M$ Poisson of mean $\lambda A$, as for small closed sheets, which pierce in pairs (Lemma~\ref{vx:lem:local}). The intensity is $2\lambda>0$, but $\E(-1)^n=1$ for every $A$. Independent unit-charge piercings give instead $\E\omega^n=e^{-\lambda A(1-\cos\frac{2\pi}N)}$ (Remark~\ref{rem:vortexmodels}).
+\end{proof}
+\noindent What separates the two cases is percolation: sheets that cross the face once rather than in pairs, that is, (V3) of Theorem~\ref{vx:thm:perc}. By Theorem~\ref{vx:thm:memory}(ii), ${\rhoT}$ is a statement about the global charge law $\nu$ of a face: it controls intensity and correlations together, but only globally (Remark~\ref{mk:rem:rho2P1}(ii)).
+
+\begin{proposition}[Charged-core domination]\label{vx:prop:core}
+Fix a block $v$ and at most two sources ($r\le2$). Suppose, uniformly in the exterior: (C1) a connected polymer $X\ni v$ with a charged core of $k$ blocks and excess $s=|X|-k$ has $|\Phi(X;J)|\le C^re^{-\delta k-\mu s}$; (C2) at most $e^{hk}$ cores of $k$ blocks are rooted at $v$, and at most $\nu_0^s$ polymers have a given core and excess $s$; (C3) every charged core has $k\ge k_{\min}$. If $\delta>h+b$ and $\mu>b+\log\nu_0$, then
+\[
+\sum_{X\ni v\ \mathrm{charged}}e^{b|X|}|\Phi(X;J)|\le\frac{C^re^{-(\delta-h-b)k_{\min}}}{(1-e^{-(\delta-h-b)})(1-\nu_0e^{-(\mu-b)})}.
+\]
+\end{proposition}
+\begin{proof}
+Group by core size, core and excess. The sum is at most\[\sum_{k\ge k_{\min}}e^{hk}\sum_{s\ge0}\nu_0^se^{b(k+s)}C^re^{-\delta k-\mu s},\]a product of two geometric series with ratios below $1$.
+\end{proof}
+\noindent The weight $e^{bk}$ of the core is why the condition is $\delta>h+b$. This is the charged half of the norm in \textup{\hlink{w:hyp:P1}{(P1$'$)}}. Its hypotheses are open on the trajectory, and the neutral activities are not covered.
+
+\paragraph{The minimum viable model.} The model keeps everything the paper proves and adds one axiom, which is behaviour (a) of item~(iii), made uniform.
+
+\begin{hypothesis}[(MVM) Uniform forgetting of the boundary twist]\label{vx:hyp:MVM}
+There is $\rho_*>0$ with ${\rhoT}(a;L_1,L_2,L_3)\ge\rho_*$ for every $a\le a_*$ on the trajectory and every spatial torus, in physical units. This is Axiom~\ref{core:T}.
+\end{hypothesis}
+
+\begin{theorem}[Confinement in the minimum viable model]\label{vx:thm:mvm}
+Under \textup{(MVM)}, uniformly in $a\le a_*$ and in the torus: every nonzero electric-flux sector costs at least $\rho_*L_3$; every centre-charged loop observable decays in Euclidean time at rate at least $\rho_*L_3$; the Wilson-loop string tension is at least $\rho_*$; and $\langle W(C)\rangle\not\equiv1$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{vx:thm:memory}(iii),(iv) and Theorem~\ref{w:thm:fluxloop}, applied with ${\rhoT}\ge\rho_*$; this is Theorem~\ref{thm:main}(ii) with its hypothesis made explicit. No use is made of \textup{\hlink{w:hyp:P1}{(P1$'$)}} or \textup{\hlink{w:hyp:P2}{(P2)}}.
+\end{proof}
+
+\noindent\emph{Status.} Theorem~\ref{vx:thm:mvm} is \textbf{proved}: confinement holds in the minimum viable model. Whether the Wilson measure on the trajectory satisfies \textup{(MVM)} is \textbf{open}; at strong coupling it holds (Theorem~\ref{vx:thm:memory}(v)). The thin-vortex results above are the mechanism the axiom describes: percolating single crossings (Proposition~\ref{vx:prop:pairs}, Theorem~\ref{vx:thm:perc}) are what make the twist forgotten. No implication from (V1)--(V3) to \textup{(MVM)} is proved.
+
+\paragraph{Hypotheses that (MVM) makes unnecessary for confinement.} For the area law and the flux tension, \textup{(MVM)} replaces each of the following; none is needed in Theorem~\ref{vx:thm:mvm}.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item Condition~\ref{cond:M}, the fixed-exterior twist bound: replaced by the torus rate (Section~\ref{sec:torusroute}).
+\item \textup{(P1$'_{\mathrm{cov}}$)} (Hypothesis~\ref{mk:hyp:P1cov}) and \textup{\hlink{w:hyp:P2}{(P2)}}, which enter the area law only through ${\rhoT}\ge b/\ell^2$ (Corollary~\ref{w:cor:rho2}(b)).
+\item The charged plate area law (O2) of Remark~\ref{mk:rem:obl}, whose role for confinement is to supply ${\rhoT}>0$.
+\item The bridge inputs for ${\rhoT}>0$ in the fork record (Track C1 and $(G3)$), whose conclusion \textup{(MVM)} assumes.
+\end{enumerate}
+\noindent Not replaced: \textup{\hlink{w:hyp:P1}{(P1$'$)}} for clustering and the gap; \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)} for the two-sided relations $m_A^2\asymp{\rhoT}$, $\sigma\asymp c_N{\rhoT}$ (Proposition~\ref{prop:conditional-o7}); and the continuum construction.
+
+\begin{center}
+\begin{tabular}{p{0.58\textwidth}p{0.36\textwidth}}
+\hline
+Statement & Status\\
+\hline
+Lemma~\ref{vx:lem:select}, Proposition~\ref{vx:prop:pairing}, Corollary~\ref{vx:cor:span} & proved, every $\beta$\\
+Theorem~\ref{vx:thm:memory} & proved (synthesis of existing results)\\
+Proposition~\ref{vx:prop:pairs} & proved (explicit model)\\
+Proposition~\ref{vx:prop:core}, implication & proved; hypotheses open on the trajectory\\
+Theorem~\ref{vx:thm:mvm}, confinement under \textup{(MVM)} & proved\\
+\textup{(MVM)} on the trajectory & open; holds at strong coupling\\
+\hline
+\end{tabular}
+\end{center}

@@ -1,0 +1,559 @@
+\section*{Frame geometry of the 19-path average}\addcontentsline{toc}{section}{Frame geometry of the 19-path average}\label{fr:sec}
+This section studies one coarse bond $b$ of the stencil construction for $G=SU(2)$, at fixed lattice spacing. Its nineteen path holonomies $g_r=g_{b,r}$, $r\in S_\mu$, are averaged to $A_b=\frac1{19}\sum_rg_r$, and the common polar factor of $A_b$ turns them into nineteen frames. Everything below is a deterministic statement about the $19$-tuple $(g_r)_r\in SU(2)^{19}$; no measure is used. The section ends with the coaxial obstruction to uniform frame separation, stated in item~(d) of the stencil audit.
+
+\subsection*{Quaternion form and the frames}\label{fr:sec:frames}
+\begin{definition}[Frames of a bond]\label{fr:def:frame}
+Identify the real span of $SU(2)$ with the quaternions $\mathbb H=\{v\mathbf 1+i\,\mathbf a\cdot\boldsymbol\sigma:\ v\in\R,\ \mathbf a\in\R^3\}$, with inner product $\langle g,h\rangle=\frac12\operatorname{Re}\Tr(gh^*)$ and norm $|q|=\langle q,q\rangle^{1/2}$, so that $SU(2)$ is the unit sphere. For $(g_r)_{r\in S_\mu}\in SU(2)^{19}$ put
+\[
+A_b=\tfrac1{19}\textstyle\sum_rg_r,\qquad r_b=|A_b|,\qquad c_{kl}=\tfrac12\Tr(g_kg_l^{-1}).
+\]
+When $r_b>0$, put $Q_b=A_b/r_b$ and $V_r=Q_b^*g_r=v_r\mathbf 1+i\,\mathbf a_r\cdot\boldsymbol\sigma$. For three selected paths $k_0,k_1,k_2$, the separation is $F_b=\max_{i<j}|\mathbf a_{k_i}\times\mathbf a_{k_j}|$. The mean agreement is $\bar c_b=\frac1{342}\sum_{k\ne l}c_{kl}$.
+\end{definition}
+
+\begin{lemma}[Polar factor]\label{fr:lem:polar}\emph{(proved)}
+Every nonzero $q\in\mathbb H$ satisfies $q^*q=|q|^2\mathbf 1$. Hence, if $r_b>0$, then $Q_b\in SU(2)$, the polar decomposition of $A_b$ is $A_b=Q_b\,(r_b\mathbf 1)$, and both singular values of $A_b$ equal $r_b$. The map $(g_r)_r\mapsto Q_b$ is real-analytic on $\{r_b>0\}$.
+\end{lemma}
+\begin{proof}
+For $q=v\mathbf 1+i\,\mathbf a\cdot\boldsymbol\sigma$, $q^*q=(v^2+|\mathbf a|^2)\mathbf 1$, because $(\mathbf a\cdot\boldsymbol\sigma)^2=|\mathbf a|^2\mathbf 1$ and the cross terms cancel. Since $A_b\in\mathbb H$, $A_b^*A_b=r_b^2\mathbf 1$, so $(A_b^*A_b)^{1/2}=r_b\mathbf 1$ and the polar factor is $A_b/r_b$. It is unitary with determinant $|A_b/r_b|^2=1$. The norm $r_b$ is real-analytic where it is positive.
+\end{proof}
+
+\begin{lemma}[Frame moments]\label{fr:lem:moments}\emph{(proved)}
+If $r_b>0$, then $V_r\in SU(2)$, $v_r^2+|\mathbf a_r|^2=1$, and
+\[
+\tfrac1{19}\textstyle\sum_rV_r=r_b\mathbf 1,\qquad\text{so}\qquad \sum_rv_r=19\,r_b,\qquad \sum_r\mathbf a_r=0 .
+\]
+\end{lemma}
+\begin{proof}
+$\frac1{19}\sum_rV_r=Q_b^*A_b=r_bQ_b^*Q_b=r_b\mathbf 1$. Compare the scalar and Pauli parts.
+\end{proof}
+
+\begin{lemma}[Gauge behaviour]\label{fr:lem:gauge}\emph{(proved)}
+Let $b$ run from $x$ to $y$, and let $g_r\mapsto h_xg_rh_y^{-1}$ for all $r$, with $h_x,h_y\in SU(2)$. Then $r_b$ and every $c_{kl}$ are unchanged, $Q_b\mapsto h_xQ_bh_y^{-1}$, and $V_r\mapsto h_yV_rh_y^{-1}$. Hence $v_r$ is unchanged and $\mathbf a_r\mapsto R(h_y)\mathbf a_r$, where $R:SU(2)\to SO(3)$ is the adjoint map. In particular $|\mathbf a_k\times\mathbf a_l|$ and $F_b$ are gauge invariant.
+\end{lemma}
+\begin{proof}
+$A_b\mapsto h_xA_bh_y^{-1}$, and left and right multiplication by unit quaternions preserve $|\cdot|$. Then $V_r\mapsto h_yQ_b^*h_x^{-1}h_xg_rh_y^{-1}=h_yV_rh_y^{-1}$. Conjugation fixes the scalar part and acts on $i\,\mathbf a\cdot\boldsymbol\sigma$ by $R(h_y)$. Finally $R(\mathbf a\times\mathbf b)=R\mathbf a\times R\mathbf b$ for $R\in SO(3)$. The pair agreements $c_{kl}$ are traces of $g_kg_l^{-1}\mapsto h_xg_kg_l^{-1}h_x^{-1}$.
+\end{proof}
+
+\subsection*{The XNOR identity and the spread of the frames}\label{fr:sec:xnor}
+\begin{proposition}[Pair agreements in frame form]\label{fr:prop:xnor}\emph{(proved)}
+For $(g_r)_r\in SU(2)^{19}$ with $r_b>0$,
+\[
+c_{kl}=\langle g_k,g_l\rangle=\langle V_k,V_l\rangle=v_kv_l+\mathbf a_k\cdot\mathbf a_l,\qquad 1-c_{kl}=\tfrac12|V_k-V_l|^2,
+\]
+\[
+361\,r_b^2=19+\textstyle\sum_{k\ne l}c_{kl},\qquad 1-r_b^2=\tfrac{18}{19}\,(1-\bar c_b).
+\]
+\end{proposition}
+\begin{proof}
+For $SU(2)$, $g_l^{-1}=g_l^*$ and $\Tr(g_kg_l^*)$ is real, so $c_{kl}=\langle g_k,g_l\rangle$. Left multiplication by $Q_b^*$ preserves the inner product, which gives $c_{kl}=\langle V_k,V_l\rangle$, and the quaternion inner product is $v_kv_l+\mathbf a_k\cdot\mathbf a_l$. Since $|V_k|=|V_l|=1$, $|V_k-V_l|^2=2-2c_{kl}$. Next, $361r_b^2=|\sum_rg_r|^2=\sum_{k,l}c_{kl}$, and the $19$ diagonal terms equal $1$; this is Lemma~\ref{fa:lem:xnor}. Writing $\sum_{k\ne l}c_{kl}=342\,\bar c_b$ gives $r_b^2=(19+342\bar c_b)/361$, which rearranges to the last identity.
+\end{proof}
+
+\begin{remark}[XNOR reading]\label{fr:rem:xnor}
+On centre configurations $g_r=s_r\mathbf 1$ with $s_r=\pm1$, $c_{kl}=s_ks_l$ is the XNOR of the two signs in $\pm1$ form, and $\bar c_b$ is the fraction of agreeing ordered pairs minus the fraction of disagreeing ones. In general $c_{kl}>0$ exactly when the loop $g_kg_l^{-1}$ is closer to $\mathbf 1$ than to $-\mathbf 1$ (Lemma~\ref{fa:lem:xnor}). Proposition~\ref{fr:prop:xnor} says that $1-\bar c_b$, the mean disagreement of the paths, determines the polar radius $r_b$ exactly.
+\end{remark}
+
+\begin{theorem}[Spread identity]\label{fr:thm:spread}\emph{(proved)}
+If $r_b>0$, then
+\[
+\tfrac1{19}\textstyle\sum_r|V_r-r_b\mathbf 1|^2=\tfrac1{19}\sum_r(v_r-r_b)^2+\tfrac1{19}\sum_r|\mathbf a_r|^2=1-r_b^2=\tfrac{18}{19}(1-\bar c_b).
+\]
+\end{theorem}
+\begin{proof}
+$|V_r-r_b\mathbf 1|^2=|V_r|^2-2r_bv_r+r_b^2=1-2r_bv_r+r_b^2$. Average over $r$ and use $\frac1{19}\sum_rv_r=r_b$ (Lemma~\ref{fr:lem:moments}) to get $1-r_b^2$. The middle expression is the same sum split into scalar and Pauli parts. The last equality is Proposition~\ref{fr:prop:xnor}.
+\end{proof}
+
+\begin{corollary}[Separation is bounded by disagreement]\label{fr:cor:sepbound}\emph{(proved)}
+For any three selected paths, if $r_b>0$,
+\[
+F_b\;\le\;\tfrac{19}2\,(1-r_b^2)\;=\;9\,(1-\bar c_b).
+\]
+\end{corollary}
+\begin{proof}
+$|\mathbf a_k\times\mathbf a_l|\le|\mathbf a_k|\,|\mathbf a_l|\le\frac12(|\mathbf a_k|^2+|\mathbf a_l|^2)\le\frac12\sum_r|\mathbf a_r|^2\le\frac{19}2(1-r_b^2)$, by Theorem~\ref{fr:thm:spread}. Then use $\frac{19}2\cdot\frac{18}{19}=9$.
+\end{proof}
+
+\begin{corollary}[A necessary condition on any separation domain]\label{fr:cor:necessary}\emph{(proved)}
+Let $\mathcal D$ be any set of configurations with $r_b>0$ on $\mathcal D$ and $\inf_{\mathcal D}F_b\ge\gamma>0$. Then on $\mathcal D$
+\[
+r_b^2\le1-\tfrac{2\gamma}{19},\qquad \bar c_b\le1-\tfrac{\gamma}9 .
+\]
+In particular $\mathcal D$ contains no configuration whose nineteen path holonomies coincide, such as $U\equiv\mathbf 1$, and none with $r_b^2>1-2\gamma/19$.
+\end{corollary}
+\begin{proof}
+Rearrange Corollary~\ref{fr:cor:sepbound}. If all $g_r$ coincide, $r_b=1$ and $\bar c_b=1$.
+\end{proof}
+
+\subsection*{The good set}\label{fr:sec:good}
+\begin{proposition}[Frames on the good set]\label{fr:prop:good}\emph{(proved)}
+Let $\mathcal D^{\rm good}=\{(g_r)_r:\ |A_b-g_0|_{\rm HS}\le\delta_N\}$, with $\delta_N=\frac1{4N}$ and $g_0$ the holonomy of the path $r=0$, as in \S7.2 of the stencil audit. For $SU(2)$, on $\mathcal D^{\rm good}$:
+\begin{enumerate}
+\item[(i)] $r_b\ge1-\delta_N/\sqrt2$, so $\mathcal D^{\rm good}$ lies at distance at least $1-\delta_N/\sqrt2$ from the singular locus $\{r_b=0\}$;
+\item[(ii)] the frame map $(g_r)_r\mapsto(\mathbf a_r)_r$ is real-analytic on a neighbourhood of $\mathcal D^{\rm good}$, and its image is compact;
+\item[(iii)] $1-r_b^2\le\sqrt2\,\delta_N$, hence $F_b\le\frac{19}{\sqrt2}\,\delta_N$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $q\in\mathbb H$, $|q|_{\rm HS}=\sqrt2\,|q|$, so $|A_b-g_0|\le\delta_N/\sqrt2$ and $r_b\ge|g_0|-\delta_N/\sqrt2$, which is (i). Part (ii) follows from Lemma~\ref{fr:lem:polar}: $\mathcal D^{\rm good}$ is closed in the compact set $SU(2)^{19}$, and a continuous image of a compact set is compact. For (iii), $1-r_b^2\le2(1-r_b)\le\sqrt2\,\delta_N$; then apply Corollary~\ref{fr:cor:sepbound}.
+\end{proof}
+
+\begin{remark}
+For $N=2$ the bound in (iii) is $F_b\le19/(8\sqrt2)\approx1.68$, which is weaker than the trivial bound $F_b\le1$. Its content is the scaling: Corollary~\ref{fr:cor:sepbound} forces $F_b\to0$ as $r_b\to1$, whatever the tolerance.
+\end{remark}
+
+\subsection*{The coaxial locus}\label{fr:sec:coaxial}
+\begin{proposition}[Characterization of the coaxial locus]\label{fr:prop:coaxial}\emph{(proved)}
+Assume $r_b>0$. Then $F_b=0$ if and only if there is a unit vector $\mathbf n$ with $\mathbf a_{k_0},\mathbf a_{k_1},\mathbf a_{k_2}\in\R\mathbf n$, that is, if and only if $V_{k_0},V_{k_1},V_{k_2}$ lie in one maximal torus $T_{\mathbf n}=\{\cos\theta\,\mathbf 1+i\sin\theta\,\mathbf n\cdot\boldsymbol\sigma\}$. This locus is closed in $\{r_b>0\}$ and gauge invariant.
+\end{proposition}
+\begin{proof}
+If all three vectors vanish, any $\mathbf n$ works. Otherwise, the vanishing cross products make the nonzero vectors pairwise parallel, hence parallel to one of them, say $\mathbf n$; zero vectors lie on $\R\mathbf n$. A unit quaternion with Pauli part in $\R\mathbf n$ has the form $\cos\theta\,\mathbf 1+i\sin\theta\,\mathbf n\cdot\boldsymbol\sigma$. The converse is immediate. Closedness holds because $F_b$ is continuous on $\{r_b>0\}$ by Lemma~\ref{fr:lem:polar}. Gauge invariance is Lemma~\ref{fr:lem:gauge}, with $\mathbf n\mapsto R(h_y)\mathbf n$.
+\end{proof}
+
+\begin{proposition}[Disagreement does not force separation]\label{fr:prop:noconverse}\emph{(proved)}
+Take $\alpha=0.05$, $\beta=\arcsin(2\sin\alpha)\approx0.10013$, and selected paths $k_0=0$, $k_1=+\hat\nu$, $k_2=+\hat\rho$. Let
+\[
+g_0=g_{+\hat\nu}=e^{i\alpha\sigma_3},\qquad g_{+\hat\rho}=e^{-i\beta\sigma_3},\qquad g_r=\mathbf 1\ \ \text{for the other 16 paths}.
+\]
+Then the tuple lies in $\mathcal D^{\rm good}$, with $|A_b-g_0|_{\rm HS}\approx0.0707<\frac18$, and
+\[
+r_b=\tfrac1{19}(16+2\cos\alpha+\cos\beta)\approx0.999605<1,\qquad \mathbf a_0=\mathbf a_{+\hat\nu}=\sin\alpha\,\mathbf e_3,\qquad \mathbf a_{+\hat\rho}=-2\sin\alpha\,\mathbf e_3 .
+\]
+So $\bar c_b<1$ and the three axes are nonzero, yet $F_b=0$. Consequently, no inequality $F_b\ge\varphi(1-\bar c_b)$ with $\varphi(x)>0$ for $x>0$ holds on $\mathcal D^{\rm good}$, and $\inf_{\mathcal D^{\rm good}}F_b=0$.
+\end{proposition}
+\begin{proof}
+All $g_r$ lie in the abelian torus $T_{\mathbf e_3}$, so $\sum_rg_r=(16+2\cos\alpha+\cos\beta)\mathbf 1+i(2\sin\alpha-\sin\beta)\sigma_3=19r_b\mathbf 1$, because $\sin\beta=2\sin\alpha$. Hence $A_b=r_b\mathbf 1$, $Q_b=\mathbf 1$ and $V_r=g_r$, which gives the axes. Next, $A_b-g_0=(r_b-\cos\alpha)\mathbf 1-i\sin\alpha\,\sigma_3$, whose Hilbert--Schmidt norm is $\sqrt2\,((r_b-\cos\alpha)^2+\sin^2\alpha)^{1/2}\approx0.0707$. Since $r_b<1$, Proposition~\ref{fr:prop:xnor} gives $\bar c_b<1$. The cross products vanish by Proposition~\ref{fr:prop:coaxial}. The numerical values were checked in double precision.
+\end{proof}
+
+\begin{theorem}[Frame collapse]\label{fr:thm:collapse}\emph{(proved)}
+For $SU(2)$, the frame separation of one bond satisfies the following.
+\begin{enumerate}
+\item[(i)] \emph{Upper bound.} $F_b\le9(1-\bar c_b)$, so the frames collapse onto one axis as the nineteen paths come into agreement.
+\item[(ii)] \emph{No lower bound.} There are configurations in $\mathcal D^{\rm good}$ with $\bar c_b<1$, nonzero axes and $F_b=0$, so path disagreement does not force separation.
+\item[(iii)] \emph{Domain constraint.} Any domain on which $F_b\ge\gamma>0$ uniformly lies in $\{r_b^2\le1-2\gamma/19\}$, and therefore excludes the configurations of coincident paths together with a neighbourhood of them.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Corollary~\ref{fr:cor:sepbound}, Proposition~\ref{fr:prop:noconverse} and Corollary~\ref{fr:cor:necessary}.
+\end{proof}
+
+\begin{remark}[Non-abelian holonomies and frame separation]\label{fr:rem:nonabelian}
+\emph{(Status: corrections proved; the uniform statement is open.)}
+\begin{enumerate}
+\item \emph{Non-commutativity does not force separation.} The frame axes $\mathbf a_r$ are the imaginary parts of $V_r=Q_b^*g_r$, not the generators of $g_r$. Holonomies whose generators do not commute can still have parallel axes, and then $F_b=0$. The coaxial locus is one such case, and Theorem~\ref{fr:thm:collapse}(ii) shows there are configurations with nonzero axes and $F_b=0$ beyond it. So $F_b>0$ holds exactly when some pair of axes is non-parallel, and the commutator of the holonomies is not the test.
+\item \emph{The $19\times19$ Gram matrix is never of full rank.} By Proposition~\ref{fr:prop:gram}(iii), $(\mathbf a_k\cdot\mathbf a_l)_{k,l}$ has rank at most $3$ and annihilates $(1,\dots,1)$. Full rank is possible only for the $3\times3$ operator $G=\sum_k\mathbf a_k\mathbf a_k^T$ on $\mathbb R^3$.
+\item \emph{Pointwise positivity is not a uniform bound.} $F_b>0$ on a configuration does not give $\inf F_b>0$. A uniform bound $F_b\ge\gamma$ with fixed $\gamma>0$ is what Theorem~\ref{fr:thm:collapse}(iii) requires, and it excludes a neighbourhood of coincident paths, including the flat configuration, where every $\mathbf a_r=0$. Near flat configurations the axes are of order $\beta^{-1/2}$, so the separation can be positive and still arbitrarily small. Whether $\inf F_b>0$ holds on the physical good set, uniformly in $a$, is open.
+\end{enumerate}
+\end{remark}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.9\textwidth]{fig_frame_sphere.pdf}
+\caption{Frame axes on the unit sphere. Left: a coaxial configuration, $F_b=0$ (Proposition~\ref{fr:prop:coaxial}). Right: a generic configuration with non-parallel axes, $F_b>0$ pointwise. No uniform bound is depicted (Remark~\ref{fr:rem:nonabelian}).}\label{fig:frame-sphere}
+\end{figure}
+
+\subsection*{The frame Gram operator}\label{fr:sec:gram}
+\begin{proposition}[Frame Gram bounds]\label{fr:prop:gram}\emph{(proved)}
+Assume $r_b>0$. Let $\Phi:\R^3\to\R^{19}$, $w\mapsto(\mathbf a_k\cdot w)_k$, and $G=\Phi^*\Phi=\sum_k\mathbf a_k\mathbf a_k^T$.
+\begin{enumerate}
+\item[(i)] $G\preceq19(1-r_b^2)\,I$.
+\item[(ii)] If $F_b>0$ is attained by the pair $(i,j)$, then $\langle w,Gw\rangle\ge\frac12F_b^2$ for every unit $w\in\operatorname{span}(\mathbf a_i,\mathbf a_j)$.
+\item[(iii)] The $19\times19$ Gram matrix $(\mathbf a_k\cdot\mathbf a_l)_{k,l}$ has rank at most $3$, and $(1,\dots,1)$ lies in its kernel. So no bound $\succeq c\,I$ with $c>0$ holds on $\R^{19}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\lambda_{\max}(G)\le\Tr G=\sum_k|\mathbf a_k|^2\le19(1-r_b^2)$ by Theorem~\ref{fr:thm:spread}. (ii) $\langle w,Gw\rangle\ge(\mathbf a_i\cdot w)^2+(\mathbf a_j\cdot w)^2$, which is the quadratic form of the $2\times2$ Gram matrix $M$ of $\mathbf a_i,\mathbf a_j$ on their span. For a positive semidefinite $2\times2$ matrix, $\lambda_{\min}\ge\det M/\Tr M$. Here $\det M=|\mathbf a_i\times\mathbf a_j|^2=F_b^2$ and $\Tr M\le2$, since $|\mathbf a_k|\le1$. (iii) The matrix is the Gram matrix of $19$ vectors in $\R^3$, and $\sum_k\mathbf a_k=0$ by Lemma~\ref{fr:lem:moments}.
+\end{proof}
+
+\begin{remark}
+Part (ii) gives coercivity on a plane, not on $\R^3$; coercivity on $\R^3$ would need three non-coplanar axes, a triple-product condition that $F_b$ does not control. By Corollary~\ref{fr:cor:sepbound} the planar constant satisfies $\frac12F_b^2\le\frac{81}2(1-\bar c_b)^2$, so it collapses with the separation as the paths come into agreement.
+\end{remark}
+
+\subsection*{Linking and the XNOR bit}\label{fr:sec:link}
+\begin{lemma}[A linking sheet flips the agreement]\label{fr:lem:linkflip}\emph{(proved)}
+Let $m\in C^1(\Lambda;\Z_2)$ and apply the centre twist $U_e\mapsto(-1)^{m(e)}U_e$. For every closed loop $\gamma$ the holonomy is multiplied by $(-1)^{\langle m,\gamma\rangle}$. If $\gamma=\partial S$ for a plaquette $2$-chain $S$, then $\langle m,\gamma\rangle=\langle dm,S\rangle$, the number of plaquettes of $S$ in the support of $dm$, modulo $2$. Replacing $m$ by $m+d\lambda$, $\lambda\in C^0(\Lambda;\Z_2)$, changes no holonomy of a closed loop. In particular, for the pair loop $\gamma=\gamma_k\gamma_l^{-1}$ of two stencil paths, $c_{kl}\mapsto(-1)^{\langle dm,S\rangle}c_{kl}$.
+\end{lemma}
+\begin{proof}
+The holonomy is a product of the $U_e^{\pm1}$ along $\gamma$. The centre factors commute out, and their product is $(-1)^{\langle m,\gamma\rangle}$, since orientation does not matter modulo $2$. Stokes' formula for cochains gives $\langle m,\partial S\rangle=\langle dm,S\rangle$. For $m+d\lambda$, $\langle d\lambda,\gamma\rangle=\langle\lambda,\partial\gamma\rangle=0$ because $\gamma$ is closed. Finally $c_{kl}=\frac12\Tr$ of the pair-loop holonomy, and the sign factors out of the trace.
+\end{proof}
+
+\begin{remark}
+The support of $dm$ is the set of plaquettes pierced by the dual sheet $\Sigma$, and $\langle dm,S\rangle$ is the intersection number of $S$ with $\Sigma$ modulo $2$, the linking number of $\gamma$ with $\Sigma$. The phase depends on the twist only through $\Sigma$, so it cannot be removed by moving the twist by a gauge transformation, only by moving the sheet across the loop. The identity $\langle m,\gamma\rangle=\langle dm,S\rangle$ needs $\gamma$ to bound, modulo $2$: $H_1(\mathbb T^4;\Z_2)\cong\Z_2^4$, so not every closed loop does. The pair loops $\gamma_k\gamma_l^{-1}$ do, since both paths run inside the tube of one block, which is contractible when the block is smaller than the torus. For a loop that does not bound, $\langle m,\gamma\rangle$ depends on $dm$ and on the class $[m]\in H^1(\mathbb T^4;\Z_2)$, which is the 't~Hooft twist sector: there the linking picture meets the flux sectors of ${\rhoT}$.
+\end{remark}
+
+\begin{lemma}[Centre configurations]\label{fr:lem:centre}\emph{(proved)}
+If $g_k=s_k\mathbf 1$ with $s_k=\pm1$ for all $k$, then $c_{kl}=s_ks_l$, $r_b=|\sum_ks_k|/19\ge1/19$, $Q_b=\operatorname{sgn}(\sum_ks_k)\mathbf 1$, every $\mathbf a_k=0$, and $F_b=0$.
+\end{lemma}
+\begin{proof}
+$A_b=(\sum_ks_k/19)\mathbf 1$, and $\sum_ks_k$ is odd, hence nonzero. Its polar factor is the sign of the scalar. Each $V_k=\pm s_k\mathbf 1$ is a scalar, so its Pauli part vanishes.
+\end{proof}
+
+\begin{corollary}[A linking sheet creates disagreement, not separation]\label{fr:cor:vortex}\emph{(proved)}
+Start from $U\equiv\mathbf 1$ and apply a twist as in Lemma~\ref{fr:lem:linkflip}. The relative signs $s_ks_l=(-1)^{\langle dm,S_{kl}\rangle}$ are gauge invariant and split the $19$ paths into two classes of sizes $n_+,n_-$. Then $r_b=|n_+-n_-|/19$, $1-\bar c_b=\frac{19}{18}(1-r_b^2)$, and $F_b=0$.
+\end{corollary}
+\begin{proof}
+Each $g_k$ becomes $\pm\mathbf 1$. Apply Lemma~\ref{fr:lem:centre} and Proposition~\ref{fr:prop:xnor}.
+\end{proof}
+
+\begin{remark}[Thickness of the linking sheet]\label{fr:rem:core}
+The stencil paths are displaced from one another by at most one lattice spacing in each transverse coordinate, so a pair loop bounds a surface inside a tube of transverse width at most two spacings. A sheet that links a pair loop must pierce that surface, so its core passes within two lattice spacings of the paths. Thin centre sheets on small fields are suppressed by Corollary~\ref{ct:cor:peierls}. A sheet whose core is thicker than the stencil does not separate the paths, and the pair loops do not detect it through the sign of Lemma~\ref{fr:lem:linkflip}. The stencil therefore registers, through $\bar c_b$, only sheets thin on the scale of the stencil, and the frame separation $F_b$ registers none of them (Corollary~\ref{fr:cor:vortex}).
+\end{remark}
+
+\subsection*{Spectral read-outs of the frame Gram operator}\label{fr:sec:gramspec}
+Let $0<g_1\le\dots\le g_n$ be the nonzero eigenvalues of $G$ (Proposition~\ref{fr:prop:gram}), $n\le3$, put $\zeta_G(s)=\sum_jg_j^{-s}$ and $\Theta_G(t)=\sum_je^{-tg_j}$, so that $\Gamma(s)\zeta_G(s)=\int_0^\infty t^{s-1}\Theta_G(t)\,dt$.
+
+\begin{proposition}[UV/IR root of the frame Gram operator]\label{fr:prop:gramroot}\emph{(proved)}
+Fix a threshold $\mu>0$, let $n_{\rm IR}=\#\{j:g_j<\mu\}$, $n_{\rm UV}=n-n_{\rm IR}$, and
+\[
+\Delta(s)=\sum_{g_j\ge\mu}g_j^{-s}-\sum_{g_j<\mu}g_j^{-s}.
+\]
+\begin{enumerate}
+\item[(i)] If $n_{\rm IR}\ge1$ and $n_{\rm UV}\ge1$, $\Delta$ has exactly one real zero $s^*$, and $\operatorname{sgn}s^*=\operatorname{sgn}(n_{\rm UV}-n_{\rm IR})$.
+\item[(ii)] If $n_{\rm IR}=0$ or $n_{\rm UV}=0$, $\Delta$ has no real zero.
+\item[(iii)] If $18(1-\bar c_b)<\mu$, then $n_{\rm UV}=0$. If all $\mathbf a_k$ are parallel, then $n\le1$. In both cases there is no root.
+\item[(iv)] $\lim_{s\to\infty}\zeta_G(s)^{-1/s}=g_1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $f(s)=\mu^s\Delta(s)=\sum_{\rm UV}(g_j/\mu)^{-s}-\sum_{\rm IR}(g_j/\mu)^{-s}$. Each UV term is nonincreasing in $s$ and each IR term strictly increasing, so $f$ is strictly decreasing. As $s\to+\infty$ an IR term diverges, so $f\to-\infty$; as $s\to-\infty$ the IR terms tend to $0$ and each UV term is at least $1$, so $f>0$ eventually. Hence one zero, and $f(0)=n_{\rm UV}-n_{\rm IR}$ gives its sign. (ii) $\Delta$ is a sum of terms of one sign. (iii) $g_j\le\Tr G=\sum_k|\mathbf a_k|^2\le19(1-r_b^2)=18(1-\bar c_b)$ by Theorem~\ref{fr:thm:spread}; parallel vectors give rank at most one. (iv) $\zeta_G(s)^{-1/s}=g_1\big(m_1+\sum_{g_j>g_1}(g_1/g_j)^s\big)^{-1/s}\to g_1$, with $m_1$ the multiplicity of $g_1$.
+\end{proof}
+
+\begin{proposition}[Spectral entropy is monotone]\label{fr:prop:entropy}\emph{(proved)}
+Let $p_j(t)=e^{-tg_j}/\Theta_G(t)$ and $S(t)=-\sum_jp_j\log p_j$. Then $S(t)=\log\Theta_G(t)+t\langle g\rangle_t$ and
+\[
+\frac{dS}{dt}=-t\operatorname{Var}_t(g)\le0,
+\]
+with equality for some $t>0$ if and only if all $g_j$ are equal. Moreover $S(0)=\log n$ and $S(t)\to\log m_1$ as $t\to\infty$.
+\end{proposition}
+\begin{proof}
+$-\log p_j=tg_j+\log\Theta_G$, so $S=t\langle g\rangle_t+\log\Theta_G$. Since $\frac{d}{dt}\log\Theta_G=-\langle g\rangle_t$ and $\frac{d}{dt}\langle g\rangle_t=-\operatorname{Var}_t(g)$, $\frac{dS}{dt}=\langle g\rangle_t-t\operatorname{Var}_t(g)-\langle g\rangle_t$. The limits follow from $p_j(0)=1/n$ and $p_j(t)\to\mathbf 1\{g_j=g_1\}/m_1$.
+\end{proof}
+
+\begin{remark}
+The derivative is minus a variance, vanishing exactly when the frame is isotropic on its span; Perelman's entropy, defined as an observable in this manuscript, has derivative minus a squared deviation, vanishing on solitons. The resemblance is formal: here there is no manifold, no flow of metrics and no comparison theorem. With at most three eigenvalues, the root of Proposition~\ref{fr:prop:gramroot} records only whether $\mu$ splits the spectrum and on which side more eigenvalues lie.
+\end{remark}
+
+\subsection*{The UV/IR discriminant on block fibres}\label{uvir:sec}
+Unlike the rest of this section, this subsection concerns fibre measures, not the $19$-tuple of one bond. It applies the discriminant of Proposition~\ref{fr:prop:gramroot} to the weighted Laplacian of a block fibre. Its relation to the frame Gram matrix is not established.
+
+\paragraph{Setting.} Fix $k$ and coarse data $V$. Let $F_V=\pi^{-1}(V)\cap\mathcal G(Q)$ with the metric induced from $\mathrm{SU}(N)^{E}$, $d_F=\dim F_V$, and
+\[
+\nu_V=Z_V^{-1}e^{-W_V}\,d\mathrm{vol}_F,\qquad W_V=S+\Psi,\quad\Psi=\tfrac12\log\det G,
+\]
+the conditional fibre law given by the coarea formula. Put $L_V=-\Delta_F+\nabla W_V\cdot\nabla$ on $L^2(\nu_V)$, with Neumann condition on $\partial F_V$.
+
+\noindent\textbf{(F)} $F_V$ is compact and connected, and $W_V$ is smooth and bounded on it. Then $L_V$ has discrete spectrum $0=\lambda_0<\lambda_1\le\lambda_2\le\cdots$.
+
+\begin{definition}[UV/IR discriminant]\label{uvir:def}
+For $\mu>0$ and $s>d_F/2$, put $\Delta_V(s)=\sum_{\lambda_j\ge\mu}\lambda_j^{-s}-\sum_{0<\lambda_j<\mu}\lambda_j^{-s}$. The root \emph{escapes} if $\Delta_V$ has no real zero in $(d_F/2,\infty)$.
+\end{definition}
+
+\begin{proposition}[The UV/IR root detects the gap]\label{uvir:prop:detect}\emph{(proved, under \textup{(F)})}
+$\Delta_V$ has a real zero in $(d_F/2,\infty)$ if and only if $\lambda_1<\mu$, and the zero is then unique. Thus the root escapes if and only if $\lambda_1(L_V)\ge\mu$.
+\end{proposition}
+\begin{proof}
+By Weyl's law, $\sum_j\lambda_j^{-s}$ converges for $s>d_F/2$ and diverges as $s\downarrow d_F/2$. There are finitely many IR terms, so the UV sum tends to $+\infty$ there. If $\lambda_1\ge\mu$, then $\Delta_V>0$. Otherwise $f(s)=\mu^s\Delta_V(s)$ is strictly decreasing: each UV term $(\lambda_j/\mu)^{-s}$ is nonincreasing, and each IR term is strictly increasing and tends to $\infty$. Also $f\to+\infty$ as $s\downarrow d_F/2$ and $f\to-\infty$ as $s\to\infty$.
+\end{proof}
+
+\begin{proposition}[Curvature implies escape]\label{uvir:prop:BE}\emph{(proved; standard Bakry--\'Emery)}
+Suppose $\mathrm{Ric}_{F_V}+\mathrm{Hess}\,W_V\ge\kappa>0$ on $F_V$, and $\partial F_V$ is empty or locally convex. Then $\mathrm{Ent}_{\nu_V}(f^2)\le\tfrac2\kappa\,\mathbb E_{\nu_V}|\nabla f|^2$ and $\lambda_1\ge\kappa$. If $\kappa\ge\mu$, the root escapes.
+\end{proposition}
+
+\begin{remark}[What is and is not known about the curvature]\label{uvir:rem:curv}
+For the single-site fibre $\mathbb{CP}^{N-1}$, Theorem~\ref{thm:lsi} gives $\mathrm{Ric}\ge N$, so the condition reads $\lambda_{\min}(\mathrm{Hess}\,S)\ge\kappa-N$; pointwise it fails for a large nonconstant weight. For the block fibre $F_V$ three terms are \emph{not computed}: (a) $\mathrm{Ric}_{F_V}$, which contains second-fundamental-form terms of $F_V\subset\mathrm{SU}(N)^E$ by the Gauss equation; (b) $\mathrm{Hess}\,\Psi$; (c) the convexity of $\partial\mathcal G(Q)$ inside $F_V$.
+\end{remark}
+
+\paragraph{Hypothesis (UV/IR$_\kappa$).} There is $\kappa>0$ such that, for every $a\le a_*$, every $k\le k_c(a)$, every finite set of blocks $R$ and all data outside $R$, the conditional fibre law on $R$ satisfies the hypothesis of Proposition~\ref{uvir:prop:BE} with this $\kappa$. By Proposition~\ref{uvir:prop:detect} its read-out is uniform escape of the UV/IR root for every $\mu\le\kappa$. \textbf{Status: open.}
+
+\begin{proposition}[UV/IR to \textup{(X3)}]\label{uvir:prop:X3}\emph{(conditional)}
+Assume \textup{(UV/IR$_\kappa$)} for $k<k_c(a)$, and that $S_k$ is quasi-local with exponentially decaying interaction. Then \textup{(X3)} of Theorem~\ref{w:thm:crossred} holds.
+\end{proposition}
+\noindent\emph{Status.} This is the route of Stroock and Zegarlinski: logarithmic Sobolev inequalities uniform over all subregions and all boundary data give exponential decay of conditional covariances and influences. Its extension to gauge fibres with quasi-local effective interactions is not proved in this paper, and quasi-locality is itself (U$^*$)(iii).
+
+\begin{theorem}[Spatial decay of conditional fibre covariance]
+\label{uvir:thm:HScov}\emph{(proved, given (i)--(iv))}
+Let $\Lambda$ be a finite subset of a graph of bounded degree, with
+graph distance $d$. Suppose the conditional fibre is a Riemannian
+product
+\[
+  \mathcal F_\Lambda=\prod_{x\in\Lambda}\mathcal F_x,
+  \qquad
+  g_{\mathcal F_\Lambda}=\bigoplus_{x\in\Lambda}g_x,
+\]
+and let
+\[
+  d\nu_V(\xi)
+  =Z_V^{-1}e^{-\Psi_V(\xi)}
+       \,d\operatorname{vol}_{\mathcal F_\Lambda}(\xi)
+\]
+be the conditional measure at coarse field $V$.
+Assume either that each $\mathcal F_x$ is compact without boundary,
+or that the product fibre has a regular boundary equipped with
+Neumann boundary conditions and the boundary is convex in the
+Bakry--\'Emery sense required for the Helffer--Sj\"ostrand covariance
+representation and the stated one-form gap.
+Let $\mathscr L_V^{(1)}$ denote the self-adjoint Helffer--Sj\"ostrand
+one-form operator,
+\[
+  \mathscr L_V^{(1)}
+  =
+  \nabla^*\nabla
+  +\operatorname{Hess}_{\mathcal F_\Lambda}\Psi_V
+  +\operatorname{Ric}_{\mathcal F_\Lambda},
+\]
+with its corresponding operator domain and boundary conditions.
+Suppose the following hold uniformly in $V$, $\Lambda$, the lattice
+spacing, and the blocking scale.
+\begin{enumerate}
+\item[(i)] (Uniform one-form gap)
+There exists $\gamma_*>0$ such that
+\[
+  \mathscr L_V^{(1)}\succeq \gamma_* I.
+\]
+\item[(ii)] (Product block decomposition)
+The one-form Hilbert space decomposes as
+\[
+  \mathcal H^{(1)}
+  =\bigoplus_{x\in\Lambda}\mathcal H_x.
+\]
+The product metric implies that $\nabla^*\nabla$ and the Ricci
+endomorphism act componentwise. In particular, they commute with
+multiplication by block-dependent scalar weights.
+\item[(iii)] (Finite-range mixed Hessian bound)
+There is an interaction range $R<\infty$ such that
+\[
+  (\mathscr L_V^{(1)})_{xy}=0
+  \qquad\text{if }d(x,y)>R,\quad x\ne y,
+\]
+and
+\[
+  J_*:=
+  \sup_{x\in\Lambda}
+  \sum_{\substack{y\in\Lambda\\y\ne x}}
+  \left\|
+    \partial_x\partial_y\Psi_V
+  \right\|_\infty
+  <\infty.
+\]
+Here the off-diagonal blocks are precisely the mixed-Hessian
+multiplication operators. Assume the corresponding row and column
+bounds, so that the weighted-conjugation estimate below holds.
+\item[(iv)] (Finite-range observable gradients)
+For each $x\in\Lambda$, let $F_x$ be a smooth observable whose
+fibre gradient is supported in the radius-$R_F$ neighbourhood
+\[
+  B_{R_F}(x)=\{z\in\Lambda:d(x,z)\le R_F\}.
+\]
+Assume the componentwise bounds
+\[
+  \bigl\|\mathbf 1_z\nabla F_x\bigr\|_{L^2(\nu_V)}
+  \le C_F
+  \qquad (z\in B_{R_F}(x)),
+\]
+uniformly in all parameters.
+\end{enumerate}
+Choose $\mu>0$ such that
+\[
+  J_*\bigl(e^{\mu R}-1\bigr)
+  \le \frac{\gamma_*}{2}.
+  \tag{KP4}
+\]
+Then
+\[
+  \left\|
+    \mathbf 1_x(\mathscr L_V^{(1)})^{-1}\mathbf 1_y
+  \right\|
+  \le
+  \frac{2}{\gamma_*}e^{-\mu d(x,y)}
+  \qquad(x,y\in\Lambda).
+  \tag{KP5}
+\]
+Consequently,
+\[
+  \boxed{
+  \left|\operatorname{Cov}_{\nu_V}(F_x,F_y)\right|
+  \le
+  \frac{2C_F^2}{\gamma_*}
+  |B_{R_F}|^2 e^{2\mu R_F}
+  e^{-\mu d(x,y)}.
+  }
+  \tag{KP6}
+\]
+Here $|B_{R_F}|$ denotes a uniform upper bound on the cardinality
+of the radius-$R_F$ balls.
+\end{theorem}
+\begin{proof}
+Fix $x\in\Lambda$ and define the positive block-weight operator
+\[
+  W_x^\mu\big|_{\mathcal H_z}
+  =e^{\mu d(x,z)}I_{\mathcal H_z}.
+\]
+The product metric ensures that the componentwise differential
+part $\nabla^*\nabla$ commutes with $W_x^\mu$. The diagonal
+multiplication blocks also commute with it. Thus the commutator
+comes only from the mixed-Hessian blocks.
+By the finite-range and row/column bounds,
+\[
+ \left\|
+ W_x^\mu\mathscr L_V^{(1)}(W_x^\mu)^{-1}
+ -\mathscr L_V^{(1)}
+ \right\|
+ \le J_*(e^{\mu R}-1)
+ \le \frac{\gamma_*}{2}.
+\]
+The resolvent identity and (i) therefore give
+\[
+ \left\|
+ \left(
+ W_x^\mu\mathscr L_V^{(1)}(W_x^\mu)^{-1}
+ \right)^{-1}
+ \right\|
+ \le \frac{2}{\gamma_*}.
+ \tag{KP5a}
+\]
+Since
+\[
+ \left(
+ W_x^\mu\mathscr L_V^{(1)}(W_x^\mu)^{-1}
+ \right)^{-1}
+ =
+ W_x^\mu(\mathscr L_V^{(1)})^{-1}(W_x^\mu)^{-1},
+\]
+its $(y,x)$ block is
+\[
+ e^{\mu d(x,y)}
+ \mathbf 1_y(\mathscr L_V^{(1)})^{-1}\mathbf 1_x.
+\]
+Taking this block in (KP5a) yields
+\[
+ \left\|
+ \mathbf 1_y(\mathscr L_V^{(1)})^{-1}\mathbf 1_x
+ \right\|
+ \le
+ \frac{2}{\gamma_*}e^{-\mu d(x,y)}.
+\]
+Self-adjointness of $(\mathscr L_V^{(1)})^{-1}$ implies equality
+of the norms of its $(x,y)$ and $(y,x)$ blocks. Hence (KP5)
+follows in the stated orientation.
+The Helffer--Sj\"ostrand covariance representation gives
+\[
+ \operatorname{Cov}_{\nu_V}(F_x,F_y)
+ =
+ \left\langle
+   \nabla F_x,
+   (\mathscr L_V^{(1)})^{-1}\nabla F_y
+ \right\rangle_{L^2(\nu_V)}.
+\]
+Writing $S_x=B_{R_F}(x)$ and $S_y=B_{R_F}(y)$, this becomes
+\[
+ \sum_{z\in S_x}\sum_{w\in S_y}
+ \left\langle
+   \mathbf 1_z\nabla F_x,\,
+   \mathbf 1_z(\mathscr L_V^{(1)})^{-1}
+      \mathbf 1_w\nabla F_y
+ \right\rangle.
+\]
+For $z\in S_x$ and $w\in S_y$, the triangle inequality gives
+\[
+ d(z,w)\ge d(x,y)-2R_F.
+\]
+Using (KP5) and the componentwise gradient bounds, each summand
+is bounded by
+\[
+ \frac{2C_F^2}{\gamma_*}
+ e^{-\mu d(z,w)}
+ \le
+ \frac{2C_F^2}{\gamma_*}
+ e^{2\mu R_F}e^{-\mu d(x,y)}.
+\]
+There are at most $|B_{R_F}|^2$ summands. Summing proves (KP6).
+\end{proof}
+\begin{remark}[Application to coarse-field derivatives]\label{uvir:rem:HSapp}
+Suppose
+\[
+  F_x(\xi)=D_{V_x}\Psi_V(\xi)[u_x]
+\]
+depends on fibre variables within distance $R_F$ of $x$, rather
+than only on the fibre variable at $x$. Then its gradient is
+supported in $B_{R_F}(x)$, and the theorem applies provided the
+componentwise gradient bound in (iv) holds for the full
+conditional potential. In particular, $\Psi_V$ must include all
+coarea, chart-Jacobian, and other measure-density contributions.
+The resulting covariance constant carries the factor
+$|B_{R_F}|^2e^{2\mu R_F}$.
+\end{remark}
+\begin{remark}[Scope of the product assumption]\label{uvir:rem:HSscope}
+The theorem does not apply directly to a non-product constrained
+fibre whose defining constraints couple different blocks. In
+particular, if the actual fibre is a domain such as
+$\mathcal G(Q)$ with boundary $\partial\mathcal G(Q)$, one must
+establish the required product structure, or independently prove
+the corresponding weighted-conjugation commutator estimate and
+the Neumann boundary contribution. Boundary convexity is needed
+for the asserted one-form gap and covariance representation; it
+does not follow from the product metric alone.
+\end{remark}
+\noindent\emph{Status.} Theorem~\ref{uvir:thm:HScov} is a proved implication: on a product fibre, the uniform one-form gap (i) gives exponential decay of conditional covariances, which is the covariance half of the route in Proposition~\ref{uvir:prop:X3}. Hypothesis (i) is the one-form form of \textup{(UV/IR$_\kappa$)} and is open along the trajectory; by Lemma~\ref{w:lem:hessneg} it can hold only where curvature compensates the negative directions of $\operatorname{Hess}\Psi_V$, and at weak coupling it requires the cancellation of Remark~\ref{uvir:rem:coarse}. The constrained gauge fibre is not a product (Remark~\ref{uvir:rem:HSscope}), so Proposition~\ref{uvir:prop:X3} remains conditional and its extension to gauge fibres remains open.
+
+
+\begin{remark}[Coarse level: \textup{(X2)} and \textup{(J1)}]\label{uvir:rem:coarse}
+Apply the same discriminant to the coarse measure on $\mathrm{SU}(N)^{E_{k_c}}$ with weight $W=\beta_{k_c}S_{k_c}+\Phi_Q$. Uniform escape over subregions would give exit mixing in place of \textup{(X2)}, by the same conditional route. The curvature condition is
+\[
+\mathrm{Ric}_{\mathrm{SU}(N)^{E}}+\beta_{k_c}\,\mathrm{Hess}\,S_{k_c}+\mathrm{Hess}\,\Phi_Q\ \ge\ \kappa .
+\]
+Away from its minima $\mathrm{Hess}\,S_{k_c}$ has negative directions, so at weak coupling $\beta_{k_c}\mathrm{Hess}\,S_{k_c}$ is negative of order $\beta_{k_c}$ there, and the condition can hold only if $\Phi_Q$ cancels it. That is the open cancellation estimate, (MF) and \textup{(J1)} of Remark~\ref{rem:roadmap-inputs-summary}. The UV/IR test makes the obstruction exact; it does not remove it. \textup{(X1)}, \textup{(J4)} and \textup{(J5)} are not touched.
+\end{remark}
+
+\subsection*{The multiscale linking principle}\label{fr:sec:mlp}
+The stencil operates at the lattice scale: by Remark~\ref{fr:rem:core} it registers only sheets within two lattice spacings of its paths. The physical question concerns a core of thickness $\rho$ and loops of size $\ell$ with $a\ll\rho\ll\ell$, and ratio $\eta=\rho/\ell$. Let $U^{(\rho)}$ be the configuration smoothed by the Wilson gradient flow at flow time $\rho^2/8$, let $\mathcal W_\ell$ be a fixed family of contractible loops of physical size $\ell$, and for $SU(2)$ put
+\[
+s_{\ell,\rho}(\gamma;U)=\operatorname{sgn}\operatorname{Tr}W\big(\gamma;U^{(\rho)}\big),\qquad \mathfrak o_{\ell,\rho}(a)=\mu_a\big(s_{\ell,\rho}(\gamma)=-1\big),\qquad\gamma\in\mathcal W_\ell .
+\]
+Both are gauge invariant. By Lemma~\ref{fr:lem:linkflip} applied to $U^{(\rho)}$, a centre twist of $U^{(\rho)}$ whose sheet misses $\gamma$ and links it an odd number of times reverses $s_{\ell,\rho}(\gamma)$ whenever $\Tr W\ne0$.
+
+\begin{conjecture}[Multiscale linking principle]\label{fr:conj:mlp}
+For $\eta=\rho/\ell$ in a fixed interval $(\eta_0,\eta_1)\subset(0,1)$, $\liminf_{a\to0}\mathfrak o_{\ell,\rho}(a)\ge c(\eta)>0$.
+\end{conjecture}
+
+\begin{remark}[Status and scope of the principle]\label{fr:rem:mlp}
+(i) Corollary~\ref{fr:cor:vortex} is the proved lattice-scale case ($\rho\sim a$, the stencil's pair loops): a linking sheet creates disagreement and no frame separation. For general $(\ell,\rho)$ no frame statement is proved. (ii) The principle is necessary for an area law at scale $\ell$ but not sufficient: a positive probability of sign reversal is a first-moment statement, and correlated reversals can cancel, so an area law also needs the reversals over disjoint patches of the minimal surface to decorrelate. The gauge-invariant form of the combined statement without a pinned edge (Remark~\ref{rem:edge}(iv)) is $\hyperref[core:T]{(\mathfrak T)}$. (iii) A definition through sheets $\Sigma\in\mathcal C_\rho$ ranging over all admissible sheets, rather than through the field, would not depend on $U$, since some admissible sheet links any loop of size $\ell\gg\rho$.
+\end{remark}
+
+\subsection*{Diagnostics}\label{fr:sec:diag}
+\begin{remark}[A diagnostic programme: evidence, not proof]\label{fr:rem:diag}
+Fix $\ell$, take spacings $a_j\downarrow0$ along the trajectory and Wilson measures $\mu_j$ on a torus of fixed physical size, $SU(2)$.
+\begin{enumerate}
+\item[(D1)] \emph{Path agreement.} Test $\inf_j\mu_j(\bar c_b\ge c^*)\ge1-\varepsilon$, $c^*=184.0625/342$, which is $r_b\ge\frac34$. Failure means bonds leave the working regime with positive probability; the coarse variable stays defined while $r_b>0$ (Lemma~\ref{fr:lem:polar}), but the frame estimates lose their margin.
+\item[(D2)] \emph{Flux parity.} Measure $1-z_T=2\nu_T\{e\cdot k\ \text{odd}\}$ (Corollary~\ref{ct:cor:parity}) and $\rho_2^T(a_j)$. This needs the twisted partition functions (Corollary~\ref{cor:mustuse}). A decay $\rho_2^T(a_j)\to0$ is evidence against $\hyperref[core:T]{(\mathfrak T)}$.
+\item[(D3)] \emph{Effective mass.} $m_{\rm eff}(t)=\tau^{-1}\log\big(C_F(t)/C_F(t+\tau)\big)\ge m_F$ (Proposition~\ref{ct:prop:meff}). If $\inf_tm^{(j)}_{\rm eff}\to0$, $\hyperref[core:G]{(\mathfrak G)}$ fails for $F$; a plateau cannot certify a gap (Remark~\ref{ct:rem:latetimes}).
+\item[(D4)] \emph{Influence proxy.} For loops of size $\ell$ in block $\xi$ and a centre flip $\tau^z_\eta$ of a neighbouring block, $\hat A_{\xi\eta}=\|\mathcal L(X_\xi\mid\tau^z_\eta)-\mathcal L(X_\xi)\|_{TV}\le A_{\xi\eta}$, so $\hat\alpha_j=\sum_{\eta\ne\xi}\hat A_{\xi\eta}\le\alpha_\Lambda(\Phi^{(a_j)})$. If $\hat\alpha_j\ge1$, Hypothesis~\ref{ct:hyp:V2} fails for that box; $\hat\alpha_j<1$ is inconclusive. Stencil loops would be nearly blind (Remark~\ref{fr:rem:core}).
+\end{enumerate}
+Each test is one-sided. A positive outcome on all four places the theory in the confining, gapped row of Theorem~\ref{ct:thm:classify}; it does not supply the uniform bounds.
+\end{remark}
+
+\subsection*{Scope}\label{fr:sec:scope}
+\begin{remark}[What the section establishes]\label{fr:rem:scope}
+All results are algebraic identities and inequalities in the $19$-tuple of one bond. They hold at every spacing, in every volume and for every boundary condition, because the lattice enters only through that tuple. They establish three things. The frame map is well defined, gauge covariant and analytic on the good set. The separation of the frames is bounded above by the mean disagreement of the paths, through the XNOR identity. And the uniform separation target of item~(d) of the stencil audit cannot hold on any domain that contains coincident paths, in particular on $\mathcal D^{\rm good}$. The statements concern configurations, not the Wilson measure $\mu_a$. How much weight $\mu_a$ gives to the region near $r_b=1$, and how that weight depends on $\beta(a)$, is a question about the measure.
+\end{remark}
+
+\begin{remark}[Three collapses]\label{fr:rem:collapses}
+Three different collapses occur in this work, and they should not be identified. (i) \emph{Frame collapse} (Theorem~\ref{fr:thm:collapse}): one bond, fixed spacing, algebraic. (ii) \emph{Faddeev--Popov floor}: on the constant-Cartan stratum the lowest Faddeev--Popov eigenvalue at distance $t$ from the Gribov horizon is $\lambda_{\min}=tk$ with $k=2\pi/L$, a scale that vanishes as the volume grows. A local floor does not control the transfer-matrix gap (Proposition~\ref{ct:prop:floor}), and in the maximal-tree gauge there is no Faddeev--Popov operator (Remark~\ref{ct:rem:V2gauge}). (iii) \emph{Zeno collapse} (Proposition~\ref{w:prop:zenotrivial}): per-scale losses that are uniformly summable in lattice units close the decimation product onto the trivial theory. The first is a statement about the stencil geometry, the second about a gauge-fixing operator, the third about the renormalization trajectory.
+\end{remark}
+% TODO (Kontsevich): line proposed by the author; to be formulated. Requires naming the object (deformation, zeta-regularized determinant, or other) before any statement is drafted.
+% TODO (Perelman): line proposed by the author; to be formulated. Requires a flow parameter distinct from Euclidean time, a quantity monotone along it, and, for any surgery, a bound on the weight of the excised set uniform in a and in the volume (the three conditions of a legitimate excision). Excision of the coaxial locus fails the first condition if the measure concentrates near r_b = 1.
+
+\subsection*{Ledger}
+\begin{center}\small
+\begin{tabular}{@{}p{0.62\linewidth}p{0.3\linewidth}@{}}
+Polar factor, frame moments, gauge covariance (Lemmas~\ref{fr:lem:polar}--\ref{fr:lem:gauge}) & proved\\
+XNOR identity in frame form, spread identity (Proposition~\ref{fr:prop:xnor}, Theorem~\ref{fr:thm:spread}) & proved\\
+Separation bounded by disagreement; necessary condition on domains (Corollaries~\ref{fr:cor:sepbound}, \ref{fr:cor:necessary}) & proved\\
+Good set: excision, analyticity, compactness (Proposition~\ref{fr:prop:good}) & proved\\
+Coaxial locus and the explicit coaxial tuple (Propositions~\ref{fr:prop:coaxial}, \ref{fr:prop:noconverse}) & proved; values computed\\
+Frame collapse (Theorem~\ref{fr:thm:collapse}) & proved\\
+Frame Gram bounds (Proposition~\ref{fr:prop:gram}) & proved\\
+Linking flips the agreement; centre configurations; vortex creates disagreement (Lemmas~\ref{fr:lem:linkflip}, \ref{fr:lem:centre}, Corollary~\ref{fr:cor:vortex}) & proved\\
+Gram UV/IR root; spectral entropy (Propositions~\ref{fr:prop:gramroot}, \ref{fr:prop:entropy}) & proved\\
+UV/IR root detects the fibre gap; curvature implies escape (Propositions~\ref{uvir:prop:detect}, \ref{uvir:prop:BE}) & proved\\
+(UV/IR$_\kappa$); UV/IR to (X3) (Proposition~\ref{uvir:prop:X3}); coarse curvature (Remark~\ref{uvir:rem:coarse}) & open; conditional; open\\
+Multiscale linking principle (Conjecture~\ref{fr:conj:mlp}) & open\\
+Diagnostic programme (Remark~\ref{fr:rem:diag}) & evidence only\\
+\end{tabular}
+\end{center}

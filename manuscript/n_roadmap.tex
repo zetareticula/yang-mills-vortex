@@ -1,0 +1,84 @@
+\section*{Roadmap: from the abstract to theorems}\addcontentsline{toc}{section}{Roadmap: from the abstract to theorems}\label{sec:roadmap}
+The abstract states the destination of the programme: a four-dimensional continuum Yang--Mills theory with an isolated vacuum and an area law. This section maps each assertion of the abstract either to the result that proves it or to a numbered final obligation \textup{(O1)}--\textup{(O7)}. An assertion is claimed exactly to the extent that its row is closed. ``Along the trajectory'' means for $\beta=\beta(a)$ as in \textup{\hlink{cont:C1}{(C1)}}, uniformly in $a\le a_*$ and in the volume.
+
+\paragraph{The abstract in four lines.} With the axioms of \hyperref[core:sec]{``The standing axioms and the two theorems''}:
+\begin{center}
+\begin{tabular}{p{0.3\textwidth}p{0.17\textwidth}p{0.12\textwidth}p{0.3\textwidth}}
+\hline
+Claim & Theorem & Axioms & Routes\\
+\hline
+(i) positivity of $\rho_2$ & \ref{core:thmII}(i) & $\hyperref[core:T]{(\mathfrak T)}$ & \ref{core:prop:routes}(b),(c),(f); (g) for $\rho_2^{\mathrm{dens}}$\\
+(ii) isolation on $\R^4$ & \ref{core:thmII}(ii) & $\hyperref[core:G]{(\mathfrak G)}$, $\hyperref[core:R]{(\mathfrak R)}$ & \ref{core:prop:routes}(a),(c)--(f)\\
+(iii) area law, scaling & \ref{core:thmII}(iii) & $\hyperref[core:T]{(\mathfrak T)}$; $\hyperref[core:S]{(\mathfrak S)}$ for $\asymp$ & as for (i) and (ii)\\
+(iv) continuum theory & \ref{core:thmII}(iv) & none & cited (C1)--(C5)\\
+\hline
+\end{tabular}
+\end{center}
+The detail follows.
+
+\paragraph{A. The assertions of the abstract.}
+\begin{enumerate}[label=\textup{A\arabic*.},leftmargin=2.2em,itemsep=3pt]
+\item \emph{Positivity of $\rho_2$; uniform lower bound on twisted/untwisted ratios at the physical scale.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Proved: ${\rhoT}$ equals the electric gap (Theorem~\ref{w:thm:rho2}); the twist ratio is a blocking invariant (Theorem~\ref{thm:exact}); the dilute-gas criteria (Theorem~\ref{thm:main}(iv)); strong coupling (Theorem~\ref{thm:final0}(a)).
+\item Hypotheses: \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at a physical scale $\ell$ (Theorem~\ref{thm:final}(i)(d)), or Condition~\ref{cond:M}. How ${\rhoT}$ and \textup{\hlink{w:hyp:P1}{(P1$'$)}} are connected, and where the connection stops: Remark~\ref{mk:rem:rho2P1}.
+\item Along the trajectory: not proved.
+\item Missing: \textup{(O3)} and \textup{(O4)}.
+\end{itemize}
+\item \emph{Isolation of the vacuum in the continuum theory on $\R^4$.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Proved: \hlink{w:hyp:P1}{(P1$'$)} $\Rightarrow$ $\Spec(H)\subset\{0\}\cup[b/2\ell,\infty)$ for every limit (Theorem~\ref{thm:final}(ii)(a)). A minimum viable model with the single clustering axiom \textup{(MVM-G)} gives the gap in every limit without \textup{\hlink{w:hyp:P1}{(P1$'$)}} or \textup{\hlink{w:hyp:P2}{(P2)}}, and the obstacle on the polymer route is located in \hyperref[mg:sec:obstacle]{``The obstacle on the polymer route, located''} (Theorem~\ref{mg:thm:mvmg}).
+\item Conditional routes that use neither \hlink{w:hyp:P1}{(P1$'$)} nor an area law: the hybrid conditional-covariance route (Theorem~\ref{w:thm:hybrid}, Remark~\ref{w:rem:hybridroute}) and the mixed-activity route (Proposition~\ref{w:prop:MAgap}); see \S\ref{rt:sec}. Their inputs are open along the trajectory.
+\item Along the trajectory: not proved.
+\item Missing: \textup{(O3)}, and \textup{(O6)} for nontriviality.
+\item The scaling relation $m_A^2\sim\rho_2$: under \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)}, $m_A\ge b/2\ell$ and $\rho_2\ge b/\ell^2$ hold with the same $b$, which gives lower bounds only. The two-sided relation is proved conditionally on \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)} (Proposition~\ref{prop:conditional-o7}). This is obligation \textup{(O7)}.
+\end{itemize}
+\item \emph{Area law; $\sigma\sim\rho_2(1-\cos2\pi/N)$; $m_A\sim\sqrt\sigma$.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Proved: \hlink{w:hyp:P1}{(P1$'$)}$+$\hlink{w:hyp:P2}{(P2)} $\Rightarrow$ $\sigma\ge b/\ell^2$ (Theorem~\ref{thm:final}(i)(c)), and ${\rhoT}>0\Rightarrow\sigma\ge{\rhoT}$ (Theorem~\ref{thm:main}(ii)). A minimum viable model with the single axiom \textup{(MVM)}, uniform forgetting of the boundary twist, gives confinement with no use of \textup{\hlink{w:hyp:P1}{(P1$'$)}} or \textup{\hlink{w:hyp:P2}{(P2)}} (Theorem~\ref{vx:thm:mvm}).
+\item On the free-boundary route, the anchored bound (TD-SD) to which \hlink{w:hyp:P1}{(P1$'$)} is reduced already implies the area law for each charged loop (Theorem~\ref{rt:thm:circ}). So (TD-SD) is itself a confinement input, not a step towards it.
+\item The factor $(1-\cos2\pi/N)$ has an exact counterpart: it is the weight of the unit-flux sectors in $1-z_T$ (Lemma~\ref{lem:twistfe}(a) and the discussion after Corollary~\ref{w:cor:rho2}). The relations $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$ are proved conditionally on \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)} (Proposition~\ref{prop:conditional-o7}). They replace the concentration heuristic around Lemma~\ref{lem:gap}. This is \textup{(O7)}.
+\item Missing: \textup{(O3)}, \textup{(O4)} and \textup{(O7)}.
+\end{itemize}
+\item \emph{Existence of the continuum measure via uniform functional inequalities.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Proved: subsequential reflection-positive limits of flowed-loop functionals, with dyadic and cubic symmetry, classified into three classes (Proposition~\ref{w:prop:limits}, Corollary~\ref{w:cor:classify}); compatible block states (Theorem~\ref{w:thm:blockstate}); the fibre log-Sobolev constant $2/N$ (Theorem~\ref{thm:lsi}).
+\item Conditional: reconstruction on $\R^4$ (Theorem~\ref{w:thm:OSR4}), given (T), (E4), (Clus) and (NT).
+\item Not established: a measure on distributional fields (Theorem~\ref{thm:main}(iii)).
+\item Missing: \textup{(O5)} and \textup{(O6)}.
+\end{itemize}
+\item \emph{Method: renormalization-group control through a finite nonperturbative crossover; transport of the twist free energy by compactness; log-Sobolev and transport inequalities on $\mathbb{CP}^{N-1}$; susceptibility route; volume cancellation via the height of the twist ideal.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Proved: the invariant and the compactness step (Theorem~\ref{thm:exact}); the $\mathbb{CP}^{N-1}$ inequality (Theorem~\ref{thm:lsi}); the transport bound (Proposition~\ref{prop:Yvar}); the equivalence of the susceptibility bound with isolation (Lemma~\ref{lem:suscgap}); the volume cancellation (Proposition~\ref{prop:heighttower}).
+\item Ultraviolet control: proved at strong coupling (Theorem~\ref{thm:collapse}(b)) and, at the fine scale, in the pieces of \S\ref{w:sec:consequences}.
+\item Missing: \textup{(O1)} for ultraviolet control along the trajectory, and \textup{(O2)} for the crossover.
+\end{itemize}
+\end{enumerate}
+
+\paragraph{A$'$. Two programmes.} The rows A2 and A3 can be pursued separately. The gap (A2) has conditional routes through block-level mixing or mixed-source activities that avoid \hlink{w:hyp:P1}{(P1$'$)} and the area law (\S\ref{rt:sec}). The area law (A3) on the free-boundary route needs (TD-SD), which contains it (Theorem~\ref{rt:thm:circ}). The route to the gap through \hlink{w:hyp:P1}{(P1$'$)}, obtained on the free-boundary route, therefore passes through confinement; nothing here shows that the gap requires it. Both programmes remain open along the trajectory.
+
+\paragraph{B. The final obligations.}
+\begin{enumerate}[label=\textup{(O\arabic*)},leftmargin=2.6em,itemsep=3pt]
+\item \emph{Ultraviolet recursion.} A convergent small-field multiscale expansion for $k<k_*$, along the trajectory, with running effective coupling $\beta_k$. Its proved components are:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item one-block, two-block and layer expansions (Theorems~\ref{w:thm:laplace}, \ref{w:thm:twoblock}, \ref{w:thm:polymerUV});
+\item the linearized block Poincaré inequality and the gauge-orbit Poincaré inequality (Theorems~\ref{w:thm:BP}, \ref{w:thm:gaugeorbit});
+\item the Maxwell structure of the coarse recursion (Theorem~\ref{w:thm:recursion}).
+\end{itemize}
+Also proved: global nonlinear coercivity on the gauge quotient (Theorem~\ref{w:thm:NLBP}); (LF) and (BB$_{\mathrm{UV}}$) at the bare step, in product form (Corollary~\ref{w:cor:LFbare}); and a nonperturbative lower bound on the first effective action (Corollary~\ref{w:cor:effbound}). The Gaussian-bad event at the bare step is split into a configuration part with a product bound and a minimizer part, which is empty for the small-field branch in the frozen-environment model (Corollary~\ref{w:cor:GB1}, Proposition~\ref{w:prop:minloc}, Theorem~\ref{w:thm:sfbranch}); uniform identification of the global minimizer reduces to (LOC-COMP) (Remark~\ref{w:rem:LOCCOMP}). Open components: (LF) and (BB$_{\mathrm{UV}}$) at steps $k\ge1$, where the chessboard step needs reflection positivity of the effective measures; the one-loop running with remainder (Remark~\ref{w:rem:recplan}(i)); and an order-one certified covariance rate (Remark~\ref{w:rem:NLscope}(iii)).
+\item \emph{Crossover bridge} (BB$_\ell$)/\textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}. Carry the effective action from the end of the ultraviolet regime into the strong-coupling class of \textup{(O3)}. By Corollary~\ref{w:cor:abelian}, this step must use non-abelian information. Theorem~\ref{w:thm:crossred} reduces it to (X1)--(X3). The gap then needs only Dobrushin mixing at the exit, not \textup{\hlink{w:hyp:P1}{(P1$'$)}}. The minimal nonperturbative input is one finite, $a$-independent mixing criterion (Remark~\ref{w:rem:crossstatus}(iv)). The reflection-positivity route (Theorem~\ref{w:thm:RPmix3}) reduces it to (FE$_\ell$), (LI$^{\mathrm g}_\ell$) and (CB$_\ell$). The gauge quotient is resolved. (CB$_\ell$) cannot come from chessboard bounds (Proposition~\ref{w:prop:CBobstruct}), and (FE$_\ell$) is open (Remark~\ref{w:rem:FEstatus}). Theorem~\ref{w:thm:FEosc} reduces (FE$_\ell$) to an oscillation bound on the effective action at scale $\ell$. The local form of that bound would give (X2) directly. One weighted local norm of the effective interaction controls all four of (FE), (X2), (LI) and (CB) (Proposition~\ref{w:prop:HTnorm}). No input-uniform recursion can lower it (Theorem~\ref{w:thm:nocontract}). The missing inequality is a lower bound on disordered fibre partition functions (Remark~\ref{w:rem:FED}). Proved at this step: the conditional cancellation of plaquette-character clusters of size at most two, the exact first coarse dependence at size three (a $1\times3$ strip around a coarse plaquette), and a one-step contraction by the power three at strong coupling with explicit constants (Theorems~\ref{w:thm:cumcancel}, \ref{w:thm:sc}). Not proved: any extension to order-one coupling, or to the second step, where the class of interactions is not closed (Proposition~\ref{w:prop:alignedloop}, Remark~\ref{w:rem:crossbridge}).
+\item \emph{Strong-coupling exit criterion.} An effective action in the class $\mathscr A$ with small Haar norm satisfies \hlink{w:hyp:P1}{(P1$'$)} at its scale. This is an extension of Theorems~\ref{w:thm:TY} and~\ref{w:thm:Ustrong} and of Proposition~\ref{w:prop:haarexists} from the Wilson action to $\mathscr A$.
+\item \emph{Central covariance.} \hlink{w:hyp:P2}{(P2)} at the physical scale. For the free-boundary activities $\Phi_{\mathrm{fr}}$ it holds unconditionally (Theorem~\ref{w:thm:freeMob}(iv)), so this obligation concerns only other representations, such as the exit expansion. (Not to be confused with the Euclidean-invariance input (E4) of Theorem~\ref{w:thm:OSR4}.) By Theorem~\ref{w:thm:invtoP2} it follows from \textup{(O3)} when the exit expansion is Haar-local. It is an independent obligation only if the bridge ends in a clustering class without a Haar-local representation. Expansions over an anchored product reference (Lemma~\ref{lem:anchored}) give the neutral-sector input but are not manifestly centrally covariant (Remark~\ref{rem:anchoredscope}(iii)).
+\item \emph{Continuum axioms.} Full $O(4)$ invariance, regularity, and a measure on distributional fields. Reflection positivity, gauge invariance and tightness of flowed observables pass to limits (Proposition~\ref{w:prop:limits}). Euclidean invariance and clustering do not, and need independent estimates. Each symmetry input is reduced to one estimate (\S\ref{w:sec:symred}). Continuous translations of the block algebra follow from a translation modulus for coarse Wilson loops, needed only as $a\to0$ at each fixed dyadic shift (Lemma~\ref{w:lem:transmod}). Full $O(4)$ invariance of the action-density limits is equivalent to vanishing anisotropy at the single angle $\cos\theta=\frac35$ (Corollary~\ref{w:cor:onerot}). Uniform time regularity is a uniform energy bound, which a one-step Dirichlet bound supplies only with control above the cutoff (Lemma~\ref{w:lem:energydomain}). Flow removal requires rates (Lemma~\ref{w:lem:flowinterp}).
+\item \emph{Nontriviality.} The limit is not $\C\Omega$. This needs a lower bound on a connected correlation at the physical scale. A gap bound does not supply it (Theorem~\ref{thm:final}(ii)(a)). A uniform quantitative form is \hlink{hyp:NT}{(NT$_\ell$)}, which also gives the upper half of \textup{(O7)} for the mass (Proposition~\ref{prop:conditional-o7}(i)).
+\item \emph{Scaling relations.} $m_A^2\sim\rho_2$, $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$ as two-sided statements. Under \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}}, $m_A\ge b/2\ell$, $\sigma\ge b/\ell^2$ and ${\rhoT}\ge b/\ell^2$ hold with the same $b$ (Theorem~\ref{thm:final}(i)(b)--(d)). The matching upper bounds are non-decay statements, which no polymer bound supplies. Proposition~\ref{prop:conditional-o7} proves all three relations, uniformly in $a$ and with explicit ratios depending only on $(b,C_{\mathrm{nt}},C_{\mathrm{wl}})$ and $N$, from two further inputs (\S\ref{sec:O7}):
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \hlink{hyp:NT}{(NT$_\ell$)}, a state of energy at most $C_{\mathrm{nt}}/\ell$;
+\item \hlink{hyp:WL}{(WL$_\ell$)}, a static potential growing at most at rate $C_{\mathrm{wl}}/\ell^2$.
+\end{itemize}
+Both are open along the trajectory. \hlink{hyp:NT}{(NT$_\ell$)} is a quantitative form of \textup{(O6)}. The factor $1-\cos2\pi/N$ is the Fourier weight of the unit-flux sectors in $1-z_T$ (Lemma~\ref{lem:twistfe}(a)), a prefactor rather than a rate. A route through the curvature of a twist free energy per unit sheet area is excluded: under \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} that free energy vanishes (Proposition~\ref{prop:twistconvex-nogo}).
+\end{enumerate}
+
+\paragraph{C. Priority.} The order is \textup{(O1)} one-loop running $\to$ \textup{(O3)} $\to$ \textup{(O1)} nonlinear pieces $\to$ \textup{(O2)} $\to$ \textup{(O4)}, \textup{(O5)}, \textup{(O6)} $\to$ \textup{(O7)}. The reason is Corollary~\ref{w:cor:abelian}. Everything proved so far at the fine scale holds verbatim for $U(1)$, whose four-dimensional weak-coupling phase is gapless. The first estimate that can separate $SU(N)$ from $U(1)$ is therefore the sign of the one-loop coefficient of the block recursion. Next comes the exit criterion that turns small $\beta_k$ into \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)}. The crossover bridge \textup{(O2)} is the one step for which no method is presently known.
+
+\paragraph{D. Recorded but not proved.} Submitted statements that are recorded in this work but not claimed as proved are listed, with their status and what is missing, in the register of \S\ref{sec:register}. None of them is used in a proof. For the charged sector, the weakest sufficient estimate identified so far is the linear-response norm \textup{(TD$^1_\kappa$)} of Proposition~\ref{w:prop:TD1}, and that estimate already contains the free-boundary plate area law (Remark~\ref{w:rem:TD1}(ii)).

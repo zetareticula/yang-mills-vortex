@@ -1,0 +1,272 @@
+\subsection{The renormalized continuum input and its consequences}\label{sec:established}
+\paragraph{The ultraviolet input.} The continuum limit of the Wilson lattice theory has been constructed in \cite{OAI26}, in a formal proof checked by the Lean kernel and validated independently in \cite{YMG26}. For every compact gauge group with simple Lie algebra $\mathfrak g$ the following are proved there; we label them for use below.
+\begin{description}[itemsep=2pt,leftmargin=1.6em]
+\item[\textup{(C1)}]\phantomsection\label{cont:C1} \emph{Ultraviolet limit at fixed volume} \cite[Thm.~4.1]{YMG26}. Along a sequence $a_n\downarrow0$ with $\beta_n/\log(a_n^{-1})\to11C_{\mathfrak g}/(24\pi^2)$ ($\beta=1/g_0^2$), i.e.\ $g_0(a_n)^{-2}/\log(1/a_n)\to2b_0$, the correlations of renormalized gauge-invariant local lattice observables converge at non-coinciding points to kernels smooth away from coincidences.
+\item[\textup{(C2)}]\phantomsection\label{cont:C2} \emph{Mechanism.} A renormalization map in the manner of Ba{\l}aban \cite{Bal87,Bal88b}, with a gauge fixing invariant under the lattice symmetries, carries every cutoff to one reference lattice at a fixed reference coupling, with bounds on the irrelevant terms propagated along the trajectory.
+\item[\textup{(C3)}]\phantomsection\label{cont:C3} \emph{Infinite volume} \cite[Thm.~5.1]{YMG26}. A subsequential limit of the fixed-volume theories exists, by reflection positivity, chessboard estimates and the transfer operator.
+\item[\textup{(C4)}]\phantomsection\label{cont:C4} \emph{Phases and reconstruction} \cite[Thm.~6.1]{YMG26}. The limit decomposes into component theories $\int S^{(\omega)}d\pi(\omega)$, each satisfying the Osterwalder--Schrader axioms including clustering, with positive energy, a unique vacuum, Poincar\'e covariance and local commutativity; Euclidean invariance follows from a conserved stress tensor $T_{\mu\nu}$ and its Ward identity.
+\item[\textup{(C5)}]\phantomsection\label{cont:C5} \emph{Short distances} \cite[Thms.~7.1, 7.2]{YMG26}. For $\Theta=T_{\mu\mu}-\langle T_{\mu\mu}\rangle$, $r^8\log^2(1/r)\,S_{\Theta\Theta}(r)\to3\dim\mathfrak g/\pi^4$, and $g_W(r)^2\log(1/r)\to1/(2b_0)$, $b_0=11C_{\mathfrak g}/(48\pi^2)$.
+\end{description}
+Not addressed in \cite[\S8]{YMG26}: uniqueness of the infinite-volume limit, a probability measure for the continuum theory, a uniform lower bound on the spectrum above the vacuum, closed-product observables and their area law, and single-particle states. These are the subjects of Propositions~\ref{prop:contgap}--\ref{prop:tight} and of Sections~2--11.
+
+\textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} give the existence statement of Theorem~\ref{thm:main}(iii) for local fields at non-coinciding points, subsequentially, for each component. Parts (i), (ii), (iv) of Theorem~\ref{thm:main} rest on the arguments of this paper.
+
+\begin{definition}[Hypothesis (OL), order of limits]\label{def:OL}
+Along $(a_n,\beta_n)$ of \textup{\hlink{cont:C1}{(C1)}}, the limit of the correlations of \textup{\hlink{cont:C1}{(C1)}} taken first in the time extent, then in the spatial torus at fixed $a_n$, and then $n\to\infty$, exists and equals the Schwinger functions of a subsequential limit of \textup{\hlink{cont:C3}{(C3)}}.
+\end{definition}
+
+\begin{lemma}[Contraction over a fixed physical time]\label{lem:slab}
+Let $\mathsf T_a\ge0$ be the self-adjoint transfer matrix at spacing $a$ given by reflection positivity, with vacuum $\Omega_a$, and let $\mathsf P_{a,T}=\mathsf T_a^{\,T/a}$ for $T\in a\mathbb N$. For $q\in(0,1)$ the following are equivalent:
+\textup{(i)} $\|\mathsf P_{a,T}|_{\Omega_a^\perp}\|\le q$;
+\textup{(ii)} $\Spec(H_a)\subset\{0\}\cup[-\log q/T,\infty)$, where $H_a=-a^{-1}\log\mathsf T_a$.
+In particular, a bound $q_T<1$ in \textup{(i)}, uniform in $a$, gives the uniform spectral isolation of Proposition~\ref{prop:contgap} with $m_A=-\log q_T/T$. A contraction $q<1$ per lattice step gives only $m_A\ge-\log q/a$, a statement about $H_a$ in lattice units, and a per-step contraction $q(a)$ gives a uniform bound only if $-\log q(a)\gtrsim a$.
+\end{lemma}
+\begin{proof}
+$\mathsf T_a\ge0$ is self-adjoint, so the spectral theorem gives $\|\mathsf T_a^n|_{\Omega_a^\perp}\|=\|\mathsf T_a|_{\Omega_a^\perp}\|^n$, and $\|\mathsf T_a|_{\Omega_a^\perp}\|=e^{-a\,\inf(\Spec H_a\setminus\{0\})}$. With $n=T/a$, (i) reads $e^{-T\inf(\Spec H_a\setminus\{0\})}\le q$, which is (ii).
+\end{proof}
+\begin{proposition}[Transfer of isolation]\label{prop:contgap}
+Suppose $\Spec(H_{a_n})\subset\{0\}\cup[m_A,\infty)$ on every spatial torus with sides in $\ell\mathbb N$, $m_A>0$ independent of $n$ (e.g.\ by Theorem~\ref{thm:uvclose}), and that \textup{\hlink{def:OL}{(OL)}} holds. Let $(\mathcal H,\Omega,H)$ be the Osterwalder--Schrader reconstruction of a subsequential limit of \textup{\hlink{cont:C3}{(C3)}}, with $H\ge0$ self-adjoint and $H\Omega=0$. Then, with $E_H$ the spectral measure of $H$:
+\textup{(a)} $\Spec(H)\subset\{0\}\cup[m_A,\infty)$, so $(0,m_A)\subset\rho(H)$; equivalently $E_H((0,m_A))=0$ and $\mathbf 1=E_H(\{0\})+E_H([m_A,\infty))$; \textup{(b)} $\ker H=\C\Omega$, so $E_H(\{0\})=|\Omega\rangle\langle\Omega|$ and $E_H([m_A,\infty))=\mathbf 1-|\Omega\rangle\langle\Omega|$, and the mixture of \textup{\hlink{cont:C4}{(C4)}} has one component; \textup{(c)} using in addition \textup{\hlink{cont:C4}{(C4)}} and \textup{\hlink{cont:C5}{(C5)}}, there are test functions $g$ supported in $\{x_0>0\}$ with $\Theta(g)\Omega\ne0$ and $\langle\Omega,\Theta(g)\Omega\rangle=0$, and for each such $g$ the spectral measure $\mu_\psi=\langle\psi,E_H(\cdot)\psi\rangle$ of $\psi=\Theta(g)\Omega$ satisfies $\mu_\psi((-\infty,m_A))=0$. More generally, for every $\psi\in\mathcal H$ the vector $P_\perp\psi$, with $P_\perp=\mathbf 1-|\Omega\rangle\langle\Omega|=E_H([m_A,\infty))$, has spectral measure supported in $[m_A,\infty)$.
+\end{proposition}
+\begin{proof}
+Let $P$ be a polynomial in smeared fields supported in $\{x_0\ge\delta\}$ and $\psi_P$ its vector in the transfer-matrix space at spacing $a_n$, time extent infinite. With $\psi^\perp=\psi_P-\langle\Omega_0,\psi_P\rangle\Omega_0$ and $\|T|_{\Omega_0^\perp}\|\le e^{-m_Aa_n}$,
+\begin{equation}\label{eq:RPdecay}
+\langle\Theta P\cdot\tau_tP\rangle_n-|\langle P\rangle_n|^2=\langle\psi^\perp,T^{t/a_n}\psi^\perp\rangle\le e^{-m_At}\big(\langle\Theta P\cdot P\rangle_n-|\langle P\rangle_n|^2\big),\qquad t\in a_n\mathbb N .
+\end{equation}
+Only the reflection-positive norm enters, so \eqref{eq:RPdecay} is uniform in the torus, passes to the spatial limit, and by \textup{\hlink{def:OL}{(OL)}} to $n\to\infty$ for dyadic $t$; by continuity of $t\mapsto e^{-tH}$, for all $t\ge0$:
+$\langle\psi,e^{-tH}\psi\rangle-|\langle\Omega,\psi\rangle|^2\le e^{-m_At}(\|\psi\|^2-|\langle\Omega,\psi\rangle|^2)$ on a dense set. Lemma~\ref{lem:gap} applied to $e^{-sH}$ gives (a). No convergence of $H_{a_n}$ to $H$, in norm or resolvent sense, is used. The bound is carried by the Schwinger functions and recovered for the reconstructed $H$ from the spectral measures of a dense set. For (b), the spectral measure satisfies $\mu_\psi(\{0\})=\lim_t\langle\psi,e^{-tH}\psi\rangle=|\langle\Omega,\psi\rangle|^2$, so $\mathbf 1_{\{0\}}(H)=|\Omega\rangle\langle\Omega|$; truncated correlations vanish as $t\to\infty$, a clustering state is extremal among invariant states, and $\pi$ is a point mass. For (c), $S_{\Theta\Theta}(r)\ne0$ for small $r$ by \textup{\hlink{cont:C5}{(C5)}}; Euclidean invariance \textup{\hlink{cont:C4}{(C4)}} and a partition of unity give $f,g$ separated by $x_0=0$ with $S_2(f,g)\ne0$, so $\Theta(g)\Omega\ne0$, it is orthogonal to $\Omega$, and (a) applies.
+\end{proof}
+
+\begin{remark}[Audit of the continuum statements]\label{rem:OLaudit}
+\textup{(i)} \emph{Two orders of limits.} \textup{\hlink{cont:C1}{(C1)}} and \textup{\hlink{cont:C3}{(C3)}} take $a_n\to0$ at fixed volume and then $L\to\infty$. Proposition~\ref{prop:contgap} derives its bound at fixed $a_n$, in infinite time extent and infinite spatial volume, and only then lets $n\to\infty$. \textup{\hlink{def:OL}{(OL)}} is the statement that the second order produces the Schwinger functions of the first. It is not implied by \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}}, and without it Proposition~\ref{prop:contgap} gives isolation for a theory that need not coincide with the one of \textup{\hlink{cont:C3}{(C3)}}. This is why Theorem~\ref{thm:main}(i) lists \textup{\hlink{def:OL}{(OL)}} among its hypotheses.
+
+\textup{(ii)} \emph{Subsequences.} Both orders are subsequential. Proposition~\ref{prop:uniqueA} gives $|\mathcal G_a|=1$ at each spacing under its hypotheses; uniqueness in the continuum (Definition~\ref{def:unique}) is not established, so ``the limit'' in Theorem~\ref{thm:main} means a subsequential limit.
+
+\textup{(iii)} \emph{Schwinger functions versus a measure.} \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} give Schwinger functions at non-coinciding points, for each component of \textup{\hlink{cont:C4}{(C4)}}. A probability measure in the sense of Definition~\ref{def:contmeasure} is established here only on the finite space of flux sectors (Theorem~\ref{thm:fluxmeasure}). Proposition~\ref{prop:tight} would give a measure on distributional fields from \eqref{eq:L1diag}, but \eqref{eq:L1diag} fails for the trace anomaly $\Theta$ itself. By \textup{\hlink{cont:C5}{(C5)}}, $S_{\Theta\Theta}(r)\sim r^{-8}\log^{-2}(1/r)$, a positive kernel that is not locally integrable in four dimensions, so $\langle\Theta(f)^2\rangle=\infty$ for $f\ge0$, $f\ne0$; equivalently, the Källén--Lehmann density of Remark~\ref{rem:spectral} grows like $\mu^4$. A measure on distributional fields therefore needs a less singular field, for instance a smoothed or gradient-flowed composite, or bounded holonomy variables on regular loops; none of these is constructed here.
+\end{remark}
+
+\begin{proposition}[\textup{\hlink{def:OL}{(OL)}} from uniform boundary influence]\label{prop:OLfromBI}
+Let $F$ be a product of the local observables of \textup{\hlink{cont:C1}{(C1)}} with physical support $K$, and let $(a_n)$ be the sequence of \textup{\hlink{cont:C1}{(C1)}}. Write $\mu^{(n)}_{B,\eta}$ for the Wilson measure at spacing $a_n$ on a box $B\supset K$ with boundary configuration $\eta$. Suppose
+\[
+\textup{(BI)}\qquad\sup_n\ \sup_{\eta,\eta'}\big|\mu^{(n)}_{B,\eta}(F)-\mu^{(n)}_{B,\eta'}(F)\big|\le C_Fe^{-\mu R},\qquad R=\dist(K,\partial B),
+\]
+with $C_F,\mu>0$ independent of $n$ and $B$. Then for every $n$ the limit $S_{a_n,\infty}(F)$ of $S_{a_n,T,L}(F)$ as $T,L\to\infty$ exists, in either order, and $|S_{a_n,T,L}(F)-S_{a_n,\infty}(F)|\le C_Fe^{-\mu(\min(T,L)/2-\operatorname{diam}K)}$ uniformly in $n$. Consequently $\lim_nS_{a_n,\infty}(F)$ and $\lim_{L\to\infty}\lim_nS_{a_n,L}(F)$ both exist and are equal. If this holds for every $F$ entering Proposition~\ref{prop:contgap}, then \textup{\hlink{def:OL}{(OL)}} holds.
+\end{proposition}
+\begin{proof}
+Let $B$ be the box of physical radius $\frac12\min(T,L)$ about $K$. The periodic Wilson measure on the torus $T\times L^3$, conditioned on the links outside $B$, is $\mu^{(n)}_{B,\eta}$ with $\eta$ the outside configuration, since no plaquette meeting $B$ wraps the torus. The same holds for any infinite-volume Gibbs measure. So any two of these quantities are averages of $\mu^{(n)}_{B,\eta}(F)$ over $\eta$, and differ by at most $C_Fe^{-\mu(\min(T,L)/2-\operatorname{diam}K)}$ by \textup{(BI)}. This gives the Cauchy property, the limit and the rate, all uniform in $n$. Set $s_n(L)=S_{a_n,L}(F)$ and $s(L)=\lim_ns_n(L)$, which exists by \textup{\hlink{cont:C1}{(C1)}}. Then $|s(L)-s(L')|\le\limsup_n|s_n(L)-s_n(L')|\le2\varepsilon(L_0)$ for $L,L'\ge L_0$, so $s(L)\to s(\infty)$; and $|s_n(\infty)-s(\infty)|\le|s_n(\infty)-s_n(L)|+|s_n(L)-s(L)|+|s(L)-s(\infty)|$, which is small for $L$ and then $n$ large. This is the Moore--Osgood interchange of limits.
+\end{proof}
+\begin{remark}[Where \textup{(BI)} stands]\label{rem:BI}
+\textup{(i)} \textup{(BI)} is a boundary-influence (strong-mixing) bound. The clustering \textup{(Clus)} of Theorem~\ref{w:thm:PIgap} is a covariance bound (weak mixing). In dimension $d\ge3$ the second does not imply the first in general, so \textup{\hlink{def:OL}{(OL)}} is not a consequence of \textup{(Clus)} alone.
+
+\textup{(ii)} For bounded gauge-invariant block observables, the argument of Proposition~\ref{prop:uniqueA} gives \textup{(BI)} once made quantitative. Under $\alpha_m(\Phi^{\mathrm{ref}}_a)<1$, Dobrushin's comparison theorem bounds the boundary influence on the block marginal by $(1-\alpha_m)^{-1}\sum_{x\in K,\,y}e^{-m\,d(x,y)}b_y$, where $b_y$ is the single-site discrepancy of the two block specifications at $y$. The uniform form of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(iii) carries the bound to $F$ at a cost $C_{\mathrm q}|A|\|F\|e^{-\kappa_{\mathrm q}R}$. This needs $b_y\le Ce^{-\kappa\,d(y,\partial B)}$, i.e.\ that the block interaction in $B$ depends on the boundary configuration only through terms that decay exponentially away from $\partial B$. The proof of Proposition~\ref{prop:uniqueA} uses this when it takes the block marginals of all elements of $\mathcal G_a$ to be Gibbs for one interaction. So it should be read as part of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(i) in its uniform form.
+
+\textup{(iii)} The observables of \textup{\hlink{cont:C1}{(C1)}} are renormalized local fields, whose sup norms diverge as $a\to0$. For them \textup{(ii)} does not give \textup{(BI)} with constants uniform in $n$, and \textup{(BI)} remains an input. Proposition~\ref{prop:BIren} below reduces it to the renormalized quasi-locality \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}}. On route \textup{(P)}, \textup{\hlink{def:OL}{(OL)}} therefore reduces to \textup{(BI)} for the observables of Proposition~\ref{prop:contgap}. It is supplied by the route's own hypotheses for bounded block observables, and it is open for the renormalized fields of \textup{\hlink{cont:C1}{(C1)}}.
+\end{remark}
+
+\paragraph{Boundary influence for renormalized fields.} Remark~\ref{rem:BI}(iii) locates the obstruction in the sup norm. A renormalized field $O_a=Z(a)(\sigma-c(a))$ has $\|O_a\|_\infty\to\infty$, so any bound of the form $C\|F\|_\infty e^{-\mu R}$ fails uniformly in $a$. Boundary influence is, however, controlled by the \emph{oscillation of the conditional mean} of $F$ given the block variables, not by the size of $F$. Write $V=(V_x)$ for the block variables at $\ell=a_{\mathrm{ref}}$ in a box $B$, $\nu^{B,\eta}$ for their law under $\mu_{B,\eta}$, $f_F^{B,\eta}(V)=\E_{B,\eta}[F\mid V]$, and $\delta_x(f)=\sup\{|f(V)-f(V')|:V=V'\text{ off }x\}$. Distances are in block units.
+
+\begin{hypothesis}[\textup{(QL$_{\mathrm R}$)} and \textup{(BL)}]\label{hyp:QLR}
+Let $\mathcal F$ be a class of observables with physical supports $K_F$. There are $\kappa_{\mathrm q},\kappa_{\mathrm b}>0$, $C_{\mathrm b}$ and constants $C_F$ such that for all $a\le a_0$, all boxes $B\supset K_F$ and all fine boundary conditions $\eta,\eta'$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0pt]
+\item \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}}: $\delta_x(f_F^{B,\eta})\le C_Fe^{-\kappa_{\mathrm q}d(x,K_F)}$ for every block $x$, and $\sup_V|f_F^{B,\eta}(V)-f_F^{B,\eta'}(V)|\le C_Fe^{-\kappa_{\mathrm q}d(K_F,\partial B)}$;
+\item \textup{(BL)}: $\nu^{B,\eta}$ is Gibbs for an interaction $\Phi^{B,\eta}$ with $\alpha_m(\Phi^{B,\eta})\le1-\delta$, and the single-block specifications satisfy $b_y:=\sup_\omega\|\gamma^{\eta}_y(\cdot\mid\omega)-\gamma^{\eta'}_y(\cdot\mid\omega)\|_{\mathrm{TV}}\le C_{\mathrm b}e^{-\kappa_{\mathrm b}d(y,\partial B)}$.
+\end{enumerate}
+\end{hypothesis}
+For bounded block observables, (i) is the uniform form of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(iii) with $C_F\propto\|F\|_\infty$. (ii) is the boundary-locality clause of Remark~\ref{rem:BI}(ii), with the Dobrushin bound of Theorem~\ref{thm:uvclose}. The content of \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} for renormalized fields is that $C_F$ is bounded in the renormalized normalization: the conditional mean of $O_a$ given the block field has bounded oscillation even though $O_a$ itself does not.
+
+\begin{proposition}[\textup{(BI)} from \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} and \textup{(BL)}]\label{prop:BIren}
+Under Hypothesis~\ref{hyp:QLR}, for every $F\in\mathcal F$, $a\le a_0$, box $B$ and boundary conditions $\eta,\eta'$,
+\[
+\big|\mu_{B,\eta}(F)-\mu_{B,\eta'}(F)\big|\le C_F\Big(1+\frac{C_{\mathrm b}\,|K_F|_\ell\,S_{\kappa_{\mathrm q}}S_m}{\delta}\Big)e^{-\mu_0R/2},\qquad\mu_0=\min(\kappa_{\mathrm q},m,\kappa_{\mathrm b}),
+\]
+with $R=d(K_F,\partial B)$, $|K_F|_\ell$ the number of blocks meeting $K_F$, and $S_\kappa=\sup_x\sum_ye^{-\kappa d(x,y)/2}$. Hence \textup{(BI)} holds for $\mathcal F$ at physical rate $\mu_0/(2\ell)$, and by Proposition~\ref{prop:OLfromBI}, \textup{\hlink{def:OL}{(OL)}} holds for the correlations of $\mathcal F$.
+\end{proposition}
+\begin{proof}
+Write $\mu_{B,\eta}(F)=\int f^{B,\eta}_F\,d\nu^{B,\eta}$ and split
+\[
+\mu_{B,\eta}(F)-\mu_{B,\eta'}(F)=\int f^{B,\eta}_F\,d(\nu^{B,\eta}-\nu^{B,\eta'})+\int(f^{B,\eta}_F-f^{B,\eta'}_F)\,d\nu^{B,\eta'} .
+\]
+The second term is at most $C_Fe^{-\kappa_{\mathrm q}R}$ by (i). For the first, the Dobrushin matrix of $\gamma^\eta$ satisfies $C_{xy}\le\frac12\sum_{X\ni x,y}\delta(\Phi^{B,\eta}_X)$, so $\sup_x\sum_yC_{xy}e^{md(x,y)}\le\alpha_m(\Phi^{B,\eta})\le1-\delta$ \cite[Ch.~8]{Geo11}. The weight $e^{md}$ is submultiplicative, so $D=\sum_kC^k$ satisfies $D_{xy}\le\delta^{-1}e^{-md(x,y)}$. Dobrushin's comparison theorem \cite{Dob68}, \cite[Ch.~8]{Geo11} gives
+\[
+\Big|\int f\,d(\nu^{B,\eta}-\nu^{B,\eta'})\Big|\le\sum_{x,y}\delta_x(f)\,D_{xy}\,b_y\le\frac{C_FC_{\mathrm b}}\delta\sum_{x,y}e^{-\kappa_{\mathrm q}d(x,K_F)-md(x,y)-\kappa_{\mathrm b}d(y,\partial B)} .
+\]
+Since $R\le d(x,K_F)+d(x,y)+d(y,\partial B)$ and each rate is at least $\mu_0$, the exponent is at most $-\frac{\mu_0}2R-\frac{\kappa_{\mathrm q}}2d(x,K_F)-\frac m2d(x,y)$. Summing over $y$, then over $x$, gives the factor $|K_F|_\ell S_{\kappa_{\mathrm q}}S_m$. No polynomial factor in $R$ appears.
+\end{proof}
+
+\begin{remark}[What is reduced, and why the gradient flow does not shortcut it]\label{rem:BIren}
+\textup{(i)} Proposition~\ref{prop:BIren} reduces \textup{(BI)}, and with it \textup{\hlink{def:OL}{(OL)}}, to two statements at the reference scale. (BL) is part of route \textup{(P)}'s inputs. \hlink{hyp:QLR}{(QL$_{\mathrm R}$)} is a renormalized form of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(iii). For a product $F=\prod_iO_i(x_i)$ at non-coinciding points, (i) is needed for the product itself. That conditional mean differs from $\prod_if_{O_i}$ by conditional covariances, which \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(ii) controls in the unrenormalized norm only.
+
+\textup{(ii)} \emph{Gradient flow.} At flow time $t>0$, flowed densities are not bounded uniformly in $a$. The lattice energy density is $a^{-4}$ times a bounded function, and $t^2E$ has sup norm of order $t^2/a^4$; only its moments are finite. The flow is also not quasi-local in the sup norm at scale $\sqrt t$ by the available bounds. The flow equation has an $O(1)$ Lipschitz constant in lattice units, so the Picard bound on the influence of a link at lattice distance $n$ after lattice time $\tau=t/a^2$ is $(c\tau)^n/n!$. That is small only for $na\gg ct/a$, a physical range that diverges as $a\to0$; Gr\"onwall's bound grows like $e^{c\tau}$. Gaussian locality at scale $\sqrt t$ holds for the linearized flow around small fields, i.e.\ with high probability rather than for every configuration. So a flow route to \textup{(BI)} needs probabilistic quasi-locality and uniform moments, which are statements of the same kind as \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} and no weaker. \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} states the needed property directly for the fields of \textup{\hlink{cont:C1}{(C1)}}.
+
+\textup{(iii)} \emph{Heuristic content.} In the small-field picture, $f_{O_a}(V)$ is a renormalized local functional of the smooth background determined by $V$, for instance $\E[\Theta_a\mid V]\approx\frac{\beta(g)}{2g^3}F^2_{\mathrm{bg}}$ plus a constant. Its oscillation in one block variable is then bounded and decays away from the support. This is a heuristic, not a proof. \hlink{hyp:QLR}{(QL$_{\mathrm R}$)} is the precise open statement.
+
+\textup{(iv)} \emph{An exact check in two dimensions.} In $d=2$ with free boundary conditions and axial gauge, the $n=(\ell/a)^2$ plaquettes of a block are i.i.d., and the block holonomy $V$ is their ordered product. $\E[\sigma_p\mid V]$ is then an explicit ratio of character sums, with $\osc_V\E[\sigma_p\mid V]$ taken over all $V$. Along the trajectory $\beta=\lambda n$ ($\lambda$ a fixed physical coupling, $\ell=1$, script \texttt{anc/ql2d.py}):
+\begin{center}\small
+\begin{tabular}{rcccc}
+\toprule
+& \multicolumn{2}{c}{$\lambda=1$} & \multicolumn{2}{c}{$\lambda=1/4$}\\
+$n$ & $U(1)$: $n^2\osc$ & $SU(2)$: $n^2\osc$ & $U(1)$: $n^2\osc$ & $SU(2)$: $n^2\osc$\\\midrule
+$16$ & $4.925$ & $3.771$ & $4.518$ & $0.283$\\
+$64$ & $4.934$ & $3.812$ & $4.615$ & $0.419$\\
+$256$ & $4.935$ & $3.820$ & $4.646$ & $0.461$\\
+$1024$ & $4.935$ & $3.822$ & $4.654$ & $0.472$\\\bottomrule
+\end{tabular}
+\end{center}
+So the oscillation is $C(\lambda)(a/\ell)^4(1+o(1))$ for both groups, including the nonperturbative case $\lambda=1/4$, where windings of the holonomy contribute. For $U(1)$ at $\lambda=1$ the limit is $\pi^2/2$, the Gaussian value $\max_\varphi\varphi^2/(2n^2)\cdot n^2$. The renormalization of $F^2$ is $Z=\lambda n^2$ in these units, so $Z\cdot\osc$ is bounded and \hlink{hyp:QLR}{(QL$_{\mathrm R}$)}(i) holds for the single plaquette. In four dimensions the leading Gaussian order gives the same $(a/\ell)^4$, by dimensional analysis and because the Gaussian conditional covariance does not depend on $V$. Beyond it, two things are not controlled. One is the background dependence of the fluctuation determinant, whose leading logarithms should resum into $g(\ell)$, since $\Theta$ is renormalization-group invariant. The other is lattice-scale defects whose density depends on $V$. The second is where a Pugh--Teper-type exponent condition enters.
+
+\textup{(v)} \emph{Oscillation over the whole coarse space, or moments.} In (iv) the oscillation is the supremum over all $V$, the full compact class space, including the cut locus, where the conditional law is a mixture of two branches. The four-dimensional Gaussian heuristic also gives a bound over the whole space. A block holonomy with $O(1)$ angle is realized by a fine field whose curvature, $O(1)$ per block, is spread over $(\ell/a)^2$ plaquettes per plane. Each fine plaquette then has angle $O((a/\ell)^2)$, and $\sigma_p=O((a/\ell)^4)$, for every $V$. The large-field problem sits at the block scale, not at the fine scale. Proposition~\ref{prop:BIren} needs only an approximant, not the supremum itself. If $\tilde f$ satisfies the oscillation clause of \hlink{hyp:QLR}{(QL$_{\mathrm R}$)}(i), and $\sup_{B,\eta}\int|f^{B,\eta}_F-\tilde f|\,d\nu^{B,\eta}\le\varepsilon$, then the bound of the proposition holds for $\tilde f$, with an additional $2\varepsilon$. So bounded oscillation off a set of small $\nu^{B,\eta}$-measure, together with uniform first moments on that set, suffices. What it cannot be replaced by is a bound on moments of $F$ itself, which by Remark~\ref{rem:BI}(iii) diverge in the sup norm and are not the relevant quantity.
+\end{remark}
+
+\paragraph{Reduction B: boundary influence through the finite window.} Proposition~\ref{prop:BIren} asks for \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} at the block scale, where the coupling is of order one, and for \textup{(BL)} there. Both can be moved. \textup{(BL)} follows from the window data of Reduction~A (Corollary~\ref{cor:finitewindow}) once these are stated in boxes. \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} at $\ell_\diamond$ follows from \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} at the window entry $a_*$, where the coupling is $g_*$, by $K$ fibre steps whose constants do not depend on $a$. Throughout, the window is that of Hypothesis~\ref{hyp:WS}: levels $k=0,\dots,K$ with block side $\ell_k=L^ka_*$, block fields $V^{(k)}$, and $V^{(k+1)}$ a local function of $V^{(k)}$. Distances are physical, in units of $a_*$, between block centres. In a box $B$ with fine boundary condition $\eta$ write $\Phi^{B,\eta}_k$ for the effective interaction of $V^{(k)}$, $\pi^{B,\eta}_{k,W}$ for the conditional law of $V^{(k)}$ given $V^{(k+1)}=W$, and $f^{B,\eta}_k=\E_{B,\eta}[F\mid V^{(k)}]$. Since $V^{(k+1)}$ is a function of $V^{(k)}$, the tower property gives
+\begin{equation}\label{eq:tower}
+f^{B,\eta}_{k+1}(W)=\pi^{B,\eta}_{k,W}\big(f^{B,\eta}_k\big).
+\end{equation}
+
+\begin{hypothesis}[Box window and fibre steps]\label{hyp:boxwindow}
+Fix the window data $(\mathcal S,B_k,\varepsilon_k,\gamma)$ of Hypothesis~\ref{hyp:WS} and \textup{(F)} with margin $\delta$, and let $r_{\mathcal S}$ be the largest diameter of a shape in $\mathcal S$. There are $\kappa,\kappa_{\mathrm b}>0$ and constants $A,C_{\mathrm e},\beta_K$ such that, uniformly in $a\le a_0$, boxes $B$ and boundary conditions $\eta,\eta'$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0pt]
+\item \textup{(P$_0^\partial$), (WS$_k^\partial$)}: the statements \textup{\hlink{uv:P0}{(P$_0$)}} and \textup{\hlink{hyp:WS}{(WS$_k$)}} hold for the box interactions $\Phi^{B,\eta}_k$, and the boundary discrepancy $\Delta=\Phi^{B,\eta}_K-\Phi^{B,\eta'}_K$ satisfies $\sum_{X\ni y}\|\Delta_X\|_\infty\le\beta_Ke^{-\kappa_{\mathrm b}d(y,\partial B)}$ for every block $y$ at level $K$;
+\item \textup{(FM$_k$)}, $0\le k<K$: there are matrices $D^{(k)}_{xy}\ge0$, with $x$ a block at level $k+1$ and $y$ a block at level $k$, satisfying $\sup_x\sum_yD^{(k)}_{xy}e^{\kappa d(x,y)}\le A$, such that for every bounded function $g$ of $V^{(k)}$
+\[
+\delta_x\big(W\mapsto\pi^{B,\eta}_{k,W}(g)\big)\le\sum_yD^{(k)}_{xy}\,\delta_y(g),\qquad\sup_W\big|\pi^{B,\eta}_{k,W}(g)-\pi^{B,\eta'}_{k,W}(g)\big|\le C_{\mathrm e}\sum_y\delta_y(g)\,e^{-\kappa d(y,\partial B)} .
+\]
+\end{enumerate}
+\end{hypothesis}
+
+\noindent The entry statement is \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} of Hypothesis~\ref{hyp:QLR}(i) with the block scale replaced by $a_*$:
+\begin{quote}
+\textup{(Q$_*$)} $\delta_x(f^{B,\eta}_0)\le C_Fe^{-\kappa d(x,K_F)}$ for every block $x$ at level $0$, and $\sup|f^{B,\eta}_0-f^{B,\eta'}_0|\le C_Fe^{-\kappa d(K_F,\partial B)}$, uniformly in $a\le a_0$, $B$, $\eta,\eta'$.
+\end{quote}
+
+\begin{lemma}[Weighted stability]\label{lem:dobstabm}
+For $\Phi=A_c+R$ and $0\le m\le\gamma$, the weighted row sum $\alpha_m(\Phi)=\sup_x\sum_{y\ne x}C_{xy}(\Phi)e^{md(x,y)}$ satisfies
+\[
+\alpha_m(A_c+R)\le e^{mr_{\mathcal S}}\cdot\tfrac12\big(3e^{2\varepsilon}-1\big)\bar\alpha(c)+2\|R\|_{\sharp,m}\,e^{4\varepsilon},\qquad\varepsilon=\|R\|_{\sharp,0}.
+\]
+In particular, under \textup{(F)}, every $\Phi=A_c+R$ with $c\in B_K$ and $\|R\|_{\sharp,\gamma}\le\varepsilon_K$ has $\alpha_m(\Phi)\le1-\delta/2$ for $0<m\le m_\delta:=\min\big(\gamma,\ r_{\mathcal S}^{-1}\log\frac{1-\delta/2}{1-\delta}\big)$.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{lem:dobstab} bounds each entry: $C_{xy}(A_c+R)\le\frac12(3e^{2\varepsilon}-1)C_{xy}(A_c)+2s_ye^{4\varepsilon}$, $s_y=\sum_{X\ni x,y}\|R_X\|_\infty$. Multiply by $e^{md(x,y)}$ and sum over $y$. $C_{xy}(A_c)=0$ for $d(x,y)>r_{\mathcal S}$, and $\sum_yC_{xy}(A_c)\le\bar\alpha(c)$, so the first part is at most $e^{mr_{\mathcal S}}\frac12(3e^{2\varepsilon}-1)\bar\alpha(c)$. For the second, $e^{md(x,y)}\le e^{m\operatorname{diam}X}$ for $X\ni x,y$, so $\sum_ys_ye^{md(x,y)}\le\sum_{X\ni x}|X|\,\|R_X\|_\infty e^{m\operatorname{diam}X}\le\|R\|_{\sharp,m}$. For the last claim use $\|R\|_{\sharp,0}\le\|R\|_{\sharp,m}\le\|R\|_{\sharp,\gamma}\le\varepsilon_K$ and \textup{(F)}: the bound is at most $e^{mr_{\mathcal S}}(1-\delta)\le1-\delta/2$.
+\end{proof}
+
+\begin{theorem}[Reduction B: \textup{\hlink{def:OL}{(OL)}} from the window]\label{thm:reductionB}
+Let $F$ have physical support $K_F$, and assume Hypothesis~\ref{hyp:boxwindow} and \textup{(Q$_*$)}. Then, for all $a\le a_0$, boxes $B$ and $\eta,\eta'$, Hypothesis~\ref{hyp:QLR} holds at the block scale $\ell_\diamond=\ell_K$, with distances in units of $a_*$ and
+\[
+\kappa_{\mathrm q}=\kappa/2,\qquad C'_F=C_FA^K\big(1+KC_{\mathrm e}S_\kappa(K_F)\big),\qquad m=m_\delta,\qquad\delta_{\mathrm{BL}}=\delta/2,\qquad C_{\mathrm b}=\tfrac12\big(e^{2\beta_K}-1\big),
+\]
+where $S_\kappa(K)=\sup_{k\le K}\sum_{y\text{ at level }k}e^{-\kappa d(y,K)/2}$, which is finite and independent of $a$. Consequently, by Proposition~\ref{prop:BIren}, \textup{(BI)} holds for $F$ at a physical rate independent of $a$, and by Proposition~\ref{prop:OLfromBI}, \textup{\hlink{def:OL}{(OL)}} holds for the correlations of every such $F$.
+\end{theorem}
+\begin{proof}
+\emph{\textup{(BL)}.} By (i) and the induction of Corollary~\ref{cor:finitewindow}, run in the box, $\Phi^{B,\eta}_K=A_{c_K}+R_K$ with $c_K\in B_K$ and $\|R_K\|_{\sharp,\gamma}\le\varepsilon_K$, and the block marginal $\nu^{B,\eta}$ is Gibbs for it, since \textup{\hlink{hyp:WS}{(WS$_k$)}} includes Gibbsianness of the image. Lemma~\ref{lem:dobstabm} gives $\alpha_m\le1-\delta/2$ for $m\le m_\delta$. For the boundary clause, $\gamma^\eta_y$ is the tilt of $\gamma^{\eta'}_y$ by $-\Delta_y=-\sum_{X\ni y}\Delta_X$, whose oscillation is at most $2\sum_{X\ni y}\|\Delta_X\|_\infty$. By (a) in the proof of Lemma~\ref{lem:dobstab}, $b_y\le\frac12(e^{2\beta_Ke^{-\kappa_{\mathrm b}d(y,\partial B)}}-1)\le\frac12(e^{2\beta_K}-1)e^{-\kappa_{\mathrm b}d(y,\partial B)}$, using $e^{ts}-1\le s(e^t-1)$ for $s\in[0,1]$.
+
+\emph{\textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}}: oscillation.} Suppose $\delta_y(f_k)\le C_ke^{-\kappa d(y,K_F)}$ at level $k$, for both $\eta$ and $\eta'$. By \eqref{eq:tower} and (FM$_k$), for a block $x$ at level $k+1$, using $d(y,K_F)\ge d(x,K_F)-d(x,y)$,
+\[
+\delta_x(f_{k+1})\le\sum_yD^{(k)}_{xy}C_ke^{-\kappa d(y,K_F)}\le C_ke^{-\kappa d(x,K_F)}\sum_yD^{(k)}_{xy}e^{\kappa d(x,y)}\le AC_ke^{-\kappa d(x,K_F)} .
+\]
+With $C_0=C_F$ from \textup{(Q$_*$)}, $C_k\le C_FA^k$.
+
+\emph{\textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}}: boundary.} Let $s_k=\sup|f^{B,\eta}_k-f^{B,\eta'}_k|$ and $R=d(K_F,\partial B)$. By \eqref{eq:tower},
+\[
+f^{B,\eta}_{k+1}-f^{B,\eta'}_{k+1}=\pi^{B,\eta}_{k,W}\big(f^{B,\eta}_k-f^{B,\eta'}_k\big)+\big(\pi^{B,\eta}_{k,W}-\pi^{B,\eta'}_{k,W}\big)\big(f^{B,\eta'}_k\big),
+\]
+so by the second clause of (FM$_k$),
+\[
+s_{k+1}\le s_k+C_{\mathrm e}C_k\sum_ye^{-\kappa(d(y,K_F)+d(y,\partial B))}\le s_k+C_{\mathrm e}C_FA^kS_\kappa(K_F)\,e^{-\kappa R/2},
+\]
+since $d(y,K_F)+d(y,\partial B)\ge R$ gives $\kappa(d(y,K_F)+d(y,\partial B))\ge\frac\kappa2R+\frac\kappa2d(y,K_F)$. With $s_0\le C_Fe^{-\kappa R}$, $s_K\le C_F(1+KC_{\mathrm e}S_\kappa(K_F))A^Ke^{-\kappa R/2}$, using $A\ge1$ without loss. Every block at level $k\ge0$ has side at least $a_*$, which is a fixed physical length, so $S_\kappa(K_F)$ does not depend on $a$.
+
+Both clauses of Hypothesis~\ref{hyp:QLR}(i) hold at $\ell_K$ with the stated constants, and (ii) holds by the first step. Propositions~\ref{prop:BIren} and~\ref{prop:OLfromBI} finish the proof.
+\end{proof}
+
+\begin{remark}[What Reduction B exchanges]\label{rem:reductionB}
+\textup{(i)} \emph{What is removed.} Theorem~\ref{thm:reductionB} removes the order-one coupling from \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}}. The crossover enters only through finitely many statements about block variables at physical scales between $a_*$ and $\ell_\diamond$: the box form of the window steps of Reduction~A, and $K$ fibre-mixing bounds. None of them involves a fine field, a renormalized normalization $Z(a)$, or a sup norm that diverges as $a\to0$. So the window part of \textup{(BI)} is of the same kind as Reduction~A, a finite list of uniform estimates, and the two reductions share their data $(\mathcal S,B_k,\varepsilon_k,\gamma)$.
+
+\textup{(ii)} \emph{Where \textup{(FM$_k$)} comes from.} \textup{(FM$_k$)} is the conclusion of Dobrushin's comparison theorem for the fibre specification over a level-$(k+1)$ configuration $W$, in the fixed fibre coordinates of Proposition~\ref{w:prop:fibercoord}. If that specification has weighted Dobrushin constant at most $1-\delta_{\mathrm f}$, and a change of $W$ at $x$ changes the chart and the fibre specification only within distance $r_0$ of $x$, then the first clause holds with $D^{(k)}_{xy}$ at most the chart spreading plus $\delta_{\mathrm f}^{-1}\sum_{z:\,d(z,x)\le r_0}e^{-m d(y,z)}$. This is the argument of Proposition~\ref{prop:quasiloc}. There its constant contained $\|G_c\|_\infty=O(\beta(a))$, because the fibre variables were fine links. Here the fibre variables are level-$k$ block variables and the fibre specification is that of $\Phi^{B,\eta}_k=A_c+R$, so the constants depend only on the window data. A fibre Dobrushin condition at coupling of order one is the reduced cell condition \textup{(BFS$_m$)} of Definition~\ref{def:BFS} posed between two window levels. It is not implied by \textup{(F)}, which bounds the unconditional block specification at the last level only, and it is not proved.
+
+\textup{(iii)} \emph{What is left.} The remaining input specific to renormalized fields is \textup{(Q$_*$)}. It is quasi-locality of the conditional mean of $F$ given the block field at $a_*$, where the running coupling is $g_*$. This is a statement inside the ultraviolet segment, where convergent multiscale expansions are available. It is the composite-operator counterpart of the bounds of Hypothesis~\ref{hyp:BR}: an expansion for $\E[F\mid V^{(0)}]$, with $F$ renormalized, uniform in the background $V^{(0)}$ and in $a$. The mechanism \textup{\hlink{cont:C2}{(C2)}} controls effective actions along the trajectory, not conditional means of renormalized composites, so \textup{(Q$_*$)} is not supplied by the cited construction as stated. The two-dimensional computation of Remark~\ref{rem:BIren}(iv) is \textup{(Q$_*$)} for the plaquette, with all scales in the asymptotically free regime. By Remark~\ref{rem:BIren}(v), bounded oscillation off a set of small $\nu$-measure suffices, so large backgrounds $V^{(0)}$, which have small probability at coupling $g_*$, need not be controlled pointwise.
+
+\textup{(iv)} \emph{Constants.} The window costs the factor $A^K(1+KC_{\mathrm e}S_\kappa)$ in $C_F$ and halves the rate. Both are independent of $a$ because $K$ is fixed. The crude bound $A\ge1$ per step ignores the averaging that makes oscillations contract in the asymptotically free regime (by $L^{-4}$ per step for $F^2$ in Remark~\ref{rem:BIren}(iv)). This is why the propagation is used only across the window, and the ultraviolet layers are left inside \textup{(Q$_*$)}.
+
+\textup{(v)} \emph{Status.} Theorem~\ref{thm:reductionB} is an implication. With Corollary~\ref{cor:finitewindow} it gives the following accounting. On route \textup{(P)}, spectral isolation at each spacing and \textup{\hlink{def:OL}{(OL)}} for the renormalized fields need \textup{\hlink{led:UV}{(UV)}}, \textup{\hlink{led:CI}{(CI)}}, the box window data \textup{(P$_0^\partial$)}, \textup{(WS$_k^\partial$)}, \textup{(F)}, the $K$ fibre bounds \textup{(FM$_k$)}, and the weak-coupling statement \textup{(Q$_*$)}. Convergence \textup{(R3)} is used by neither. None of these inputs is proved here.
+\end{remark}
+
+\begin{definition}[Uniqueness of the infinite-volume limit]\label{def:unique}
+For fixed $a$, $\mathcal G_a$ is the set of weak limits, on local gauge-invariant functions, of $\mu_{a,L,\eta}$ as $L\to\infty$ over all boundary conditions $\eta$ and twist sectors; $\mathcal G_a\ne\varnothing$ by compactness of $SU(N)$. \emph{Uniqueness at spacing $a$}: $|\mathcal G_a|=1$. \emph{Uniqueness in the continuum}: $S_n=\lim_{a\to0}\lim_{L\to\infty}\langle O_1(f_1)\cdots O_n(f_n)\rangle_{a,L}$ exists without subsequences. Uniqueness of the vacuum, Proposition~\ref{prop:contgap}(b), is weaker: it concerns one limit.
+\end{definition}
+\begin{proposition}[Uniqueness at each spacing]\label{prop:uniqueA}
+Under the hypotheses of Theorem~\ref{thm:uvclose}, with \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(iii) in its uniform form, $|\mathcal G_a|=1$ for $a\le a_0$.
+\end{proposition}
+\begin{proof}
+Two elements $\mu,\mu'$ of $\mathcal G_a$ are Gibbs for the same specification. Their $a_{\mathrm{ref}}$-block marginals are Gibbs for $\Phi^{\mathrm{ref}}_a$, which satisfies Dobrushin's condition $\alpha_m<1$; by Dobrushin's uniqueness theorem \cite{Dob68} they coincide. For a local $F$, $\mu(F)=\int f_F\,d\nu=\mu'(F)$, where $f_F(V)=\lim\E_{L,\eta}[F\mid V]$ exists and is independent of $(L,\eta)$ by uniform quasi-locality (iii): the conditional expectations form a Cauchy family as the torus grows, with error $C_{\mathrm q}|A|\|F\|e^{-\kappa_{\mathrm q}R}$.
+\end{proof}
+
+\begin{definition}[Probability measure for the continuum theory]\label{def:contmeasure}
+A Borel probability measure $\mu$ on a space $\mathsf X$ of gauge-invariant distributional fields, e.g.\ $\mathsf X=H^{-s}_{\mathrm{loc}}(\R^4)$ for a composite field, or conjugacy classes of holonomy assignments $C\mapsto W_C\in SU(N)/\Ad$ on a class of regular loops, with \textup{(a)} $\int\prod_iO_i(f_i)\,d\mu=S_n(f_1,\dots,f_n)$; \textup{(b)} Euclidean invariance and reflection positivity; \textup{(c)} $\mu=\lim_a(\iota_a)_*\mu_a$ weakly for an embedding $\iota_a$ of lattice configurations into $\mathsf X$.
+\end{definition}
+
+\begin{theorem}[The flux-sector measure exists in the continuum]\label{thm:fluxmeasure}
+For $k\in\Z_N^3$ let $Z(k)$ be the partition function with twist $k_i$ on the $(0,i)$-plaquettes of one plane, and
+\[
+Z_e=N^{-3}\sum_{k}\omega^{-e\cdot k}Z(k),\qquad\nu_{a,L}(e)=\frac{Z_e}{\sum_{e'}Z_{e'}},\qquad e\in\Z_N^3,\ \omega=e^{2\pi i/N}.
+\]
+\textup{(i)} $\nu_{a,L}$ is a probability measure on $\Z_N^3$, and $\nu_{a,L}(e)=\Tr(P_eT^{n_0})/\Tr T^{n_0}$. \textup{(ii)} Its Fourier transform is $\hat\nu_{a,L}(k)=z(k):=Z(k)/Z(0)$, and $z(k)$ is unchanged by every blocking step. \textup{(iii)} Every sequence $a_n\to0$ has a subsequence along which $\nu_{a_n,L}\to\nu_L$; the limit is unique if the twist ratios converge, in particular if \textup{(R3)} holds for the twisted reference interactions. \textup{(iv)} As $L_0\to\infty$, $\nu_{a,L}(e)\le C e^{-L_0(E_e-E_0)}$; under Proposition~\ref{prop:fluxgap}, $\nu_{a,L}(e\ne0)\le Ce^{-L_0m_{\mathrm{SM}}/a_\diamond}$, and under \textup{(F)}, $\nu_{a,L}(e\ne0)\le Ce^{-\rho L_0L_3}$.
+\end{theorem}
+\begin{proof}
+(i) Lemma~\ref{w:lem:eflux}: the twist in the $(0,i)$-plaquettes inserts the large gauge transformation, and $Z(k)=\sum_e\omega^{e\cdot k}\Tr(P_eT^{n_0})$; Fourier inversion on $\Z_N^3$ gives $Z_e=\Tr(P_eT^{n_0})\ge0$ since $P_eT^{n_0}\ge0$. (ii) $\sum_e\omega^{e\cdot k}\nu(e)=Z(k)/Z(0)$; invariance under blocking is Theorem~\ref{thm:exact}(i). (iii) $\Z_N^3$ is finite, so the simplex of probability measures on it is compact; convergence of all $z(k)$ is convergence of $\hat\nu$. (iv) $\Tr(P_eT^{n_0})\le\|P_eT\|^{n_0-2}\Tr T^2$ and $\Tr T^{n_0}\ge\|T\|^{n_0}$, as in the proof of Theorem~\ref{w:thm:rho2}.
+\end{proof}
+This is a continuum probability measure in the sense of Definition~\ref{def:contmeasure}, on the finite space of flux sectors. It needs no renormalization, because the twist ratios do not.
+
+\begin{proposition}[Tightness of a composite field]\label{prop:tight}
+Let $O_a=Z(a)\big(e_a-\langle e_a\rangle\big)$ be a renormalized composite field and $K\subset\R^4$ compact. Suppose
+\begin{equation}\label{eq:L1diag}
+\big|\langle O_a(f)O_a(g)\rangle\big|\le C_K\|f\|_{C^k}\|g\|_{C^k}\qquad(f,g\in C^\infty_c(K)),
+\end{equation}
+uniformly in $a$, including coinciding supports. Then $(\iota_a)_*\mu_a$, $\iota_a=O_a$, is tight in $H^{-s}(K)$ for every $s>k+4$.
+\end{proposition}
+\begin{proof}
+For an orthonormal basis $(e_j)$ of $H^s_0(K)$, \linebreak $\E\|O_a\|^2_{H^{-s}}=\sum_j\E|O_a(e_j)|^2\le C_K\sum_j\|e_j\|^2_{C^k}$. For $t>k+2$, $H^t\hookrightarrow C^k$ in four dimensions, and $H^s_0(K)\hookrightarrow H^t$ is Hilbert--Schmidt when $s-t>2$; hence $\sum_j\|e_j\|_{C^k}^2\le C\|\iota\|_{\mathrm{HS}}^2<\infty$. Bounded second moments in $H^{-s}$ and compactness of $H^{-s}\hookrightarrow H^{-s'}$ for $s'>s$ give tightness by Prokhorov.
+\end{proof}
+
+\begin{remark}[Spectral weight from the short-distance law]\label{rem:spectral}
+In the K\"all\'en--Lehmann form $S_2(x)=\int_0^\infty d\rho(\mu^2)\,\frac{\mu}{4\pi^2|x|}K_1(\mu|x|)$, $d\rho(\mu^2)\sim\kappa_s\mu^4d\mu^2$ gives, with $\int_0^\infty s^6K_1(s)\,ds=2^5\Gamma(3)\Gamma(4)=384$,
+\[
+S_2(x)\sim\frac{2\kappa_s}{4\pi^2|x|^8}\cdot384=\frac{192\,\kappa_s}{\pi^2}|x|^{-8},
+\]
+and conversely $c|x|^{-8}$ corresponds to $\rho([0,M^2])\sim\frac{\pi^2c}{576}M^6$. With $c=3\dim\mathfrak g/(\pi^4\log^2)$ from \textup{\hlink{cont:C5}{(C5)}}, $\kappa_s\simeq\dim\mathfrak g/(64\pi^2\log^2\mu)$. Under Proposition~\ref{prop:contgap}, $\rho$ is supported in $\{0\}\cup[m_A^2,\infty)$.
+\end{remark}
+
+
+
+\begin{lemma}[Stokes bound for the plaquette defect]\label{lem:stokesdefect}
+Let $C$ be the boundary of a planar lattice rectangle with $R\times T$ plaquettes in a coordinate plane, $S$ the set of these $RT$ plaquettes, and $\sigma$ as in \eqref{w:eq:sigma}. For every configuration $U$ of $SU(N)$ link variables,
+\[
+\Big|1-\tfrac1N\Re\Tr U_C\Big|\;\le\;\sum_{p\in S}\|U_p-\mathbf 1\|\;\le\;\sum_{p\in S}\big(2N\,\sigma(U_p)\big)^{1/2},
+\]
+with $\|\cdot\|$ the operator norm. Hence for every probability measure $\mu$ on configurations, $1-\langle W(C)\rangle_\mu\le\sum_{p\in S}(2N\,\E_\mu\sigma(U_p))^{1/2}$, and if $\mu$ is invariant under the translations of the plane of $C$, then $1-\langle W(C)\rangle_\mu\le RT\,(2ND)^{1/2}$ with $D=\E_\mu\sigma(U_p)$.
+\end{lemma}
+\begin{proof}
+Base $U_C$ at a corner. Inserting the $T-1$ interior rungs of each row and the $R-1$ interior rungs between rows as backtracking pairs writes $U_C$ as an ordered product of $RT$ factors $g_pU_p^{\pm1}g_p^{-1}$, $p\in S$, with $g_p$ the holonomy of a path from the corner (the lattice non-abelian Stokes theorem used in Lemma~\ref{w:lem:cone-stokes}). For unitaries $\|VW-\mathbf 1\|\le\|V-\mathbf 1\|+\|W-\mathbf 1\|$, and $\|gVg^{-1}-\mathbf 1\|=\|V^{-1}-\mathbf 1\|=\|V-\mathbf 1\|$; this gives the first inequality, after $|1-\frac1N\Re\Tr V|\le\frac1N|\Tr(\mathbf 1-V)|\le\|V-\mathbf 1\|$. For the second, $\|V-\mathbf 1\|^2\le\|V-\mathbf 1\|_F^2=\Tr(\mathbf 1-V)(\mathbf 1-V^*)=2N\sigma(V)$. The statements for $\mu$ follow by Jensen's inequality, $\E X^{1/2}\le(\E X)^{1/2}$.
+\end{proof}
+
+\begin{corollary}[A fixed physical loop bounded away from $1$ forces a plaquette defect]\label{cor:stokesdefect}
+Let $\mu_n$ be translation-invariant measures at spacings $a_n$, let $C_n$ be the lattice rectangle with $\lfloor R/a_n\rfloor\times\lfloor T/a_n\rfloor$ plaquettes for fixed physical $R,T>0$, and suppose $|\langle W(C_n)\rangle_{\mu_n}|\le\rho<1$ for every $n$. Then, for every $n$,
+\[
+a_n^{-4}D_n\;\ge\;\frac{(1-\rho)^2}{2N\,R^2T^2},\qquad D_n=\E_{\mu_n}\sigma(U_p).
+\]
+The same holds with $U$ replaced by $\Psi_n(U)$ for any map $\Psi_n$ of link configurations commuting with the lattice translations, for instance a lattice gradient flow run for a fixed physical time: a uniform bound $|\langle W(C_n)\circ\Psi_n\rangle_{\mu_n}|\le\rho$ on the flowed loop gives $a_n^{-4}\E_{\mu_n}\sigma(\Psi_n(U)_p)\ge(1-\rho)^2/(2NR^2T^2)$.
+\end{corollary}
+\begin{proof}
+$1-\langle W(C_n)\rangle\ge1-\rho$, and $|S_n|\le RT/a_n^2$; apply Lemma~\ref{lem:stokesdefect} to $\mu_n$, or to the image measure $(\Psi_n)_*\mu_n$, which is again translation invariant.
+\end{proof}
+
+\begin{remark}[What the Stokes bound gives, and what it does not]\label{rem:stokesdefect}
+\textup{(i)} \emph{Status.} Lemma~\ref{lem:stokesdefect} is unconditional and holds at one fixed spacing for any measure. Corollary~\ref{cor:stokesdefect} is conditional on the uniform loop bound, which is an area-law input of the type of Theorem~\ref{thm:main}(ii), but stronger: it needs the perimeter and constant terms controlled uniformly in $n$ for one fixed rectangle, not only a lower bound on the asymptotic string tension. It is open along \textup{\hlink{cont:C1}{(C1)}}.
+
+\textup{(ii)} \emph{Unflowed versus flowed.} For the unflowed plaquette, perturbation theory gives $D_n\asymp g_0(a_n)^2\asymp1/\log(a_n^{-1})$, so $a_n^{-4}D_n\to\infty$ is expected. The unflowed lower bound is then not informative, and an upper bound $\sup_na_n^{-4}D_n<\infty$ should not be adopted as a hypothesis along \textup{\hlink{cont:C1}{(C1)}}: it contradicts this behaviour. The informative statement is the flowed one, where $a_n^{-4}\E\sigma(\Psi_n(U)_p)$ is expected to have a finite positive limit proportional to the flowed action density. A flowed lower bound comes from a bound on the flowed loop, through Corollary~\ref{cor:stokesdefect}, and needs no comparison between flowed and unflowed defects.
+
+\textup{(iii)} \emph{No converse.} The inequality is one-sided. A lower bound on $D_n$ does not bound $\langle W(C)\rangle$ away from $1$.
+
+\textup{(iv)} \emph{Positive mean is not positive variance.} For $X\ge0$ with $\E X=Q$ and $\E X^2\le C_2$, the Paley--Zygmund inequality gives $\mathbb P(X>\theta Q)\ge(1-\theta)^2Q^2/C_2$. This is non-concentration at $0$, not a variance bound: $X\equiv Q$ satisfies it with $\Var X=0$. Likewise, a uniform bound on the off-site covariances fixes the susceptibility only up to a bounded error and does not bound it below, since those covariances may be negative.
+
+\textup{(v)} \emph{Subsequential limits of loop functionals are free.} Wilson loops take values in $[-1,1]$. For any countable family of physical loops, a diagonal subsequence of $n$ makes every expectation converge. Such a formal limit carries no information by itself. The content lies in regularity in the loop, reflection positivity, clustering and non-degeneracy, which here come from the cited \textup{\hlink{cont:C3}{(C3)}}--\textup{\hlink{cont:C5}{(C5)}} or from the hypotheses of Theorem~\ref{thm:main}. Remark~\ref{rem:OLaudit}(iii) records that no measure on distributional fields is constructed.
+\end{remark}

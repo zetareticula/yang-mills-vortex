@@ -1,0 +1,840 @@
+\subsection{Closing the ultraviolet: reduction to one reference theory}\label{sec:uvclose}
+This subsection removes every uniformity-in-$a$ requirement from the crossover problem, at the price of one convergence statement (Hypothesis~\textup{(R)}) and two inequalities for a single fixed lattice theory.
+
+\paragraph{Norms.} For an interaction $\Phi=(\Phi_X)$ on the bonds of a block lattice put
+\begin{equation}\label{eq:normm}
+\|\Phi\|_m=\sup_{\mathsf b}\sum_{X\ni\mathsf b}|X|\,\|\Phi_X\|_\infty\,e^{m\operatorname{diam}X}.
+\end{equation}
+\begin{lemma}\label{lem:normdom}
+$\alpha_m(\Phi)\le\|\Phi\|_m$, and $|\alpha_m(\Phi)-\alpha_m(\Psi)|\le\|\Phi-\Psi\|_m$.
+\end{lemma}
+\begin{proof}
+$\osc(\Phi_X)\le2\|\Phi_X\|_\infty$ and $\frac12(|X|-1)\cdot2\le|X|$; the second claim is the triangle inequality for the seminorm $\alpha_m$ (Lemma~\ref{w:lem:locus}).
+\end{proof}
+
+\begin{definition}[Hypothesis (R): the renormalized reference theory]\label{def:R}
+There are fixed physical scales $a_1<a_{\mathrm{ref}}$, integers $K_1=\log_L(a_{\mathrm{ref}}/a_1)$, $m'>m>0$, and, for every $a\le a_1$ on the trajectory, every torus and every admissible boundary condition, gauge-invariant interactions $\Phi_a^{(1)}$ on the $a_1$-lattice and $\Phi_a^{\mathrm{ref}}$ on the $a_{\mathrm{ref}}$-lattice such that:
+\begin{enumerate}[label=\textup{(R\arabic*)},itemsep=1pt]
+\item \emph{exactness}: the law of the $a_1$-block variables under $\mu_a$ is the Gibbs measure of $\Phi^{(1)}_a$, and that of the $a_{\mathrm{ref}}$-block variables is the Gibbs measure of $\Phi^{\mathrm{ref}}_a$, all large-field and multi-block terms retained;
+\item \emph{boundedness}: $\sup_a\|\Phi^{(1)}_a\|_{m'}+\sup_a\|\Phi^{\mathrm{ref}}_a\|_{m'}<\infty$;
+\item \emph{convergence}: there are $\Phi^{(1)}_\infty$, $\Phi^{\mathrm{ref}}_\infty$ with $\|\Phi^{(1)}_a-\Phi^{(1)}_\infty\|_m+\|\Phi^{\mathrm{ref}}_a-\Phi^{\mathrm{ref}}_\infty\|_m\to0$ as $a\to0$.
+\end{enumerate}
+\end{definition}
+\noindent\emph{Compatibility.} A renormalization map of Ba{\l}aban type carries every cutoff to a reference lattice at a fixed reference coupling with bounds on the irrelevant terms \cite{Bal87,Bal88b}. Those bounds are proved in a small-field norm. \textup{(R)} asks for them in $\|\cdot\|_m$, which includes the large-field and multi-block terms; this is the one point at which the two architectures must be matched.
+
+\begin{theorem}[Entry from the reference theory]\label{thm:uvent}
+Assume \textup{(R)}. If $\alpha_m(\Phi^{\mathrm{ref}}_\infty)<1$, there is $a_0>0$ with
+\[
+\sup_{a\le a_0}\alpha_m(\Phi^{\mathrm{ref}}_a)\le\bar\alpha_D:=\tfrac12\big(1+\alpha_m(\Phi^{\mathrm{ref}}_\infty)\big)<1 .
+\]
+Hence the first case of hypothesis \textup{(b)} of Theorem~\ref{w:thm:hybrid} holds at $a_\diamond=a_{\mathrm{ref}}$, with $K_0=\log_L(a_{\mathrm{ref}}/a_*)$ independent of $a$, and \textup{(AC1)} is not used. For the $j$-th further decimation, $\alpha_m\le e^{-m(L-1)j}\bar\alpha_D$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:normdom}, $\alpha_m(\Phi^{\mathrm{ref}}_a)\le\alpha_m(\Phi^{\mathrm{ref}}_\infty)+\|\Phi^{\mathrm{ref}}_a-\Phi^{\mathrm{ref}}_\infty\|_m$; choose $a_0$ with the last term $\le\frac12(1-\alpha_m(\Phi^{\mathrm{ref}}_\infty))$ by \textup{(R3)}. The last sentence is Theorem~\ref{w:thm:dobdecim}(ii), iterated.
+\end{proof}
+\begin{remark}[Checkability]\label{rem:check}
+$\alpha_m(\Phi^{\mathrm{ref}}_\infty)$ is one number attached to one translation-invariant interaction. If a truncation $\Phi^{(n)}$ is computed with $\|\Phi^{\mathrm{ref}}_\infty-\Phi^{(n)}\|_m\le\delta_n$ and $\alpha_m(\Phi^{(n)})+\delta_n<1$, the condition holds; the locus is open (Lemma~\ref{w:lem:locus}), so a certificate in interval arithmetic suffices.
+\end{remark}
+
+\paragraph{Averaged conditional mixing.} The proof of Theorem~\ref{w:thm:hybrid} uses clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)} only through $\E[\Cov(F,G\mid V)]$ and through $\Cov(f_F,f_G)$. We therefore use the averaged form:
+\begin{description}[itemsep=1pt,leftmargin=1.4em]
+\item[\textup{(U$_*^{\mathrm{av}}$)}] (i) as in Hypothesis~\ref{w:hyp:Ustar}; (ii$'$) $\E\,|\Cov(F,G\mid V)|\le C_{\mathrm f}|A||B|\|F\|\|G\|e^{-\kappa_{\mathrm f}d}$; (iii$'$) $\|f_F-f_F^{(R)}\|_{L^2(\mu)}\le C_{\mathrm q}|A|\|F\|e^{-\kappa_{\mathrm q}R}$, $f_F^{(R)}=\E[f_F\mid V_{A^{(R)}}]$.
+\end{description}
+\begin{proposition}\label{prop:hybridav}
+Theorem~\ref{w:thm:hybrid} holds with \textup{(U$_*^{\mathrm{av}}$)} in place of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}, with the same constants.
+\end{proposition}
+\begin{proof}
+In Step~2, (ii) is used only after taking $\E$, so (ii$'$) suffices. For (iii), $\|f\|_{L^2}\le\|F\|_\infty$ and $\|f^{(R)}\|_{L^2}\le\|F\|_\infty$, so
+\[
+\begin{aligned}
+|\Cov(f_F,f_G)-\Cov(f^{(R)}_F,f^{(R)}_G)|&\le\|f_F-f_F^{(R)}\|_2\|G\|+\|F\|\|f_G-f_G^{(R)}\|_2\\
+&\le2C_{\mathrm q}(|A|+|B|)\|F\|\|G\|e^{-\kappa_{\mathrm q}R},
+\end{aligned}
+\]
+the same bound as with (iii). Steps 1, 3, 4 do not use \hlink{w:hyp:Ustar}{(U$_*$)}.
+\end{proof}
+
+\paragraph{The large-field region at weak coupling.} Let $\Delta$ be the maximal degree of the adjacency graph of coarse bonds at a scale $a'\le a_1$ (bonds adjacent if their tubes share a plaquette), and $\varepsilon(\beta)=Ce^{-c\beta}$ the base of Proposition~\ref{w:prop:multibad}.
+\begin{lemma}[Subcritical bad clusters]\label{lem:subcrit}
+If $\theta:=e\Delta\varepsilon(\beta(a'))<1$, then for every bond $\mathsf b$ and $n\ge1$,
+\[
+\mu\big(\exists\text{ connected bad set }X\ni\mathsf b,\ |X|\ge n\big)\le\frac{\theta^n}{1-\theta},
+\]
+and for block sets $A,B$ at distance $D$ (in bonds) the event $E_{AB}$ that some connected bad set meets $A^{(D/3)}$ and has diameter $\ge D/3$ has $\mu(E_{AB})\le c_4(|A|+|B|)(1+D)^4\theta^{D/3}/(1-\theta)$.
+\end{lemma}
+\begin{proof}
+Connected bond sets of size $k$ containing $\mathsf b$ number at most $(e\Delta)^k$; by Proposition~\ref{w:prop:multibad} each is entirely bad with probability $\le\varepsilon^k$. Sum over $k\ge n$. For $E_{AB}$, sum over the $\le c_4(|A|+|B|)(1+D)^4$ starting bonds and use $|X|\ge\operatorname{diam}X$.
+\end{proof}
+Since $\beta(a')\to\infty$ as $a'\to0$, $\theta<1$ holds at every scale $a'\le a_1$ once $a_1$ is chosen with $\beta(a_1)\ge\beta_1(N,L,\Delta)$; the large-field weight then decays geometrically in the size of the large-field region, uniformly in $a$.
+\begin{proposition}[Small field plus subcritical large field]\label{prop:LF}
+Suppose that at scales $a'\in[a,a_1]$: \textup{(a)} $\theta<1$; \textup{(b)} given the coarse field and the bad configuration $\mathfrak B$, the fine field on the good region satisfies \textup{(H-fine)} of \S\ref{sec:fine} with constants $\kappa,C_H,c_H$; \textup{(c)} given the coarse field, $\mathfrak B$ is a finite-range Gibbs field (Proposition~\ref{w:prop:localdis}); \textup{(d)} under the van den Berg--Maes coupling of two copies of $\mathfrak B$ given $V$, the disagreement clusters are stochastically dominated by the bad clusters of Lemma~\ref{lem:subcrit}. Then \textup{(U$_*^{\mathrm{av}}$)}(ii$'$)--(iii$'$) hold for the $a_1$-blocks with
+\[
+\kappa_{\mathrm f}=\kappa_{\mathrm q}=\min\Big\{s,\ \frac{\log\theta^{-1}}3\Big\},\qquad s=\min\Big(\frac{c_H}2,\frac\kappa{2C'(C_H,c_H)}\Big),
+\]
+for $C^1$ observables with $\|\nabla F\|_\infty\le C|A|\|F\|$, which are dense in the loop algebra.
+\end{proposition}
+\begin{proof}
+By the law of total covariance with respect to $\mathfrak B$,
+\[
+\Cov(F,G\mid V)=\E\big[\Cov(F,G\mid V,\mathfrak B)\mid V\big]+\Cov\big(\E[F\mid V,\mathfrak B],\E[G\mid V,\mathfrak B]\mid V\big).
+\]
+On $E_{AB}^c$ the good region contains a connected neighbourhood separating $A$ from $B$; the first term is bounded by Proposition~\ref{prop:fine}(a) by $\frac2\kappa C^2|A||B|\|F\|\|G\|e^{-sD}$. For the second, on $E_{AB}^c$ the clusters of $\mathfrak B$ that influence $\E[F\mid V,\mathfrak B]$ lie in $A^{(D/3)}$ and those for $G$ in $B^{(D/3)}$; by (c), (d) and the disagreement-percolation theorem \cite{vdBM94}, the covariance of two functions of disjoint cluster families is at most $2\|F\|\|G\|\mu(E_{AB}\mid V)$. Taking $\E$ and using Lemma~\ref{lem:subcrit} gives (ii$'$); (iii$'$) is the same argument applied to $\partial_{V_{\mathsf b}}\E[F\mid V]$, as in Proposition~\ref{prop:fine}(b), integrated in $L^2$.
+\end{proof}
+
+\paragraph{The crossover window.} Between $a_1$ and $a_{\mathrm{ref}}$ there are $K_1$ steps, independent of $a$, and $\beta=O(1)$: neither the chessboard base nor the Gaussian tail is small. Put $\gamma^{(1)}_{V}$ for the conditional specification of the $a_1$-variables given the $a_{\mathrm{ref}}$-blocks $V$, and
+\[
+\alpha^{\mathrm{cond}}_m(\Phi^{(1)})=\sup_V\ \sup_x\sum_{y\ne x}C_{xy}(\gamma^{(1)}_V)\,e^{m\,d(x,y)} .
+\]
+\begin{lemma}\label{lem:condD}
+If $\alpha^{\mathrm{cond}}_m(\Phi^{(1)})\le\alpha_c<1$, then for every $V$: $|\Cov(F,G\mid V)|\le(1-\alpha_c)^{-1}|A|\|F\|\|G\|e^{-m\,d(A,B)}$, and $\E[F\mid V]$ satisfies \textup{(iii)} with $C_{\mathrm q}=(1-\alpha_c)^{-1}$, $\kappa_{\mathrm q}=m$.
+\end{lemma}
+\begin{proof}
+Dobrushin's comparison and uniqueness theorems for the specification $\gamma^{(1)}_V$ \cite{Dob68,Geo11}: the influence of a change of boundary condition at distance $R$ on a function of $A$ is $\le|A|\|F\|\sum_n(\alpha_c)^n e^{-mR}$. The covariance bound is the same estimate applied to the conditional law of $G$'s variables given those of $F$.
+\end{proof}
+\begin{proposition}[The single-site conditional coefficients are not controlled by the interaction norm]\label{lem:condfromnorm}
+There is a block map with an interaction $\Phi^{(1)}\equiv0$ for which $\alpha^{\mathrm{cond}}_m(\Phi^{(1)})\ge1>0=\frac12\alpha_m(\Phi^{(1)})$.
+\end{proposition}
+\begin{proof}
+Let two $a_1$-bonds $x,y$ form a path whose holonomy is the block variable, $V=u_xu_y$, and let $\Phi^{(1)}\equiv0$ (Haar measure). Given $V$, $u_x$ is Haar-distributed and $u_y=u_x^{-1}V$. The single-site conditional law of $u_x$ given $u_y$ is $\delta_{Vu_y^{-1}}$. Two values $u_y\ne u'_y$ give point masses at different points, at total variation distance $1$. Hence $C_{xy}=1$.
+\end{proof}
+\begin{remark}[Mechanism]\label{rem:condmech}
+Fixing a non-linear block variable imposes a constraint on the fibre $\{\pi=V\}$, which is not a product set. Dobrushin's bound $C_{xy}\le\frac12\sum_{X\ni x,y}\delta(\Phi_X)$ \cite[Prop.~8.8]{Geo11} applies to specifications on product spaces. For the $19$-path map, on the good set the differential of $V_b$ with respect to one private link is invertible (Proposition~\ref{w:prop:gram}). By the implicit function theorem the single-site conditional law of a constrained link is supported on a discrete set, and moving another link on the same path moves the support, so $C_{xy}=1$ there. The $19$-path map is an averaging map, not a coordinate projection (the remark after Theorem~\ref{thm:LF}). The extension of this statement to every proper block, with its mechanism, is Proposition~\ref{fa:prop:support}.
+\end{remark}
+Write $s_N:=\osc_{SU(N)}\sigma$, so $s_N=2$ for even $N$ and $s_3=3/2$.
+\begin{proposition}[Single-site Dobrushin fails for Wilson-form specifications at large $\beta$]\label{prop:dobweak}
+Consider the single-bond specification of the Wilson action with coefficient $\beta$ in $d=4$, and two bonds $x\ne y$ that share a plaquette. Then $C_{xy}\ge1-\kappa_N(\beta)$ with $\kappa_N(\beta)\le C_N\beta^{(N^2-1)/2}e^{-c_N\beta}\to0$. Consequently $\sum_{y\ne x}C_{xy}\to18$ as $\beta\to\infty$.
+\end{proposition}
+\begin{proof}
+The conditional density of $u=u_x$ is $p_M(u)\propto\exp(\frac\beta N\Re\Tr(uM))$, where $M$ is the sum of the six staples. Choose a boundary condition with all staples equal to $\mathbf 1$, so $M=6\cdot\mathbf 1$. Changing $y$ alone turns the staple through $y$ into $R=e^X$, with $X\ne0$ having an eigenvalue phase in $(0,\pi)$. This gives $M'=5\cdot\mathbf 1+R=U_1P$, with $P=|5+R|\ge4$ and $U_1\ne\mathbf 1$. For $M=UP$ with $P\ge p_{\min}>0$, write $v=uU$. Then $\Tr P-\Re\Tr(vP)=\sum_jp_j\Re(1-v_{jj})\in[p_{\min},p_{\max}]\cdot(N-\Re\Tr v)$. Hence $P_M(N-\Re\Tr(uU)>t)\le e^{-\beta p_{\min}t/N}/\int e^{-\beta p_{\max}(N-\Re\Tr v)/N}dv$. The denominator is at least $c_N\beta^{-(N^2-1)/2}$ by the Haar ball bound of Lemma~\ref{w:lem:plaqenergy}. The two laws concentrate within $t_0$ of $u=\mathbf 1$ and of $u=U_1^{-1}$ respectively, and these neighbourhoods are disjoint for small $t_0>0$. So the total variation distance is at least $1-\kappa_N(\beta)$. Each of the six plaquettes at $x$ contains three other bonds.
+\end{proof}
+\begin{corollary}[A tension inside Theorem~\ref{thm:uvclose}]\label{cor:dobtension}
+The specification $\gamma^{(1)}_V$ coincides with the unconditioned single-site specification at $a_1$-bonds not constrained by $V$. Suppose the $a_1$-scale interaction is close, in single-site total variation, to a Wilson specification with large $\beta$, which is the weak-coupling regime that Proposition~\ref{prop:LF}(a) imposes at scales $a'\le a_1$. Then $\alpha^{\mathrm{cond}}_m(\Phi^{(1)})>1$, and the second inequality in \eqref{eq:twoineq} fails. In the plaquette representation, $\alpha_m(\Phi^{(1)})\ge9s_N\beta_{\mathrm{eff}}(a_1)$, so the sufficient condition $\alpha_m(\Phi^{(1)}_\infty)<2$ of earlier versions would also require $\beta_{\mathrm{eff}}(a_1)<2/(9s_N)$.
+\end{corollary}
+\begin{proposition}[Necessary size of the reference coupling]\label{prop:refsize}
+If, in the representation used to define $\alpha_m$, $\Phi^{\mathrm{ref}}_\infty$ contains the plaquette terms $\beta_{\mathrm{ref}}\sigma(V_p)$, then $\alpha_m(\Phi^{\mathrm{ref}}_\infty)\ge9s_N\beta_{\mathrm{ref}}$. So $\alpha_m(\Phi^{\mathrm{ref}}_\infty)<1$ requires $\beta_{\mathrm{ref}}<1/(9s_N)$, i.e.\ $\beta_{\mathrm{ref}}<1/18$ for even $N$.
+\end{proposition}
+\begin{proof}
+All terms of $\alpha_m$ are nonnegative. Each bond lies in six plaquettes, each with $|X|-1=3$ and $\osc=s_N\beta_{\mathrm{ref}}$, and $e^{m\operatorname{diam}X}\ge1$. So the plaquette terms alone contribute $\frac12\cdot6\cdot3\cdot s_N\beta_{\mathrm{ref}}$.
+\end{proof}
+\begin{remark}[What Theorem~\ref{thm:uvclose} achieves]\label{rem:uvassess}
+\textup{(1)} The logic from \eqref{eq:twoineq}, \textup{(R)} and Proposition~\ref{prop:LF}(a)--(d) to the gap is sound; Theorem~\ref{thm:uvent} and Lemma~\ref{lem:normdom} are as stated.
+\textup{(2)} The second inequality is not reduced to the interaction norm (Proposition~\ref{lem:condfromnorm}). The window $[a_1,a_{\mathrm{ref}}]$ carries the coupling from weak at $a_1$ (Proposition~\ref{prop:LF}(a)) to strong at $a_{\mathrm{ref}}$ (Proposition~\ref{prop:refsize}). By Corollary~\ref{cor:dobtension}, single-site Dobrushin cannot hold at its fine end; this is the crossover itself.
+\textup{(3)} The first inequality is a strong-coupling statement at $a_{\mathrm{ref}}$. It places the effective theory in its high-temperature regime, which already implies exponential clustering of block observables. For lattice spin systems the converse direction is known: strong mixing implies that decimated measures are Gibbsian with small interactions \cite{Oli88,OP90}.
+\textup{(4)} The replacement for the second inequality is a cell condition in a gauge-reduced chart (\S\ref{sec:blockfs}).
+\textup{(5)} Shortest route to the gap through Theorem~\ref{thm:uvclose}: \textup{(R1)}, Gibbsianness of the block measures with all large-field terms; \textup{(R2)}--\textup{(R3)}, matching the ultraviolet bounds to $\|\cdot\|_{m'}$ (Proposition~\ref{prop:Rmatch}); the cell condition of item~(4); and a certificate for $\alpha_m(\Phi^{\mathrm{ref}}_\infty)<1$, which by Proposition~\ref{prop:refsize} requires $a_{\mathrm{ref}}$ to lie several correlation lengths into the strong-coupling regime.
+\end{remark}
+
+\begin{lemma}[Composition of conditional mixing across scales]\label{lem:compose}
+If fine-given-$a_1$ satisfies \textup{(U$_*^{\mathrm{av}}$)}(ii$'$)--(iii$'$) with $(C_1,\kappa_1)$ and $a_1$-given-$a_{\mathrm{ref}}$ satisfies them with $(C_2,\kappa_2)$, then fine-given-$a_{\mathrm{ref}}$ satisfies them with rate $\min(\kappa_1,\kappa_2/4)$ and a constant depending only on $C_1,C_2,\kappa_1,\kappa_2,L,K_1$.
+\end{lemma}
+\begin{proof}
+$\Cov(F,G\mid V_{\mathrm{ref}})=\E[\Cov(F,G\mid V_1)\mid V_{\mathrm{ref}}]+\Cov(f^{(1)}_F,f^{(1)}_G\mid V_{\mathrm{ref}})$ with $f^{(1)}_F=\E[F\mid V_1]$; the first term is bounded by the first hypothesis, the second by Steps 2(iii)--(iv) of the proof of Theorem~\ref{w:thm:hybrid} with $a_\diamond$ replaced by $a_1$ and the block mixing replaced by the second hypothesis. Quasi-locality composes by the triangle inequality: $\E[F\mid V_{\mathrm{ref}}]=\E[f^{(1)}_F\mid V_{\mathrm{ref}}]$ and $\|f^{(1)}_F-f^{(1),(R)}_F\|_2\le C_1|A|\|F\|e^{-\kappa_1R}$.
+\end{proof}
+
+\begin{theorem}[Reduction of the gap to one reference theory]\label{thm:uvclose}
+Assume \textup{(R)}, and at scales $\le a_1$ the hypotheses \textup{(a)--(d)} of Proposition~\ref{prop:LF}. If the limiting reference theory satisfies
+\begin{equation}\label{eq:twoineq}
+\alpha_m(\Phi^{\mathrm{ref}}_\infty)<1,\qquad\alpha^{\mathrm{cond}}_m(\Phi^{(1)}_\infty)<1,
+\end{equation}
+then there are $a_0>0$, $m_*>0$ such that for all $a\le a_0$ and every volume,
+\[
+\Spec(H_a)\subset\{0\}\cup[m_*/a_{\mathrm{ref}},\infty).
+\]
+\end{theorem}
+\begin{proof}
+By \textup{(R3)} and continuity, both inequalities hold for $\Phi_a$ with margins $\frac12$ of the limiting ones for $a\le a_0$. Theorem~\ref{thm:uvent} gives the block mixing at $a_{\mathrm{ref}}$. Proposition~\ref{prop:LF} gives fine-given-$a_1$, Lemma~\ref{lem:condD} gives $a_1$-given-$a_{\mathrm{ref}}$, and Lemma~\ref{lem:compose} composes them to \textup{(U$_*^{\mathrm{av}}$)} at $a_{\mathrm{ref}}$. Proposition~\ref{prop:hybridav} concludes, with $m_*=m_{\mathrm{SM}}$ computed from the composed constants.
+\end{proof}
+
+\subsubsection{A cell condition in a gauge-reduced chart}\label{sec:blockfs}
+Let $\Lambda$ be the $a_1$-bonds of a region, $\mathcal Z$ the set of $a_{\mathrm{ref}}$-block centres, and $\mathcal G_1$ the group of $a_1$-gauge transformations equal to $\mathbf 1$ on $\mathcal Z$. The block field $V$ is built from path holonomies between centres, so it is $\mathcal G_1$-invariant, and $\gamma^{(1)}_V$ is $\mathcal G_1$-invariant. For a partition of $\Lambda$ into cells $c$, write $\gamma_c(\cdot\mid\xi)$ for the cell conditionals and $C_{cc'}$ for their Dobrushin coefficients.
+
+\begin{proposition}[Coordinate cell conditions fail for gauge reasons]\label{prop:gaugeobs}
+Let $x\notin\mathcal Z$ be a site whose incident bonds lie in two cells $c,c'$, and $P$ a path in $c$ starting at $x$ and ending at a site $z\ne x$. Suppose that for some boundary condition $\xi$ the holonomy $g_P$ has law under $\gamma_c(\cdot\mid\xi)$ giving mass at least $1-\kappa$ to a ball of radius $t_0$, and that $2t_0<\operatorname{diam}SU(N)$. Then $C_{cc'}\ge1-2\kappa$. If such $x$ exist on at least two faces of $c$ and $\kappa<\frac14$, then $\sum_{c'}C_{cc'}>1$, for every cell size.
+\end{proposition}
+\begin{proof}
+Choose $h\in SU(N)$ with $d(\mathbf 1,h)>2t_0$, and let $\xi'$ be $\xi$ with the bonds of $c'$ at $x$ transformed by $h$. Since $x\notin\mathcal Z$, the gauge transformation $h$ at $x$ preserves $V$ and $\gamma^{(1)}_V$. Hence $\gamma_c(\cdot\mid\xi')$ is the image of $\gamma_c(\cdot\mid\xi)$ under $h$ acting on the bonds of $c$ at $x$. Under this image $g_P\mapsto hg_P$, and $d(g,hg)=d(\mathbf 1,h)$ for the bi-invariant metric. So the ball $B$ carrying mass $\ge1-\kappa$ under $\xi$ and its translate $hB$ are disjoint. The total variation distance is at least $\gamma_c(B\mid\xi)-\gamma_c(B\mid\xi')\ge1-2\kappa$, and $\xi,\xi'$ differ only on $c'$.
+\end{proof}
+The influence in Proposition~\ref{prop:gaugeobs} is invisible to observables invariant under the gauge transformation at $x$: for such $F$, $\E_{\xi'}F=\E_\xi F$. At weak coupling the concentration hypothesis is the analogue along a path of Proposition~\ref{prop:dobweak}. So a cell condition must be imposed on $\mathcal G_1$-orbits, not on bond variables.
+
+\begin{lemma}[Tree chart]\label{lem:treechart}
+Let the cells be the $a_{\mathrm{ref}}$-blocks, and choose in each block $c$ a spanning tree $T_c$ of its internal bonds, rooted at its centre $z_c$. Put $T=\bigcup_cT_c$. For $\ell\notin T$ from $s$ to $t$ let $\Theta_\ell=g_T(z_{c(s)}\to s)\,u_\ell\,g_T(t\to z_{c(t)})$, where $g_T$ is the holonomy along the tree. Then:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\Theta=(\Theta_\ell)_{\ell\notin T}$ is $\mathcal G_1$-invariant, and $\Theta:SU(N)^\Lambda\to SU(N)^{\Lambda\setminus T}$ is onto with fibres exactly the $\mathcal G_1$-orbits, on which $\mathcal G_1$ acts freely;
+\item every $\mathcal G_1$-invariant $F$ depending on bonds in $A$ is a function of $(\Theta_\ell)_{\ell\in A\setminus T}$;
+\item every holonomy between centres is the ordered product of the $\Theta_\ell$ along its non-tree bonds;
+\item under any $\mathcal G_1$-invariant law, the chart identifies the law with $\Haar_{\mathcal G_1}\otimes\nu$, with $\nu$ the law of $\Theta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) A gauge transformation $g$ with $g=\mathbf 1$ on centres changes $g_T(z\to s)$ to $g_T(z\to s)g(s)^{-1}$, $u_\ell$ to $g(s)u_\ell g(t)^{-1}$ and $g_T(t\to z')$ to $g(t)g_T(t\to z')$, so $\Theta_\ell$ is unchanged. Processing each tree from its root outward, $g$ can be chosen uniquely to set every tree bond to $\mathbf 1$; there $u_\ell=\Theta_\ell$, which gives surjectivity, the orbit description and freeness. (ii)--(iii) Evaluate in this tree gauge, where tree bonds are $\mathbf 1$ and non-tree bonds equal $\Theta$. (iv) The action is free and Haar measure is invariant, so the disintegration over orbits is the orbit image of $\Haar_{\mathcal G_1}$.
+\end{proof}
+
+\begin{definition}[Product fibre and the reduced cell condition]\label{def:BFS}
+\textup{(PF)} For each coarse bond $b$ let $S_b$ be the set of non-tree bonds on its paths. The chart has a \emph{product fibre} if the $S_b$ are pairwise disjoint. Then $\{\Theta:\pi(\Theta)=V\}=\prod_bF_b(V_b)\times SU(N)^{R}$, with $R$ the remaining non-tree bonds. Group the factors into chart cells $\mathfrak c$, each $F_b$ inside one cell.
+
+\textup{(BFS$_m$)} With $\nu_V$ the conditional law of $\Theta$ given $V$, and $C^\Theta_{\mathfrak c\mathfrak c'}(V)$ the Dobrushin coefficients of its cell conditionals,
+\[
+\alpha^\Theta_m:=\sup_V\ \sup_{\mathfrak c}\ \sum_{\mathfrak c'\ne\mathfrak c}C^\Theta_{\mathfrak c\mathfrak c'}(V)\,e^{m\,d(\mathfrak c,\mathfrak c')}<1 .
+\]
+\end{definition}
+
+\begin{proposition}[The $19$-path stencil has a product fibre]\label{prop:PF}
+Let the block factor $L\ge3$ be odd, and let the cells be the blocks $c+\{-\frac{L-1}2,\dots,\frac{L-1}2\}^4$ around the coarse sites $c\in L\Z^4$, with the stencil of \S\ref{w:sec:stencil}. In each cell $c$ let
+\[
+F_c=\big\{\{c,c+s\hat\sigma\}\big\}_{\sigma,s}\ \cup\ \big\{\{c+s\hat\sigma,\,c+s\hat\sigma+t\hat\tau\}\big\}_{\sigma<\tau,\ s,t=\pm1},
+\]
+the bonds that occur as transverse steps of stencil paths. Then:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $F_c$ is a tree with $33$ vertices and $32$ bonds, rooted at $c$;
+\item every bond used by the paths of two different coarse bonds lies in some $F_c$;
+\item for every choice of spanning trees $T_c\supseteq F_c$ of the internal bonds of the cells, the sets $S_b$ are pairwise disjoint.
+\end{enumerate}
+Hence \textup{(PF)} holds, and Theorem~\ref{thm:BFS} needs only \textup{(BFS$_m$)}.
+\end{proposition}
+\begin{proof}
+(a) A vertex $c+s\hat\sigma+t\hat\tau$ with $\sigma<\tau$ is joined in $F_c$ only to $c+s\hat\sigma$. The bond to $c+t\hat\tau$ would be a transverse step taken first along $\tau$, which the ordering rule of the stencil excludes. Each $c+s\hat\sigma$ is joined to $c$. So $F_c$ is a rooted tree of depth $2$, with $1+8+24$ vertices.
+
+(b) Let $b$ have direction $\mu$. Its paths consist of transverse steps and of $\mu$-bonds on its lines $\{x+r+k\hat\mu\}$ with $r\in S_\mu$. The transverse steps lie in $F_c$ for the endpoint cell $c$ at which they are taken, and both ends of $b$ are cell centres. Now take a $\mu$-bond on a line of $b$ that is not a transverse step. A path of a coarse bond of another direction $\nu\ne\mu$ uses a $\mu$-bond only as a transverse step. Between the two coarse bonds of direction $\mu$ at a centre $c$, the outgoing one uses the $\mu$-bonds $c+r+k\hat\mu\to c+r+(k+1)\hat\mu$ with $k\ge0$, and the incoming one those with $k\le-1$. A coarse bond not incident to $c$ meets no internal bond of the cell $c$, because its lines are at transverse distance at most $1<\frac{L+1}2$ from a coarse line that does not pass through $c$. So such a $\mu$-bond is used by $b$ alone. The bond of a line that crosses the face between the cells $c$ and $c+L\hat\mu$ lies on a line of the coarse bond $(c,c+L\hat\mu)$ only, by the same transverse-distance count, since transverse steps never leave a cell when $L\ge3$.
+
+(c) $F_c$ is acyclic and the internal graph of a cell is connected, so $F_c$ extends to a spanning tree $T_c$. By (b), a bond outside $\bigcup_cT_c$ is used by the paths of one coarse bond at most. So $S_b\cap S_{b'}=\varnothing$ for $b\ne b'$.
+\end{proof}
+
+\begin{theorem}[The reduced cell condition gives conditional mixing of invariant observables]\label{thm:BFS}
+Assume \textup{(PF)} and \textup{(BFS$_m$)} with constant $\alpha^\Theta_m\le\alpha_c<1$. Then for all $V$ and all $\mathcal G_1$-invariant bounded $F,G$ depending on bonds in $A,B$,
+\[
+|\Cov(F,G\mid V)|\le(1-\alpha_c)^{-1}\,|A|_{\mathfrak c}\,\|F\|\,\|G\|\,e^{-m\,d(A,B)},
+\]
+where $|A|_{\mathfrak c}$ is the number of chart cells meeting $A$. In particular the conclusion of Lemma~\ref{lem:condD} holds for the loop algebra, and the second inequality of \eqref{eq:twoineq} in Theorem~\ref{thm:uvclose} may be replaced by \textup{(PF)} and \textup{(BFS$_m$)} for $\gamma^{(1)}_{\infty,V}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:treechart}(ii),(iv), $\Cov(F,G\mid V)=\Cov_{\nu_V}(\tilde F,\tilde G)$ with $\tilde F,\tilde G$ functions of $\Theta$ on the chart cells meeting $A$ and $B$. Under \textup{(PF)}, $\nu_V$ is a probability measure on the product $\prod_{\mathfrak c}F_{\mathfrak c}(V)$, and Dobrushin's comparison theorem for its cell conditionals \cite{Dob68}, \cite[Thm.~8.20]{Geo11} gives the bound, exactly as in Lemma~\ref{lem:condD}. For the last statement: the coefficients $C^\Theta$ are suprema of total variation distances between cell conditionals. These have continuous positive densities on compact cell fibres, determined by finitely many terms of $\Phi^{(1)}$ up to tails that are small in $\|\cdot\|_m$. So $\Phi\mapsto C^\Theta(V)$ is continuous in $\|\cdot\|_m$. Under \textup{(R3)}, a margin for $\Phi^{(1)}_\infty$ passes to $\Phi^{(1)}_a$ for small $a$. Uniformity in $V$ follows from compactness of the coarse configuration space wherever $V\mapsto\nu_V$ is continuous in total variation, which holds on the all-good region, where the coarea Jacobian is bounded (Lemma~\ref{lem:Josc}).
+\end{proof}
+\begin{remark}[Status of the reduced condition]\label{rem:BFS}
+\textup{(i)} Proposition~\ref{prop:gaugeobs} does not apply to $\nu_V$: the chart has quotiented $\mathcal G_1$. For the example of Proposition~\ref{lem:condfromnorm}, the tree of the cell of the first bond contains it, $\Theta$ of the second bond equals $V$, and the fibre is a point. So the counterexample disappears.
+\textup{(ii)} \textup{(PF)} holds for the $19$-path stencil, by Proposition~\ref{prop:PF}. The trees must contain the transverse-step trees $F_c$. With that choice, every stencil holonomy is a product of reduced variables on the crossing bonds and on the line bonds outside $F_c$, and these belong to one coarse bond each.
+\textup{(iii)} \textup{(BFS$_m$)} is a statement about one fixed theory. At weak coupling, reduced variables of adjacent cells are still coupled through plaquettes that straddle the cell faces, so the condition is expected to require cells large compared with the conditional correlation length. It is the Dobrushin--Shlosman finite-size form of the crossover, posed where gauge redundancy no longer contributes.
+\end{remark}
+\begin{proposition}[The reduced cell condition gives a quasilocal block specification]\label{prop:quasiloc}
+Fix $a$ and a finite volume. Assume \textup{(PF)} and \textup{(BFS$_m$)} with $\alpha^\Theta_m\le\alpha_c<1$ uniformly in $V$, with all coarse bonds good. In the fixed-fibre coordinates of Proposition~\ref{w:prop:fibercoord}, $V_c$ enters the fibre parametrization only through the factor $F_c(V_c)$. Assume moreover that the cell specifications of $\nu_V$ for cells at distance more than $r_0$ from $c$ do not depend on $V_c$. Let $\gamma_b(\cdot\mid V_{\ne b})$ be the conditional law of $V_b$ under $Q_*\mu$. Then for every $V_b,V_b'$ and coarse bond $c$,
+\[
+\osc_{V_c}\log\frac{\gamma_b(V_b\mid V_{\ne b})}{\gamma_b(V_b'\mid V_{\ne b})}\le C_a\,(1-\alpha_c)^{-1}e^{-m(d(b,c)-2r_0)} .
+\]
+Here $C_a$ depends on $a$ only through the sup norms of the local forces $G_c=\partial_{V_c}(S+\log J)\circ\Psi_V$ and on $\operatorname{diam}SU(N)$. In particular the block specification is exponentially quasilocal at each $a$.
+\end{proposition}
+\begin{proof}
+The density of $Q_*\mu$ is proportional to $Z(V)=\int e^{-S(\Psi_V\omega)}d\rho_0(\omega)$, so $\log\gamma_b(V_b\mid\cdot)-\log\gamma_b(V'_b\mid\cdot)=\log Z(V_b,V_{\ne b})-\log Z(V'_b,V_{\ne b})$. Differentiate in $V_c$ along a geodesic: $\partial_{V_c}\log Z(V)=-\E_{\nu_V}[G_c]$, with $G_c$ supported in the cells within $r_0$ of $c$. So the $V_c$-derivative of the log-ratio is $\E_{\nu_{V'}}G_c-\E_{\nu_V}G_c$, where $V$ and $V'$ differ only at $b$. The two cell systems have specifications differing only in cells within $r_0$ of $b$, with discrepancy $b_y\le1$. Dobrushin's comparison theorem \cite[Ch.~8]{Geo11}, with $D_{xy}\le(1-\alpha_c)^{-1}e^{-md(x,y)}$ as in Proposition~\ref{prop:BIren}, bounds the difference by $\|G_c\|_\infty(1-\alpha_c)^{-1}\sum e^{-md(x,y)}$ over $x$ near $c$ and $y$ near $b$. Integrate along a geodesic of length at most $\operatorname{diam}SU(N)$.
+\end{proof}
+\noindent The constant $C_a$ contains $\|G_c\|_\infty=O(\beta(a))$. So the proposition gives quasilocality at each spacing, not bounds uniform in $a$. Uniformity needs the oscillation of the conditional forces $\E_{\nu_V}G_c$ rather than their sup norm, the same renormalized issue as \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} (Remark~\ref{rem:BIren}). Together with Theorem~\ref{thm:BFS} for conditional mixing and Proposition~\ref{prop:BIren}'s comparison argument for quasi-locality, this makes \textup{(BFS$_m$)}, uniform in $V$ and $a$, the single estimate behind all three clauses of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}, in the renormalized norms.
+
+\subsubsection{Is the block law Gibbsian? Finite volume, thermodynamic limit, continuum}\label{sec:gibbsian}
+Fix $a$ and $L$, and write $Q$ for the $19$-path block map on coarse bonds, $\mathcal G_{\mathrm{all}}$ for the event that every coarse bond is good, and $T_b$ for the set of fine links used by the stencil of $b$.
+
+\begin{proposition}[Finite volume: the Gibbs property is automatic]\label{prop:gibbsfinite}
+On a finite torus, the law of $V=Q(U)$ under $\mu(\cdot\mid\mathcal G_{\mathrm{all}})$ has a continuous density $\rho_\Lambda(V)\propto Z(V)$ with respect to Haar measure on the coarse bonds. Here $Z(V)$ is the fibre integral of the proof of Proposition~\ref{prop:quasiloc}, and $\rho_\Lambda>0$ wherever the fibre of $V$ meets $\mathcal G_{\mathrm{all}}$. Consequently:
+\textup{(i)} for every set $B$ of coarse bonds, the conditional laws $\gamma_B(\cdot\mid V_{B^c})$ exist, are ratios of values of $Z$, and are consistent: $\gamma_B\gamma_{B'}=\gamma_B$ for $B'\subset B$;
+\textup{(ii)} by Möbius inversion of $\log\rho_\Lambda$ relative to a reference configuration, $\rho_\Lambda=\exp(-\sum_X\Phi^\Lambda_X)$ for an interaction $\Phi^\Lambda$ on subsets of coarse bonds, so the law is a finite-volume Gibbs measure;
+\textup{(iii)} $\Phi^\Lambda$ depends on $\Lambda$, and nothing in (i)--(ii) bounds $\sum_{X\ni b}\|\Phi^\Lambda_X\|_\infty$ uniformly in $\Lambda$ or in $a$.
+\end{proposition}
+\begin{proof}
+On $\mathcal G_{\mathrm{all}}$ the map $Q$ is a submersion with bounded right inverse (Proposition~\ref{w:prop:gram}), and the coarea formula with the bounded Jacobian of Proposition~\ref{w:prop:coarea} gives the density. Positivity holds because $e^{-S}>0$. Continuity follows from the fibre coordinates of Proposition~\ref{w:prop:fibercoord}. (i) holds because these are conditionals of a single measure. (ii) is the finite Möbius inversion $\Phi_X=-\sum_{Y\subset X}(-1)^{|X\setminus Y|}\log\rho_\Lambda(V_Y,\bar V_{Y^c})$, with $\bar V$ the reference. (iii) is a remark: (i)--(ii) hold for every strictly positive continuous density.
+\end{proof}
+
+\begin{proposition}[The all-good event is exponentially rare]\label{prop:allgoodrare}
+Let $n_\ell=|T_b|$, and let $n_p\le6n_\ell$ be the number of plaquettes containing a link of $T_b$. Put $h_N=\Haar(b\text{ bad})$, so that $h_2\ge0.981$ and $h_N\ge0.9938$ for $N\ge3$ by Proposition~\ref{w:prop:twosided}(iii), and put $c_N(\beta,L)=h_N\,e^{-2\beta n_p}>0$. Let $\mu$ be the Wilson measure at coupling $\beta<\infty$ on a finite torus, or any infinite-volume Gibbs measure for the Wilson action. If $b_1,\dots,b_k$ have pairwise disjoint link sets $T_{b_i}$, then
+\[
+\mu(b_1,\dots,b_k\text{ all good})\le\big(1-c_N(\beta,L)\big)^k .
+\]
+In particular $\mu(\mathcal G_{\mathrm{all}})\le(1-c_N)^{c'|\Lambda|}\to0$ as the torus grows, with $c'>0$ depending only on $L$.
+\end{proposition}
+\begin{proof}
+Given all links outside $T_{b_k}$, the conditional density of the links of $T_{b_k}$ with respect to product Haar measure is $e^{-\beta\sum_{p}\sigma(U_p)}/Z_{\mathrm{cond}}$. The sum runs over the $n_p$ plaquettes meeting $T_{b_k}$. Since $0\le\sigma\le2$, the exponent lies in $[-2\beta n_p,0]$ and $Z_{\mathrm{cond}}\le1$, so the density is at least $e^{-2\beta n_p}$. Goodness of $b_k$ depends only on the links of $T_{b_k}$, so $\mu(b_k\text{ bad}\mid\text{outside})\ge e^{-2\beta n_p}h_N$. The events for $b_1,\dots,b_{k-1}$ are measurable with respect to the links outside $T_{b_k}$, so $\mu(\text{all good})\le(1-c_N)\,\mu(b_1,\dots,b_{k-1}\text{ all good})$, and induction gives the bound. The bound on $h_N$ is the $\beta=0$ case of Proposition~\ref{w:prop:twosided}(iii). A sublattice of coarse bonds at mutual distance greater than $2$ has disjoint stencils and contains a fixed fraction $c'$ of all bonds.
+\end{proof}
+
+\begin{remark}[What survives the limits]\label{rem:gibbslimits}
+\textup{(i)} \emph{Bad bonds cannot be conditioned away.} By Proposition~\ref{prop:allgoodrare}, the hypothesis ``all coarse bonds good'' of Proposition~\ref{prop:quasiloc} describes an event of vanishing probability in large volume, at every $\beta<\infty$. Any infinite-volume statement \textup{\hlink{uv:G}{(G)}} must therefore be posed on an enlarged single-bond space, $SU(N)\sqcup\{\ast\}$ with $\ast$ marking a bad bond, or with bad bonds carried as polymers. It must also control the bad-component weight $w_{\mathrm{bad}}$ of Remark~\ref{rem:marginGap}(iii)--(v), uniformly in the exterior. At weak coupling $c_N$ is small, so bad bonds are rare, but their density is positive.
+\textup{(ii)} \emph{Thermodynamic limit at fixed $a$.} Proposition~\ref{prop:gibbsfinite} does not pass to infinite volume. Gibbsianness there means a quasilocal specification, uniformly in the exterior. Images of Gibbs measures under block maps can fail it \cite{vEFS93}, through an essential discontinuity of $\gamma_b(\cdot\mid V_{\ne b})$ in the exterior. Proposition~\ref{prop:quasiloc} gives exponential quasilocality uniformly in the torus, under \textup{(PF)} and \textup{(BFS$_m$)} uniform in $V$, but only on all-good exteriors. With bad bonds included, quasilocality at fixed $a>0$ is not proved here. At strong coupling it is expected from Theorem~\ref{w:thm:Ustrong} by the argument of \cite{BCO99}, which is not written out.
+\textup{(iii)} \emph{Continuum limit.} The constant of Proposition~\ref{prop:quasiloc} is $C_a=O(\beta(a))$. Uniformity in $a$ needs the oscillation of the conditional forces rather than their sup norm, which is \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}}, and is open.
+\textup{(iv)} \emph{Relation to \hlink{w:hyp:P1}{(P1$'$)}.} Gibbsianness, even with an absolutely summable interaction, is weaker than what Theorem~\ref{thm:final} needs. A quasilocal block specification can still have several phases. What is used is smallness: a Dobrushin margin \textup{\hlink{def:axiomC}{(I3)}} for the block interaction, or the polymer bound \hlink{w:hyp:P1}{(P1$'$)} for the fine measure.
+\end{remark}
+
+\begin{remark}[Cumulant expansions do not supply the estimate]\label{rem:cumulantsource}
+For finite $V$ and bounded real gauge-invariant observables $F_k$, the generating functional $W_V[J]=\log\E_V e^{iJ\cdot F}$ is analytic near $J=0$. Its Taylor coefficients are the joint cumulants, given by the partition formula $\kappa^{(n)}=\sum_\pi(|\pi|-1)!(-1)^{|\pi|-1}\prod_{B\in\pi}\E_V[\prod_{r\in B}F_{k_r}]$. The radius of analyticity per source is in general not uniform in $V$: a zero of $\E_Ve^{iJ\cdot F}$ approaching $J=0$ as $|V|\to\infty$ is the Lee--Yang mechanism of a phase transition. A radius uniform in $V$, with Ursell functions summable over the position of all but one argument, is exactly a convergent polymer representation with sources. This is the form of \hlink{w:hyp:P1}{(P1$'$)} used in the proof of Theorem~\ref{thm:final}. Exponential decay of the truncated two-point function alone does not give it, because it does not bound the higher Ursell functions uniformly in their order. Writing $W_V$ as a linked-cluster sum is therefore a reformulation; the estimate is \hlink{w:hyp:P1}{(P1$'$)}.
+\end{remark}
+
+\subsubsection{Matching the ultraviolet bounds to the interaction norm}\label{sec:Rmatch}
+\begin{proposition}[\textup{(R1)}--\textup{(R2)} from a polymer representation]\label{prop:Rmatch}
+Let $a'\in\{a_1,a_{\mathrm{ref}}\}$, and suppose that for every $a\le a_1$ the law of the $a'$-block field $V$ has the form
+\[
+\rho_a(V)=c_a\,e^{-\beta'_aS_W(V)}\sum_{\mathcal X}\prod_{X\in\mathcal X}K^{(a)}_X(V),
+\]
+where:
+\begin{itemize}
+\item $S_W$ is the Wilson action;
+\item $\mathcal X$ runs over families of pairwise disjoint polymers;
+\item $K^{(a)}_X$ is gauge invariant and depends only on $V$ within distance $r$ of $X$;
+\item for \emph{all} $V$, including large fields, $|K^{(a)}_X(V)|\le\epsilon\,e^{-\kappa d(X)}$, with $d$ the tree length;
+\item $\sup_a\beta'_a<\infty$.
+\end{itemize}
+Let $\kappa_0$ be the entropy constant of Lemma~\ref{lem:treearea}. If $\epsilon\le\epsilon_0(d)$ and $\kappa\ge\kappa_0+2m'+3$, then $\rho_a$ is the Gibbs density of a gauge-invariant interaction $\Phi_a=\beta'_a\sigma+\Psi_a$, where $\Psi_a$ consists of the cluster terms grouped by support, and
+\[
+\sup_a\|\Psi_a\|_{m'}\le C(d,r)\,\epsilon .
+\]
+Hence \textup{(R1)} and \textup{(R2)} hold at $a'$.
+\end{proposition}
+\begin{proof}
+Pointwise in $V$, the Kotecký--Preiss criterion \cite{KP86} with weight $e^{(\kappa-\kappa_0-1)d(X)}$ gives $\sum_{\mathcal X}\prod K_X=\exp\sum_C\phi_C$, with $\sum_{C\ni b}|\phi_C|e^{(\kappa-\kappa_0-1)d(C)}\le C\epsilon$, uniformly in $V$ because the bound on $K$ holds for all $V$. Put $\Psi_X=-\sum_{\operatorname{supp}C=X}\phi_C$ and average each term over the gauge transformations at its vertices (Remark~\ref{rem:slabunique}(i)). Since $|X|\le c_d(1+d(X))$ and $\operatorname{diam}X\le d(X)$, $\sum_{X\ni b}|X|\|\Psi_X\|e^{m'\operatorname{diam}X}\le C\sum_{C\ni b}(1+d(C))e^{m'd(C)}|\phi_C|\le C'\epsilon$ once $\kappa-\kappa_0-1>m'+1$. A strictly positive continuous density $e^{-H}$ on a finite torus is the Gibbs measure of $H$ for every boundary condition, which is \textup{(R1)}.
+\end{proof}
+\begin{remark}[What the matching requires]\label{rem:Rmatch}
+\textup{(i)} \textup{(R2)} is a sup norm over all fields, while the ultraviolet bounds of \cite{Bal87,Bal88b,Dim11} are proved on small-field analytic domains. Proposition~\ref{prop:Rmatch} identifies the bridge: activities that \emph{contain} the small-field and large-field indicator functions and the large-field suppression, and are bounded for all fields. This is the form of the complete effective densities of \cite{Bal89a,Bal89b}, with the large-field sum assembled as in \cite{Dim13}.
+\textup{(ii)} The same representation at $a_*$, with twist covariance, is Hypothesis~\ref{hyp:BR}. A single input of this kind therefore feeds both \textup{(R1)}--\textup{(R2)} and, through Theorem~\ref{thm:BR}, the bound \textup{(TW$_q$)} of the torus route.
+\textup{(iii)} \textup{(R3)} is not addressed: it asks for convergence of $\Psi_a$ in $\|\cdot\|_m$ as $a\to0$, i.e.\ continuity of the activities along the trajectory.
+\textup{(iv)} Derivative norms, as in \textup{(LF)} and \textup{(MF)}, need more. Sharp domain indicators are not differentiable, so a derivative version of Proposition~\ref{prop:Rmatch} requires smooth partitions of unity in the domain decomposition.
+\end{remark}
+
+
+\subsubsection{The three segments of the flow}\label{sec:segments}
+The flow from $a$ to the physical scale has three segments. In each, a different estimate is available, and none borrows the estimate of another.
+
+\emph{Segment 1: ultraviolet, from $a$ to $a_*$.} This segment is controlled by the ultraviolet construction \cite{Bal87,Bal88b,Bal88c,Bal89a,Bal89b}, applied to the blocking of \S\ref{w:sec:stencil} subject to the admissibility check of Table~\ref{tab:admissible} and Theorem~\ref{thm:transfer}. The variable tracked is the coupling. With $b_0=\frac{11N}{48\pi^2}$,
+\[
+g_{k+1}^{-2}=g_k^{-2}-2b_0\log L+O(g_k^2),
+\]
+and $a_*$ is the first scale with $g\ge g_*$, for a fixed small $g_*$. The output is the block interaction $\Phi^{(a)}_*$ at $a_*$, with the bounds of Hypothesis~\ref{hyp:BR}. This is \textup{\hlink{led:UV}{(UV)}}. Throughout this segment $\alpha^\sharp$ is close to the number of interacting neighbours, since $C_{xy}\ge1-\kappa_N(\beta)\to1$ by Proposition~\ref{prop:dobweak}. No Dobrushin bound is claimed here. The interface with Segment~2 is a fixed object: the admissible untwisted construction at $a_*$ of Definition~\ref{def:admissible}. By Theorem~\ref{thm:transfer}, its twisted counterpart is the same construction with the same constants $(\epsilon,\kappa,r)$, so Segment~2 starts from one specified interaction in both sectors.
+
+\emph{Segment 2: the window, from $a_*$ to the first scale $\ell_\diamond$ with $\alpha^\sharp<1$.} This segment consists of $K$ steps, with $K$ fixed because both ends lie at fixed physical scales (Remark~\ref{rem:mult}). What a proof must supply is the following. The $K$-step map, applied to the limit $\Phi^\infty_*$ of Segment~1, produces $\Phi^\infty_\diamond=\mathrm{RG}^K(\Phi^\infty_*)$ with:
+\begin{enumerate}[label=\textup{(W\arabic*)},itemsep=1pt]
+\item $\alpha^\sharp(\Phi^\infty_\diamond)\le1-\delta$, computed for the full interaction, all loop terms and remainders included (Lemma~\ref{lem:sharpcoef});
+\item finite range, or exponential decay with an explicit rate, $\|\Phi^\infty_\diamond\|_{\sharp,\gamma}<\infty$ for some $\gamma>0$, as required by \textup{(L-exp)};
+\item convergence $\Phi^{(a)}_\diamond\to\Phi^\infty_\diamond$ in $\|\cdot\|_{\sharp,\gamma}$, which is \textup{(R3)} at $\ell_\diamond$.
+\end{enumerate}
+In this segment $g=O(1)$ and $\alpha^\sharp>1$. Small-field expansions do not converge there, and Dobrushin's contraction is not yet available. No estimate for (W1)--(W3) is available here. This is \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} of Hypothesis~\ref{hyp:Ddiamond}, and it is the open part of \textup{(IR)}.
+
+\emph{Segment 3: the Dobrushin regime, from $\ell_\diamond$ on.} Once (W1)--(W3) hold at $\ell_\diamond$, Theorem~\ref{thm:dobclosure} gives \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} with a uniform constant at the block scale $\ell_\diamond$ itself. Route \textup{(P)} then needs no further blocking. Further steps in this regime would require the image interaction to be Gibbs with a controlled Dobrushin constant. That is not needed for any conclusion here, and it is not claimed.
+
+\subsubsection{Dobrushin closure at the physical scale}\label{sec:dobclosure}
+The paper's structure separates three ranges of scales. Ba{\l}aban-type control holds from $a$ up to $a_*$, where $g=g_*$ is small. A fixed number $K$ of steps then crosses the window from $a_*$ to a scale $\ell_\diamond=L^Ka_*$; $K$ is fixed because both ends sit at fixed physical scales (Remark~\ref{rem:mult}). The interaction that must be controlled is therefore the limiting block interaction at $\ell_\diamond$,
+\[
+\Phi^\infty_\diamond=\mathrm{RG}^K(\Phi^\infty_*),
+\]
+and not a fixed-coupling Wilson theory blocked a few times. For a specification $\gamma$ with single-bond conditional laws $\gamma_x(\cdot\mid\xi)$ write
+\[
+C_{xy}(\gamma)=\sup\big\{\|\gamma_x(\cdot\mid\xi)-\gamma_x(\cdot\mid\xi')\|_{\mathrm{TV}}:\ \xi=\xi'\text{ off }y\big\},\qquad\alpha^\sharp(\gamma)=\sup_x\sum_{y\ne x}C_{xy}(\gamma),
+\]
+the Dobrushin coefficients and Dobrushin's constant \cite{Dob68}. Dobrushin's bound gives $\alpha^\sharp\le\alpha_0$ (Lemma~\ref{w:lem:dobcov}). The sharp constant can be much smaller.
+
+\begin{lemma}[Sharp single-bond coefficient for $SU(2)$]\label{lem:sharpcoef}
+For $M\in\R^4$ let $\nu_M(dU)\propto e^{\langle U,M\rangle}d\Haar(U)$ on $SU(2)\cong S^3\subset\R^4$, and put
+\[
+D=\sup_{M\in\R^4,\ |e|=1}\E_{\nu_M}\big|\langle U,e\rangle-\E_{\nu_M}\langle U,e\rangle\big|.
+\]
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\|\nu_M-\nu_{M+\Delta}\|_{\mathrm{TV}}\le\frac12D|\Delta|$.
+\item $D\ge\frac4{3\pi}$, with equality in the supremum over $e$ at $M=0$.
+\item For the $SU(2)$ Wilson specification with coefficient $\beta$, i.e.\ weight $e^{\beta\cdot\frac12\Re\Tr U_p}$ per plaquette, $C_{xy}\le D\beta$ for each of the $18$ bonds $y$ that share a plaquette with $x$, and $C_{xy}=0$ otherwise. So $\alpha^\sharp\le18D\beta$.
+\item For the same specification, $C_{xy}\ge\frac4{3\pi}\beta-O(\beta^2)$ for those $18$ bonds.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Put $\nu_t=\nu_{M+t\Delta}$ and $g=\langle U,\Delta\rangle$. For $0\le f\le1$, $\frac d{dt}\nu_t(f)=\Cov_{\nu_t}(f,g)=\E_{\nu_t}[(f-\frac12)(g-\E_{\nu_t}g)]$, whose absolute value is at most $\frac12\E_{\nu_t}|g-\E_{\nu_t}g|\le\frac12D|\Delta|$. Integrate over $t\in[0,1]$.
+
+(b) At $M=0$, $\nu_0$ is the uniform measure on $S^3$ and $\E\langle U,e\rangle=0$. Writing $\langle U,e\rangle=\cos\theta$, the law of $\theta$ is $\frac2\pi\sin^2\theta\,d\theta$ on $[0,\pi]$. So
+\[
+\E|\langle U,e\rangle|=\frac2\pi\int_0^\pi|\cos\theta|\sin^2\theta\,d\theta=\frac4\pi\int_0^1u^2\,du=\frac4{3\pi}.
+\]
+
+(c) The conditional law of $U_x$ is $\nu_M$ with $M=\beta\sum_{i=1}^6S_i$, the sum of the six staples. A bond $y$ sharing a plaquette with $x$ lies in exactly one staple $S_j$, and changing it changes $M$ by $\Delta=\beta(S_j'-S_j)$, with $|\Delta|\le2\beta$. Apply (a).
+
+(d) Choose the other bonds so that the six staples cancel pairwise, $\sum_iS_i=0$, so that $\nu_M$ is uniform. Then change $y$ so that $S_j'=-S_j$; this gives $M'=-2\beta S_j$. By (b), $\|\nu_0-\nu_{M'}\|_{\mathrm{TV}}=\frac12\E_{\nu_0}|e^{\langle U,M'\rangle}/Z(2\beta)-1|=\frac4{3\pi}\beta+O(\beta^2)$.
+\end{proof}
+\begin{remark}[The value of $D$, and the threshold]\label{rem:sharpcoef}
+A numerical evaluation of the supremum defining $D$ is accurate to $10^{-5}$. It ranges over $|M|\le30$ and all directions $e$, and is attained at $M=0$. It gives $D=0.42442$, against $\frac4{3\pi}=0.42441$ [N]. Lemma~\ref{lem:Dreduce} proves the bound outside a compact set and near $M=0$, and reduces the rest to one monotonicity statement in one variable. With $D=\frac4{3\pi}$, the plaquette part of $\alpha^\sharp$ is at most $7.64\,\beta$, against $18\beta$ from Dobrushin's bound $\alpha^\sharp\le\alpha_0$, so $\alpha^\sharp<1$ holds for $\beta<0.1309$. Other loop terms contribute through their own staples in the same way.
+\end{remark}
+
+\begin{lemma}[Reduction of the sharp coefficient]\label{lem:Dreduce}
+For a unit vector $e$ and $M\in\R^4$ write $M=ae+bf$ with $f\perp e$ a unit vector, $a\in\R$, $b\ge0$, and put $m(a,b)=\E_{\nu_M}|X-\E_{\nu_M}X|$, $X=\langle U,e\rangle$. Then $D=\sup_{a,b}m(a,b)$, and:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item under $\nu_M$, $X$ has density proportional to $e^{ax}s_b(\sqrt{1-x^2})$ on $[-1,1]$, with $s_b(r)=\sinh(br)/b$ and $s_0(r)=r$; and $m(-a,b)=m(a,b)$;
+\item $m(0,b)\le m(0,0)=\frac4{3\pi}$, with strict inequality for $b>0$;
+\item $m(a,b)=\frac4{3\pi}-\frac{13a^2+4b^2}{120\pi}+O\big((a^2+b^2)^{3/2}\big)$, so $M=0$ is a strict local maximum;
+\item if $|M|\ge4$, then $m(a,b)<\frac4{3\pi}$;
+\item if $0.2\le|M|\le4$, then $m(a,b)<\frac4{3\pi}$ (computer-assisted).
+\end{enumerate}
+Consequently $D=\frac4{3\pi}$ as soon as $m(a,b)\le\frac4{3\pi}$ on the disc $\{a>0,\ b\ge0,\ a^2+b^2<0.04\}$. A sufficient condition is
+\begin{quote}
+\textup{(C)} for every $b\ge0$, the function $a\mapsto m(a,b)$ is nonincreasing on $[0,\infty)$,
+\end{quote}
+which with \textup{(ii)} gives $m(a,b)\le m(0,b)\le\frac4{3\pi}$.
+\end{lemma}
+\begin{proof}
+(i) Haar measure on $SU(2)\cong S^3$ is the uniform measure. Write $U=Xe+\sqrt{1-X^2}\,W$ with $W$ a unit vector in $e^\perp$. Under the uniform measure $X$ has density $\frac2\pi\sqrt{1-x^2}$ and, given $X$, $W$ is uniform on the $2$-sphere of $e^\perp$. The weight is $e^{aX+b\sqrt{1-X^2}\langle W,f\rangle}$, and the uniform average of $e^{t\langle W,f\rangle}$ over that sphere is $\sinh t/t$. The reflection $U\mapsto U-2\langle U,e\rangle e$ preserves Haar measure, maps $\nu_{ae+bf}$ to $\nu_{-ae+bf}$ and $X$ to $-X$.
+
+(ii) At $a=0$ the density is even, so $m(0,b)=\E|X|$. Its ratio to the density at $b=0$ is proportional to $\sinh(br)/(br)$, $r=\sqrt{1-x^2}$, which is increasing in $r$ and hence decreasing in $|x|$, strictly if $b>0$. So the law of $|X|$ at $b$ has a decreasing likelihood ratio with respect to its law at $b=0$, and is stochastically smaller. The value at $b=0$ is Lemma~\ref{lem:sharpcoef}(b).
+
+(iii) Put $L=\langle U,M\rangle$ and write $\E_0$ for the uniform measure. Odd moments of $U$ vanish and $\E_0UU^{\mathsf T}=\frac14I$, so $s:=\E_{\nu_M}X=\frac a4+O(|M|^3)$, and for bounded $h$, $\E_{\nu_M}h=\E_0h+\E_0[hL]+\frac12\Cov_0(h,L^2)+O(|M|^3)$. Apply this to $h=|X-s|$. The density of $X$ at $0$ is $\frac2\pi$, so $\E_0|X-s|=\frac4{3\pi}+\frac2\pi s^2+O(s^3)$. Next, $\E_0[|X-s|L]=-s\,\E_0[\operatorname{sign}(X)L]+O(s^2|M|)$ and $\E_0[\operatorname{sign}(X)U]=\frac4{3\pi}e$, which gives $-\frac{4}{3\pi}\cdot\frac{a^2}{4}$. Finally, with $Y=\langle U,f\rangle$ and $\E_0[Y^2\mid X]=\frac{1-X^2}3$: $\E_0|X|^3=\frac8{15\pi}$, so $\Cov_0(|X|,X^2)=\frac1{5\pi}$, $\Cov_0(|X|,Y^2)=-\frac1{15\pi}$, and $\Cov_0(|X|,XY)=0$. Summing, the coefficient of $a^2$ is $\frac1{8\pi}-\frac1{3\pi}+\frac1{10\pi}=-\frac{13}{120\pi}$ and that of $b^2$ is $-\frac1{30\pi}$.
+
+(iv) Put $\kappa=|M|$, $\mu=M/\kappa$, $Z=\langle U,\mu\rangle$ and $A(\kappa)=\E_{\nu_M}Z=I_2(\kappa)/I_1(\kappa)$. For the von Mises--Fisher law on $S^3$, $\E_{\nu_M}UU^{\mathsf T}=\frac A\kappa I+(1-\frac{4A}\kappa)\mu\mu^{\mathsf T}$, so with $e=\cos\vartheta\,\mu+\sin\vartheta\,\nu$, $\nu\perp\mu$, the cross term vanishes by symmetry and $\mathrm{Var}_{\nu_M}X=\cos^2\vartheta\,\mathrm{Var}Z+\sin^2\vartheta\,\frac A\kappa\le\max\big(1-A^2-\frac{3A}\kappa,\frac A\kappa\big)$. By the Cauchy--Schwarz inequality $m(a,b)^2\le\mathrm{Var}_{\nu_M}X$, so it suffices that this maximum is below $\frac{16}{9\pi^2}$. For $\kappa\ge21$: $A/\kappa<1/21$, and Amos's bound \cite{Amo74} $A(\kappa)\ge\kappa/(2+\sqrt{\kappa^2+4})$, increasing in $\kappa$, gives $1-A^2\le0.1732<0.1801$. For $4\le\kappa\le21$: $A$ is increasing, since $A'=\mathrm{Var}Z>0$, so on a cell $[\kappa_i,\kappa_{i+1}]$ one has $1-A^2-\frac{3A}\kappa\le1-A(\kappa_i)^2-\frac{3A(\kappa_i)}{\kappa_{i+1}}$ and $\frac A\kappa\le\frac{A(\kappa_{i+1})}{\kappa_i}$. With cells of length $\frac1{50}$, $A(\kappa_i)$ enclosed by the power series of $I_1,I_2$ with a geometric tail bound, $\pi<3.1416$, and all arithmetic exact in rational numbers, both bounds are below $\frac{16}{9\pi^2}$ on every cell. The check is a short program (ancillary file \texttt{varbound.py}); it uses no floating point.
+
+(v) Cover the region by cells $[a_0,a_1]\times[b_0,b_1]$ and $[-1,1]$ by $2^{16}$ subintervals $[x_0,x_1]$, all with dyadic endpoints. On a cell times a subinterval, the unnormalized density $q=e^{ax}s_b(\sqrt{1-x^2})$ of (i) lies between its corner values, because $ax$ is bilinear, $s_b(r)$ is increasing in $b$ and in $r$, and $r=\sqrt{1-x^2}$ is monotone on each half of $[-1,1]$. Since $a\ge0$, the mean $s$ of $X$ is nonnegative and at least $S_{\mathrm{lo}}/Z_{\mathrm{hi}}=:s_{\mathrm{lo}}$, where $S_{\mathrm{lo}}$ and $Z_{\mathrm{hi}}$ are the enclosures of $\int xq$ and $\int q$ obtained by summing width times range over the subintervals. As $\int(x-s)_+q$ is decreasing in $s$, $m=2\int(x-s)_+q/\int q\le2T_{\mathrm{hi}}/Z_{\mathrm{lo}}$ with $T_{\mathrm{hi}}$ the enclosure of $\int(x-s_{\mathrm{lo}})_+q$. Cells are bisected until this bound is below $4/(3\cdot3.14159266)<\frac4{3\pi}$. The run verifies $26079$ cells, the smallest of side $2^{-11}$. Grid points are exact in binary arithmetic; the program assumes that $\exp$, $\sinh$ and $\sqrt{\ }$ are accurate to a few units in the last place and pads every bound by a relative $10^{-9}$, far above the accumulated rounding error (ancillary file \texttt{annulus.py}).
+\end{proof}
+\begin{remark}[Status of \textup{(C)}]\label{rem:Dreduce}
+\textup{(C)} is verified numerically [N] on the grid $a\in\{0,0.25,\dots,40\}$, $b\in\{0,0.5,\dots,40\}$, $a^2+b^2\le40^2$, by adaptive quadrature of the one-dimensional density of (i); no violation of monotonicity was found, and the maximum of $m$ on the grid is $\frac4{3\pi}$, at the origin. \textup{(C)} is not a general fact about tilts of even log-concave densities: for $e^{-|x|}$ the tilt increases the mean absolute deviation. The expected mechanism is that $V_b=-\log s_b(\sqrt{1-x^2})$ has $V_b''$ nondecreasing in $|x|$ (checked numerically for $b\le40$), so that tilting to the right skews the distribution to the left; by the first-variation formula $\frac12\partial_am=\E[Y_+^2]-\mathrm P(Y>0)\E[Y^2]$, $Y=X-\E X$, this skewness in the form $\mathrm P(Y>0)\ge\frac12\ge\E[Y_+^2]/\E[Y^2]$ for $a>0$ would give \textup{(C)}.
+
+Two shortcuts do not work. First, the tilted law is not smaller than the untilted one in the dispersive order, which would give \textup{(C)} through the dilation order: the density-quantile functions cross, already for $b=0$ and every tested $a\in[0.1,16]$. Second, $m$ is not concave on the whole compact set: numerically its Hessian in $(a,b)$ is negative definite for $|M|\le1.5$ (largest eigenvalue $\le-0.004$) and has a positive eigenvalue at $|M|=2$. Monotonicity of the variance in $a$ would not suffice either, since $m\le(\mathrm{Var}X)^{1/2}$ is not sharp at $M=0$.
+
+What remains is the disc $|M|<0.2$, where the margin $\frac4{3\pi}-m$ vanishes quadratically at $M=0$ and cell enclosures cannot reach. There an interval enclosure of the Hessian, which is an explicit combination of joint cumulants of $|X-s|$, $\operatorname{sign}(X-s)$, $X$, $\langle U,f\rangle$ and the density of $X$ at $s=\E X$, all one-dimensional integrals in closed form after the $W$-average of (i), showing it negative definite (at $M=0$ its eigenvalues are $-\frac{13}{60\pi}$ and $-\frac1{15\pi}$, by (iii)), together with $\nabla m(0)=0$, gives $m\le\frac4{3\pi}$ on the disc and completes the proof of $D=\frac4{3\pi}$. So would a proof of the skewness inequality above.
+\end{remark}
+
+For an interaction $\Phi$ on the block lattice and $\gamma\ge0$ put
+\[
+\|\Phi\|_{\sharp,\gamma}=\sup_x\sum_{X\ni x}|X|\,\|\Phi_X\|_\infty\,e^{\gamma\operatorname{diam}X}.
+\]
+Since the oscillation of $\Phi_X$ is at most $2\|\Phi_X\|_\infty$, $\alpha_m(\Phi)\le\|\Phi\|_{\sharp,m}$.
+
+\begin{lemma}[Stability of $\alpha^\sharp$]\label{lem:dobstab}
+Let $A,R$ be interactions on the block lattice and $\varepsilon=\|R\|_{\sharp,0}$. Then
+\[
+\alpha^\sharp(A+R)\le\tfrac12\big(3e^{2\varepsilon}-1\big)\,\alpha^\sharp(A)+2\varepsilon e^{4\varepsilon}.
+\]
+\end{lemma}
+\begin{proof}
+For a probability measure $\mu$ and a bounded $g$ with $\operatorname{osc}g\le\omega$, write $T_g\mu=e^g\mu/\mu(e^g)$. Then (a) $\|\mu-T_g\mu\|_{\mathrm{TV}}\le\frac12(e^\omega-1)$, because $dT_g\mu/d\mu\in[e^{-\omega},e^\omega]$; and (b) $\|T_g\mu-T_g\nu\|_{\mathrm{TV}}\le\frac12(3e^\omega-1)\|\mu-\nu\|_{\mathrm{TV}}$. For (b), take $g\in[0,\omega]$ and split $T_g\mu-T_g\nu=e^g(\mu-\nu)/\mu(e^g)+e^g\nu\big(1/\mu(e^g)-1/\nu(e^g)\big)$; the first part has variation at most $e^\omega\|\mu-\nu\|_{\mathrm{TV}}$, and the second at most $\frac12|\mu(e^g)-\nu(e^g)|\le\frac12(e^\omega-1)\|\mu-\nu\|_{\mathrm{TV}}$.
+
+The single-bond conditional law of $A+R$ at $x$ is $T_{-R_x(\cdot,\xi)}$ of that of $A$, with $R_x=\sum_{X\ni x}R_X$ and $\operatorname{osc}R_x(\cdot,\xi)\le2\varepsilon$. If $\xi,\xi'$ differ only at $y$, then $R_x(\cdot,\xi')-R_x(\cdot,\xi)$ is a sum over $X\ni x,y$ and has oscillation at most $4s_y$, $s_y=\sum_{X\ni x,y}\|R_X\|_\infty\le\varepsilon$. Tilts compose, so by the triangle inequality, (b) and (a),
+\[
+C_{xy}(A+R)\le\tfrac12(3e^{2\varepsilon}-1)\,C_{xy}(A)+\tfrac12(e^{4s_y}-1)\le\tfrac12(3e^{2\varepsilon}-1)\,C_{xy}(A)+2s_ye^{4\varepsilon}.
+\]
+Sum over $y\ne x$ and use $\sum_{y\ne x}s_y=\sum_{X\ni x}(|X|-1)\|R_X\|_\infty\le\varepsilon$.
+\end{proof}
+
+\begin{hypothesis}[\textup{(D$_\diamond$)}]\label{hyp:Ddiamond}
+There are $\delta>0$ and $\gamma>0$ such that the limiting block interaction $\Phi^\infty_\diamond$ at the physical scale $\ell_\diamond$ satisfies $\|\Phi^\infty_\diamond\|_{\sharp,\gamma}<\infty$ and $\alpha^\sharp(\Phi^\infty_\diamond)\le1-\delta$. This is the full interaction, with all loop terms and remainders included; finite range is the special case of compactly supported $X\mapsto\Phi_X$.
+\end{hypothesis}
+
+\begin{theorem}[Dobrushin closure at the physical scale]\label{thm:dobclosure}
+Assume \textup{\hlink{led:UV}{(UV)}}, \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} with constants $\delta,\gamma$, and convergence $\Phi^{(a)}_\diamond\to\Phi^\infty_\diamond$ in $\|\cdot\|_{\sharp,\gamma}$ as $a\to0$ \textup{(R3)}. Then there are $a_0>0$ and constants $\lambda\ge\delta/2$ and $A$ such that, for all $a\le a_0$, the block specifications at $\ell_\diamond$ satisfy \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} with constant $\lambda$ for every cube and every boundary condition, and $\alpha_\gamma(\Phi^{(a)}_\diamond)\le A$. Hence \textup{(IR)} holds at the block scale $\ell_\diamond$, and conclusions \textup{(i)} and \textup{(iii)} of Theorem~\ref{thm:umbrella} hold with $a_*$ replaced by $\ell_\diamond$, given \textup{\hlink{led:CI}{(CI)}}. Conclusion \textup{(ii)} needs the further inputs of Corollary~\ref{cor:collapsed}(b).
+\end{theorem}
+\begin{proof}
+\emph{Continuity.} Put $\varepsilon_a=\|\Phi^{(a)}_\diamond-\Phi^\infty_\diamond\|_{\sharp,\gamma}\ge\|\Phi^{(a)}_\diamond-\Phi^\infty_\diamond\|_{\sharp,0}$. Lemma~\ref{lem:dobstab} gives $\alpha^\sharp(\Phi^{(a)}_\diamond)\le\frac12(3e^{2\varepsilon_a}-1)(1-\delta)+2\varepsilon_ae^{4\varepsilon_a}$, which is at most $1-\delta/2$ once $\varepsilon_a$ is small, i.e.\ for $a\le a_0$. No range condition is used. Also $\alpha_\gamma(\Phi^{(a)}_\diamond)\le\|\Phi^\infty_\diamond\|_{\sharp,\gamma}+\varepsilon_a=:A$.
+
+\emph{Inequality.} The proof of Lemma~\ref{w:lem:dobPI} uses only that the row sums of the matrix $(C_{xy})$ are at most a number $\alpha<1$: Lemma~\ref{w:lem:osctransport} then contracts $\sum_b\delta_b(P_tf)$ at rate $1-\alpha$. With $\alpha=\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta/2$ it gives $\mathrm{Var}_\mu f\le(\delta/2)^{-1}\mathcal E(f,f)$ for every cube, every boundary condition and every block torus. That is \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} with $\lambda\ge\delta/2$. The argument needs neither finite range nor a single-bond log-Sobolev inequality.
+
+\emph{Conclusion.} The proofs of conclusions (i) and (iii) of Theorem~\ref{thm:umbrella} use \textup{\hlink{led:UV}{(UV)}}, \textup{(IR)} and \textup{\hlink{led:CI}{(CI)}} only, not \textup{(L-exp)} and not \textup{\hlink{hyp:BR}{(BR$_\kappa$)}} at the block scale. Apply them with block scale $\ell_\diamond$. Clustering of the block theory is carried to the transfer matrix of the original theory by Theorem~\ref{w:thm:PIgap} and the hybrid argument of route \textup{(P)}.
+\end{proof}
+\begin{corollary}[Conditional: margin $\Rightarrow$ gap]\label{cor:marginGap}
+Let $C_{xy}(\gamma)=\sup\{\|\gamma_x(\cdot\mid\xi)-\gamma_x(\cdot\mid\xi')\|_{\mathrm{TV}}:\xi=\xi'\text{ off }y\}$ \textup{(}$x$ the influenced site\textup{)}, $\alpha_m(\gamma)=\sup_x\sum_{y\ne x}C_{xy}(\gamma)e^{m\,d(x,y)}$ and $\alpha^\sharp=\alpha_0$, as in Lemmas~\ref{lem:dobstab} and~\ref{lem:dobstabm}. Assume:
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item \textup{\hlink{def:axiomC}{(I1)}--\hlink{def:axiomC}{(I3)}}, i.e.\ \textup{\hlink{led:UV}{(UV)}}, \textup{(R3)} in $\|\cdot\|_{\sharp,\gamma}$ and the single inequality $\alpha^\sharp(\Phi^\infty_\diamond)\le1-\delta$ with $\|\Phi^\infty_\diamond\|_{\sharp,\gamma}<\infty$ \textup{(Hypothesis~\ref{hyp:Ddiamond})};
+\item\phantomsection\label{uv:G} \textup{(G)}: for every $a\le a_0'$, the block law at $\ell_\diamond$ of the Wilson measure, on every finite torus and with every boundary condition, is Gibbs for the interaction $\Phi^{(a)}_\diamond$ of \textup{(R3)};
+\item \textup{\hlink{def:OL}{(OL)}} and the continuum input \textup{\hlink{cont:C1}{(C1)}--\hlink{cont:C5}{(C5)}}, as cited in Proposition~\ref{prop:contgap}.
+\end{enumerate}
+Let $a_0\le a_0'$, $\varepsilon_a$ and $A=\|\Phi^\infty_\diamond\|_{\sharp,\gamma}+\varepsilon_a$ be as in Theorem~\ref{thm:dobclosure}, and put
+\[
+  m_{\mathrm D}:=\min\Big\{\gamma,\ \frac{\gamma\delta}{4A}\Big\}.
+\]
+Then, uniformly in $a\le a_0$ and in the spatial volume:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta/2$ and $\alpha_{m_{\mathrm D}}(\Phi^{(a)}_\diamond)\le1-\delta/4$;
+\item for bounded block observables $F,G$ with supports $S_F,S_G$,
+  \[
+    |\Cov(F,G)|\le\frac4\delta\,|S_F|\,\|F\|_\infty\|G\|_\infty\,e^{-m_{\mathrm D}\,d(S_F,S_G)};
+  \]
+\item $\Spec(H_a)\subset\{0\}\cup[m_{\mathrm D}/\ell_\diamond,\infty)$ on the closure of the centered block-observable vectors;
+\item under \textup{\hlink{def:OL}{(OL)}}, $\Spec(H)\subset\{0\}\cup[m_{\mathrm D}/\ell_\diamond,\infty)$ for the reconstructed continuum Hamiltonian;
+\item \emph{Full gap.} Conclusions \textup{(iii)--(iv)} control only the closure of the centered block-observable vectors. The full mass gap requires additionally ${\rhoT}>0$ and
+  \begin{enumerate}[label=\textup{(N)},leftmargin=*]
+  \item\phantomsection\label{uv:N} the neutral sector beyond the block observables is gapped on the lattice torus, via route~\textup{(P)} and \textup{(U$_*$)(ii)--(iii)}.
+  \end{enumerate}
+  Under \textup{\hlink{def:OL}{(OL)}}, ${\rhoT}>0$ and \textup{\hlink{uv:N}{(N)}}, the full gap satisfies
+  \[
+    m_{\mathrm{gap}}\ge\min\big\{m_{\mathrm D}/\ell_\diamond,\;{\rhoT} L_3\big\}.
+  \]
+  The flux term is ${\rhoT} L_3$, not ${\rhoT}$: since ${\rhoT}=\min_{e\ne0}(E_e-E_0)/L_3$ has dimensions $(\text{mass})^2$, the quantity ${\rhoT} L_3$ is a mass. Neither \textup{\hlink{def:OL}{(OL)}} nor ${\rhoT}>0$ controls the neutral sector; \textup{\hlink{uv:N}{(N)}} is a separate assumption.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) The first bound is the continuity step of Theorem~\ref{thm:dobclosure}, and $\alpha_\gamma(\Phi^{(a)}_\diamond)\le A$ is stated there. For $0<m\le\gamma$ and $d\ge0$, convexity of $x\mapsto e^{xd}$ gives $e^{md}-1\le\frac m\gamma(e^{\gamma d}-1)$, hence
+\[
+  \alpha_m\le\alpha^\sharp+\tfrac m\gamma\,\alpha_\gamma\le1-\tfrac\delta2+\tfrac{m}{\gamma}A\le1-\tfrac\delta4\qquad(m=m_{\mathrm D}).
+\]
+(ii) The proof of Lemma~\ref{w:lem:dobcov} uses only that the weighted row sums of $C=(C_{xy})$ are at most some $\alpha<1$: they are submultiplicative by the triangle inequality for $d$, so $\sum_{y}D_{xy}e^{md(x,y)}\le(1-\alpha)^{-1}$ for $D=\sum_nC^n$, and Dobrushin's comparison theorem applies. It therefore holds with the exact $\alpha_m(\Phi^{(a)}_\diamond)\le1-\delta/4$ in place of the majorant $\alpha_m(\Phi)$ of Lemma~\ref{w:lem:dobcov}, which dominates it. Hypothesis \textup{\hlink{uv:G}{(G)}} puts us in the setting of that lemma. (iii) By reflection positivity and Lemma~\ref{lem:slab}, (ii) is a bound $|\langle F,\widehat T_a^{\,n}F\rangle|\le C_Fe^{-m_{\mathrm D}na/\ell_\diamond}$ for every $n$, with $m_{\mathrm D}$ independent of $F$, up to the support constant. By the spectral theorem the spectral measure of each centered $F$ has no mass above $e^{-m_{\mathrm D}a/\ell_\diamond}$, and the closed subspace spanned by such vectors is contained in the corresponding spectral subspace. (iv) Proposition~\ref{prop:contgap}.
+\end{proof}
+\begin{remark}[From \textup{(D$_\diamond$)} to the weighted Dobrushin bound \textup{(X2)}]\label{rem:Ddiamond-to-X2}
+At the exit scale $\ell_\diamond$, the unweighted bound \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} implies the weighted exit condition \textup{(X2)} of Theorem~\ref{w:thm:crossred}, with $\alpha_{m_{\mathrm D}}(\Phi^{(a)}_\diamond)\le1-\delta/4$ and $m_{\mathrm D}=\min\{\gamma,\gamma\delta/(4A)\}$ uniformly in $a\le a_0$, by Lemma~\ref{lem:dobstabm} and Corollary~\ref{cor:marginGap}(i). This uses convergence \textup{(R3)}, $\Phi^{(a)}_\diamond\to\Phi^\infty_\diamond$ in $\|\cdot\|_{\sharp,\gamma}$, and the Gibbs property \textup{\hyperref[uv:G]{(G)}} of the block law at $\ell_\diamond$ for every torus and boundary condition, which is the quasi-locality condition \textup{(G$_{K-1}$)} of Proposition~\ref{prop:WSk-three-part-decomposition} at the last window step.
+\end{remark}
+\begin{remark}[Reading Corollary~\ref{cor:marginGap}]\label{rem:marginGap}
+\textup{(i)} \emph{Status.} The corollary is an implication. It does not assert that \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}, \textup{(R3)}, \textup{\hlink{uv:G}{(G)}}, \textup{\hlink{def:OL}{(OL)}}, ${\rhoT}>0$ or \textup{\hlink{uv:N}{(N)}} hold. None is proved. The symbol $\alpha_m$ denotes the exact weighted row sum of the Dobrushin matrix here and in Lemmas~\ref{lem:dobstab}, \ref{lem:dobstabm}, Theorem~\ref{w:thm:dobdecim}; in \S\ref{w:sec:dobrushin} the same symbol denotes the interaction-level majorant, which dominates it by Lemma~\ref{w:lem:dobcov}.
+
+\textup{(ii)} \emph{Why \textup{\hlink{uv:G}{(G)}} is essential.} Without \textup{\hlink{uv:G}{(G)}} there is no interaction $\Phi^{(a)}_\diamond$, no Dobrushin coefficients $c_{ij}$, and no Dobrushin chain: the hypothesis \textup{\hlink{def:axiomC}{(I3)}} is not even well-defined. The van Enter--Fern\'andez--Sokal mechanism for non-Gibbsianness is an essential discontinuity of $\mu_{a,\diamond}(\cdot\mid V_{\ne b})$ as a function of $V_{\ne b}$, produced by competition between fibre components when the outside selects one discontinuously.
+
+\textup{(iii)} \emph{The bad set.} The fibre decomposes as $\mathcal F=\mathcal G\cup\mathcal B$, with
+\begin{align*}
+\mathcal B_{\mathrm{sing}}&=\{V_b\text{ near the singular set of the polar projection}\},\\
+\mathcal B_{\mathrm{large}}&=\{V_p:\|\log V_p\|>r_*\text{ for some plaquette}\},\\
+\mathcal B_{\mathrm{deg}}&=\{DQ_bDQ_b^*\text{ has an eigenvalue $<19/2$}\}.
+\end{align*}
+On $\mathcal G=\mathcal F\setminus\mathcal B$: $DQ_b$ bounded below by Proposition~\ref{w:prop:gram}, $J_b$ bounded by Proposition~\ref{w:prop:coarea}, and $D^2Q_b$ bounded at fixed $a$ by compactness. On $\mathcal B$: $J_b$ can degenerate, $D^2Q_b$ is uncontrolled, and the implicit-function argument for fibre trivialisation fails. The bad set is not proved to be small ($\mu(\mathcal B)\le\delta_{\mathrm{LF}}$ is \textup{(UV-LF)}, part of \textup{\hlink{def:axiomC}{(I1)}}), and its boundary meets $\mathcal G$ at the flat twisted configurations of Proposition~\ref{prop:twistsaddle}, where $S_{\mathrm{YM}}=0$.
+
+\textup{(iv)} \emph{Three approaches to \textup{\hlink{uv:G}{(G)}} and their obstructions.}
+\emph{(a) Disagreement percolation on the fine lattice.} A Dobrushin coupling of two fine measures with different outside block data has disagreement branching factor $\alpha^\sharp_{\mathrm{fine}}$. The sharp bound (Remark~\ref{rem:sharpcoef}) gives $\alpha^\sharp_{\mathrm{fine}}\le D\beta\cdot(\text{coordination number})$; the threshold for subcriticality in $d=4$ is $\beta<D^{-1}/18\approx0.131$, while the crossover coupling $\beta_{k_c}$ is of order one. Hence $\alpha^\sharp_{\mathrm{fine}}(\beta_{k_c})\gg1$, disagreement percolates, and the coupling gives no quasilocality at the crossover scale.
+\emph{(b) Implicit function theorem.} On $\mathcal G$, $D_\xi Q_b$ is surjective with bounded right inverse, so the fibre varies continuously with $V$ there. On $\mathcal B$, the right inverse blows up. The full conditional integrates over $\mathcal G\cup\mathcal B$, and without \textup{(UV-LF)} the $\mathcal B$-component weight is not proved small.
+\emph{(c) Block-level coupling.} A Dobrushin coupling at block level needs the block specification, which is the object \textup{\hlink{uv:G}{(G)}} asserts exists. Moreover, $\alpha^\sharp_{\mathrm{block}}\le1-\delta$ is \textup{\hlink{def:axiomC}{(I3)}}, which is assumed, not proved. So the pair $\{$\textup{\hlink{uv:G}{(G)}}, \textup{\hlink{def:axiomC}{(I3)}}$\}$ cannot be established by block coupling alone.
+
+\textup{(v)} \emph{Mutual facilitation of \textup{\hlink{uv:G}{(G)}} and \textup{\hlink{def:axiomC}{(I1)}}.} \textup{\hlink{uv:G}{(G)}} needs the bad-component weight $w_{\mathrm{bad}}$ uniformly small (part of \textup{\hlink{def:axiomC}{(I1)}}) and uniformly continuous in $V_{\ne b}$ (needs uniform $D^2Q_b$, also part of \textup{\hlink{def:axiomC}{(I1)}}). \textup{\hlink{def:axiomC}{(I1)}} can be \emph{stated} without \textup{\hlink{uv:G}{(G)}}: the fibre measure $\mu_{a,k,V}$ exists by disintegration for $\nu$-a.e.\ $V$, and $\sup_V\mu_{a,k,V}(\mathcal B)\le\delta_{\mathrm{LF}}$ is a pointwise supremum. But \emph{proving} it uniformly is harder without quasilocality: a direct Peierls estimate on the constrained fibre needs a uniform action gap at the bad-set boundary, $\inf_{\mathcal B}(S-S_{\mathrm{good}})\ge c>0$ uniformly in $a$, and no such gap exists (the flat twisted configuration has $S_{\mathrm{YM}}=0$ on $\partial\mathcal B$). The practical effect is that neither can be proved first.
+
+\textup{(vi)} \emph{The independent candidate.} Of the three ingredients needed to break the circle---uniform $w_{\mathrm{bad}}$, uniform $D^2Q_b$, and a uniform action gap---only $D^2Q_b$ is a deterministic geometric property of $Q_b$ alone. It does not need \textup{\hlink{uv:G}{(G)}}, does not need the Gibbs measure, and can in principle be checked by direct computation on the explicit $19$-path set. If $\sup_{a,\kappa,V}\|D^2Q_b^{[\kappa]}\|<\infty$ were proved, the implicit-function argument would give uniform fibre trivialisation on $\mathcal G$, the Jacobian would be controlled, and $w_{\mathrm{bad}}$ could be attacked with a controlled fibre. The obstruction is that $D^2Q_b$ grows as $O((\ell/a)^2)$ naively: the double sum $\sum_{i<j}[D\mathfrak u_i,D\mathfrak u_j]$ has $O(L^2)$ terms, $L=\ell/a$, the $19$ paths share most links and their double sums are correlated, and averaging $19$ correlated $O(L^2)$ quantities gives $O(L^2)$, not $O(1)$. No cancellation identity for the $19$-path set is proved. The quantity whose decay \textup{\hlink{uv:G}{(G)}} with a Dobrushin margin requires is explicit. The conditional law of $V_b$ given $V_{\ne b}$ is proportional to $Z(v_b,V_{\ne b})$, the full fine integral with every block constraint imposed, $V_b=v_b$ included, and with the fibre density. For exteriors $V,V'$ that differ only at $b'$, Lemma~\ref{w:lem:tvtanh} gives
+\[
+c^{\mathrm{block}}_{bb'}\le\tanh\Big(\tfrac14\,\osc_{v_b}\big[\log Z(v_b,V_{\ne b})-\log Z(v_b,V'_{\ne b})\big]\Big).
+\]
+Terms independent of $v_b$ cancel. What must decay in $d(b,b')$ is therefore this $v_b$-oscillation, a fine-level cross-ratio of the type in Proposition~\ref{w:prop:covC1}. The decay must hold for every exterior, the bad set included, since \textup{\hlink{uv:G}{(G)}} is a statement about all conditionings.
+\end{remark}
+
+For a bounded self-adjoint operator $T$ on a Hilbert space $\mathcal H$ and a unit vector $\Omega\in\mathcal H$ with $T\Omega=\Omega$, put
+\[
+  \lambda_1(T;\Omega):=\sup\{\langle f,Tf\rangle:\ f\perp\Omega,\ \|f\|=1\}.
+\]
+\begin{lemma}[Compression monotonicity of the gap]\label{lem:compress}
+Let $\Omega\in\mathcal H$ be a unit vector.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Convexity.} On the set of bounded self-adjoint $T$ with $T\Omega=\Omega$, the map $T\mapsto\lambda_1(T;\Omega)$ is convex. If $(T_\omega)$ is a weakly measurable family in this set with $\sup_\omega\|T_\omega\|<\infty$ and $\nu$ is a probability measure, then $\lambda_1\big(\int T_\omega\,d\nu;\Omega\big)\le\int\lambda_1(T_\omega;\Omega)\,d\nu$.
+\item \emph{Compression and powers.} Let $0\le T\le1$ with $T\Omega=\Omega$, let $V:\mathcal K\to\mathcal H$ be an isometry with $V\Omega_{\mathcal K}=\Omega$ for a unit vector $\Omega_{\mathcal K}\in\mathcal K$, and let $L\in\mathbb N$. Then $V^*T^LV\,\Omega_{\mathcal K}=\Omega_{\mathcal K}$ and
+\[
+  \lambda_1(V^*T^LV;\Omega_{\mathcal K})\le\lambda_1(T;\Omega)^L .
+\]
+\item \emph{Absorption of errors.} In the setting of \textup{(b)}, let $T'=V^*T^LV+E$ with $E=E^*$, $E\Omega_{\mathcal K}=0$ and $\|E\|\le\varepsilon$. Then $\lambda_1(T';\Omega_{\mathcal K})\le\lambda_1(T;\Omega)^L+\varepsilon$. In particular, if $\lambda_1(T;\Omega)\le1-\delta$ with $\delta\in(0,1)$ and $\varepsilon\le(1-\delta)-(1-\delta)^L$, then $\lambda_1(T';\Omega_{\mathcal K})\le1-\delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For fixed $f$, $T\mapsto\langle f,Tf\rangle$ is linear, and $\lambda_1(\cdot;\Omega)$ is the supremum of these functionals over the unit sphere of $\Omega^\perp$. For the integral, $\langle f,(\int T_\omega d\nu)f\rangle=\int\langle f,T_\omega f\rangle d\nu\le\int\lambda_1(T_\omega;\Omega)\,d\nu$ for every unit $f\perp\Omega$.
+(b) $V^*V=1$ gives $V^*\Omega=V^*V\Omega_{\mathcal K}=\Omega_{\mathcal K}$, hence $V^*T^LV\Omega_{\mathcal K}=V^*T^L\Omega=\Omega_{\mathcal K}$. If $g\perp\Omega_{\mathcal K}$ then $\langle Vg,\Omega\rangle=\langle Vg,V\Omega_{\mathcal K}\rangle=\langle g,\Omega_{\mathcal K}\rangle=0$. Since $T$ is self-adjoint and fixes $\Omega$, it leaves $\Omega^\perp$ invariant, and $T|_{\Omega^\perp}\ge0$ has spectral supremum $\lambda_1(T;\Omega)$; so $\langle h,T^Lh\rangle\le\lambda_1(T;\Omega)^L\|h\|^2$ for $h\perp\Omega$. With $h=Vg$, $\langle g,V^*T^LVg\rangle\le\lambda_1(T;\Omega)^L\|g\|^2$.
+(c) For unit $g\perp\Omega_{\mathcal K}$, $\langle g,T'g\rangle\le\lambda_1(T;\Omega)^L+\langle g,Eg\rangle\le\lambda_1(T;\Omega)^L+\varepsilon$ by (b). If $\lambda_1(T;\Omega)\le1-\delta$, then $\lambda_1(T;\Omega)^L\le(1-\delta)^L$ and the bound is at most $1-\delta$.
+\end{proof}
+
+\begin{remark}[Spectral isolation across scales]\label{rem:compress}
+\textup{(i)} \emph{Direction of the defect.} For a nonnegative functional $Y_k$ of the scale-$k$ object and a coarse $\sigma$-algebra $\mathcal G_{k+1}$, put $D_k=\E[Y_k\mid\mathcal G_{k+1}]-Y_{k+1}$. The inequality $D_k\ge0$ is $Y_{k+1}\le\E[Y_k\mid\mathcal G_{k+1}]$, an upper bound on $Y_{k+1}$; it places no barrier against $Y_{k+1}\to0$. A lower bound requires $D_k\le\varepsilon_k$, which gives $\E Y_K\ge\E Y_{k_0}-\sum_{k_0\le k<K}\E\varepsilon_k$. For $Y=1-\lambda_1(\,\cdot\,;\Omega)$ with $\Omega$ common to all scales, Lemma~\ref{lem:compress}(a) gives $1-\lambda_1(\E[T_k\mid\mathcal G_{k+1}];\Omega)\ge\E[1-\lambda_1(T_k;\Omega)\mid\mathcal G_{k+1}]$, which is the useful direction. A comparison $\underline c\,\Psi\le Y\le\overline c\,\Psi$ with a convex $\Psi$ does not supply the upper bound on $D_k$: the Jensen defect $\E[\Psi(X)\mid\mathcal G]-\Psi(\E[X\mid\mathcal G])\ge0$ enters that bound with a positive sign, and so does $(\overline c-\underline c)\Psi$; neither is small in the coupling.
+
+\textup{(ii)} \emph{Exact coarse-graining does not close the gap.} Conclusion \textup{(iii)} of Corollary~\ref{cor:marginGap} concerns the compressions $V^*\widehat T_a^{\,n}V$, where $V$ is the inclusion of the closed span of $\Omega$ and the centered block-observable vectors. By Lemma~\ref{lem:compress}(b), passing to block observables cannot lower the isolation; it only restricts the sector, which is why \textup{(v)} and \textup{\hlink{uv:N}{(N)}} are needed for the full gap. By Lemma~\ref{lem:compress}(c), above the scale at which a gap $\delta$ of order one is established, a per-step error in operator norm up to $(1-\delta)-(1-\delta)^L$ is absorbed, and no summability across scales is required.
+
+\textup{(iii)} \emph{Operator-norm perturbation fails below the mass scale.} The transfer operator over physical time $\tau$ has $1-\lambda_1=1-e^{-m\tau}\le m\tau$. By Weyl's inequality, which is sharp, a self-adjoint perturbation of norm $\varepsilon$ certifies no gap smaller than $\varepsilon$; a contour argument for the Riesz projector needs $\varepsilon<\tfrac12(1-\lambda_1)$. An error of order $g_k^2$ at a step with $\tau_k<g_k^2/m$ therefore certifies nothing. In Corollary~\ref{cor:marginGap} the ultraviolet window enters only through the measure, via \textup{(R3)} and \textup{\hlink{uv:G}{(G)}}, and isolation is certified once, at $\ell_\diamond$, by decay of block covariances. It is not propagated upward from the cutoff.
+
+\textup{(iv)} \emph{Normalisation and passage to the limit.} The quadratic-form inequality $\langle f,(1-\mathsf P_{a,T})f\rangle\ge(1-q_T)\|f\|^2$ for $f\perp\Omega_a$ is equivalent to Lemma~\ref{lem:slab}\textup{(i)}, since $\mathsf P_{a,T}\ge0$ by reflection positivity. It must be stated at a fixed physical time $T$: for the one-step operator $\mathsf T_a$ the constant $1-\lambda_1=1-e^{-am}$ tends to $0$ with $a$. Proposition~\ref{prop:contgap} carries such a bound to the reconstructed $H$ through the Schwinger functions, without resolvent convergence of $H_{a_n}$, and its part \textup{(b)} excludes additional vacua. When the inequality is known only on a subspace, such as the block observables, the conclusion holds only on the closure of that subspace.
+
+\textup{(v)} \emph{Notation.} A step bound of the form $\|\mathfrak X_{k+1}-\mathfrak R_k\mathfrak X_k\|\le C g_k^2$ is not the continuum input \textup{\hlink{cont:C1}{(C1)}} of \S\ref{sec:established}. In the present argument its role is played by \textup{(R3)} in $\|\cdot\|_{\sharp,\gamma}$.
+
+\textup{(vi)} \emph{Normalisation of observables.} $\lambda_1(T;\Omega)$ is a supremum of Rayleigh quotients, which are homogeneous of degree zero in $f$. A multiplicative renormalisation $F\mapsto Z_kF$ of the observables therefore leaves it unchanged, exactly. Along $g_k^2\approx(2b_0\Delta(K-k))^{-1}$, $\Delta=\log L$, a per-step drift $1+\gamma_0g_k^2$ of an unnormalised response accumulates to $\prod_k(1+\gamma_0g_k^2)\asymp(\log\tfrac1{a\Lambda})^{\gamma_0/(2b_0)}$, since $\sum_kg_k^2\asymp(2b_0\Delta)^{-1}\log K$. This concerns the convergence of response functionals, which \textup{\hlink{cont:C1}{(C1)}} addresses through renormalised observables, not isolation. A self-normalised quantity also gives an equivalent certificate of the gap: by Lemma~\ref{lem:suscgap}, a uniform bound on integrated correlations is equivalent to isolation.
+\end{remark}
+
+\begin{lemma}[Isolation from a uniform susceptibility bound]\label{lem:suscgap}
+Let $H\ge0$ be self-adjoint on $\mathcal H$ with $H\Omega=0$, $\|\Omega\|=1$, and for $f\perp\Omega$ put $q(f)=\int_{(0,\infty)}E^{-1}\,d\mu_f(E)+\infty\cdot\mu_f(\{0\})\in[0,\infty]$, where $\mu_f$ is the spectral measure of $f$. Let $\mathcal D$ be dense in $\Omega^\perp$ and $M>0$. Then $q(f)\le M\|f\|^2$ for all $f\in\mathcal D$ if and only if $\Spec(H|_{\Omega^\perp})\subset[M^{-1},\infty)$. Moreover, the integrated correlation $\int_0^\infty\langle f,e^{-tH}f\rangle\,dt$ equals $q(f)$.
+\end{lemma}
+\begin{proof}
+If $\Spec(H|_{\Omega^\perp})\subset[M^{-1},\infty)$, then $\mu_f$ lives on $[M^{-1},\infty)$ for $f\perp\Omega$, and $q(f)\le M\|f\|^2$. Conversely, $q$ is the pointwise increasing limit of the bounded continuous quadratic forms $f\mapsto\int\min(E^{-1},n)\,d\mu_f(E)$, so it is lower semicontinuous on $\Omega^\perp$. Hence $q(f)\le M\|f\|^2$ extends from $\mathcal D$ to $\Omega^\perp$. If the spectral projection $P$ of $H|_{\Omega^\perp}$ for $[0,M^{-1}-\eta]$ were nonzero for some $\eta\in(0,M^{-1})$, a unit vector $f\in\operatorname{ran}P$ would have $q(f)\ge(M^{-1}-\eta)^{-1}>M$. So $P=0$ for every such $\eta$. The last statement is $\int_0^\infty e^{-tE}dt=E^{-1}$ for $E>0$, together with Fubini.
+\end{proof}
+
+\begin{lemma}[Running coupling below a fixed physical scale]\label{lem:runcoup}
+Let $L\ge2$, $\Delta=\log L$, $\ell_k=L^ka$ for $0\le k\le K$ with $\ell_K=\ell$, and let $u_0,\dots,u_K>0$ satisfy
+\[
+u_{k+1}-u_k=2b_0\Delta\,u_k^2+r_k,\qquad|r_k|\le\theta\,2b_0\Delta\,u_k^2\qquad(0\le k<K)
+\]
+for some $\theta\in[0,1)$. Put $g_R^2:=u_K$. Then $u_0<u_1<\dots<u_K$, so $\sup_ku_k=g_R^2$, and for $0\le k\le K$
+\[
+\frac{(1-\theta)\,2b_0\log(\ell/\ell_k)}{1+(1+\theta)2b_0\Delta g_R^2}\ \le\ \frac1{u_k}-\frac1{g_R^2}\ \le\ (1+\theta)\,2b_0\log(\ell/\ell_k).
+\]
+The bounds depend on $k$ and $a$ only through the physical ratio $\ell/\ell_k$.
+\end{lemma}
+\begin{proof}
+$u_{k+1}-u_k\in[(1-\theta),(1+\theta)]\cdot2b_0\Delta u_k^2$, which is positive. Hence $u_k<u_{k+1}$ and $u_{k+1}/u_k\le1+(1+\theta)2b_0\Delta u_k\le1+(1+\theta)2b_0\Delta g_R^2$. From $\frac1{u_k}-\frac1{u_{k+1}}=\frac{u_{k+1}-u_k}{u_ku_{k+1}}$,
+\[
+\frac{(1-\theta)2b_0\Delta}{1+(1+\theta)2b_0\Delta g_R^2}\le(1-\theta)2b_0\Delta\frac{u_k}{u_{k+1}}\le\frac1{u_k}-\frac1{u_{k+1}}\le(1+\theta)2b_0\Delta\frac{u_k}{u_{k+1}}\le(1+\theta)2b_0\Delta.
+\]
+Sum over $k,\dots,K-1$ and use $\Delta(K-k)=\log(\ell/\ell_k)$.
+\end{proof}
+
+\begin{remark}[Reading Lemma~\ref{lem:runcoup}]\label{rem:runcoup}
+\textup{(i)} \emph{The hypothesis is the content.} The lemma is elementary once the recursion holds for the marginal coupling of the complete effective action, large fields and irrelevant terms included, with $\theta<1$ uniformly in $a$. That statement is part of \textup{\hlink{def:axiomC}{(I3)}} and is not proved here. It is a statement of the type of \textup{\hlink{cont:C2}{(C2)}}. In the perturbative form $|r_k|\le C_\beta\Delta u_k^3+C_{\mathrm{lat}}(a/\ell_k)^p\Delta u_k^2$, the hypothesis holds with $\theta=(C_\beta\sup_ku_k+C_{\mathrm{lat}})/(2b_0)$ whenever this is $<1$, and the lemma then gives $\sup_ku_k=g_R^2$. At $k=0$ one has $a/\ell_0=1$, so the lattice correction must be small relative to the one-loop term at the cutoff.
+
+\textup{(ii)} \emph{The remainder must be multiplicative.} An additive lattice error $|r_k|\le C(a/\ell_k)^p\Delta$ has $\sum_{k<K}(a/\ell_k)^p\Delta=\Delta\sum_{k<K}L^{-kp}\to\Delta/(1-L^{-p})$, independent of $a$. It does not vanish as $a\to0$. It dominates $u_0\asymp(2b_0\log(\ell/a))^{-1}$ near the cutoff.
+
+\textup{(iii)} \emph{Direction of the flow.} With $k$ increasing toward the infrared, the one-loop term is $+2b_0\Delta u_k^2$ and the bound is fixed by the renormalisation condition $u_K=g_R^2$ at $\ell$. The opposite sign with asymptotically free bare data $u_0(a)\to0$ forces $u_K\le u_0(a)+\sum_k|r_k|$. For a remainder vanishing with $a$ this sends the coupling at the fixed scale $\ell$ to zero.
+
+\textup{(iv)} \emph{Order of limits.} The lemma requires $2b_0\Delta g_R^2$ small, that is $\ell\lesssim\Lambda^{-1}$. In the order $|\Lambda|\to\infty$, then $a\to0$, then $\ell\to\infty$, the last limit leaves the small-coupling regime at the crossover scale. There every small-coupling bound ceases to apply, including bad-set suppression of order $e^{-c/g^2}$, an $O(g^2)$ step remainder and summability. This is the window of \S\ref{sec:windowstep} and Corollary~\ref{cor:dobtension}.
+
+\textup{(v)} \emph{The marginal direction is not damped.} In a Duhamel representation of the scale evolution, a factor $e^{-\gamma(t-s)}$ with $\gamma>0$ contracts only irrelevant directions; along the marginal coupling $\gamma=0$. For Riesz projectors $P,\widetilde P$ of two operators with a common enclosing contour, $\|P-\widetilde P\|<1$ implies $\operatorname{rank}P=\operatorname{rank}\widetilde P$. This is the precise form of isolation that a contour bound certifies. By Remark~\ref{rem:compress}\textup{(iii)}, it cannot be propagated from the cutoff.
+\end{remark}
+
+\begin{remark}[Separating \textup{(R3)} from \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}]\label{rem:R3finite}
+The window $a_*\to\ell_\diamond$ has a fixed number $K=\log_L(\ell_\diamond/a_*)$ of blocking steps, independent of $a$. Write $\Phi^{(a)}_\diamond=R^{(K)}(\Phi^{(a)}_*)$ for the $K$-step map acting on block interactions. Suppose $\Phi^{(a)}_*\to\Phi^\infty_*$ in a norm in which $R^{(K)}$ is defined and continuous at $\Phi^\infty_*$, with values in $\|\cdot\|_{\sharp,\gamma}$. Then \textup{(R3)} holds with $\Phi^\infty_\diamond=R^{(K)}(\Phi^\infty_*)$. This separates convergence from the Dobrushin margin, so that \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} becomes a property of the single interaction $R^{(K)}(\Phi^\infty_*)$. At the level of measures the corresponding statement is automatic: local marginals of the block law at $\ell_\diamond$ are images of those at $a_*$ under a fixed continuous map. At the level of interactions it is not. A blocking map can send Gibbs measures to non-Gibbsian ones, and need not be continuous on interaction spaces \cite{vEFS93}. So both the existence of $R^{(K)}$ on the relevant set and its continuity in $\|\cdot\|_{\sharp,\gamma}$ are open inputs, not consequences of the abstract composition bound $\mathrm{Lip}(R^{(K)})\le\prod_k\mathrm{Lip}(R_k)$.
+\end{remark}
+\begin{corollary}[A derived crossover scale]\label{cor:derivedscale}
+Assume \textup{\hlink{led:UV}{(UV)}}. Assume also that $\Phi^{(a)}_*\to\Phi^\infty_*$ in a norm in which each finite composition $R^{(k)}$ is defined and continuous at $\Phi^\infty_*$, with values in $\|\cdot\|_{\sharp,\gamma}$. Put $\Phi^\infty_k=R^{(k)}(\Phi^\infty_*)$, and suppose the limiting flow enters the Dobrushin region:
+\[
+K_\diamond:=\min\{k\ge0:\ \alpha^\sharp(\Phi^\infty_k)<1,\ \|\Phi^\infty_k\|_{\sharp,\gamma}<\infty\}<\infty .
+\]
+Set $\ell_\diamond=L^{K_\diamond}a_*$ and $\delta=1-\alpha^\sharp(\Phi^\infty_{K_\diamond})>0$. Then \textup{(R3)} and \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} hold at $\ell_\diamond$ with these constants, and the conclusions of Theorem~\ref{thm:dobclosure} follow.
+\end{corollary}
+\begin{proof}
+Continuity of $R^{(K_\diamond)}$ gives \textup{(R3)} at $\ell_\diamond$, as in Remark~\ref{rem:R3finite}. \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} holds by the choice of $K_\diamond$ and $\delta$. Apply Theorem~\ref{thm:dobclosure}. Its continuity step is Lemma~\ref{lem:dobstab}, which gives $\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta/2$ for small $a$.
+\end{proof}
+\noindent The corollary removes the choice of $\ell_\diamond$ in advance. The scale is the first entry of the limiting flow into the Dobrushin region. It does not remove any content. The three remaining statements are the convergence at $a_*$, the existence and continuity of $R^{(k)}$ on interactions (Remark~\ref{rem:R3finite}, \cite{vEFS93}), and the finiteness of $K_\diamond$. The last of these is the crossover problem itself.
+
+\begin{lemma}[Strong-norm bounds and coefficient convergence give weak-norm convergence]\label{lem:coefconv}
+Let $\Phi^{(n)}$ be interactions on the block lattice in a fixed normalized potential representation, with $\sup_n\|\Phi^{(n)}\|_{m'}\le M$ for some $m'>m$. Suppose that for every $R$
+\[
+\sup_{\operatorname{diam}X\le R}\|\Phi^{(n)}_X-\Phi^\infty_X\|_\infty\longrightarrow0\qquad(n\to\infty).
+\]
+This is automatic from convergence for each $X$ when the interactions are translation invariant. Then $\|\Phi^\infty\|_{m'}\le M$ and $\|\Phi^{(n)}-\Phi^\infty\|_m\to0$.
+\end{lemma}
+\begin{proof}
+The bound on $\Phi^\infty$ follows by applying Fatou's lemma to each finite partial sum. For a bond $b$, split $\sum_{X\ni b}|X|e^{m\operatorname{diam}X}\|\Phi^{(n)}_X-\Phi^\infty_X\|_\infty$ at $\operatorname{diam}X=R$. The part with $\operatorname{diam}X\le R$ has at most $N_R$ terms, with $N_R$ independent of $b$ by bounded degree. It is at most $N_RR^{d}e^{mR}\sup_{\operatorname{diam}X\le R}\|\Phi^{(n)}_X-\Phi^\infty_X\|_\infty$. Since $e^{m\operatorname{diam}X}\le e^{-(m'-m)R}e^{m'\operatorname{diam}X}$, the rest is at most $2Me^{-(m'-m)R}$. Choose $R$, then $n$.
+\end{proof}
+Uniformity of coefficient convergence in the position of $X$ is needed, since the supremum over $b$ ranges over infinitely many bonds. Coefficient convergence for each fixed $X$ does not suffice without translation invariance.
+
+\begin{corollary}[Convergence at $a_*$]\label{cor:uvconv}
+Suppose \textup{(U1)} $\sup_{a\le a_*}\|\Phi^{(a)}_*\|_{m'}\le M$, and \textup{(U2)} for every $R$, $\sup_{\operatorname{diam}X\le R}\|\Phi^{(a)}_{*,X}-\Phi^\infty_{*,X}\|_\infty\to0$ as $a\to0$, both uniformly in the volume and the admissible boundary conditions. Then $\|\Phi^{(a)}_*-\Phi^\infty_*\|_m\to0$ for every $m<m'$, with the same uniformity.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:coefconv} along any sequence $a_n\to0$. The limit is fixed by \textup{(U2)}.
+\end{proof}
+\noindent \textup{(U1)} alone gives precompactness in $\|\cdot\|_m$ along subsequences, not a unique limit. \textup{(U2)} is the content. It is convergence of the finitely many coefficients of each bounded support, which is the form in which a fixed-reference-scale renormalization map would supply it (Remark~\ref{rem:citedCI}). Proposition~\ref{prop:Rmatch} gives \textup{(U1)} from an all-field polymer representation.
+
+\begin{proposition}[Subsequential limits of the interaction, and what makes them unique]\label{prop:subseqint}
+Let $\Phi^{(a)}_*$ be translation covariant and gauge invariant, in the potential convention normalized against Haar measure ($\int\Phi_X\,d\Haar(V_i)=0$ for every $i\in X$). Assume \textup{(U1)} and
+\[
+\textup{(N1)}\qquad\sup_{a\le a_*}\sup_b\sum_{X\ni b}|X|\,e^{m'\operatorname{diam}X}\,\|\nabla\Phi^{(a)}_{*,X}\|_\infty<\infty .
+\]
+Then every sequence $a_n\to0$ has a subsequence along which $\Phi^{(a_n)}_*\to\Phi^\infty$ in $\|\cdot\|_m$ for every $m<m'$, with $\|\Phi^\infty\|_{m'}\le M$, and $\Phi^\infty$ normalized, gauge invariant and translation covariant. If moreover the conditional energy differences $H^{(a)}_\Lambda(V)-H^{(a)}_\Lambda(V')$, for $V=V'$ off $\Lambda$, converge uniformly for every finite $\Lambda$, then the limit is unique and \textup{(U2)}, hence Corollary~\ref{cor:uvconv}, holds for the whole family.
+\end{proposition}
+\begin{proof}
+By (N1) and translation covariance, each coefficient family $\{\Phi^{(a)}_{*,X}\}_a$ is uniformly bounded and equi-Lipschitz on the compact $SU(N)^X$. By Arzel\`a--Ascoli and a diagonal extraction over the countably many support representatives, it converges uniformly along a subsequence, simultaneously for all $X$. The normalization, gauge invariance and translation covariance are closed under uniform limits. Lemma~\ref{lem:coefconv} then gives convergence in $\|\cdot\|_m$ and the bound on the limit. Uniqueness: a Haar-normalized potential is determined by its conditional energy differences, by Möbius inversion over subsets of $X$ with the Haar averages \cite[Ch.~2]{Geo11}. So two subsequential limits with the same differences coincide, and every subsequence has the same limit.
+\end{proof}
+\noindent \textup{(U1)} controls amplitudes and tails but not regularity. A uniformly bounded family on a compact group need not have a uniformly convergent subsequence ($\sin n\theta$ on the circle), so \textup{(N1)} or some other equicontinuity is needed. Neither \textup{(N1)} nor the convergence of conditional energy differences is proved here for the Wilson trajectory. Small-field control does not give them for the full normalized interaction, including large-field and multi-block terms (Remark~\ref{rem:Rmatch}).
+
+\begin{proposition}[Interaction-level maps on their domain]\label{prop:rgdomain}
+For a local blocking kernel $T$, let $\mathfrak D(T)$ be the set of interactions $\Phi$ in a fixed interaction space $\mathfrak I$ such that $T$ maps the Gibbs measures of $\Phi$ to Gibbs measures of some $\Phi'\in\mathfrak I$. Put $\mathcal R_T(\Phi)=\Phi'$, and let $\mathfrak D^{(k)}$ be the set on which the $k$-fold composition is defined, every intermediate image lying in the next domain.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item In the interaction space of \cite{vEFS93}, $\mathcal R_T$ is single-valued and Lipschitz on $\mathfrak D(T)$. Hence $R^{(k)}$ is single-valued on $\mathfrak D^{(k)}$, with Lipschitz constant at most the product of the one-step constants.
+\item If $\Phi^{(a)}_*\to\Phi^\infty_*$ and $\Phi^\infty_*$ has a neighbourhood $\mathcal U\subseteq\mathfrak D^{(k)}$, then $\Phi^{(a)}_*\in\mathfrak D^{(k)}$ for small $a$, and $R^{(k)}(\Phi^{(a)}_*)\to R^{(k)}(\Phi^\infty_*)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) is the regularity theorem of \cite{vEFS93}, followed by composition. (b): the $\Phi^{(a)}_*$ eventually lie in $\mathcal U$. Apply (a).
+\end{proof}
+\begin{remark}[What the proposition leaves open]\label{rem:rgdomain}
+\textup{(i)} The Lipschitz statement of \cite{vEFS93} is in their interaction space, a norm without exponential weights. Continuity in $\|\cdot\|_{\sharp,\gamma}$, as Corollary~\ref{cor:derivedscale} needs, is a separate estimate.
+\textup{(ii)} Single-valuedness and continuity hold only on the domain. The domain need not be open, so membership of the limit $\Phi^\infty_*$ in $\mathfrak D^{(k)}$ does not give a neighbourhood. A finite-spacing family can be Gibbsian while its limit is not. Hypothesis (b) is therefore an input.
+\textup{(iii)} A standard sufficient condition for $\Phi\in\mathfrak D(T)$ is uniqueness, uniformly in the coarse configuration, of the fine system constrained by the coarse field \cite{vEFS93,OP90}. A Dobrushin form of that condition is stable under small perturbations of the interaction, which gives the neighbourhood of (b). For the $19$-path map, the gauge-reduced form of this condition is \textup{(BFS$_m$)}. Proposition~\ref{prop:quasiloc} below derives from it the exponential quasilocality of the block specification.
+\textup{(iv)} Passing from a quasilocal, non-null specification to an interaction with finite $\|\cdot\|_m$-norm is a further step. Known representation theorems give uniformly convergent interactions, not exponentially weighted summability in general.
+\end{remark}
+
+\begin{corollary}[Quantitative separation of \textup{(R3)} from the margin]\label{cor:quantsep}
+Let $X_0$ be a normed space of interactions at $a_*$. Suppose there are $r>0$ and constants $L_0,\dots,L_{K-1}$ such that the closed ball $\bar B_{X_0}(\Phi^\infty_*,r)$ lies in $\mathfrak D^{(K)}$, and that for $x,y$ in this ball the $k$-step images satisfy $\|R^{(k+1)}(x)-R^{(k+1)}(y)\|_{X_{k+1}}\le L_k\|R^{(k)}(x)-R^{(k)}(y)\|_{X_k}$, with $X_K$ normed by $\|\cdot\|_{\sharp,\gamma}$. Put $\Lambda=\prod_kL_k$ and $\varepsilon_a=\|\Phi^{(a)}_*-\Phi^\infty_*\|_{X_0}$. Suppose $\Phi^\infty_\diamond=R^{(K)}(\Phi^\infty_*)$ satisfies \textup{(W1)} $\alpha^\sharp\le1-\delta$ and \textup{(W2)} $\|\Phi^\infty_\diamond\|_{\sharp,\gamma}<\infty$. Let $\eta(\delta)>0$ be the root of $\frac12(3e^{2\eta}-1)(1-\delta)+2\eta e^{4\eta}=1-\frac\delta2$. Then for every $a$ with $\varepsilon_a\le\min\big(r,\eta(\delta)/\Lambda\big)$,
+\[
+\|\Phi^{(a)}_\diamond-\Phi^\infty_\diamond\|_{\sharp,\gamma}\le\Lambda\varepsilon_a,\qquad\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\tfrac\delta2,\qquad\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le\|\Phi^\infty_\diamond\|_{\sharp,\gamma}+\eta(\delta).
+\]
+Linearizing, $\eta(\delta)=\frac{\delta}{2(5-3\delta)}(1+O(\delta))$; numerically $\eta(0.1)=0.0104$ and $\eta(0.2)=0.0216$. In particular a rate $\varepsilon_a\le Cg(a)^p$ for the ultraviolet convergence gives an explicit $a_0$ in Theorem~\ref{thm:dobclosure}.
+\end{corollary}
+\begin{proof}
+Iterate the one-step inequalities from $k=0$ to $K-1$; this is the composition bound, applied along the two trajectories, which stay in $\mathfrak D^{(K)}$ by hypothesis. With $\varepsilon=\Lambda\varepsilon_a\le\eta(\delta)$ and $\|\cdot\|_{\sharp,0}\le\|\cdot\|_{\sharp,\gamma}$, Lemma~\ref{lem:dobstab} applied to $A=\Phi^\infty_\diamond$, $R=\Phi^{(a)}_\diamond-\Phi^\infty_\diamond$ gives $\alpha^\sharp\le\frac12(3e^{2\varepsilon}-1)(1-\delta)+2\varepsilon e^{4\varepsilon}\le1-\delta/2$, since the left side increases in $\varepsilon$. The norm bound is the triangle inequality.
+\end{proof}
+\begin{remark}[Two ways to remove the convergence burden]\label{rem:quantsep}
+\textup{(i)} Corollary~\ref{cor:quantsep} is the quantitative form of Remark~\ref{rem:R3finite}: \textup{(W3)} follows from ultraviolet convergence and Lipschitz continuity of the $K$-step map, and \textup{(W1)}, \textup{(W2)} become properties of the single interaction $R^{(K)}(\Phi^\infty_*)$. Its inputs are the ones Remark~\ref{rem:rgdomain} leaves open. These are Lipschitz bounds in the exponentially weighted norm rather than the norm of \cite{vEFS93}; a ball around the limit inside the domain of the composition; and the composition hypothesis that both trajectories stay where the one-step bounds hold. For the $19$-path construction this includes the determinant-normalized polar map, the large-field branch and Gibbsianness of each image.
+
+\textup{(ii)} Corollary~\ref{cor:finitewindow} removes \textup{(W3)} from the gap altogether. It asks the window steps to map explicit sets into explicit sets at every spacing, and asks for no limit, no Lipschitz bound and no ball around $\Phi^\infty_*$. The two routes are not ordered: the Lipschitz route needs regularity of the maps near one trajectory, and the window route needs set-valued enclosures along all trajectories in the sets. The second is the form a computer-assisted proof would verify. Neither proves \textup{(W1)}, which remains the nonperturbative content of the crossover.
+\end{remark}
+
+\begin{proposition}[\textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} supplies the mixing input of \textup{(L-exp)}]\label{prop:Hgamma}
+Assume the hypotheses of Theorem~\ref{thm:dobclosure}, and let $a\le a_0$, $\lambda$, $A$ be as there.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\Phi^{(a)}_\diamond$ satisfies \textup{(H$_\gamma$)} of \S\ref{sec:slabunique} with constants $(A,A,m')$, $m'=\min(\lambda\gamma/(2A),\gamma/4)$, uniformly in $a\le a_0$.
+\item Suppose in addition that $\Psi=\Phi^{(a)}_\diamond+\Xi$ with $\|\Xi\|_{\sharp,\gamma}\le\varepsilon'$, where $\varepsilon'$ is so small that $\frac12(3e^{2\varepsilon'}-1)(1-\frac\delta2)+2\varepsilon'e^{4\varepsilon'}\le1-\frac\delta4$. Then $\Psi$ satisfies \textup{(H$_\gamma$)} with constants $(A+\varepsilon',A+\varepsilon',m'')$, $m''=\min(\delta\gamma/(8(A+\varepsilon')),\gamma/4)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The tail norm is at most $\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le A$, and $\alpha_\gamma(\Phi^{(a)}_\diamond)\le A$. By Theorem~\ref{thm:dobclosure}, every cube with every boundary condition satisfies the Poincar\'e inequality with constant $\lambda$. The proof of Proposition~\ref{w:prop:PIcov} uses $\alpha_m(\Phi)$ only as an upper bound for the weighted column sums $\sum_xC_{xy}e^{md(x,y)}$, so it holds with any $A\ge\alpha_m(\Phi)$ in place of $A_m$. With $m=\gamma$ it gives the bound of Lemma~\ref{lem:SMK} with constants $A$ and $m'$. (b) Lemma~\ref{lem:dobstab} gives $\alpha^\sharp(\Psi)\le1-\delta/4$, and the inequality step of Theorem~\ref{thm:dobclosure} gives the Poincar\'e inequality with constant $\delta/4$ for every cube and boundary condition. The tail norm and $\alpha_\gamma(\Psi)$ are at most $A+\varepsilon'$. Apply Proposition~\ref{w:prop:PIcov} as in (a).
+\end{proof}
+\noindent Part (b) covers the interaction $\Phi_{\mathrm{eff}}$ of Theorem~\ref{thm:BR} when the representation \textup{\hlink{hyp:BR}{(BR$_\kappa$)}} is available at $\ell_\diamond$ with $\Phi=\Phi^{(a)}_\diamond$: the non-full cluster terms $\Xi$ have $\|\Xi\|_{\sharp,\gamma}\le C\epsilon$ once $\kappa-\kappa_0-1>\gamma+1$, by the computation in the proof of Proposition~\ref{prop:Rmatch}.
+\begin{remark}[What the numerics bear on]\label{rem:dobclosure}
+In a Monte Carlo study of $SU(2)$ at bare $\beta=2.3$, the plaquette coefficient of a two-term effective action was fitted by maximum pseudolikelihood after factor-$2$ blockings, using Swendsen-type blocking with staple weight $c=0.1$ on a $16^4$ lattice. On a $32^4$ lattice (30 configurations, jackknife errors) it was $1.216\pm0.001$, $0.251\pm0.002$ and $0.040\pm0.007$ at $2a$, $4a$ and $8a$, the last on a $4^4$ lattice; the rectangle coefficient was $-0.006\pm0.009$ at $8a$. A $16^4$ run gave $1.221$, $0.268$ and $0.075\pm0.028$, the last on a $2^4$ lattice. With Remark~\ref{rem:sharpcoef}, the plaquette part of $\alpha^\sharp$ at $8a$, about $3/\sqrt\sigma$, is then about $0.30$, and about $1.9$ at $4a$. At bare $\beta=2.5$ on $32^4$ the plaquette coefficients were $1.505\pm0.001$, $0.635\pm0.003$ and $0.120\pm0.009$, so the plaquette part of $\alpha^\sharp$ is about $0.92$ at $8a$, about $1.4/\sqrt\sigma$. The two bare couplings do not agree on the physical scale at which $\alpha^\sharp$ crosses $1$: at $\beta=2.3$ it is still about $1.9$ at $4a\approx1.5/\sqrt\sigma$. Blocking with a fixed staple weight is not a renormalization-group trajectory, and the crossing scale depends on the scheme.
+
+This bears on whether \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} can hold; it is not evidence for it in a probative sense. The run is at one bare coupling, not on the trajectory. The fit truncates the interaction. And Monte Carlo estimates are not deterministic bounds. A computer-assisted proof of \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} would need deterministic control of the $K$-step map across the window at coupling of order one. This is the open part of \textup{(IR)}.
+\end{remark}
+
+\subsubsection{The window step}\label{sec:windowstep}
+This subsection states the open part of \textup{(IR)} as a finite list of one-step statements, in the form a computer-assisted proof would verify.
+
+\emph{Data.} $\mathrm{RG}$ is one step of the blocking of \S\ref{w:sec:stencil} with scale factor $L$, acting on gauge-invariant interactions of the block lattice; the window has $K$ steps, from $\ell_0=a_*$ to $\ell_K=\ell_\diamond$ (Remark~\ref{rem:mult}). $\mathcal S$ is a finite set of loop shapes, and for $c\in\R^{\mathcal S}$, $A_c=\sum_{s\in\mathcal S}c_s\sum_{\ell\sim s}\big(1-\tfrac1N\Re\Tr U_\ell\big)$ sums over all translates and rotations $\ell$ of $s$. For $SU(2)$ and shapes passing through each bond at most once, the single-bond conditional laws of $A_c$ are of the form $\nu_M$ of Lemma~\ref{lem:sharpcoef}, so Lemma~\ref{lem:sharpcoef}(a) bounds $\alpha^\sharp(A_c)$ by an explicit function $\bar\alpha(c)$ that is linear in $|c_s|$ with coefficient $D$. The data of the window are boxes $B_0,\dots,B_K\subset\R^{\mathcal S}$, numbers $\varepsilon_0,\dots,\varepsilon_K\ge0$, and a rate $\gamma>0$.
+
+\begin{hypothesis}[Window step \textup{(WS$_k$)}]\label{hyp:WS}
+For every gauge-invariant interaction $\Phi=A_c+R$ with $c\in B_k$ and $\|R\|_{\sharp,\gamma}\le\varepsilon_k$, uniformly in the block torus, the image $\mathrm{RG}(\Phi)$ is the Gibbs measure of an interaction of the form $A_{c'}+R'$ with $c'\in B_{k+1}$ and $\|R'\|_{\sharp,\gamma}\le\varepsilon_{k+1}$.
+\end{hypothesis}
+
+\noindent The initial condition is
+\begin{quote}
+\phantomsection\label{uv:P0}\textup{(P$_0$)} $\Phi^\infty_*=A_{c_0}+R_0$ with $c_0\in B_0$ and $\|R_0\|_{\sharp,\gamma}\le\varepsilon_0$,
+\end{quote}
+with explicit $B_0$, $\varepsilon_0$; and the final check is
+\begin{quote}
+\textup{(F)} $\frac12\big(3e^{2\varepsilon_K}-1\big)\sup_{c\in B_K}\bar\alpha(c)+2\varepsilon_Ke^{4\varepsilon_K}\le1-\delta$ for some $\delta>0$.
+\end{quote}
+
+\begin{proposition}[The window steps give \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}]\label{prop:WS}
+\textup{\hlink{uv:P0}{(P$_0$)}}, \textup{\hlink{hyp:WS}{(WS$_0$)}}--\textup{\hlink{hyp:WS}{(WS$_{K-1}$)}} and \textup{(F)} imply \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} with constants $\delta$ and $\gamma$.
+\end{proposition}
+\begin{proof}
+By induction on $k$, $\mathrm{RG}^k(\Phi^\infty_*)=A_{c_k}+R_k$ with $c_k\in B_k$ and $\|R_k\|_{\sharp,\gamma}\le\varepsilon_k$. At $k=K$, $\|\Phi^\infty_\diamond\|_{\sharp,\gamma}\le\|A_{c_K}\|_{\sharp,\gamma}+\varepsilon_K<\infty$ because $\mathcal S$ is finite, and Lemma~\ref{lem:dobstab} with $\|R_K\|_{\sharp,0}\le\varepsilon_K$ and \textup{(F)} give $\alpha^\sharp(\Phi^\infty_\diamond)\le1-\delta$.
+\end{proof}
+
+\begin{proposition}[Decomposition of \textup{(WS$_k$)} into quasi-locality, box invariance and remainder control]\label{prop:WSk-three-part-decomposition}
+Fix a window step $k\in\{0,\dots,K-1\}$ of \S\ref{sec:windowstep} and a fixed projection $\Pi_{\mathcal S}$ onto the loop-shape couplings $\R^{\mathcal S}$, and define
+\[
+T_k(c):=\Pi_{\mathcal S}\,\mathrm{RG}(A_c),\qquad c\in\R^{\mathcal S}.
+\]
+Suppose the following three conditions hold uniformly in the block torus and volume:
+\begin{enumerate}
+\item[\textbf{(G$_k$)}] \emph{Quasi-locality.} For every gauge-invariant interaction $\Phi=A_c+R$ with $c\in B_k$ and $\|R\|_{\sharp,\gamma}\le\varepsilon_k$, the blocked measure $\mathrm{RG}(\Phi)$ is the Gibbs measure of a quasi-local interaction $A_{T_k(c)}+\mathcal R_k(c,R)$ with $\|\mathcal R_k(c,R)\|_{\sharp,\gamma}<\infty$ uniformly in the volume. (On any finite torus the blocked density $e^{-S_{k+1}}$ always exists; the content is uniform quasi-locality.)
+\item[\textbf{(B$_k$)}] \emph{Box invariance.} $T_k(B_k)\subseteq B_{k+1}$.
+\item[\textbf{(R$_k$)}] \emph{Remainder bound.}
+\[
+\sup_{c\in B_k,\ \|R\|_{\sharp,\gamma}\le\varepsilon_k}\|\mathcal R_k(c,R)\|_{\sharp,\gamma}\le\varepsilon_{k+1}.
+\]
+\end{enumerate}
+Then \textup{\hlink{hyp:WS}{(WS$_k$)}} holds at step $k$. Conversely, if \textup{\hlink{hyp:WS}{(WS$_k$)}} holds via the representation $\mathrm{RG}(A_c+R)\sim A_{T_k(c)}+\mathcal R_k(c,R)$ with $T_k(c)=\Pi_{\mathcal S}\mathrm{RG}(A_c)$, then \textbf{(G$_k$)}, \textbf{(B$_k$)} and \textbf{(R$_k$)} follow.
+
+\smallskip
+\noindent\emph{Status.} \textbf{(B$_k$)} is finite-dimensional and amenable to computer-assisted verification. \textbf{(G$_k$)}, volume-uniform quasi-locality, and \textbf{(R$_k$)}, the uniform remainder bound, where non-abelian structure must enter, are \textbf{open}.
+\end{proposition}
+\begin{proof}
+Suppose \textbf{(G$_k$)}, \textbf{(B$_k$)} and \textbf{(R$_k$)} hold, and let $\Phi=A_c+R$ be gauge invariant with $c\in B_k$ and $\|R\|_{\sharp,\gamma}\le\varepsilon_k$. By \textbf{(G$_k$)}, $\mathrm{RG}(\Phi)$ is the Gibbs measure of $A_{c'}+R'$ with $c':=T_k(c)$ and $R':=\mathcal R_k(c,R)$. By \textbf{(B$_k$)}, $c'\in B_{k+1}$. By \textbf{(R$_k$)}, $\|R'\|_{\sharp,\gamma}\le\varepsilon_{k+1}$ uniformly in the block torus. Thus \textup{(WS$_k$)} holds. Conversely, under \textup{(WS$_k$)} with the given split, every such $\Phi$ maps to the Gibbs measure of $A_{T_k(c)}+\mathcal R_k(c,R)$ with $T_k(c)\in B_{k+1}$ and $\|\mathcal R_k(c,R)\|_{\sharp,\gamma}\le\varepsilon_{k+1}<\infty$ uniformly in the volume, which gives the three conditions.
+\end{proof}
+\begin{corollary}[Finite-window theorem: Dobrushin entry without convergence]\label{cor:finitewindow}
+Suppose that, uniformly in $a\le a_0$, the effective interaction at $a_*$ satisfies \textup{\hlink{uv:P0}{(P$_0$)}}: $\Phi^{(a)}_*=A_{c_0(a)}+R_0(a)$ with $c_0(a)\in B_0$ and $\|R_0(a)\|_{\sharp,\gamma}\le\varepsilon_0$. Assume also \textup{\hlink{hyp:WS}{(WS$_0$)}}--\textup{\hlink{hyp:WS}{(WS$_{K-1}$)}} and \textup{(F)}. Then for every $a\le a_0$, with $\ell_\diamond=L^Ka_*$,
+\[
+\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta,\qquad\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le\sup_{c\in B_K}\|A_c\|_{\sharp,\gamma}+\varepsilon_K .
+\]
+Consequently the block specifications at $\ell_\diamond$ satisfy \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} with constant $\lambda\ge\delta$ for every cube, every boundary condition and every block torus. Given \textup{\hlink{led:UV}{(UV)}} and \textup{\hlink{led:CI}{(CI)}}, conclusions (i) and (iii) of Theorem~\ref{thm:umbrella} hold at block scale $\ell_\diamond$. No convergence \textup{(R3)} is used.
+\end{corollary}
+\begin{proof}
+\textup{\hlink{hyp:WS}{(WS$_k$)}} is stated for every interaction in its set, not only for the limit. So the induction in the proof of Proposition~\ref{prop:WS} applies to $\Phi^{(a)}_*$ for each $a$ and gives $RG^K(\Phi^{(a)}_*)=A_{c_K}+R_K$ with $c_K\in B_K$ and $\|R_K\|_{\sharp,\gamma}\le\varepsilon_K$. Lemma~\ref{lem:dobstab} and \textup{(F)} give the bound on $\alpha^\sharp$. The inequality step of Theorem~\ref{thm:dobclosure} uses only the row-sum bound $\alpha^\sharp\le1-\delta$ at the given $a$, and gives \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} with $\lambda\ge\delta$. Its conclusion step uses \textup{\hlink{led:UV}{(UV)}}, \textup{(IR)} and \textup{\hlink{led:CI}{(CI)}} only.
+\end{proof}
+\begin{definition}[The background-field projection]\label{uv:def:projection}
+Fix a unit $X$ in a Cartan subalgebra of $\mathfrak{su}(N)$ (for $U(1)$, $X=i$). For integers $\lambda\ge1$ and $\epsilon>0$, on a torus whose sides are multiples of $\lambda$ blocks, let $V^{\epsilon,\lambda}$ be the block configuration with $V_{x,1}=\exp\big(\epsilon\sin(2\pi x_2/\lambda)X\big)$ and all other links $\mathbf 1$. For a translation-invariant effective action $S$ whose quadratic form at $V=\mathbf 1$ has a symbol of class $C^2$ at zero momentum (for instance, a gauge-invariant interaction with finite second moments), put
+\[
+\mathcal P(S)=\lim_{\lambda\to\infty}\lim_{\epsilon\to0}\frac{S(V^{\epsilon,\lambda})-S(\mathbf 1)}{S^{\mathrm{Wilson}}(V^{\epsilon,\lambda})-S^{\mathrm{Wilson}}(\mathbf 1)} .
+\]
+$\mathcal P$ is linear, $\mathcal P(S^{\mathrm{Wilson}})=1$, and $\mathcal P$ uses no centre or non-abelian data. For an interaction defined independently of the volume the ratio does not depend on the volume; for the effective actions of finite tori, Hypothesis~\ref{uv:hyp:Preg} requires the limits to exist uniformly in the volume. Given $S_{k+1}$ from the exact blocking step, define $\beta_{k+1}=\mathcal P(S_{k+1})$, $\Phi_{k+1}=S_{k+1}-\beta_{k+1}S^{\mathrm{Wilson}}$, so that $\mathcal P(\Phi_{k+1})=0$, and $u_k=\beta_k/(2N)=g_k^{-2}$. This is the coefficient of $\int F^2$ at long wavelength, the background-field definition of the coupling.
+\end{definition}
+
+\noindent\emph{Dependence on the projection.} Another projection changes the coupling by a scheme transformation $g'^2=g^2+cg^4+\dots$, so $u'=u-c+O(g^2)$: the coupling itself shifts by a constant, and the per-step remainder $R_k$ below changes by $O(g_k^2)$. Thresholds such as $k_*$ move by $O(1)$ steps; Lemma~\ref{uv:lem:stepcount} is unaffected. A projection using centre data would itself be non-abelian input in the sense of Remark~\ref{uv:rem:windowcount}(iv); $\mathcal P$ above does not.
+
+\begin{hypothesis}[\textup{(Rem)}, the remainder bound of \textup{(O1)}]\label{uv:hyp:Rem}
+There are $g_1>0$ and $\rho<2b_0\log L$, independent of $a$, of the volume and of the boundary condition, such that for every $k$ with $g_k<g_1$ along the flow, with $u_k$ defined by $\mathcal P$, one has $u_{k+1}=u_k-2b_0\log L+R_k$ with $|R_k|\le\rho$. Status: OPEN.
+\end{hypothesis}
+
+\begin{lemma}[Step count from a remainder bound]\label{uv:lem:stepcount}
+Let $L>1$ be the blocking factor, $u_k=g_k^{-2}$ the block coupling at step $k$ (counted toward the infrared) defined through the projection $\mathcal P$ of Definition~\ref{uv:def:projection}, and $b_0=\frac{11N}{48\pi^2}$. Fix $0<g_{\mathrm{pert}}<g_1$ and assume
+\[
+u_{k+1}=u_k-2b_0\log L+R_k,\qquad |R_k|\le\rho<2b_0\log L\quad\text{whenever }g_k<g_1. \tag{Rem}
+\]
+Let $k_*=\max\{k:g_k\le g_{\mathrm{pert}}\}$ and $k_1=\min\{k\ge k_*:g_k\ge g_1\}$. Then
+\[
+\frac{g_{\mathrm{pert}}^{-2}-g_1^{-2}}{2b_0\log L+\rho}\ \le\ k_1-k_*\ <\ \frac{g_{\mathrm{pert}}^{-2}-g_1^{-2}}{2b_0\log L-\rho}+2 ,
+\]
+a bound depending only on $N,L,g_{\mathrm{pert}},g_1,\rho$, and in particular uniform in $a$.
+\end{lemma}
+\begin{proof}
+For $k_*\le k<k_1$, $g_k<g_1$, so (Rem) gives $u_k-u_{k+1}\in[2b_0\log L-\rho,\,2b_0\log L+\rho]$, a positive interval; $u_k$ decreases and $g_k$ increases. By definition $u_{k_*}\ge g_{\mathrm{pert}}^{-2}$ and $u_{k_1}\le g_1^{-2}$, so $g_{\mathrm{pert}}^{-2}-g_1^{-2}\le u_{k_*}-u_{k_1}\le(k_1-k_*)(2b_0\log L+\rho)$. Also $u_{k_*+1}<g_{\mathrm{pert}}^{-2}$ and $u_{k_1-1}>g_1^{-2}$; if $k_1-k_*\ge2$, then $(k_1-k_*-2)(2b_0\log L-\rho)\le u_{k_*+1}-u_{k_1-1}<g_{\mathrm{pert}}^{-2}-g_1^{-2}$. The initial value $u_0=2b_0\log(1/a\Lambda)$ does not enter.
+\end{proof}
+
+\noindent\emph{Status.} Lemma~\ref{uv:lem:stepcount} is a proved reduction. Its hypothesis \textup{(Rem)}, uniformly in $a$ along the whole ultraviolet run, is the one-loop running with controlled remainder of \textup{(O1)} (Remark~\ref{w:rem:recplan}(i)), and it is open. Perturbatively $R_k=O(g_k^2\log L)$, so \textup{(Rem)} is expected only for $g_1$ below a threshold set by the two-loop and scheme constants; beyond $g_1$ nothing excludes $R_k$ cancelling $-2b_0\log L$, which would stall the flow. For pure compact $U(1)$ the one-loop coefficient vanishes and the conclusion fails: $k_1=\infty$ from weak coupling.
+
+\begin{remark}[What a proof of \textup{(Rem)} consists of]\label{uv:rem:Remreduce}
+Write one blocking step as a background, the constrained minimizer in the small-field region, plus fluctuations, and split the block action accordingly. Applying $\mathcal P$, the classical term returns $u_k$ exactly at long wavelength, since $\int F^2$ is marginal in four dimensions, and
+\[
+R_k=R_k^{(1)}+R_k^{(2)}+R_k^{(3)}+R_k^{(4)},
+\]
+where $R_k^{(1)}$ is the one-loop fluctuation term minus $-2b_0\log L$, including the gauge-fixing and coarea Jacobians; $R_k^{(2)}$ is the higher-order small-field remainder, perturbatively $O(g_k^2\log L)$; $R_k^{(3)}$ is the large-field contribution, controlled by the defect estimates of \textup{(LF)} and \textup{(BB$_{\mathrm{UV}}$)}, nonperturbatively small; and $R_k^{(4)}=\mathcal P$ applied to the image of $\Phi_k$, which requires the class of interactions visited by the flow to be controlled, as in \textup{\hlink{hyp:WS}{(WS$_k$)}}. Bounds $|R_k^{(i)}|\le\rho_i$ with $\sum_i\rho_i<2b_0\log L$, uniform in $a$, the volume and the boundary condition, are \emph{sufficient} for \textup{(Rem)}. They are not shown to be individually necessary: the four terms could in principle cancel. Each is open beyond the bare step.
+\end{remark}
+
+\begin{remark}[Length of the window, and what its steps must use]\label{uv:rem:windowcount}
+\textup{(i)} \emph{Step count.} With $t$ increasing toward the infrared, $\frac{d}{dt}g_t^{-2}=-2b_0$ at one loop and $\Delta t=\log L$ per step. Lemma~\ref{uv:lem:stepcount} turns this into a step count uniform in $a$, from any fixed perturbative coupling up to a coupling $g_1$ where the remainder bound \textup{(Rem)} holds. It does not reach an arbitrary $g_*$ beyond that range; the window length $K$ of Corollary~\ref{cor:finitewindow} is an input of this form.
+
+\textup{(ii)} \emph{Dimension counting is a scaling eigenvalue, not an estimate.} A coefficient of an operator of engineering dimension $\Delta$ scales by $L^{4-\Delta}$ per step. The actual recursion has corrections $1+O(g_k^2)$, mixing and generation terms, so contraction uniform in $k$ follows only while $g_k$ is small and those terms are controlled in the chosen norm. Near $g_*$ there is no small parameter, and a recursion $c_{k+1}=L^{-2}(1+A)c_k$ with $A>L^2-1$ is consistent with $\Delta=6$ and expands.
+
+\textup{(iii)} \emph{The correct one-step statement.} Blocking a finite-range interaction does not produce a finite-range interaction in general; the block interaction obtained here has exponential tails (\S\ref{sec:edge}). A one-step stability statement must therefore be quasi-local and carry smallness, as \textup{\hlink{hyp:WS}{(WS$_k$)}} does. Compactness of $\beta_k\in[0,\bar\beta]$ and of $SU(N)^m$ bounds single-block quantities, such as $\osc(\beta_{k_c}S_{k_c})\le12\bar\beta$; it does not bound the tail of the blocked interaction, which requires decorrelation of the integrated fine field at each step. Finitely many steps with $O(1)$ constants preserve smallness that is present at $a_*$; they do not create it.
+
+\textup{(iv)} \emph{What the steps must use.} By Corollary~\ref{w:cor:abelian}, the arguments above, dimension counting and compactness hold verbatim for $U(1)$, whose four-dimensional weak-coupling phase is gapless. Every compact gauge group, $U(1)$ included, is gapped at sufficiently small $\beta$ by strong-coupling expansions \cite{OS78}, so the comparison does not exclude a group-blind verification of \textup{(F)} for a window class $B_K$ in the strong-coupling regime. What it excludes is a group-blind passage into the window: for pure compact $U(1)$ the coupling does not grow, and from large $\beta$ no window $\beta\le\bar\beta$ is reached. The non-abelian input must therefore enter \textup{\hlink{uv:P0}{(P$_0$)}} and \textup{\hlink{hyp:WS}{(WS$_k$)}}: the sign $b_0>0$, which carries the flow to $g_1$ (Lemma~\ref{uv:lem:stepcount}), and a nonperturbative statement excluding stalling, or a transition, between $g_1$ and $g_*$. Neither is proved here.
+\end{remark}
+\begin{hypothesis}[\textup{(P-reg)}, regularity of the projection along the flow]\label{uv:hyp:Preg}
+For every $a\le a_0$, every torus and every step $k\le k_c$ of the flow, $S_k$ lies in the domain of $\mathcal P$, and the limits of Definition~\ref{uv:def:projection} are uniform: with $r_k(\lambda)=\lim_{\epsilon\to0}$ of the ratio, there are $\epsilon_0,C>0$ and $\omega(\lambda)\to0$, independent of $a$, the torus and $k$, such that the ratio is within $C\epsilon$ of $r_k(\lambda)$ for $\epsilon\le\epsilon_0$, and $|r_k(\lambda)-\beta_k|\le\omega(\lambda)$. Status: OPEN.
+\end{hypothesis}
+
+\begin{lemma}[\textup{(Rem)} at finite wavelength]\label{uv:lem:finitelambda}
+Assume \textup{(P-reg)} and put $u_k(\lambda)=r_k(\lambda)/(2N)$. If for some $\lambda$ and every $k$ with $g_k<g_1$
+\[
+u_{k+1}(\lambda)=u_k(\lambda)-2b_0\log L+R_k(\lambda),\qquad |R_k(\lambda)|\le\rho',\qquad \rho'+\omega(\lambda)/N<2b_0\log L,
+\]
+then Hypothesis~\ref{uv:hyp:Rem} holds with $\rho=\rho'+\omega(\lambda)/N$. Conversely, \textup{(Rem)} with $\rho$ gives the finite-$\lambda$ bound with $\rho'=\rho+\omega(\lambda)/N$.
+\end{lemma}
+\begin{proof}
+$|u_k-u_k(\lambda)|\le\omega(\lambda)/(2N)$ for every $k$, so $R_k$ and $R_k(\lambda)$ differ by at most $\omega(\lambda)/N$.
+\end{proof}
+
+\noindent So, under \textup{(P-reg)}, \textup{(O1)} is a statement at one fixed wavelength $\lambda$ and in the limit $\epsilon\to0$ at that wavelength; the interchange with $\lambda\to\infty$ is carried by $\omega$.
+
+\begin{hypothesis}[\textup{(Scale)}, the crossover is a physical scale]\label{uv:hyp:scale}
+With $k_c=\min\{k:g_k\ge g_*\}$ and $a_*=L^{k_c}a$, there are $0<c\le C$ independent of $a$ with $c\le\Lambda a_*\le C$. Status: OPEN.
+\end{hypothesis}
+
+\noindent\emph{\textup{(Rem)} does not give \textup{(Scale)}.} Telescoping \textup{(Rem)} from $k=0$, where $u_0=2b_0\log(1/a\Lambda)$, determines $k_*\log L$ only up to an error $\rho k_*/(2b_0)$, which grows like $\log(1/a\Lambda)$: the bound allows $\Lambda aL^{k_*}$ anywhere between $(a\Lambda)^{c}$ and $(a\Lambda)^{-c}$ with $c$ proportional to $\rho/(b_0\log L)$. A uniform scale needs the two-loop term and a summable error, for instance $R_k=-2b_1g_k^2\log L+R_k'$ with $\sum_k|R_k'|$ bounded uniformly in $a$. That is a stronger form of \textup{(O1)}.
+
+\begin{hypothesis}[\textup{(Entry)}, nonperturbative entry into the window]\label{uv:hyp:entry}
+With $k_1$ as in Lemma~\ref{uv:lem:stepcount}, $k_c-k_1\le K_1$ with $K_1$ independent of $a$ (no stalling and no transition between $g_1$ and $g_*$), and the effective interaction at $a_*$ satisfies \textup{\hlink{uv:P0}{(P$_0$)}} uniformly in $a$. Status: OPEN. By Remark~\ref{uv:rem:windowcount}(iv), its proof must use non-abelian structure beyond the sign of $b_0$.
+\end{hypothesis}
+\noindent Heuristic readings of (Entry), through roughening and through adiabatic continuity on $\R^3\times S^1$, are in Remark~\ref{sh:rem:paths}; its place in the renormalization ladder is Remark~\ref{sh:rem:images}(iii).
+
+
+\begin{theorem}[Route \textup{(P)} anchored to the projection; CONDITIONAL]\label{uv:thm:conditional}
+Assume \textup{(P-reg)}, \textup{(Rem)}, \textup{(Scale)}, \textup{(Entry)}, \textup{\hlink{hyp:WS}{(WS$_k$)}} for $k<K$ and \textup{(F)}, and \textup{\hlink{w:hyp:Ustar}{(U$_*$)}} at $a_\diamond=L^Ka_*$ with $\sup_k\alpha_m(\Phi^\diamond_k)\le A<\infty$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $k_1-k_*$ and $k_c-k_1$ are bounded uniformly in $a$, and $a_\diamond$ is a physical length, $c\,L^K\le\Lambda a_\diamond\le C\,L^K$;
+\item for every $a\le a_0$ and every volume, the transfer matrix has a gap at least $m_{\mathrm{SM}}/a_\diamond$ on the closure of the loop vectors, with $m_{\mathrm{SM}}$ as in Theorem~\ref{w:thm:hybrid} and $\lambda\ge\delta$;
+\item this gap passes to $\mathscr H^\tau$ in every subsequential limit (Proposition~\ref{w:prop:limits}(b));
+\item if moreover \textup{\hlink{def:OL}{(OL)}} and \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} hold, the reconstructed continuum Hamiltonian satisfies $\Spec(H)\subset\{0\}\cup[m_A,\infty)$ with $m_A\ge m_{\mathrm{SM}}/a_\diamond$, as in Theorem~\ref{thm:main}(i), through Proposition~\ref{prop:contgap}.
+\end{enumerate}
+Nontriviality of the limit is not asserted.
+\end{theorem}
+\begin{proof}
+(i) Lemma~\ref{uv:lem:stepcount} under \textup{(Rem)}, \textup{(Entry)} for $k_c-k_1$, and \textup{(Scale)} for $a_*$. (ii) Corollary~\ref{cor:finitewindow}, from \textup{(P$_0$)} at $a_*$, \textup{(WS$_k$)} and \textup{(F)}, gives \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} at $\ell_\diamond=a_\diamond$ with $\lambda\ge\delta$ for every cube and boundary condition; with \textup{(U$_*$)} at $a_\diamond$ and $\sup_k\alpha_m\le A$, this is clause (a) and the second branch of clause (b) of Theorem~\ref{w:thm:hybrid}, whose conclusion is (ii); by (i), $a_\diamond$ is a fixed physical length, as Step~0 of that proof requires. (iii) Proposition~\ref{w:prop:limits}(b) with $m=m_{\mathrm{SM}}/a_\diamond$. (iv) Proposition~\ref{prop:contgap}.
+\end{proof}
+
+\begin{remark}[Remaining proof obligations for route \textup{(P)}]\label{uv:rem:routePsummary}
+Theorem~\ref{uv:thm:conditional} is a proved implication; every hypothesis is open along the trajectory:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*,itemsep=0pt]
+\item \textup{(P-reg)}: existence and uniformity in $a$, volume and $k$ of the limits defining $\mathcal P$;
+\item \textup{(Rem)} uniformly in $a$, which by Lemma~\ref{uv:lem:finitelambda} is a statement at one fixed wavelength; this is \textup{(O1)}, and Remark~\ref{uv:rem:Remreduce} lists its four parts;
+\item \textup{(Scale)}, which needs \textup{(O1)} at two-loop accuracy with summable error;
+\item \textup{(Entry)}: no stalling or transition between $g_1$ and $g_*$, and \textup{(P$_0$)} at $a_*$, using non-abelian structure beyond $b_0>0$;
+\item \textup{(WS$_k$)} for $k<K$ and the check \textup{(F)}, which at strong coupling may be group-blind;
+\item \textup{(U$_*$)} at $a_\diamond$ with $\sup_k\alpha_m\le A$;
+\item for the continuum statement, \textup{(OL)} and \textup{(C1)}--\textup{(C5)}; for a nontrivial limit, \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
+\end{enumerate}
+Asymptotic freedom enters through (2) and (3) and reaches only $g_1$.
+\end{remark}
+\begin{remark}[What the reduction exchanges]\label{rem:finitewindow}
+Corollary~\ref{cor:finitewindow} is Reduction~A. The crossover hypothesis \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} and the convergence \textup{(R3)} are replaced by three statements about the complete effective interaction across a window of $K$ steps, where $K$ is fixed and independent of $a$:
+\begin{itemize}[itemsep=0pt]
+\item a uniform bound at $a_*$ in an explicit box and remainder ball, \textup{\hlink{uv:P0}{(P$_0$)}};
+\item $K$ one-step statements, \textup{\hlink{hyp:WS}{(WS$_k$)}};
+\item a scalar check, \textup{(F)}, which is computable once $B_K$ and $\varepsilon_K$ are known.
+\end{itemize}
+The exchange removes convergence from the gap. \textup{(R3)} is still needed to identify the limit of the block theories (Corollary~\ref{cor:derivedscale}) and for \textup{\hlink{def:OL}{(OL)}}, but not for spectral isolation at each spacing. It does not remove the crossover. \textup{\hlink{hyp:WS}{(WS$_k$)}} asks that each blocking step map a set of interactions at coupling of order one into the next set, with Gibbsianness of the image included (Remark~\ref{rem:rgdomain}). It must hold uniformly in the torus and with remainders controlled in $\|\cdot\|_{\sharp,\gamma}$. No small parameter is available, and the Monte Carlo data of Remark~\ref{rem:dobclosure} show that the crossing scale of $\alpha^\sharp$ depends on the blocking scheme. \textup{\hlink{uv:P0}{(P$_0$)}} is an all-field ultraviolet statement of the type of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(i), with explicit constants. A proof of Reduction~A is therefore $K+1$ uniform estimates on the complete effective interaction, the form a computer-assisted proof would take. None of them is proved here.
+\end{remark}
+
+\begin{remark}[Which numbers are missing]\label{rem:WS}
+\textup{(F)} is a finite computation once $B_K$, $\varepsilon_K$ and $D$ are known (Lemma~\ref{lem:Dreduce}). \textup{\hlink{uv:P0}{(P$_0$)}} needs explicit values of the constants of Segment~1; the ultraviolet construction supplies them only as ``for $g_*$ small enough''. Each \textup{\hlink{hyp:WS}{(WS$_k$)}} asks for an enclosure of the coefficient map $c\mapsto c'$ on a box and a deterministic bound $\varepsilon_{k+1}$ on the part of $\mathrm{RG}(\Phi)$ outside the span of $\mathcal S$, together with Gibbsianness of the image. In the window the coupling is of order one, no convergent expansion bounds $\varepsilon_{k+1}$, and $\alpha^\sharp>1$ at the input of each step. The numbers missing for \textup{(IR)} are therefore $\varepsilon_{k+1}$ for $k<K$, and explicit $(B_0,\varepsilon_0)$.
+
+Four further points separate \textup{\hlink{hyp:WS}{(WS$_k$)}} from a finite interval computation.
+\textup{(a)} \emph{Reduction to finitely many numbers.} The remainder $R$ ranges over the infinite-dimensional ball $\{\|R\|_{\sharp,\gamma}\le\varepsilon_k\}$, not over the interval $[0,\varepsilon_k]$. An enclosure certifies \textup{\hlink{hyp:WS}{(WS$_k$)}} only after an analytic bound on $R\mapsto(c',R')$, uniform on that ball, has reduced it to finitely many numbers. Such a bound would consist of a linear part with an explicit operator norm and a nonlinear part with an explicit majorant. No such bound is available at coupling of order one.
+\textup{(b)} \emph{Gibbsianness.} The clause that $\mathrm{RG}(\Phi)$ is a Gibbs measure is a statement of quasilocality in infinite volume, not an inequality between numbers. It becomes finitely checkable only through an analytic criterion with explicit constants, such as a finite-size strong-mixing condition \cite{Oli88,OP90,BCO99}, whose hypotheses must then hold at coupling of order one for the $19$-path map.
+\textup{(c)} \emph{Dimension.} The coefficient map $c\mapsto c'$ is given by integrals over the links of a block, $4L^4$ copies of $SU(N)$. For $SU(2)$ and $L=2$ this is $192$-dimensional, at coupling of order one, and coupled across neighbouring blocks. Monte Carlo estimates are not enclosures.
+\textup{(d)} \emph{Torus size and units.} On a block torus whose period is comparable to the range $r_{\mathcal S}$ of the shapes, the image contains winding terms, including Polyakov-loop and twist contributions. These are not translates of shapes in $\mathcal S$, so they belong to $R'$. They are suppressed by $e^{-\gamma\cdot\text{period}}$, which forces an explicit minimal period; smaller tori form a finite list to be treated separately. A support of fine diameter $d$ has coarse diameter at most $d/L+O(1)$, so the weight $e^{\gamma\operatorname{diam}}$ costs a factor $e^{O(\gamma)}$ per step. Over the $K$ steps this is a fixed constant, which the choice of the $\varepsilon_k$ must absorb.
+\end{remark}

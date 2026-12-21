@@ -1,0 +1,38 @@
+\subsection{Observations: solitons, entropy, and star products}\label{sec:obs}
+The statements of this subsection are observations: no other result depends on them.
+
+\paragraph{Bakry--\'Emery and gradient solitons.} On $(M,g)$ with weight $e^{-f}$, $\Ric_f=\Ric+\Hess f$. The gradient-soliton equation is $\Ric_f=\lambda g$, shrinking for $\lambda>0$. An Einstein metric $\Ric=\lambda g$ with $f$ constant is a trivial shrinking soliton; for the fibre $\mathbb{CP}^{N-1}$ of Lemma~\ref{lem:einstein}, $\lambda=N$.
+\begin{proposition}[Admissible weights]\label{prop:admissible}
+For a weight $S$ on the fibre,
+\[
+\Ric+\Hess S\ \ge\ \big(N+\inf\Hess S\big)\,g,
+\]
+so the curvature criterion of Theorem~\ref{thm:lsi} gives a logarithmic Sobolev inequality $\Ent(\varphi^2)\le\frac2K\E|\nabla\varphi|^2$ with $K=N+\inf\Hess S$ whenever $\inf\Hess S>-N$. Equality $\Ric+\Hess S=Kg$ is the shrinking-soliton equation with $\lambda=K$.
+\end{proposition}
+\begin{proof}
+$\Ric=Ng$ on $\mathbb{CP}^{N-1}$; add $\Hess S\ge(\inf\Hess S)g$; Bakry--\'Emery \cite{BE85}.
+\end{proof}
+\paragraph{Perelman's entropy.} For $\tau>0$ and $\varphi^2=(4\pi\tau)^{-n/2}e^{-f}$ with $\int\varphi^2=1$,
+\[
+\mathcal W(g,f,\tau)=\int_M\big[\tau\big(4|\nabla\varphi|^2+R\varphi^2\big)-\varphi^2\log\varphi^2\big]dV-\frac n2\log(4\pi\tau)-n,
+\qquad\mu(g,\tau)=\inf_f\mathcal W,
+\]
+and $\mu(g,\tau)>-\infty$ is a logarithmic Sobolev inequality at scale $\tau$ with the scalar curvature as potential \cite{Per02}. Critical points satisfy $\Ric+\Hess f=g/(2\tau)$. For $\mathbb{CP}^{N-1}$ ($n=2N-2$, $R=nN$, $\Ric=Ng$) the constant $f$ is critical at $\tau=1/(2N)$. In the inequality of Proposition~\ref{prop:admissible}, $K$ plays the role of $1/(2\tau)$. On flat $\R^n$, $\mu\ge0$ is equivalent to the Gaussian log-Sobolev inequality (Lemma~\ref{sh:lem:perelman}), and the Gaussian is the equality case $\Ric+\Hess f=g$ (Proposition~\ref{sh:prop:soliton}).
+\paragraph{Sharpness of the curvature route.} Lichnerowicz gives $\lambda_1\ge\frac n{n-1}K$; with $n=2N-2$, $K=N$: $\lambda_1\ge\frac{2N(N-1)}{2N-3}$, while $\lambda_1=2N$ (Remark~\ref{rem:ladder}). For $N=4$: $4.8$ against $8$. The logarithmic Sobolev constant from curvature, $K=N$, is half the spectral value.
+
+\paragraph{Duflo, Kirillov, Kontsevich, Gutt.} Let $q(X)=\det^{1/2}\big(\sinh(\ad X/2)/(\ad X/2)\big)$, so that $j=q^2$ is the Haar Jacobian of Remark~\ref{rem:haarconst}. The Duflo map $S(\mathfrak g)^{\mathfrak g}\to Z(U(\mathfrak g))$, $P\mapsto\mathrm{sym}\big(q(\partial)P\big)$, is an algebra isomorphism \cite{Duf77}, and is the linear-Poisson case of Kontsevich's formality \cite{Kon03}. Kirillov's formula
+\[
+\chi_\lambda(e^X)=q(X)^{-1}\int_{\mathcal O_{\lambda+\rho}}e^{i\langle\xi,X\rangle}\,d\beta_{\mathcal O}(\xi)
+\]
+explains the factor $\theta/\sin\theta=j^{-1/2}$ in the image form of the heat kernel $p_t$ on $SU(2)$. For the Gutt product on $C^\infty(\mathfrak g^*)$ \cite{Gut83},
+\[
+\begin{gathered}
+e^{\langle\cdot,X\rangle/\hbar}\star_\hbar e^{\langle\cdot,Y\rangle/\hbar}=e^{\langle\cdot,\mathrm{BCH}(X,Y)\rangle/\hbar},\\
+\mathrm{BCH}(X,Y)=X+Y+\tfrac12[X,Y]+\tfrac1{12}\big([X,[X,Y]]-[Y,[X,Y]]\big)+\dots
+\end{gathered}
+\]
+\paragraph{The plaquette as a star product.} With $U_{x,\mu}=e^{aA_\mu(x)}$, $U_p=U_{x,\mu}U_{x+a\hat\mu,\nu}U^{-1}_{x+a\hat\nu,\mu}U^{-1}_{x,\nu}=e^{\mathrm{BCH}(aA_\mu(x),aA_\nu(x+a\hat\mu),-aA_\mu(x+a\hat\nu),-aA_\nu(x))}$ and
+\[
+\log U_p=a^2F_{\mu\nu}(x)+\tfrac{a^3}2\big(D_\mu F_{\mu\nu}+D_\nu F_{\mu\nu}\big)(x)+O(a^4),\qquad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu+[A_\mu,A_\nu].
+\]
+So the plaquette is the four-fold Gutt product of exponentials with $\hbar\propto a$, and the commutator $[A_\mu,A_\nu]$ is the first-order term of the star product. On class functions the product becomes commutative: $a_\lambda(v)=d_\lambda^{-1}\int v\,\bar\chi_\lambda$ satisfies $a_\lambda(v*v')=a_\lambda(v)a_\lambda(v')$, and $a_\lambda(p_t)=e^{-tC_2(\lambda)/2}$. This is the plaquette-reduced algebra; the root factor $j$ is the only non-commutative remnant, entering through Kirillov's formula.

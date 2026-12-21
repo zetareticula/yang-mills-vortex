@@ -1,0 +1,484 @@
+\section*{The pivot to the continuum: spectral read-out and gluing at the crossover bar}\addcontentsline{toc}{section}{The pivot to the continuum: spectral read-out and gluing at the crossover bar}\label{ct:sec}
+The two preceding sections reduce confinement and the gap to the axioms $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ on the lattice. This section reads both quantities off the continuum object itself. Every reflection-positive time correlator is the Laplace transform of a positive spectral measure, and the gap is the bottom of its support. A zeta function of that measure reads the bottom off as a limit, and its strip of convergence separates the ultraviolet edge from the infrared edge (\hyperref[ct:sec:readout]{``The spectral read-out''}). A gluing theorem then shows that an ultraviolet bound below a crossover time $\ell$ and an infrared bound above it, both uniform in the spacing, pass the read-out to the continuum (\hyperref[ct:sec:gluing]{``Gluing at the crossover bar''}). The continuum is read in the interior of the strip, where the two bounds meet, not at either edge. The read-out applies verbatim to any four-dimensional theory satisfying the Osterwalder--Schrader axioms, by whatever construction it is obtained, and there the gap becomes a statement about that theory alone (\hyperref[ct:sec:intrinsic]{``The read-out on the continuum theory''}). The last part collects the estimates that live below the crossover bar (\hyperref[ct:sec:uv]{``Inputs below the crossover bar''}). Statuses are in the ledger at the end.
+
+\subsection*{The spectral read-out}\label{ct:sec:readout}
+\begin{definition}[Spectral measure, zeta function, strip]\label{ct:def:zeta}
+Let $\mu$ be a nonzero positive Borel measure on $[0,\infty)$ with $C(t):=\int e^{-t\lambda}\,d\mu(\lambda)<\infty$ for every $t>0$. Its \emph{zeta function} is $\zeta(s):=\int\lambda^{-s}\,d\mu(\lambda)\in[0,\infty]$, and for $t_0>0$ its \emph{regularized zeta function} is $\zeta_{t_0}(s):=\int\lambda^{-s}e^{-t_0\lambda}\,d\mu(\lambda)$. The \emph{edges} are
+\[
+\sigma_{\mathrm{UV}}:=\inf\Bigl\{s:\int_{[1,\infty)}\lambda^{-s}d\mu<\infty\Bigr\},\qquad \sigma_{\mathrm{IR}}:=\sup\Bigl\{s:\int_{[0,1)}\lambda^{-s}d\mu<\infty\Bigr\},
+\]
+and the \emph{gap read-out} is $m:=\inf\operatorname{supp}\mu$. For an observable $F$ of a reflection-positive theory with transfer semigroup $e^{-tH}$ and vacuum $\Omega$, $\mu_F$ is the spectral measure of $H$ in the vector $\psi_F=F\Omega-\langle\Omega,F\Omega\rangle\Omega$, so that $C_F(t)=\langle\psi_F,e^{-tH}\psi_F\rangle$ is the connected time correlator, and $m_F:=\inf\operatorname{supp}\mu_F$.
+\end{definition}
+
+\begin{lemma}[Mellin form and the two edges]\label{ct:lem:mellin}
+Let $\mu$ be as in Definition~\ref{ct:def:zeta} with $\mu(\{0\})=0$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item For $s>0$, $\Gamma(s)\,\zeta(s)=\int_0^\infty t^{s-1}C(t)\,dt$, and $\Gamma(s)\,\zeta_{t_0}(s)=\int_0^\infty t^{s-1}C(t+t_0)\,dt$, as identities in $[0,\infty]$.
+\item If $C(t)\le At^{-\kappa}$ for $0<t\le1$, then $\sigma_{\mathrm{UV}}\le\kappa$.
+\item If $C(t)\le Be^{-m_*t}$ for $t\ge T$, then $\operatorname{supp}\mu\subset[m_*,\infty)$ and $\sigma_{\mathrm{IR}}=\infty$.
+\item $\zeta_{t_0}(s)<\infty$ for every $s\le0$, so the regularized zeta function has no ultraviolet edge.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $\lambda>0$, $\Gamma(s)\lambda^{-s}=\int_0^\infty t^{s-1}e^{-t\lambda}dt$; integrate against $\mu$, respectively $e^{-t_0\lambda}\mu$, and apply Tonelli. (ii) Let $s>\kappa$, $s>0$. By (i) applied to $\mu|_{[1,\infty)}$, $\Gamma(s)\int_{[1,\infty)}\lambda^{-s}d\mu\le\int_0^1t^{s-1}C(t)\,dt+\int_1^\infty t^{s-1}\int_{[1,\infty)}e^{-t\lambda}d\mu\,dt$. The first integral is at most $A\int_0^1t^{s-1-\kappa}dt<\infty$. For $t\ge1$ and $\lambda\ge1$, $e^{-t\lambda}\le e^{-(t-1)}e^{-\lambda}$, so the second is at most $C(1)\int_1^\infty t^{s-1}e^{-(t-1)}dt<\infty$. (iii) If $\mu([0,m_*-\varepsilon])>0$ for some $\varepsilon>0$, then $C(t)\ge\mu([0,m_*-\varepsilon])e^{-(m_*-\varepsilon)t}$, which contradicts the bound as $t\to\infty$. With $\operatorname{supp}\mu\subset[m_*,\infty)$, $\int_{[0,1)}\lambda^{-s}d\mu\le\max(1,m_*^{-s})\,\mu([m_*,1))<\infty$ for every $s$. (iv) $\lambda^{|s|}e^{-t_0\lambda}\le c_{s,t_0}e^{-t_0\lambda/2}$ and $C(t_0/2)<\infty$.
+\end{proof}
+
+\begin{proposition}[Log-convexity]\label{ct:prop:logconvex}
+The set where $\zeta<\infty$ is an interval, and $\log\zeta$ is convex on it; the same holds for $\zeta_{t_0}$ and for $\log C$ on $(0,\infty)$.
+\end{proposition}
+\begin{proof}
+For $s=\theta s_1+(1-\theta)s_2$, H\"older's inequality with exponents $1/\theta$, $1/(1-\theta)$ applied to $\lambda^{-\theta s_1}\cdot\lambda^{-(1-\theta)s_2}$ gives $\zeta(s)\le\zeta(s_1)^\theta\zeta(s_2)^{1-\theta}$. The same argument applies to $e^{-t_0\lambda}\mu$ and, with $e^{-t\lambda}$ in place of $\lambda^{-s}$, to $C$.
+\end{proof}
+
+\begin{theorem}[Gap read-out]\label{ct:thm:readout}
+Let $\mu$ be as in Definition~\ref{ct:def:zeta} and $t_0>0$. Then
+\[
+m=\inf\operatorname{supp}\mu=\lim_{s\to\infty}\zeta_{t_0}(s)^{-1/s},
+\]
+with the convention $\zeta_{t_0}(s)^{-1/s}=0$ when $\zeta_{t_0}(s)=\infty$. If $m>0$, then also $m=\lim_{s\to\infty}\zeta(s)^{-1/s}$ whenever $\mu$ is finite.
+\end{theorem}
+\begin{proof}
+The measure $\nu=e^{-t_0\lambda}\mu$ is finite, with total mass $C(t_0)$, and has the same null sets as $\mu$, so $\operatorname{ess\,sup}_\nu\lambda^{-1}=m^{-1}$ (read as $\infty$ if $m=0$). For a finite measure and a nonnegative function $f$, $\|f\|_{L^s(\nu)}\ge\nu(\{f>c\})^{1/s}c\to c$ for every $c<\|f\|_\infty$, so $\liminf_s\|f\|_{L^s}\ge\|f\|_\infty$; and if $\|f\|_\infty<\infty$, then $\|f\|_{L^s}\le\nu(\text{total})^{1/s}\|f\|_\infty\to\|f\|_\infty$. With $f=\lambda^{-1}$, $\|f\|_{L^s(\nu)}=\zeta_{t_0}(s)^{1/s}$. If $m>0$ both bounds apply and give $\zeta_{t_0}(s)^{1/s}\to m^{-1}$. If $m=0$, the lower bound gives $\zeta_{t_0}(s)^{1/s}\to\infty$, so $\zeta_{t_0}(s)^{-1/s}\to0$. The last sentence is the same argument with $\nu=\mu$.
+\end{proof}
+
+\begin{proposition}[Effective mass: monotone, and an upper bound for the gap]\label{ct:prop:meff}
+Let $\mu$ be as in Definition~\ref{ct:def:zeta}. Then $m_{\mathrm{eff}}(t):=-\frac{d}{dt}\log C(t)$ is nonincreasing on $(0,\infty)$, $m_{\mathrm{eff}}(t)\ge m$ for every $t$, and $m_{\mathrm{eff}}(t)\downarrow m$ as $t\to\infty$. In particular each value $m_{\mathrm{eff}}(t)$, at any single time, is a rigorous upper bound for the gap read-out $m$.
+\end{proposition}
+\begin{proof}
+$m_{\mathrm{eff}}(t)=\int\lambda\,d\pi_t$, the mean of $\lambda$ under the probability measure $\pi_t\propto e^{-t\lambda}\mu$. Its derivative is $-\operatorname{Var}_{\pi_t}(\lambda)\le0$, which is Proposition~\ref{ct:prop:logconvex} for $C$. Since $\pi_t$ is carried by $\operatorname{supp}\mu$, $m_{\mathrm{eff}}(t)\ge m$. Fix $\varepsilon>0$ and put $\alpha:=\mu([m,m+\varepsilon/2])$, which is positive by the definition of $m$; then $C(t)\ge\alpha e^{-t(m+\varepsilon/2)}$. For $t\ge2$ and $\lambda\ge m+\varepsilon$, $\lambda e^{-t\lambda}\le\frac2e\,e^{-(t-1/2)\lambda}\le\frac2e\,e^{-(t-1)(m+\varepsilon)}e^{-\lambda/2}$, so
+\[
+\int_{[m+\varepsilon,\infty)}\lambda\,d\pi_t\ \le\ \frac{2\,C(1/2)}{e\,\alpha}\,e^{m+\varepsilon}\,e^{-t\varepsilon/2}\ \longrightarrow\ 0 .
+\]
+Since $\int_{[m,m+\varepsilon)}\lambda\,d\pi_t\le m+\varepsilon$, $\limsup_tm_{\mathrm{eff}}(t)\le m+\varepsilon$.
+\end{proof}
+
+\begin{corollary}[Exponential decay is the gap]\label{ct:cor:decay}
+For $m_*>0$ the following are equivalent: \textup{(a)} $C(t)\le Be^{-m_*t}$ for all $t\ge T$, for some $B,T$; \textup{(b)} $\operatorname{supp}\mu\subset[m_*,\infty)$. Under \textup{(b)}, $C(t)\le e^{-m_*(t-t_1)}C(t_1)$ for all $t\ge t_1>0$.
+\end{corollary}
+\begin{proof}
+(a)$\Rightarrow$(b) is Lemma~\ref{ct:lem:mellin}(iii). Under (b), $e^{-t\lambda}=e^{-(t-t_1)\lambda}e^{-t_1\lambda}\le e^{-m_*(t-t_1)}e^{-t_1\lambda}$ on the support; integrate.
+\end{proof}
+
+\begin{example}[An infinite infrared edge without a gap]\label{ct:ex:nogap}
+Let $d\mu=e^{-1/\lambda}\,d\lambda$ on $(0,1)$. Every negative moment $\int_0^1\lambda^{-s}e^{-1/\lambda}d\lambda$ is finite, so $\sigma_{\mathrm{IR}}=\infty$, while $\inf\operatorname{supp}\mu=0$ and $C(t)$ decays like $e^{-2\sqrt t}$ up to powers. Thus the gap is read by Theorem~\ref{ct:thm:readout}, not by the position of the infrared edge alone.
+\end{example}
+
+\begin{remark}[The flux-sector read-out]\label{ct:rem:flux}
+On a spatial torus the electric-flux sectors give, for each $e\ne0$, a positive measure $\mu_e$ with atoms at $E^e_n-E_0$ (Lemma~\ref{lem:twistfe}, Theorem~\ref{thm:fluxmeasure}). Theorem~\ref{ct:thm:readout} applied to $\mu_e$ reads $E^e_0-E_0$, and Theorem~\ref{w:thm:rho2} converts it into $\rhoT$. The sectors are obtained by Fourier projection over the twists, and the projection acts on classes: if $Z(k)=\sum_Rw(R)\chi_R(k)$ with characters $\chi_R$ of a finite abelian group $\mathsf A$ of twists, then $|\mathsf A|^{-1}\sum_{k\in\mathsf A}\overline{\chi(k)}Z(k)=\sum_{R:\,\chi_R=\chi}w(R)$, by orthogonality of characters. It returns the total weight of all networks carrying a given class, and a single weight $w(R_0)$ only when $R\mapsto\chi_R$ is injective.
+\end{remark}
+
+\begin{remark}[Classification by the read-out]\label{ct:rem:classes}
+The two read-outs sort a theory into three classes.
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.22\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
+\hline
+Class & $m_F$ on a total set & flux read-out $E^e_0-E_0$ & time correlators\\
+\hline
+confining, gapped & $\ge m_*>0$ & $>0$, so $\rhoT>0$ & exponential\\
+gapped, flux unconfined & $\ge m_*>0$ & $0$ & exponential\\
+gapless & $0$ & --- & slower than exponential\\
+\hline
+\end{tabular}
+\end{center}
+The free Maxwell field is gapless: its field-strength correlators decay as powers of $t$. The first row is the content of Theorem~\ref{core:thmII}.
+\end{remark}
+
+\subsection*{Gluing at the crossover bar}\label{ct:sec:gluing}
+Let $\mu^{(a)}$, $a\in(0,a_*]$, be spectral measures as in Definition~\ref{ct:def:zeta}, with transforms $C^{(a)}$, for one observable at spacing $a$, in physical units. Fix a crossover time $\ell>0$ and consider:
+\begin{enumerate}[label=\textup{(\Alph*)},itemsep=1pt]
+\item[\textup{(C)}] $C^{(a)}(t)\to C(t)$ for every $t>0$ along a sequence $a\to0$.
+\item[\textup{(UV$_\kappa$)}] $C^{(a)}(t)\le At^{-\kappa}$ for $0<t\le\ell$, uniformly in $a$.
+\item[\textup{(IR$_{m_*}$)}] $C^{(a)}(t)\le Be^{-m_*t}$ for $t\ge\ell$, uniformly in $a$.
+\end{enumerate}
+
+\begin{theorem}[Gluing]\label{ct:thm:gluing}
+Assume \textup{(C)}, \textup{(UV$_\kappa$)} and \textup{(IR$_{m_*}$)}. Then:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item There is a unique positive measure $\mu$ with $C(t)=\int e^{-t\lambda}d\mu$ for $t>0$, and $e^{-t_0\lambda}\mu^{(a)}\to e^{-t_0\lambda}\mu$ weakly for every $t_0>0$.
+\item $\operatorname{supp}\mu^{(a)}\subset[m_*,\infty)$ for every $a$, and $\operatorname{supp}\mu\subset[m_*,\infty)$: the gap read-out satisfies $m\ge m_*$.
+\item $\zeta^{(a)}_{t_0}(s)\to\zeta_{t_0}(s)$ for every $s>0$ and $t_0>0$, and $\zeta^{(a)}(s)\to\zeta(s)<\infty$ for every $s>\max(\kappa,0)$, provided $\mu^{(a)}(\{0\})=0$.
+\item $m_{\mathrm{eff}}(t)\ge m_*$ for every $t>0$, for the limit and for every $a$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Each $C^{(a)}$ is completely monotone on $(0,\infty)$, and so is the finite pointwise limit $C$; by Bernstein's theorem $C$ is the Laplace transform of a unique positive measure, and the continuity theorem for Laplace transforms gives the weak convergence of the finite measures $e^{-t_0\lambda}\mu^{(a)}$ \cite[Ch.~XIII]{Fel71}. (ii) Lemma~\ref{ct:lem:mellin}(iii) applies to each $\mu^{(a)}$ by (IR$_{m_*}$), and to $\mu$ because the bound passes to the pointwise limit. (iii) By Lemma~\ref{ct:lem:mellin}(i), $\Gamma(s)\zeta^{(a)}(s)=\int_0^\infty t^{s-1}C^{(a)}(t)dt$. The integrand converges pointwise by (C) and is dominated by $At^{s-1-\kappa}$ on $(0,\ell]$ and by $Bt^{s-1}e^{-m_*t}$ on $[\ell,\infty)$, which is integrable for $s>\max(\kappa,0)$; dominated convergence applies. For $\zeta_{t_0}$ the integrand is $t^{s-1}C^{(a)}(t+t_0)$, dominated by $\max(At_0^{-\kappa},Be^{-m_*\ell})\,t^{s-1}$ on $(0,\ell]$ and by $Bt^{s-1}e^{-m_*t}$ beyond, integrable for every $s>0$. (iv) Proposition~\ref{ct:prop:meff} and (ii).
+\end{proof}
+
+\begin{corollary}[The axiom $(\mathfrak G)$ supplies the infrared bound]\label{ct:cor:Gsupplies}
+Under $\hyperref[core:G]{(\mathfrak G)}$ and \textup{(UV$_\kappa$)}, \textup{(IR$_{m_*}$)} holds with $B=A\ell^{-\kappa}e^{m_*\ell}$, for the connected time correlator of every observable. Hence, with \textup{(C)}, Theorem~\ref{ct:thm:gluing} applies.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{mg:thm:mvmg}, $\|T_t|_{\Omega^\perp}\|\le e^{-m_*t}$ at every spacing, so $\operatorname{supp}\mu^{(a)}\subset[m_*,\infty)$, and Corollary~\ref{ct:cor:decay} with $t_1=\ell$ gives $C^{(a)}(t)\le e^{-m_*(t-\ell)}C^{(a)}(\ell)\le e^{-m_*(t-\ell)}A\ell^{-\kappa}$.
+\end{proof}
+
+\begin{remark}[Where the continuum is read]\label{ct:rem:middle}
+The ultraviolet hypothesis controls $t\le\ell$ and fixes the ultraviolet edge $\sigma_{\mathrm{UV}}\le\kappa$; the infrared hypothesis controls $t\ge\ell$ and fixes the support. Neither edge of the strip carries the continuum limit: the convergence of Theorem~\ref{ct:thm:gluing}(iii) holds for $s$ in the interior, where the two dominating functions are joined at the crossover time $\ell$. The time $\ell$ is the crossover bar of Proposition~\ref{nu:prop:window}, read in Euclidean time. The regularized function $\zeta_{t_0}$ removes the ultraviolet edge altogether, and Theorem~\ref{ct:thm:readout} shows that it still reads the gap.
+\end{remark}
+
+\subsection*{The read-out on the continuum theory}\label{ct:sec:intrinsic}
+\begin{theorem}[Intrinsic gap criterion]\label{ct:thm:intrinsic}
+Let $(\mathcal H,H,\Omega)$ be the Hilbert space, Hamiltonian and vacuum reconstructed from a Euclidean theory satisfying the Osterwalder--Schrader axioms \cite{OS73,OS75}. Let $\mathcal D$ be a set of positive-time observables whose vectors $\{\psi_F:F\in\mathcal D\}$ are total in $\Omega^\perp$. If every $F\in\mathcal D$ has $C_F(t)\le K_Fe^{-m_*t}$ for $t\ge t_F$, then $\operatorname{spec}(H|_{\Omega^\perp})\subset[m_*,\infty)$. In particular $\Omega$ is the unique vacuum and the theory has mass gap at least $m_*$.
+\end{theorem}
+\begin{proof}
+By the spectral theorem $C_F(t)=\int e^{-t\lambda}d\mu_F$, with $\mu_F$ the spectral measure of $H$ in $\psi_F$. Corollary~\ref{ct:cor:decay} gives $\operatorname{supp}\mu_F\subset[m_*,\infty)$, that is, $E_H([0,m_*))\psi_F=0$. The bounded operator $E_H([0,m_*))$ restricted to $\Omega^\perp$ vanishes on a total set, hence vanishes.
+\end{proof}
+
+\begin{corollary}[Bridge]\label{ct:cor:bridge}
+Let a four-dimensional Yang--Mills theory satisfy the Osterwalder--Schrader axioms, by whatever construction. It has a mass gap at least $m_*$ as soon as its connected time correlators decay at rate $m_*$ on a set of observables whose vectors are total in $\Omega^\perp$. For the reflection-positive limits of Proposition~\ref{w:prop:limits}, the axiom $\hyperref[core:G]{(\mathfrak G)}$ supplies this decay (Theorem~\ref{mg:thm:mvmg}, Corollary~\ref{ct:cor:Gsupplies}).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{ct:thm:intrinsic}.
+\end{proof}
+
+\begin{remark}[The intrinsic form of the two axioms]\label{ct:rem:intrinsic}
+Theorem~\ref{ct:thm:intrinsic} requires no uniformity in the spacing: it is a property of one continuum theory. Uniform lattice bounds are one way to establish it, through Theorem~\ref{ct:thm:gluing}, and the theorem accepts any other. The confinement axiom has the same intrinsic form through Remark~\ref{ct:rem:flux}: $\hyperref[core:T]{(\mathfrak T)}$ is the positivity of the flux read-out $E^e_0-E_0$ per unit length. That reading uses the flux sectors on spatial tori, and in a theory constructed in infinite volume it is taken after matching the toroidal sectors to the infinite-volume limit.
+\end{remark}
+
+
+\subsection*{The classifier as a theorem}\label{ct:sec:classify}
+\begin{theorem}[Spectral classification]\label{ct:thm:classify}
+Let $(\mathcal H,H,\Omega)$ be reconstructed from a Euclidean theory satisfying the Osterwalder--Schrader axioms \cite{OS73,OS75}, with $\Omega$ the unique invariant vector, and let $\mathcal D$ be a set of positive-time observables whose vectors $\psi_F$ are total in $\Omega^\perp$. For $F\in\mathcal D$ let $m_F=\inf\operatorname{supp}\mu_F$, with $m_F:=+\infty$ when $\psi_F=0$, and put $m_{\mathcal D}:=\inf_{F\in\mathcal D}m_F$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $m_{\mathcal D}=\inf\operatorname{spec}\big(H|_{\Omega^\perp}\big)$. In particular $m_{\mathcal D}$ does not depend on the total set.
+\item For every $F$ with $\psi_F\neq0$ and every $t_0,t>0$,
+\[
+m_{\mathcal D}\ \le\ m_F=\lim_{s\to\infty}\zeta_{F,t_0}(s)^{-1/s}=\lim_{t'\to\infty}m_{\mathrm{eff},F}(t')\ \le\ m_{\mathrm{eff},F}(t),
+\]
+so every measured effective mass is an upper bound for the gap.
+\item Exactly one of the following holds:
+\begin{enumerate}[label=\textup{(\Alph*)},itemsep=1pt]
+\item[\textup{(T)}] $\Omega^\perp=\{0\}$;
+\item[\textup{(G)}] $\Omega^\perp\ne\{0\}$ and $m_{\mathcal D}>0$; then $C_F(t)\le e^{-m_{\mathcal D}(t-t_1)}C_F(t_1)$ for every $F$ and all $t\ge t_1>0$;
+\item[\textup{(L)}] $\Omega^\perp\ne\{0\}$ and $m_{\mathcal D}=0$; then for every $\varepsilon>0$ some $F\in\mathcal D$ has $e^{\varepsilon t}C_F(t)\to\infty$.
+\end{enumerate}
+\item $\|T_t|_{\Omega^\perp}\|=e^{-m_{\mathcal D}t}$. For the limits of Proposition~\ref{w:prop:limits}(a), the classes (T), (L), (G) are the classes (a), (b), (c) of Corollary~\ref{w:cor:classify}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Each $\psi_F$ lies in $\Omega^\perp$, so $\operatorname{supp}\mu_F\subset\operatorname{spec}(H|_{\Omega^\perp})$ and $m_F\ge\inf\operatorname{spec}(H|_{\Omega^\perp})$; hence $m_{\mathcal D}\ge\inf\operatorname{spec}(H|_{\Omega^\perp})$. Conversely, for every $F$ the spectral projection $E_H([0,m_{\mathcal D}))$ annihilates $\psi_F$, since $\mu_F([0,m_{\mathcal D}))=0$; the set of $\psi_F$ is total in $\Omega^\perp$, so $E_H([0,m_{\mathcal D}))|_{\Omega^\perp}=0$ and $\inf\operatorname{spec}(H|_{\Omega^\perp})\ge m_{\mathcal D}$. When $\Omega^\perp=\{0\}$ both sides are $+\infty$.
+(ii) The first inequality is the definition of $m_{\mathcal D}$; the equalities are Theorem~\ref{ct:thm:readout} and Proposition~\ref{ct:prop:meff}, which also gives the last inequality.
+(iii) The cases are exclusive and exhaustive. In (G), Corollary~\ref{ct:cor:decay} applies to each $\mu_F$ with $m_*=m_{\mathcal D}$. In (L), choose $F$ with $m_F<\varepsilon$ and $\delta>0$ with $m_F+\delta<\varepsilon$; then $c:=\mu_F([0,m_F+\delta])>0$ and $C_F(t)\ge c\,e^{-(m_F+\delta)t}$.
+(iv) By the spectral theorem $\|e^{-tH}|_{\Omega^\perp}\|=e^{-t\inf\operatorname{spec}(H|_{\Omega^\perp})}$, and (i) identifies the exponent. Class (a) of Corollary~\ref{w:cor:classify} is $\Omega^\perp=\{0\}$, class (b) is the absence of any $m>0$ with $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$, which by the identity just proved is $m_{\mathcal D}=0$, and class (c) is the remaining case.
+\end{proof}
+
+\begin{corollary}[The $SU(2)$ twist ratio is a parity average]\label{ct:cor:parity}
+For $N=2$, with the law $\nu$ on $\Z_2^3$ of Theorem~\ref{core:thmI},
+\[
+z(k)=\E_\nu\big[(-1)^{e\cdot k}\big],\qquad 1-z(k)=2\,\nu\{e\cdot k\ \text{odd}\}.
+\]
+\end{corollary}
+\begin{proof}
+Put $\omega=-1$ in $z(k)=\sum_e\nu(e)\omega^{e\cdot k}$, and use $1-(-1)^{n}=2\cdot\mathbf 1\{n\ \text{odd}\}$. Equivalently, both bounds of Lemma~\ref{lem:twistfe}(a) coincide, since $1-\cos\pi=2$.
+\end{proof}
+The confinement column of the classifier is thus, for $SU(2)$, the failure rate of an electric-flux parity check: $\hyperref[core:T]{(\mathfrak T)}$ states that this rate is at most $\frac12e^{-\rho_*L_0L_3}$.
+
+
+\subsection*{Reading the gap: the absence of slow corners}\label{ct:sec:corners}
+This subsection restates the preceding results in one sequence, for a reader who wants the mechanism rather than the theorems. The guiding image is a draining vessel: a state orthogonal to the vacuum is a quantity of water, Euclidean time evolution drains it, and each spectral component drains at its own rate. A \emph{slow corner} is spectral mass near the bottom of the spectrum. Every statement below is proved in this section or cited.
+
+\begin{remark}[Spectral decomposition into drain rates]\label{ct:rem:drain}
+For a positive-time observable $F$ put $\psi_F=F\Omega-\langle\Omega,F\Omega\rangle\Omega\in\Omega^\perp$. By the spectral theorem,
+\[
+C_F(t)=\langle\psi_F,e^{-tH}\psi_F\rangle=\int_{[0,\infty)}e^{-t\lambda}\,d\mu_F(\lambda),\qquad \mu_F(B)=\|E_H(B)\psi_F\|^2 ,
+\]
+so $\mu_F(B)$ is the part of $\psi_F$ that decays at a rate in $B$. A slow corner below $m$ is $\mu_F([0,m))>0$.
+\end{remark}
+
+\begin{remark}[A slow corner dominates at late times]\label{ct:rem:latetimes}
+If $\mu_F([0,m-\varepsilon])=\delta>0$ for some $\varepsilon>0$, then
+\[
+C_F(t)\ \ge\ \int_{[0,m-\varepsilon]}e^{-t\lambda}\,d\mu_F\ \ge\ \delta\,e^{-(m-\varepsilon)t},
+\]
+which decays more slowly than $e^{-mt}$. Hence $C_F(t)\le K_Fe^{-mt}$ for $t\ge T$ forces $\mu_F([0,m))=0$. Conversely, $\operatorname{supp}\mu_F\subset[m,\infty)$ gives $C_F(t)\le e^{-m(t-t_1)}C_F(t_1)$ for $t\ge t_1>0$. The two statements together are Corollary~\ref{ct:cor:decay}: exponential decay at rate $m$ is equivalent to the absence of spectral mass below $m$.
+\end{remark}
+
+\begin{remark}[Why a total set is required]\label{ct:rem:totalset}
+A single vector can be orthogonal to the slow spectral subspace, and then its own correlator decays fast although $H$ has spectrum near $0$. The conclusion therefore needs a family of observables $\mathcal D$ whose vectors are total in $\Omega^\perp$:
+\[
+\operatorname{supp}\mu_F\subset[m,\infty)\ \ \forall F\in\mathcal D\ \Longrightarrow\ E_H([0,m))\psi_F=0\ \ \forall F\in\mathcal D\ \Longrightarrow\ E_H([0,m))\big|_{\Omega^\perp}=0 ,
+\]
+the last step because a bounded operator vanishing on a total set vanishes. Hence $\operatorname{spec}(H|_{\Omega^\perp})\subset[m,\infty)$ (Theorem~\ref{ct:thm:intrinsic}), and by Theorem~\ref{ct:thm:classify}(i) the gap equals $\inf_{F\in\mathcal D}m_F$ for any such family.
+\end{remark}
+
+\begin{remark}[The effective mass, and why measurements bound the gap from above]\label{ct:rem:meffread}
+The decay rate observed at time $t$ is the mean rate of the part not yet decayed,
+\[
+m_{\mathrm{eff}}(t)=-\frac{d}{dt}\log C_F(t)=\frac{\int\lambda\,e^{-t\lambda}\,d\mu_F}{\int e^{-t\lambda}\,d\mu_F},
+\]
+and fast components decay first, so $m_{\mathrm{eff}}(t)$ decreases to $m_F=\inf\operatorname{supp}\mu_F$ (Proposition~\ref{ct:prop:meff}). A value of $m_{\mathrm{eff}}$ at any finite time is therefore an upper bound for the gap and never a lower bound: spectral mass lower down may become visible only at later times.
+\end{remark}
+
+\begin{remark}[Where the difficulty lies: slow corners formed in the limit]\label{ct:rem:cornerlimit}
+At a fixed spacing the lattice transfer matrix has a positive kernel on a compact space, so its gap $m(a)>0$ in physical units, at every finite volume. The danger is that $m(a)\to0$ as $a\to0$ or as the volume grows, so that a slow corner forms only in the limit. The gap survives exactly when the corners stay out uniformly,
+\[
+\inf_{a\le a_*}\ \inf_{\text{volumes}}\ m(a)\ \ge\ m_*>0 ,
+\]
+which, by Theorem~\ref{w:thm:gapclus} applied at each spacing, is $\hyperref[core:G]{(\mathfrak G)}$ at rate $m_*$. Theorem~\ref{ct:thm:gluing} then carries the bound to the limit, $\operatorname{supp}\mu_F\subset[m_*,\infty)$, and Theorem~\ref{ct:thm:dyn} gives sufficient conditions for it.
+\end{remark}
+
+\begin{remark}[Two slow corners made concrete]\label{ct:rem:cornerexamples}
+For the free Maxwell field, a photon of momentum $p$ contributes the rate $|p|$, which is arbitrarily small, so spectral mass reaches down to $0$ and field-strength correlators decay as powers of $t$: the gapless class (L) of Theorem~\ref{ct:thm:classify}. Example~\ref{ct:ex:nogap} is subtler: with density $e^{-1/\lambda}$ the spectral mass near $0$ is so thin that every inverse moment is finite and $C(t)$ decays like $e^{-2\sqrt t}$ up to powers, faster than any power, yet there is no gap. Rapid decay can conceal a thin slow corner; only the support of the spectral measure decides.
+\end{remark}
+
+In one sentence: the gap is the bottom of the spectral support; the absence of slow corners means no spectral mass below $m_*$ in any state; and the question for Yang--Mills is whether that bound holds uniformly as $a\to0$.
+
+\subsection*{Dynamical isolation of the vacuum}\label{ct:sec:dyn}
+Let $V=Q_{K(a)}(U)$ be the coarse variables at depth $K(a)$ with $a_{K(a)}=\ell$, and $\Phi^{(a)}$ their interaction. Partition the coarse lattice into translates $\Lambda_\xi$ of a box $\Lambda$ of period $L$, and for a function $F$ of $V$ let $\delta_\xi(F)=\sup\{|F(V)-F(V')|:V=V'\text{ off }\Lambda_\xi\}$. The block Dobrushin coefficient is
+\[
+\alpha_\Lambda(\Phi):=\sup_{\xi}\sum_{\eta\ne\xi}A_{\xi\eta},\qquad A_{\xi\eta}:=\sup_{V=V'\text{ off }\Lambda_\eta}\big\|\mu^{V}_{\Lambda_\xi,\Phi}-\mu^{V'}_{\Lambda_\xi,\Phi}\big\|_{TV},
+\]
+where $\mu^V_{\Lambda_\xi,\Phi}$ is the conditional law of the block $\Lambda_\xi$ given the coarse configuration outside it. Distances $d$ are physical.
+
+\begin{hypothesis}[Coarse block decorrelation]\label{ct:hyp:V2}
+The coarse variables are taken in a complete gauge on the coarse lattice, for instance a maximal-tree gauge with fixed roots, so that no local gauge freedom acts on them. There are a box $\Lambda$ and $\bar\alpha<1$ such that, for all $a\le a_*$, $A_{\xi\eta}=0$ unless $\Lambda_\xi$ and $\Lambda_\eta$ are adjacent, and $\alpha_\Lambda(\Phi^{(a)})\le\bar\alpha$.
+\end{hypothesis}
+
+\begin{remark}[Why the gauge must be fixed in Hypothesis~\ref{ct:hyp:V2}]\label{ct:rem:V2gauge}
+For gauge-covariant coarse variables the coefficients $A_{\xi\eta}$ are not small for a reason unrelated to the dynamics: a gauge transformation supported on the sites of $\Lambda_\eta$ changes the outside configuration and rotates the conditional law of $\Lambda_\xi$ on the links crossing between the two blocks, so the total-variation distance in $A_{\xi\eta}$ can be close to $1$ although nothing gauge-invariant has changed. A maximal-tree gauge removes this: for each configuration there is a unique gauge transformation, determined from the roots along the tree, that sets the tree links to the identity, so there are no Gribov copies; the plaquette interactions remain local; and, since the measure is gauge invariant, expectations and covariances of gauge-invariant observables are unchanged. The proof of Theorem~\ref{ct:thm:dyn} uses only gauge-invariant $F,G$, and applies verbatim.
+
+Locality is preserved. If $\Phi=(\Phi_X)$ is invariant under coarse gauge transformations, the law of the non-tree variables in the gauge $V_T=I$ has density $\exp(-\sum_X\Phi_X|_{V_T=I})$ with respect to product Haar measure, by gauge invariance of $\Phi$ and of Haar measure. Each term $\Phi_X|_{V_T=I}$ depends only on the non-tree variables in $X$, and $\sup|\Phi_X|_{V_T=I}|\le\sup|\Phi_X|$, so $\|\Phi^{\mathrm{tree}}\|_r\le\|\Phi\|_r$ for every $r$, uniformly in the spacing, the volume, the tree and the boundary condition. What the gauge does change is the meaning of the variables: a non-tree variable equals the holonomy of the loop that runs from the root along the tree, across the link and back. Hypothesis~\ref{ct:hyp:V2} therefore asks for decorrelation of such loop variables, which is a strong form of the condition.
+\end{remark}
+
+\begin{hypothesis}[Uniform fibre clustering]\label{ct:hyp:V3}
+There is $m'>0$ such that for all observables $F,G$ supported in boxes, all coarse configurations $V$ and all $a\le a_*$:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $|\operatorname{Cov}(F,G\mid V)|\le C'_{F,G}\,e^{-m'd(F,G)}$;
+\item $\delta_\xi\big(\E[F\mid V]\big)\le C'_F\,e^{-m'd(\operatorname{supp}F,\Lambda_\xi)}$ for every $\xi$,
+\end{enumerate}
+with constants allowed to depend on $F,G$ and on $a$.
+\end{hypothesis}
+
+\begin{remark}[Smoothing the coarse variables does not help Hypothesis~\ref{ct:hyp:V2}]\label{ct:rem:smooth}\emph{(proved)}
+Let $p_\tau$ be the heat kernel of $SU(N)$ and couple an auxiliary coarse variable to the coarse observable by $d\hat\mu(U,V)=d\mu_a(U)\,\prod_b p_\tau\big(Q_b(U),V_b\big)\,dV_b$. Since $\int p_\tau(Q,V)\,dV=1$ for every $Q$, the $U$-marginal of $\hat\mu$ is $\mu_a$: the fine theory is unchanged. The conditional law of a block of $V$ given the coarse variables outside is $\pi(\cdot\mid y)=(\nu_y\circ Q^{-1})K$, with $\nu_y$ the fibre law given $y$ and $K$ the Markov kernel of $p_\tau$. Markov kernels and push-forwards do not increase total variation, so
+\[
+\|\pi(\cdot\mid y)-\pi(\cdot\mid y')\|_{TV}\le\|\nu_y\circ Q^{-1}-\nu_{y'}\circ Q^{-1}\|_{TV}\le\|\nu_y-\nu_{y'}\|_{TV}.
+\]
+The coarse influences are therefore bounded by fibre total-variation distances, which is the content of Hypothesis~\ref{ct:hyp:V3}; the smoothing adds nothing beyond it.
+\end{remark}
+
+\begin{lemma}[Uniform block contraction from compactness]\label{ct:lem:compact}
+Let $\mathcal K$ be a set of interactions whose closure $\overline{\mathcal K}$ in a Banach norm $\|\cdot\|_r$ is compact, and suppose $\Phi^{(a)}\in\mathcal K$ for all $a\le a_*$. Assume that for each finite box $\Lambda$ the map $\Phi\mapsto\alpha_\Lambda(\Phi)$ is continuous on $\overline{\mathcal K}$, and that for each $\Phi\in\overline{\mathcal K}$ there is a finite box $\Lambda_\Phi$ with $\alpha_{\Lambda_\Phi}(\Phi)<1$. Then there are finitely many boxes $\Lambda_1,\dots,\Lambda_n$ and a number $\bar\alpha<1$ such that, for every $a\le a_*$, $\alpha_{\Lambda_i}(\Phi^{(a)})\le\bar\alpha$ for some $i$. This does not yet give Hypothesis~\ref{ct:hyp:V2}, which requires a single box for all $a$. Passing from the finite list to one box needs a common-block comparison, discussed in Remark~\ref{ct:rem:compact}.
+\end{lemma}
+\begin{proof}
+For $\Phi\in\overline{\mathcal K}$ put $c_\Phi=\tfrac12\big(1+\alpha_{\Lambda_\Phi}(\Phi)\big)<1$ and $U_\Phi=\{\Psi\in\overline{\mathcal K}:\alpha_{\Lambda_\Phi}(\Psi)<c_\Phi\}$. By continuity $U_\Phi$ is an open neighbourhood of $\Phi$ in $\overline{\mathcal K}$. Compactness gives a finite subcover $U_{\Phi_1},\dots,U_{\Phi_n}$. Set $\Lambda_i=\Lambda_{\Phi_i}$ and $\bar\alpha=\max_i c_{\Phi_i}<1$. Each $\Phi^{(a)}$ lies in some $U_{\Phi_i}$, so $\alpha_{\Lambda_i}(\Phi^{(a)})<c_{\Phi_i}\le\bar\alpha$.
+\end{proof}
+
+\begin{remark}[What the lemma does not give]\label{ct:rem:compact}
+The lemma uses continuity of $\alpha_\Lambda$ on the closure, which is assumed rather than proved, and the pointwise contraction (K2) must hold on all of $\overline{\mathcal K}$, not only on the family $\{\Phi^{(a)}\}$. Compactness of $\overline{\mathcal K}$ is hypothesis (K1). Together these give uniformity in $a$ only for the finitely many boxes $\Lambda_i$. Whether the same boxes contract uniformly in the volume, and whether the decay constants are uniform as $a\to0$ with $\beta(a)\to\infty$, is not addressed here and remains open.
+\end{remark}
+
+\begin{theorem}[Dynamical isolation of the vacuum]\label{ct:thm:dyn}
+Under Hypotheses~\ref{ct:hyp:V2} and \ref{ct:hyp:V3}, put
+\[
+m_*:=\tfrac12\min\Big(\frac{\log(1/\bar\alpha)}{L\,\ell},\ m'\Big)>0 .
+\]
+Then $\hyperref[core:G]{(\mathfrak G)}$ holds with rate $m_*$; hence $\|T_t|_{\Omega^\perp}\|\le e^{-m_*t}$ at every spacing $a\le a_*$ and in every limit of Proposition~\ref{w:prop:limits}(a), and every such limit lies in class (T) or (G) of Theorem~\ref{ct:thm:classify} with $m_{\mathcal D}\ge m_*$.
+\end{theorem}
+\begin{proof}
+Write $\tilde F=\E[F\mid V]$, $\tilde G=\E[G\mid V]$. By the law of total covariance,
+\[
+\operatorname{Cov}(F,G)=\E\big[\operatorname{Cov}(F,G\mid V)\big]+\operatorname{Cov}(\tilde F,\tilde G).
+\]
+The first term is bounded by Hypothesis~\ref{ct:hyp:V3}(a). The functions $\tilde F,\tilde G$ depend on $V$ only, and Dobrushin's covariance estimate for the block specification \cite{Dob68,Geo11} gives
+\[
+|\operatorname{Cov}(\tilde F,\tilde G)|\le\sum_{\xi,\eta}\delta_\xi(\tilde F)\,\big((I-A)^{-1}\big)_{\xi\eta}\,\delta_\eta(\tilde G).
+\]
+By Hypothesis~\ref{ct:hyp:V2}, $(A^n)_{\xi\eta}=0$ for $n$ below the block-hop distance $n_{\xi\eta}$ and $\|A^n\|_{\ell^\infty\to\ell^\infty}\le\bar\alpha^n$, so $((I-A)^{-1})_{\xi\eta}\le\bar\alpha^{n_{\xi\eta}}/(1-\bar\alpha)$, with $n_{\xi\eta}\ge d(\Lambda_\xi,\Lambda_\eta)/(L\ell)$. Insert Hypothesis~\ref{ct:hyp:V3}(b) and write $d_1=d(\operatorname{supp}F,\Lambda_\xi)$, $d_2=d(\Lambda_\xi,\Lambda_\eta)$, $d_3=d(\Lambda_\eta,\operatorname{supp}G)$; then $d(F,G)\le d_1+d_2+d_3+2D_\Lambda$ with $D_\Lambda$ the physical diameter of a block. With $\kappa=\min(\log(1/\bar\alpha)/(L\ell),m')$ each summand is at most $C\,e^{-\kappa(d_1+d_2+d_3)}\le C\,e^{-\frac\kappa2(d(F,G)-2D_\Lambda)}e^{-\frac\kappa2(d_1+d_2+d_3)}$, and the sum of the last factor over the blocks of a four-dimensional lattice converges. Hence $|\operatorname{Cov}(F,G)|\le C''_{F,G}e^{-m_*d(F,G)}$, which is $\hyperref[core:G]{(\mathfrak G)}$. Theorem~\ref{w:thm:gapclus} gives the transfer-matrix bound at each spacing, Theorem~\ref{mg:thm:mvmg} carries it to the limits, and Theorem~\ref{ct:thm:classify}(iv) identifies the class.
+\end{proof}
+
+\begin{remark}[Why both hypotheses are global]\label{ct:rem:dynglobal}
+Hypothesis~\ref{ct:hyp:V2} alone controls only functions of the coarse variables, whose vectors need not be total; Hypothesis~\ref{ct:hyp:V3} supplies the fine fluctuations inside the blocks, and the total-covariance identity joins the two. Confinement is the separate axiom $\hyperref[core:T]{(\mathfrak T)}$; Theorem~\ref{ct:thm:dyn} concerns the gap. The next proposition shows that a local floor cannot replace either hypothesis.
+\end{remark}
+
+\subsection*{Non-triviality from a bounded coarse action}\label{ct:sec:nontriv}
+Work with the coarse variables at physical scale $\ell$ in a maximal-tree gauge (Remark~\ref{ct:rem:V2gauge}), so that the non-tree variables $V_b$ have joint density $\exp(-\sum_X\Phi^{(a)}_X)$ with respect to product Haar measure. Put
+\[
+c(a)=\sup_b\sum_{X\ni b}\sup|\Phi^{(a)}_X| ,
+\]
+the largest total interaction containing one variable. Hypothesis (K1), compactness of $\{\Phi^{(a)}\}$ in $\|\cdot\|_r$, implies $\sup_{a\le a_*}c(a)\le c_0<\infty$; only this bound is used below.
+
+\begin{lemma}[Coarse loops do not freeze]\label{ct:lem:nontriv}\emph{(proved)}
+Assume the coarse marginal is Gibbsian with interaction $\Phi^{(a)}$ and $\sup_{a\le a_*}c(a)\le c_0$. Let $R$ be a nontrivial irreducible representation of dimension $d_R$ and $W_b=d_R^{-1}\operatorname{Re}\chi_R(V_b)$. Then, uniformly in $a\le a_*$, in the volume and in the boundary condition,
+\[
+\Var_{\mu_a}(W_b)\ \ge\ e^{-4c_0}\,\Var_{\Haar}(W_b)=e^{-4c_0}\times\begin{cases}1/(2d_R^2),&R\ \text{not self-conjugate},\\ 1/d_R^2,&R\ \text{self-conjugate}.\end{cases}
+\]
+For distinct non-tree variables $b_1,\dots,b_n$ and real $\lambda_i$,
+\[\Var_{\mu_a}\Big(\sum_i\lambda_iW_{b_i}\Big)\ge e^{-4nc_0}\,\Var_{\Haar}(W)\sum_i\lambda_i^2.\]
+\end{lemma}
+\begin{proof}
+Given all other variables, the conditional density of $V_b$ with respect to Haar measure is $e^{-H_b}/\int e^{-H_b}$, with $H_b=\sum_{X\ni b}\Phi_X$ of oscillation at most $2c_0$; a probability density whose maximum and minimum differ by at most a factor $e^{2c_0}$ is at least $e^{-2c_0}$. For a density $p\ge\delta$, $\Var_p(f)=\frac12\iint(f(x)-f(y))^2p(x)p(y)\,dx\,dy\ge\delta^2\Var_{\Haar}(f)$. Then $\Var(W_b)\ge\E[\Var(W_b\mid\text{rest})]\ge e^{-4c_0}\Var_{\Haar}(W_b)$. Under Haar measure $\E\chi_R=0$ and $\E|\chi_R|^2=1$; $\E\chi_R^2$ is the multiplicity of the trivial representation in $R\otimes R$, which is $0$ unless $R$ is self-conjugate, in which case $\chi_R$ is real. Hence $\E(\operatorname{Re}\chi_R)^2=\frac12$ or $1$. For $n$ variables the joint conditional density is at least $e^{-2nc_0}$ with respect to $\Haar^{\otimes n}$, under which the $W_{b_i}$ are independent and identically distributed.
+\end{proof}
+
+\begin{corollary}[Infinite-dimensional state space]\label{ct:cor:dimH}\emph{(proved, conditional)}
+Assume the hypotheses of Lemma~\ref{ct:lem:nontriv}, and suppose that along a subsequence $a\to0$ the laws of the coarse variables converge to a reflection-positive limit in which the time-zero coarse loop variables are observables fixed by the reflection. Then the reconstructed Hilbert space satisfies $\dim\mathscr H=\infty$; in particular the limit is not the trivial theory $\mathscr H=\C\Omega$.
+\end{corollary}
+\begin{proof}
+For a time-zero observable $F$ fixed by the reflection $\Theta$, $\langle\Theta F,F\rangle-|\langle F\rangle|^2=\Var(F)$, which is the squared norm of $F\Omega-\langle F\rangle\Omega$. The variance bounds of Lemma~\ref{ct:lem:nontriv} are uniform in $a$ and pass to the limit, since the $W_b$ are bounded continuous functions of the coarse variables. So for every $n$ the vectors $W_{b_i}\Omega-\langle W_{b_i}\rangle\Omega$, $i\le n$, are linearly independent.
+\end{proof}
+
+\begin{corollary}[Thick centre configurations have positive density]\label{ct:cor:thickcentre}\emph{(proved, conditional)}
+Under the hypotheses of Lemma~\ref{ct:lem:nontriv}, let $V_{\partial q}$ be the holonomy of a coarse plaquette $q$ and $N(q)=\{V_{\partial q}\in\bigcup_{j\ne0}B_\delta(z^j\mathbf 1)\}$. Then $\mu_a(N(q))\ge e^{-2c_0}\Haar\big(\bigcup_{j\ne0}B_\delta(z^j\mathbf 1)\big)>0$, uniformly in $a$ and the volume.
+\end{corollary}
+\begin{proof}
+A plaquette is a cycle and a maximal tree contains none, so $q$ contains a non-tree link $b$. Given all other variables, $V_{\partial q}=hV_b^{\pm1}h'$ with $h,h'$ fixed, and the law of $V_b$ has density at least $e^{-2c_0}$; translation and inversion preserve Haar measure. The event $N(q)$ is a class function of $V_{\partial q}$, so it is gauge invariant.
+\end{proof}
+
+\begin{remark}[What these results do and do not give]\label{ct:rem:nontriv}
+They show that a bounded coarse action at the physical scale forbids the frozen limit, in which every coarse loop tends to a constant, and they hold for every nontrivial representation at once. They do not give an area law: a positive density of centre-like plaquettes is a first-moment statement, and oppositely oriented sheets can cancel in a Wilson loop. They do not show that the limit is interacting: a free field also has an infinite-dimensional state space. The input $\sup_ac(a)<\infty$ is the content of (K1) at the physical scale, together with the Gibbs property of the coarse marginal; both are open.
+\end{remark}
+
+\begin{proposition}[A local floor does not control the gap]\label{ct:prop:floor}
+For edge weights $w$ on a finite connected graph, let $\mu(w)=\min_i\sum_{e\ni i}w_e$ and let $\lambda_2(w)$ be the second eigenvalue of the weighted Laplacian. On the path $1$--$2$--$3$--$4$ with $w_{12}=w_{34}=1$ and $w_{23}=\varepsilon$, one has $\mu(w)=1$ for every $\varepsilon\in(0,1]$ while $\lambda_2(w)\le\varepsilon$. Hence no inequality $c\,\mu(w)\le\lambda_2(w)$ with $c>0$ holds on a fixed graph.
+\end{proposition}
+\begin{proof}
+The weighted degrees are $1,1+\varepsilon,1+\varepsilon,1$. The vector $f=(1,1,-1,-1)$ is orthogonal to the constants, and $\sum_ew_e(f_i-f_j)^2/\|f\|^2=4\varepsilon/4=\varepsilon$, so $\lambda_2\le\varepsilon$ by min--max.
+\end{proof}
+The single-block inequality of Theorem~\ref{thm:lsi} is a local floor of this kind, with constant $N$ in every block; Proposition~\ref{ct:prop:floor} is the reason a global decorrelation hypothesis is needed on top of it, and Theorem~\ref{thm:final0}(e) exhibits the same phenomenon for single-site Dobrushin coefficients on the lattice.
+
+\subsection*{Inputs below the crossover bar}\label{ct:sec:uv}
+This part collects the estimates at scales below $\ell$, at fixed coarse data. They control the ultraviolet side of Theorem~\ref{ct:thm:gluing}. Throughout, $S=\sum_p\sigma(W_p)$ with $\sigma(W)=1-\frac1N\operatorname{Re}\Tr W$, where $W_p=z_pU_p$ is the plaquette variable including its twist factor $z_p\in\Z_N$; the Gibbs measure on a region with fixed exterior data is $\nu\propto e^{-\beta S}\prod dU_\ell$ over interior links; $\zeta=e^{2\pi i/N}$.
+
+\begin{lemma}[Centre insertion: action price]\label{ct:lem:insert}
+Let $C$ be a set of oriented interior links, and let $\Phi_C$ multiply $U_\ell$ by $\zeta$ for $\ell\in C$. Then $W_p\mapsto\zeta^{k_p}W_p$ with $k_p=(\delta\mathbf 1_C)(p)$, every twist sector is preserved, and $\Phi_C$ is a bijection preserving $\prod dU_\ell$. Let $n_C=\#\{p:k_p\not\equiv0\bmod N\}$ and, for $0\le\delta<\frac12(1-\cos\frac{2\pi}N)$, let $\mathcal G_\delta(C)=\{U:\|W_p-\mathbf 1\|_{\mathrm{op}}\le\delta$ whenever $k_p\not\equiv0\}$. Then for $U\in\mathcal G_\delta(C)$
+\[
+S(\Phi_CU)-S(U)\ \ge\ n_C\,c_\delta,\qquad c_\delta:=1-\cos\tfrac{2\pi}N-2\delta>0 .
+\]
+\end{lemma}
+\begin{proof}
+The centre commutes with every $U_\ell$, so the plaquette holonomy collects $\zeta$ once for each link of $C$ on $\partial p$, with the orientation sign; this is $\zeta^{k_p}$. The twist factors change by the coboundary $\delta\mathbf1_C$, which leaves every twist class unchanged. Left multiplication by a central element preserves Haar measure, and $\Phi_C^{-1}$ multiplies by $\zeta^{-1}$. If $k_p\equiv0$, the plaquette term is unchanged. If $k:=k_p\not\equiv0$, then $N\bigl(\sigma(\zeta^kW)-\sigma(W)\bigr)=\operatorname{Re}\bigl[(1-\zeta^k)\Tr W\bigr]=N\operatorname{Re}(1-\zeta^k)+\operatorname{Re}\bigl[(1-\zeta^k)(\Tr W-N)\bigr]$. Here $\operatorname{Re}(1-\zeta^k)=1-\cos\frac{2\pi k}N\ge1-\cos\frac{2\pi}N$, $|1-\zeta^k|\le2$ and $|\Tr W-N|\le N\|W-\mathbf1\|_{\mathrm{op}}\le N\delta$. Sum over $p$.
+\end{proof}
+
+\begin{corollary}[A Peierls map with unit Jacobian]\label{ct:cor:peierls}
+With the notation of Lemma~\ref{ct:lem:insert}, $\nu\bigl(\Phi_C(\mathcal G_\delta(C))\bigr)\le e^{-\beta n_Cc_\delta}\,\nu\bigl(\mathcal G_\delta(C)\bigr)$. In particular, for fixed $C$ and $\delta$, the probability of a thin centre sheet on small fields is at most $e^{-\beta n_Cc_\delta}$, and it tends to $0$ along any sequence with $\beta\to\infty$.
+\end{corollary}
+\begin{proof}
+Substitute $U=\Phi_C(V)$ and use Lemma~\ref{ct:lem:insert}:
+\[\int_{\Phi_C(\mathcal G)}e^{-\beta S(U)}dU=\int_{\mathcal G}e^{-\beta S(\Phi_CV)}dV\le e^{-\beta n_Cc_\delta}\int_{\mathcal G}e^{-\beta S(V)}dV;\]
+divide by the partition function.
+\end{proof}
+
+\begin{remark}[Thin and thick flux]\label{ct:rem:thin}
+Corollary~\ref{ct:cor:peierls} is the energetic counterpart of the twist bookkeeping of Lemma~\ref{vx:lem:select}: the class of a centre sheet is carried by its coboundary, and its price on small fields grows like $\beta n_C$. Flux that survives to the crossover bar is therefore carried by configurations outside $\Phi_C(\mathcal G_\delta(C))$, that is, by sheets that are thick on the lattice scale, as in the percolation picture of \hyperref[vx:sec:perc]{the vortex section}.
+\end{remark}
+
+\begin{remark}[Thin and thick sheets: the action per coarse cell]\label{ct:rem:thick}
+Take $N=2$ and a vortex sheet along two lattice directions, constant along them. A \emph{thin} sheet pierces one plaquette of each cross-sectional plane, at cost $\beta(1-\cos\pi)=2\beta$ on a flat background, so a piece of sheet of area $\ell^2$ costs $2\beta(a)(\ell/a)^2$. A \emph{thick} sheet spreads the same centre flux over the $n=(\ell/a)^2$ plaquettes of an $\ell\times\ell$ square in each cross-sectional plane: Cartan-valued links with every plaquette there equal to $e^{i\theta\sigma_3}$, $\theta=\pi/n$, and all other plaquettes trivial, which exists in axial gauge in each plane. Since $\sigma(e^{i\theta\sigma_3})=1-\cos\theta\le\theta^2/2$, a piece of area $\ell^2$, consisting of $n$ cross-sections, costs at most
+\[
+\beta(a)\cdot n\cdot n\cdot\frac{\pi^2}{2n^2}=\frac{\pi^2}{2}\,\beta(a),
+\]
+and its coarse holonomy around the square is $e^{i\pi\sigma_3}=-I$. The ratio of thick to thin action is at most $\frac{\pi^2}4(a/\ell)^2\to0$. The remaining factor $\beta(a)$ is the bare coupling; at the crossover the coarse interaction $\Phi^{(a)}$ carries the effective coupling of scale $\ell$ in its place.
+\end{remark}
+
+
+\begin{theorem}[Fibre-margin isolation]\label{ct:thm:isol}
+Let $\pi:E\to X$ be a map, $c:E\to\mathbb R$ bounded, and $\theta\in\mathbb R$. For $V$ with fibre $E_V=\pi^{-1}(V)\neq\varnothing$ put
+\[
+m(V)=\inf_{E_V}c,\quad M(V)=\sup_{E_V}c,\quad \hat c(V)=\tfrac{m(V)+M(V)}2,\quad \gamma(V)=\tfrac{M(V)-m(V)}2 .
+\]
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Sufficiency.} If $|\hat c(V)-\theta|>\gamma(V)$, then $\mathbf 1\{c>\theta\}$ is constant on $E_V$, equal to $\mathbf 1\{\hat c(V)>\theta\}$. Hence $\mathbf 1\{c>\theta\}$ is determined by the coarse value $\hat c(V)$ on that set of coarse configurations.
+\item \emph{Sharpness.} The set of thresholds $\theta$ for which $\mathbf 1\{c>\theta\}$ is not constant on $E_V$ satisfies $(m(V),M(V))\subseteq\{\theta:\text{non-constant}\}\subseteq[m(V),M(V)]$. So the margin $\gamma(V)$ is exactly the half-width of the non-isolated thresholds, and no smaller margin around $\hat c(V)$ certifies isolation for all $\theta$.
+\item \emph{Lipschitz form.} If $E$ is a metric space, $c$ is $L$-Lipschitz, and each fibre has diameter at most $\delta$, then $\gamma(V)\le L\delta/2$. Thus the margin $L\delta/2$ suffices.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) If $|\hat c-\theta|>\gamma$, then either $\theta<m(V)$ or $\theta>M(V)$, because $m=\hat c-\gamma$ and $M=\hat c+\gamma$. In the first case $c>\theta$ on all of $E_V$. In the second case $c\le\theta$ on all of $E_V$.
+(ii) If $m<\theta<M$, there are $x,y\in E_V$ with $c(x)<\theta<c(y)$, by definition of infimum and supremum, so the indicator is not constant. If $\theta<m$ or $\theta>M$, it is constant by (i). This gives the inclusions. If $\gamma'<\gamma(V)$, take $\theta=m+\eta$ with $0<\eta<\gamma-\gamma'$. Then $\theta\in(m,M)$, so the indicator is not constant, while $|\hat c-\theta|=\gamma-\eta>\gamma'$. Hence the margin $\gamma'$ around $\hat c$ fails to certify isolation for this $\theta$.
+(iii) For $x,y\in E_V$, $|c(x)-c(y)|\le L\delta$. So $M(V)-m(V)\le L\delta$, and $\gamma(V)\le L\delta/2$.
+\end{proof}
+
+\begin{lemma}[Extensive defect energy for local defects]\label{ct:lem:defect}
+In the untwisted sector, call a plaquette \emph{excited} if $\sigma(W_p)>\delta$, and let a family of cells be given in which each plaquette lies in at most $m$ cells. Call a cell \emph{bad} if it contains an excited plaquette. Then $S(U)-\min S\ \ge\ (\delta/m)\,\#\{\text{bad cells}\}$.
+\end{lemma}
+\begin{proof}
+$\min S=0$, attained at $U\equiv\mathbf 1$. Every term of $S$ is nonnegative, so no cancellation occurs and $S(U)\ge\delta\,\#\{\text{excited plaquettes}\}$. Each bad cell contains an excited plaquette, and each excited plaquette lies in at most $m$ cells.
+\end{proof}
+
+\begin{lemma}[Dimension-free assembly of the coarea potential]\label{ct:lem:assembly}
+Let $\mathcal B$ be a finite set of coarse bonds with a symmetric neighbour relation, $b\in\mathcal N(b)$ and $|\mathcal N(b)|\le\Delta+1$. Let $G(U)$ be a positive operator on $\bigoplus_{b}\mathfrak{su}(N)_b$, $d=N^2-1$, with blocks $G_{bb'}=0$ unless $b'\in\mathcal N(b)$, and let $\Psi=\frac12\log\det G$ be the coarea potential, so that the fibre weight $J^{-1}$ equals $e^{-\Psi}$. Let $\gamma$ be a geodesic of the fibre with $\gamma'(0)=X$, write $x_b^2=\sum_{\ell\in\mathcal S_b}|X_\ell|^2$ with $\mathcal S_b$ the links on which $G_{b\cdot}$ depends, and $M_{\mathrm{ov}}=\sup_\ell\#\{b:\ell\in\mathcal S_b\}$, so that $\sum_bx_b^2\le M_{\mathrm{ov}}\|X\|^2$. Assume, at $\gamma(0)$ in a region $\mathcal G$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $G\succeq\kappa^2I$;
+\item $\|(\dot G)_{bb'}\|\le c_1(x_b+x_{b'})$ and $\|(\ddot G)_{bb'}\|\le c_2(x_b^2+x_{b'}^2)$, where dots are derivatives of $t\mapsto G(\gamma(t))$ at $t=0$.
+\end{enumerate}
+Then
+\[
+\frac{d^2}{dt^2}\Psi(\gamma(t))\Big|_{t=0}\ \ge\ -C_{\mathrm{coarea}}\|X\|^2,\qquad C_{\mathrm{coarea}}=d\,(\Delta+1)\,M_{\mathrm{ov}}\bigl(c_2\kappa^{-2}+2c_1^2\kappa^{-4}\bigr),
+\]
+independently of $|\mathcal B|$.
+\end{lemma}
+\begin{proof}
+$\frac{d^2}{dt^2}\Psi=\frac12\Tr(G^{-1}\ddot G)-\frac12\Tr(G^{-1}\dot GG^{-1}\dot G)$. For the first term, $|\Tr(G^{-1}\ddot G)|\le\|G^{-1}\|\,\|\ddot G\|_1\le\kappa^{-2}\sum_{b}\sum_{b'\in\mathcal N(b)}\|(\ddot G)_{bb'}\|_1$, and $\|(\ddot G)_{bb'}\|_1\le d\,\|(\ddot G)_{bb'}\|$. By symmetry of the neighbour relation, $\sum_b\sum_{b'\in\mathcal N(b)}(x_b^2+x_{b'}^2)\le2(\Delta+1)\sum_bx_b^2$. Hence the first term is at least $-d\,c_2(\Delta+1)\kappa^{-2}M_{\mathrm{ov}}\|X\|^2$. For the second, $\Tr(G^{-1}\dot GG^{-1}\dot G)=\|G^{-1/2}\dot GG^{-1/2}\|_{\mathrm{HS}}^2\le\kappa^{-4}\|\dot G\|_{\mathrm{HS}}^2\le\kappa^{-4}d\sum_b\sum_{b'\in\mathcal N(b)}\|(\dot G)_{bb'}\|^2$, and $(x_b+x_{b'})^2\le2x_b^2+2x_{b'}^2$ gives the bound $4d\,c_1^2(\Delta+1)\kappa^{-4}M_{\mathrm{ov}}\|X\|^2$. Halve and add.
+\end{proof}
+
+\begin{remark}[The single-bond input]\label{ct:rem:singlebond}
+For one bond of the $19$-path stencil, Proposition~\ref{fa:prop:spec}(ii) gives $D\Phi D\Phi^*\succeq\frac1{19}I_3$. Hypothesis (i) of Lemma~\ref{ct:lem:assembly} is the same lower bound for the assembled operator with overlapping supports.
+\end{remark}
+
+\begin{proposition}[Restricted Hessian of the action]\label{ct:prop:gauss}
+Let $\mathcal F$ be a fibre with second fundamental form $\mathrm{II}$, and suppose that on a region $\mathcal G\subset\mathcal F$: $\operatorname{Hess}S(V,V)\ge\lambda_S\|V\|^2$ for $V$ tangent to $\mathcal F$; every plaquette meeting a fibre link has $\|W_p-\mathbf 1\|_{\mathrm{op}}\le\delta$; each link lies in at most $q$ plaquettes; and $\sum_\ell\|\mathrm{II}_\ell(V,V)\|\le K_{\mathrm{II}}\|V\|^2$. Then on $\mathcal G$, with the metric $\langle X,Y\rangle=-\Tr XY$,
+\[
+\operatorname{Hess}_{\mathcal F}S(V,V)\ \ge\ \bigl(\lambda_S-qN^{-1/2}\delta\,K_{\mathrm{II}}\bigr)\|V\|^2 .
+\]
+\end{proposition}
+\begin{proof}
+The Gauss formula gives $\operatorname{Hess}_{\mathcal F}S(V,V)=\operatorname{Hess}S(V,V)+\langle(\nabla S)^\perp,\mathrm{II}(V,V)\rangle$. For one plaquette and $X\in\mathfrak{su}(N)$, $|D\sigma(W)[X]|=\frac1N|\operatorname{Re}\Tr(X(W-\mathbf 1))|\le\frac1N\|X\|_{\mathrm{HS}}\|W-\mathbf1\|_{\mathrm{HS}}\le N^{-1/2}\|X\|\,\|W-\mathbf1\|_{\mathrm{op}}$, using $\Tr X=0$; parallel transport along the plaquette is an isometry. Hence $\|\nabla_\ell S\|\le qN^{-1/2}\delta$ for every link, and $|\langle\nabla S,\mathrm{II}(V,V)\rangle|\le\sup_\ell\|\nabla_\ell S\|\sum_\ell\|\mathrm{II}_\ell(V,V)\|$.
+\end{proof}
+
+\begin{proposition}[Functional inequality on the good region]\label{ct:prop:BE}
+Let $\mathcal G\subset\mathcal F$ be compact and connected with smooth, locally convex boundary, and let $\nu_{\mathcal G}\propto e^{-\beta S-\Psi}d\mathrm{vol}_{\mathcal F}$ on $\mathcal G$. If $\operatorname{Ric}_{\mathcal F}+\beta\operatorname{Hess}_{\mathcal F}S+\operatorname{Hess}_{\mathcal F}\Psi\succeq\kappa_0\,g_{\mathcal F}$ on $\mathcal G$ with $\kappa_0>0$, then $\Ent_{\nu_{\mathcal G}}(f^2)\le\frac2{\kappa_0}\E_{\nu_{\mathcal G}}|\nabla f|^2$, and the Neumann spectral gap is at least $\kappa_0$. By Proposition~\ref{ct:prop:gauss} and Lemma~\ref{ct:lem:assembly}, the hypothesis holds with $\kappa_0=\kappa_{\mathrm{Ric}}+\beta(\lambda_S-qN^{-1/2}\delta K_{\mathrm{II}})-C_{\mathrm{coarea}}$ whenever this number is positive, $\kappa_{\mathrm{Ric}}$ being a lower bound for $\operatorname{Ric}_{\mathcal F}$ on $\mathcal G$.
+\end{proposition}
+\begin{proof}
+The Bakry--\'Emery criterion on a domain with locally convex boundary and Neumann condition \cite{BE85,BGL14}; the second sentence adds the three lower bounds.
+\end{proof}
+
+\subsection*{Configuration-wise coercivity and a localized Bakry--\'Emery programme}\label{ct:sec:locBE}
+\begin{remark}[Annealed and configuration-wise coercivity]\label{ct:rem:annealed}\emph{(proved)}
+Let $H(A)$ be self-adjoint operators on a fixed field space, $\mathcal B_\ell$ a cover by blocks of physical side $\ell$ with coverage $m_{\rm cov}=\inf_x\#\{B\ni x\}\ge1$ and multiplicity $M_{\rm ov}=\sup_x\#\{B\ni x\}$, $\|f\|_B$ the restriction norm, and $\chi_B(A)\in\{0,1\}$ a gauge-invariant bad-block indicator. Suppose
+\[
+\langle f,H(A)f\rangle\ \ge\ \lambda_*\sum_B\|f\|_B^2-(\lambda_*+\kappa_{\rm bad})\sum_B\chi_B(A)\|f\|_B^2-\gamma_{\rm int}\|f\|^2 .
+\]
+(i) Configuration-wise, $H(A)\succeq\big[\lambda_*m_{\rm cov}-(\lambda_*+\kappa_{\rm bad})N_{\rm bad}(A)-\gamma_{\rm int}\big]$ with $N_{\rm bad}(A)=\sup_x\sum_{B\ni x}\chi_B(A)\le M_{\rm ov}$, since $\sum_B\chi_B\|f\|_B^2\le N_{\rm bad}\|f\|^2$. (ii) Annealed, $\E[H(A)]\succeq\big[\lambda_*m_{\rm cov}-(\lambda_*+\kappa_{\rm bad})M_{\rm ov}\sup_B\mu(\chi_B=1)-\gamma_{\rm int}\big]$, since $\E\sum_B\chi_B\|f\|_B^2=\sum_B\mu(\chi_B=1)\|f\|_B^2$. The annealed bound does not imply $H(A)\succeq c$ for typical $A$, and it cannot replace the configuration-wise lower bound that the Bakry--\'Emery criterion requires.
+\end{remark}
+
+\begin{remark}[The operator, and what the programme must deliver]\label{ct:rem:locBE}
+(i) \emph{Operator.} The fibre is a curved level set of the coarse map in $SU(N)^m$, so the relevant operator is the Bakry--\'Emery tensor $H_{\rm eff}=\operatorname{Ric}_{\mathcal F}+\nabla^2_{\mathcal F}S_{\rm eff}(\cdot\mid y)$, not the Hessian alone: by Lemma~\ref{w:lem:hessneg} a non-constant $S_{\rm eff}$ on a compact connected manifold has a Hessian that fails to be nonnegative somewhere, so positivity on good blocks must come with the Ricci term, as on $\mathbb{CP}^{N-1}$ (Theorem~\ref{thm:lsi}). It is distinct from the Faddeev--Popov operator, which gives no bound on ${\rhoT}$ (Theorem~\ref{prop:nofpbridge}). (ii) \emph{Uniformity in the volume.} Conditioning on the exterior $y$ makes $y$ a quenched environment. Polymer summability of bad blocks does not bound $N_{\rm bad}(A)$: in a large enough volume a large bad cluster occurs somewhere, so the configuration-wise bound (i) of Remark~\ref{ct:rem:annealed} is uniform in $L$ only if it is coercive with every block bad. A global Holley--Stroock perturbation costs $e^{\operatorname{osc}S_{\rm eff}}$, which grows with the volume; in disordered systems, rare large bad regions can make the infinite-volume gap vanish. The perturbation must therefore be localized through the polymer geometry, and the target must be stated for $y$ in a controlled good set. (iii) \emph{From variance to decay.} A uniform Poincar\'e inequality $\Var_{\nu(\cdot\mid y)}(f)\le\rho_*^{-1}\int|\nabla f|^2d\nu(\cdot\mid y)$ bounds variances, not their decay in distance. Hypothesis~\ref{ct:hyp:V3} asks for decay at rate $m'$; this follows from a configuration-wise lower bound on the Witten Laplacian on $1$-forms through the Helffer--Sj\"ostrand covariance representation and a Combes--Thomas estimate.
+
+\emph{Research objective.} Find conditions under which: the tensor $H_{\rm eff}$ is bounded below by $\lambda_*>0$ outside gauge-invariant bad polymers and by $-\kappa_{\rm bad}$ inside them; the bad polymers satisfy a uniform Koteck\'y--Preiss condition; a localized perturbation estimate holds without a volume-dependent oscillation factor; and the resulting Witten Laplacian bound gives Hypothesis~\ref{ct:hyp:V3}(a) uniformly in $a$, for $y$ in a good set of controlled probability. The dependency is: local tensor bounds, polymer-summable defects and a localized perturbation estimate $\Rightarrow$ uniform conditional Poincar\'e inequality and Witten-Laplacian bound $\Rightarrow$ Hypothesis~\ref{ct:hyp:V3}(a). None of these steps is established here.
+\end{remark}
+
+\begin{remark}[Why the region and its boundary are part of the statement]\label{ct:rem:region}
+Theorem~\ref{thm:lsi}(b) shows that $\operatorname{Hess}S$ is negative somewhere on any closed fibre, so a criterion of this type holds only on a region $\mathcal G$, and then the convexity of $\partial\mathcal G$ in the fibre metric is part of the hypothesis. The correction in Proposition~\ref{ct:prop:gauss} carries the factor $\delta$: shrinking the good region makes the Gauss term small relative to $\lambda_S$, at fixed $K_{\mathrm{II}}$.
+\end{remark}
+
+\begin{remark}[Certifying a finite-dimensional criterion]\label{ct:rem:certify}
+Sufficient conditions of the form $\sup_{\|V\|=1,\,V\in K}Q(V)<\tau$ on a fixed stencil involve no $\beta$, volume or exterior data, and are decided by finite-dimensional computation. A numerically located maximizer gives a lower bound for the supremum, and so certifies a violation; a certificate that the condition holds needs an upper bound, for example from a semidefinite relaxation or interval arithmetic. The normalization of $Q$ must match that of the threshold $\tau$, including the factor $2$ between a Taylor coefficient and a second derivative.
+\end{remark}
+
+\begin{remark}[Why the gap is read above the crossover bar]\label{ct:rem:BL}
+On $\R^n$, a potential with $\operatorname{Hess}W\succeq K$ for a positive matrix $K$ satisfies the Brascamp--Lieb inequality $\operatorname{Var}(f)\le\E\langle\nabla f,K^{-1}\nabla f\rangle$ \cite{BL76}. When $K$ is $\beta$ times the lattice curl--curl operator on gauge-orthogonal directions, $K^{-1}$ is the massless lattice propagator, so bounds of this type decay as powers: they belong to the gapless row of Remark~\ref{ct:rem:classes}. The convexity estimates of this part therefore control the ultraviolet side $t\le\ell$ of Theorem~\ref{ct:thm:gluing}, and the gap is read from the infrared side, through $\hyperref[core:G]{(\mathfrak G)}$ or through Theorem~\ref{ct:thm:intrinsic}.
+\end{remark}
+
+\subsection*{Ledger}
+\begin{center}
+\begin{tabular}{p{0.6\textwidth}p{0.32\textwidth}}
+\hline
+Statement & Status\\
+\hline
+Lemma~\ref{ct:lem:mellin}, Proposition~\ref{ct:prop:logconvex}, Theorem~\ref{ct:thm:readout} & proved\\
+Proposition~\ref{ct:prop:meff}, Corollary~\ref{ct:cor:decay}, Example~\ref{ct:ex:nogap} & proved\\
+Remark~\ref{ct:rem:flux}, class projection & proved (character orthogonality)\\
+Theorem~\ref{ct:thm:gluing}, gluing & proved under (C), (UV$_\kappa$), (IR$_{m_*}$)\\
+Corollary~\ref{ct:cor:Gsupplies} & proved under $(\mathfrak G)$, (UV$_\kappa$)\\
+Theorem~\ref{ct:thm:intrinsic}, Corollary~\ref{ct:cor:bridge} & proved under their hypotheses\\
+Lemma~\ref{ct:lem:insert}, Corollary~\ref{ct:cor:peierls} & proved\\
+Lemma~\ref{ct:lem:defect} & proved\\
+Lemma~\ref{ct:lem:assembly} & proved under (i), (ii)\\
+Propositions~\ref{ct:prop:gauss}, \ref{ct:prop:BE} & proved under their hypotheses; \ref{ct:prop:BE} cites \cite{BE85,BGL14}\\
+Theorem~\ref{ct:thm:classify}, Corollary~\ref{ct:cor:parity} & proved\\
+Theorem~\ref{ct:thm:dyn} & proved under Hypotheses~\ref{ct:hyp:V2}, \ref{ct:hyp:V3}\\
+Proposition~\ref{ct:prop:floor} & proved\\
+Remark~\ref{ct:rem:thick} & computed\\
+Remarks~\ref{ct:rem:drain}--\ref{ct:rem:cornerexamples}, slow corners & expository; each step proved or cited\\
+\hline
+\end{tabular}
+\end{center}

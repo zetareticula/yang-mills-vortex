@@ -1,0 +1,594 @@
+\subsection{A finite-size criterion at the block scale}\label{w:sec:FS}
+\subsubsection{The block system at $a_*$}
+Let $\Lambda_*$ be the block lattice at spacing $a_*$, with one $SU(N)$ variable $V_b$ per bond, and $a=a_*L^{-k}$, $k\ge0$. For an interaction $\Phi=(\Phi_X)$, a family of bounded functions with $\Phi_X$ depending on $(V_b)_{b\in X}$, put $\|\Phi\|=\sup_b\sum_{X\ni b}\|\Phi_X\|_\infty$.
+
+\begin{hypothesis}[(U$_*^{\mathrm{fr}}$) Convergent finite-range block interaction]\label{w:hyp:Ufr}
+For every $k$, the law of the block variables is the Gibbs measure, relative to product Haar measure, of a gauge-invariant interaction $\Phi_k$. There are $R,M<\infty$, independent of $k$, with $\Phi_{k,X}=0$ when $\operatorname{diam}X>R$, $\|\Phi_k\|\le M$, and $\|\Phi_k-\Phi_\infty\|\to0$ as $k\to\infty$ for some interaction $\Phi_\infty$.
+\end{hypothesis}
+\hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)} strengthens \hlink{w:hyp:Ustar}{(U$_*$)} by finite range and convergence.
+
+\subsubsection{The finite-size condition}
+\paragraph{Notation.} $C_K$: a cube of side $K$ in $\Lambda_*$. $\mathcal V_K$: unions of translates of $C_K$ contained in a cube of side $3K$. For $V\in\mathcal V_K$ and a boundary condition $\tau$ on $V^c$, $\mu^\tau_{\Phi,V}$ is the Gibbs measure and $Z_V(\tau)$ its partition function. $\partial_RV=\{b\notin V:d(b,V)\le R\}$; $n_F(K)=dR(3K+2R+1)^{d-1}$ bounds the part of $\partial_RV$ on one face.
+\[
+\varepsilon_K(\Phi)=\sup_{V\in\mathcal V_K}\ \sup_\tau\ \sup_{F,G}\ |\Cov_{\mu^\tau_{\Phi,V}}(F,G)|,
+\]
+over $\|F\|_\infty,\|G\|_\infty\le1$ supported in $V$ with $d(\operatorname{supp}F,\operatorname{supp}G)\ge K/2$.
+
+\begin{definition}[Cross-ratio condition]\label{w:def:C1}
+For $V\in\mathcal V_K$, disjoint $A,B\subset\partial_RV$ with $d(A,B)\ge K$, $|A|,|B|\le n_F(K)$, and configurations $\sigma,\tau$, let $\tau^{\sigma_A\sigma_B}$ be $\tau$ with $\sigma$ substituted on $A\cup B$, and so on. Put
+\[
+\Theta_V(A,B;\sigma,\tau)=\frac{Z_V(\tau^{\sigma_A\sigma_B})\,Z_V(\tau)}{Z_V(\tau^{\sigma_A})\,Z_V(\tau^{\sigma_B})}.
+\]
+$\Phi$ satisfies \emph{(C1$^\sharp$)$(K,\varepsilon)$} if $|\Theta_V-1|\le\varepsilon$ for all such $V,A,B,\sigma,\tau$.
+\end{definition}
+(C1$^\sharp$) contains the condition C1$(m,\varepsilon_1)$ of \cite[Eq.~(1.8)]{OP90}, as restated in \cite{BCO99}, with $m=K$: there $V$ is a union of $m$-cubes in the central slice of a $3m$-cube, and $A,B$ are its two opposite faces in a coordinate direction, at distance $\ge m$.
+
+\begin{proposition}[Covariance form $\Rightarrow$ cross-ratio form]\label{w:prop:covC1}
+Let $\Phi$ have range $R\le K/4$ and $\|\Phi\|\le M$. For all $V,A,B,\sigma,\tau$ as in Definition~\ref{w:def:C1},
+\[
+|\log\Theta_V(A,B;\sigma,\tau)|\le|A|\,|B|\,e^{8M}\varepsilon_K(\Phi).
+\]
+Hence $\varepsilon_K(\Phi)\le\varepsilon_0(d,K,M,R):=\dfrac{\varepsilon}{4e^{8M}n_F(K)^2}$ with $\varepsilon\le1$ implies (C1$^\sharp$)$(K,\varepsilon)$.
+\end{proposition}
+\begin{proof}
+\emph{Convention.} $H_V(y\mid\tau)=\sum_{X\cap V\ne\emptyset}\Phi_X(y_{X\cap V},\tau_{X\setminus V})$: every interaction meeting $V$ is included, with its exterior part evaluated at the boundary condition. A substitution at $s\in A\subset V^c$ changes exactly the terms with $X\ni s$, $X\cap V\ne\emptyset$; the change $D$ is a function of $y_{X\cap V}$ for those $X$, so $\operatorname{supp}D\subset N_R(s)\cap V$ and $|D|\le2\sum_{X\ni s}\|\Phi_X\|_\infty\le2M$. No $X$ meets both $N_R(s)$ and $N_R(t)$ for $s\in A$, $t\in B$, since $d(A,B)\ge K>2R$.
+
+\emph{Telescoping.} Order the sites of $A$ where $\sigma\ne\tau$ as $s_1,\dots,s_p$ and those of $B$ as $t_1,\dots,t_q$; let $a_u$ ($b_v$) be $\tau$ with $\sigma$ substituted at $s_1..s_u$ ($t_1..t_v$), and $\ell(u,v)=\log Z_V(\tau^{a_ub_v})$. Then
+\[
+\log\Theta_V=\sum_{u=1}^p\sum_{v=1}^q\big[\ell(u,v)-\ell(u-1,v)-\ell(u,v-1)+\ell(u-1,v-1)\big].
+\]
+\emph{One term.} $\ell(u,v)-\ell(u-1,v)=\log\mu^{(u-1,v)}[f]$, $f=e^{-D}$, $D$ the change of energy when $\sigma$ replaces $\tau$ at $s_u$. $D$ involves only $X\ni s_u$, so $|D|\le2M$, $\operatorname{supp}f\subset N_R(s_u)\cap V$, and $D$ does not depend on the configuration near $B$ since $\operatorname{diam}X\le R<K$. Likewise $\mu^{(u-1,v)}=h\,\mu^{(u-1,v-1)}/\mu^{(u-1,v-1)}(h)$ with $h=e^{-D'}$, $|D'|\le2M$, $\operatorname{supp}h\subset N_R(t_v)\cap V$. So
+\[
+\mu^{(u-1,v)}f-\mu^{(u-1,v-1)}f=\frac{\Cov_{\mu^{(u-1,v-1)}}(f,h)}{\mu^{(u-1,v-1)}(h)},
+\]
+with $d(\operatorname{supp}f,\operatorname{supp}h)\ge K-2R\ge K/2$. Hence $|\cdot|\le e^{2M}\cdot e^{2M}e^{2M}\varepsilon_K$. Since $f\ge e^{-2M}$, $|\log x-\log y|\le e^{2M}|x-y|$, and each term is at most $e^{8M}\varepsilon_K$.
+
+\emph{Consequence.} $p,q\le n_F(K)$; $|\log\Theta|\le\varepsilon/4$ gives $|\Theta-1|\le e^{\varepsilon/4}-1\le\varepsilon$.
+\end{proof}
+
+\begin{postulate}[(OP$_{\mathrm{Haar}}$) Finite-size criterion for compact Haar spins]\label{w:ext:OP}
+Fix $d$, $R<\infty$, $M<\infty$, $K\ge K_0(d,R)=4R$, $\delta\in(0,\varepsilon(d))$, with $\varepsilon(d)=[3(2^{d+1}+1)]^{-d}2^{-2d}e^{-4}$. Let $G$ be a compact Lie group with normalized Haar measure, and $\Phi$ a finite-range interaction of $G$-valued spins: $\Phi_X=0$ if $\operatorname{diam}X>R$, $\sup_b\sum_{X\ni b}\|\Phi_X\|_\infty\le M$. Assume
+\[
+|\Theta_V(A,B;\sigma,\tau)-1|\le\varepsilon(d)-\delta\tag{C1$_G$}
+\]
+for every $V\in\mathcal V_K$, $A,B$, $\sigma,\tau$ as in Definition~\ref{w:def:C1}. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=0pt]
+\item on every union of $K$-cubes, $\log Z$ has a convergent expansion in connected collections of $K$-cubes, with activities $|\varphi(\mathcal C)|\le Ce^{-m\operatorname{diam}\mathcal C}$;
+\item the finite-volume Gibbs measures satisfy SM$(K)$, uniformly in the volume and the boundary condition;
+\item $C,m$ and the convergence bounds depend only on $(d,R,M,K,\delta)$.
+\end{enumerate}
+No finiteness of the single-spin space is assumed.
+\end{postulate}
+\emph{Status.} For finite single-spin spaces this is the theorem of \cite{Oli88,OP90} (restated in \cite[\S2]{BCO99}, without proof). For $G=SU(N)$ it is a \emph{postulate}: its hypothesis is meaningful verbatim (partition functions are finite and positive), but its proof for Haar spins is not checked. Every result using it is type~E. Proposition~\ref{w:prop:covC1} is proved for any single-spin space. A direct verification must establish:
+\begin{enumerate}[label=(V\arabic*),leftmargin=*,itemsep=0pt]
+\item partition functions: sums replaced by Haar integrals; $e^{-|V|M'}\le Z_V(\tau)\le e^{|V|M'}$;
+\item every estimate uniform over \emph{all} boundary configurations, not almost all;
+\item activity bounds in terms of $\|\Phi\|$, $R$ and C1 only, never $|E|$;
+\item cluster combinatorics depending on lattice geometry and polymer size only;
+\item conditional expectations defined as kernels on the compact Borel space $E^V$;
+\item uniformity in the volume.
+\end{enumerate}
+Any step bounding a quantity by a finite sum over local states, with a constant depending on $|E|$, needs an explicit replacement.
+
+\begin{proposition}[Reduction of \hlink{w:ext:OP}{(OP$_{\mathrm{Haar}}$)} to two finite-state properties]\label{w:prop:OPapprox}
+Assume, for the finite-state theorem of \cite{Oli88,OP90}:
+\begin{enumerate}[label=(F\arabic*),leftmargin=*,itemsep=0pt]
+\item \emph{cardinality uniformity}: for single-spin spaces $S$ of any finite size with uniform measure, conclusions (1)--(3) hold under C1 with margin $\delta/2$, with $C,m$ independent of $|S|$;
+\item \emph{continuity}: each activity $\varphi(\mathcal C)$ is a fixed finite combination of logarithms of partition functions of sub-volumes with boundary conditions.
+\end{enumerate}
+Let $\Phi$ be as in Postulate~\ref{w:ext:OP}, and in addition each $\Phi_X$ continuous, with a modulus of continuity uniform in $X$. Then conclusions (1)--(3) hold for $\Phi$ with Haar spins.
+\end{proposition}
+\begin{proof}
+\emph{1. Approximation.} Choose finite $S_n\subset G$ with $\nu_n=|S_n|^{-1}\sum_{g\in S_n}\delta_g\Rightarrow\Haar$. For a finite set $W$, $\nu_n^{\otimes W}\Rightarrow\Haar^{\otimes W}$.
+
+\emph{2. Approximants.} $Z_{V,n}(\tau)=\int e^{-H_V(y\mid\tau)}d\nu_n^{\otimes V}(y)$, with $\tau\in G^{V^c}$ arbitrary. The boundary condition enters only as bounded terms of the interaction restricted to $V$, so each $(V,\tau)$ is a finite-state system in the class of $(d,R,M)$, with states $S_n$.
+
+\emph{3. Uniform convergence.} The family $\{y\mapsto e^{-H_V(y\mid\tau)}\}_\tau$ is uniformly bounded ($e^{\pm|V|M}$) and equicontinuous on the compact metric space $G^V$, by the uniform modulus of continuity. Weak convergence is uniform over such families, so $\sup_\tau|Z_{V,n}(\tau)-Z_V(\tau)|\to0$ for each $V$. Up to translation, $V,A,B$ range over finitely many shapes, and the modulus is uniform in position; so, with $Z\ge e^{-|V|M}$, $\sup|\Theta_{V,n}-\Theta_V|\to0$ over the whole test family. By (C1$_G$), $|\Theta_{V,n}-1|\le\varepsilon(d)-\delta/2$ for $n\ge n_1$.
+
+\emph{4. Finite-state conclusion.} By (F1), for $n\ge n_1$, every approximant has the expansion with $|\varphi_n(\mathcal C)|\le Ce^{-m\operatorname{diam}\mathcal C}$ and SM$(K)$, with $C,m$ independent of $n$.
+
+\emph{5. Limit.} By (F2) and Step 3, $\varphi_n(\mathcal C)\to\varphi(\mathcal C)$ for each $\mathcal C$, and the bound passes to the limit. On a fixed finite volume the connected-collection series has finitely many terms, so it passes to the limit term by term; the bound gives convergence uniform in the volume. SM$(K)$: for continuous local $f$, $\mu^\tau_{V,n}(f)\to\mu^\tau_V(f)$; the SM bound passes to the limit for continuous $f$, hence in total variation, since on a compact metric space $\|\mu-\mu'\|_{\mathrm{TV}}=\sup\{|\mu f-\mu'f|:f\text{ continuous},\|f\|\le1\}$ (up to the factor of the TV convention).
+\end{proof}
+
+\begin{remark}[Status of (F1); the continuous case]\label{w:rem:F1}
+(F2) is Lemma~\ref{w:lem:mobius}(iii). Proposition~\ref{w:prop:OPapprox} then proves \hlink{w:ext:OP}{(OP$_{\mathrm{Haar}}$)} for every $\Phi$ with continuous $\Phi_X$ and a modulus of continuity uniform in $X$, given (F1). This class contains every interaction used in this paper: the Wilson plaquettes, the block interactions built from traces of holonomies, and $J_{vw}\Tr f_vf_w^*$. Each is a polynomial in group entries and hence Lipschitz on $G$. For merely bounded measurable $\Phi$ the reduction does not apply.
+
+(F1) asks that the finite-state theorem give constants independent of $|S|$ for normalized uniform measures. The ingredients of the finite-state argument, as stated in \cite[\S2]{BCO99}, are: the cross-ratio bound \hlink{cont:C1}{(C1)} with threshold $\varepsilon(d)$; the bounds $M$ and $R$; the cube size $K$; and the number $c_d^{\,n}$ of connected collections of $n$ cubes containing a given one. The single-spin space enters only through the normalized a priori measure. The cross-ratio estimate itself is proved for any single-spin space in Proposition~\ref{w:prop:covC1}, with constant $e^{8M}$. With normalized measures no $\log|S|$ enters (Lemma~\ref{w:lem:mobius}(ii)). This supports (F1). It has not been checked line by line against \cite{Oli88,OP90}, whose proofs are written for finite spins. The status of \hlink{w:ext:OP}{(OP$_{\mathrm{Haar}}$)} for continuous $\Phi$ is therefore [R]: proved modulo the cardinality-uniformity (F1) of the cited finite-state theorem.
+\end{remark}
+
+\begin{lemma}[M\"obius form of the activities; normalization]\label{w:lem:mobius}
+Let $\mathcal V$ be a finite collection of $K$-cubes, $\tau$ a boundary condition, $\lambda$ a finite measure on the single-spin space $E$, and $\ell_\lambda(\mathcal D)=\log Z^\lambda(\cup\mathcal D\mid\tau)$ for $\mathcal D\subset\mathcal V$ (with $\ell_\lambda(\emptyset)=0$). Define, by M\"obius inversion on the Boolean lattice $2^{\mathcal V}$ \cite{Rot64},
+\[
+\varphi_\lambda(\mathcal C)=\sum_{\mathcal D\subset\mathcal C}(-1)^{|\mathcal C\setminus\mathcal D|}\,\ell_\lambda(\mathcal D),\qquad\text{so}\qquad\log Z^\lambda(\cup\mathcal V\mid\tau)=\sum_{\emptyset\ne\mathcal C\subset\mathcal V}\varphi_\lambda(\mathcal C).
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item If $\mathcal C=\mathcal C_1\sqcup\mathcal C_2$, both nonempty, with $d(\cup\mathcal C_1,\cup\mathcal C_2)>R$, then $\varphi_\lambda(\mathcal C)=0$. Hence only $R$-connected $\mathcal C$ contribute.
+\item If $\lambda'=c\lambda$, $c>0$, then $\varphi_{\lambda'}(\mathcal C)=\varphi_\lambda(\mathcal C)$ for $|\mathcal C|\ge2$, and $\varphi_{\lambda'}(\{Q\})=\varphi_\lambda(\{Q\})+|Q|\log c$.
+\item $\varphi_\lambda(\mathcal C)$ is a finite combination of logarithms of partition functions; it depends continuously on $\lambda$ in the weak topology when $\Phi$ is continuous.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The inversion formula is the M\"obius function $\mu(\mathcal D,\mathcal C)=(-1)^{|\mathcal C\setminus\mathcal D|}$ of $2^{\mathcal V}$. (i) No $X$ with $\operatorname{diam}X\le R$ meets both $\cup\mathcal D_1$ and $\cup\mathcal D_2$, so $Z$ factorizes and $\ell(\mathcal D)=\ell(\mathcal D\cap\mathcal C_1)+\ell(\mathcal D\cap\mathcal C_2)$. The alternating sum of a function of $\mathcal D\cap\mathcal C_1$ alone over $\mathcal D\subset\mathcal C$ contains the factor $\sum_{\mathcal D_2\subset\mathcal C_2}(-1)^{|\mathcal C_2\setminus\mathcal D_2|}=0$; likewise for $\mathcal C_2$. (ii) $\ell_{\lambda'}(\mathcal D)=\ell_\lambda(\mathcal D)+\log c\sum_{Q\in\mathcal D}|Q|$; the M\"obius transform of an additive function is supported on singletons. (iii) Step~3 of Proposition~\ref{w:prop:OPapprox}.
+\end{proof}
+For counting measure on $|E|=S$ points, $\lambda=S\cdot\mathrm{unif}$: by (ii), an explicit $\log S$ in activity bounds can enter only the single-cube activities, $|Q|\log S$; all multi-cube activities coincide with those of the normalized measure. With normalized Haar measure no such term arises.
+
+
+
+\emph{Form used below.} By Proposition~\ref{w:prop:covC1} with $\varepsilon=\varepsilon(d)/2$: if $\varepsilon_K(\Phi)<\varepsilon_0(d,K):=\varepsilon_0(d,K,M,R)|_{\varepsilon=\varepsilon(d)/2}$ for some $K\ge4R$, then (C1$_G$) holds with $\delta=\varepsilon(d)/2$, and Postulate~\ref{w:ext:OP} gives its conclusions with $m=K$. $\varepsilon_0(d,K)$ is of order $K^{-2(d-1)}$.
+
+\begin{lemma}[Stability of the finite-size quantity]\label{w:lem:FSstab}
+For interactions $\Phi,\Phi'$, let $n_K$ be the number of bonds within distance $R$ of a cube of side $3K$ and $\delta=n_K\|\Phi-\Phi'\|$. Then $|\varepsilon_K(\Phi)-\varepsilon_K(\Phi')|\le3(e^{2\delta}-1)$. Consequently, under \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}, if $\varepsilon_K(\Phi_\infty)<\varepsilon_0$, there is $k_1$ with $\varepsilon_K(\Phi_k)<\frac12(\varepsilon_K(\Phi_\infty)+\varepsilon_0)$ for all $k\ge k_1$.
+\end{lemma}
+\begin{proof}
+For fixed $V\in\mathcal V_K$ and $\tau$, the energies of the two finite-volume measures differ by at most $\delta$ in sup norm. So the density $\rho=d\mu^\tau_{\Phi',K}/d\mu^\tau_{\Phi,K}$ lies in $[e^{-2\delta},e^{2\delta}]$, and for $\|f\|_\infty\le1$, $|\int f(\rho-1)\,d\mu^\tau_{\Phi,K}|\le e^{2\delta}-1$. A covariance involves $\mathbb E[FG]$, $\mathbb E[F]$ and $\mathbb E[G]$, and each change contributes at most $e^{2\delta}-1$, since the means are bounded by $1$. Take suprema over $\tau$, $F$, $G$. The consequence follows from $\|\Phi_k-\Phi_\infty\|\to0$.
+\end{proof}
+
+\begin{lemma}[Sources]\label{w:lem:FSsource}
+Adding to $\Phi$ the terms $-J_iF_i$, with $\|F_i\|_\infty\le1$, $|J_i|\le r$ real, and at most $m$ sources supported in any $K$-cube, changes $\varepsilon_K$ by at most $3(e^{2rmn_K'}-1)$, where $n_K'$ bounds the number of $K$-cubes within distance $R$ of $C_K$. So the strict inequality $\varepsilon_K<\varepsilon_0$ survives for $r$ small, depending only on $K,m$ and the margin.
+\end{lemma}
+\begin{proof}
+This is Lemma~\ref{w:lem:FSstab} with $\delta\le rmn_K'$.
+\end{proof}
+
+\begin{definition}[(P1$'_{\mathbb R}$) Real-source polymer estimate]\label{w:def:P1R}
+As \hlink{w:hyp:P1}{(P1$'$)}, with three changes: the sources $J_i$ are real; the activities $\Phi(X;J)$ are required to exist and satisfy the bound only for real $J$ in the budget, with no analyticity; and they may depend on the sources $J_i$ whose supports meet $R(X)$, as in \hlink{w:hyp:P1}{(P1$'$)}.
+\end{definition}
+\hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} is what a real criterion delivers; it is not known to imply \hlink{w:hyp:P1}{(P1$'$)}, and the argument given here does not establish that implication: Cauchy's estimate needs complex sources; the area law needs local, centrally covariant activities.
+
+\begin{theorem}[Finite-size reduction to \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)}; uses Postulate~\ref{w:ext:OP}]\label{w:thm:FSred}
+Assume \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}, clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)}, and the finite-size criterion in the form stated. Suppose that for some $K\ge K_0$:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\varepsilon_K(\Phi_\infty)<\varepsilon_0(d,K)$, and
+\item $\varepsilon_K(\Phi_k)<\varepsilon_0(d,K)$ for the finitely many $k<k_1$ of Lemma~\ref{w:lem:FSstab}.
+\end{enumerate}
+Then \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} holds at the physical scale $\ell=Ka_*$, uniformly in $a\le a_*$, for observables that are functions of the block variables, with real sources $|J_i|\le r$ and at most $m$ sources meeting any $K$-cube. Under clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)}, it holds for bounded gauge-invariant fine-scale observables, via the decomposition in the proof of Proposition~\ref{w:prop:LSIstar}.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{w:lem:FSstab} and (b), every $\Phi_k$ satisfies \[\varepsilon_K(\Phi_k)\le\max\Big\{\max_{k<k_1}\varepsilon_K(\Phi_k),\ \tfrac12\big(\varepsilon_K(\Phi_\infty)+\varepsilon_0\big)\Big\}<\varepsilon_0.\] This is a margin independent of $k$. By Lemma~\ref{w:lem:FSsource} the margin survives sources of size $r$. The finite-size criterion then gives, for each $k$, an expansion of $\log Z(J)$ in connected sets of $K$-cubes. Required of that expansion, and asserted by \hlink{w:ext:OP}{(OP$_{\mathrm{Haar}}$)} with constants depending only on $(d,R,M,K)$ and the margin: (E1) convergence of the connected-set expansion on every union of $K$-cubes; (E2) activity bounds uniform in the boundary condition; (E3) uniform in the geometry of the volume; (E4) stability under real sources $|J_i|\le r$, by Lemma~\ref{w:lem:FSsource}, since the sources enter only through $\Phi$; (E5) activities depending on $J_i$ only for sources meeting $R(X)$, as Definition~\ref{w:def:P1R} allows. (E1)--(E3) are the content of \hlink{w:ext:OP}{(OP$_{\mathrm{Haar}}$)}; (E4)--(E5) are proved here. Its activity bounds depend only on $(d,R,M,K)$ and the margin, hence not on $k$. The criterion is a real-variable statement, so this is \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)}, not \hlink{w:hyp:P1}{(P1$'$)}, with blocks of side $\ell=Ka_*$. For fine-scale observables, condition on the block variables and use clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)}, as in Proposition~\ref{w:prop:LSIstar}.
+\end{proof}
+The theorem converts uniformity in $a$, an infinite family of conditions, into convergence of the effective interaction plus finitely many finite-volume inequalities.
+
+\begin{corollary}[What \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} gives, and how to upgrade it; uses Postulate~\ref{w:ext:OP}]\label{w:cor:P1R}
+\textup{(a)} Under the hypotheses of Theorem~\ref{w:thm:FSred}, block observables $F,G$ with $\|F\|,\|G\|\le1$ and connected block supports of size at most $s$ satisfy $|\Cov(F,G)|\le C_se^{-(b/3)d(S(F),S(G))}$, uniformly in $a\le a_*$ and the volume; hence Theorem~A(a)--(b) hold, with gap $b/(3Ka_*)$.
+\textup{(b)} If in addition the measures of $\Phi_k$ satisfy \hlink{w:def:TG}{(TG)} with constants independent of $k$, then \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} holds, and Theorem~A(a)--(b) hold at rate $b/(2\ell)$.
+\textup{(c)} Neither (a) nor (b) gives \hlink{w:hyp:P1}{(P1$'$)} itself, and neither gives Theorem~A(c)--(d).
+\end{corollary}
+\begin{proof}
+(a) The proof of Theorem~\ref{w:thm:gapAR} uses only an expansion with two real sources of the form in \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)}, together with Lemma~\ref{w:lem:interp} and Theorem~\ref{w:thm:gapclus}; it applies verbatim. (b) Apply Theorem~\ref{w:thm:tails} with $\Psi=\Phi_k$, no tail terms, and $g_\alpha=J_iF_i$ with complex $J_i$; the resulting expansion is \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)}, and Corollary~\ref{w:cor:P1w} applies. (c) \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} and \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} allow activities to depend on sources through supports rather than on the links of $R(X)$ alone, and say nothing about central substitutions, which the proof of Theorem~A(c)--(d) needs.
+\end{proof}
+
+\subsubsection{The Dobrushin region}\label{w:sec:dobrushin}
+The finite-size condition, uniformly in the boundary condition, on a region defined by oscillations alone: certifiable without sampling or a supremum over boundary conditions; valid for Haar spins and exponential tails.
+
+$\mathsf B$: the block bonds, distance $d$ ($\ell^\infty$ between midpoints); single-site space $E$ compact, a priori measure $\Haar$. $\delta(\Phi_X)=\sup\Phi_X-\inf\Phi_X$; for $m\ge0$,
+\[
+\alpha_m(\Phi)=\sup_{b\in\mathsf B}\ \frac12\sum_{X\ni b}(|X|-1)\,\delta(\Phi_X)\,e^{m\operatorname{diam}X}.
+\]
+We say $\Phi$ lies in the \emph{Dobrushin region} $\mathcal D_m$ if $\alpha_m(\Phi)<1$.
+
+\begin{lemma}[Total variation under reweighting]\label{w:lem:tvtanh}
+Let $p$ be a probability measure, $h$ measurable with $\sup h-\inf h\le\Delta$, and $q=e^{-h}p/\int e^{-h}dp$. Then $\|p-q\|_{\mathrm{TV}}\le\tanh(\Delta/4)\le\Delta/4$.
+\end{lemma}
+\begin{proof}
+Shift $h$ so that $0\le h\le\Delta$, and put $\epsilon=e^{-\Delta}$. For a set $A$ with $p(A)=s$, $x=\int_Ae^{-h}dp\in[\epsilon s,s]$ and $y=\int_{A^c}e^{-h}dp\in[\epsilon(1-s),1-s]$, so $q(A)-p(A)=x/(x+y)-s\le s/(s+\epsilon(1-s))-s$. Maximizing over $s\in[0,1]$ at $s=\sqrt\epsilon/(1+\sqrt\epsilon)$ gives $(1-\sqrt\epsilon)/(1+\sqrt\epsilon)=\tanh(\Delta/4)$. The bound for $p(A)-q(A)$ is the same with $A^c$.
+\end{proof}
+
+\begin{lemma}[Covariance in the Dobrushin region]\label{w:lem:dobcov}
+Let $\mu$ be a Gibbs measure for $\Phi$ on a finite set $V\subset\mathsf B$ with an arbitrary boundary condition outside $V$, or on a finite torus. Let $C_{bb'}$ be the largest total-variation distance between the conditional laws of the spin at $b$ given two configurations that differ only at $b'$ (influence of $b'$ on $b$; row index $b$ is the influenced site, the convention of \cite{Geo11} and of $C_{ij}$ in \cite[Cor.~2.6]{RvH14}), and $D=\sum_{n\ge0}C^n$. The bound $C_{bb'}\le\frac12\sum_{X\ni b,b'}\delta(\Phi_X)$ below is symmetric in $(b,b')$, so the weighted row and column sums obey the same bound. If $\alpha_m(\Phi)<1$, then $\sum_{b'}C_{bb'}e^{md(b,b')}\le\alpha_m(\Phi)$ and $\sum_{b'}D_{bb'}e^{md(b,b')}\le(1-\alpha_m(\Phi))^{-1}$ for every $b$. For bounded measurable $F,G$,
+\[
+|\Cov_\mu(F,G)|\le\frac14\sum_{b,b'}\delta_b(F)\,D_{bb'}\,\delta_{b'}(G)\le\|F\|_\infty\|G\|_\infty\,\frac{|\operatorname{supp}F|\,e^{-m\,d(\operatorname{supp}F,\operatorname{supp}G)}}{1-\alpha_m(\Phi)},
+\]
+where $\delta_b(F)$ is the largest change of $F$ when only the spin at $b$ changes.
+\end{lemma}
+\begin{proof}
+The conditional density of the spin at $b$ is proportional to $\exp(-\sum_{X\ni b}\Phi_X)$. Changing the spin at $b'$ changes only the terms with $X\ni b,b'$, so the log-density changes by $h=\sum_{X\ni b,b'}(\Phi_X(\cdot,\eta')-\Phi_X(\cdot,\eta))$. Each term takes values in $[-\delta(\Phi_X),\delta(\Phi_X)]$, so $\operatorname{osc}h\le2\sum_{X\ni b,b'}\delta(\Phi_X)$, and Lemma~\ref{w:lem:tvtanh} gives $C_{bb'}\le\frac12\sum_{X\ni b,b'}\delta(\Phi_X)$. The factor $2$ is attained: for $SU(2)$ and one plaquette, $\beta\sigma(US)$ and $\beta\sigma(US')$ with $S'=-S$ give $\operatorname{osc}h=4\beta=2\delta$. Multiplying by $e^{md(b,b')}\le e^{m\operatorname{diam}X}$ and summing over $b'\ne b$ counts each $X\ni b$ at most $|X|-1$ times, which gives the first bound. The weighted row sum is submultiplicative because $d$ satisfies the triangle inequality, so $\sum_{b'}(C^n)_{bb'}e^{md(b,b')}\le\alpha_m^n$, and summing over $n$ gives the second.
+
+For the covariance, let $\mu_t\propto e^{tG}\mu$. The conditional law of $\mu_t$ at $b'$ is that of $\mu$ reweighted by $e^{tG}$, whose oscillation in the spin at $b'$ is at most $t\delta_{b'}(G)$, so by Lemma~\ref{w:lem:tvtanh} the two conditional laws differ in total variation by at most $\tanh(t\delta_{b'}(G)/4)$. Dobrushin's comparison theorem, in the form of \cite[Thm.~8.20]{Geo11} and \cite[Cor.~2.6]{RvH14} with the discrete metric, which needs no regularity of the single-site spaces and applies on a finite set since $\sum_{b'}C_{bb'}<1$, gives $|\mu_t(F)-\mu(F)|\le\sum_{b,b'}\delta_b(F)D_{bb'}\tanh(t\delta_{b'}(G)/4)$. Divide by $t$ and let $t\to0$; $\frac{d}{dt}\mu_t(F)|_{t=0}=\Cov_\mu(F,G)$. For the second inequality, use $\delta_b(F)\le2\|F\|_\infty$, which vanishes off $\operatorname{supp}F$, and $D_{bb'}\le e^{-md(b,b')}(D e^{md})_{bb'}$.
+\end{proof}
+
+\begin{lemma}[Mixed oscillation; bucket form]\label{w:lem:mixed}
+For $b\ne b'$ in $X$ put
+\[
+\delta_{bb'}(\Phi_X)=\sup\big|\Phi_X(u,v,\zeta)-\Phi_X(u',v,\zeta)-\Phi_X(u,v',\zeta)+\Phi_X(u',v',\zeta)\big|,
+\]
+the supremum over spins $u,u'$ at $b$, $v,v'$ at $b'$ and $\zeta$ elsewhere, and
+\[
+\alpha^{\mathrm{mix}}_m(\Phi)=\sup_b\ \frac14\sum_{b'\ne b}e^{m\,d(b,b')}\sum_{X\ni b,b'}\delta_{bb'}(\Phi_X).
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item $\delta_{bb'}(\Phi_X)\le2\delta(\Phi_X)$, so $\alpha^{\mathrm{mix}}_m\le\alpha_m$; and
+\[
+C_{bb'}\le\tanh\Big(\frac14\sum_{X\ni b,b'}\delta_{bb'}(\Phi_X)\Big).
+\]
+Lemma~\ref{w:lem:dobcov} and every statement derived from it hold with $\alpha^{\mathrm{mix}}_m$ in place of $\alpha_m$.
+\item For $K>0$ let $A_n(\Phi)=\sup_b\frac12\sum_{X\ni b,\ nK\le\operatorname{diam}X<(n+1)K}(|X|-1)\delta(\Phi_X)$. Then $\alpha_m(\Phi)\le\sum_{n\ge0}e^{m(n+1)K}A_n(\Phi)$, and $A_n(\Phi+\Phi')\le A_n(\Phi)+A_n(\Phi')$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) In the proof of Lemma~\ref{w:lem:dobcov}, $\operatorname{osc}h=\sup_{u,u'}(h(u)-h(u'))$ is a sum over $X\ni b,b'$ of mixed second differences, so $\operatorname{osc}h\le\sum_X\delta_{bb'}(\Phi_X)$, and Lemma~\ref{w:lem:tvtanh} applies. The mixed difference is a difference of two differences, each at most $\delta(\Phi_X)$. The quantity is symmetric in $(b,b')$, and the conclusions of Lemma~\ref{w:lem:dobcov} use only the weighted row and column sums of $C$. (ii) Split the sum defining $\alpha_m$ by diameter and use $e^{m\operatorname{diam}X}\le e^{m(n+1)K}$ on the $n$-th shell; oscillation is subadditive.
+\end{proof}
+
+\begin{remark}[Use and limits of Lemma~\ref{w:lem:mixed}]\label{w:rem:mixed}
+(a) The mixed oscillation vanishes for a term that separates, $\Phi_X=f(u,\zeta)+g(v,\zeta)$, however large; this is the gain over $\delta$. For one Wilson plaquette there is none: $\delta_{bb'}(\beta\sigma_p)\le\frac\beta N|U-U'||S-S'|\le4\beta=2\delta(\beta\sigma_p)$, attained for $SU(2)$. (b) The bucket form is a way to organize a verification of the first branch of \hlink{w:hyp:flat}{(Flat$_\diamond$)} as local, tail and large-field loads; it does not bound them. A tail bound must control the sum over supports in each shell, not each term; a large-field bound must hold in the supremum over configurations, not in probability. (c) The passage from covariance to the cross-ratio criterion is Proposition~\ref{w:prop:covC1}; it is not needed for the direct Dobrushin route.
+\end{remark}
+
+\begin{theorem}[The finite-size condition in the Dobrushin region]\label{w:thm:dobFS}
+Let $\Phi$ be any interaction on the block lattice, of finite range or not, with $\alpha_m(\Phi)<1$ for some $m>0$. Let $n_{\mathrm b}(K)\le d(3K+1)^d$ be the number of bonds of a cube of side $3K$. Then for every $K$,
+\[
+\varepsilon_K(\Phi)\le\frac{n_{\mathrm b}(K)\,e^{-mK/2}}{1-\alpha_m(\Phi)}.
+\]
+In particular $\varepsilon_K(\Phi)<\varepsilon_0(d,K)$ for all $K\ge K_1(d,m,\alpha_m(\Phi))$, because $\varepsilon_0(d,K)$ decreases only polynomially in $K$. The same bound holds for every margin $\varepsilon_0'(d,K)$ that decreases at most polynomially.
+\end{theorem}
+\begin{proof}
+Restricting a specification to $V\in\mathcal V_K$ with a frozen exterior does not increase any $C_{bb'}$, so Lemma~\ref{w:lem:dobcov} applies to $\mu^\tau_{\Phi,V}$ for every $\tau$ with the same $\alpha_m(\Phi)$. Take $\|F\|,\|G\|\le1$ supported in $V$ at distance at least $K/2$, and use $|\operatorname{supp}F|\le|V|\le n_{\mathrm b}(K)$.
+\end{proof}
+
+\begin{remark}[Finite-size margin from boundary-uniform mixing]\label{w:rem:FSmargin}
+Let $\Phi$ have range $R\le K/4$ and $\|\Phi\|\le M$, and let $\delta\in(0,\varepsilon(4))$. Suppose $\varepsilon_K(\Phi)\le Ce^{-\mu K}$ with $C,\mu>0$ independent of the volume and the boundary condition. By Proposition~\ref{w:prop:covC1}, $|\log\Theta_V|\le n_F(K)^2e^{8M}\varepsilon_K(\Phi)$, and $|\Theta_V-1|\le e^{|\log\Theta_V|}-1$. Hence \textup{(C1$_G$)} of Postulate~\ref{w:ext:OP} holds at every $K$ with
+\[
+n_F(K)^2\,e^{8M}\,C\,e^{-\mu K}\le\log\big(1+\varepsilon(4)-\delta\big).
+\]
+Since $n_F(K)$ is polynomial in $K$, this holds for all large $K$. An explicit threshold $K_\delta=\max\{0,\mu^{-1}\log(Ce^{8M}|A||B|/\log(1+\varepsilon(4)-\delta))\}$ is available only when $|A|,|B|$ are bounded independently of $K$. In Definition~\ref{w:def:C1} they range up to $n_F(K)$, so the condition is implicit in $K$, as displayed. A bulk clustering bound such as Theorem~\ref{thm:final}(i)(a) does not supply the hypothesis $\varepsilon_K(\Phi)\le Ce^{-\mu K}$. That hypothesis is a supremum over volumes $V\in\mathcal V_K$ and frozen boundary conditions $\tau$, and bulk clustering concerns the torus measure only. Under the hypothesis of Theorem~\ref{w:thm:dobFS}, the bound there gives the explicit condition
+\[
+\frac{n_F(K)^2\,n_{\mathrm b}(K)\,e^{8M}}{1-\alpha_m(\Phi)}\,e^{-mK/2}\le\log\big(1+\varepsilon(4)-\delta\big).
+\]
+Because $\varepsilon(4)=99^{-4}2^{-8}e^{-4}\approx7\times10^{-13}$, the right side is below $10^{-12}$, and the admissible $K$ are correspondingly large.
+\end{remark}
+\begin{remark}[One cube size suffices; no decay rate in $K$ is needed]\label{w:rem:singleK}
+The crossover argument requires one finite cube size $K\ge4R$, fixed along the renormalization-group trajectory and independent of the lattice spacing, at which the full-boundary single-scale covariance margin holds. It does not require exponential decay of $\varepsilon_K$ in $K$; such decay is one sufficient route to the margin, not a necessary hypothesis. Finiteness of $K$ alone establishes nothing: the margin must be verified at that $K$.
+
+In Postulate~\ref{w:ext:OP} the threshold $\varepsilon(d)$ depends only on the dimension; $\varepsilon(4)\approx7\times10^{-13}$. It is not an envelope in a separation variable: the separation in Definition~\ref{w:def:C1} is $d(A,B)\ge K$, tied to the cube size.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item \emph{Single-scale criterion.} Let $\Phi$ have range $R\le K/4$ and $\|\Phi\|\le M$, and let $\delta\in(0,\varepsilon(d))$. If
+\[
+n_F(K)^2\,e^{8M}\,\varepsilon_K(\Phi)\le\log\bigl(1+\varepsilon(d)-\delta\bigr),
+\]
+then \textup{(C1$_G$)} holds at $K$. Here $\varepsilon_K(\Phi)$ is the quantity defined at the start of \S\ref{w:sec:FS}; it already contains the suprema over $V\in\mathcal V_K$ and over \emph{all} boundary conditions $\tau$. Indeed, Proposition~\ref{w:prop:covC1} gives $|\log\Theta_V|\le|A||B|e^{8M}\varepsilon_K(\Phi)\le\log(1+\varepsilon(d)-\delta)$, since $|A|,|B|\le n_F(K)$; hence $\Theta_V-1\le\varepsilon(d)-\delta$ and $1-\Theta_V\le(\varepsilon(d)-\delta)/(1+\varepsilon(d)-\delta)\le\varepsilon(d)-\delta$.
+\item \emph{Decay rates.} No rate of decay of $\varepsilon_K$ in $K$ enters (i). A rate serves only to produce some $K$ satisfying (i). Exponential decay $\varepsilon_K(\Phi)\le Ce^{-\mu K}$ does so (Remark~\ref{w:rem:FSmargin}, Theorem~\ref{w:thm:dobFS}). So does $\varepsilon_K(\Phi)\le\kappa K^{-\alpha}$ with $\alpha>2(d-1)$, since $n_F(K)^2$ grows like $K^{2(d-1)}$; with $\alpha\le2(d-1)$ the left side of (i) need not become small.
+\item \emph{Interface with Theorem~\ref{w:thm:FSred}.} That theorem is stated with the threshold $\varepsilon_0(d,K)=\varepsilon(d)/(8e^{8M}n_F(K)^2)$, which corresponds to $\delta=\varepsilon(d)/2$ and the cruder step $|\Theta-1|\le e^{|\log\Theta|}-1$. Its proof uses the threshold only through strict inequality, Lemma~\ref{w:lem:FSstab} and Lemma~\ref{w:lem:FSsource}, which hold for any fixed threshold. It therefore remains valid with $\varepsilon_0(d,K)$ replaced by
+\[
+\varepsilon_0'(d,K)=\frac{\log\bigl(1+\varepsilon(d)/2\bigr)}{e^{8M}n_F(K)^2},
+\]
+about four times larger. Hypotheses (a) and (b) are then needed as \emph{strict} inequalities at this threshold, for $\Phi_\infty$ and for the finitely many $\Phi_k$, $k<k_1$; the strictness is what absorbs the sources (Lemma~\ref{w:lem:FSsource}) and the tail $k\ge k_1$ (Lemma~\ref{w:lem:FSstab}). The non-strict form of (i) gives \textup{(C1$_G$)} for one interaction only.
+\item \emph{Uniformity along the trajectory.} The constants of Postulate~\ref{w:ext:OP} depend on $K$, and $\ell=Ka_*$ is the physical scale. The same $K$ must serve for $\Phi_\infty$ and every $\Phi_k$; a cube size $K_k\to\infty$ along the trajectory is not admissible. A larger fixed $K$ costs constants only: the source budget of Lemma~\ref{w:lem:FSsource} is limited by the margin, which is of order $K^{-2(d-1)}$, and the gap in Corollary~\ref{w:cor:P1R} is $b/(3Ka_*)$.
+\end{enumerate}
+\emph{Status.} No new estimate is proved here. The remark removes a decay hypothesis that the chain does not need and sharpens the threshold by a constant factor. Still open: hypothesis~(a) of Theorem~\ref{w:thm:FSred} at $\Phi_\infty$, which presupposes \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}; Postulate~\ref{w:ext:OP} itself, modulo \textup{(F1)} (Remark~\ref{w:rem:F1}); and the upgrade from \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} to \hlink{w:hyp:P1}{(P1$'$)}, which needs complex sources and central covariance (Corollary~\ref{w:cor:P1R}(c)).
+\end{remark}
+
+\begin{lemma}[Certified net bound]\label{w:lem:netcert}
+Let $\widetilde{\mathcal K}$ be a compact metric space covered by finitely many charts. Let $f$ be a real function on the admissible data $\mathcal K$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item replacing the exterior beyond distance $R$ by a fixed reference changes $f$ by at most $\varepsilon_{\mathrm{tail}}(R)$;
+\item the truncated function factors through $\widetilde{\mathcal K}$ and is $L$-Lipschitz there;
+\item at the points $x_1,\dots,x_M$ of an $h$-net of $\widetilde{\mathcal K}$, the values satisfy $f(x_j)\in[\underline f_j,\overline f_j]$.
+\end{enumerate}
+Then
+\[
+\sup_{\mathcal K}f\le\max_j\overline f_j+Lh+\varepsilon_{\mathrm{tail}}(R),\qquad\inf_{\mathcal K}f\ge\min_j\underline f_j-Lh-\varepsilon_{\mathrm{tail}}(R).
+\]
+In particular, if $f=\log\Theta_V$ and $\max_j\max(|\underline f_j|,|\overline f_j|)+Lh+\varepsilon_{\mathrm{tail}}(R)\le\log(1+\varepsilon(4)-\delta)$, then \textup{(C1$_G$)} of Postulate~\ref{w:ext:OP} holds.
+\end{lemma}
+\begin{proof}
+For $x\in\mathcal K$, let $\tilde x$ be its truncation and $x_j$ a net point within $h$ of $\tilde x$. Then $|f(x)-f(x_j)|\le\varepsilon_{\mathrm{tail}}(R)+Lh$. For the last statement, use $|\Theta-1|\le e^{|\log\Theta|}-1$.
+\end{proof}
+\noindent The lemma is elementary. Its hypotheses carry the content. Hypothesis (i) is a boundary-uniform mixing bound of the type of Theorem~\ref{w:thm:dobFS}. Hypothesis (ii) needs charts on which the reduced data are regular, so the singular strata of the gauge quotient, where the stabiliser jumps, must be excised and bounded separately. Hypothesis (iii) needs certified integration. The covering number of $\widetilde{\mathcal K}$ grows like $(C/h)^{\dim\widetilde{\mathcal K}}$, so $\dim\widetilde{\mathcal K}$ must first be reduced analytically (Remark~\ref{rem:WS}). The lemma certifies upper bounds, lower bounds and margins of cross-ratios. It cannot certify a positive lower bound on an effective Hessian over all of a compact connected configuration space, because by Lemma~\ref{w:lem:hessneg} no non-constant $C^2$ function has a positive semidefinite Hessian everywhere on such a space. Coercivity can be certified only on a proper subset.
+
+\begin{lemma}[$\mathcal D_m$ is open in the tree-length norm]\label{w:lem:dobopen}
+For $0\le m<\kappa_*$ and interactions $\Phi,\Phi'$,
+\[
+|\alpha_m(\Phi)-\alpha_m(\Phi')|\le\frac{\|\Phi-\Phi'\|_{\kappa_*}}{e(\kappa_*-m)}.
+\]
+\end{lemma}
+\begin{proof}
+$|X|-1\le\mathsf T(X)$ and $\operatorname{diam}X\le\mathsf T(X)$, $\delta(\Phi_X-\Phi'_X)\le2\|\Phi_X-\Phi'_X\|_\infty$, and $\mathsf Te^{m\mathsf T}\le e^{\kappa_*\mathsf T}/(e(\kappa_*-m))$.
+\end{proof}
+
+\begin{proposition}[The criterion holds for the Wilson action when $18\beta e^m<1$]\label{w:prop:FSstrong}
+For the Wilson action itself ($R=1$, single plaquettes, no blocking) in $d=4$, $\alpha_m\le18\beta e^m$. Hence if $18\beta e^m<1$, then $\varepsilon_K\le4(3K+1)^4e^{-mK/2}/(1-18\beta e^m)$, uniformly over boundary conditions, and $\varepsilon_K<\varepsilon_0(4,K)$ for all large $K$.
+\end{proposition}
+\begin{proof}
+Each plaquette term $\beta\sigma(U_p)$ has $\delta\le2\beta$, involves $4$ links and has diameter $1$, and each link lies in $6$ plaquettes, so $\alpha_m\le\frac12\cdot6\cdot3\cdot2\beta e^m=18\beta e^m$. Apply Theorem~\ref{w:thm:dobFS}.
+\end{proof}
+
+So the hypotheses of Theorem~\ref{w:thm:FSred} are consistent: $\beta<1/18$ (Proposition~\ref{w:prop:FSstrong}) versus $\beta\le2\times10^{-6}$ (Proposition~\ref{w:prop:TGstrong}; the Kotecký--Preiss Lemma~\ref{w:lem:KP} alone allows about $2.7\times10^{-4}$ but not the source budget); any range once $\alpha_m$ is small (Theorem~\ref{w:thm:dobFS}).
+
+\subsubsection{Exponentially decaying interactions: tails as polymers}
+Effective interactions of Ba{\l}aban type decay exponentially in the tree length $\mathsf T(X)$, the minimal length of a lattice tree joining the points of $X$, rather than having finite range. Put $\|\Phi\|_{\kappa_*}=\sup_x\sum_{X\ni x}e^{\kappa_*\mathsf T(X)}\|\Phi_X\|_\infty$.
+
+\begin{hypothesis}[(U$_*^{\exp}$) Convergent block interaction]\label{w:hyp:Uexp}
+As \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}, with the finite-range condition replaced by $\|\Phi_k\|_{\kappa_*}\le M$ for some $\kappa_*>0$, and convergence $\|\Phi_k-\Phi_\infty\|_{\kappa_*}\to0$.
+\end{hypothesis}
+
+
+
+Fix $R,K$. $\Phi=\Psi_R+\Theta_R$, $\Psi_R$: terms with $\mathsf T(X)\le R$. Blocks: $K$-cubes. $S(g)$: blocks meeting a minimal tree of $\mathrm{supp}\,g$ (connected). $d(S,S')=\min\|B-B'\|_\infty$ in block units; $c_m=\sum_{z\in\Z^4}e^{-m\|z\|_\infty}$.
+
+\begin{definition}[Tree-graph cumulant bound]\label{w:def:TG}
+A family of Gibbs measures $\mu_\Lambda$, on tori that are unions of blocks, satisfies \hlink{w:def:TG}{(TG)} with constants $C_0\ge1$, $m>0$ if, for all $n\ge1$ and bounded $f_1,\dots,f_n$, uniformly in $\Lambda$,
+\[
+|\kappa_{\mu_\Lambda}(f_1,\dots,f_n)|\le\prod_{i=1}^n\big(C_0^{|S(f_i)|}\|f_i\|_\infty\big)\sum_{\tau}\prod_{\{i,j\}\in\tau}e^{-m\,d(S(f_i),S(f_j))},
+\]
+where $\tau$ runs over trees on $\{1,\dots,n\}$; for $n=1$ the sum is $1$.
+\end{definition}
+The tree sum, not a single $e^{-m\mathsf T}$, makes \hlink{w:def:TG}{(TG)} compatible with independent variables: at coincident supports it is $C_0^nn^{n-2}$, which dominates the cumulants of $\log\cosh$.
+
+\begin{lemma}[Tails in block units]\label{w:lem:tails}
+Let $\|\Phi\|_{\kappa_*}\le M$, $\kappa\ge0$, and $K\ge2^{d+2}\kappa/\kappa_*$. Then
+\[
+\sup_B\sum_{X:\,S(\Phi_X)\ni B,\ \mathsf T(X)>R}e^{\kappa|S(\Phi_X)|}\|\Phi_X\|_\infty\le C_{d,\kappa_*}\,e^{2^d\kappa}M\,(K+R)^d\,e^{-\kappa_*R/2}.
+\]
+\end{lemma}
+\begin{proof}
+A tree of length $\mathsf T$ is covered by at most $2\mathsf T/K+1$ connected pieces of diameter at most $K$ (cut an Euler tour of length $2\mathsf T$), and each piece meets at most $2^d$ blocks. So $|S|\le2^d(2\mathsf T/K+1)$, and $e^{\kappa|S|}\le e^{2^d\kappa}e^{\kappa_*\mathsf T/2}$ by the condition on $K$. If the tree of $X$ meets $B$, then every $x\in X$ has $\operatorname{dist}(x,B)\le\mathsf T(X)$. Summing over a point $x\in X$ and using $\sum_{X\ni x,\,\mathsf T(X)\ge t}e^{\kappa_*\mathsf T/2}\|\Phi_X\|\le Me^{-\kappa_*t/2}$ with $t=\max(R,\operatorname{dist}(x,B))$, the sum over $x$ is at most $C_{d,\kappa_*}(K+R)^de^{-\kappa_*R/2}$.
+\end{proof}
+
+\begin{theorem}[Tails and sources as polymers]\label{w:thm:tails}
+Let $\Psi$ satisfy \hlink{w:def:TG}{(TG)} with constants $(C_0,m)$, let $0<b<m$, and let $(g_\alpha)$ be a finite family of bounded functions with $\|g_\alpha\|_\infty\le1$, for instance $g_\alpha=-\Theta_X$ and $g_\alpha=J_iF_i$ with complex $J_i$. Put
+\[
+W=2c_{m-b}\,\sup_B\sum_{\alpha:\,S(g_\alpha)\ni B}(C_0e^{b+1})^{|S(g_\alpha)|}\,\|g_\alpha\|_\infty .
+\]
+If $W<\frac18$, then
+\[
+\log\int e^{-H_\Psi+\sum_\alpha g_\alpha}=\log Z_\Psi+\sum_Y\Phi(Y),\qquad \sup_v\sum_{Y\ni v}|\Phi(Y)|\,e^{(b/2)|Y|}\le8\,c_{b/2}\,W .
+\]
+Here $Y$ runs over connected sets of blocks, and $\Phi(Y)$ depends on the family only through the $g_\alpha$ with $S(g_\alpha)\subset Y$, analytically in the complex sources.
+\end{theorem}
+\begin{proof}
+Put $h_\alpha=e^{g_\alpha}-1$, so $\|h_\alpha\|_\infty\le e^{\|g_\alpha\|}-1\le2\|g_\alpha\|_\infty$. The integral divided by $Z_\Psi$ is $\langle\prod_\alpha(1+h_\alpha)\rangle_\Psi$.
+
+\emph{Exponential formula.} $\langle\prod_\alpha(1+th_\alpha)\rangle=\exp\sum_{\mathcal T}t^{|\mathcal T|}\kappa(h_\alpha:\alpha\in\mathcal T)$ over nonempty sets $\mathcal T$ of indices, as formal power series in $t$; this is Möbius inversion of moments over set partitions. The left side is a polynomial in $t$. The bound below shows that the right side converges for $|t|\le(8W)^{-1/2}>1$, so the identity holds at $t=1$, and the expectation does not vanish.
+
+\emph{Hull.} For each $\mathcal T$, fix a connected set of blocks $Y(\mathcal T)\supset\bigcup_{\alpha\in\mathcal T}S(g_\alpha)$ with $|Y|\le\sum_\alpha|S(g_\alpha)|+\sum_{e\in\tau}d_e$ for every tree $\tau$ on $\mathcal T$ (join the supports along a minimizing tree by chains of blocks). Set $\Phi(Y)=\sum_{Y(\mathcal T)=Y}\kappa(\mathcal T)$.
+
+\emph{Bound.} Fix a block $v$ and consider sets $\mathcal T$ with some $S(g_\alpha)\ni v$. Write ordered tuples, pick the root $1$ with $S_1\ni v$ (a factor $n$), and insert \hlink{w:def:TG}{(TG)} together with $e^{b|Y|}\le\prod_ie^{b|S_i|}\prod_{e\in\tau}e^{bd_e}$. With $w_\alpha=(C_0e^b)^{|S_\alpha|}\|h_\alpha\|$ and $m'=m-b$, this gives
+\[
+\sum|\kappa(\mathcal T)|e^{b|Y|}\le\sum_n\frac{n}{n!}\sum_\tau\sum_{\alpha_1:S_1\ni v}\sum_{\alpha_2,\dots,\alpha_n}\prod_iw_{\alpha_i}\prod_{\{i,j\}\in\tau}e^{-m'd(S_i,S_j)}.
+\]
+Sum the leaves of $\tau$ inward. Since $e^{-m'd(S,S')}\le\sum_{B\in S}e^{-m'd(B,S')}$, a vertex with $c$ children receives the factor $|S|^c\le c!\,e^{|S|}$. Each vertex sum is then at most $c!\,W$, with $c$ its number of children. By Cayley's formula, the number of trees with degrees $(d_i)$ is $(n-2)!/\prod(d_i-1)!$. Hence $\sum_\tau\prod_j c_j!=(n-2)!\sum_{(d_i)}d_1\le(n-1)!\,4^n$, and the total is at most $\sum_n(4W)^n\le8W$.
+
+For a general $Y\ni v$, some $S_\alpha$ lies within distance $|Y|$ of $v$. Trading $e^{(b/2)|Y|}$ for $e^{b|Y|}e^{-(b/2)d(v,S_\alpha)}$ and summing over the block nearest $v$ gives the factor $c_{b/2}$. Each $\kappa(\mathcal T)$ is analytic in the sources, and the bounds are uniform on the polydisc, so $\Phi(Y)$ is analytic.
+\end{proof}
+
+\begin{remark}[The fibre geometry cannot be a perturbation in Theorem~\ref{w:thm:tails}]\label{w:rem:tailscoarea}
+In the disintegration of Proposition~\ref{w:prop:localdis} the conditional law carries, besides the Wilson action, the hard-core factors $\mathbf 1_{\mathrm{good}_b}$ and the coarea terms $\log J_b$. Neither can be one of the $g_\alpha$ of Theorem~\ref{w:thm:tails}.
+\textup{(i)} \emph{Hard core.} $\mathbf 1_{\mathrm{good}_b}=e^{g}$ forces $g=-\infty$ off the good set, while the theorem needs $\|g_\alpha\|_\infty\le1$.
+\textup{(ii)} \emph{Size.} After removing the constant $\frac{n_G}2\log\frac{L-2}{19}$ and centring, the available bound is $\|\log J_b-c\|_\infty\le\frac{n_G}2\log\frac43$, which is $0.43$ for $N=2$ and $1.15$ for $N=3$. Since $C_0\ge1$ (Definition~\ref{w:def:TG}), $c_{m-b}\ge1$ and $|S(g_\alpha)|\ge1$, a single term containing $B$ already contributes $W\ge2e\|g_\alpha\|_\infty$. So $W<\frac18$ requires $\|g_\alpha\|_\infty<(16e)^{-1}\approx0.023$, about $19$ times smaller than the bound for $N=2$. Whether the true oscillation of $\log J_b$ on the good set is that small is not known. It does not carry a small parameter, because it is set by the stencil and not by $\beta$.
+Hence the fibre constraint and the coarea density belong in the reference measure. Theorem~\ref{w:thm:tails} can absorb only the remainders of the generated interactions and the sources, and \hlink{w:def:TG}{(TG)} must then be proved for the constrained, coarea-weighted law itself. A seed-box criterion that lists the coarea and constraint terms among the perturbations does not close.
+\textup{(iii)} \emph{No composite Jacobian is needed.} Pushforwards compose: $(Q_{k+1})_*\mu=(q_k)_*(Q_k)_*\mu$. Each step therefore disintegrates the scale-$k$ law along the one-step map $q_k$, and its coarea term is the bondwise $\sum_b\log J_b$ of Proposition~\ref{w:prop:localdis}, evaluated on scale-$k$ link variables. The stencil bounds are geometric, so they hold verbatim at every step. The Jacobian of the composite map $Q_k$ never enters, and neither does any defect from the failure of $\log\det(A_kG_kA_k^*)$ to split. What must be paid for at each step is different: the good-set restriction at scale $k$, that is, the bad-bond probabilities of the scale-$k$ law, uniformly in $k$.
+\end{remark}
+
+\begin{corollary}[Stability of \hlink{w:def:TG}{(TG)} along a linear interpolation]\label{w:cor:interpTG}
+Let $\Psi$ satisfy \hlink{w:def:TG}{(TG)} with constants $(C_0,m)$, and fix $0<b<m$. Let $D=\sum_\alpha d_\alpha$ be a sum of bounded local functions with $\|d_\alpha\|_\infty\le1$ and
+\[
+W_D=2c_{m-b}\sup_B\sum_{\alpha:\,S(d_\alpha)\ni B}(C_0e^{b+1})^{|S(d_\alpha)|}\|d_\alpha\|_\infty\le\tfrac1{32}.
+\]
+For $t\in[0,1]$ let $\mu_t$ be the Gibbs measure of $H_\Psi-tD$. Then every $\mu_t$ satisfies \hlink{w:def:ES}{(ES)} with rate $b/2$ and with $\kappa$, $r$, $a_0$ depending only on $C_0,m,b$. Hence, by Theorem~\ref{w:thm:TGES}(i), every $\mu_t$ satisfies \hlink{w:def:TG}{(TG)} with constants independent of $t$, of the volume, and of $D$ within this class.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{w:thm:tails} to the family $\{t\,d_\alpha\}\cup\{J_iF_i\}$. Its smallness functional is at most $W_D$ plus the source contribution, which is below $\frac1{16}$ for sources in the polydisc of Theorem~\ref{w:thm:TGES}(ii) with $r$ halved. So it is below $\frac18$ for every $t$. This gives $\log Z_t(J)=\log Z_\Psi+\sum_Y\Phi_t(Y;J)$, with $\sup_v\sum_{Y\ni v}|\Phi_t(Y;J)|e^{(b/2)|Y|}\le1$, analytic in $J$, uniformly in $t$. Subtracting the expansion at $J=0$ removes the polymers carrying no source and at most doubles the bound. This is \hlink{w:def:ES}{(ES)} for $\mu_t$.
+\end{proof}
+\noindent Three consequences.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{No separate certificate at each $t$.} Interpolation stability, between two lattice actions on the same configuration space, needs no Koteck\'y--Preiss bound proved separately at each $t$. A bound of the form $\|\Phi_t\|\le\|\Phi_1\|+\|\Phi_t-\Phi_1\|$ cannot supply one, because it presupposes the expansion at $t$. What is needed is \hlink{w:def:TG}{(TG)} at one endpoint, together with per-block smallness of the difference in the norm $W_D$. An extensive difference is allowed, provided its density per block is small.
+\item \emph{The endpoint.} The endpoint must satisfy \hlink{w:def:TG}{(TG)}, or \hlink{w:def:ES}{(ES)} by Theorem~\ref{w:thm:TGES}. \hlink{w:hyp:P1}{(P1$'$)}, which concerns at most two sources, does not supply it.
+\item \emph{Applicability.} The corollary applies only when both endpoints live on the same block configuration space. For a rotation comparison they do not (Remark~\ref{w:rem:O4frame}).
+\end{itemize}
+
+
+
+
+\begin{remark}[Rooted form and the excess-hyperedge multiplicities]\label{w:rem:rooted}
+\hlink{w:def:TG}{(TG)} has prefactor $\prod_iC_0^{|S(f_i)|}$. \cite{BCO12} sums over connected families $\mathcal I$ of subsets $I\subset\{1,\dots,n\}$, with factors $C2^{|I|}\min_{i\in I}|\Lambda_i|\exp(C2^{|I|}\min_{i\in I}|\Lambda_i|)$. In absolute value, $h$ hyperedges at nearby supports of size $L$ give $e^{\Theta(hL)}$, $h$ up to $O(n^2)$ or $2^n$: no bound $C_0^{nL}$ uniform in $n$. A defect of the majorant, not of the cumulant.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Fully clustered supports are harmless.} If all pairwise distances are at most $r_0$, then $|\kappa(f_1,\dots,f_n)|\le\sum_\pi(|\pi|-1)!\prod\|f_i\|_\infty\le C^nn!\prod\|f_i\|_\infty\le C'^{\,n}n^{n-2}\prod\|f_i\|_\infty$, which is the tree sum at coincident supports up to $e^{mr_0(n-1)}$.
+\item \emph{Fully separated supports are covered, once the separation is known.} If the separation condition of \cite{BCO12} holds, the constant is $1$ and no multiplicities arise. It requires roughly $d(\Lambda_i,\Lambda_j)\gtrsim(2/a\delta)\log(n\max|\Lambda|)$.
+\item \emph{The gap is the mixed regime}: clustered supports, separated clusters. A rooted form charges each observable once. Penrose-type tree inequalities do this for hard-core gases (alternating pair weights). The weights $\rho_I$ of \cite{BCO12} are multi-body and not sign-definite; no tree inequality is known for them.
+\end{enumerate}
+It remains Input A.
+\end{remark}
+
+\begin{definition}[(P1$'_{\mathrm w}$)]\label{w:def:P1w}
+As \hlink{w:hyp:P1}{(P1$'$)}, with two changes. The activities are required to depend on the sources only through the $J_i$ with $S(F_i)\subset X$, not on the links of $R(X)$ alone. The source budget is $\sup_v\sum_{i:\,S(F_i)\ni v}|J_i|e^{\kappa_s|S(F_i)|}\le r$ for some $\kappa_s$.
+\end{definition}
+
+\begin{corollary}\label{w:cor:P1w}
+\hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} at scale $\ell$ implies Theorem~A(a), clustering at rate $b/(2\ell)$, and Theorem~A(b), the gap, with constants depending on the block sizes of the observables. The proofs of Theorem~A(c) and (d) use \hlink{w:hyp:P2}{(P2)}, and are not available from \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} alone.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~A(a) uses only that a cluster contributing to $\partial_{J_F}\partial_{J_G}\log Z$ contains the supports of both $F$ and $G$, together with Cauchy's estimate on a polydisc of radius $re^{-\kappa_s|S(F)|}$. Theorem~A(b) follows from (a).
+\end{proof}
+The activities of Theorem~\ref{w:thm:tails} are cumulants under $\mu_\Psi$: local in the sources, not functions of the links of $R(Y)$. \hlink{w:hyp:P2}{(P2)} is not inherited: clustering and gap, not area law.
+
+\begin{hypothesis}[Input A: the finite-size criterion yields tree-graph cumulants]\label{w:hyp:inputA}
+Let $d=4$, $R,M<\infty$ and $K\ge K_0(d,R,M)$. There are a margin $\varepsilon_0'(d,K)>0$ and constants $C_0\ge1$, $m>0$ with the following property. Let $\Psi$ be a finite-range, gauge-invariant interaction on the $a_*$-block lattice with $\|\Psi\|\le M$ and $\operatorname{diam}X\le R$ whenever $\Psi_X\ne0$, and suppose $\varepsilon_K(\Psi)<\varepsilon_0'(d,K)$. Then on every torus that is a union of $K$-cubes, the finite-volume Gibbs measures of $\Psi$ satisfy \hlink{w:def:TG}{(TG)} of Definition~\ref{w:def:TG} with constants $(C_0,m)$:
+\[
+\big|\kappa_{\mu_\Lambda}(f_1,\dots,f_n)\big|\le\Big(\prod_{i=1}^nC_0^{|S(f_i)|}\|f_i\|_\infty\Big)\sum_\tau\prod_{\{i,j\}\in\tau}e^{-m\,d(S(f_i),S(f_j))}.
+\]
+The constants depend only on $(d,R,M,K)$ and on the margin $\varepsilon_0'-\varepsilon_K(\Psi)$. They do not depend on the particular $\Psi$ in this class, or on the volume.
+\end{hypothesis}
+Input A asks for the tree-graph form only, not complete analyticity or $n$-uniform decay. Constants may depend on $R,K$, not on $k$; automatic under \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} by Lemma~\ref{w:lem:FSstab}.
+
+
+
+
+
+\begin{theorem}[Finite-size reduction with exponential tails; uses Input~A, hence the criterion]\label{w:thm:FSexp}
+Assume \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)}, clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)}, and Input A, with $(C_0,m)$ its constants.
+
+Suppose that for some $R$ and some $K\ge\max\{K_0(d,R,M),2^{d+2}\kappa/\kappa_*\}$, where $\kappa=\log C_0+b+1$:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\varepsilon_K(\Phi_\infty)+3\big(e^{2K^dMe^{-\kappa_*R}}-1\big)<\varepsilon_0'(d,K)$;
+\item $2c_{m-b}C_{d,\kappa_*}e^{2^d\kappa}M(K+R)^de^{-\kappa_*R/2}<\frac1{16}$;
+\item (a) holds for the finitely many $\Phi_k$ with $k<k_1$.
+\end{enumerate}
+Then \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} holds at $\ell=Ka_*$ uniformly in $a\le a_*$, with sources of total weighted size at most $\frac1{32c_{m-b}}$ per block. Hence there are clustering and a spectral gap, uniformly in $a$.
+\end{theorem}
+\begin{proof}
+The energies of $\Phi$ and $\Psi_R$ in $C_K$ differ by at most $K^dMe^{-\kappa_*R}$, so (a) and Lemma~\ref{w:lem:FSstab} give $\varepsilon_K(\Psi_{R,\infty})<\varepsilon_0'$. By Lemma~\ref{w:lem:FSstab} again, the same holds with a uniform margin for $\Psi_{R,k}$ when $k\ge k_1$, and by (c) for $k<k_1$. Input A gives \hlink{w:def:TG}{(TG)} for every $\Psi_{R,k}$, with uniform constants. By Lemma~\ref{w:lem:tails} and (b), the tails contribute less than $\frac1{16}$ to $W$, and the sources at most $\frac1{16}$. Theorem~\ref{w:thm:tails} gives the expansion, and Corollary~\ref{w:cor:P1w} the conclusions.
+\end{proof}
+
+\subsubsection{Tree-graph bounds are equivalent to analyticity in extended sources}
+\hlink{w:def:TG}{(TG)} $\Leftrightarrow$ analytic polymer expansion with complex sources of arbitrary support; proved at strong coupling. Hence Input A $\Leftrightarrow$ analyticity of the finite-size expansion in extended complex sources. Blocks: cells of a bounded-degree cell structure, graph distance $d$ ($K$-cubes or links).
+
+\begin{definition}[(ES) Extended-source expansion]\label{w:def:ES}
+$\Psi$ satisfies \hlink{w:def:ES}{(ES)} with constants $(a_0,b,\kappa,r)$ if the following holds for every finite family of bounded $F_i$ with $\|F_i\|_\infty\le1$ and complex $J_i$ satisfying $\sup_B\sum_{i:\,S(F_i)\ni B}|J_i|e^{\kappa|S(F_i)|}\le r$:
+\[
+\log\int e^{-H_\Psi+\sum_iJ_iF_i}=E_\Lambda+\sum_Y\Phi(Y;J),
+\]
+where $E_\Lambda$ does not depend on $J$, and $\Phi(Y;\cdot)$ is analytic and depends only on the $J_i$ with $S(F_i)\subset Y$. The activities satisfy $\sup_v\sum_{Y\ni v}\sup_J|\Phi(Y;J)|e^{b|Y|}\le a_0$.
+\end{definition}
+
+\begin{lemma}[Overlap maps and trees]\label{w:lem:overlaptrees}
+Let $S_1,\dots,S_n$ be nonempty connected sets of blocks. Let $k_i=\max_{B\in S_i}\#\{j:S_j\ni B\}$, and let $\mathrm{St}$ be the least size of a connected set containing all $S_i$. Then for $m>0$,
+\[
+\prod_{i=1}^nk_i\;e^{-m\,\mathrm{St}}\le(2e^2)^n\prod_i|S_i|\sum_\tau\prod_{\{i,j\}\in\tau}e^{-(m/2)d(S_i,S_j)} .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Overlap maps.} $k_i\le\sum_{B\in S_i}\#\{j:S_j\ni B\}\le|S_i|\cdot\#\{j:S_j\cap S_i\ne\varnothing\}$. So $\prod k_i\le\prod|S_i|$ times the number of maps $\pi:[n]\to[n]$ with $S_{\pi(i)}\cap S_i\ne\varnothing$ for all $i$. Fixed points are allowed.
+
+\emph{Trees between components.} Fix such a $\pi$ and let $C_1,\dots,C_c$ be the components of the undirected graph with edges $\{i,\pi(i)\}$. An Euler tour of a spanning tree of a minimal connected set containing all $S_i$ visits every component, so the minimal spanning tree of the components, with $d(C,C')=\min_{i\in C,j\in C'}d(S_i,S_j)$, has length at most $2\,\mathrm{St}$. Hence $e^{-m\mathrm{St}}\le\sum_T\prod_{(i,j)\in T}e^{-(m/2)d(S_i,S_j)}$, where $T$ runs over trees on the components with chosen endpoint pairs.
+
+\emph{Encoding.} Each component is unicyclic, a fixed point counting as a loop. Delete one edge of its cycle. The remaining edges of all components, together with the edges of $T$, form a spanning tree $\tau$ of $[n]$. An overlap edge has $d=0$, so the weight of $\tau$ equals the weight of $T$. Conversely, $(\pi,T)$ is determined by $\tau$, by the set of its edges that come from $T$ (at most $2^{n-1}$ choices), and, in each component of size $s$, by the node whose image was deleted and that image (at most $s^2\le e^{2s}$ choices). Sum over $\pi$ and $T$.
+\end{proof}
+
+\begin{theorem}[\hlink{w:def:TG}{(TG)} $\Leftrightarrow$ \hlink{w:def:ES}{(ES)}]\label{w:thm:TGES}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \hlink{w:def:ES}{(ES)} with constants $(a_0,b,\kappa,r)$ implies \hlink{w:def:TG}{(TG)} with $C_0=2e^{3+\kappa}\max(1,a_0)/\min(1,r)$ and $m=b/2$.
+\item \hlink{w:def:TG}{(TG)} with constants $(C_0,m)$ implies \hlink{w:def:ES}{(ES)} for every $0<b<m$, with $\kappa=\log C_0+b+1$, $r=1/(32c_{m-b})$, rate $b/2$ and $a_0=c_{b/2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(ii) is Theorem~\ref{w:thm:tails}, with the sources as the family $g_\alpha$; the bound $W\le\frac18$ follows from the budget.
+
+(i) For $n\ge2$, $\kappa(f_1,\dots,f_n)=\partial_{t_1}\cdots\partial_{t_n}\log\int e^{-H_\Psi+\sum t_if_i}\big|_0=\sum_{Y\supset\bigcup S_i}\partial_{t_1}\cdots\partial_{t_n}\Phi(Y;\cdot)|_0$, since $E_\Lambda$ does not depend on the sources and $\Phi(Y)$ involves $t_i$ only if $S_i\subset Y$. Set $J_i=t_i\|f_i\|$ and choose the radii $\rho_i=r/(k_ie^{\kappa|S_i|})$ in $J_i$. They respect the budget, because $\sum_{i:\,S_i\ni B}1/k_i\le1$. Cauchy's estimate for the coefficient of $t_1\cdots t_n$, together with $\sum_{Y\supset\cup S_i}\sup|\Phi(Y)|\le a_0e^{-b\,\mathrm{St}}$, gives
+\[
+|\kappa|\le a_0\,e^{-b\,\mathrm{St}}\prod_i\frac{k_ie^{\kappa|S_i|}\|f_i\|}{r}.
+\]
+Lemma~\ref{w:lem:overlaptrees} with $m=b$ and $|S_i|\le e^{|S_i|}$ gives \hlink{w:def:TG}{(TG)}. The case $n=1$ is $|\mathbb Ef|\le\|f\|$.
+\end{proof}
+$\prod k_i$ is the cost of Cauchy's estimate for shared blocks; Lemma~\ref{w:lem:overlaptrees} turns it into the tree sum (the $\log\cosh$ factorial).
+
+\begin{remark}[The normalization of \hlink{w:def:TG}{(TG)} is sharp for (ii)]\label{w:rem:TGsharp}
+\textup{(i)} \emph{No factorial.} \hlink{w:def:TG}{(TG)} has no $n!$ in front of the tree sum, and part (ii) uses this. In $\log Z(J)=\sum_n\frac1{n!}\sum\kappa_n\prod J$, summing the tree weights over the positions of $n-1$ supports, with one pinned, gives at most $n^{n-2}c_m^{\,n-1}$ ($n^{n-2}$ labelled trees, $c_m=\sum_xe^{-m|x|}$ per edge). Under \hlink{w:def:TG}{(TG)} the $n$-th term of the majorant is therefore at most $\frac{n^{n-2}}{n!}(C\,c_m\,r)^{n}\le(e\,C\,c_m\,r)^n$, which is summable for small $r$. A bound $|\kappa_n|\le n!\prod_i(C_0^{|S_i|}\|f_i\|_\infty)\sum_\tau\prod e^{-md}$ leaves $n^{n-2}(Cc_mr)^n$ instead, which diverges for every $r>0$; the argument of (ii) then gives no polydisc. A connected-cluster bound with an extra $n!$ is therefore not a version of \hlink{w:def:TG}{(TG)} with worse constants. It is too weak to give \hlink{w:def:ES}{(ES)} by this route.
+
+\textup{(ii)} \emph{Stiffness is not mixing.} A positive coarse stiffness or Gram margin does not imply \hlink{w:def:TG}{(TG)}. By Corollary~\ref{w:cor:abelian}, the Gram, block Poincar\'e and orbit bounds hold verbatim for $U(1)$, and the four-dimensional $U(1)$ Villain theory at large $\beta$ has a massless photon \cite{FS82}. Its connected two-point functions decay as powers, so \hlink{w:def:TG}{(TG)} fails for every $(C_0,m)$. Any bridge from stiffness to \hlink{w:def:TG}{(TG)}, or to a contraction of a connection kernel, must use one of the non-abelian properties named in Corollary~\ref{w:cor:abelian}.
+\end{remark}
+
+\begin{lemma}[Propagation of a stiffness lower bound]\label{w:lem:stiffprop}
+For $k\ge k_0$ let $(\mathcal X_k,\|\cdot\|_k)$ be Hilbert spaces, $\mathcal Q_k$ quadratic forms on them, and $\rho_k=\inf_{\|\xi\|_k=1}\mathcal Q_k(\xi)$. Let $A_k:\mathcal X_{k+1}\to\mathcal X_k$ be linear, and suppose that for some $\eta_k,\nu_k\in[0,1)$ and $\delta_k\ge0$:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=0pt]
+\item $\|A_k\xi\|_k^2\ge(1-\eta_k)\|\xi\|_{k+1}^2$;
+\item $\mathcal Q_{k+1}(\xi)\ge\lambda_k\big[\mathcal Q_k(A_k\xi)-\delta_k\|A_k\xi\|_k^2\big]$ with $\lambda_k\ge1-\nu_k$.
+\end{enumerate}
+Put $\pi_k=(1-\eta_k)(1-\nu_k)$ and $P_n=\prod_{k_0\le j<n}\pi_j$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item If $\rho_k\ge\delta_k$, then $\rho_{k+1}\ge\pi_k(\rho_k-\delta_k)$.
+\item If $D=\sum_{j\ge k_0}\delta_j/P_j<\rho_{k_0}$, then $\rho_n\ge P_n\big(\rho_{k_0}-\sum_{k_0\le j<n}\delta_j/P_j\big)>0$ for every $n\ge k_0$. If moreover $\sum_j(\eta_j+\nu_j)<\infty$, then $P_\infty=\lim P_n>0$ and $\inf_{n\ge k_0}\rho_n\ge P_\infty(\rho_{k_0}-D)>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\mathcal Q_k(A_k\xi)\ge\rho_k\|A_k\xi\|_k^2$, so by (b) $\mathcal Q_{k+1}(\xi)\ge\lambda_k(\rho_k-\delta_k)\|A_k\xi\|_k^2$. The factor $\rho_k-\delta_k$ is nonnegative, so (a) and $\lambda_k\ge1-\nu_k$ give $\mathcal Q_{k+1}(\xi)\ge\pi_k(\rho_k-\delta_k)\|\xi\|_{k+1}^2$. (ii) Induction on $n$. The case $n=k_0$ is trivial. If the bound holds at $n$, then $\rho_n\ge P_n\big(\delta_n/P_n+\rho_{k_0}-D\big)>\delta_n$, so (i) applies and gives $\rho_{n+1}\ge\pi_nP_n\big(\rho_{k_0}-\sum_{j<n}\delta_j/P_j\big)-\pi_n\delta_n$, which is the bound at $n+1$. Finally $P_n\ge P_\infty$, and $P_\infty>0$ when $\sum_j(\eta_j+\nu_j)<\infty$.
+\end{proof}
+
+\begin{remark}[How the lemma is to be used]\label{w:rem:stiffprop}
+\textup{(i)} \emph{The defect must be absolute.} Suppose instead that $\mathcal Q_k\ge c_*\|\cdot\|_k^2$ is assumed at every scale, and the defect is measured relative to $c_*$. Then $\rho_k\ge c_*$ already holds at every scale, and the recursion adds nothing. The content of Lemma~\ref{w:lem:stiffprop} is that coercivity at one scale $k_0$ propagates, provided the step defects $\delta_j$ are summable against $P_j$.
+
+\textup{(ii)} \emph{The defect is a second variation.} $\delta_k$ must bound a quadratic form in the norms $\|\cdot\|_k$. A bound on an interaction in a weighted sup norm controls it only together with derivative estimates.
+
+\textup{(iii)} \emph{No coarea term in the manuscript's coordinates.} For the effective action of one blocking step, the second variation is Lemma~\ref{w:lem:hesscov}, $D^2U=\E D^2_{VV}\Psi-\Var(D_V\Psi)$. In the coordinates of Lemma~\ref{w:lem:condstruct}(ii), the reference law (Haar on the non-private links, $\nu_N$ on the residual blocks) does not depend on $W$. A private link is $P^{-1}W_bR_{b,r}Q^{-1}$, a polynomial in $W_b$. So the identity holds with no coarea or coordinate term; the polar map enters only through the law $\nu_N$.
+
+\textup{(iv)} \emph{What persistence does not give.} A positive limiting stiffness is consistent with the gapless $U(1)$ theory (Remark~\ref{w:rem:TGsharp}(ii)). It does not by itself identify $m_A$, $\sigma$ or ${\rhoT}$; those relations are \textup{(O7)} (\S\ref{sec:O7}).
+
+
+\textup{(v)} \emph{Direction of the flow and the running coupling.} Here $k$ increases toward the infrared: $b^{k_c}a=\ell$, so the number of steps $k_c-k_0$ grows like $\log(\ell/a)$. The stiffness of the step-$k$ effective action is proportional to $\beta_k$. At one loop, $g_{k+1}^{-2}=g_k^{-2}-2b_0\log b$, so $\beta_{k+1}/\beta_k=1-2b_0\log b\,g_k^2$ and $g_k^2\asymp(k_c-k)^{-1}$. The losses $1-\beta_{k+1}/\beta_k$ are therefore harmonic and not summable. Their product telescopes to $\beta_{k_c}/\beta_{k_0}\to0$. So Lemma~\ref{w:lem:stiffprop} cannot be applied to the raw forms $\mathcal Q_k$ with the running counted as a loss. Apply it to the normalized forms $\mathcal Q_k/\beta_k$, with $\lambda_k=(\beta_{k+1}/\beta_k)(1-\nu_k)$ and only the post-one-loop part $\nu_k$ counted. The conclusion is then $\rho_{k_c}\ge c\,\beta_{k_c}\rho_{k_0}/\beta_{k_0}$, an $O(1)$ stiffness at the crossover. Summability holds for defects of order $g_k^4\asymp(k_c-k)^{-2}$, uniformly in $a$. Defects of order $g_k^2$ are not summable: any $O(g^2)$ term must be the running itself, or it must cancel.
+
+\textup{(vi)} \emph{The hypotheses of a crossover-stability package, in this paper.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Transverse coercivity.} This is $\mathsf T_B$ of \S\ref{app:arch}. It can hold only locally, on a small-field set, because effective actions are never convex on the whole coarse space (Lemma~\ref{w:lem:hessneg}). It can hold only transverse to coarse gauge and flat directions, where $D^2U=0$ exactly (Remark~\ref{w:rem:gcc}). It must be stated in operator form: at Gaussian order the margin is $7.88\beta$ against $\lambda_{\min}(\E D^2_{VV}\Psi)=44\beta$, while the scalar form gives $-696\beta$.
+\item \emph{Variance against curvature.} The relative form $\Cov(D_V\Psi)\le\theta_1\E D^2_{VV}\Psi$ is equivalent to an operator margin $(1-\theta_1)\E D^2_{VV}\Psi$. Converting the absolute margin $7.88\beta$ into a value of $\theta_1$ also needs the upper end of the spectrum of $\E D^2_{VV}\Psi$, which is not recorded.
+\item \emph{Log-Sobolev input.} The constant $2/N$ of Theorem~\ref{thm:lsi}(a) holds for the invariant measure $\pi$ on $\mathbb{CP}^{N-1}$. By Theorem~\ref{thm:lsi}(c), $\pi$ is exactly the conditional law of the fibre spin, for every boundary condition, so no comparison is needed there. For the full tilted fibre laws it does not transfer by curvature, since for non-constant $S$ the Hessian $\Hess S$ has a negative eigenvalue somewhere (Theorem~\ref{thm:lsi}(b)). It transfers by bounded perturbation, with $c_{\mathrm{loc}}=Ne^{2M}/(N^2-1)$ under crossover flatness (Corollary~\ref{cor:flatP1FG}). A fibre inequality controls conditional fluctuations; it does not give spatial clustering (Remark~\ref{w:rem:TGsharp}(ii)).
+\item \emph{Inter-block smallness.} This is the exit hypothesis \textup{(O3)} and $\mathsf T_C$. At the bare scale, any sufficient condition of Koteck\'y--Preiss type over an anchored product reference fails for $\beta>0.0211N$ (Proposition~\ref{prop:anchoredbare}).
+\item \emph{Central structure.} Block averaging intertwines closed central substitutions (Lemma~\ref{w:lem:covstep}), a proved statement about measures. Activity-level covariance, \textup{\hlink{w:hyp:P2}{(P2)}}, needs a Haar-local representation (Theorem~\ref{w:thm:LOCtoP2}).
+\end{itemize}
+In such a package, uniform crossover control and polymer stability are restatements of the assumed step estimates; stiffness persistence is Lemma~\ref{w:lem:stiffprop} with (v); and the passage to \textup{\hlink{w:hyp:P1}{(P1$'$)}} is through \hlink{w:def:ES}{(ES)}, which implies its bound for families of bounded connected hull (Remark~\ref{w:rem:mobiusP1}(iii)), together with Theorem~\ref{w:thm:LOCtoP2}. Hypotheses phrased through the interpolation kernel $\mathcal K_s(1+\mathcal H_s)^{-1}$ and the defect $\mathcal D_n$ are not included, because those objects are not defined in this paper.
+\end{remark}
+
+\begin{proposition}[\hlink{w:def:ES}{(ES)} and \hlink{w:def:TG}{(TG)} at strong coupling]\label{w:prop:TGstrong}
+Take links as blocks, and fix $b>0$. If $96\,u\,e^{4(2+b)}\le1$, where $u$ is the plaquette activity of Lemma~\ref{w:lem:KP}, then the Wilson action satisfies \hlink{w:def:ES}{(ES)} with $\kappa=2+b$, $r=\frac1{32}$, $a_0=1$, uniformly in the volume. Hence it satisfies \hlink{w:def:TG}{(TG)} by Theorem~\ref{w:thm:TGES}(i).
+\end{proposition}
+\begin{proof}
+Write $e^{-S+\sum g_\alpha}=\prod_p(1+\rho_p)\prod_\alpha(1+h_\alpha)$ with $\rho_p=e^{-\beta\sigma_p}-1$, $|\rho_p|\le u$, and $h_\alpha=e^{g_\alpha}-1$, $\|h_\alpha\|\le2\|g_\alpha\|$. Expand the product. A polymer is a set of plaquettes and sources whose link supports form a connected set $Y(\gamma)$. Its activity $w(\gamma)=\int\prod\rho_p\prod h_\alpha\,d\Haar(U_{Y(\gamma)})$ satisfies $|w(\gamma)|\le u^{\#p}\prod2\|g_\alpha\|$. Polymers with disjoint link supports factorize under the product Haar measure, so $Z$ is a hard-core polymer gas. A connected family of hyperedges contains a spanning tree of its intersection graph, and the summation in the proof of Theorem~\ref{w:thm:tails} gives $\sum_{\gamma:\,Y(\gamma)\ni\ell}|w(\gamma)|e^{(1+b)|Y(\gamma)|}\le\sum_n(4\lambda)^n$ with
+\[
+\lambda=\sup_\ell\Big(\sum_{p\ni\ell}ue^{4(2+b)}+\sum_{\alpha:\,S_\alpha\ni\ell}2\|g_\alpha\|e^{(2+b)|S_\alpha|}\Big)\le6ue^{4(2+b)}+2r\le\frac18 .
+\]
+The Koteck\'y--Preiss criterion \cite{KP86} with $a(\gamma)=|Y(\gamma)|$ then gives the cluster expansion, with $\sum_{Y\ni\ell}\sup|\Phi(Y)|e^{b|Y|}\le1$. A cluster involves $g_\alpha$ only if $S_\alpha$ lies in its support, and activities are analytic in the sources.
+\end{proof}
+
+By Theorem~\ref{w:thm:tails}, the strong-coupling Wilson action plus any perturbation small in $\|\cdot\|_\kappa$, $\kappa$ large (e.g.\ an improved action), satisfies \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)}: the mechanism is nonvacuous.
+
+\subsubsection{Complex sources are not needed for the gap}
+For clustering and the gap, real sources two at a time suffice. Bridge: an interpolation estimate.
+
+\begin{lemma}[Covariance from factorization]\label{w:lem:interp}
+Let $\mu$ be a probability measure, let $F,G$ be bounded real functions, and for real $t_1,t_2\in[0,r]$ put
+\[
+g(t_1,t_2)=\log\mathbb E_\mu e^{t_1F+t_2G}-\log\mathbb E_\mu e^{t_1F}-\log\mathbb E_\mu e^{t_2G}.
+\]
+Let $M=8\|F\|_\infty\|G\|_\infty\max(\|F\|_\infty,\|G\|_\infty)$. If $|g|\le\varepsilon$ on $[0,r]^2$, then
+\[
+|\Cov_\mu(F,G)|\le\inf_{0<t\le r}\Big(\frac\varepsilon{t^2}+Mt\Big),
+\]
+and in particular $|\Cov_\mu(F,G)|\le2\varepsilon^{1/3}M^{2/3}$ when $\varepsilon\le Mr^3$.
+\end{lemma}
+\begin{proof}
+$g$ vanishes on both axes, and $h=\partial_1\partial_2g$ is the covariance of $F$ and $G$ under the tilted measure $\mu_s\propto e^{s_1F+s_2G}\mu$, so $h(0)=\Cov_\mu(F,G)$. The derivatives $\partial_ih$ are third cumulants under $\mu_s$, that is, third central mixed moments, bounded by $M$. Hence $|h(s)-h(0)|\le M(s_1+s_2)$. Since $g(t,t)=\int_0^t\!\int_0^th$ and $\int_0^t\!\int_0^t(s_1+s_2)=t^3$, we get $|g(t,t)-t^2h(0)|\le Mt^3$. Divide by $t^2$ and optimize, with $t=(\varepsilon/M)^{1/3}$.
+\end{proof}
+
+\begin{hypothesis}[Input A$_{\mathbb R}$: real-source expansion for exponentially decaying interactions]\label{w:hyp:inputAR}
+Let $d=4$, $M_\Phi,\kappa_*,s<\infty$ and $K\ge K_0$. There are a margin $\varepsilon_0''(d,K)>0$ and constants $a_0,b,r>0$ with the following property. Let $\Phi$ be a gauge-invariant interaction on the $a_*$-block lattice with $\|\Phi\|_{\kappa_*}\le M_\Phi$ and $\varepsilon_K(\Phi)<\varepsilon_0''$. Then, on every torus that is a union of $K$-cubes, and for real sources $t_1F+t_2G$ with $\|F\|,\|G\|\le1$, block supports connected of size at most $s$, and $|t_i|\le r$,
+\[
+\log Z(t)=E_\Lambda+\sum_Y\Phi(Y;t),\qquad\sup_v\sum_{Y\ni v}\sup_t|\Phi(Y;t)|e^{b|Y|}\le a_0,
+\]
+where $Y$ runs over connected sets of $K$-cubes, $E_\Lambda$ does not depend on $t$, and $\Phi(Y;t)$ depends on $t_i$ only if $Y$ meets the support of the corresponding source. The constants depend only on $(d,M_\Phi,\kappa_*,s,K)$ and the margin.
+\end{hypothesis}
+
+\begin{theorem}[The gap from Input A$_{\mathbb R}$; uses the criterion]\label{w:thm:gapAR}
+Assume \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} and Input A$_{\mathbb R}$. Assume also that $\varepsilon_K(\Phi_\infty)<\varepsilon_0''$, and that $\varepsilon_K(\Phi_k)<\varepsilon_0''$ for the finitely many $k<k_1$ of Lemma~\ref{w:lem:FSstab}. Then, uniformly in $a\le a_*$ and in the volume, block observables $F,G$ with $\|F\|,\|G\|\le1$ and connected block supports of size at most $s$ satisfy
+\[
+|\Cov(F,G)|\le C_s\,e^{-(b/3)\,d(S(F),S(G))},\qquad C_s=\max\big\{2\cdot8^{2/3}(4sa_0)^{1/3},\,2e^{bd_0/3}\big\},
+\]
+where $d_0$ is the least distance with $4sa_0e^{-bd_0}\le8r^3$. Under clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)}, the same holds for bounded gauge-invariant fine-scale observables, by Proposition~\ref{w:prop:LSIstar}. Hence (Clus) holds at physical rate $b/(3Ka_*)$, and Theorem~A(a)--(b) hold uniformly in $a$, with gap $b/(3Ka_*)$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{w:lem:FSstab} and the hypotheses, every $\Phi_k$ satisfies the finite-size condition with a margin independent of $k$, and $\|\Phi_k\|_{\kappa_*}\le M$. Input A$_{\mathbb R}$ then gives the expansion with uniform constants. In the inclusion--exclusion $g=\log Z(t_1,t_2)-\log Z(t_1,0)-\log Z(0,t_2)+\log Z(0,0)$, $E_\Lambda$ cancels, and so does every $\Phi(Y)$ that misses one of the supports. The surviving $Y$ are connected and meet both supports, so $|Y|\ge d=d(S(F),S(G))$. Summing over the at most $s$ blocks of $S(F)$ gives $|g|\le4sa_0e^{-bd}$ for real tilts in $[0,r]^2$. Lemma~\ref{w:lem:interp} with $M=8$ gives the bound for $d\ge d_0$, and $|\Cov|\le2$ gives it for $d<d_0$. Theorem~\ref{w:thm:gapclus} converts (Clus) into the gap.
+\end{proof}
+
+
+
+\subsubsection{The crossover condition in one box}
+Theorem~\ref{w:thm:FSexp} isolates the nonperturbative content in condition~(a) for one interaction, the limiting block interaction $\Phi_\infty$ at $a_*$:
+
+\begin{hypothesis}[(C$_{R,K}$) The crossover condition]\label{w:hyp:CRK}
+On every $V\in\mathcal V_K$, uniformly over boundary conditions, covariances under the block theory $\Phi_\infty$ of functions with supports at distance at least $K/2$ are below $\varepsilon_0'(d,K)-3\big(e^{2K^dMe^{-\kappa_*R}}-1\big)$.
+\end{hypothesis}
+\begin{corollary}[\hlink{w:hyp:CRK}{(C$_{R,K}$)} from the Dobrushin condition]\label{w:cor:CRKdob}
+Assume \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)}, and suppose $\alpha_m(\Phi_\infty)<1$ for some $0<m<\kappa_*$. Then for every $K\ge K_1(d,m,\alpha_m(\Phi_\infty))$ there is $R_1(K)$ such that \hlink{w:hyp:CRK}{(C$_{R,K}$)} holds for all $R\ge R_1(K)$, provided the margin $\varepsilon_0'(d,K)$ decreases at most polynomially in $K$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{w:thm:dobFS}, $\varepsilon_K(\Phi_\infty)\le\frac12\varepsilon_0'(d,K)$ for $K\ge K_1$. Then choose $R$ so large that $3(e^{2K^dMe^{-\kappa_*R}}-1)\le\frac14\varepsilon_0'(d,K)$.
+\end{proof}
+
+\begin{theorem}[The gap from one Dobrushin condition]\label{w:thm:dobgap}
+Assume \hlink{w:hyp:Ustar}{(U$_*$)}, and let $\Phi_k$ be the block interactions at $a_*$, $a=a_*L^{-k}$. Suppose there are $m>0$ and $\alpha<1$ with $\alpha_m(\Phi_k)\le\alpha$ for every $k\ge0$. Then, uniformly in $a\le a_*$ and the volume, (Clus) holds at physical rate $m_{\mathrm{SM}}/a_*$ with $m_{\mathrm{SM}}=\min\{\kappa_{\mathrm f},\kappa_{\mathrm q}/8,m/4\}$, and the transfer matrix has a gap at least $m_{\mathrm{SM}}/a_*$. Under \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)}, the hypothesis reduces to $\alpha_m(\Phi_\infty)<1$ for some $m<\kappa_*$ together with $\alpha_m(\Phi_k)<1$ for the finitely many $k$ with $\|\Phi_k-\Phi_\infty\|_{\kappa_*}>\frac12e(\kappa_*-m)(1-\alpha_m(\Phi_\infty))$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{w:lem:dobcov} gives, for every boundary condition and every bounded block functions $h,k$ supported in block bond sets $A',B'$, $|\Cov(h,k)|\le(1-\alpha)^{-1}|A'|\,\|h\|\|k\|e^{-md_*(A',B')}$. This is the block strong-mixing hypothesis of Proposition~\ref{w:prop:LSIstar}, with $C_{\mathrm b}=(1-\alpha)^{-1}$ and $m_{\mathrm b}=m$, uniformly in $k$. Proposition~\ref{w:prop:LSIstar} gives (Clus), and Theorem~\ref{w:thm:gapclus} the gap. For the last statement, Lemma~\ref{w:lem:dobopen} gives $\alpha_m(\Phi_k)\le\frac12(1+\alpha_m(\Phi_\infty))$ whenever $\|\Phi_k-\Phi_\infty\|_{\kappa_*}\le\frac12e(\kappa_*-m)(1-\alpha_m(\Phi_\infty))$, which holds for all large $k$.
+\end{proof}
+
+
+
+
+
+
+

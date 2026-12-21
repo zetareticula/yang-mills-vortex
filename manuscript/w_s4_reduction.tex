@@ -1,0 +1,61 @@
+\subsection{The per-block good set}\label{w:sec:reduction}
+In the block formulation the good event of \S\S3.1--3.4 is written block by block: $G_Q$ denotes the set of exterior data $\eta$ for which the block $Q$ satisfies the defining bounds of $E_{\mathrm{osc}}$, so that $E_{\mathrm{osc}}\subseteq\bigcap_QG_Q$.
+
+\subsubsection{Good events}
+\begin{proposition}[Good events in every block are unattainable at fixed lattice spacing]\label{w:prop:globalgood}
+Let $B$ be a fixed finite set of links and $G\subset SU(N)^B$ a set of configurations of the links in $B$, defined by non-strict inequalities between continuous functions of $(U_\ell)_{\ell\in B}$, with $G^c\ne\varnothing$. Then there are a set $F\subset B$ and a nonempty open $O_F\subset SU(N)^F$ such that, with $c(a)=e^{-12\beta(a)|F|}\Haar(O_F)>0$,
+\[
+\mu_{L,a}(G^c\mid\text{links outside }F)\ge c(a)
+\]
+on every torus containing $B$ and for every configuration of the other links; in particular $\mu_{L,a}(G^c)\ge c(a)$, independently of $L$. Consequently, if $E=\bigcap_x\tau_xG$ requires $G$ in every translate of $B$, then $\mu_{L,a}(E^c)\ge c(a)$, and a bound $\mu_{L,a}(E^c)\le e^{-cL^2}$, with $L$ the side of the torus in lattice units, fails for $L^2>c^{-1}\log(1/c(a))$.
+\end{proposition}
+\begin{proof}
+By the DLR equations \cite{Geo11}, the conditional density of $U_F$ given the other links, with respect to $\Haar^{\otimes F}$, is $e^{-\beta\sum_{p\cap F\ne\varnothing}\sigma(U_p)}/Z_F\ge e^{-2\beta n_p(F)}$, because $\sigma\le2$ and $Z_F\le1$; here $n_p(F)\le6|F|$ is the number of plaquettes meeting $F$. Hence the conditional probability of $O$ is at least $e^{-12\beta|F|}\Haar(O_F)$. Finally $E^c\supset G^c$.
+\end{proof}
+
+\begin{remark}[Scope]\label{w:rem:globalgood}
+\textup{(a)} The link variables are independent coordinates on $SU(N)^{\text{links}}$, and every link configuration is a gauge configuration, so the hypothesis $G^c\ne\varnothing$ is a condition on link configurations. Plaquette variables are not independent: a condition on a function that is constant on link configurations, such as a Bianchi product over the faces of a $3$-cube, has $G^c=\varnothing$ in $SU(N)^B$ and is excluded.
+\textup{(b)} The proposition concerns events that require the local condition in \emph{every} block. Events that allow a dilute set of bad blocks, as in Peierls or multiscale constructions, are not covered; for those the volume-uniform per-block bounds of Proposition~\ref{w:prop:blockfreq} are the relevant statements.
+\textup{(c)} The statement is at fixed lattice spacing, with $L\to\infty$ in lattice units. Along the trajectory $c(a)\to0$ as a power of $a\Lambda$, and at fixed physical volume the number of blocks grows as $(L_{\mathrm{phys}}/a)^4$; whether $\mu(E^c)$ is small then depends on the actual per-block probabilities, not on $c(a)$, which is only a lower bound.
+\end{remark}
+
+Accordingly, goodness is a per-block condition. Only the oscillation of the exterior coupling in the coarse variables enters a conditional measure, since a function of $\eta$ alone cancels in normalization. We therefore use
+\begin{equation}\label{w:eq:good}
+G_Q=\{\eta:\ \osc_V\Phi_Q(\eta,V)\le C_3\},\qquad \sup_Q\mu(G_Q^c)\le\varepsilon<1,
+\end{equation}
+where $\Phi_Q$ is the exterior coupling in the coarse effective action of $Q$. The absolute-value version $\{|\Phi_Q|\le C_3\}$ fails: the fine-scale boundary action is a sum of order $(\ell/a)^3$ terms, each of order one, so it exceeds any fixed $C_3$ with probability tending to one.
+
+\subsubsection{Twisted blocks}
+\begin{definition}[Sector density]\label{w:def:sector}
+For $w=z^k$ let $\omega_w=k\,\omega$ be the $w$-twist of a block, and $P(\sigma_Q=w\mid\eta)=z^{(w)}_Q(\eta)/\sum_{w'}z^{(w')}_Q(\eta)$. This is the law of the $\Z_N$ flux through $Q$ when flux sectors are summed with equal weight, as in decompositions of Mack--Petkova type \cite{MP79}. ``$Q$ is $z$-twisted'' is not an event of the untwisted measure.
+\end{definition}
+
+\begin{lemma}\label{w:lem:sector}
+If $z^{(w)}_Q(\eta)\ge c_*$ for all $w\ne1$, then $P(\sigma_Q\ne1\mid\eta)\ge q_*=(N-1)c_*/(1+(N-1)c_*)$.
+\end{lemma}
+\begin{proof}
+$P(\sigma_Q\ne1\mid\eta)=X/(1+X)$ with $X=\sum_{w\ne1}z^{(w)}\ge(N-1)c_*$, and $x\mapsto x/(1+x)$ is increasing.
+\end{proof}
+
+\begin{proposition}[Block fractions]\label{w:prop:density}
+Partition $\Lambda$ into $(L/\ell)^4$ blocks with $\sup_Q\mu(G_Q^c)\le\varepsilon$.
+\begin{enumerate}[(a)]
+\item If $z^{(w)}_Q(\eta)\ge c_*$ for every $Q$, $\eta\in G_Q$ and $w\ne1$, then the expected fraction of $z$-twisted blocks in the sense of Definition~\ref{w:def:sector} is at least $q_*(1-\varepsilon)$.
+\item Let $V$ be the holonomy of a fixed loop in $Q$, $\nu$ its law under Haar measure, and $\mathcal A_z=\{V\in B_\delta(z)\}$. If the coarse effective action $W^0_\eta$ of $Q$ satisfies $\sup_{\mathcal A_z}W^0_\eta-\inf W^0_\eta\le C_1$ for every $\eta\in G_Q$, then the expected fraction of blocks with $V\in\mathcal A_z$ is at least $(1-\varepsilon)\nu(\mathcal A_z)e^{-C_1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $\mathbb E[P(\sigma_Q\ne1\mid\eta)]\ge q_*\mu(G_Q)$ by Lemma~\ref{w:lem:sector}. (b) $\mu(V\in\mathcal A_z\mid\eta)=\bar\mu(\mathcal A_z)\ge\nu(\mathcal A_z)e^{-C_1}$ by the last step of Lemma~\ref{w:lem:reduction}. Average over blocks; no translation invariance is needed.
+\end{proof}
+Part (b) uses only the oscillation of the untwisted coarse action, not a twist cost, so it is insensitive to the edge term of Theorem~\ref{w:thm:edge}. Neither fraction gives an area law: a positive fraction of small vortices is compatible with a perimeter law.
+
+\subsubsection{The free-energy reduction}
+\begin{proposition}\label{w:prop:freeenergy}
+If \eqref{w:eq:Estar} holds with constant $C_*$ for every block, every $\eta\in G_Q$ and every $w\ne1$, uniformly in $a$ and $L$, then $z^{(w)}_Q(\eta)\ge e^{-C_*}$ on $G_Q$ and Proposition~\ref{w:prop:density}(a) applies with $c_*=e^{-C_*}$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{w:lem:reduction} gives $z=\int e^{-D}d\bar\mu\ge e^{-\sup D}$.
+\end{proof}
+\begin{remark}[The mean suffices]\label{w:rem:Emean}
+Jensen's inequality gives the stronger bound $z^{(w)}_Q(\eta)=\int e^{-D_\eta}d\bar\mu_\eta\ge\exp\big(-\int D_\eta\,d\bar\mu_\eta\big)$. The conclusion of Proposition~\ref{w:prop:freeenergy} therefore holds under the mean bound $\int D_\eta\,d\bar\mu_\eta\le C_*$, which is weaker than \eqref{w:eq:Estar}. Here $D_\eta=W^\omega_\eta-W^0_\eta$ is a difference of reduced free energies at fixed coarse data, so the fine energy and entropy have already been integrated out of it. At a fixed exterior the mean bound is still subject to Theorem~\ref{w:thm:edge}, since $\int D_\eta\,d\bar\mu_\eta\ge-\log z^{(w)}_Q(\eta)$. Averaged over $\eta$, it is bounded below by $-\log(Z^{w\omega}/Z^0)$ (Remark~\ref{rem:Mvariance}(v)).
+\end{remark}

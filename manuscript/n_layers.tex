@@ -1,0 +1,63 @@
+\subsection{Energy layers, relative entropy, and the equivalence of the closures}\label{sec:layers}
+Fix a block $Q$ and boundary data $\eta$; write $\mu=\mu_{Q,\eta}$, $z=z_Q(\eta)=\E e^{-Y}$, and let $Y_k=-\log\E[e^{-Y}\mid\G_k]$ be the effective twist cost at depth $k$ (Theorem~\ref{thm:exact}).
+
+\paragraph{The energy layers.} For a real random variable $X$, $e^{-X}=\int_{\R}e^{-t}\mathbf 1_{\{X<t\}}\,dt$, hence by Fubini
+\begin{equation}\label{eq:layercake}
+z=\E e^{-Y_k}=\int_{\R}e^{-t}\,\mu(Y_k<t)\,dt\qquad\text{for every }k .
+\end{equation}
+The twist ratio is the Laplace transform of the distribution function of the effective cost, and by Theorem~\ref{thm:exact}(i) it is the same for every depth $k$: the layers $\{Y_k<t\}$ change with $k$, their Laplace transform does not.
+
+\paragraph{The variational form.} With $\mu^{(z)}=z^{-1}e^{-Y_k}\mu$ on $\G_k$,
+\begin{equation}\label{eq:DVk}
+-\log z=\inf_{\nu\ll\mu}\big\{\E_\nu Y_k+\Ent(\nu\mid\mu)\big\}=\E^{(z)}Y_k+\Ent(\mu^{(z)}\mid\mu),
+\end{equation}
+the infimum being attained at $\nu=\mu^{(z)}$ \cite{DV83}.
+
+\begin{definition}[The three closure statements at depth $k$]\label{def:closures}
+\textup{(M$_k$)}: $z\ge c$. \quad\textup{(H$_k$)}: there is $A\in\G_k$ with $\mu(A)\ge p$ and $\E[Y_k\mid A]\le C_0$. \quad\textup{(B$_k$)}: $Y_k\le B$ on a set $A\in\G_k$ with $\mu(A)\ge p$.
+\end{definition}
+
+\begin{theorem}[Equivalence of the closures]\label{thm:equiv}
+For every $k\le k_c$, uniformly in $a$, $Q$, $\eta$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\textup{(H}_k\textup{)}\Rightarrow\textup{\hlink{cond:M}{(M)}}$ with $c=p\,e^{-C_0}$;
+\item $\textup{(B}_k\textup{)}\Rightarrow\textup{(H}_k\textup{)}$ with the same $p$ and $C_0=B$;
+\item if $Y_k\ge-C'$ \textup{(}the lower bound of Condition~\ref{cond:S}\textup{)}, then $\textup{\hlink{cond:M}{(M)}}\Rightarrow\textup{(H}_k\textup{)}$ for every $k$, with $A=\{Y_k<\log(2/c)\}$, $C_0=\log(2/c)$ and $\mu(A)\ge p_c:=\frac c2e^{-C'}$.
+\end{enumerate}
+In particular, under Condition~\ref{cond:S}, \textup{\hlink{cond:M}{(M)}}, \textup{(H$_k$)} for one $k$, and \textup{(H$_{k'}$)} for every $k'$ are equivalent, with constants depending only on $(c,p,C_0,C')$.
+\end{theorem}
+\begin{proof}
+(i) $z=\E e^{-Y_k}\ge\mu(A)\E[e^{-Y_k}\mid A]\ge\mu(A)e^{-\E[Y_k\mid A]}$ by Jensen.
+(ii) On $A$, $Y_k\le B$, so $\E[Y_k\mid A]\le B$.
+(iii) Let $t=\log(2/c)$ and $A=\{Y_k<t\}\in\G_k$, so $\E[Y_k\mid A]\le t$. Split \eqref{eq:layercake} at $t$: since $e^{-Y_k}\le e^{C'}$,
+\[
+c\le z=\E\big[e^{-Y_k}\mathbf 1_A\big]+\E\big[e^{-Y_k}\mathbf 1_{A^c}\big]\le e^{C'}\mu(A)+e^{-t}=e^{C'}\mu(A)+\tfrac c2,
+\]
+so $\mu(A)\ge\frac c2e^{-C'}$. The last sentence combines (i)--(iii) with $z$ independent of $k$.
+\end{proof}
+
+\begin{remark}[Which closure statements are equivalent, and which only look alike]\label{rem:equivmap}
+\textup{(i)} Hypothesis~H implies \textup{\hlink{cond:M}{(M)}} with no condition, by (i). The converse needs clause~3 of Condition~\ref{cond:S}, $Y_{k_c}\ge-C'$, and produces H on the level set $\{Y_k<\log(2/c)\}$, not on a prescribed event.
+\textup{(ii)} \textup{(H$_q$)} of Definition~\ref{def:standing} is H on the specific event $A_z\cap E_{\mathrm{osc}}$. Hence \textup{(H$_q$)}$\Rightarrow$H$\Rightarrow$\textup{\hlink{cond:M}{(M)}}, while \textup{\hlink{cond:M}{(M)}} gives H only on the level set of (iii); it does not give \textup{(H$_q$)}.
+\textup{(iii)} The chain to $\rho_2\ge\rho_{\min}$ (Theorem~\ref{thm:closeH2}) uses the lower bound $z\ge c_*^{\mathrm S}$, clauses~1--2 of Condition~\ref{cond:S} (proved on $E_{\mathrm{osc}}$, Proposition~\ref{prop:coarseweight}) and \textup{(Eg)}, which makes $\varepsilon<1$. It uses neither clause~3 nor \textup{\hlink{cond:TC}{(TC)}}; no later result takes \textup{\hlink{cond:TC}{(TC)}} as an input.
+\textup{(iv)} The weakest input to $\rho_2>0$ in the paper is the averaged event of Theorem~\ref{thm:avgdilute} (Remark~\ref{rem:avgdilute}), which needs neither Condition~\ref{cond:S} nor \textup{(Eg)}; H implies it with $B=A_z\cap\{\eta\in E_{\mathrm{osc}}\}$.
+\textup{(v)} H, \textup{\hlink{cond:M}{(M)}} and \textup{(H$_q$)} are statements at a fixed exterior. Theorem~\ref{thm:edge}, under its inputs (A) and (B), gives $-\log z_Q(\eta)\to\infty$ along the trajectory on its good set of exteriors, and the pinned-twist data of \S\ref{sec:num} grow linearly in the block size. If that holds, \textup{\hlink{cond:M}{(M)}} fails and, by (i), so does H. The paper's alternatives are the edge-renormalized closure of Remark~\ref{rem:infsup} and the torus rate of Proposition~\ref{prop:torusroute}.
+\textup{(vi)} The ultraviolet inputs reduce one way only: \textup{(UV-a)} and \textup{(UV-b)} give \textup{\hlink{hyp:BR}{(BR$_\kappa$)}} (Theorem~\ref{thm:transfer}), which gives \textup{(TW$_q$)} (Theorem~\ref{thm:BR}); \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}} also gives \textup{(TW$_q$)} (Theorem~\ref{thm:FCE}). No implication between H and \textup{\hlink{hyp:BR}{(BR$_\kappa$)}} is known in either direction: H concerns a pinned block twist, \textup{\hlink{hyp:BR}{(BR$_\kappa$)}} the periodic torus representation, which has no edge defect.
+\end{remark}
+
+\begin{corollary}[Scale choice]\label{cor:scale}
+A universal crossover scale, an iterated scale $\ell_k=b^ka$, or a scale chosen adaptively from the density $\rho_2$ give equivalent closure statements: by \eqref{eq:layercake} and Theorem~\ref{thm:exact}(i) the twist ratio is the same at every depth, and Theorem~\ref{thm:equiv} transports \textup{(H$_k$)} between any two depths with constants depending only on $(c,p,C_0)$. The depth $k_c$ is used only because there $|P_{*,\mathrm{coarse}}|=O(1)$ and the coarse variables live on the compact $SU(N)^{O(1)}$, where \textup{(B$_{k_c}$)} is a statement about one continuous function on a compact manifold.
+\end{corollary}
+\begin{remark}[The relative-entropy form]\label{rem:entform}
+In \eqref{eq:DVk}, $\Ent(\mu^{(z)}\mid\mu)=z^{-1}\E[r_k\log r_k]-\log z\le C'+\log\frac1c$ under $r_k\le e^{C'}$. Data processing for $\{A,A^c\}$ with $\mu^{(z)}(A)\ge\frac12$ gives $\mu(A)\ge\frac14e^{-2C'}c^2$, the entropy form of (iii): the twisted measure cannot charge the low-energy layer more than the untwisted one allows. Both forms show that the closure statements carry the same information as the twist ratio.
+\end{remark}
+
+\begin{corollary}[Bounded coarse twist cost]\label{cor:bounded}
+If $\sup\{Y_{k_c}(V):V\in A_z\}\le C_0$ uniformly in $a$, $Q$ and $\eta\in E_{\mathrm{osc}}$, then \textup{(B$_{k_c}$)} holds with $B=C_0$ and $p=\mu(A_z\cap E_{\mathrm{osc}})\ge c_0^{\mathrm S}$ (Theorem~\ref{thm:closeH1}); hence \textup{(H)} and \textup{\hlink{cond:M}{(M)}} with $c_*\ge c_0^{\mathrm S}e^{-C_0}$, and, with \textup{(H3)} and the margin, the conclusions of Theorem~\ref{thm:closeH3}.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:equiv}(ii), (i): $z_Q(\eta)=\E e^{-Y_{k_c}}\ge p\,e^{-C_0}$.
+\end{proof}
+\begin{remark}[The invariant quantity]\label{rem:boundedinv}
+By Theorem~\ref{thm:exact}(ii), $Y_{k_c}=S^{(z)}_{k_c}-S_{k_c}$, where both effective actions are minus the logarithm of fibre integrals over the same fibre with the same reference measure, so the difference is exactly $-\log\E[e^{-Y_Q}\mid\G_{k_c}]$ with no normalization term. Earlier versions assumed $|S^{(z)}_{k_c}|,|S_{k_c}|\le C_S$ separately. That cannot hold: each effective action carries additive constants depending on $\eta$, of order $(\ell/a)^3$, for the reason given in \S\ref{sec:AtoM}. Only the difference is needed, and it is the quantity stated. For the fixed-exterior twist, Theorem~\ref{thm:edge} shows that this bound is obstructed under \textup{(A)} and \textup{(B)}.
+\end{remark}

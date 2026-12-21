@@ -1,0 +1,53 @@
+\paragraph{From the transverse tensor to (TF): the conditional bridge.}
+Fix a coarse block configuration $V$ and a slab of transverse side $R$, and let $\nu^0_{a,V}$ be the untwisted conditional law of the fibre variables in the fixed coordinates of Proposition~\ref{w:prop:fibercoord}. With $\Delta S_{a,R}=S^\eta_{a,R}-S^0_{a,R}$ the twisted action increment,
+\begin{equation}\label{eq:condratio}
+Z_{a,R}(V):=\frac{Z^\eta_{a,R}(V)}{Z^0_{a,R}(V)}=\E_{\nu^0_{a,V}}\big[e^{-\Delta S_{a,R}}\big].
+\end{equation}
+Suppose $\Delta S_{a,R}=X_R+\mathcal E_{\partial R}$ with $X_R=\sum_{j=1}^{M_R}\phi_j$ a sum over grafts, $c_1R^2\le M_R\le c_2R^2$, and put $d\nu_{\lambda,V}=e^{-\lambda X_R}d\nu^0_{a,V}/\E_{\nu^0_{a,V}}e^{-\lambda X_R}$, $0\le\lambda\le1$; let $\mathcal F_j$ be the $\sigma$-field of the first $j$ grafts and $G_j$ the event that graft $j$ realizes its prescribed frustration.
+
+\begin{lemma}[Root frame]\label{lem:rootframe}
+Let $\mathcal T$ be a rooted tree of bonds with root $r$, $P_{rv}$ the ordered parallel transport from $v$ to $r$ along $\mathcal T$, and $\widetilde f_v=\Ad_{P_{rv}}f_v$. Under a gauge transformation $g$, $\widetilde f_v\mapsto\Ad_{g_r}\widetilde f_v$ for every $v$, and $\widetilde{\mathcal F}_R=\sum_vw_v\ad_{\widetilde f_v}^*\ad_{\widetilde f_v}\mapsto\Ad_{g_r}\widetilde{\mathcal F}_R\Ad_{g_r}^{-1}$. In particular the spectrum of $\widetilde{\mathcal F}_R$ is gauge invariant.
+\end{lemma}
+\begin{proof}
+$P_{rv}\mapsto g_rP_{rv}g_v^{-1}$ and $f_v\mapsto\Ad_{g_v}f_v$, so $\Ad_{P_{rv}}f_v\mapsto\Ad_{g_r}\Ad_{P_{rv}}f_v$. Since $\ad_{\Ad_gf}=\Ad_g\ad_f\Ad_g^{-1}$ and $\Ad_g$ is orthogonal for $-\Tr XY$, each summand is conjugated by $\Ad_{g_r}$.
+\end{proof}
+
+\begin{lemma}[Extensive cumulants]\label{lem:extcum}
+Suppose that
+\[
+|\kappa_{\nu_{\lambda,V}}(\phi_{j_1},\dots,\phi_{j_n})|\le C_0^n\sum_{\tau}\prod_{\{p,q\}\in\tau}e^{-m\,d(j_p,j_q)}\prod_p\|\phi_{j_p}\|_\infty,
+\]
+the sum over trees $\tau$ on $\{1,\dots,n\}$, that $\sup_j\sum_ke^{-m\,d(j,k)}\le C_m$, and that $\sup_j\|\phi_j\|_\infty\le\Phi$. Then
+\[
+|\kappa_n^{(\lambda)}(X_R)|\le M_R\,n^{n-2}A^n,\qquad A=C_0\Phi\max(C_m,1).
+\]
+\end{lemma}
+\begin{proof}
+For a fixed tree, sum the labels from a leaf inward: the root label gives $M_R$, each of the $n-1$ edges at most $C_m$. There are $n^{n-2}$ trees.
+\end{proof}
+
+\begin{proposition}[Interpolation bridge]\label{prop:bridge}
+Assume, uniformly in $a$, $V$, $R$, $j$ and $\lambda\in[0,1]$:
+\textup{(i)} $\phi_j\ge\delta\,\mathbf 1_{G_j}$ with $\delta>0$;
+\textup{(ii)} $\nu_{\lambda,V}(G_j\mid\mathcal F_{j-1})\ge p_*>0$;
+\textup{(iii)} $|\mathcal E_{\partial R}|\le C_\partial R$.
+Then
+\[
+-\log Z_{a,R}(V)\ \ge\ \delta p_*c_1R^2-C_\partial R .
+\]
+\end{proposition}
+\begin{proof}
+Put $F_R(\lambda)=-\log\E_{\nu^0_{a,V}}e^{-\lambda X_R}$; then $F_R(0)=0$ and $F_R'(\lambda)=\E_{\nu_{\lambda,V}}X_R$. By (i), $\phi_j\ge0$ and $\E_{\nu_{\lambda,V}}\phi_j\ge\delta\,\nu_{\lambda,V}(G_j)=\delta\,\E_{\nu_{\lambda,V}}[\nu_{\lambda,V}(G_j\mid\mathcal F_{j-1})]\ge\delta p_*$ by (ii). Hence $F_R'\ge\delta p_*M_R\ge\delta p_*c_1R^2$ and $F_R(1)\ge\delta p_*c_1R^2$. By (iii) and \eqref{eq:condratio}, $Z_{a,R}(V)\le e^{C_\partial R}\E_{\nu^0_{a,V}}e^{-X_R}=e^{C_\partial R-F_R(1)}$.
+\end{proof}
+Lemma~\ref{lem:extcum} controls connected fluctuations of $X_R$; it does not give a positive first cumulant, which is the content of (i)--(ii).
+
+\input{n_fe}
+\input{n_force}
+\begin{definition}[(UCG) uniform conditional graft estimate]\label{def:UCG}
+For the four-dimensional conditional fibre law at the crossover scale, with the rooted graft interpolation, there are $\delta,p_*,C_\partial,c_0>0$ independent of $a$, $V$, $R$, $j$, $\lambda$ such that (i)--(iii) of Proposition~\ref{prop:bridge} hold and $\widetilde{\mathcal F}_R\succeq c_0R^2\mathbf 1$ on the graft event, with its conditional probability bounded below uniformly.
+\end{definition}
+\noindent By Proposition~\ref{prop:bridge}, \textup{\hlink{def:UCG}{(UCG)}} gives the block form of \textup{(TF)}, hence, by Proposition~\ref{prop:TF}, \textup{(F)} and the magnetic minoration. The cost (i) requires converting the root-plane second variation of the effective action into a finite-amplitude penalty; (ii) requires a uniform finite-energy lower bound on the conditional graft density, including the large-field part of the fibre measure; (iii) requires summable effective interactions at the slab boundary.
+By Theorem~\ref{thm:relhol} and Corollary~\ref{cor:RHC}, the root-plane part of (i) is exactly the relative-holonomy coercivity \textup{(RHC)}. For graft parameters along the residual gauge orbit, the cost (i) is zero, while (ii) and \textup{\hlink{def:IR}{(IR$'$)}} hold trivially (\S\ref{sec:sumrule}).
+
+\input{n_sumrule}
+

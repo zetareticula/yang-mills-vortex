@@ -1,0 +1,1 @@
+{'beta': 2.5, 'L': 16, 'b': 2, 'd': 2, 'seed': 32, 'nape': 8, 'raw_sv': [0.0408, 0.015, 0.0009], 'raw_mean': 0.0189, 'raw_null': 0.0468, 'smeared_sv': [0.0757, 0.0509, 0.0224], 'smeared_mean': 0.0497, 'smeared_null': 0.0513, 'minutes': 34.3}

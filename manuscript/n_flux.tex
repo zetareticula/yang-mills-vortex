@@ -1,0 +1,32 @@
+\subsection{Entry into the Dobrushin locus and the flux tension}\label{sec:entryF}
+Let $\mathscr H_e$ be the electric-flux sectors of Lemma~\ref{w:lem:eflux}, $e\in\Z_N^3$, $E_e=\inf\Spec(H|_{\mathscr H_e})$.
+\begin{proposition}[Entry gives a flux gap]\label{prop:fluxgap}
+Under the conclusion of Theorem~\ref{w:thm:hybrid} (or of Theorem~\ref{thm:uvclose}), for every $e\ne0$, every spatial torus and every $a\le a_0$,
+\[
+E_e-E_0\ \ge\ m_{\mathrm{SM}}/a_\diamond .
+\]
+Consequently $\rho_2(a;L_1,L_2,L_3)\ge m_{\mathrm{SM}}/(a_\diamond L_3)$.
+\end{proposition}
+\begin{proof}
+Let $\psi$ be a bounded gauge-invariant function of one time slice with center charge $e\ne0$ (a spatially winding loop). Center symmetry of the block interactions gives $\langle\psi\rangle=z^e\langle\psi\rangle$, so $\langle\psi\rangle=0$ and $\langle\bar\psi(0)\psi(t)\rangle=\Cov(\bar\psi(0),\psi(t))$. Theorem~\ref{w:thm:hybrid}, Step~3, bounds it by $C_\psi e^{-(m_{\mathrm{SM}}/a_\diamond)t}$ with $C_\psi$ depending on the support of $\psi$ and the rate independent of it. Theorem~\ref{w:thm:fluxloop}, (ii)$\Rightarrow$(i), gives $E_e-E_0\ge m_{\mathrm{SM}}/a_\diamond$. The last claim is Theorem~\ref{w:thm:rho2}.
+\end{proof}
+The bound is uniform in $L_3$; \textup{(F)} requires growth $\rho L_3$. The missing factor $L_3$ is exactly the content of \textup{(F)}. Two sufficient conditions follow.
+
+\begin{proposition}[Superadditivity gives \textup{(F)}]\label{prop:superadd}
+Fix $e\ne0$, a slab length $\ell_3$ and put $\mathcal F(n)=E_e-E_0$ on tori with $L_3=n\ell_3$. If there is $c\ge0$ with
+\begin{equation}\label{eq:superadd}
+\mathcal F(n+n')\ge\mathcal F(n)+\mathcal F(n')-c\qquad(n,n'\ge1),
+\end{equation}
+uniformly in $a$ and in $L_1,L_2$, then $\mathcal F(n)\ge n(\mathcal F(1)-c)$. Only the case $n'=1$ is used: the single-step inequality $\mathcal F(n+1)\ge\mathcal F(n)+\mathcal F(1)-c$ for all $n\ge1$ suffices. No gluing argument for either form is given in this work. Under Proposition~\ref{prop:fluxgap}, if $c<m_{\mathrm{SM}}/a_\diamond$, \textup{(F)} holds with
+\[
+\rho\ \ge\ \frac{m_{\mathrm{SM}}/a_\diamond-c}{\ell_3}>0 .
+\]
+\end{proposition}
+\begin{proof}
+Induction: $\mathcal F(n+1)\ge\mathcal F(n)+\mathcal F(1)-c\ge(n+1)(\mathcal F(1)-c)$. Then $\rho_2=\min_e\mathcal F(n)/(n\ell_3)\ge(\mathcal F(1)-c)/\ell_3$ and $\mathcal F(1)\ge m_{\mathrm{SM}}/a_\diamond$.
+\end{proof}
+\input{n_tf}
+\input{n_bridge}
+\begin{remark}[The strong-mixing route]\label{rem:chatterjee}
+In the locus $\alpha_m<1$, Dobrushin's theorem gives exponential decay uniform in boundary conditions, i.e.\ strong mixing with $(K,m)$ independent of $a$ at the scale $a_\diamond$. At a fixed lattice spacing, strong mixing together with unbroken center symmetry implies an area law for rectangular loops in every representation acting nontrivially on the center \cite[Thm.~2.4]{Cha21} (Proposition~\ref{w:prop:SM}(ii)). If that implication is made quantitative, $\sigma\ge f(K,m)>0$ with $f$ explicit, then applied to the block system at $a_\diamond$ it gives a physical string tension uniform in $a$, and, by Theorem~\ref{w:thm:fluxloop} applied to winding loops, \textup{(F)}. So: \emph{entry into the Dobrushin locus with center-symmetric block interactions implies \textup{(F)} provided either \eqref{eq:superadd} with defect $c<m_{\mathrm{SM}}/a_\diamond$, or a quantitative strong-mixing area law.} Without one of these, entry gives the flux gap of Proposition~\ref{prop:fluxgap} and not \textup{(F)}.
+\end{remark}

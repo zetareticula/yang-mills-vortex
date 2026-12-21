@@ -1,0 +1,44 @@
+\subsection{Numerical methods and reproducibility}\label{w:app:numerics}
+All figures are produced by two scripts distributed with the sources, \texttt{figs/make\_figs.py} and \texttt{figs/mc\_su2.py}, with fixed random seeds. The figures and tables of \S\ref{sec:num} are produced by \texttt{figs/make\_v34\_figs.py} and \texttt{figs/make\_v34\_tables.py} from the raw Monte Carlo output and the simulation scripts in \texttt{numerics/}. No figure is used in any proof.
+
+
+\emph{Check of Theorem~\ref{w:thm:2dlimit}.} The script \texttt{checks/twod\_limit.py} gives the numbers in Remark~\ref{w:rem:2dlimitscope}.
+
+
+\emph{Checks of Theorem~\ref{w:thm:Fcon}.} \texttt{checks/fcon\_check.py} verifies, for $N=2,3,4$ on random samples: $|U-\mathbf 1|^2=2N\sigma$; $|U-V|\le d(U,V)$, and $d'(U,V)\le\frac\pi2|U-V|$ for the principal-angle distance $d'$ of $U(N)$, which coincides with $d$ in the range $|U-V|<2\sin\frac\pi N$ of Lemma~\ref{w:lem:chord} and not in general; $\operatorname{diam}\le\pi\sqrt N$; $s_{\min}\ge\frac34$ and $\mathrm{Lip}(\Pi)\le\frac43$ on $\delta_N$-balls; invariance of goodness, of $V\mapsto hV$ and of the Jacobian under $T_h$ (finite differences on $SU(N)^{19}$); $\frac1{19}\le DD^*\le\frac{16}{171}$; Lemma~\ref{w:lem:cone-stokes} on random loops; and the counts $|I_b|,|P_b|,|R_b|$ of Table~\ref{w:tab:blockconst} by enumeration. \texttt{checks/ac\_2d.py} the values after Proposition~\ref{w:prop:AC2d}. \texttt{checks/coarse\_mismatch\_check.py} tests both bounds of Theorem~\ref{w:thm:coarsecurv} on random data on the coarse lattice, including data of large curvature, and the lower bound against random gauges. The checks support, and are not part of, the proofs.
+
+\emph{Checks of the stencil geometry.} \texttt{checks/audit\_check.py} verifies the privacy of all interior links and the bound of two tubes per plaquette ($L=3,4,6,7$), the count of $14$ neighbouring bonds and the location and privacy of their designated links ($L=6,7$), Lemma~\ref{w:lem:tube} on random configurations, and Lemma~\ref{w:lem:chord} for $N=2,3,5$; \texttt{checks/range\_check.py} verifies \eqref{w:eq:rangefiber} for $L=3,4$; \texttt{checks/dissem\_check.py} verifies that the images of the $24$ reference plaquettes under site reflections partition the plaquettes of a torus; \texttt{checks/coarse\_mismatch\_check.py} tests both bounds of Theorem~\ref{w:thm:coarsecurv}.
+
+\emph{Further checks.} \texttt{chain\_rule\_check.py}: the tower identities of Theorem~\ref{thm:exact} on random finite models. \texttt{cp3\_curvature.py}: the curvature operator of $\mathbb{CP}^3$ and $\Ric=4g$ (Lemma~\ref{lem:einstein}). \texttt{checks/range\_check.py}: the range bounds of \S\ref{w:sec:stencil} for $L=3,4$. \texttt{checks/ac\_2d.py}: the entry depth of Proposition~\ref{w:prop:AC2d}. \texttt{dualpath\_check.py}: the dual-path identities of \S\ref{w:sec:main}. None of these is used in a proof.
+
+\emph{Exact evaluations.} Figures~\ref{w:fig:thresholds}, \ref{w:fig:orderparams} and~\ref{w:fig:frustums} plot closed formulas from the text. Figure~\ref{w:fig:gram} computes eigenvalues of the $4\times4$ symbol $D_zBD_z^*$. Figure~\ref{w:fig:2dcross} uses the character expansion of the two-dimensional block weight, with exponentially scaled Bessel functions in double precision, truncated at $2j+1\le399$. Where the minimum of the weight is below $10^{-8}$ of its maximum, it uses a decimal Bessel series at precision $2\beta/\ln10+60$ digits, evaluated at $\theta=0$ and $\theta=\pi$. As a check, the bare value $\alpha_0=3\beta$ is reproduced to $10^{-8}$.
+
+\emph{Hessian sampling.} Figure~\ref{w:fig:hessian} draws $U_l$ from Haar measure, by QR decomposition of complex Ginibre matrices with phase correction, and tangent vectors from the Gaussian measure on $\mathfrak{su}(N)$. It evaluates the closed formula of Lemma~\ref{w:lem:plaqhess}, which is cross-checked against finite differences of $\sigma_p$ along geodesics.
+
+\subsection{Certificate for the 19-path stencil}\label{w:app:cert}
+This appendix derives every number used in Propositions~\ref{w:prop:symbol} and~\ref{w:prop:globalgram}. A script distributed with the sources, \texttt{stencil\_certificate.py}, checks each statement by exact integer and rational arithmetic for $L=3,\dots,9$.
+
+\emph{Leg multiplicities.} For a bond in direction $\mu$, order its transverse directions $t_1<t_2<t_3$. A path with offset $r$ takes its first transverse step along the smallest direction in which $r$ is nonzero. So the first-step leg along $\pm t_1$ is used by $5$ paths ($\pm t_1$, and $\pm t_1\pm t_2$, $\pm t_1\pm t_3$), the leg along $\pm t_2$ by $3$, and the leg along $\pm t_3$ by $1$. Write $m_\mu(\rho)\in\{5,3,1\}$ for the multiplicity of the leg along $\rho$. Each of the $12$ second steps, from $\pm t_i$ along $\pm t_j$ with $i<j$, is used by one path. The final legs are the same links, translated by $L\hat\mu$ and traversed backwards.
+
+\emph{Diagonal entries.} The initial legs contribute $2(5^2+3^2+1^2)+12=82$, and the final legs the same. The $19$ lines contribute $19L$. So $\sum_\ell m_b(\ell)^2=19L+164$. The final legs of $b$ are the initial legs of $b+L\hat\mu$ with the opposite orientation, which gives the overlap $-82$.
+
+\emph{Off-diagonal entries.} Let $\mu\ne\nu$, let $\rho<\rho'$ be the two remaining directions, and take two bonds with a common base. They share four kinds of links:
+\begin{itemize}[leftmargin=*]
+\item the leg of each along the other's direction, which is the first link of the other's line $r=0$, contributing $m_\mu(\nu)+m_\nu(\mu)$;
+\item their legs along $\pm\rho$ and $\pm\rho'$, contributing $2\big(m_\mu(\rho)m_\nu(\rho)+m_\mu(\rho')m_\nu(\rho')\big)$;
+\item the four second steps from $\pm\rho$ along $\pm\rho'$, contributing $4$;
+\item the second steps of one bond from $\pm\rho$ along the positive direction of the other, which are the first links of the other's lines $r=\pm\hat\rho$, contributing
+\[
+2\,\#\{\sigma\in\{\rho,\rho'\}:\sigma<\nu\}+2\,\#\{\sigma\in\{\rho,\rho'\}:\sigma<\mu\}.
+\]
+\end{itemize}
+All of these are traversed in the same orientation. The sum gives
+\[
+B_{01}=34,\quad B_{02}=46,\quad B_{03}=50,\quad B_{12}=66,\quad B_{13}=70,\quad B_{23}=82.
+\]
+For example, $B_{02}=3+5+2(5\cdot3+1\cdot1)+4+2=46$. The same count at the far endpoints, with reversed orientations, gives the overlaps $-B_{\mu\nu}$ at offsets $-\hat\nu$ and $+\hat\mu$, and $+B_{\mu\nu}$ at $\hat\mu-\hat\nu$. All other overlaps vanish. In Fourier variables this is exactly $z_\mu B_{\mu\nu}\bar z_\nu$, which proves the factorization $\widehat C=19L\,\mathbf 1+D_zBD_z^*$.
+
+\emph{Matrix inequalities.} The leading minors of $B+\frac35\mathbf 1$ are $\frac{413}5,\frac{141669}{25},\frac{17491897}{125},\frac{11059561}{625}$, and those of $260\cdot\mathbf 1-B$ are $178$, $30528$, $4075520$, $4988928$. All are positive, so $-\frac35\mathbf 1\preceq B\preceq260\cdot\mathbf 1$.
+
+\emph{Sums in Proposition~\ref{w:prop:globalgram}.} The paths of $b$ have total length $\sum_r(L+2|r|_1)=19L+60$. The largest total multiplicity $\sum_b|m|_b(\ell)$ of a link is attained at a link $\langle x,x+\hat\mu\rangle$ at a coarse site $x$. It is $1$, from the line $r=0$ of the bond $(x,x+L\hat\mu)$, plus $5$ from the initial leg of each of the three bonds based at $x$ in the other directions, plus $5$ from the final leg of each of the three bonds ending at $x$. That is $1+30=31$.
+

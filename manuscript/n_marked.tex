@@ -1,0 +1,369 @@
+\section{Centre covariance of the exact marked 19-path activities}\label{mk:sec}
+This section integrates out the selected links of the $19$-path construction exactly, keeps the good/bad marking, and builds from the result a connected activity family that represents $\log Z(J)$. For this family, \textup{\hlink{w:hyp:P2}{(P2)}} is proved in the exact form of Hypothesis~\ref{w:hyp:P2}, on $R(X)$ itself, at every $\beta$, $a$ and volume. The section then compares the family with the activity families used elsewhere in the paper, and lists what \textup{\hlink{w:hyp:P1}{(P1$'$)}} still requires of it. Labels: \emph{proved}, \emph{conditional}, \emph{open}, \emph{disproved}, and \emph{cited} for earlier statements of the paper that are used without being re-checked.
+
+\subsection{Setting}\label{mk:setting}
+\paragraph{Standing assumptions (S).} $G=SU(N)$, $N\ge2$, $z=e^{2\pi i/N}$. The fine lattice is a periodic torus $\Lambda$ of spacing $a$. The block factor is $L\ge6$, so $\ell=La$, and every side of $\Lambda$ is a multiple of $\ell$ with at least $3$ blocks. The block of $v\in\Lambda_\ell$ is the closed cube $R(v)=Lv+[0,L]^4$ in fine units, with corners on the coarse lattice $L\Z^4$. This is the convention of \S\ref{fa:sec}, where the transverse steps of the paths sit at coordinates congruent to $-1,0,1$ modulo $L$. For a set $Y$ of blocks, $R(Y)=\bigcup_{v\in Y}R(v)$, and $\mathcal L(Y)$, $\mathcal P(Y)$ are the links and the plaquettes contained in $R(Y)$. A link or a plaquette is contained in $R(Y)$ exactly when it is contained in one closed block of $Y$ (Remark~\ref{fa:rem:convention}). The action is $S=\beta\sum_p\sigma(U_p)$ with $\sigma(U)=1-\frac1N\mathrm{Re}\,\Tr U$. The selected link $e_{b,r}$ of the pair $(b,r)$, $r\in S_\mu$, sits at height $k_{b,r}=k_0+(|r|_1\bmod2)$ with $2\le k_0\le L-4$ (stencil conventions of \S\ref{fa:sec}). $W$ denotes the configuration of the non-selected links, and $B$ the set of coarse bonds. The sources are at most two Wilson loops $F_i=W_{R_i}(C_i)\in\mathcal A$ of $N$-alities $k_i$, contractible or winding, with $|F_i|\le1$, and
+\[
+\mathcal D=\{J\in\C^2:\ |J_1|+|J_2|<\log2\}.
+\]
+The source domain $D_r$ of \textup{\hlink{w:hyp:P1}{(P1$'$)}} lies in $\mathcal D$ whenever $r<\frac12\log2$, because for the normalized Wilson loops used here $\|W_R(C)\|_\infty=1$, so the budget gives each $|J_i|\le r$.
+
+\subsection{Exact integration of the selected links}\label{mk:exact}
+For $b=(x,x+L\hat\mu)$ let $g_{b,r}=P_{b,r}U_{e_{b,r}}Q_{b,r}$ be the path holonomies, with $P_{b,r},Q_{b,r}$ the products of the non-selected links of $\gamma_{b,r}$ before and after $e_{b,r}$, and let $K_{b,r}(W)$ be the staple sum of $e_{b,r}$, oriented so that $\sum_{p\ni e_{b,r}}\mathrm{Re}\,\Tr U_p=\mathrm{Re}\,\Tr(K_{b,r}U_{e_{b,r}})$. Put
+\[
+\widehat K_{b,r}=Q_{b,r}^{-1}K_{b,r}P_{b,r}^{-1},\qquad
+\mathcal D^{\mathrm{good}}=\Big\{s\in SU(N)^{S_\mu}:\ \Big|\tfrac1{19}\textstyle\sum_rs_r-s_0\Big|\le\delta_N\Big\},\qquad
+\mathcal D^{\mathrm{bad}}=SU(N)^{S_\mu}\setminus\mathcal D^{\mathrm{good}},
+\]
+with $\delta_N=1/(4N)$ as in the definition of the good set of \S\ref{fa:sec}. Let $\mathcal P_0$ be the set of plaquettes that contain no selected link, $\mathrm{Sel}_b$ the $114$ plaquettes that contain a selected link of $b$, and
+\[
+\zeta_b^{\sigma}(U)=\prod_{r\in S_\mu}\exp\Big\{\tfrac\beta N\mathrm{Re}\,\Tr K_{b,r}U_{e_{b,r}}\Big\}\,\mathbf 1_{\mathcal D^\sigma}\big((g_{b,r})_r\big),\qquad
+z_b^\sigma(W)=\int\prod_r dU_{e_{b,r}}\,\zeta_b^\sigma(U),
+\]
+for $\sigma\in\{\mathrm{good},\mathrm{bad}\}$.
+
+\begin{lemma}[Exact selected-link integration with marking]\label{mk:lem:sel}
+\textup{(proved)} Assume \textup{(S)}.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Hypotheses.} No plaquette contains two selected links. Every selected link lies on exactly one path $\gamma_{b,r}$ and in no staple of another selected link. Hence
+\[
+e^{-S(U)}=e^{-114\beta|B|}\,e^{-S_0(W)}\prod_{b\in B}\big(\zeta_b^{\mathrm{good}}+\zeta_b^{\mathrm{bad}}\big)(U),\qquad S_0=\beta\sum_{p\in\mathcal P_0}\sigma(U_p).
+\]
+\item \emph{Marked factors in path coordinates.} With $s_r=g_{b,r}$,
+\[
+z_b^\sigma(W)=\int_{\mathcal D^\sigma}\prod_{r\in S_\mu}\exp\Big\{\tfrac\beta N\mathrm{Re}\,\Tr\widehat K_{b,r}(W)s_r\Big\}\prod_rds_r.
+\]
+Both $z_b^{\mathrm{good}}$ and $z_b^{\mathrm{bad}}$ are strictly positive.
+\item \emph{Sum identity.} $z_b^{\mathrm{good}}(W)+z_b^{\mathrm{bad}}(W)=\prod_{r\in S_\mu}\mathcal Z\big(K_{b,r}(W)\big)$, with $\mathcal Z(K)=\int e^{\frac\beta N\mathrm{Re}\,\Tr(KU)}dU$. The right side depends only on the staples. Each summand depends on the path conjugators $P_{b,r},Q_{b,r}$ as well.
+\item \emph{Marked-sector representation.} Let $B_J$ be the set of bonds with a selected link on $\bigcup_i\operatorname{supp}F_i$, let $\nu_b^\sigma(dU\mid W)=z_b^\sigma(W)^{-1}\zeta_b^\sigma(U)\prod_rdU_{e_{b,r}}$, and put
+\[
+I_J(W,\sigma)=\int\prod_{b\in B_J}\nu_b^{\sigma_b}(dU_{\mathrm{sel},b}\mid W)\,e^{\sum_iJ_iF_i(W,U_{\mathrm{sel}})}.
+\]
+Then
+\[
+Z(J)=e^{-114\beta|B|}\sum_{\sigma\in\{\mathrm{good},\mathrm{bad}\}^B}\int dW\,e^{-S_0(W)}\prod_{b\in B}z_b^{\sigma_b}(W)\,I_J(W,\sigma).
+\]
+If no source passes through a selected link, then $I_J=e^{\sum_iJ_iF_i(W)}$. In general $I_J$ depends on the links of $\bigcup_i\operatorname{supp}F_i$ and on the supports of the bonds in $B_J$, and on nothing else.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The first two statements are Lemma~\ref{fa:lem:selected} and the privacy of the selected links in \S\ref{fa:sec}. A staple of $e$ consists of the other three links of a plaquette containing $e$, so a selected link in a staple of another selected link would give a plaquette with two selected links. Split the plaquettes into $\mathcal P_0$ and $\bigcup_b\mathrm{Sel}_b$. By the first statement this is a partition, and $e^{-\beta\sigma(U_p)}=e^{-\beta}e^{\frac\beta N\mathrm{Re}\,\Tr U_p}$. Every plaquette of $\mathrm{Sel}_b$ contains exactly one selected link and $|\mathrm{Sel}_b|=19\cdot6$. Since $\mathcal D^{\mathrm{good}}\sqcup\mathcal D^{\mathrm{bad}}$ is all of $SU(N)^{S_\mu}$, the indicators add to $1$.
+(ii) $\mathrm{Re}\,\Tr(K_{b,r}U_e)=\mathrm{Re}\,\Tr(K_{b,r}P^{-1}s_rQ^{-1})=\mathrm{Re}\,\Tr(\widehat K_{b,r}s_r)$ by cyclicity, and $U_e\mapsto PU_eQ$ preserves Haar measure. The integrand is positive and continuous. $\mathcal D^{\mathrm{good}}$ contains a neighbourhood of the coincident configurations $s_r=s_0$, and $\mathcal D^{\mathrm{bad}}$ contains the nonempty open set $\{s_r=s_0h\ (r\ne0),\ \frac{18}{19}|h-1|>\delta_N\}$. Hence both integrals are positive.
+(iii) Without the indicator the integrand of (ii) is a product over $r$, and each factor integrates to $\mathcal Z(K)$ by invariance of Haar measure under $U\mapsto Q^{-1}UP^{-1}$. The domain $\mathcal D^\sigma$ does not depend on $W$ in path coordinates, so $W$ enters $z_b^\sigma$ through $\widehat K_{b,r}$, which contains $P_{b,r}$ and $Q_{b,r}$.
+(iv) Fubini over the selected links, by (i). For bonds outside $B_J$ the selected-link integral of $\zeta_b^{\sigma_b}$ is $z_b^{\sigma_b}(W)$. For bonds in $B_J$ multiply and divide by $z_b^{\sigma_b}(W)>0$.
+\end{proof}
+
+\begin{remark}[Two corrections to the schematic form]\label{mk:rem:corr}
+\textup{(disproved as written; corrected forms proved)}
+(i) The weight $\exp\{\frac\beta N\mathrm{Re}\,\Tr(K_{b,r}(W)s_{b,r})\}$, with the staple sum $K$ in place of $\widehat K$, is not the conditional density of $s_{b,r}$. The two differ unless $P_{b,r}=Q_{b,r}=1$. The correct factor is Lemma~\ref{mk:lem:sel}(ii). This matters for locality: the marked factors depend on all $19$ paths, not only on the staples.
+(ii) The form $Z(J)=\sum_\sigma\int dW\,e^{-S_0}\prod_bz_b^{\sigma_b}\,e^{J\cdot F(W)}$ holds only when no source passes through a selected link. A Wilson loop through selected links of several bonds couples their selected-link integrals. The exact form is Lemma~\ref{mk:lem:sel}(iv), where the coupling is confined to $I_J$.
+\end{remark}
+
+\subsection{Support and range of the marked bond factor}\label{mk:support}
+For a bond $b$ along $\mu$ let $T_b$ be its $18$ strips (Lemma~\ref{fa:lem:fillings}), and put
+\[
+\Lambda_b=\bigcup_{r\in S_\mu}\mathrm{links}(\gamma_{b,r})\cup\bigcup_{r\in S_\mu}\mathrm{staple}(e_{b,r}),\qquad
+\mathcal P^\sharp_b=\{\text{plaquettes of the strips of }T_b\}\cup\mathrm{Sel}_b.
+\]
+$\Lambda_b$ contains the $19$ selected links. $\mathcal P^\sharp_b$ is the covariance set of Proposition~\ref{w:prop:localcov}. Let $E(b)$ be the $8$ blocks that contain the edge $x+[0,L]\hat\mu$, that is, $v_\mu=x_\mu/L$ and $v_\nu\in\{x_\nu/L-1,x_\nu/L\}$ for $\nu\ne\mu$.
+
+\begin{lemma}[Support and range]\label{mk:lem:support}
+\textup{(proved)} Assume \textup{(S)}.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item The paths carry $19L+36$ links, the $19$ selected links among them. The staples carry $255$ links, $19$ of which are path links. So $|\Lambda_b|=19L+272$, of which $19L+253$ are non-selected. Every link of $\Lambda_b$ lies at transverse $\ell^\infty$-distance at most $2$ from the line of $b$ and at longitudinal coordinate in $[0,L]$.
+\item $|\mathcal P^\sharp_b|=18L+78$: the strips have $18L$ plaquettes, and $36$ of the $114$ plaquettes of $\mathrm{Sel}_b$ are strip plaquettes. Every link of every plaquette of $\mathcal P^\sharp_b$ lies in $\Lambda_b$ or is an interior rung of a strip.
+\item Every link of $\Lambda_b$ and every plaquette of $\mathcal P^\sharp_b$ is contained in one closed block of $E(b)$.
+\item The supports $\Lambda_b,\Lambda_{b'}$ of distinct bonds meet only if $b$ and $b'$ share an endpoint. Each $\Lambda_b$ meets at most $14$ others. A link lies in at most $8$ of the sets $\Lambda_b$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Longitudinally, $19$ lines of $L$ links. Transversally, the first steps from $x$ to $x\pm\hat\nu$ are $6$ links and the second steps to the $12$ edge points are $12$ links, at each end. A staple of $e_{b,r}$ consists of two rungs, at heights $k_{b,r}$ and $k_{b,r}+1$, and one parallel link at height $k_{b,r}$ on the line $r\pm\hat\nu$. These heights lie in $[2,L-2]$, so the configuration of staples is the same for every $L\ge6$. The count $255$ is a finite enumeration. A staple link is a path link only if it is a parallel link on a stencil line $r'$. All stencil neighbours $r$ of $r'$ have the same parity of $|r|_1$, so they produce the same link, at the height $k_{b,r}\ne k_{b,r'}$. Each of the $19$ lines has a stencil neighbour, which gives exactly $19$ common links. Transverse offsets of staples are at most $|r|_\infty+1\le2$.
+(ii) Each of the $18$ strips contains the two plaquettes through the selected links of its two lines, which lie at different heights. This gives $36$ plaquettes. The rest of the statement follows from the description of strips and staples.
+(iii) $E(b)$ covers $x+[0,L]\hat\mu\times[-L,L]^3$ in transverse coordinates, and each element of $\Lambda_b\cup\mathcal P^\sharp_b$ has its transverse coordinates in one orthant cube $\prod_\nu[\min(0,c_\nu),\max(0,c_\nu)]$ with $|c_\nu|\le2<L$. The longitudinal extent is $[0,L]$.
+(iv) By (i), $\Lambda_b$ lies in the box $B_b=x+[0,L]\hat\mu\times[-2,2]^3_\perp$. Let $c$ be a bond along $\hat\nu$ from a coarse site $y$, with $B_c\cap B_b$ containing a link. If $\nu=\mu$ and $c\ne b$, then either the bonds are transversally displaced, and then $B_b$ and $B_c$ are at distance at least $L-4\ge2$, or they are collinear and share an endpoint. If $\nu\ne\mu$, then $y_\mu\in[x_\mu-2,x_\mu+L+2]$ and $x_\nu\in[y_\nu-2,y_\nu+L+2]$, with all coordinates in $L\Z$. So $y_\mu\in\{x_\mu,x_\mu+L\}$ and $y_\nu\in\{x_\nu,x_\nu-L\}$, and the two remaining coordinates of $x$ and $y$ are equal. In each of the four cases $c$ has $x$ or $x+L\hat\mu$ as an endpoint. Each endpoint is shared with $7$ other bonds, which gives at most $14$. The bonds whose supports contain a given link pairwise share an endpoint. The coarse lattice is bipartite and has no triangles, so they all pass through one coarse site, which gives at most $8$.
+\end{proof}
+\begin{remark}[Status of the enumeration]\label{mk:rem:enum}
+The counts of Lemma~\ref{mk:lem:support} are proved by the argument above. The author's draft of this section also reports an independent enumeration on the torus with $3$ blocks per side for $L=6,7,8$ and for one bond for $L=10$, which gives the sharper value $7$ for the number of supports through a link and confirms that no plaquette contains two selected links. That computation is \emph{computed, reported, not re-run here}, and no proof in this section uses it.
+\end{remark}
+
+\subsection{The exact marked activity family}\label{mk:family}
+\begin{definition}[Factors, admissibility, marked activities]\label{mk:def:factors}
+The factors are:
+\begin{itemize}[itemsep=0pt]
+\item plaquette factors $\varphi_p=e^{-\beta\sigma(U_p)}$, $p\in\mathcal P_0$, with $\Lambda(\varphi_p)$ the links of $p$ and $\mathcal P^\sharp(\varphi_p)=\{p\}$;
+\item marked bond factors $\zeta_b(t_b)=\zeta_b^{\mathrm{good}}+t_b\zeta_b^{\mathrm{bad}}$, $b\in B$, with a bad-bond fugacity $t_b\in\C$, $\Lambda(\zeta_b)=\Lambda_b$ and $\mathcal P^\sharp(\zeta_b)=\mathcal P^\sharp_b$;
+\item source factors $\psi_i=e^{J_iF_i}$, with $\Lambda(\psi_i)=\operatorname{supp}F_i$ and $\mathcal P^\sharp(\psi_i)=\emptyset$.
+\end{itemize}
+A factor $f$ is \emph{admissible in} a set $Y$ of blocks if $\Lambda(f)\subseteq\mathcal L(Y)$ and $\mathcal P^\sharp(f)\subseteq\mathcal P(Y)$. Put $Z_\emptyset=1$ and
+\[
+Z_Y(J,t)=\int\prod_{l\in\mathcal L(Y)}dU_l\prod_{f\ \mathrm{admissible\ in}\ Y}f(U),\qquad
+\Phi_\natural(X;J,t)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log Z_Y(J,t),
+\]
+and $\Phi^0_\natural(X;J)=\Phi_\natural(X;J,1)-\Phi_\natural(X;0,1)$. At $t=1$ the logarithm is $\log Z_Y(0,1)+\mathrm{Log}\big(Z_Y(J,1)/Z_Y(0,1)\big)$, with $\mathrm{Log}$ the principal branch. For $t$ near $1$ it is the analytic continuation of this function on a convex neighbourhood $\mathcal D\times\mathcal U_\Lambda$ on which no $Z_Y$ vanishes. Integrating the selected links of the admissible bonds inside $Z_Y$ replaces $\zeta_b(t_b)$ by $z_b^{\mathrm{good}}(W)+t_bz_b^{\mathrm{bad}}(W)$, and by the source-dressed form of Lemma~\ref{mk:lem:sel}(iv) for bonds whose selected links meet an admissible source. So $\Phi_\natural$ is built from the effective interaction in $W$ with the marking kept, and the bad-bond fugacities $t$ resolve it by marking.
+\end{definition}
+
+\begin{lemma}[Non-vanishing domain]\label{mk:lem:nonvan}
+\textup{(proved)} For every $Y$, $a$, $\beta$ and $\Lambda$, and every $J\in\mathcal D$, $|Z_Y(J,1)/Z_Y(0,1)-1|\le e^{|J_1|+|J_2|}-1<1$. The same holds for the free-boundary partition functions of Theorem~\ref{w:thm:freeMob}.
+\end{lemma}
+\begin{proof}
+At $t=1$ and $J=0$ the integrand is nonnegative and not a.e.\ zero, so it defines a probability measure $\E_Y$. Then $Z_Y(J,1)/Z_Y(0,1)-1=\E_Y\big[e^{\sum J_iF_i}-1\big]$, where the sum runs over the admissible sources, and $|e^w-1|\le e^{|w|}-1$ with $|F_i|\le1$.
+\end{proof}
+
+\begin{theorem}[Centre covariance of the exact marked activities]\label{mk:thm:cov}
+\textup{(proved)} Assume \textup{(S)}. Then, for every $\beta>0$, $a$ and $\Lambda$, and every $J\in\mathcal D$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Exactness.} $\log Z(J)=\log Z(0)+\sum_{X\ne\emptyset}\Phi^0_\natural(X;J)$, and $\log Z_{\Lambda_\ell}(J,1)=114\beta|B|+\log Z(J)$.
+\item \emph{Analyticity.} $\Phi^0_\natural(X;\cdot)$ is analytic on $\mathcal D$, which contains the domain $D_r$ of \textup{\hlink{w:hyp:P1}{(P1$'$)}} for $r<\frac12\log2$. $\Phi_\natural(X;J,t)$ is analytic on $\mathcal D\times\mathcal U_\Lambda$.
+\item \emph{Connectedness.} $\Phi_\natural(X)=0$ unless $X$ is connected for closed-cube adjacency.
+\item \emph{Locality.} $\Phi_\natural(X;\cdot)$ depends only on the $J_i$ with $\operatorname{supp}F_i\subseteq\mathcal L(X)$, and only on the $t_b$ with $\Lambda_b\subseteq\mathcal L(X)$ and $\mathcal P^\sharp_b\subseteq\mathcal P(X)$. In particular every bond with $E(b)\subseteq X$ qualifies.
+\item \emph{Centre covariance.} Let $m\in C^1(\Lambda;\Z_N)$ satisfy $\delta m=0$ on every plaquette contained in $R(X)$, and let $q_i(m)=k_i\langle m,C_i\rangle$ be the phase exponent of $F_i$ under $U\mapsto z^mU$. Then
+\[
+\Phi_\natural\big(X;(z^{q_i(m)}J_i)_i,t\big)=\Phi_\natural(X;J,t),\qquad
+\Phi^0_\natural\big(X;(z^{q_i(m)}J_i)_i\big)=\Phi^0_\natural(X;J).
+\]
+The phase of a fine loop is kept whatever the marking of the bonds it traverses. Every marked component $\partial_t^\alpha\Phi_\natural(X;J,t)|_{t=1}$ is covariant in the same way.
+\item \emph{Support.} The region on which $m$ must be closed is $R(X)$ itself. It is enough that $\delta m=0$ on the subset $\bigcup\{\mathcal P^\sharp(f):f\text{ admissible in }X\}$ of $\mathcal P(X)$. No enlargement $R^d(X)$ is needed.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Every factor is admissible in $\Lambda_\ell$, so by Lemma~\ref{mk:lem:sel}(i), $Z_{\Lambda_\ell}(J,1)=e^{114\beta|B|}Z(J)$. M\"obius inversion on the Boolean lattice of blocks gives $\sum_{X\ne\emptyset}\Phi_\natural(X)=\log Z_{\Lambda_\ell}$. Subtracting the value at $J=0$ removes the constant. The principal branches agree because $\mathrm{Log}(Z(J)/Z(0))$ is the same function on both sides.
+(ii) Lemma~\ref{mk:lem:nonvan}. Each $Z_Y$ is an entire function of $(J,t)$, and there are finitely many $Y$, so a convex neighbourhood $\mathcal U_\Lambda$ of $t=1$ with no zeros exists by continuity.
+(iii) Let $X=X_1\sqcup X_2$ with no closed cube of $X_1$ meeting one of $X_2$, and let $Y\subseteq X$, $Y_j=Y\cap X_j$. Every link of $\mathcal L(Y)$ and every plaquette of $\mathcal P(Y)$ lies in one closed block of $Y$, hence in exactly one of the disjoint closed sets $R(Y_1)$, $R(Y_2)$. For each factor, the union of its links and of the plaquettes of $\mathcal P^\sharp$ is a connected set of points. For a plaquette factor and a source this is clear. For a bond factor, $\Lambda_b$ is connected through the paths, and every plaquette of $\mathcal P^\sharp_b$ shares a link with them. So a factor admissible in $Y$ is admissible in $Y_1$ or in $Y_2$. The links split as $\mathcal L(Y)=\mathcal L(Y_1)\sqcup\mathcal L(Y_2)$, so Fubini gives $Z_Y=Z_{Y_1}Z_{Y_2}$, and the normalized logarithms add. The M\"obius transform over $X$ of a function of the form $f(Y\cap X_1)+g(Y\cap X_2)$ vanishes when both parts are nonempty.
+(iv) $Z_Y$ with $Y\subseteq X$ involves only factors admissible in $Y$, and admissibility is monotone in $Y$. By Lemma~\ref{mk:lem:support}(iii), a bond is admissible in every $Y\supseteq E(b)$.
+(v) Fix $Y\subseteq X$ and let $f$ be admissible in $Y$. Then $\mathcal P^\sharp(f)\subseteq\mathcal P(Y)\subseteq\mathcal P(X)$, so $\delta m=0$ on $\mathcal P^\sharp(f)$. Write $S_mU=z^mU$ linkwise, on every link including the selected ones.
+\begin{itemize}[itemsep=1pt]
+\item $\varphi_p\circ S_m=\varphi_p$, since $(S_mU)_p=z^{\delta m(p)}U_p$.
+\item $\zeta_b^\sigma\circ S_m=\zeta_b^\sigma$ for both values of $\sigma$. The weight is $\exp\{\frac\beta N\sum_{p\in\mathrm{Sel}_b}\mathrm{Re}\,\Tr U_p\}$, and $\mathrm{Sel}_b\subseteq\mathcal P^\sharp_b$. For the indicator, the strips of $T_b$ lie in $\mathcal P^\sharp_b$, so by Lemma~\ref{fa:lem:fillings} every $g_{b,r}$ acquires the same phase $z^{q_b}$. Hence every $w_r=g_{b,0}^{-1}g_{b,r}$ is unchanged, and goodness is a function of $(w_r)_r$ (Proposition~\ref{fa:prop:marking}). Hence $\zeta_b(t_b)\circ S_m=\zeta_b(t_b)$ for every $t_b$.
+\item $\psi_i(S_mU;J)=e^{J_iz^{q_i(m)}F_i(U)}=\psi_i(U;z^{q_i(m)}J)$, for every $m$, closed or not, and whatever the marking (Proposition~\ref{fa:prop:marking}).
+\item Product Haar measure on $\mathcal L(Y)$ is invariant under $S_m$, with no Jacobian, and the integrand depends only on links of $\mathcal L(Y)$.
+\end{itemize}
+So $Z_Y(J,t)=Z_Y(z^{q(m)}J,t)$ identically. $\mathcal D$ and $\mathcal U_\Lambda$ are invariant under $J\mapsto z^qJ$, and $J\mapsto\log Z_Y(z^qJ,t)$ is an analytic logarithm of the same function on the same convex domain, equal to $\log Z_Y(0,1)$ at $(0,1)$. Hence it equals $\log Z_Y(J,t)$. Summing with the M\"obius signs gives the identity for $\Phi_\natural$. The identity for $\Phi^0_\natural$ follows, because $\Phi_\natural(X;0,1)$ does not depend on $J$. Differentiating in $t$ gives the marked components.
+(vi) The proof of (v) used $\delta m=0$ only on the sets $\mathcal P^\sharp(f)$ of the admissible factors, and these lie in $\mathcal P(X)$.
+\end{proof}
+
+\begin{remark}[Why the identity holds although the sector integrals are not invariant]\label{mk:rem:why}
+The sector integrals $Z_\sigma(J)=\int_{R_\sigma}e^{-S+JW_R(C)}$ over the whole torus acquire the positive weight $e^{-\Delta S_m}$ from the plaquettes where $\delta m\ne0$ (Theorem~\ref{w:thm:exhaustive}). In $Z_Y$, every factor whose invariance needs a plaquette outside $\mathcal P(Y)$ is omitted by the admissibility rule, so no such weight arises. The price is that a block set $Y$ sees only the bonds whose whole covariance set $\mathcal P^\sharp_b$ lies in $\mathcal P(Y)$, a free-boundary truncation, and it is paid in the norm, not in covariance.
+\end{remark}
+
+\subsection{Locality without plaquette factors}\label{mk:locc}
+Definition~\ref{w:def:haarlocal} asks the integrand to be a function of plaquette holonomies and source terms. The marking indicator is not of this form: it is a function of the $18$ lassos $w_r=g_{b,0}^{-1}g_{b,r}$ based at $x$, and their non-abelian Stokes form involves path conjugators (Remark~\ref{fa:rem:star}). The proof of Theorem~\ref{w:thm:LOCtoP2} uses less than its hypothesis states.
+
+\begin{definition}[Closed-invariant locality]\label{mk:def:LOCc}
+A representation $\log Z=E+\sum_X\Phi(X;J)$ is \emph{closed-invariant local} if each $\Phi(X;\cdot)$ is an absolutely convergent sum of finite products of integrals
+\[
+\int\nu(d\alpha)\int\prod_{l\in\Lambda'}dU_l\ G_\alpha\big(U,(J_iF_i(U))_{i\in I}\big),
+\]
+where $\Lambda'$ is a finite set of links, $\nu$ is a complex measure independent of $U$ and $J$, $I\subseteq I(X)$, and each $G_\alpha$ satisfies $G_\alpha(S_mU,\cdot)=G_\alpha(U,\cdot)$ for every $m$ with $\delta m=0$ on $\mathcal P(X)$.
+\end{definition}
+
+\begin{proposition}[Theorem~\ref{w:thm:LOCtoP2} without plaquette factors]\label{mk:prop:LOCc}
+\textup{(proved)} A closed-invariant local representation with sources in $\mathcal A$ satisfies \textup{\hlink{w:hyp:P2}{(P2)}} with $q_i(m)=k_i\langle m,C_i\rangle$. Every Haar-local representation (Definition~\ref{w:def:haarlocal}) is closed-invariant local. The bond factors $\zeta_b^\sigma$ are closed-invariant on every $X$ in which they are admissible.
+\end{proposition}
+\begin{proof}
+Change variables by $S_m$ in each integral. Haar measure is invariant, $G_\alpha$ is invariant, and $J_iF_i(S_mU)=(z^{q_i}J_i)F_i(U)$. Products and convergent sums preserve the identity. A function of the $U_p$ with $p\in\mathcal P(X)$ is invariant when $\delta m=0$ on $\mathcal P(X)$. The last statement is the second item in the proof of Theorem~\ref{mk:thm:cov}(v).
+\end{proof}
+
+\begin{remark}[Link-support covariance alone does not suffice, and is not needed in that form]\label{mk:rem:linksupport}
+(i) A factor that is a function of the links of a region but is not invariant under every $m$ closed on the plaquettes of the region breaks the identity. For the bond factor, the indicator needs the strips of $T_b$, not only $\mathrm{Sel}_b$: see Remark~\ref{mk:rem:failed}(iii).
+(ii) The invariance is not gauge invariance in disguise. Over $\mathbb F_3$, the cochains on the links of $\mathcal P^\sharp_b$ that are closed on $\mathcal P^\sharp_b$ form a space of dimension $236$ for $L=6$ and $255$ for $L=7$. The exact ones form a space of dimension $208$, respectively $227$. So the subcomplex has $\dim H^1=28$, the same over $\mathbb F_2$, and closed non-exact $m$ act nontrivially on its links. Invariance of the integrand under random closed $m$ was checked to rounding error for $SU(3)$ and $SU(2)$ in the author's draft; this is \emph{computed, reported, not re-run here}. The proof does not use the check.
+\end{remark}
+
+\subsection{The factor graph and the Ursell form}\label{mk:ursell}
+\begin{proposition}[Factor graph, polymers and covariance of every cluster]\label{mk:prop:factor}
+\textup{(proved; convergence open)} Let $\mathcal F$ be the set of factors of Definition~\ref{mk:def:factors}. Join $f\ne f'$ in the overlap graph when $\Lambda(f)\cap\Lambda(f')\ne\emptyset$. Fix the normalizations $c_f=\int f\,d\Haar$ over $\Lambda(f)$. They are $c_0(\beta)$ for plaquettes, $c_b(t_b)=c^{\mathrm{good}}+t_bc^{\mathrm{bad}}$ for bonds, the same for all $b$ by lattice symmetry, and $1$ for sources. Set $\rho_f=f/c_f-1$, with $\rho_{\psi_i}=e^{J_iF_i}-1$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Reference measure and polymers.} With product Haar measure on all links as reference, $Z_Y=\prod_{f\in\mathcal F_Y}c_f\ \sum\prod_jw(\gamma_j)$. Here $\mathcal F_Y$ is the set of factors admissible in $Y$, the sum runs over families of pairwise non-overlapping polymers $\gamma_j\subseteq\mathcal F_Y$ that are connected in the overlap graph, and $w(\gamma)=\int\prod_{f\in\gamma}\rho_f\,d\Haar$. A source is attached to a polymer exactly when its support shares a link with another factor of the polymer, or when it is the polymer.
+\item \emph{Marking.} Writing $\rho_b=\rho_b^{\mathrm{good}}+\rho_b^{\mathrm{bad}}$ with $\rho_b^\sigma=t_b^{[\sigma=\mathrm{bad}]}\zeta_b^\sigma/c_b-\pi_\sigma(t_b)$, $\pi_\sigma=t_b^{[\sigma=\mathrm{bad}]}c^\sigma/c_b$, labels each bond of a polymer by its marking. The selected links of $b$ lie in $\Lambda(f)$ for no factor $f\ne\zeta_b$ other than sources (Lemma~\ref{mk:lem:sel}(i)). So they integrate inside $w(\gamma)$ to $z_b^\sigma(W)$, or to the source-dressed factor when a source of $\gamma$ passes through them. With this, $w(\gamma)$ is an integral over $W$ against product Haar measure.
+\item \emph{Ursell form.} $\log Z_Y=\sum_{f\in\mathcal F_Y}\log c_f+\sum_{\mathbf c}\phi^T(\mathbf c)\prod_{\gamma\in\mathbf c}w(\gamma)$, as a formal series. Here $\mathbf c$ runs over clusters, that is, finite multisets of polymers of $\mathcal F_Y$ whose overlap graph is connected, and $\phi^T$ is the Ursell coefficient. $\phi^T$ depends only on the overlap pattern, so it depends neither on $J$ nor on $m$.
+\item \emph{Regrouping.} For a cluster $\mathbf c$ let $\mathcal Y(\mathbf c)$ be the set of $Y$ in which all its factors are admissible, an up-set, and put $\kappa(\mathbf c,X)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\mathbf 1[Y\in\mathcal Y(\mathbf c)]$. Then $\sum_X\kappa(\mathbf c,X)=1$, and $\kappa(\mathbf c,X)\ne0$ implies $X\in\mathcal Y(\mathbf c)$. On any domain where the series of (c) converges absolutely for every $Y$,
+\[
+\Phi_\natural(X)=\sum_{f:\ \kappa(\{f\},X)\ne0}\kappa(\{f\},X)\log c_f+\sum_{\mathbf c}\kappa(\mathbf c,X)\,\phi^T(\mathbf c)\prod_{\gamma\in\mathbf c}w(\gamma).
+\]
+\item \emph{Covariance passes through every cluster.} If $X\in\mathcal Y(\mathbf c)$ and $\delta m=0$ on $\mathcal P(X)$, then $w(\gamma;J)=w(\gamma;z^{q(m)}J)$ for every $\gamma\in\mathbf c$. Hence every nonzero term of (d) is covariant on its own, and so is every marked term.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Expand $\prod_{f\in\mathcal F_Y}c_f(1+\rho_f)$ and group each subset into its connected components in the overlap graph. Product Haar measure factorizes over link-disjoint sets. A link of $\mathcal L(Y)$ in no admissible factor integrates to $1$. (b) $\zeta_b(t_b)/c_b-1=\sum_\sigma\rho_b^\sigma$, since $\sum_\sigma\pi_\sigma=1$. The integration statement is Fubini, using Lemma~\ref{mk:lem:sel}(i),(iv). (c) is the standard cluster expansion of the logarithm of a hard-core polymer gas. (d) $Y\mapsto\mathbf 1[Y\in\mathcal Y]$ is the zeta transform of $\kappa$. If $X\notin\mathcal Y$, no subset of $X$ lies in the up-set, so $\kappa=0$. Evaluating at the full torus gives $\sum_X\kappa=\mathbf 1[\Lambda_\ell\in\mathcal Y]=1$. Absolute convergence allows interchanging the M\"obius sum with the cluster sum. M\"obius inversion is unique, so the result is $\Phi_\natural$. (e) For $f\in\gamma$ a non-source factor, $\mathcal P^\sharp(f)\subseteq\mathcal P(X)$, so $\rho_f\circ S_m=\rho_f$ by the proof of Theorem~\ref{mk:thm:cov}(v). Source factors transform by the character, and Haar measure is invariant.
+\end{proof}
+
+\begin{lemma}[Support-preserving regroupings preserve \textup{\hlink{w:hyp:P2}{(P2)}}]\label{mk:lem:regroup}
+\textup{(proved)} Let $\log Z(J)=E+\sum_{\mathbf c}a_{\mathbf c}(J)$ converge absolutely. Suppose each term has a plaquette set $\mathcal P_{\mathbf c}$ with $a_{\mathbf c}(z^{q(m)}J)=a_{\mathbf c}(J)$ whenever $\delta m=0$ on $\mathcal P_{\mathbf c}$. Let $\kappa(\mathbf c,X)$ be weights with $\sum_X\kappa(\mathbf c,X)=1$, such that $\kappa(\mathbf c,X)\ne0$ implies that $\mathcal P_{\mathbf c}\subseteq\mathcal P(X)$ and that every source of $\mathbf c$ meets $R(X)$. Then $\Phi(X)=\sum_{\mathbf c}\kappa(\mathbf c,X)a_{\mathbf c}$, if absolutely convergent, represents $\log Z-E$ and satisfies \textup{\hlink{w:hyp:P2}{(P2)}} and the locality clause of \textup{\hlink{w:hyp:P1}{(P1$'$)}}. Its \textup{\hlink{w:hyp:P1}{(P1$'$)}} norm is at most $\sup_v\sum_{X\ni v}\sum_{\mathbf c}|\kappa(\mathbf c,X)||a_{\mathbf c}|e^{b|X|}$.
+\end{lemma}
+\begin{proof}
+Immediate from the hypotheses.
+\end{proof}
+
+\subsection{Comparison with the activity families of the paper}\label{mk:compare}
+\begin{proposition}[Which family satisfies \textup{\hlink{w:hyp:P2}{(P2)}}, and in which sense it is the family of \textup{\hlink{w:hyp:P1}{(P1$'$)}}]\label{mk:prop:compare}
+\textup{(proved)}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \textup{\hlink{w:hyp:P1}{(P1$'$)}} fixes no family. Hypothesis~\ref{w:hyp:P1} asserts that some family exists. \textup{\hlink{w:hyp:P2}{(P2)}} is a property of the representation, not of the measure (Proposition~\ref{w:prop:locnotP2}). The area law and the flux tension of Theorem~\ref{w:thm:A}(c),(d) use one family that satisfies both. So the compatibility question is whether \textup{\hlink{w:hyp:P1}{(P1$'$)}} is proved for a family on which \textup{\hlink{w:hyp:P2}{(P2)}} is known.
+\item \emph{The free-boundary family.} $\Phi_\natural(\cdot;\cdot,1)$ and $\Phi_{\mathrm{fr}}$ of Theorem~\ref{w:thm:freeMob} are M\"obius transforms of different compatible families. If, for every bond $b$, either $b$ is admissible in $Y$ or $\mathcal P(Y)\cap\mathrm{Sel}_b=\emptyset$, then $Z^\natural_Y(\cdot,1)=e^{114\beta n_Y}Z^{\mathrm{fr}}_Y$, with $n_Y$ the number of bonds admissible in $Y$. They differ termwise. For a single block $v$, $\partial_\beta\Phi_\natural(\{v\};0,1)-\partial_\beta\Phi_{\mathrm{fr}}(\{v\};0)=|\mathcal P(v)\cap\bigcup_b\mathrm{Sel}_b|>0$ at $\beta=0$, because no bond is admissible in one block. Both satisfy \textup{\hlink{w:hyp:P2}{(P2)}} on $R(X)$. Their difference $\Phi_{\mathrm{fr}}-\Phi_\natural$ is the M\"obius transform of $\log(Z^{\mathrm{fr}}_Y/Z^\natural_Y)$, which is covariant for the same $m$. In the convergent regime both are support-preserving regroupings, in the sense of Lemma~\ref{mk:lem:regroup}, of the plaquette-level Haar--Mayer expansion. At $t=1$, $\zeta_b=\prod_{p\in\mathrm{Sel}_b}e^{\frac\beta N\mathrm{Re}\,\Tr U_p}$, and the two families differ only in the admissibility up-sets assigned to the clusters.
+\item \emph{The Haar cluster expansion of $\mu_W$.} At $t=1$, after selected-link integration, the marked bond factor is $\prod_r\mathcal Z(K_{b,r})$ (Lemma~\ref{mk:lem:sel}(iii)). So the Ursell form of $\Phi_\natural(\cdot;\cdot,1)$ is the expansion of Proposition~\ref{w:prop:haarexists} for $\mu_W$, with the $19$ selected-link factors of each bond bundled and admitted together with $T_b$. The fugacities $t$ refine it by marking.
+\item \emph{The cumulant family.} The activities defined as connected expectations in the full block measure are not of the form of Definition~\ref{mk:def:LOCc}, and \textup{\hlink{w:hyp:P2}{(P2)}} is not established for them. $\Phi_\natural$ is not a regrouping of them.
+\end{enumerate}
+Consequently Theorem~\ref{mk:thm:cov} proves \textup{\hlink{w:hyp:P2}{(P2)}} for $\Phi^0_\natural$, and Theorem~\ref{w:thm:freeMob}(iv) proves it for $\Phi^0_{\mathrm{fr}}$. Either is the family of \textup{\hlink{w:hyp:P1}{(P1$'$)}} exactly when \textup{\hlink{w:hyp:P1}{(P1$'$)}} is proved for it. No transformation can make \textup{\hlink{w:hyp:P2}{(P2)}} hold for every \textup{\hlink{w:hyp:P1}{(P1$'$)}} family, by Proposition~\ref{w:prop:locnotP2}.
+\end{proposition}
+\begin{proof}
+(a) restates the cited results. (b) In both families a plaquette $p\notin\bigcup_b\mathrm{Sel}_b$ and a source enter $Z_Y$ under the same condition. A plaquette of $\mathrm{Sel}_b$ enters $Z^{\mathrm{fr}}_Y$ when $p\in\mathcal P(Y)$, and enters $Z^\natural_Y$ only together with the whole bond factor, where $\zeta_b(1)=e^{114\beta}\prod_{p\in\mathrm{Sel}_b}e^{-\beta\sigma(U_p)}$. This gives the stated identity. For the single block, $\partial_\beta\log Z_Y(0)$ at $\beta=0$ is minus the number of included plaquettes, each with Haar mean $\E\sigma=1$, since $\partial_\beta\zeta_b$ at $\beta=0$ has Haar mean $0$. No bond is admissible in one block by Lemma~\ref{mk:lem:support}(i), since $\Lambda_b$ reaches transverse offsets of both signs. Covariance of the ratio follows from that of both $Z_Y$. The regrouping statement is Proposition~\ref{mk:prop:factor}(d) applied to both admissibility rules. (c) and (d) follow from the definitions.
+\end{proof}
+
+\begin{corollary}[What this establishes about \textup{\hlink{w:hyp:P2}{(P2)}}]\label{mk:cor:P2}
+Assume \textup{(S)}.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \textup{(proved)} The family $\Phi^0_\natural$ represents $\log Z(J)-\log Z(0)$, is analytic on $\mathcal D$, satisfies the locality clause of \textup{\hlink{w:hyp:P1}{(P1$'$)}}, vanishes on disconnected $X$, and satisfies \textup{\hlink{w:hyp:P2}{(P2)}} for every $X$ and every $m$ with $\delta m=0$ on the plaquettes contained in $R(X)$. This holds at every $\beta$, $a$ and volume, for at most two sources in $\mathcal A$. The amendment ``connected $X$'' of Remark~\ref{fa:rem:convention} is not needed for this family. Under the other reading of ``plaquettes of $R(X)$'', the hypothesis on $m$ is stronger, so the statement still holds.
+\item \textup{(proved implication)} If \textup{\hlink{w:hyp:P1}{(P1$'$)}} holds for $\Phi^0_\natural$ at scale $\ell$ with $r<\frac12\log2$, then \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} hold for the same family. Hence Theorem~\ref{w:thm:A}(c),(d) holds, with string tension at least $b/\ell^2$, and not $b/(81\ell^2)$: the enlargement of Remark~\ref{fa:rem:coverconseq} is not needed. The same holds with $\Phi^0_{\mathrm{fr}}$ in place of $\Phi^0_\natural$, by Theorem~\ref{w:thm:freeMob}(iv) and Lemma~\ref{mk:lem:nonvan}.
+\item \textup{(open)} \textup{\hlink{w:hyp:P1}{(P1$'$)}} for $\Phi^0_\natural$, or for $\Phi^0_{\mathrm{fr}}$, along the trajectory.
+\item \textup{(not claimed, and false in general)} \textup{\hlink{w:hyp:P2}{(P2)}} for an arbitrary family satisfying \textup{\hlink{w:hyp:P1}{(P1$'$)}} (Proposition~\ref{w:prop:locnotP2}).
+\end{enumerate}
+So \textup{\hlink{w:hyp:P2}{(P2)}} is no longer an independent hypothesis of the area law and the flux tension. The conjunction \textup{\hlink{w:hyp:P1}{(P1$'$)}}$\wedge$\textup{\hlink{w:hyp:P2}{(P2)}} follows from one estimate, the bound of \textup{\hlink{w:hyp:P1}{(P1$'$)}} for $\Phi^0_\natural$, or its free-boundary analogue (Remark~\ref{w:rem:freeMob}). Lemma~\ref{mk:lem:nonvan} removes from the free-boundary form the clause on non-vanishing of $Z_Y$ on $D_r$ for $r<\frac12\log2$.
+\end{corollary}
+
+\begin{remark}[Remaining obligations for \textup{\hlink{w:hyp:P1}{(P1$'$)}} for $\Phi^0_\natural$]\label{mk:rem:obl}
+\textup{(open)}
+\begin{description}[itemsep=1pt,leftmargin=1.2em,font=\normalfont\itshape]
+\item[(O1) Norm.] $\sup_v\sum_{X\ni v}\sup_{D_r}|\Phi^0_\natural(X;J)|e^{b|X|}\le a_0$, uniformly in $a\le a_*$, in $\Lambda$ and in families of at most two sources. The source-exempt form of Remark~\ref{w:rem:mobiusP1} may replace it.
+\item[(O2) Charged content.] By the argument of Proposition~\ref{w:prop:TD1}, which uses only M\"obius inversion and the covariance of each $Z_Y$, (O1) contains a free-boundary plate area law on connected minimal spanning $X$, $|\langle W\rangle^\natural_X|\le a_1e^{-\kappa|X|}$. This is confinement at scale $\ell$. The counting argument needs a per-block plate rate above about $5.15$, that is, $\ell$ above a string length (Remark~\ref{w:rem:TD1}).
+\item[(O3) Neutral content.] Anchored two-source clustering with a placement of $G_{12}$ on block sets (register entry [R3]).
+\item[(O4) Long loops.] The covering-source defect of Remark~\ref{w:rem:mobiusP1} appears for $\Phi_\natural$ too, since a source is admitted only when its support lies in $\mathcal L(Y)$. Use the source-exempt form.
+\item[(O5) No per-factor smallness.] $\ell$ is physical, so $L=\ell/a\to\infty$, and $\beta\to\infty$. The support constants of Lemma~\ref{mk:lem:support} are uniform in $L$, but $\operatorname{osc}\log z_b^\sigma$ can be as large as $228\beta$ (the bare oscillation bound of the fibre audit), and $\|\rho_p\|_{L^1}\to2$ (Proposition~\ref{w:prop:haarexists}). Proposition~\ref{mk:prop:factor} gives covariance of every cluster, but its convergence cannot come from small factors.
+\item[(O6) Marking-resolved control.] Only if bad bonds are to be treated as polymers: bounds on the $t$-derivatives at $t=1$, uniform in the volume. Theorem~\ref{mk:thm:cov} gives a volume-uniform domain only at $t=1$.
+\item[(O7) Transport.] If \textup{\hlink{w:hyp:P1}{(P1$'$)}} is proved for another representation, such as a gauge-fixed or a multiscale localized one, then either \textup{\hlink{w:hyp:P2}{(P2)}} is proved for it, or it is regrouped into $\Phi_\natural$ by weights $\kappa$ as in Lemma~\ref{mk:lem:regroup}, with the weighted $|\kappa|$-norm controlled.
+\end{description}
+\end{remark}
+
+\begin{remark}[Failed steps and their smallest repairs]\label{mk:rem:failed}
+(i) $K$ in place of $\widehat K$ in the selected-link weight: wrong unless the path conjugators are trivial. Repair: Lemma~\ref{mk:lem:sel}(ii).
+(ii) A source factor $e^{J\cdot F(W)}$ outside the selected-link integral: wrong when a loop passes through a selected link. Repair: the source-dressed factor $I_J$ of Lemma~\ref{mk:lem:sel}(iv).
+(iii) Admitting a bond factor on $\mathrm{Sel}_b$ alone. Suppose $\zeta_b^{\mathrm{good}}$ were admitted in $Z_Y$ as soon as $\mathrm{Sel}_b\subseteq\mathcal P(Y)$. Take $m=1$ on the one non-selected link at height $L-2$ of the line $r=\hat\nu$, and $0$ elsewhere. Then $\delta m\ne0$ on $5$ strip plaquettes of $T_b$ and on no plaquette of $\mathrm{Sel}_b$. At a configuration with all $g_{b,r}$ close to $1$, the weight is unchanged, but $|\hat A_b-g_{b,0}|$ moves from $10^{-3}$ to $3/19\approx0.158>\delta_3$ for $SU(3)$, and from $5\times10^{-4}$ to $0.149>\delta_2$ for $SU(2)$. So the marking flips, and a choice of $Y$ with $\mathcal P(Y)$ containing $\mathrm{Sel}_b$ but not this strip gives a non-covariant $Z_Y$. Repair: admit $\zeta_b^\sigma$ only when all of $\mathcal P^\sharp_b$ lies in $\mathcal P(Y)$. At $t=1$ the indicator sums to $1$ and $\mathrm{Sel}_b$ alone suffices. The strips are needed only for the marking-resolved components.
+(iv) Definition~\ref{w:def:haarlocal} in its plaquette form is not shown to hold for the marked family. A plaquette-holonomy representation of the bad indicator remains open (Remark~\ref{fa:rem:star}). Repair: Definition~\ref{mk:def:LOCc} and Proposition~\ref{mk:prop:LOCc}, which do not need it.
+\end{remark}
+
+\subsection{Closing \textup{(P2)}: one hypothesis instead of two}\label{mk:closing}
+\begin{definition}[Covariant representations]\label{mk:def:covrep}
+A representation $\log Z(J)=E_\Lambda+\sum_X\Phi(X;J)$ is \emph{covariant} if it is of one of the following two kinds.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Covariant M\"obius.} $\Phi(X;J)=\Psi(X;J)-\Psi(X;0)$ and $\Psi(X)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log Z_Y$, where each $Z_Y$ is a Haar integral over $\mathcal L(Y)$ of a product of factors. Each factor either is nonnegative and invariant under every $m$ with $\delta m=0$ on $\mathcal P(Y)$, or is a source factor $e^{J_iF_i}$, $F_i\in\mathcal A$. At most two sources occur, and $Z_Y(0)>0$. The logarithms are normalized as in Definition~\ref{mk:def:factors}.
+\item \emph{Closed-invariant local} in the sense of Definition~\ref{mk:def:LOCc}.
+\end{enumerate}
+$\Phi^0_\natural$ and $\Phi^0_{\mathrm{fr}}$ are covariant of kind (a), and the Haar cluster expansions of Proposition~\ref{w:prop:haarexists} are covariant of kind (b).
+\end{definition}
+
+\begin{hypothesis}[\textup{(P1$'_{\mathrm{cov}}$)} Convergent covariant polymer estimate at scale $\ell$]\label{mk:hyp:P1cov}
+\textup{\hlink{w:hyp:P1}{(P1$'$)}} holds, with some $r<\frac12\log2$, for a covariant representation.
+\end{hypothesis}
+
+\begin{theorem}[\textup{\hlink{w:hyp:P2}{(P2)}} is closed for covariant representations]\label{mk:thm:closed}
+\textup{(proved)}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item Every covariant representation satisfies \textup{\hlink{w:hyp:P2}{(P2)}} for every $X$, at every $\beta$, $a$ and volume, with $q_i(m)=k_i\langle m,C_i\rangle$.
+\item \textup{(P1$'_{\mathrm{cov}}$)} implies \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} for one and the same family of activities. Hence every result of the paper stated under ``\textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}}'' holds under \textup{(P1$'_{\mathrm{cov}}$)} alone, in particular Theorem~\ref{w:thm:A}(c),(d).
+\item Under \textup{(P1$'_{\mathrm{cov}}$)}, the area law holds with string tension at least $b/\ell^2$, uniformly in $a\le a_*$ and in the torus, for every representation of nonzero $N$-ality.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Kind (a): the argument of Theorem~\ref{mk:thm:cov}(v). Each $Z_Y$, $Y\subseteq X$, has $Z_Y(J)=Z_Y(z^{q(m)}J)$ whenever $\delta m=0$ on $\mathcal P(X)\supseteq\mathcal P(Y)$, because Haar measure is invariant, the non-source factors are invariant, and the sources transform by the character. Logarithms normalized at $J=0$ on the rotation-invariant domain $\mathcal D$ (Lemma~\ref{mk:lem:nonvan}, whose proof uses only $|F_i|\le1$ and positivity at $J=0$) inherit the identity, and so does the M\"obius sum. Disconnected $X$ need no separate argument, since the identity is proved for every $X$. Kind (b): Proposition~\ref{mk:prop:LOCc}.
+(ii) The family of (P1$'_{\mathrm{cov}}$) satisfies \hlink{w:hyp:P1}{(P1$'$)} by assumption and \hlink{w:hyp:P2}{(P2)} by (i). The listed results use \hlink{w:hyp:P2}{(P2)} only through the central-cancellation lemma applied to the activities of \hlink{w:hyp:P1}{(P1$'$)} (proof of Theorem~\ref{w:thm:A}).
+(iii) Theorem~\ref{w:thm:A}(c) with (ii).
+\end{proof}
+
+\begin{remark}[What closing \textup{\hlink{w:hyp:P2}{(P2)}} does and does not change]\label{mk:rem:closing}
+(i) \emph{The hypothesis set.} The open inputs of the paper at one physical scale are now \textup{\hlink{w:hyp:P1}{(P1$'$)}} for clustering and the gap, and \textup{(P1$'_{\mathrm{cov}}$)} for the area law and the flux tension. \textup{\hlink{w:hyp:P2}{(P2)}} is a theorem about covariant representations. It is not an assumption.
+(ii) \emph{Strength.} \textup{(P1$'_{\mathrm{cov}}$)} implies \textup{\hlink{w:hyp:P1}{(P1$'$)}}$\wedge$\textup{\hlink{w:hyp:P2}{(P2)}} for one family. The converse, that a family satisfying both is covariant in the sense of Definition~\ref{mk:def:covrep} or can be regrouped into one, is not claimed. So \textup{(P1$'_{\mathrm{cov}}$)} is a sufficient replacement, possibly a stronger one. It holds at strong coupling: the bounded-support expansion of the strong-coupling theorem is a Haar cluster expansion, of kind (b).
+(iii) \emph{Where the difficulty went.} By Remark~\ref{mk:rem:obl}(O2), the norm bound of \textup{(P1$'_{\mathrm{cov}}$)} contains a free-boundary plate area law at scale $\ell$. Closing \textup{\hlink{w:hyp:P2}{(P2)}} removes an independent symmetry input, but it does not prove confinement. The single open estimate is a convergence statement for a family whose covariance is already known.
+(iv) \emph{No stronger closure exists.} \textup{\hlink{w:hyp:P2}{(P2)}} for every family satisfying \textup{\hlink{w:hyp:P1}{(P1$'$)}} is false (Proposition~\ref{w:prop:locnotP2}). So restricting the family, as here, is the only form in which \textup{\hlink{w:hyp:P2}{(P2)}} can be closed.
+(v) \emph{What is new relative to the free-boundary family.} \textup{\hlink{w:hyp:P2}{(P2)}} for $\Phi^0_{\mathrm{fr}}$ was already proved (Theorem~\ref{w:thm:freeMob}(iv)). The additions of this section are the exact marked-bond factor with its source-dressed form (Lemma~\ref{mk:lem:sel}), the covariance of the marked components in the bad-bond fugacities (Theorem~\ref{mk:thm:cov}(v)), the support statement with no enlargement (Theorem~\ref{mk:thm:cov}(vi)), and the consolidation of two hypotheses into one (Theorem~\ref{mk:thm:closed}).
+\end{remark}
+
+\begin{remark}[Centre-multiplication insertions are thin-vortex estimates]\label{mk:rem:thininsert}
+Let $c\in C^1(\Lambda;\mathbb Z_N)$ have finite support, and let $\Phi_c$ multiply $U_e$ by $\zeta^{c(e)}$, $\zeta=e^{2\pi i/N}$. Then $\Phi_c$ preserves product Haar measure, and $U_p\mapsto\zeta^{(\delta c)(p)}U_p$. Let $P_*=\{p:(\delta c)(p)\ne0\}$, $n_*=|P_*|$, and $G_\delta=\{U:\|U_p-\mathbf 1\|_{\rm op}\le\delta\ \forall p\in P_*\}$. For $p\in P_*$ and $U_p\in G_\delta$, $\frac1N\big(\operatorname{Re}\operatorname{Tr}U_p-\operatorname{Re}\operatorname{Tr}\zeta^{k}U_p\big)\ge1-\cos\frac{2\pi}N-2\delta$; plaquettes outside $P_*$ are unchanged. Hence, for the Wilson weight,
+\[
+\mu\big(\Phi_c(G_\delta)\big)\le e^{-\beta n_*(1-\cos\frac{2\pi}N-2\delta)}\,\mu(G_\delta)\qquad(\delta<\tfrac12(1-\cos\tfrac{2\pi}N)).
+\]
+\textbf{PROVED} (change of variables with Jacobian $1$). Three observations fix its scope.
+(i) \emph{The mass hypothesis holds on the torus.} By Proposition~\ref{w:prop:CB} and a union bound, $\mu(G_\delta^c)\le n_*\varepsilon_\beta(\delta)$, uniformly in the volume. So a lower bound $\mu(G_\delta)\ge m_*$ is not an open input there. It is open for conditional measures with arbitrary exterior data, and for a conditional fibre it also needs $\Phi_c$ to preserve the coarse data, i.e.\ every defining path holonomy acquires the trivial phase.
+(ii) \emph{The suppressed objects are thin vortices.} $\Phi_c(G_\delta)$ consists of configurations with every plaquette of $P_*$ near a nontrivial centre element. This is the ``sparse thin defects'' item of Remark~\ref{w:rem:ensembles}, whose cost per pierced plaquette is already recorded there. Confining disorder, if present, is carried by extended flux whose plaquettes stay near $\mathbf 1$.
+(iii) \emph{No confinement content.} The same computation holds verbatim for $\mathbb Z_N$ lattice gauge theory, which has a perimeter law at weak coupling (Proposition~\ref{sc:prop:nogo}). So no bound of this form, with or without the mass hypothesis, implies \textup{(P1$'_{\mathrm{cov}}$)} or an area law.
+\end{remark}
+
+\begin{remark}[Bare-measure factorization for non-adjacent blocks]\label{mk:rem:bareface}
+Let $v,w$ be two blocks with disjoint integration link sets $R(v)$, $R(w)$, and suppose that no plaquette of the bare Wilson action contains a link of both. Fix the exterior links. Then the bare partition functions factorize,
+\[
+Z_{vw}=Z_vZ_w,\qquad Z^{(z)}_{vw}=Z^{(z)}_vZ^{(z)}_w,
+\]
+because the Boltzmann weight is a product of plaquette factors, and each plaquette factor depends only on links of $R(v)$, of $R(w)$, or of the fixed exterior. The twist insertion is plaquette-local, so it factorizes in the same way. Hence $z_{vw}=z_vz_w$ whenever the ratios are nonzero. With compatible logarithm branches,
+\[
+\Delta_{v,w}:=\log z_{vw}-\log z_v-\log z_w=0 .
+\]
+The identity is exact. It holds independently of the lattice spacing, the volume, and the values of the fixed exterior links. The non-adjacent pairwise interaction is therefore not small but identically zero.
+
+\noindent\emph{Scope.} The remark concerns the bare Wilson measure only. It does not imply finite-range factorization of the effective block measure obtained after ultraviolet integration, where the interactions are not finite range. The logarithmic identity requires compatible branches or an explicitly stated convention; the multiplicative identity $z_{vw}=z_vz_w$ is the primary statement.
+
+\noindent\emph{Geometric count for adjacent blocks.} Let $v=[0,L)^4$ and $w=v+Le_1$ in lattice units, with the lower-endpoint ownership convention: a link of direction $\mu$ belongs to the block containing its lower endpoint. The plaquettes that contain a link of $R(v)$ and a link of $R(w)$ are the $(1,\nu)$-plaquettes based at $x_1=L-1$, with $\nu\in\{2,3,4\}$ and transverse base in $[0,L)^3$. There are $L^3$ such placements for each of the three orientations, so
+\[
+\boxed{N_{\mathrm{straddle}}(L)=3L^3.}
+\]
+This is a statement about plaquette incidence. It was verified by enumeration for $L=2,3$ (24 and 81 plaquettes). The other faces of a block are not counted here. The count is not a covariance estimate and gives no lower bound on the effective interaction. Four quantities are distinct: (a) bare plaquettes touching both blocks, counted by $N_{\mathrm{straddle}}(L)$; (b) plaquettes in the free-link support of a block; (c) plaquettes carrying nonzero twist flux; (d) effective interactions generated after decimation. They are related but not interchangeable.
+
+\noindent\emph{Status ledger for the charged two-block diagnostic.}
+\begin{itemize}[itemsep=1pt]
+\item Non-adjacent pair factorization: \textbf{PROVED}, bare Wilson measure (this remark).
+\item Adjacent-pair uniform bound $\sup_{L}|\Delta_{\mathrm{adj}}(\beta,L)|<\infty$ at fixed $\beta$ and exterior: \textbf{OPEN}, bare Wilson measure. The geometric count of the shared face is $3L^3$ (paragraph above); this count does not determine the size of $\Delta_{\mathrm{adj}}$, and no counterexample has been established.
+\item Higher-order connected Möbius summability for arbitrary connected $X$: \textbf{OPEN}, effective block measure. Pairwise control does not imply it, since cycles of mutually adjacent blocks contribute non-additive terms.
+\item Trajectory-level \hlink{w:hyp:P1}{(P1$'$)}: \textbf{OPEN}, effective block measure.
+\item Covariance across a shared face for physical twist configurations: \textbf{NOT ESTABLISHED}. The free-boundary covariance theorem (Theorem~\ref{mk:thm:closed}) does not apply to twist configurations with nonzero flux on the face plaquettes; this is an obstruction to the present argument, not a disproof.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[${\rhoT}$ and \textup{\hlink{w:hyp:P1}{(P1$'$)}}: the connection and its present limit]\label{mk:rem:rho2P1}
+The condensation rate ${\rhoT}$ of Definition~\ref{w:def:rho2} and the polymer estimate \textup{\hlink{w:hyp:P1}{(P1$'$)}} meet at one object, the charged two-block difference $\Delta_{v,w}$ of Remark~\ref{mk:rem:bareface}. With $F_X=-\log z_X$ one has $\Delta_{v,w}=F_v+F_w-F_{vw}$: it is the first M\"obius coefficient of the twisted free energy that \textup{\hlink{w:hyp:P1}{(P1$'$)}} must control, and ${\rhoT}$ is the rate at which the same free energy grows with area.
+
+\textup{(i)} \emph{From \textup{\hlink{w:hyp:P1}{(P1$'$)}} to ${\rhoT}$.} Under \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$, ${\rhoT}\ge b/\ell^2$ with the polymer rate $b$ (Corollary~\ref{w:cor:rho2}(b)), and then the string tension is at least ${\rhoT}$ (Proposition~\ref{prop:torusroute}(iii)). This is the direction in which ${\rhoT}$ enters the paper. \textbf{Proved.}
+
+\textup{(ii)} \emph{The converse needs more than the rate.} ${\rhoT}$ is a $\liminf$ over tori at fixed $a$. It gives $F_\Lambda\ge({\rhoT}-\varepsilon)A(\Lambda)$ for large tori, a one-sided asymptotic bound on a single ratio. It gives no finite-region constants, no control of the dependence on the exterior, and no bound on $\Delta_{v,w}$ in either direction, since $\Delta_{v,w}$ compares three ratios. Positivity of ${\rhoT}$ alone therefore does not yield \textup{\hlink{w:hyp:P1}{(P1$'$)}}.
+
+\textup{(iii)} \emph{An exact handle on $\Delta_{v,w}$.} Let $D=R(v)\cup R(w)$, $Y_v=\sum_{p\in P_v}\beta[\sigma(zU_p)-\sigma(U_p)]$ for the twist sheet $P_v$ of $v$, and $\phi(s,t)=\log\E_D[e^{-sY_v-tY_w}]$. Then
+\[
+\Delta_{v,w}=\int_0^1\!\!\int_0^1\Cov_{s,t}(Y_v,Y_w)\,ds\,dt\;+\;E_v+E_w,
+\]
+where $\Cov_{s,t}$ is taken in the measure tilted by $e^{-sY_v-tY_w}$, and $E_v=\log\E_D[e^{-Y_v}]-\log z_v$ is the effect of releasing the links of $w$, bounded by $\sup_\xi|\log z_v(\xi)-\log z_v(\eta)|$ over exteriors $\xi$ on $R(w)$. The tilted measures are Wilson measures whose sheet plaquettes carry $\beta[(1-s)\sigma(U_p)+s\sigma(zU_p)]\in[0,2\beta]$; they have the interaction graph and the Dobrushin coefficient of the Wilson action. \textbf{Proved.}
+
+\textup{(iv)} \emph{Strong coupling.} For $\beta<1/18$, take $m=\frac12\log\frac1{18\beta}$, so $\alpha=\sqrt{18\beta}<1$ (Proposition~\ref{w:prop:FSstrong}). Lemma~\ref{w:lem:dobcov} and the comparison theorem \cite[Thm.~8.20]{Geo11} give
+\[
+|\Delta_{v,w}|\le\frac{16\beta^2}{1-\alpha}\sum_{p\in P_v,\,q\in P_w}e^{-m\,d(p,q)}+\frac{16\alpha\beta}{1-\alpha}\Big(\sum_{p\in P_v}e^{-m\,d(p,R(w))}+\sum_{q\in P_w}e^{-m\,d(q,R(v))}\Big),
+\]
+uniformly in the exterior. If the twist plane contains the adjacency direction, the sheets can be placed at distance of order $L=\ell/a$ from the shared face, and the bound is uniform in $L$ and tends to $0$. Otherwise both sheets reach the face, and the bound is $O(L)$; this is an upper bound, not growth. With a fixed exterior, $\Delta_{v,w}$ depends on the placement of the sheets. \textbf{Proved} at $\beta<1/18$, with the normalization of \cite[Thm.~8.20]{Geo11} as used in the proof of Theorem~\ref{w:thm:4dchain}.
+
+\textup{(v)} \emph{What would carry this to the trajectory.} The estimate of (iv) uses only covariance decay of the twist-interpolated measures. A bound $|\Cov_{s,t}(Y_p,Y_q)|\le Ce^{-m\,d(p,q)}$, uniform in $s,t\in[0,1]$, $a$, the volume and the exterior at the physical scale, would control $\Delta_{v,w}$ in the first geometry, and the sum over connected sets would then require the higher M\"obius coefficients as well. This bound is \textbf{open}; it is the point at which ${\rhoT}$ and \textup{\hlink{w:hyp:P1}{(P1$'$)}} would have to be joined.
+\end{remark}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.64\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}}
+\caption{Status of the statements of this section and of the items they affect.}\label{mk:tab:status}\\
+\hline Statement & Status\\\hline\endfirsthead
+\hline Statement & Status\\\hline\endhead
+No plaquette with two selected links, $L\ge6$; privacy (Lemma~\ref{mk:lem:sel}(i)) & proved\\
+Selected-link weight with $K$ in place of $\widehat K$ & disproved; $\widehat K$ form proved\\
+$z_b^{\mathrm{good}}+z_b^{\mathrm{bad}}=\prod_r\mathcal Z(K_{b,r})$; positivity of both & proved\\
+Marked-sector representation with $I_J$ & proved\\
+Marked-sector form with $e^{J\cdot F(W)}$ for loops through selected links & disproved\\
+Support, range; overlap degree $\le14$ per bond and $\le8$ per link (Lemma~\ref{mk:lem:support}) & proved\\
+Non-vanishing of $Z_Y$ on $\mathcal D$, uniformly (Lemma~\ref{mk:lem:nonvan}) & proved\\
+Exactness, connectedness, locality, \textup{\hlink{w:hyp:P2}{(P2)}} on $R(X)$ for $\Phi_\natural$ (Theorem~\ref{mk:thm:cov}) & proved\\
+\textup{\hlink{w:hyp:P2}{(P2)}} for every marked component, $t$ near $1$ & proved\\
+Covariance of every Ursell cluster; regrouping identity (Proposition~\ref{mk:prop:factor}) & proved\\
+Convergence of the Ursell series of $\Phi_\natural$ along the trajectory & open\\
+Theorem~\ref{w:thm:LOCtoP2} without plaquette factors (Proposition~\ref{mk:prop:LOCc}) & proved\\
+Plaquette-holonomy form of the bad indicator & open\\
+Admission of a bond factor on $\mathrm{Sel}_b$ alone, marking resolved & disproved\\
+$\Phi_\natural=\Phi_{\mathrm{fr}}$ termwise & disproved\\
+\textup{\hlink{w:hyp:P2}{(P2)}} for $\Phi^0_{\mathrm{fr}}$ (Theorem~\ref{w:thm:freeMob}(iv)) & proved (cited)\\
+\textup{\hlink{w:hyp:P2}{(P2)}} for the cumulant activities of the full block measure & open\\
+\textup{\hlink{w:hyp:P2}{(P2)}} for every family satisfying \textup{\hlink{w:hyp:P1}{(P1$'$)}} & disproved (Prop.~\ref{w:prop:locnotP2})\\
+\textup{\hlink{w:hyp:P1}{(P1$'$)}}$\wedge$\textup{\hlink{w:hyp:P2}{(P2)}} for one family $\Leftarrow$ \textup{\hlink{w:hyp:P1}{(P1$'$)}} for $\Phi^0_\natural$ or $\Phi^0_{\mathrm{fr}}$ & proved\\
+\textup{\hlink{w:hyp:P1}{(P1$'$)}} for $\Phi^0_\natural$ or $\Phi^0_{\mathrm{fr}}$ at scale $\ell$ along the trajectory & open\\
+\textup{\hlink{w:hyp:P2}{(P2)}} for every covariant representation (Theorem~\ref{mk:thm:closed}) & proved\\
+\textup{(P1$'_{\mathrm{cov}}$)}$\Rightarrow$\textup{\hlink{w:hyp:P1}{(P1$'$)}}$\wedge$\textup{\hlink{w:hyp:P2}{(P2)}}, one family & proved\\
+Area law $b/\ell^2$ and flux tension, Theorem~\ref{w:thm:A}(c),(d) & conditional on \textup{(P1$'_{\mathrm{cov}}$)}\\
+Enlargement of Remark~\ref{fa:rem:coverconseq} for this family & not needed (proved)\\
+\hline
+\end{longtable}
