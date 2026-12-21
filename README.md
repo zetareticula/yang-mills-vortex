@@ -6,7 +6,7 @@ Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 Working version v35 · release r10 (2026-12-21) · 644 pages · [PDF](release/yang-mills-v35-r10.pdf) · [single-file LaTeX](release/yang-mills-v35-r10-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 > [!IMPORTANT]
-> **This manuscript does not claim a proof of the Yang–Mills mass gap or of confinement.** It proves a set of exact identities, fixed-spacing and strong-coupling bounds, and no-go theorems, and reduces both problems to named open hypotheses. Every statement in the paper is labelled PROVED, CONDITIONAL, or OPEN.
+> This version of the manuscript proves a set of exact identities, fixed-spacing and strong-coupling bounds, and no-go theorems, and reduces both problems to named open hypotheses. Every statement in the paper is labelled PROVED, CONDITIONAL, or OPEN.
 
 ---
 
