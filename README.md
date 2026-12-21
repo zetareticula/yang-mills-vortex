@@ -3,7 +3,7 @@
 **Spectral Isolation, Area-Law Decay, and the Continuum Limit of a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r13 (2026-12-21) · 654 pages · [PDF](release/yang-mills-v35-r13.pdf) · [single-file LaTeX](release/yang-mills-v35-r13-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r14 (2026-12-21) · 655 pages · [PDF](release/yang-mills-v35-r14.pdf) · [single-file LaTeX](release/yang-mills-v35-r14-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 

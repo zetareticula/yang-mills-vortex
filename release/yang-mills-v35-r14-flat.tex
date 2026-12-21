@@ -12174,6 +12174,52 @@ since the relative entropy is at most $(\theta_{xy}d)^2/(2\kappa)$. With $\kappa
 Status: (a) is a consequence of Definition~\ref{sf:def:entry} and Corollary~\ref{sf:cor:depth}. The displayed bound in (c) and the Wasserstein bound in (d) are standard. The expected failure in (c), quasilocality on exteriors with bad bonds, and the Gibbs clause at the crossover are OPEN.
 \end{remark}
 
+\subsubsection{One leaf: the renormalization-condition trajectory}\label{rc:sec}
+This subsection follows a single route and states its inputs as one axiom. Everything else in the manuscript is compatible with that axiom; nothing here proves it.
+
+\begin{hypothesis}[\textup{(RC)}, renormalization condition; ASSUMED]\label{rc:ax}
+Fix $G=SU(N)$ and $d=4$. Let $\xi(\beta)\in(0,\infty]$ be the infinite-volume correlation length of the Wilson lattice theory at coupling $\beta$, in lattice units, defined as the inverse of the largest exponential decay rate common to all bounded local observables. Then:
+\begin{enumerate}[label=\textup{(RC\arabic*)},itemsep=1pt]
+\item $\xi(\beta)<\infty$ for every $\beta>0$;
+\item $\xi(\beta)\to\infty$ as $\beta\to\infty$;
+\item for a fixed length $\ell_0>0$ and $a(\beta):=\ell_0/\xi(\beta)$, the lattice measures rescaled to spacing $a(\beta)$ have, along a sequence $\beta_n\to\infty$, a nontrivial limit satisfying the Osterwalder--Schrader axioms, whose block observables are total in the reconstructed vacuum-orthogonal sector.
+\end{enumerate}
+\end{hypothesis}
+
+\begin{theorem}[Mass gap on the renormalization-condition trajectory; CONDITIONAL on \textup{(RC)}]\label{rc:thm}
+Assume \textup{(RC)}. Then the limiting theory of \textup{(RC3)} has a unique vacuum and a mass gap at least $1/\ell_0$.
+\end{theorem}
+\begin{proof}
+By \textup{(RC1)} and the definition of $\xi$, every bounded local observable has connected correlations decaying at least like $e^{-|x|/\xi(\beta)}$ in lattice units, hence like $e^{-|x|/\ell_0}$ in units of $a(\beta)$, uniformly in $\beta$. By reflection positivity the same bound holds for the time correlators $C_F(t)\le K_Fe^{-t/\ell_0}$. It passes to the limit of \textup{(RC3)} pointwise in $t$. Theorem~\ref{ct:thm:intrinsic}, applied to the total set of \textup{(RC3)}, gives $\operatorname{spec}(H|_{\Omega^\perp})\subset[1/\ell_0,\infty)$. \textup{(RC2)} ensures $a(\beta_n)\to0$.
+\end{proof}
+
+\begin{remark}[Status]\label{rc:rem}
+Theorem~\ref{rc:thm} is PROVED as an implication. Axiom~\textup{(RC)} is ASSUMED, not proved. \textup{(RC1)} at $\beta<N^2/48$ is Theorem~\ref{sh:thm:PW}; for larger $\beta$ it is the lattice mass gap at every coupling, the content of \textup{(Entry)} (Hypothesis~\ref{sf:hyp:entry}). \textup{(RC2)} and \textup{(RC3)} are OPEN.
+\end{remark}
+
+\subsubsection{One leaf: confinement through the first moment}\label{cf:sec}
+This subsection follows a single route to confinement and states its inputs as one hypothesis. Everything else in the manuscript is compatible with it; nothing here proves it.
+
+\begin{hypothesis}[\textup{(CF)}, first-moment confinement; ASSUMED]\label{cf:hyp}
+Fix $G=SU(N)$, $d=4$ and the Wilson action, and use the graft decomposition $\Delta S_{a,R}=\sum_{j=1}^{M_R}\phi_j+\mathcal E_{\partial R}$ of Proposition~\ref{prop:bridge}, with $c_1R^2\le M_R\le c_2R^2$. There are constants $c_*>0$ and $C_\partial,C<\infty$, independent of $a$, the coarse field $V$ and $R$, such that:
+\begin{enumerate}[label=\textup{(CF\arabic*)},itemsep=1pt]
+\item \emph{first moment under the twisted law:} $\sum_{j=1}^{M_R}\E_{\nu_{1,V}}\phi_j\ge c_*M_R$;
+\item \emph{boundary:} $|\mathcal E_{\partial R}|\le C_\partial R$;
+\item \emph{torus form:} the resulting block minoration $-\log Z_{a,R}(V)\ge c_*c_1R^2-C_\partial R$, uniform in $a$ and $V$, implies \textup{(TF)} of Definition~\ref{def:TF} with some $\tau>0$ and this $C$.
+\end{enumerate}
+\end{hypothesis}
+
+\begin{theorem}[Confinement on the first-moment route; CONDITIONAL on \textup{(CF)}]\label{cf:thm}
+Assume \textup{(CF)}. Then, uniformly in $a$, the electric-flux tension satisfies $\rho_2^T\ge\tau/\ell^2$, every center-charged loop observable decays in Euclidean time at rate at least $\tau L_3/\ell^2$, and the Wilson-loop string tension satisfies $\sigma\ge\tau/\ell^2>0$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:GMCend}, \textup{(CF1)} gives hypothesis (i$'$) of Proposition~\ref{prop:bridge1} for every $\lambda\in[0,1]$. With \textup{(CF2)}, Proposition~\ref{prop:bridge1} gives $-\log Z_{a,R}(V)\ge c_*c_1R^2-C_\partial R$, uniformly in $a$ and $V$. By \textup{(CF3)}, \textup{(TF)} holds. Proposition~\ref{prop:TF} and Theorem~\ref{w:thm:rho2} give $\rho_2^T\ge\tau/\ell^2$. Proposition~\ref{prop:torusroute}\textup{(iii)} gives the decay of center-charged loops and, by the Tomboulis--Yaffe inequality \cite{TY85,Kan08}, $\sigma\ge\rho_2^T$.
+\end{proof}
+
+\begin{remark}[Status]\label{cf:rem}
+Theorem~\ref{cf:thm} is PROVED as an implication. Hypothesis~\textup{(CF)} is ASSUMED, not proved. \textup{(CF1)} is the hypothesis $\mathsf T_E$ of the architecture section; it is not determined by the block law $U$ (Corollary~\ref{sh:cor:nobridge}). \textup{(CF2)} and \textup{(CF3)} are OPEN.
+\end{remark}
+
 \section{Centre covariance of the exact marked 19-path activities}\label{mk:sec}
 This section integrates out the selected links of the $19$-path construction exactly, keeps the good/bad marking, and builds from the result a connected activity family that represents $\log Z(J)$. For this family, \textup{\hlink{w:hyp:P2}{(P2)}} is proved in the exact form of Hypothesis~\ref{w:hyp:P2}, on $R(X)$ itself, at every $\beta$, $a$ and volume. The section then compares the family with the activity families used elsewhere in the paper, and lists what \textup{\hlink{w:hyp:P1}{(P1$'$)}} still requires of it. Labels: \emph{proved}, \emph{conditional}, \emph{open}, \emph{disproved}, and \emph{cited} for earlier statements of the paper that are used without being re-checked.
 
