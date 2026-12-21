@@ -1,0 +1,163 @@
+\section*{The mass gap in the minimum viable frame}\addcontentsline{toc}{section}{The mass gap in the minimum viable frame}\label{mg:sec}
+The confinement reduction of \hyperref[vx:sec:mvm]{``Thin vortices, twist memory, and a minimum viable model of confinement''} isolates one axiom, (MVM), under which confinement is a theorem, and records which hypotheses of the paper the axiom makes unnecessary. This section does the same for the mass gap. The polymer route to the gap through \textup{\hlink{w:hyp:P1}{(P1$'$)}} meets an obstacle, which is located precisely in \hyperref[mg:sec:obstacle]{``The obstacle on the polymer route, located''}. The gap itself does not need that route: it follows from one clustering axiom, and that axiom can be detected by several instruments the paper already has (\hyperref[mg:sec:mvmg]{``A minimum viable model for the gap''}). Nothing in this section proves the gap on the trajectory. Statuses are given in the ledger at the end. Ideas examined during this work that failed are listed in \hyperref[mg:sec:discarded]{``Statements examined and discarded''}, so that the reader does not rebuild them.
+
+\subsection*{Four kinds of uniformity}\label{mg:sec:uniform}
+\begin{remark}[What ``uniform'' means here]\label{mg:rem:uniform}
+Four notions occur, and they are not interchangeable.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Pointwise}, a supremum over configurations or boundary data. It fails for the quantities that matter: the staple sum can vanish (Proposition~\ref{sc:prop:staple}(i)); the local defect cost can vanish for frustrated boundary data (Remark~\ref{mg:rem:frustrated}); and no positive curvature constant is available on the constrained fibre (Remark~\ref{mg:rem:curv}).
+\item \emph{Averaged, per volume}, a bound on the Gibbs probability of a local event, uniform in the volume. Reflection positivity supplies it (Proposition~\ref{w:prop:CB}); Proposition~\ref{sc:prop:staple} uses it for near-cancelling staples.
+\item \emph{Finite-region, boundary-uniform}, a bound on covariances or on mixed differences uniform in the exterior. Dobrushin row sums supply it (Lemma~\ref{w:lem:dobcov}), at strong coupling only.
+\item \emph{Asymptotic rate}, the exponential rate of a ratio as the area grows. ${\rhoT}$ is of this kind (Definition~\ref{w:def:rho2}): the limit exists by subadditivity, but no finite-region constant comes with it (Remark~\ref{mk:rem:rho2P1}(ii)).
+\end{enumerate}
+The density $\rho_2^{\mathrm{dens}}$ of Definition~\ref{def:rho2} is an average over blocks of bounded fixed-exterior ratios, a Riemann-type mean, and is volume-uniform by construction; ${\rhoT}$ is a growth rate. The bridge between them is where the fixed-exterior route can be pinned (main text after Theorem~\ref{thm:dilute}). Physical units enter through $m_{\mathrm{lat}}(a)=a\,m$: a rate $\mu$ per block of physical side $\ell$ is the physical mass $m=\mu/\ell$, independent of $a$.
+\end{remark}
+
+\subsection*{The surface fluctuation index}\label{mg:sec:index}
+\begin{proposition}[Twist free energy as mean action minus surface fluctuations]\label{mg:prop:index}
+Let $\Sigma$ be the plaquette set of a twist sheet, $Y=\sum_{p\in\Sigma}Y_p$ with $Y_p=\beta[\sigma(zU_p)-\sigma(U_p)]$, $F=-\log\E e^{-Y}$, and $\E_u$ the measure tilted by $e^{-uY}$, $u\in[0,1]$. With the surface index $I_\Sigma(u)=|\Sigma|^{-1}\sum_{p,q\in\Sigma}\Cov_u(Y_p,Y_q)$ and the mean action $\bar e=|\Sigma|^{-1}\E[Y]$,
+\[
+\frac F{|\Sigma|}=\bar e-\int_0^1(1-u)\,I_\Sigma(u)\,du .
+\]
+\end{proposition}
+\begin{proof}
+Put $\psi(u)=\log\E e^{-uY}$; $Y$ is bounded, so $\psi$ is smooth, with $\psi(0)=0$, $\psi'(u)=-\E_u[Y]$ and $\psi''(u)=\operatorname{Var}_u(Y)=|\Sigma|I_\Sigma(u)$. Taylor's formula with integral remainder gives $\psi(1)=-\E[Y]+\int_0^1(1-u)\psi''(u)\,du$, and $F=-\psi(1)$.
+\end{proof}
+\noindent The identity is exact at every volume and spacing, and it is normalized per plaquette of the sheet, so volume uniformity reduces to a bound on $I_\Sigma$. The weighted index $I^{(m)}_\Sigma(u)=|\Sigma|^{-1}\sum_{p,q}|\Cov_u(Y_p,Y_q)|e^{m\,d(p,q)}$ is bounded uniformly when the twist-interpolated covariances decay, which is the hypothesis of Remark~\ref{mk:rem:rho2P1}(v) restricted to the sheet. In this language the twist is forgotten ($F\approx0$, behaviour (a) of \hyperref[vx:sec:four]{``Four appearances of confinement to measurement''}) exactly when the integrated fluctuations of the sheet balance the mean action $\bar e$, which grows like $\beta$. This is the per-plaquette form of the entropy cancellation of Theorem~\ref{thm:exact}. By the tower identity, $Y$ may be replaced by $Y_k$ at any depth; at $k_c$ the coarse sheet has $O(1)$ plaquettes.
+
+\subsection*{A minimum viable model for the gap}\label{mg:sec:mvmg}
+\begin{hypothesis}[(MVM-G) Uniform clustering in physical units]\label{mg:hyp:MVMG}
+There is $m_*>0$ such that for every $a\le a_*$ on the trajectory and all $F,G\in\cA$ supported in boxes, $|\Cov(F,G)|\le C_{F,G}\,e^{-m_*d_\infty(F,G)}$, with $d_\infty$ in physical units and constants $C_{F,G}$ allowed to depend on $a$. This is Axiom~\ref{core:G}.
+\end{hypothesis}
+
+\begin{theorem}[The gap in the minimum viable model]\label{mg:thm:mvmg}
+Under \textup{(MVM-G)}, at every spacing $\|T_t|_{\Omega^\perp}\|\le e^{-m_*t}$ in physical time, and in every subsequential limit of Proposition~\ref{w:prop:limits}(a) the reconstructed transfer matrix satisfies the same bound, with $\Omega$ the unique invariant vector.
+\end{theorem}
+\begin{proof}
+At fixed $a$, Theorem~\ref{w:thm:gapclus} turns clustering at rate $m_*$ into the transfer-matrix bound; the rate is independent of $a$, so Proposition~\ref{w:prop:limits}(b) carries it to every limit.
+\end{proof}
+
+\begin{corollary}[Instruments that detect the axiom]\label{mg:cor:forms}
+Each of the following is equivalent, at a fixed spacing, to the transfer-matrix bound of Theorem~\ref{mg:thm:mvmg} with the same rate or the stated one:
+\textup{(a)} clustering of box observables (Theorem~\ref{w:thm:gapclus});
+\textup{(b)} decay $\langle\psi,T^n\psi\rangle\le C_\psi e^{-\mu n}$ on a dense set of vectors (Lemma~\ref{w:lem:gap});
+\textup{(c)} a uniform integrated-correlation bound $\int_0^\infty\langle f,e^{-tH}f\rangle dt\le M\|f\|^2$ on a dense set, with rate $M^{-1}$ (Lemma~\ref{lem:suscgap});
+\textup{(d)} a block rate $\mu=m_*\ell$ per block of physical side $\ell$ (Remark~\ref{mg:rem:uniform}).
+\end{corollary}
+\begin{proof}
+(a)--(c) restate the cited results; (d) is the change of units.
+\end{proof}
+
+\begin{remark}[What the model needs, and what it does not]\label{mg:rem:mvmg}
+\textup{(i)} \emph{Not needed:} \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}}, a polymer or tree representation, uniform cumulant bounds of all orders, and any bound on the constrained-fibre curvature. \textup{\hlink{w:hyp:P1}{(P1$'$)}} implies \textup{(MVM-G)} (Theorem~A(i), Corollary~\ref{w:cor:P1gap}(i)); the converse is not claimed.
+\textup{(ii)} \emph{Still needed for the full statement on $\R^4$:} nontriviality and reconstruction on $\R^4$ (Theorem~\ref{w:thm:OSR4}).
+\textup{(iii)} \emph{Relation to confinement.} The two minimum viable models concern one family of covariances. \textup{(MVM-G)} at $u=0$ covers $\Cov_0(Y_p,Y_q)$ for sheet plaquettes; confinement in the form of Proposition~\ref{mg:prop:index} needs the twist-interpolated covariances $\Cov_u$ for all $u\in[0,1]$. Neither axiom is shown to imply the other.
+\textup{(iv)} \emph{Status.} Theorem~\ref{mg:thm:mvmg} is \textbf{proved}. \textup{(MVM-G)} on the trajectory is \textbf{open}; it holds at strong coupling (Theorem~\ref{thm:final0}(a), through \hlink{w:hyp:P1}{(P1$'$)}).
+\end{remark}
+
+\subsection*{The obstacle on the polymer route, located}\label{mg:sec:obstacle}
+The route to \textup{(MVM-G)} through \textup{\hlink{w:hyp:P1}{(P1$'$)}} asks for a convergent bound on the M\"obius activities of $\log Z$. The following exact statements locate where that route stops.
+
+\begin{lemma}[M\"obius activities are sums over dominating subsets]\label{mg:lem:dom}
+Let $G$ be the block adjacency graph, $Y$ connected, and $W(X)=\sum_{C}\phi(C)$ the sum over the connected components $C$ of $G[X]$, as for $W(X)=\log Z_X$ when $Z_X$ factorizes over components. Then
+\[
+K(Y):=\sum_{X\subseteq Y}(-1)^{|Y\setminus X|}W(X)=\sum_{\substack{C\subseteq Y\ \mathrm{connected}\\ C\cup N_Y(C)=Y}}(-1)^{|N_Y(C)|}\,\phi(C),
+\]
+with $N_Y(C)$ the neighbours of $C$ in $Y\setminus C$. If $G$ has degree at most $\Delta$, every such $C$ has $|Y|\le(\Delta+1)|C|$, and the pairs $(C,Y)$ with $|C|=k$ and $Y$ containing a fixed block number at most $(\Delta+1)(2^\Delta c_\Delta)^k$, with $c_\Delta$ the lattice-animal constant.
+\end{lemma}
+\begin{proof}
+Exchange the sums. $C$ is a component of $G[X]$ iff $X=C\cup S$ with $S\subseteq R=Y\setminus(C\cup N_Y(C))$, and $\sum_{S\subseteq R}(-1)^{|N_Y(C)|+|R\setminus S|}$ is $0$ unless $R=\varnothing$, when it is $(-1)^{|N_Y(C)|}$. For the count, $Y\setminus C\subseteq N(C)$, $|N(C)|\le\Delta|C|$, and the fixed block lies in $C$ or is adjacent to it.
+\end{proof}
+
+\begin{remark}[Where the smallness must live]\label{mg:rem:differences}
+Term-by-term decay of $\phi(C)$ cannot hold for the source-subtracted functional $\phi(C)=\log Z_C(J)-\log Z_C(0)$: for $C$ containing the source block it is an $O(1)$ source response. On the path $1$--$2$--$3$ with the source in block $1$, Lemma~\ref{mg:lem:dom} gives $K=\phi(\{1,2,3\})-\phi(\{1,2\})$: the activity is the change in the source response when block $3$ is released. The smallness \textup{\hlink{w:hyp:P1}{(P1$'$)}} requires is therefore a decay of boundary influence, the same quantity as $E_v$ in Remark~\ref{mk:rem:rho2P1}(iii). This is a reformulation of \textup{\hlink{w:hyp:P1}{(P1$'$)}}, not a reduction.
+\end{remark}
+
+\begin{proposition}[Cut-tree identity, and why the Wilson action does not meet its hypotheses]\label{mg:prop:tree}
+\textup{(i)} Let $T$ be a tree on $n$ vertices, $S(\mathbf s)=S_0+\sum_{e\in T}s_eV_e$, and sources $\sum_i\alpha_iF_i$ with $F_i$ attached to vertex $i$. If for every $e$ the measure factorizes across the two components of $T\setminus e$ on the whole face $\{s_e=0\}$, then
+\[
+\langle F_1;\dots;F_n\rangle^T_{\mathbf 1}=\int_{[0,1]^{n-1}}\big\langle F_1;\dots;F_n;(-V_e)_{e\in T}\big\rangle^T_{\mathbf s}\,d\mathbf s .
+\]
+\textup{(ii)} For two Wilson plaquettes $p_1$ (blocks $v_1,v_2$) and $p_2$ (blocks $v_2,v_3$) on the incidence path $v_1$--$a_1$--$v_2$--$a_2$--$v_3$, no plaquette-affine choice $S(\mathbf s)=S_0+\sum_es_eV_e$, with $S_0$ and $V_e$ linear combinations of plaquette functions, recovers the Wilson action at $\mathbf s=\mathbf 1$ and factorizes on every face $\{s_e=0\}$.
+\end{proposition}
+\begin{proof}
+(i) On each face the mixed $\alpha$-derivative of $\log Z$ vanishes, since $\log Z$ splits into two terms each independent of some $\alpha_i$; integrate $\partial_{\mathbf s}$ over $[0,1]^{n-1}$. Because $S$ is affine in $\mathbf s$ and the sources are linear, only the partition into singletons survives in the cumulant chain rule. (ii) Let $c_0,c_1,c_2$ be the coefficients of $\sigma(U_{p_1})$ in $S_0$, $V_{(v_1,a_1)}$, $V_{(v_2,a_1)}$. Recovery needs $c_0+c_1+c_2=\beta$. Factorization on $\{s_{(v_1,a_1)}=0\}$ for every value of $s_{(v_2,a_1)}$ removes $p_1$, which couples $v_1$ to $v_2$: $c_0+sc_2=0$ for all $s\in[0,1]$, so $c_0=c_2=0$; likewise $c_1=0$. Contradiction.
+\end{proof}
+\noindent The incidence-forest expansion that does hold for the Wilson action keeps proper dominating subsets and bipartite forests on blocks and plaquettes; it does not collapse to spanning trees on $Y$.
+
+\begin{proposition}[Cumulant order and powers of $\beta$]\label{mg:prop:order}
+For the two-plaquette action $S=S_0+\beta x\sigma_1+\beta y\sigma_2$ and $g(x,y;J)=\log Z(x,y;J)-\log Z(x,y;0)$ with a source independent of $x,y$,
+\[
+\partial_x\partial_yg=\beta^2\big(\Cov_{x,y,J}(\sigma_1,\sigma_2)-\Cov_{x,y,0}(\sigma_1,\sigma_2)\big),
+\]
+so for real sources $|g(1,1)-g(1,0)-g(0,1)+g(0,0)|\le2\beta^2$. In the incidence variables, $x=s_1s_2$, $y=s_3s_4$, the derivative $\partial_{s_1}\cdots\partial_{s_4}g$ is a sum of four cumulants of orders $2,3,3,4$ carrying $\beta^2,\beta^3,\beta^3,\beta^4$. Third and fourth cumulants of the Wilson measure are not functions of the covariances.
+\end{proposition}
+\begin{proof}
+$S$ is affine in $x,y$, so the chain rule leaves the covariance; $0\le\sigma_m\le2$ gives $|\Cov|\le1$ by Popoviciu's inequality. The four terms come from the partitions of $\{1,2,3,4\}$ into blocks inside $\{1,2\}$ or $\{3,4\}$. The last statement holds because the measure is not Gaussian.
+\end{proof}
+\noindent Algebra therefore cannot absorb the powers of $\beta(a)\to\infty$: every bound of this kind must come from decay. For complex sources the tilted measure is complex; the bounds above transfer only through a uniform bound on the density $d\mu_J/d\mu_0$, which zero-freeness of $Z$ does not supply.
+
+\begin{lemma}[Local cost of staple cancellation with flat boundary data]\label{mg:lem:flatcost}
+Let $N=2$, let $B$ be a finite region containing the six staples of a link $e$, and let the exterior data $\eta$ be flat, the restriction of a pure gauge. Then the least energy of the plaquettes meeting $B$, among interior configurations with $\|K_e\|_{\mathrm{HS}}\le\delta$, exceeds the unconstrained least energy, which is $0$, by at least $6-\delta/\sqrt2$.
+\end{lemma}
+\begin{proof}
+The six incident plaquettes have total energy $6-\frac12\operatorname{Re}\operatorname{Tr}(U_eK_e)\ge6-\frac12\|K_e\|_*\ge6-\frac{\delta}{\sqrt2}$, with $\|\cdot\|_*$ the trace norm, $\|K\|_*\le\sqrt2\|K\|_{\mathrm{HS}}$ for $2\times2$ matrices. Flat data admit a zero-energy extension.
+\end{proof}
+
+\begin{remark}[Frustrated boundary data and volume uniformity]\label{mg:rem:frustrated}
+For boundary data that are not flat the constrained and unconstrained minima can coincide, so no positive local cost holds uniformly in $\eta$. A Peierls bound uniform in the volume does not follow from the local cost either, because the comparison with the partition function involves every plaquette. The volume-uniform statement that does hold is the chessboard bound used in Proposition~\ref{sc:prop:staple}. At $K_e=0$ the conditional law of $U_e$ is Haar, and for $L\in SU(2)$, $\operatorname{Var}(1-\frac12\operatorname{Re}\operatorname{Tr}(U_eL))=\frac14$, independent of $\beta$, since $\E_{\Haar}[(\operatorname{Tr}U)^2]=1$.
+\end{remark}
+
+\begin{remark}[Curvature of the constrained fibre]\label{mg:rem:curv}
+Under uniform bounds on the second fundamental form of the fibre, on the Wilson Hessian and on the slice Jacobian, all recorded as hypotheses and not proved here, the Bakry--\'Emery tensor of the constrained fibre satisfies a uniform \emph{negative} lower bound, $\mathfrak R_{\mathcal F}\succeq-(C_{\mathrm{Ric}}+C_{\mathrm{action}}(\beta)+C_JM_{\mathrm{ov}})g_{\mathcal F}$. A uniform positive bound is not available: the action Hessian vanishes on directions with $(dX)_p=0$, and the ambient curvature vanishes on abelian directions. These flat directions are where the fluctuation term of Proposition~\ref{mg:prop:index} lives, and in a small box the twisted sector has flat connections of zero action (Remark~\ref{rem:vortexmodels} and the discussion of weak coupling in a small box preceding it). A pointwise curvature bound cannot separate the sectors; an averaged bound is the relevant target.
+\end{remark}
+
+\begin{remark}[Perturbative transport cannot create positivity]\label{mg:rem:transport}
+Along the trajectory $g_k^2\asymp1/k$, so renormalization defects of size $O(g_k^2)$ are not summable. They can transport an $O(1)$ positive bound but cannot create one; the gap and the tension must enter at order one. Proposition~\ref{w:prop:limits}(b) is the transport step for the gap, and the tower identity of Theorem~\ref{thm:exact} is the transport step for the twist ratio.
+\end{remark}
+
+\subsection*{Statements examined and discarded}\label{mg:sec:discarded}
+\begin{enumerate}[label=\textup{(D\arabic*)},itemsep=1pt]
+\item ``M\"obius inversion gives $K(Y)=\phi(Y)$.'' False when a proper subset dominates $Y$; Lemma~\ref{mg:lem:dom} is the correct formula.
+\item ``Incidence forests reduce to spanning trees on the blocks of $Y$.'' False: proper dominating subsets and bipartite block--plaquette forests survive.
+\item ``Term-wise decay $|\phi(C)|\le Ae^{-\kappa|C|}$ with lattice-animal counting gives \hlink{w:hyp:P1}{(P1$'$)}.'' The counting is correct, but the hypothesis fails for source responses (Remark~\ref{mg:rem:differences}).
+\item ``Factors $\beta(a)^qa^{-s}$ are absorbed by $e^{-m_0\ell/a}$.'' This needs a lattice-unit mass $m_0$ independent of $a$, which is a strong-coupling assumption; on the trajectory $m_{\mathrm{lat}}=a\,m$.
+\item ``Third and fourth cumulants reduce to covariances.'' False for non-Gaussian measures (Proposition~\ref{mg:prop:order}).
+\item ``Single-link Laplace asymptotics give a uniform $O(\beta^{-2})$ conditional variance.'' False at $K_e=0$ (Proposition~\ref{sc:prop:staple}(i)); the Haar variance there is $\frac14$, not $\frac18$.
+\item ``Covariance bounds of a conditioned measure imply \hlink{w:hyp:P1}{(P1$'$)}.'' The implication runs the other way: activities determine covariances by differentiation.
+\item ``The fibre density $\Phi_Q$ compares with the $19$-path kernel $\kappa_b$.'' The two use different variables and normalizations.
+\item ``A relative systolic bound for gauge-field vortex sheets is the primary route to the area law.'' Superseded: the exact version holds in the character expansion (Corollary~\ref{vx:cor:span}), and the mechanism is percolation, not the area of one sheet (Proposition~\ref{vx:prop:pairs}).
+\item ``Pick's theorem bounds the complementary area on the torus.'' Pick applies to simple lattice polygons in the plane, not to the punctured torus; the torus inequality is open and is not a lemma of this paper.
+\item ``Compactness of the good fibre gives a Cheeger constant uniform in the exterior data and the spacing.'' Compactness gives positivity for each parameter, without a rate; the weights vary by factors $e^{\beta\,\mathrm{osc}\,S}$ with $\beta\to\infty$, and $d\mu_n\propto e^{-nx}dx$ on $[0,1]$ shows how a family of measures on one compact set concentrates.
+\item ``Disjoint private link sets make the fibre measure a product, so gaps tensorize.'' The fibre set factors, but the measure does not when plaquettes meet two private sets; the route is the influence estimate of Proposition~\ref{fa:prop:coarse}.
+\item ``A worst-case density ratio $C_{\mathrm{marg}}=e^{\beta A_*}$ leaves a nonempty $\delta$-window.'' It forces $\delta\le(\varepsilon/(e^{\beta A_*}|P_i|c_N))^{1/(N^2-1)}$, exponentially below the fluctuation scale $\beta^{-1/2}$; the estimate must use the oscillation of the action on the good set.
+\item ``Bakry--\'Emery holds on the whole fibre,'' and ``a curvature computed along one direction at the flat point is a lower bound.'' The first contradicts Theorem~\ref{thm:lsi}(b); the second is a single value, while the criterion needs the infimum over directions and points (Proposition~\ref{ct:prop:BE}).
+\item ``Fourier inversion over the twists returns a single sector weight $w(R_0)$.'' It returns the total weight of the class (Remark~\ref{ct:rem:flux}).
+\item ``A numerically found maximizer certifies a supremum criterion.'' It certifies only a violation (Remark~\ref{ct:rem:certify}).
+\item ``An infinite infrared edge of the zeta function gives a gap.'' False (Example~\ref{ct:ex:nogap}); the gap is the read-out of Theorem~\ref{ct:thm:readout}.
+\end{enumerate}
+
+\subsection*{Ledger}
+\begin{center}
+\begin{tabular}{p{0.6\textwidth}p{0.32\textwidth}}
+\hline
+Statement & Status\\
+\hline
+Proposition~\ref{mg:prop:index}, surface identity & proved\\
+Uniform bound on $I^{(m)}_\Sigma$ on the trajectory & open\\
+Theorem~\ref{mg:thm:mvmg}, gap under (MVM-G), lattice and limits & proved\\
+Corollary~\ref{mg:cor:forms}, instruments & proved (restatements)\\
+(MVM-G) on the trajectory & open; holds at strong coupling\\
+Lemma~\ref{mg:lem:dom}, dominating subsets and counting & proved\\
+Remark~\ref{mg:rem:differences}, \hlink{w:hyp:P1}{(P1$'$)} as boundary-influence decay & reformulation\\
+Proposition~\ref{mg:prop:tree}(i), cut-tree identity & proved, under its hypotheses\\
+Proposition~\ref{mg:prop:tree}(ii), Wilson action fails them & proved (plaquette-affine class)\\
+Proposition~\ref{mg:prop:order}, cumulant orders and $\beta$-powers & proved\\
+Lemma~\ref{mg:lem:flatcost}, flat-boundary cost & proved\\
+Remark~\ref{mg:rem:curv}, negative curvature bound & conditional on stated hypotheses\\
+Positive curvature constant & not available\\
+\hlink{w:hyp:P2}{(P2)} for the \hlink{w:hyp:P1}{(P1$'$)} representation & reduces to (LOC$^{\mathrm c}_\ell$), Definition~\ref{w:def:haarlocal}; open\\
+Torus isoperimetry for the complement & open\\
+\hline
+\end{tabular}
+\end{center}

@@ -1,0 +1,520 @@
+\subsection{Reconstruction in the block formulation}\label{w:sec:gap}
+
+\subsubsection{Reflection positivity and the gap lemma}
+Reflection positivity holds for the Wilson measure in planes through sites and through midpoints of links \cite{OS78}, and its transfer matrix satisfies $0\le T\le1$ \cite{Lus77}. For a general effective action it requires the form $A+\theta A-\sum_i(\theta C_i)C_i$, which effective actions with gauge fixing, background fields and large-field decompositions need not have. It is never needed for them: if blocks do not straddle the reflection plane and blocking commutes with the reflection, a coarse observable supported at positive times is a positive-time observable of the original measure. The physical Hilbert space is built from the untwisted Wilson measure and gauge-invariant observables; twists enter only as the operator insertions of Lemma~\ref{w:lem:trace}.
+
+\begin{lemma}[Decay implies gap]\label{w:lem:gap}
+Let $T$ be self-adjoint with $0\le T\le1$, $T\Omega=\Omega$, and $\mathcal D$ dense in $\Omega^\perp$. If $\langle\psi,T^n\psi\rangle\le C_\psi e^{-\mu n}$ for every $\psi\in\mathcal D$ and every $n$, then $\operatorname{spec}(T|_{\Omega^\perp})\subset[0,e^{-\mu}]$. In particular $\Omega$ is the unique invariant vector, and $-\log T$ has gap at least $\mu$.
+\end{lemma}
+\begin{proof}
+Let $\mu_\psi$ be the spectral measure of $\psi$ and $\epsilon>0$. Then $(e^{-\mu}+\epsilon)^n\mu_\psi((e^{-\mu}+\epsilon,1])\le\int\lambda^nd\mu_\psi\le C_\psi e^{-\mu n}$, and letting $n\to\infty$ gives $\mu_\psi((e^{-\mu}+\epsilon,1])=0$. The bounded projection $E((e^{-\mu},1])$ annihilates $\mathcal D$, hence its closure.
+\end{proof}
+No assumption on intermediate spectrum is needed, and the spectrum may be continuous.
+
+\subsubsection{Subsequential limits of spatially flowed Wilson-loop functionals}
+Fix $a_1>0$ and the dyadic spacings $a_j=2^{-j}a_1$ with $\beta(a_j)$ on the trajectory, and for each $j$ an infinite-volume limit $\langle\cdot\rangle_j$ of periodic Wilson measures at spacing $a_j$, which exists by compactness and is reflection positive and invariant under lattice translations and the hypercubic group. A \emph{dyadic loop} is a closed lattice path on $2^{-J}a_1\Z^4$ for some $J$; it is a lattice loop for every $j\ge J$.
+
+\begin{remark}[Bare loops have trivial limits]\label{w:rem:perimeter}
+For a fixed physical loop $C$, perturbation theory gives $\langle W(C)\rangle\approx\exp(-c\,g_0^2|C|/a)$, with $g_0^2\asymp1/\log(1/a)$; the exponent diverges, so $\langle W(C)\rangle_a\to0$, and products of bare loops behave the same way. Wilson loops require multiplicative renormalization of their perimeter and cusp divergences \cite{Pol80,DV80}. Limits of bare-loop functionals are therefore expected to be trivial, and they cannot carry the continuum theory. The area law of Theorem~A is unaffected, because it concerns the physical string tension at each lattice spacing,
+\[
+\sigma_{\mathrm{phys}}(a)=\liminf_{A\to\infty}\frac{-\log|\langle W_R(C_A)\rangle_a|}{A}\ \ge\ \frac b{\ell^2},
+\]
+for any family of loops $C_A$ of area $A$ and perimeter $o(A)$, and perimeter terms do not change it.
+\end{remark}
+
+We therefore reconstruct from smeared loops. For a time slice, let $V^{(s)}$ be the lattice Wilson flow \cite{Lus10} of the three-dimensional Wilson action of the slice at flow time $s$, started at its spatial links. For a physical flow time $\tau>0$ and a dyadic loop $C$ in the slice, put $W^\tau_R(C)=d_R^{-1}\chi_R\big(V^{(\tau/a^2)}_C\big)$. The flow is gauge covariant, so $W^\tau_R(C)$ is a gauge-invariant function of the spatial links of one time slice with $|W^\tau_R(C)|\le1$. Its vector field at a link depends only on links within graph distance $1$, with a Lipschitz constant $K_N$ in lattice units. Let two flows start from data that agree within distance $R$ of $l$, and let $\delta_j(s)$ be the largest distance between their values at links at distance $j$ from $l$. Then $\delta_j(s)\le\delta_j(0)+K_N'\int_0^s\sum_{|j'-j|\le1}\delta_{j'}$, with $\delta_j(0)=0$ for $j<R$ and $\delta_j\le2\sqrt N$. Iterating $R$ times gives $\delta_0(s)\le2\sqrt N\,(3K_N's)^Re^{3K_N's}/R!$. Flowed loops are therefore quasi-local at each $a$. The bound is in lattice units, with $s=\tau/a^2$, so it is not uniform as $a\to0$. Only quasi-locality at each fixed $a$ is used below. Let $\cA^\tau$ be the algebra they generate, and $\cA^\tau_+$ its subalgebra at positive times. Flowed observables are finite to all orders of perturbation theory \cite{LW11}.
+
+\begin{proposition}[Subsequential reflection-positive limits of spatially flowed Wilson-loop functionals]\label{w:prop:limits}
+\textup{(a)} For each $\tau>0$ there is a subsequence along which $\langle F\rangle_j$ converges for every $F\in\cA^\tau$, and simultaneously for every bare dyadic loop product. The limit is reflection positive in every dyadic time hyperplane, and invariant under dyadic translations, the cubic group of the slices and time reflection.
+\textup{(b)} Suppose the transfer matrices of the states $\langle\cdot\rangle_j$ satisfy $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ on the closure of the loop vectors, with $m$ independent of $a$, as under Theorem~A or (SM). Then in every limit of (a), the Osterwalder--Schrader reconstruction $\mathscr H^\tau$ from $\cA^\tau_+$ satisfies $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ for every dyadic $t$, and $\Omega$ is the unique invariant vector.
+\end{proposition}
+\begin{proof}
+(a) Every element is bounded by $1$ and the generating families are countable, so a diagonal subsequence converges; reflection positivity is positivity of the matrices $(\langle\theta F_iF_k\rangle)$, a closed condition; the symmetries hold for each $j$ large. (b) At each $a$, a flowed loop is quasi-local, hence in the closure of the local gauge-invariant functions of its slice, which by \cite{Dur80} and Stone--Weierstrass lies in the closure of the loop vectors. The proof of Theorem~\ref{w:thm:gapclus}, (i)$\Rightarrow$(ii), uses only the separation of supports in time and the sup norms, so $|\Cov(\theta\bar F,\tau_tF)|\le e^{-mt}$ for every $F\in\cA^\tau_+$ of norm at most $1$ supported in a bounded time interval $[0,s]$, uniformly in $a$: $\theta F$ is supported in $[-s,0]$ and $\tau_tF$ in $[t,t+s]$, so they are separated by a slab of width $t$ in direction $0$. The bound passes to the limit, by (a) applied to the products $\theta\bar F\,\tau_tF\in\cA^\tau$. In the limit the $T_t$, $t$ dyadic, are commuting self-adjoint contractions with $T_sT_t=T_{s+t}$ \cite{OS78}, and $T_t=T_{t/2}^2\ge0$. The vectors of these $F$ are dense in $\mathscr H^\tau$, which is by construction the completion of $\cA^\tau_+$ modulo null vectors. So Lemma~\ref{w:lem:gap} applies to $T_{2^{-J}}$ for each $J$, and $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ on $\mathscr H^\tau$ for every dyadic $t$. This is a statement about $\mathscr H^\tau$ only: it does not assert $\mathscr H^\tau\ne\C\Omega$, which is the separate input \hlink{hyp:NT}{(NT$_\ell$)}, nor that the limit is independent of the subsequence.
+\end{proof}
+
+Proposition~\ref{w:prop:limits} is the full extent of the unconditional continuum statement in this paper: it gives subsequential, reflection-positive limits of bounded functionals, with a uniform gap whenever the lattice theories have one. It does not construct a quantum field theory. It does not show that the limit is nontrivial: the gap holds on $\Omega^\perp$, which could be small. A lower bound on flowed loops, or non-Gaussian connected correlations, is needed. Spatial flow also breaks the symmetry between time and space; a four-dimensional flow restores it but spoils the exact support of positive-time observables, which reflection positivity needs. Reconciling the two is part of the ultraviolet problem below.
+
+\begin{corollary}[Mass gap and confinement modulo one physical-scale estimate]\label{w:cor:P1gap}
+Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at a physical block scale $\ell$, with rate $b>0$ and constants independent of $a\le a_*$ and the volume. Let $\langle\cdot\rangle$ be any limit as in Proposition~\ref{w:prop:limits}(a), and $\mathscr H^\tau$ its Osterwalder--Schrader reconstruction from $\cA^\tau_+$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Gap.} $\|T_t|_{\Omega^\perp}\|\le e^{-bt/(2\ell)}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector in $\mathscr H^\tau$.
+\item \emph{Confinement.} For every representation of nonzero $N$-ality and every planar dyadic loop bounding area $A$, the limiting Wilson loop satisfies $|\langle W_R(C)\rangle|\le r^{-1}(c|C|/\ell+1)a_0e^{-(b/\ell^2)A}$, so the string tension is at least $b/\ell^2$.
+\item \emph{Electric flux.} At every spacing on the trajectory, $E_e-E_0\ge(b/\ell^2)L_3$ for $e\ne0$, so ${\rhoT}\ge b/\ell^2$ uniformly in $a$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Theorem~\ref{w:thm:A}(a)--(b) give the lattice gap $b/(2\ell)$ uniformly in $a$ and the volume. Proposition~\ref{w:prop:limits}(b) passes it to $\mathscr H^\tau$, which gives (i). Theorem~\ref{w:thm:A}(c) holds uniformly in $a$ for bare dyadic loops, whose expectations converge along the subsequence of Proposition~\ref{w:prop:limits}(a); this gives (ii). (iii) is Theorem~\ref{w:thm:A}(d).
+\end{proof}
+\noindent What the corollary does not give.
+\begin{itemize}[itemsep=0pt]
+\item \textup{\hlink{w:hyp:P1}{(P1$'$)}} is the crossover estimate itself. It cannot hold with $\ell\propto a$ (Theorem~\ref{thm:Dposition}(ii)), and small-field control does not supply it (Remarks~\ref{rem:twistpos}(iv) and~\ref{rem:Dposition}).
+\item \textup{\hlink{w:hyp:P2}{(P2)}} is exact for the bare action. What remains is that each renormalization step preserves it (Remark~\ref{w:rem:P2rest}).
+\item The limit may be degenerate. The gap holds on $\Omega^\perp$, which may be small, and excluding the degenerate classes of Corollary~\ref{w:cor:classify} needs the nontriviality input \textup{\hlink{def:axiomC}{(I8)}}.
+\item The gap is on the sector generated by flowed loops, not on a full Hilbert space of local fields. Spatial flow breaks $O(4)$. Identification with the cited construction \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} needs \textup{\hlink{def:OL}{(OL)}}.
+\end{itemize}
+So the paper proves mass gap and confinement on the flowed-loop sector of every subsequential continuum limit, modulo \textup{\hlink{w:hyp:P1}{(P1$'$)}} and the preservation of \textup{\hlink{w:hyp:P2}{(P2)}}. It does not prove them for a constructed Yang--Mills theory on $\R^4$.
+
+The limits of Proposition~\ref{w:prop:limits}(a) fall into three classes, and the hypothesis of part (b) removes one of them.
+\begin{corollary}[Classification of the limits]\label{w:cor:classify}
+Let $\langle\cdot\rangle$ be a limit as in Proposition~\ref{w:prop:limits}(a), $\mathscr H^\tau$ its reconstruction and $T_t$ its transfer matrices. Exactly one of the following holds:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\mathscr H^\tau=\C\Omega$; equivalently $\langle\theta\bar F\,F\rangle=|\langle F\rangle|^2$ for every $F\in\cA^\tau_+$;
+\item $\mathscr H^\tau\ne\C\Omega$, and there is no $m>0$ with $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ for all dyadic $t$;
+\item $\mathscr H^\tau\ne\C\Omega$, and $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ for some $m>0$ and all dyadic $t$.
+\end{enumerate}
+Under the hypothesis of Proposition~\ref{w:prop:limits}(b), class \textup{(b)} is empty. This holds in particular under the inputs of Theorem~\ref{thm:umbrella}(i), with $m=m_{\mathrm{SM}}/a_*$ (Theorem~\ref{w:thm:PIgap}). A limit whose flowed-loop covariances decay as a power of the time separation, as for a massless Gaussian field, lies in class \textup{(b)}.
+\end{corollary}
+\begin{proof}
+$\mathscr H^\tau$ is the completion of $\cA^\tau_+$ modulo null vectors, with inner product $\langle\theta\bar F\,G\rangle$, and $\Omega$ is the class of $1$. The class of $F$ lies in $\C\Omega$ if and only if $F-\langle F\rangle$ is null, that is $\langle\theta\bar F\,F\rangle=|\langle F\rangle|^2$; this gives the equivalence in (a). The three classes are then exhaustive and disjoint by definition. Under the hypothesis of Proposition~\ref{w:prop:limits}(b), part (b) of that proposition gives the bound of (c) with the same $m$. A power-law covariance $\langle\theta\bar F\,\tau_tF\rangle-|\langle F\rangle|^2\ge c\,t^{-p}$ is incompatible with $|\langle\psi',T_t\psi'\rangle|\le e^{-mt}\|\psi'\|^2$ for large $t$.
+\end{proof}
+The classification is unconditional. The elimination of the two degenerate classes is not, and is stated separately.
+\begin{proposition}[Elimination of the degenerate classes; conditional]\label{w:prop:elim}
+Assume Hypothesis~H of Lemma~\ref{lem:31}, with $\rho_2\ge\rho_{\min}>0$ from Theorem~\ref{thm:main}, and the bridge of Theorem~\ref{w:thm:gapclus}.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Class \textup{(a)} is empty.} A connected flowed-loop correlation bounded below uniformly in $a$ passes to every limit and rules out $\mathscr H^\tau=\C\Omega$. The paper does not prove this lower bound. It is an additional input, which the paper does not derive from $\rho_2\ge\rho_{\min}$ in any argument it contains; the conditional chain of Theorem~\ref{thm:umbrella} does not supply it. The criterion uses flowed observables because unflowed local ones do not separate the classes: the plaquette average $\E_{\mu_a}[\sigma(U_p)]$ is dominated by its perturbative part, of order $g_a^2$, and tends to $0$ in every case, while normalizing it by $g_a^2a^4$ diverges for the Yang--Mills trajectory as it does for Haar measure; extracting the condensate requires subtracting the perturbative series. Gradient-flowed observables at fixed physical flow time need no such subtraction: they are finite to all orders of perturbation theory \cite{Lus10,LW11}.
+\item \emph{Class \textup{(b)} is empty.} A uniform gap on $\Omega^\perp$ follows from $\rho_2\ge\rho_{\min}$ through Theorem~\ref{w:thm:gapclus}, under the inputs of Theorem~\ref{thm:umbrella}(i). Under those inputs, the bound of class \textup{(c)} holds.
+\end{enumerate}
+Hence, under these inputs (and granting the lower bound of (a), which the paper does not prove), every limit of Proposition~\ref{w:prop:limits}(a) is in class \textup{(c)}, with $m=m_{\mathrm{SM}}/a_*$.
+\end{proposition}
+\begin{proof}
+Part (a) and part (b) are the cited implications; both pass through Hypothesis~H and are conditional on it. Theorem~\ref{thm:nogo} is not used. It shows that a flat $\Z_N$ model with the same fibre laws has $\rho_2=0$, so it is a counterexample to a non-implication between hypotheses. It is not an argument about limits of the Wilson theory, and it does not eliminate class \textup{(b)} for that theory.
+\end{proof}
+
+\subsubsection{The continuum target: a state on the local block algebra}\label{w:sec:blockstate}
+The object to construct is a compatible state on an algebra of local, gauge-invariant observables at physical scales. A limiting effective interaction at $a_*$ is not that object. The effective interactions, the conditional laws and the functional inequalities are the means of controlling the state. Block observables are used instead of bare loops because their normalization is fixed at a physical scale. Bare Wilson loops carry perimeter renormalization.
+
+Let $a_j=a_*L^{-j}$ and $\ell_n=a_*L^{-n}$. At spacing $a_j$, for $j\ge n$, the scale-$\ell_n$ block variables are $V^{(n)}=Q^{(j-n)}(U)$, with $Q$ the one-step $19$-path map. $Q$ is the same function at every $j$, and it is continuous off the set $D_Q$ where some $A_b$ is singular. For a bounded dyadic box $O\subset\R^4$ let $B_n(O)$ be the scale-$\ell_n$ bonds whose fine-lattice support lies in $O$. Let $\mathfrak A_n(O)$ be the continuous, coarse-gauge-invariant functions of $(V^{(n)}_b)_{b\in B_n(O)}$. Such an $F$ is realized at spacing $a_j$ by $F^{(j)}=F\circ Q^{(j-n)}$, and $\omega_j$ denotes the lattice state at $a_j$.
+
+\begin{theorem}[Subsequential continuum states on the block algebras]\label{w:thm:blockstate}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Existence.} There is a subsequence $j_r$ such that, for every $n$ and every dyadic box $O$, the laws of $(V^{(n)}_b)_{b\in B_n(O)}$ under $\omega_{j_r}$ converge weakly. Hence $S_n(F)=\lim_r\omega_{j_r}(F^{(j_r)})$ exists for every $F\in\mathfrak A_n(O)$ and is a state on $\mathfrak A_n(O)$.
+\item \emph{Compatibility.} Suppose the limiting law of $V^{(n)}$ gives zero mass to $D_Q$, i.e.\ to $\{\det A_b=0\}$ for the next-level bonds. Then $S_{n-1}(F)=S_n(F\circ Q)$ for $F\in\mathfrak A_{n-1}(O)$. So the $S_n$ define one state $S$ on the inductive system $\mathfrak A(O)=\bigcup_n\mathfrak A_n(O)$, with the inclusion $F\mapsto F\circ Q$.
+\item \emph{Reflection positivity and symmetry.} $S$ is reflection positive for every time hyperplane in $a_*\Z[1/L]$, on observables whose supports lie at positive distance from the plane. It is invariant under translations by $a_*\Z[1/L]^4$ and under the hypercubic group.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The configuration spaces $SU(N)^{B_n(O)}$ are compact, so every sequence of laws is tight (Prokhorov). There are countably many pairs $(n,O)$, so a diagonal subsequence converges for all of them, and weak convergence gives convergence of $\omega_j(F^{(j)})$ for continuous $F$. (b) $F\circ Q$ is bounded and continuous off $D_Q$. By the continuous mapping theorem, $\int F\circ Q\,d\mu^{(n)}_{j_r}\to\int F\circ Q\,d\mu^{(n)}$ when $\mu^{(n)}(D_Q)=0$. The left side is $\omega_{j_r}(F^{(j_r)})$ for $F\in\mathfrak A_{n-1}(O)$. (c) At each $j$, the stencil of a reflected bond is the reflected stencil, traversed in reverse, so the block map commutes with time reflection up to inversion of the coarse links. An observable supported at distance greater than its block support from the plane depends only on fine links on one side. The Wilson measure is reflection positive in planes through sites \cite{OS78}. Positivity of the finite matrices $(S(\theta F_iF_k))$ and invariance under the lattice symmetries are closed conditions under the limit.
+\end{proof}
+
+\begin{theorem}[Osterwalder--Schrader reconstruction on $\R^4$, conditional]\label{w:thm:OSR4}
+Let $S$ be as in Theorem~\ref{w:thm:blockstate}(b). Suppose in addition:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item[\textup{(T)}] the Schwinger functions extend from $a_*\Z[1/L]^4$ to strongly continuous translations by $\R^4$;
+\item[\textup{(E4)}] they are invariant under the Euclidean group $E(4)$, for a consistent transport of block observables between orientations.
+\end{enumerate}
+Then the Osterwalder--Schrader construction from the positive-time part of $\mathfrak A$ gives a Hilbert space $\mathscr H$, a vacuum $\Omega$, a strongly continuous unitary representation of the translations, and a Hamiltonian $H\ge0$. If moreover
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item[\textup{(Clus)}] $|S(F\,\tau_xG)-S(F)S(G)|\le C_{F,G}e^{-m|x|}$ for local $F,G$,
+\end{enumerate}
+then $\operatorname{Spec}(H)\subseteq\{0\}\cup[m,\infty)$ and $\Omega$ is the unique invariant vector. If
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item[\textup{(NT)}] $|S(F\,\tau_xG)-S(F)S(G)|\ge c_0>0$ for some local $F,G$ and some $x\ne0$ such that the supports of $F$ and $\tau_xG$ lie at positive distance on opposite sides of a hyperplane $\{x_\mu=c\}$, $c\in a_*\Z[1/L]$,
+\end{enumerate}
+then $\mathscr H\ne\C\Omega$ and the theory is not a product state.
+\end{theorem}
+\begin{proof}
+Reflection positivity, (T) and (E4) are the inputs of the reconstruction \cite{OS73,OS78}. The quotient of the positive-time algebra by the null space of $\langle F,G\rangle=S(\theta\bar FG)$, completed, gives $\mathscr H$, and time translation gives a positive contraction semigroup $e^{-tH}$. (Clus) and Lemma~\ref{w:lem:gap} give the spectral statement, as in Proposition~\ref{prop:contgap}. For (NT), use hypercubic and dyadic translation invariance to make the separating hyperplane $\{x_0=0\}$, with $\tau_xG$ on the positive side, and write $F=\theta\bar A$ with $A$ positive-time. Then $S(F\,\tau_xG)=\langle[A],[\tau_xG]\rangle$ and $S(F)S(G)=\langle[A],\Omega\rangle\langle\Omega,[\tau_xG]\rangle$. If $\mathscr H=\C\Omega$, the two would agree. So $[\tau_xG]-S(G)\Omega$ is a nonzero vector orthogonal to $\Omega$. A connected correlation of a pair \emph{not} separated by a reflection hyperplane is not an inner product, and its non-vanishing alone does not exclude $\mathscr H=\C\Omega$.
+\end{proof}
+
+\begin{proposition}[The Euclidean gap is the invariant mass gap]\label{w:prop:massgap}
+Let $U$ be a strongly continuous unitary representation of the proper orthochronous Poincar\'e group on $\mathscr H$, with translation generators $P=(H,\mathbf P)$. Suppose:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $U(\Lambda)PU(\Lambda)^{-1}=\Lambda^{-1}P$;
+\item $\operatorname{Spec}P\subseteq\overline V_+$, the closed forward cone;
+\item $\Omega$ is, up to scalars, the unique translation-invariant vector.
+\end{itemize}
+Let $\Sigma$ be the support of the joint spectral measure of $P$ restricted to $\Omega^\perp$, and let $M=(H^2-\mathbf P^2)^{1/2}$ by the joint functional calculus. Then
+\[
+\inf\operatorname{Spec}\big(H|_{\Omega^\perp}\big)=\inf\operatorname{Spec}\big(M|_{\Omega^\perp}\big).
+\]
+In particular, $\operatorname{Spec}(H)\subseteq\{0\}\cup[m,\infty)$ if and only if $\Sigma\subseteq\{p:\,p_0>0,\ p^2\ge m^2\}$.
+\end{proposition}
+\begin{proof}
+Write $m_H=\inf_\Sigma p_0$ and $m_M=\inf_\Sigma\mu$, with $\mu(p)=(p_0^2-|\mathbf p|^2)^{1/2}$. Both are infima over the closed set $\Sigma$, by the spectral theorem.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \emph{$m_H\ge m_M$.} On $\overline V_+$, $p_0\ge\mu(p)$.
+\item \emph{$\Sigma$ is Lorentz invariant.} $U(\Lambda)$ commutes with the projection onto $\Omega^\perp$, since $U(\Lambda)\Omega$ is translation invariant and hence a multiple of $\Omega$. So the first hypothesis makes $\Sigma$ invariant under $\Lambda$.
+\item \emph{$m_H\le m_M$, timelike case.} If $p\in\Sigma$ has $\mu(p)>0$, a boost carries $p$ to $(\mu(p),\mathbf 0)\in\Sigma$, so $m_H\le\mu(p)$.
+\item \emph{$m_H\le m_M$, lightlike case.} If $p\ne0$ and $\mu(p)=0$, boosts along $\mathbf p$ give points of $\Sigma$ with $p_0$ arbitrarily small, so $m_H=0$.
+\item \emph{$m_H\le m_M$, origin.} If $0\in\Sigma$, then $m_H=0$ directly. (A spectral atom at $0$ on $\Omega^\perp$ would be a second invariant vector, so this can only happen through accumulation.)
+\end{itemize}
+The last statement follows by applying this to $\inf$ and using Lorentz invariance of $\Sigma$ again.
+\end{proof}
+\noindent \emph{Scope.} The gap of Theorem~\ref{thm:final}(ii)(a) concerns the semigroup reconstructed from spatially flowed loops, and that reconstruction carries no Lorentz action. The proposition converts it into an invariant mass gap only after three further steps:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \textup{(T)} and \textup{(E4)} hold;
+\item the reconstructed Hilbert space is the one on which the boosts act, so that the bound holds on all of $\Omega^\perp$ and not only on the cyclic subspace of one observable class;
+\item the boosts are constructed from the Euclidean rotations by analytic continuation.
+\end{itemize}
+A gap on the cyclic subspace of a smaller observable class gives no invariant mass gap for the full theory.
+
+\begin{remark}[Status]\label{w:rem:blockstate}
+\textup{(i)} Theorem~\ref{w:thm:blockstate}(a) and (c) are unconditional. Part (b) needs the limiting block laws not to charge the singular set of the coarse map. The condition is local: it concerns the finitely many bonds of one box at a time. A sufficient uniform form is $\lim_{\varepsilon\to0}\sup_j\omega_j\big(\min_{b}|\det A_b|<\varepsilon\big)=0$, the minimum taken over the next-level bonds of each box. By the portmanteau theorem, the limiting law then gives the open sets $\{\min_b|\det A_b|<\varepsilon\}$ mass at most that supremum, hence zero mass to $\{\det A_b=0\}$. It does not require any infinite-volume configuration to avoid the singular set at all bonds at once. That is a uniform small-bad-set statement of the kind of \textup{(Eg)} and Proposition~\ref{w:prop:dichotomy}, and it is open in the limit.
+\textup{(ii)} (Clus) on the block algebra follows from Corollary~\ref{w:cor:P1gap} with $m=b/(2\ell)$, if \textup{\hlink{w:hyp:P1}{(P1$'$)}} is posed with sources in the block algebras.
+\textup{(iii)} (T) and (E4) are the symmetry and regularity problem: restoring continuous translations and rotations from the dyadic and hypercubic ones. (NT) is \textup{\hlink{def:axiomC}{(I8)}} in block form; its quantitative, uniform-in-$a$ form is \hlink{hyp:NT}{(NT$_\ell$)}. None of them is proved here. Each symmetry input reduces to one estimate (\S\ref{w:sec:symred}). (T) reduces to a translation modulus for coarse Wilson loops (Lemma~\ref{w:lem:transmod}). Rotation invariance reduces to vanishing anisotropy at one angle with rational cosine (Corollary~\ref{w:cor:onerot}).
+\textup{(iv)} With all inputs, Theorem~\ref{w:thm:OSR4} gives a reflection-positive Euclidean theory on $\R^4$ with a mass gap on its local block algebra. Identifying it with Yang--Mills theory in the sense of the cited construction \hlink{cont:C1}{(C1)}--\hlink{cont:C5}{(C5)} is \textup{\hlink{def:OL}{(OL)}} for the block observables (Proposition~\ref{prop:OLfromBI}).
+\end{remark}
+
+\paragraph{Non-degeneracy of the block map.} Theorem~\ref{w:thm:blockstate}(b) needs the limiting block laws not to charge $\{\det A_b=0\}$. The next three statements reduce this to one local density bound. For a bond $b$ write $P_r=P_{b,r}(U)$, $r=1,\dots,19$, for the parallel transports along its paths, so that $A_b=\frac1{19}\sum_rP_r$, and put $\sigma(U)=1-\frac1N\Re\Tr U$.
+
+\begin{lemma}[Geometric exclusion]\label{w:lem:geomexcl}
+For each $r\ge2$ fix a null-homotopy of the closed path $\gamma_{b,r}\gamma_{b,1}^{-1}$ in the $2$-skeleton of the lattice, with plaquette list $p_{r,1},\dots,p_{r,k_r}$ (repetitions allowed). Let $\mathcal P_b$ be the set of plaquettes used, $k_b=\max_rk_r$, and $m_b$ the largest number of times any plaquette occurs in one list. Then for every $\delta_0\in(0,1)$,
+\[
+|\det A_b(U)|\le\delta_0\quad\Longrightarrow\quad\sum_{p\in\mathcal P_b}\sigma(U_p)\ \ge\ \frac{(1-\delta_0^{1/N})^2}{2N\,m_b\,k_b}.
+\]
+The constants depend only on $N$ and on the stencil.
+\end{lemma}
+\begin{proof}
+Each elementary move of the null-homotopy multiplies the holonomy by a conjugate of a plaquette holonomy $U_{p}^{\pm1}$. So $P_rP_1^{-1}=\prod_{i}h_iU_{p_{r,i}}^{\pm1}h_i^{-1}$ with $h_i\in SU(N)$, and by unitarity $\|P_r-P_1\|_{\mathrm{op}}=\|P_rP_1^{-1}-\mathbf 1\|_{\mathrm{op}}\le\sum_i\|U_{p_{r,i}}-\mathbf 1\|_{\mathrm{op}}$. Since $\|U-\mathbf 1\|_{\mathrm{op}}^2\le\|U-\mathbf 1\|_{\mathrm{HS}}^2=2N\sigma(U)$, Cauchy--Schwarz gives $\|P_r-P_1\|_{\mathrm{op}}^2\le2Nk_r\sum_i\sigma(U_{p_{r,i}})\le2Nk_bm_b\sum_{p\in\mathcal P_b}\sigma(U_p)$. Now $\|A_b-P_1\|_{\mathrm{op}}\le\max_r\|P_r-P_1\|_{\mathrm{op}}=:\delta$, and if $\delta<1$ the singular values of $A_b=P_1+(A_b-P_1)$ are at least $1-\delta$, so $|\det A_b|\ge(1-\delta)^N$. Hence $|\det A_b|\le\delta_0$ forces $\delta\ge1-\delta_0^{1/N}$.
+\end{proof}
+
+\begin{lemma}[Small-ball bound under Haar measure]\label{w:lem:smallball}
+Under Haar measure, the families $(P_{b,r})_r$ for different bonds are independent, and each is i.i.d.\ Haar on $SU(N)^{19}$ (Lemma~\ref{w:lem:condstruct}(ii)). There is $s_N>0$ with $\kappa_N(s)=\E_{\mathrm{Haar}}|\det\frac1{19}\sum_{r=1}^{19}g_r|^{-s}<\infty$ for $0<s<s_N$, so
+\[
+\mathrm{Haar}\big(|\det A_b|\le\varepsilon\big)\le\kappa_N(s)\,\varepsilon^{s}\qquad(\varepsilon>0,\ 0<s<s_N),
+\]
+with constants independent of $b$, $a$ and the volume.
+\end{lemma}
+\begin{proof}
+$f(g)=|\det\frac1{19}\sum_rg_r|^2$ is a real polynomial in the matrix entries, hence real-analytic on the compact connected real-analytic manifold $SU(N)^{19}$, and $f\not\equiv0$ since $f(\mathbf 1,\dots,\mathbf 1)=1$. By Atiyah's theorem \cite{Ati70}, applied in a finite atlas, $f^{-s/2}$ is integrable for $0<s<s_N$, for some $s_N>0$. Apply Chebyshev's inequality.
+\end{proof}
+
+\begin{lemma}[Uniform one-link sublevel bound]\label{w:lem:privsublevel}
+For every $R<\infty$ there are $q>0$ and $K<\infty$, depending only on $N$ and $R$, such that for every complex $N\times N$ matrix $C$ with $\|C\|_{\mathrm{op}}\le R$,
+\[
+\mathrm{Haar}_{SU(N)}\big\{U:\ |\det(C+U)|\le\varepsilon\big\}\le K\,\varepsilon^{q}\qquad(\varepsilon>0).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Non-vanishing.} Write $C=W_1\Sigma W_2$ with $W_i\in U(N)$ and $\Sigma=\operatorname{diag}(\sigma_k)$, $\sigma_k\ge0$. Choose $\varphi$ with $e^{iN\varphi}\det(W_1W_2)=1$. There are $N\ge2$ such values modulo $2\pi$, so we may take one with $e^{i\varphi}\ne-1$. Then $U=e^{i\varphi}W_1W_2\in SU(N)$ and $|\det(C+U)|=\prod_k|\sigma_k+e^{i\varphi}|>0$. Hence $f_C(U)=|\det(C+U)|^2$ does not vanish identically. Since $f_C$ is real-analytic and $SU(N)$ is connected, $f_C$ does not vanish identically on any open set.
+
+\emph{Uniform sublevel bound.} Every $f_C$ is a real linear combination of a fixed finite family of monomials, of degree at most $2N$, in the real and imaginary parts of the entries of $U$. By Kleinbock--Margulis \cite[Prop.~3.4]{KM98}, each point of $SU(N)$ has a chart neighbourhood $V$ and constants $C_V,\alpha_V>0$ such that every such combination $f$ satisfies $\lambda\{x\in B:|f(x)|<\varepsilon\}\le C_V(\varepsilon/\sup_B|f|)^{\alpha_V}\lambda(B)$ for every ball $B\subset V$. Here $\lambda$ is Lebesgue measure in the chart, and Haar measure has a density bounded above and below in it.
+
+Cover $SU(N)$ by finitely many such balls $B_i$. The map $C\mapsto\sup_{B_i}|f_C|$ is continuous and, by the first step, positive. Hence it has a positive minimum $m_i$ on $\{\|C\|\le R\}$. Summing over $i$ gives the claim for $|\det(C+U)|^2=f_C$, with $q=\frac12\min_i\alpha_{V_i}$.
+\end{proof}
+
+\begin{proposition}[Uniform non-degeneracy from a local density bound]\label{w:prop:nondeg}
+Let $\rho_{j,b}$ be the density, with respect to Haar measure on $SU(N)^{19}$, of the law of $(P_{b,r})_r$ under the periodic Wilson state at spacing $a_j$. Fix $\delta_0\in(0,1)$ and suppose
+\[
+K=\sup_{j,b}\ \operatorname*{ess\,sup}_{\{|\det A_b|\le\delta_0\}}\rho_{j,b}<\infty .
+\]
+Then $\sup_{j,b}\omega_j(|\det A_b|\le\varepsilon)\le K\kappa_N(s)\varepsilon^s$ for $\varepsilon\le\delta_0$. In particular, the condition of Remark~\ref{w:rem:blockstate}(i) holds, and every limit point gives zero mass to $\{\det A_b=0\}$.
+\end{proposition}
+\begin{proof}
+The law of $(P_{b,r})_r$ is absolutely continuous, because given the non-private links the paths are i.i.d.\ Haar (Lemma~\ref{w:lem:condstruct}(ii)) and the Wilson measure has a density with respect to Haar measure. Then $\omega_j(|\det A_b|\le\varepsilon)=\int_{\{|\det|\le\varepsilon\}}\rho_{j,b}\,d\mathrm{Haar}\le K\,\mathrm{Haar}(|\det A_b|\le\varepsilon)$, and Lemma~\ref{w:lem:smallball} applies.
+\end{proof}
+
+\begin{remark}[What the density bound requires]\label{w:rem:nondeg}
+\textup{(i)} \emph{No rate is needed.} Theorem~\ref{w:thm:blockstate}(b) needs only $\lim_{\varepsilon\to0}\sup_j\omega_j(\min_b|\det A_b|<\varepsilon)=0$ over the finitely many bonds of a box. The power $\varepsilon^s$ is a bonus.
+\textup{(ii)} \emph{A global $L^p$ bound fails.} H\"older's inequality would give the same conclusion from $\sup_j\|\rho_{j,b}\|_{L^p}<\infty$. But as $\beta\to\infty$ the law of the paths concentrates near configurations where they agree, so that bound fails along the trajectory. The bound is needed only on the near-singular set, which by Lemma~\ref{w:lem:geomexcl} lies inside $\{\sum_{\mathcal P_b}\sigma\ge c_b\}$, $c_b=(1-\delta_0^{1/N})^2/(2Nm_bk_b)$.
+\textup{(ii$'$)} \emph{Determinant and singular values.} Since $\|A_b\|_{\mathrm{op}}\le1$, $s_{\min}(A_b)\le|\det A_b|^{1/N}$, while $|\det A_b|\le s_{\min}(A_b)$. So a small-ball bound for $|\det A_b|$ controls the polar map near its singular set in the variable that governs its continuity. A bound for each finite bond set passes to every limit point. By countable subadditivity over an exhaustion, the limit then gives zero mass to the singular set at all bonds simultaneously.
+\textup{(ii$''$)} \emph{One private link at a time.} Conditioning on everything except one private link writes $\det A_b=19^{-N}\det(C+U)$, with $U$ Haar and $\|C\|\le18$. A bound for that conditional law needs a sublevel estimate uniform over the compact family of $C$. Lemma~\ref{w:lem:smallball} avoids this, because it integrates over all $19$ paths jointly, where the law is fixed. Lemma~\ref{w:lem:privsublevel} supplies the uniform estimate, with $R=18$. Under the Wilson conditional law of the link, with density $\rho_\eta=e^{-S_\eta}/Z_\eta$ with respect to Haar measure, it gives $\nu_\eta(|\det A_b|\le\varepsilon)\le\|\rho_\eta\|_\infty K(19^N\varepsilon)^q$. But $\|\rho_\eta\|_\infty\le e^{\operatorname{osc}S_\eta}\le e^{2(d-1)s_N\beta}$ grows with $\beta$. The one-link route therefore reduces the open point of (iii) to a bound on a single-link density on the near-singular set. It does not remove that point.
+\textup{(iii)} \emph{Why the bound is plausible and still open.} Given the non-private links $X$, the conditional density of the paths is $e^{-\beta S(X,g)}/Z(X)$. On the near-singular set the local action exceeds its value at aligned paths by an amount controlled by $c_b$. Turning this into a bound on $\rho_{j,b}$, uniform in $j$, needs three things: a separation measured from the conditional minimum, because the boundary can frustrate the patch; a lower bound on $Z(X)$ that is local and uniform in $X$; and, at blocked scales, control of the generated interactions. These are the same inputs as the energy-separation and domination hypotheses of a Gibbs small-ball argument, and they are open.
+\end{remark}
+
+\paragraph{Anti-concentration of the determinant of a coarse bond.}\label{dr:anti}
+The obligation is the uniform sublevel bound $\sup_{j,n,b}\mu_{j,n}\big(|\det A_b|\le\varepsilon\big)\le C\varepsilon^{\alpha}$ for the coarse bond matrix $A_b=A_0+\frac1{19}\,P\,u^{\epsilon}Q$ of Lemma~\ref{w:lem:privfactor}, with a private link $u$ on the selected path of the bond. What follows determines how much of it is true.
+
+\begin{proposition}[Conditional law of a private link, and quenched anti-concentration]\label{dr:prop:cond}
+Let $\mu_\beta$ be the Wilson measure, on a torus or on a box with fixed boundary links, $L\ge3$, $b$ a coarse bond and $u$ the chosen interior link of $(b,r)$, not a boundary link. Let $\mathcal F$ be generated by all links other than $u$.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item Given $\mathcal F$, $u$ has density $f(u)=e^{h(u)}/\int e^{h}\,d\mathrm{Haar}$ with respect to Haar measure, where $h(u)=\frac\beta N\sum_{p\ni u}\operatorname{Re}\operatorname{Tr}U_p$ is a sum over the $2(d-1)=6$ plaquettes containing $u$. Hence $e^{-12\beta}\le f\le e^{12\beta}$.
+\item $|\det A_b|=19^{-N}|\det(C+u^{\epsilon})|$ with $\epsilon=\pm1$, $C$ $\mathcal F$-measurable and $\|C\|_{\rm op}\le18$.
+\item $\mu_\beta\big(|\det A_b|\le s\,\big|\,\mathcal F\big)\le e^{12\beta}K\,(19^Ns)^q$, uniformly in the volume, the boundary links, the bond and $L$, with $q,K$ from Lemma~\ref{w:lem:privsublevel} at $R=18$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Terms of the Wilson action not containing $u$ are $\mathcal F$-measurable, and $|\operatorname{Re}\operatorname{Tr}U_p|\le N$, so $h\in[-6\beta,6\beta]$ and the ratio of the maximum and minimum of $f$ is at most $e^{12\beta}$. Since $f$ has Haar integral $1$, $e^{-12\beta}\le f\le e^{12\beta}$. (ii) By Lemma~\ref{fa:lem:selected}, $u$ lies on $\gamma_{b,r}$ only, so $g_{b,r'}$ for $r'\ne r$ are $\mathcal F$-measurable and $g_{b,r}=P\,u^{\epsilon}Q$ with $P,Q\in SU(N)$ $\mathcal F$-measurable. Then $A_b=A_0+\frac1{19}Pu^{\epsilon}Q$ with $A_0=\frac1{19}\sum_{r'\ne r}g_{b,r'}$, and $\det A_b=19^{-N}\det(C+u^\epsilon)\cdot(\det P\det Q)$ with $C=19P^{-1}A_0Q^{-1}$ and $\|C\|_{\rm op}\le18$. (iii) Combine (i), (ii), Lemma~\ref{w:lem:privsublevel} and the invariance of Haar measure under $u\mapsto u^{-1}$.
+\end{proof}
+
+\begin{proposition}[No quenched bound uniform in $\beta$]\label{dr:prop:noquenched}
+Let $N\ge2$ and $L\ge4$. There is a configuration $\xi$ of all links other than $u$ such that, for every $s>0$,
+\[
+\mu_\beta\big(|\det A_b|\le s\,\big|\,\mathcal F(\xi)\big)\ \longrightarrow\ 1\qquad(\beta\to\infty).
+\]
+So no bound $\sup_\xi\mu_\beta(|\det A_b|\le s\mid\mathcal F)\le Cs^\alpha$ holds uniformly in $\beta$.
+\end{proposition}
+\begin{proof}
+Let $u$ be at height $k$ on the line of $(b,r)$. The links of the six plaquettes through $u$, other than $u$, are two transverse links at height $k$, which lie on no path because transverse steps of paths occur only at coarse levels, and parallel links at height $k$ on neighbouring lines. Since $L\ge4$, every line $r'\ne r$ has an interior link at a height $k'\ne k$. Set every link of the torus equal to $1$, except, for each $r'\ne r$, the interior link of line $r'$ at a height $k'\ne k$. Set that link to $d_{r'}=\operatorname{diag}(e^{i\varphi},e^{-i\varphi},1,\dots,1)$ for nine values of $r'$ and to $\operatorname{diag}(e^{-i\varphi},e^{i\varphi},1,\dots,1)$ for the other nine, with $\cos\varphi=-\frac1{18}$. Then $g_{b,r'}=d_{r'}$, $P=Q=1$, and $C=\sum_{r'\ne r}d_{r'}$ has first diagonal entry $18\cos\varphi=-1$, so $\det(C+1)=0$. Every plaquette through $u$ has holonomy $u^{\pm1}$, so $h(u)=\frac{6\beta}{N}\operatorname{Re}\operatorname{Tr}u$, which has its unique maximum at $u=1$. The set $O=\{u:|\det(C+u)|<19^Ns\}$ is an open neighbourhood of $1$. Laplace's principle gives $\int_Oe^h\,d\mathrm{Haar}\big/\int e^h\,d\mathrm{Haar}\to1$ as $\beta\to\infty$.
+\end{proof}
+
+\begin{proposition}[Annealed anti-concentration at the bare step]\label{dr:prop:annealed}
+Let $\mu_\beta$ be the Wilson measure on a torus and $L\ge3$. For $0<s<(3/4)^N$ and every $\beta>0$,
+\[
+\mu_\beta\big(|\det A_b|\le s\big)\ \le\ \min\Big\{e^{12\beta}K\,(19^Ns)^q,\ \ \Theta_{N,L}(\beta)\Big\},\qquad\Theta_{N,L}(\beta)=C_NL^3\,\frac{1+\log\max(\beta,1)}{\max(\beta,1)},
+\]
+where the second term is the bad-bond bound of Proposition~\ref{w:prop:onebad} and is used only for $\beta\ge1$. Consequently
+\[
+\Omega_{N,L}(s):=\sup_{\beta>0}\ \sup_{\text{volume},\,b}\ \mu_\beta\big(|\det A_b|\le s\big)\ \longrightarrow\ 0\qquad(s\to0).
+\]
+\end{proposition}
+\begin{proof}
+The first term is Proposition~\ref{dr:prop:cond}(iii), averaged over $\mathcal F$. On a good bond, $s_{\min}(A_b)\ge\frac34$ (Lemma~\ref{w:lem:polar}), so $|\det A_b|\ge(3/4)^N$ and $\{|\det A_b|\le s\}\subseteq\{b\text{ bad}\}$. Proposition~\ref{w:prop:onebad} gives the second term. Given $\eta>0$ choose $\beta_\eta\ge1$ with the second term at most $\eta$ for $\beta\ge\beta_\eta$. Then choose $s$ with $e^{12\beta_\eta}K(19^Ns)^q\le\eta$.
+\end{proof}
+
+\begin{remark}[What this gives for (A7), and what the manuscript needs]\label{dr:rem:A7}
+\textup{(i)} \emph{Status.} At the bare step, $j=0$, a uniform anti-concentration holds (Proposition~\ref{dr:prop:annealed}): uniform in $\beta$, the volume and the bond, with the modulus $\Omega_{N,L}$. The modulus is not a power, although the Haar factor is (Lemma~\ref{w:lem:privsublevel}). The choice $\beta\approx\frac q{24}\log\frac1s$ makes the first term $O(s^{q/2})$ and the second term of order $\log\log\frac1s\big/\log\frac1s$. This gives only $\Omega_{N,L}(s)\lesssim\log\log\frac1s\big/\log\frac1s$, not a power. The power form of (A7) uniform in $\beta$ is open. It cannot come from the quenched route: Proposition~\ref{dr:prop:noquenched} a refutation refutes every bound uniform in the environment and in $\beta$.
+
+\textup{(ii)} \emph{Depth $j\ge1$.} The quenched route needs the conditional density of one depth-$j$ link, that is, the single-bond oscillation of $H_j$. That oscillation is not bounded at weak coupling (Proposition~\ref{prop:FCEfails}). The annealed route needs the one-bad-bond bound at depth $j$, with the depth-$j$ plaquette energy. The relocation bound gives at most a factor of order $L^4$ times its constant per step, which grows geometrically in $j$. A plaquette-energy bound uniform in $j$ is an ultraviolet statement and is open.
+
+\textup{(iii)} \emph{What the manuscript uses.} The coarse-field estimates are proved on the good branch (Proposition~\ref{w:prop:dichotomy}) and paid for on the bad branch by the bad-bond polymer bounds. They use nullity of the singular set and bad-bond probabilities, not (A7). (A7) with a power is needed only to remove the good-stratum cutoff through moments of $s_{\min}(A_b)^{-1}$. Since $\|A_b\|_{\rm op}\le1$ gives $s_{\min}(A_b)\ge|\det A_b|$, the weakest sufficient form there is $\sup\mathbb E[s_{\min}(A_b)^{-p}]<\infty$ for the $p$ used, which follows from (A7) with $\alpha>p$. The integrated form suffices. The supremum over environments is neither needed nor true.
+\end{remark}
+
+\subsubsection{A conditional reconstruction for the action density}\label{w:sec:condrecon}
+Proposition~\ref{w:prop:limits} concerns bounded functionals. For a local field the corresponding statement needs three hypotheses, none of which is proved; we record it to show exactly which conclusion rests on which.
+
+For a site $x\in a_j\Z^4$ let
+\[
+e_j(x)=\frac{\beta(a_j)}{a_j^4}\cdot\frac14\sum_{p\ni x}\sigma(U_p),
+\]
+the sum over the $24$ plaquettes with a corner at $x$. Since $\sigma(U_p)=\frac{a^4}{2N}\Tr F_{\mu\nu}^2+O(a^6)$ on smooth fields and $\beta=2N/g_0^2$, $e_j$ is a lattice version of the action density $g_0^{-2}\sum_{\mu<\nu}\Tr F_{\mu\nu}^2$, and $a_j^4\sum_xe_j(x)=\beta\sum_p\sigma(U_p)$. It is covariant under the hypercubic group and under reflections in lattice hyperplanes. For $Z_j>0$ and $f\in C_c^\infty(\R^4)$ put
+\[
+\mathcal O_j(f)=Z_j^{-1}\,a_j^4\sum_{x\in a_j\Z^4}f(x)\big(e_j(x)-\langle e_j(x)\rangle_j\big),\qquad S^j_n(f_1,\dots,f_n)=\big\langle\mathcal O_j(f_1)\cdots\mathcal O_j(f_n)\big\rangle_j .
+\]
+The subtraction removes the mean, which is of order $a_j^{-4}$. It does not remove the short-distance singularity of the correlations: for a field of dimension $4$ the two-point function is expected to behave like $|x-y|^{-8}$, which is not locally integrable, so $S^j_2(f,f)$ diverges as $j\to\infty$. We therefore use test functions with disjoint supports only. Perturbatively $Z_j=1+O(1/\log(1/a_j\Lambda_{\mathrm{YM}}))$, because $\beta(g)g^{-3}\Tr F^2$ is renormalization-group invariant; no such statement is used.
+
+\begin{theorem}[Conditional reconstruction for the action density]\label{w:thm:condrecon}
+Consider the following hypotheses on the states $\langle\cdot\rangle_j$ and the constants $Z_j$.
+\begin{itemize}[leftmargin=3.2em,itemsep=1pt]
+\item[\textup{(L1)}] \emph{Ultraviolet stability off the diagonal.} For all $n$, $\delta>0$, $R<\infty$ there are $k$ and $C$ such that $|S^j_n(f_1,\dots,f_n)|\le C\prod_i\|f_i\|_{C^k}$ for every $j$ with $a_j\le\delta/4$ and all $f_i\in C_c^\infty(B_R)$ whose supports are at mutual distance at least $\delta$.
+\item[\textup{(L2)}] \emph{Uniform gap.} The transfer matrices of the states $\langle\cdot\rangle_j$ satisfy $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ for dyadic $t$, with $m>0$ independent of $j$.
+\item[\textup{(L3)}] \emph{Rotation invariance.} Every limit in \textup{(i)} below is invariant under $SO(4)$.
+\end{itemize}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item Under \textup{(L1)} there is a subsequence along which $S^j_n(f_1,\dots,f_n)$ converges, for every $n$ and all $f_i\in C_c^\infty(\R^4)$ with pairwise disjoint supports. The limits $S_n$ are multilinear and symmetric, satisfy the bounds of \textup{(L1)}, are invariant under all translations and under the hypercubic group, and are reflection positive with respect to the hyperplane $x_0=0$. They define a Hilbert space $\mathscr H$, a vector $\Omega$, and a self-adjoint contraction semigroup $T_t=e^{-tH}$, $H\ge0$, $H\Omega=0$.
+\item Under \textup{(L1)} and \textup{(L2)}, $\operatorname{spec}(H)\subset\{0\}\cup[m,\infty)$ and $\Omega$ is the unique invariant vector.
+\item Under \textup{(L1)} and \textup{(L3)} the $S_n$ are invariant under the Euclidean group and reflection positive with respect to every hyperplane.
+\item If moreover $S_2\not\equiv0$, then $\mathscr H\ne\C\Omega$, and under \textup{(L2)} the two-point function decays exponentially in the time separation; it is then not the two-point function $c\,|x-y|^{-8}$, $c>0$, of the action density of the free massless theory.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Fix $n,\delta,R$. Bounded sets of $C^{k+1}_c(B_R)$ are precompact in $C^k$, so there is a countable family of $n$-tuples with supports at mutual distance at least $\delta/2$ that is $C^k$-dense among the tuples of (L1), with $k$ the index for $(n,\delta/2,R+\delta)$. A diagonal argument over $n$, $\delta=2^{-q}$, $R=2^q$ gives a subsequence converging on all these families; by multilinearity and (L1) the forms are equicontinuous, so the convergence extends, and the limits inherit the bounds. Symmetry and hypercubic invariance hold for each $j$. Each $S^j_n$ is invariant under translations by $a_j\Z^4$; the limit is therefore invariant under dyadic translations, and under all translations by continuity in $C^k$. For reflection positivity, let $\Theta$ be the reflection in $x_0=0$, a lattice hyperplane for every $j$, and $F$ a polynomial in the $\mathcal O_j(f)$ with $\operatorname{supp}f\subset\{x_0\ge\delta\}$, the test functions within each monomial having disjoint supports. For $a_j\le\delta/4$, $F$ depends on links at positive times only, $\Theta\mathcal O_j(f)=\mathcal O_j(\theta f)$ with $\theta f(x)=\overline{f(\Theta x)}$ by the covariance of $e_j$, and $\langle\Theta F\cdot F\rangle_j\ge0$ \cite{OS78}; all supports involved are disjoint, so the inequality passes to the limit. The reconstruction is the standard one \cite{OS73,OS75}: $\mathscr H$ is the completion of the space of such polynomials, with constants included, modulo null vectors, and $\Omega$ is the class of $1$. Time translation by dyadic $t\ge0$ is symmetric, and it is a contraction because $\langle\Theta(\tau_tF)\cdot\tau_tF\rangle_j\le\langle\Theta F\cdot F\rangle_j$ for each $j$, the lattice transfer matrix being a contraction; continuity in $t$ follows from continuity in $C^k$.
+
+(ii) For $\psi$ the class of $F$, (L2) gives $\langle\Theta F\cdot\tau_tF\rangle_j-|\langle F\rangle_j|^2\le e^{-mt}\langle\Theta F\cdot F\rangle_j$ for every $j$ and dyadic $t$; in the limit, $\langle\psi',T_t\psi'\rangle\le e^{-mt}\|\psi\|^2$ for $\psi'=\psi-\langle\Omega,\psi\rangle\Omega$. These $\psi'$ are dense in $\Omega^\perp$, and Lemma~\ref{w:lem:gap} applies.
+
+(iii) Translations and $SO(4)$ generate the Euclidean group, and rotations carry the hyperplane $x_0=0$ to every hyperplane through the origin.
+
+(iv) Let $S_2(f,g)\ne0$, with supports at distance $\delta>0$. By a partition of unity, $f$ and $g$ are finite sums of functions supported in balls of radius $\delta/32$, so $S_2(f',g')\ne0$ for one pair of these. The centers of the two balls differ by at least $\delta/4$ in some coordinate, so a coordinate hyperplane separates them; by hypercubic and translation invariance we may take it to be $x_0=0$, with $g'$ on the positive side. Then $S_2(f',g')=\langle\mathcal O(\theta f')\Omega,\mathcal O(g')\Omega\rangle$, so $\mathcal O(g')\Omega\ne0$, and it lies in $\Omega^\perp$ because $S_1=0$. By (ii), for $f,g$ supported at positive times, $|S_2(\theta f,\tau_tg)|=|\langle\mathcal O(f)\Omega,T_t\mathcal O(g)\Omega\rangle|\le e^{-mt}\|\mathcal O(f)\Omega\|\,\|\mathcal O(g)\Omega\|$.
+\end{proof}
+
+
+
+
+
+
+\subsubsection{Reduction of the symmetry inputs}\label{w:sec:symred}
+Theorems~\ref{w:thm:OSR4} and~\ref{w:thm:condrecon} leave two symmetry inputs. The first is continuous translations: (T) for the block algebra, while for the action density they are already proved, by continuity in $C^k$. The second is rotations: (E4) and (L3). This subsection reduces each of them to one estimate. It also records the spectral facts that govern time regularity. Write $\Gamma=a_*\Z[1/L]^4$, which is dense in $\R^4$. For $\gamma\in\Gamma$, $\tau_\gamma$ is the translation of block observables: at a level $n$ with $\gamma\in\ell_n\Z^4$ it is a lattice translation, and at coarser levels it acts through $F\mapsto F\circ Q$. Put $\|F\|_S=S(|F|^2)^{1/2}$.
+
+\begin{lemma}[Translation modulus]\label{w:lem:transmod}
+Assume the hypothesis of Theorem~\ref{w:thm:blockstate}(b), and let $\mathcal C$ be the set of $F\in\mathfrak A$ with $\|\tau_\gamma F-F\|_S\to0$ as $\gamma\to0$ in $\Gamma$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\mathcal C$ is a $\Gamma$-invariant $*$-subalgebra of $\mathfrak A$ that contains the constants and is closed under uniform limits in $\mathfrak A$.
+\item For $F_1,\dots,F_n\in\mathcal C$ and $\gamma_i,\gamma_i'\in\Gamma$,
+\[
+\Big|S\Big(\prod_i\tau_{\gamma_i}F_i\Big)-S\Big(\prod_i\tau_{\gamma'_i}F_i\Big)\Big|\le\sum_{i=1}^n\Big(\prod_{k\ne i}\|F_k\|_\infty\Big)\,\|\tau_{\gamma_i-\gamma'_i}F_i-F_i\|_S ,
+\]
+so the Schwinger functions extend uniquely to continuous functions on $(\R^4)^n$. The unitaries $U(\gamma)[F]=[\tau_\gamma F]$ extend to a strongly continuous unitary representation of $\R^4$ on the closure of $\mathcal C$ in $L^2(S)$.
+\item $\mathcal C=\mathfrak A$ as soon as $\mathcal C$ contains the real and imaginary parts of the coarse Wilson loops of every level, that is, the functions $d_R^{-1}\chi_R$ of the products of $V^{(n)}$ along closed coarse paths.
+\item $F\in\mathfrak A_n(O)$ lies in $\mathcal C$ if there is $\omega_F$ with $\omega_F(r)\to0$ as $r\downarrow0$ such that, for every $\gamma\in\Gamma$,
+\[
+\limsup_{j\to\infty}\ \omega_j\big(|(\tau_\gamma F)^{(j)}-F^{(j)}|^2\big)\le\omega_F(|\gamma|)^2 .
+\]
+For $j$ large, $(\tau_\gamma F)^{(j)}$ is the exact lattice translate of $F^{(j)}$.
+\end{enumerate}
+In particular, \textup{(T)} of Theorem~\ref{w:thm:OSR4} holds when \textup{(iv)} is verified for the coarse Wilson loops.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{w:thm:blockstate}(c), $S\circ\tau_\gamma=S$, so $\tau_\gamma$ is isometric for $\|\cdot\|_S$; it is also isometric for $\|\cdot\|_\infty$. (i) For bounded $F,G$, $\|\tau(FG)-FG\|_S\le\|F\|_\infty\|\tau G-G\|_S+\|G\|_\infty\|\tau F-F\|_S$, and $\|\tau\bar F-\bar F\|_S=\|\tau F-F\|_S$. Invariance gives $\|\tau_\gamma\tau_\delta F-\tau_\delta F\|_S=\|\tau_\gamma F-F\|_S$. Finally, $\|\tau G-G\|_S\le2\|G-F\|_\infty+\|\tau F-F\|_S$. (ii) Telescope over $i$, write $\tau_{\gamma_i}F_i-\tau_{\gamma'_i}F_i=\tau_{\gamma'_i}(\tau_{\gamma_i-\gamma'_i}F_i-F_i)$, and use $|S(AB)|\le\|A\|_\infty\|B\|_S$. Uniform continuity on the dense set $\Gamma^n$ gives the extension. $U$ is a unitary representation of $\Gamma$, and $\|U(\gamma)\psi-U(\gamma')\psi\|=\|U(\gamma-\gamma')\psi-\psi\|$, so $\gamma\mapsto U(\gamma)\psi$ is uniformly continuous on $\Gamma$ for $\psi$ in the image of $\mathcal C$, hence on its closure, and extends to $\R^4$. (iii) For each $n$ and $O$, the coarse Wilson loops generate a $*$-algebra that separates coarse gauge orbits on the compact space $SU(N)^{B_n(O)}$, so by \cite{Dur80} and Stone--Weierstrass it is uniformly dense in $\mathfrak A_n(O)$, as in the proof of Proposition~\ref{w:prop:limits}; apply (i). (iv) $|\tau_\gamma F-F|^2\in\mathfrak A_m(O')$ for some $m\ge n$ and some box $O'$. By Theorem~\ref{w:thm:blockstate}(a)--(b), $\|\tau_\gamma F-F\|_S^2$ is the limit of $\omega_{j_r}$ applied to its realizations, which is at most $\omega_F(|\gamma|)^2$.
+\end{proof}
+
+\begin{lemma}[One irrational rotation suffices]\label{w:lem:onerot}
+Let $(S_n)$ be multilinear forms on $C_c^\infty(\R^4)$-tuples with pairwise disjoint supports, satisfying the bounds of \textup{(L1)} and invariant under the hypercubic group. Let $I\subset O(4)$ be the set of $g$ with $S_n(f_1\circ g^{-1},\dots,f_n\circ g^{-1})=S_n(f_1,\dots,f_n)$ for all $n$ and all such tuples. Then $I$ is a closed subgroup of $O(4)$ containing the hypercubic group. If $I$ contains one rotation $R_\theta$ in a coordinate plane with $\theta/\pi\notin\mathbb Q$, then $I=O(4)$.
+\end{lemma}
+\begin{proof}
+$I$ is a group, since $f\circ(gh)^{-1}=(f\circ h^{-1})\circ g^{-1}$. Elements of $O(4)$ preserve the balls $B_R$ and the distances between supports, so they preserve the admissible tuples. For $f\in C_c^\infty(B_R)$, the map $g\mapsto f\circ g^{-1}$ is continuous into $C^k_c(B_R)$, and $\|f\circ g^{-1}\|_{C^k}\le C_k\|f\|_{C^k}$. Multilinearity and \textup{(L1)} then make $g\mapsto S_n(f_1\circ g^{-1},\dots)$ continuous, so $I$ is closed. By Kronecker's theorem the closure of $\{R_\theta^m\}$ is the rotation group $SO(2)$ of that plane. For every pair $\mu<\nu$, a permutation matrix in the hypercubic group conjugates it to $SO(2)_{\mu\nu}$, so $SO(2)_{\mu\nu}\subset I$. The group generated by these subgroups is path-connected. Its closure is a closed connected subgroup whose Lie algebra contains every generator of a coordinate-plane rotation; these span $\mathfrak{so}(4)$, so the closure is $SO(4)$. The hypercubic group contains a reflection, and $O(4)=SO(4)\cup r\,SO(4)$ for any reflection $r$.
+\end{proof}
+
+\begin{corollary}[(L3) at one rational angle]\label{w:cor:onerot}
+Let $R$ be the rotation of the $(x_0,x_1)$-plane with $\cos\theta=\frac35$, $\sin\theta=\frac45$, acting as the identity on $x_2,x_3$. Under \textup{(L1)}, hypothesis \textup{(L3)} of Theorem~\ref{w:thm:condrecon} holds if and only if, along the subsequence of Theorem~\ref{w:thm:condrecon}(i),
+\[
+\lim_{r\to\infty}\Big(S^{j_r}_n(f_1\circ R^{-1},\dots,f_n\circ R^{-1})-S^{j_r}_n(f_1,\dots,f_n)\Big)=0
+\]
+for all $n$ and all admissible tuples. $R$ maps $5a_j\Z^4$ into $a_j\Z^4$, so this is a comparison between two lattice smearings at one fixed angle.
+\end{corollary}
+\begin{proof}
+By Niven's theorem, a rational multiple $\theta$ of $\pi$ with $\cos\theta\in\mathbb Q$ has $\cos\theta\in\{0,\pm\frac12,\pm1\}$, so $\theta/\pi\notin\mathbb Q$. Both terms converge, by Theorem~\ref{w:thm:condrecon}(i) applied to the tuples $(f_i)$ and $(f_i\circ R^{-1})$, so the displayed condition is $R\in I$. Apply Lemma~\ref{w:lem:onerot}. The entries of $R$ are integers divided by $5$.
+\end{proof}
+
+\begin{lemma}[Dimension-four densities with hypercubic symmetry]\label{w:lem:dimfour}
+Let $T_{\mu\nu\rho\sigma}$ be real, antisymmetric in $(\mu\nu)$ and in $(\rho\sigma)$, and symmetric under $(\mu\nu)\leftrightarrow(\rho\sigma)$. Put $Q_T(F)=\sum T_{\mu\nu\rho\sigma}\Tr(F_{\mu\nu}F_{\rho\sigma})$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=0pt]
+\item If $T$ is invariant under the hyperoctahedral group (permutations and sign changes of the four coordinates), then $Q_T=c\sum_{\mu<\nu}\Tr F_{\mu\nu}^2$.
+\item If $T$ is invariant only under permutations and sign changes of $x_1,x_2,x_3$ and under $x_0\mapsto-x_0$, then $Q_T=c_E\sum_i\Tr F_{0i}^2+c_B\sum_{i<j}\Tr F_{ij}^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The sign change of $x_\alpha$ multiplies $T_{\mu\nu\rho\sigma}$ by $(-1)^{k}$, with $k$ the number of indices equal to $\alpha$. So $T\ne0$ only if every value occurs an even number of times among $\mu,\nu,\rho,\sigma$. Since $\mu\ne\nu$ and $\rho\ne\sigma$, this forces $\{\rho,\sigma\}=\{\mu,\nu\}$. The surviving coefficients are $t_{\mu\nu}=T_{\mu\nu\mu\nu}$, with $\mu<\nu$. In (a), permutations make $t_{\mu\nu}$ constant. In (b), they make it constant separately on the pairs $\{0,i\}$ and $\{i,j\}$.
+\end{proof}
+\noindent The parity-odd density $\epsilon_{\mu\nu\rho\sigma}\Tr F_{\mu\nu}F_{\rho\sigma}$ is excluded by a single sign change.
+
+The lemma has two consequences, and one limit.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \emph{Isotropic action.} For the isotropic Wilson action, local $O(4)$-breaking densities have dimension at least six. This is the structural reason for an $O(a^2)$ defect in (L3).
+\item \emph{Spatially flowed observables.} These have only the symmetry of (b), so a dimension-four electric--magnetic asymmetry $c_E\ne c_B$ is allowed. At fixed flow time it need not vanish as $a\to0$; it can vanish only as the flow time tends to $0$. The flow must therefore be removed (Lemma~\ref{w:lem:flowinterp}) before a rotation is tested, and not after.
+\item \emph{What it does not give.} It classifies local densities only. It bounds no nonperturbative coefficient, and it does not prove (L3).
+\end{itemize}
+
+\begin{remark}[Where a rotation can be compared]\label{w:rem:O4frame}
+\textup{(i)} \emph{No rotation-invariant reference state on a lattice algebra.} A rotation $R$ outside the hypercubic group maps no lattice or block configuration space to itself. So there is no state $S^0_j$ on the block algebra with $S^0_j(RF)=S^0_j(F)$, and an interpolation ``from an $O(4)$-invariant reference to the actual block measure'' is not defined. The well-posed comparison is the one in Corollary~\ref{w:cor:onerot}: two smearings $f$ and $f\circ R^{-1}$ of one local field, evaluated in the same lattice state, where $R$ acts only on test functions.
+\textup{(ii)} \emph{The block action stays anisotropic.} At fixed physical block scale $\ell$, the block interaction lives on a lattice of spacing $\ell$. Under \textup{(R3)} it converges to a limit $\Phi^\infty$ that is hypercubic and in general not rotation invariant in any sense. Its anisotropy does not tend to $0$ as $a\to0$. The Symanzik coefficients $a_j^2c_\nu$ refer to the fine cutoff $a_j$ and to a continuum effective description; they are not coefficients of the block measure. A target of the form ``anisotropic block couplings $\to0$'' is therefore false in the block frame. Rotation invariance is a property of the limiting Schwinger functions, to be tested as in (i).
+\textup{(iii)} \emph{Symanzik densities are not \hlink{w:hyp:P1}{(P1$'$)} sources.} The dimension-six densities $o_\nu$ are unbounded functions of the continuum field, and they are not lattice observables. Lemma~\ref{w:lem:srcclosure} covers bounded gauge-invariant lattice observables. An insertion bound for $o_\nu$ needs a lattice representative together with moment bounds uniform in $a$, as in \textup{(L1)}.
+\textup{(iv)} \emph{What the conditional recursions give.} Discrete recursions $\mathbf c_{j+1}=b^{-\Omega}(I+g_j^2\mathbf A+\mathbf E_j)\mathbf c_j+\mathbf r_j$ give decay $b^{-\omega j}(1+j)^p$ once their coefficients are bounded; $\sum g_k^2\asymp\log j$ produces the logarithm. They describe the expected universality class. They do not bound the lattice Schwinger functions of (i), which is what (L3) needs.
+\end{remark}
+
+\begin{lemma}[Energy domain and time regularity]\label{w:lem:energydomain}
+Let $H\ge0$ be self-adjoint, $\psi$ a vector with spectral measure $\rho_\psi$, and $\Delta_t(\psi)=\langle\psi,(1-e^{-tH})\psi\rangle$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $t\mapsto\Delta_t(\psi)/t$ is nonincreasing, and $\lim_{t\downarrow0}\Delta_t(\psi)/t=\|H^{1/2}\psi\|^2\in[0,\infty]$. So $\Delta_t(\psi)\le Ct$ for all $t>0$ if and only if $\psi\in\mathrm{Dom}(H^{1/2})$ with $\|H^{1/2}\psi\|^2\le C$.
+\item For $0<\alpha<\frac12$, put $K_1=\sup_{t>0}t^{-2\alpha}\Delta_t(\psi)$ and $K_2=\sup_{E>0}E^{2\alpha}\rho_\psi([E,\infty))$. Then $(1-e^{-1})K_2\le K_1\le\frac{2-2\alpha}{1-2\alpha}K_2$.
+\item For $0<q\le1$, $\Delta_t(\psi)\le t^{q}\int E^{q}\,d\rho_\psi(E)$, since $1-e^{-u}\le\min(1,u)\le u^q$. A uniform fractional energy moment is a sufficient condition for (ii); for $q<1$ it is strictly stronger than the tail bound.
+\item For $a>0$, $\delta\in(0,1)$ and $D_a(\psi)=a^{-1}\Delta_a(\psi)$,
+\[
+D_a(\psi)\le\|H^{1/2}\psi\|^2\le\frac{\log(1/\delta)}{1-\delta}\,D_a(\psi)+\int_{(a^{-1}\log(1/\delta),\infty)}E\,d\rho_\psi(E).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $x\mapsto(1-e^{-x})/x$ is decreasing on $(0,\infty)$ with limit $1$ at $0$; apply monotone convergence to $\int(1-e^{-tE})t^{-1}d\rho_\psi$. (ii) $\Delta_t\ge\int_{[1/t,\infty)}(1-e^{-tE})\,d\rho_\psi\ge(1-e^{-1})\rho_\psi([1/t,\infty))$, which gives the left inequality. For the right, $1-e^{-x}\le\min(1,x)$, and
+\[
+t\int_{[0,1/t)}E\,d\rho_\psi\le t\int_0^{1/t}\rho_\psi([u,\infty))\,du\le\frac{K_2\,t^{2\alpha}}{1-2\alpha},
+\]
+while $\rho_\psi([1/t,\infty))\le K_2t^{2\alpha}$. (iii) The left inequality is $1-e^{-x}\le x$. For the right, $1-e^{-x}$ is concave, so on $[0,\log(1/\delta)]$ it lies above its chord: $x\le\frac{\log(1/\delta)}{1-\delta}(1-e^{-x})$. Apply this with $x=aE$ for $aE\le\log(1/\delta)$, and keep the remaining energies as they are.
+\end{proof}
+
+\begin{lemma}[Flow removal with rates]\label{w:lem:flowinterp}
+Let $S$ be a translation-invariant state on an algebra containing $F$ and a family $(F^s)_{0<s\le1}$. Suppose that, for $|x|\le1$, $\|F^s-F\|_S\le Cs^q$ and $\|\tau_xF^s-F^s\|_S\le Cs^{-p}|x|^{1/2}$, with $p,q>0$. Then $\|\tau_xF-F\|_S\le3C|x|^{q/(2(p+q))}$ for $|x|\le1$. If the two bounds hold for the lattice states uniformly in $j$, so does the conclusion.
+\end{lemma}
+\begin{proof}
+By invariance, $\|\tau_xF-F\|_S\le2\|F-F^s\|_S+\|\tau_xF^s-F^s\|_S\le2Cs^q+Cs^{-p}|x|^{1/2}$. Take $s=|x|^{1/(2(p+q))}\le1$.
+\end{proof}
+
+\begin{remark}[What the symmetry problem now consists of]\label{w:rem:symred}
+\textup{(i)} \emph{Translations.} By Lemma~\ref{w:lem:transmod}, \textup{(T)} for the block algebra is one estimate: a translation modulus for the coarse Wilson loops, needed only as $j\to\infty$ at each fixed $\gamma$. For such $\gamma$ the translation is eventually an exact lattice translation, so no interpolation of lattice fields is needed. Moduli for single generators suffice, because $\mathcal C$ is automatically closed under products. For spatially flowed loops the natural mechanism is a swept-surface bound: a uniform $L^2$ bound on the flowed curvature over tubes of bounded volume gives the modulus $|x|^{1/2}$ for the norm in spatial directions. Spatial flow does not regularize in time, so the temporal modulus is a separate input. A four-dimensional flow would supply it, but spoils the exact time supports that reflection positivity uses (the discussion after Proposition~\ref{w:prop:limits}).
+
+\textup{(ii)} \emph{Rotations.} By Corollary~\ref{w:cor:onerot}, \textup{(L3)} is equivalent to vanishing anisotropy at one fixed angle with rational cosine. The analogue of Lemma~\ref{w:lem:onerot} holds with $O(3)$ and the cubic group of the slices, for observables that carry only spatial rotations, such as spatially flowed loops. For the block algebra, \textup{(E4)} also needs a transport of block observables between orientations. The $19$-path map is covariant only under the hypercubic group, and such a transport is not defined here. The action-density observables of \S\ref{w:sec:condrecon} avoid this, because the transport $f\mapsto f\circ g^{-1}$ of test functions is continuous.
+
+\textup{(iii)} \emph{Time regularity and the cutoff.} Lemma~\ref{w:lem:energydomain}(i) identifies a uniform H\"older-$\frac12$ bound in Euclidean time for the squared reflection-positive norm with a uniform bound on the energy of the vector. Part (ii) is the exact exchange between weaker H\"older exponents and spectral tails. Part (iii) shows that a uniform one-step Dirichlet bound controls the energy only together with the spectral weight above the cutoff scale $a^{-1}\log(1/\delta)$: a bound on $a^{-1}\langle\psi,(1-\mathsf T_a)\psi\rangle$ alone does not put $\psi$ in $\mathrm{Dom}(H_a^{1/2})$ uniformly in $a$.
+
+\textup{(iii$'$)} \emph{Time-zero observables.} For $F$ supported in the slice $x_0=0$, $\theta F=F$, and with $\psi=[F]-S(F)\Omega$ one has $\|\tau_tF-F\|^2_{L^2(S)}=2\langle\psi,(1-e^{-tH})\psi\rangle$ for $t\in\Gamma$. So the temporal modulus of such an observable is exactly the quantity of Lemma~\ref{w:lem:energydomain}. The atom of $\rho_\psi$ at $E=0$ contributes nothing to it. By the triangle inequality and invariance, a spatial modulus $C_s|x_{\mathrm{sp}}|^2$ and a temporal modulus $C_t|t|$ combine to $\|\tau_xF-F\|^2\le4C_s|x_{\mathrm{sp}}|^2+4C_t|t|$, that is, exponent $\frac12$ for the norm. The estimates are needed only at dyadic displacements, along $j\to\infty$; continuity in $t$ at fixed $j$ is not needed.
+
+\textup{(iii$''$)} \emph{Interpolating interactions.} If two interactions are written over the same reference measure with the same polymer supports, their convex combination $\Phi^{(t)}=(1-t)\Phi^{(0)}+t\Phi^{(1)}$ has $\sup|\Phi^{(t)}_X|\le B_X=\max_s\sup|\Phi^{(s)}_X|$, so $|e^{-\Phi^{(t)}_X}-1|\le e^{B_X}-1$. Every Koteck\'y--Preiss norm along the path is therefore bounded by the endpoint envelope $\sup_x\sum_{X\ni x}e^{a|X|}(e^{B_X}-1)$. This is an elementary fact. Its use for rotations requires a local representation of the rotated insertion in the same chart, which is not available here; Corollary~\ref{w:cor:onerot} avoids the interpolation altogether.
+
+\textup{(iv)} \emph{Flow removal.} Lemma~\ref{w:lem:flowinterp} carries a modulus from flowed to unflowed observables only with rates. Qualitative convergence $F^s\to F$ together with a constant $C_s\to\infty$ gives nothing.
+
+\textup{(v)} \emph{Separation of the two legs.} The inputs here concern the continuum limit and its symmetries. They are independent of \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}}, which enter only through \textup{(Clus)} and the bounds of Theorem~\ref{thm:final}. Neither leg is used to prove the other.
+\end{remark}
+
+\begin{lemma}[The clustering bound on bounded gauge-invariant observables]\label{w:lem:srcclosure}
+Let $\bar\cA$ be the set of bounded measurable gauge-invariant functions of finitely many links whose support lies in a time slab of bounded thickness. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$ with constants $(a_0,b,r)$. Then, on every periodic lattice of Theorem~\ref{thm:final}, uniformly in $a\le a_*$ and in the volume,
+\[
+|\Cov(F,G)|\le 4r^{-2}n_Fa_0\,e^{-b\,d(F,G)/(2\ell)}\qquad\text{for }F,G\in\bar\cA,\ \|F\|_\infty,\|G\|_\infty\le1,
+\]
+with $n_F$ and $d(F,G)$ as in Theorem~\ref{thm:final}(i)(a). In particular this holds for every block generator $f\big((V_b)_{b\in X}\big)$, with $X$ a finite set of coarse bonds and $f$ bounded, measurable and invariant under coarse gauge transformations.
+\end{lemma}
+\begin{proof}
+Fix the lattice, and let $E_F=\operatorname{supp}F$. The law $\mu_{E_F}$ of the links in $E_F$ is invariant under the compact group $G_F$ of gauge transformations at the endpoints of these links. Continuous functions are dense in $L^1(\mu_{E_F})$. Composing with the radial retraction onto the disc of radius $\|F\|_\infty$ does not increase the distance to $F$. Averaging over $G_F$ does not increase it either, because $F$ and $\mu_{E_F}$ are invariant. So there are continuous gauge-invariant $F_k$ on $SU(N)^{E_F}$ with $\|F_k\|_\infty\le\|F\|_\infty$ and $\|F_k-F\|_{L^1}\to0$. By \cite{Dur80} and Stone--Weierstrass, as in the proof of Proposition~\ref{w:prop:limits}, each $F_k$ is a uniform limit of polynomials in Wilson loops supported in $E_F$. These lie in $\cA$, have support in $E_F$, and can be taken of norm at most $\|F\|_\infty+\varepsilon$. Treat $G$ in the same way. For bounded $P,Q$,
+\[
+|\Cov(F,G)-\Cov(P,Q)|\le2\|F-P\|_{L^1}\|G\|_\infty+2\|P\|_\infty\|G-Q\|_{L^1}.
+\]
+Theorem~\ref{thm:final}(i)(a), applied to $P/(1+\varepsilon)$ and $Q/(1+\varepsilon)$, bounds $|\Cov(P,Q)|$ by $(1+\varepsilon)^2$ times the claimed right side, since $\operatorname{supp}P\subset E_F$ and $\operatorname{supp}Q\subset E_G$; this bound does not depend on the approximants. Let the approximation errors and $\varepsilon$ tend to $0$. For block generators: a fine gauge transformation $g$ acts on $A_b$ by $A_b\mapsto g_xA_bg_y^{-1}$, with $x,y$ the coarse endpoints of $b$, and $\Pi(g_xAg_y^{-1})=g_x\Pi(A)g_y^{-1}$. So $f\circ Q$ is gauge-invariant. It is defined off $\{\det A_b=0\}$, a proper algebraic set and hence Haar-null, and the Wilson measure is absolutely continuous with respect to Haar measure.
+\end{proof}
+
+\begin{lemma}[Smeared bounded generators]\label{w:lem:smeared}
+Let $O\in\bar\cA$ (Lemma~\ref{w:lem:srcclosure}) with $\|O\|_\infty\le1$ and support in a box of physical side $s$ containing $0$, and let $O_x=\tau_xO$ for $x\in a_j\Z^4$. For bounded, compactly supported $g$ on $\R^4$, put $F_j(g)=a_j^4\sum_{x\in a_j\Z^4}g(x)\,O_x$, and let $\omega_j$ be translation-invariant states at spacing $a_j$; in (ii), the periodic states of Theorem~\ref{thm:final}.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Unconditional.} $|F_j(g)-F_j(g')|\le\|g-g'\|_\infty\,|B+B_{a_*}|$ whenever $g,g'$ vanish off a bounded set $B$. Hence the Schwinger functions $\omega_j(F_j(g_1)\cdots F_j(g_n))$ have convergent subsequences for all $g_i\in C_c(\R^4)$. Every limit is invariant under all translations, and satisfies \textup{(T)} on the algebra generated by the $F(g)$.
+\item \emph{Under \textup{\hlink{w:hyp:P1}{(P1$'$)}}.} Let $\varphi(t)=\min\big\{2,\ 4r^{-2}n_sa_0\,e^{-b(t-s)_+/(2\ell)}\big\}$, with $n_s$ the largest number of blocks met by a box of side $s$, and $K=\int_{\R^4}\varphi\big((|w|_\infty-a_*)_+\big)\,dw<\infty$. Then, uniformly in $j$ and in $g$,
+\[
+\Var_{\omega_j}\big(F_j(g)\big)\le K\,a_j^4\sum_x|g(x)|^2 ,
+\]
+and for $g\in C^1_c$ and $\gamma\in a_j\Z^4$, $\|\tau_\gamma F_j(g)-F_j(g)\|_{L^2(\omega_j)}^2\le K\,|\gamma|^2\,\|\nabla g\|_\infty^2\,|\operatorname{supp}g+B_{|\gamma|+a_*}|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $|O_x|\le1$, and $a_j^4\#\{x\in a_j\Z^4\cap B\}\le|B+B_{a_*}|$. Bounded and equicontinuous families on a separable space give a diagonal subsequence, as in the proof of Theorem~\ref{w:thm:condrecon}(i). For $\gamma\in a_j\Z^4$, $\tau_\gamma F_j(g)=F_j(g(\cdot-\gamma))$ exactly, so the limits are invariant under $\Gamma'=\bigcup_ja_j\Z^4$, which is dense; continuity in $g$ extends the invariance to $\R^4$. The bound $\|F(g(\cdot-\gamma))-F(g)\|\le\|g(\cdot-\gamma)-g\|_\infty|B+B_{a_*}|\to0$ is a modulus in the sense of Lemma~\ref{w:lem:transmod}. The proof of that lemma applies verbatim to the positive functional the limit defines on the $*$-algebra generated by the symbols $F(g)$, since $F_j(g)$ is linear in $g$; this gives \textup{(T)}.
+(ii) $\bar O_x\in\bar\cA$, and the supports of $O_x,O_y$ are at distance at least $(|x-y|_\infty-s)_+$. Lemma~\ref{w:lem:srcclosure}, together with $|\Cov|\le2$, gives $|\Cov(\bar O_x,O_y)|\le\varphi(|x-y|_\infty)$. With $|g(x)g(y)|\le\frac12(|g(x)|^2+|g(y)|^2)$,
+\[
+\Var\big(F_j(g)\big)\le a_j^8\sum_{x,y}|g(x)||g(y)|\varphi(|x-y|_\infty)\le\Big(a_j^4\sum_x|g(x)|^2\Big)\sup_xa_j^4\sum_y\varphi(|x-y|_\infty).
+\]
+Since $\varphi$ is nonincreasing and $|w|_\infty\le|z|_\infty+a_j/2$ on the cube of side $a_j$ around $z$, $a_j^4\sum_z\varphi(|z|_\infty)\le K$. For the increment, $\E[F_j(g(\cdot-\gamma)-g)]=0$ by translation invariance, so the squared norm is a variance, and $|g(x-\gamma)-g(x)|\le|\gamma|\,\|\nabla g\|_\infty$ on $\operatorname{supp}g+B_{|\gamma|}$.
+\end{proof}
+
+\begin{remark}[Scope of the smeared route]\label{w:rem:smeared}
+\textup{(i)} For smeared bounded generators, \textup{(T)} is automatic. \textup{\hlink{w:hyp:P1}{(P1$'$)}} adds an $L^2$ bound: the covariance operator of the smeared field is bounded on $L^2(\R^4)$ by $K$, independently of the size of the support. The rotation input of Corollary~\ref{w:cor:onerot} is not automatic: $O$ is covariant only under the hypercubic group.
+\textup{(ii)} A positive variance $\Var_{\omega_j}(O)>0$ at each spacing does not pass to the limit. A limiting vector $[F(g)]-S(F(g))\Omega\ne0$ is the input \textup{(NT)} of Theorem~\ref{w:thm:OSR4}, or \hlink{hyp:NT}{(NT$_\ell$)} in quantitative form.
+\textup{(iii)} The Stone--Weierstrass step in Lemma~\ref{w:lem:transmod}(iii) takes place on the fixed coarse configuration space $SU(N)^{B_n(O)}$ of a dyadic box $O$, so it involves no approximation that has to be uniform in $j$. Approximating a block observable by fine-lattice loops would need such uniformity, and it is not used.
+\textup{(iv)} In the energy of a vector, only the part orthogonal to $\Omega$ counts: the spectral atom of $\rho_\psi$ at $E=0$ contributes nothing in Lemma~\ref{w:lem:energydomain}.
+\textup{(v)} \emph{Source class.} Lemma~\ref{w:lem:srcclosure} puts the canonical block generators, and every fixed finite product of them, inside the clustering bound. The constant depends only on the number of blocks met by the support, not on the degree of the composite. The approximation by Wilson loops is carried out at each fixed spacing, and the resulting bound does not depend on the approximants, so no approximation uniform in $j$ is needed. This is a two-point statement. It does not assert that \textup{\hlink{w:hyp:P1}{(P1$'$)}} itself holds with these functions as sources.
+\textup{(vi)} \emph{Translations versus rotations.} For smeared bounded generators the translation half of a joint regularity statement is unconditional by (i), and \textup{\hlink{w:hyp:P1}{(P1$'$)}} upgrades it to an $L^2$ bound. The rotation half is not supplied by \textup{\hlink{w:hyp:P1}{(P1$'$)}}. By Corollary~\ref{w:cor:onerot}, it is needed only at one angle, on the action-density test space, where the transport $f\mapsto f\circ R^{-1}$ is defined for every $R$.
+\end{remark}
+
+\begin{lemma}[Temporal energy in the Hamiltonian lattice formulation]\label{w:lem:gst}
+On a finite spatial lattice let $H=H_{\mathrm{KS}}$ be the Kogut--Susskind Hamiltonian of Proposition~\ref{prop:canon}(iv), restricted to gauge-invariant states, with ground state $\Omega_0$ and ground energy $E_0$. Then $\Omega_0$ may be taken smooth and strictly positive, and for every smooth gauge-invariant function $F$ of the spatial links,
+\[
+\big\langle F\Omega_0,(H-E_0)F\Omega_0\big\rangle=\frac{g_0^2}{2a}\sum_{l}\sum_a\int\big|X^a_lF\big|^2\,\Omega_0^2\,dU,
+\]
+with $X^a_l$ the left-invariant vector fields of Proposition~\ref{prop:canon}(ii). In particular, the temporal energy of a time-zero vector equals $\frac{g_0^2}{2a}$ times the Dirichlet form of the ground-state measure $\Omega_0^2\,dU$.
+\end{lemma}
+\begin{proof}
+$H=\frac{g_0^2}{2a}\sum_l(-\Delta_l)+W$, with $W$ a smooth bounded multiplication operator, on a compact Riemannian manifold. Elliptic regularity and Perron--Frobenius (the heat semigroup is positivity improving) give a smooth positive $\Omega_0$. For a Schr\"odinger operator $-c\Delta+W$ with $(-c\Delta+W)\Omega_0=E_0\Omega_0$, integration by parts gives $\langle F\Omega_0,(-c\Delta+W-E_0)F\Omega_0\rangle=c\int|\nabla F|^2\Omega_0^2$, the ground-state transform. Here $c=g_0^2/(2a)$ and $|\nabla F|^2=\sum_{l,a}|X^a_lF|^2$.
+\end{proof}
+
+\begin{lemma}[Gaussian path sum]\label{w:lem:pathsum}
+Let $p_{t}(\ell,e)$ be a symmetric Markov semigroup kernel on the spatial links of spacing $a$, with $p_{t}(\ell,e)\le Ca^3t^{-3/2}e^{-c\,d(\ell,e)^2/t}$ in physical units. Let $\gamma_a$ be lattice approximations of a fixed loop of length $L_\gamma$ with $O(L_\gamma/a)$ links, such that each link has at most $C_\gamma$ links of $\gamma_a$ at distance in $[ka,(k+1)a)$, for every $k\ge0$. Then for $a\le\sqrt t$,
+\[
+\sum_e\Big(\sum_{\ell\in\gamma_a}p_{t}(\ell,e)\Big)^2=\sum_{\ell,\ell'\in\gamma_a}p_{2t}(\ell,\ell')\ \le\ C'\,\frac{L_\gamma\,a}{t},
+\]
+with $C'$ depending only on $C,c,C_\gamma$.
+\end{lemma}
+\begin{proof}
+Expand the square, and use symmetry and the semigroup property, $\sum_ep_t(\ell,e)p_t(e,\ell')=p_{2t}(\ell,\ell')$. By hypothesis, $p_{2t}(\ell,\ell')\le Ca^3(2t)^{-3/2}e^{-c\,d(\ell,\ell')^2/2t}$. For fixed $\ell$, $\sum_{\ell'\in\gamma_a}e^{-c\,d^2/2t}\le C_\gamma\sum_{k\ge0}e^{-ck^2a^2/2t}\le C_\gamma\big(1+\sqrt{\pi t/2c}\,/a\big)$. Summing over the $O(L_\gamma/a)$ links $\ell$ gives a bound $O\big(L_\gamma a^2t^{-3/2}(1+\sqrt t/a)\big)$, which is $O(L_\gamma a/t)$ for $a\le\sqrt t$.
+\end{proof}
+
+\begin{lemma}[Entrywise domination of a block semigroup]\label{w:lem:entrydom}
+Let $\mathcal X=\bigoplus_{x\in\mathsf V}\C^n$ over a countable set $\mathsf V$. Let $H=D+W$ be bounded on $\ell^2(\mathsf V;\C^n)$, where:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $D=\bigoplus_xD_x$ is block diagonal with $\tfrac12(D_x+D_x^*)\succeq d(x)$;
+\item $W$ has vanishing diagonal blocks and $\|W_{xy}\|\le w(x,y)$, with $\sup_x\sum_yw(x,y)<\infty$ and $\sup_y\sum_xw(x,y)<\infty$.
+\end{itemize}
+Let $h$ be the scalar matrix $h=\operatorname{diag}(d)-w$. Then for $t\ge0$,
+\[
+\big\|(e^{-tH})_{xy}\big\|\le(e^{-th})_{xy}.
+\]
+The same bound holds for time-ordered propagators of $H(s)=D(s)+W(s)$, with $d$ and $w$ depending on $s$.
+\end{lemma}
+\begin{proof}
+$\frac{d}{ds}\|e^{-sD_x}v\|^2=-2\Re\langle e^{-sD_x}v,D_xe^{-sD_x}v\rangle\le-2d(x)\|e^{-sD_x}v\|^2$, so $\|e^{-sD_x}\|\le e^{-sd(x)}$. Expand $e^{-tH}$ in the Dyson series in $W$ around $e^{-tD}$, which converges in norm. Bound each entry of the $n$-th term by the corresponding entry of the $n$-th term of the series for $e^{-th}$ around $e^{-t\operatorname{diag}(d)}$, whose entries are all nonnegative. Summing gives the claim. The time-dependent case is the same argument applied to the time-ordered series.
+\end{proof}
+
+\begin{remark}[The temporal energy of flowed loops]\label{w:rem:temporal}
+\textup{(i)} Lemma~\ref{w:lem:gst} is the exact form, in the Hamiltonian formulation, of a comparison between the transfer generator and an electric Dirichlet form. For the isotropic Wilson transfer matrix $\mathsf T_a=V^{1/2}KV^{1/2}$ no such identity holds. The operator $-a^{-1}\log$ of the ground-state transform of $\mathsf T_a$ is not the Casimir form. A comparison with it needs control of the character multipliers $-\log(\hat c_R/\hat c_0)$ against $C_2(R)$, of the potential sandwich, and of the ground-state transform, uniformly in $a$; it is open.
+\textup{(ii)} If the linearized spatial flow obeys a Gaussian bound $|D_eU^s_\ell|\le M\,p_{cs}(\ell,e)$, then Lemma~\ref{w:lem:pathsum} with $t=cs$ gives $\frac{g^2}{a}\sum_{e,a}|X^a_eW^s_\gamma|^2\le C_NM^2\,g^2L_\gamma/(cs)$. With Lemma~\ref{w:lem:gst}, the temporal energy of a flowed loop is then bounded uniformly in $a$ in the Hamiltonian formulation. The Gaussian bound for the nonlinear lattice flow around arbitrary configurations is the open input. The weak-field computation does not supply it.
+\textup{(iii)} \emph{What a Feynman--Kac argument gives.} Lemma~\ref{w:lem:entrydom} needs no Weitzenb\"ock structure $\nabla^*\nabla+\mathcal V$ for the linearized flow. Write its generator as diagonal blocks plus off-diagonal blocks.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \emph{The domination.} Suppose the scalar matrix $h$ satisfies $h\ge\Delta-v$ entrywise, with $\Delta$ the scalar graph Laplacian and $v\ge0$ a diagonal deficit. Then $|D_eU^s_\ell|\le(e^{-s(\Delta-v)})_{\ell e}=p_s(\ell,e)\,\E^{\mathrm{bridge}}_{e\to\ell}e^{\int_0^sv}$. The deficit and any off-diagonal excess come from $\mathbf 1-U_p$ and from the flow-gauge terms.
+\item \emph{No bound uniform in the configuration.} Since $\|\mathbf 1-U_p\|\le2$ for every configuration, a deficit bound that holds for all $U$ is of order one in lattice units, that is of order $a^{-2}$ in physical units. The Kato quantity $\int_0^t\sum_zp_s(e,z)v(z)\,ds$ is then of order $t/a^2$. So a deterministic, configuration-uniform multiplier bound fails as $a\to0$.
+\item \emph{What can hold.} Only a probabilistic version can hold uniformly in $a$, such as exponential moments of the random Kato norm under the Wilson measure, or a restriction to a small-field set paid for by a polymer bound. It must also be a joint estimate along the loop, because Lemma~\ref{w:lem:pathsum} uses the square of the sum over $\ell$. Bounds on the individual multipliers do not give that.
+\end{itemize}
+\textup{(iv)} \emph{A uniform multiplier is inconsistent with a nontrivial limit.} Suppose, in the Hamiltonian formulation, that the Gaussian bound of (ii) holds with $M$ independent of $a_j$, and that the Kogut--Susskind Hamiltonians have a gap $m>0$ on $\Omega_0^\perp$ uniformly in $j$. Write $\psi_j=W^\tau_\gamma\Omega_0-\langle W^\tau_\gamma\rangle\Omega_0$. Then Lemma~\ref{w:lem:gst} gives
+\[
+\Var_j(W^\tau_\gamma)=\|\psi_j\|^2\le m^{-1}\langle\psi_j,(H-E_0)\psi_j\rangle\le C_NM^2\,g_0(a_j)^2L_\gamma/(c\,s\,m).
+\]
+Since $g_0(a_j)\to0$, the variance tends to $0$, and every limit of $W^\tau_\gamma$ is a multiple of $\Omega$.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \emph{Consequence.} Under a uniform gap, a nontrivial flowed-loop limit therefore requires $\liminf_jg_0(a_j)M_j>0$. The multiplier, as a supremum or moment over configurations, must grow at least like $g_0^{-1}\asymp(\log\frac1{a\Lambda})^{1/2}$.
+\item \emph{Why this is expected.} Fluctuations of a flowed loop are governed by the running coupling at $\sqrt\tau$, not by $g_0$; at fixed order in $g_0$ they vanish as $a\to0$.
+\item \emph{The right target.} It is $\sup_jg_0(a_j)^2M_j^2<\infty$, an $O(1)$ temporal energy, and not a bound on $M$ uniform in $a$. Since $M=1$ exactly at $U=\mathbf 1$, the growth must come from typical rough configurations. This is a further reason why the configuration-uniform version in (iii) is the wrong statement.
+\end{itemize}
+\end{remark}
+

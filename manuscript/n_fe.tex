@@ -1,0 +1,50 @@
+\paragraph{Finite energy for one graft.} Let $x_j$ be the fibre coordinate of graft $j$, with values in a compact connected Riemannian manifold $M_j$ of diameter $D_j\le D$, and $\mathcal G_j$ the $\sigma$-field of the coarse field $V$ and of all other fibre coordinates $\omega_{\ne j}$; the grafts use disjoint coordinates, so $\mathcal F_{j-1}\subseteq\mathcal G_j$. Suppose the twisted interpolated law has the conditional Gibbs form
+\[
+\nu^{(a)}_{\lambda,V}(dx_j\mid\mathcal G_j)=Z_{j,\lambda}^{-1}e^{-U^{(a)}_{j,\lambda}(x_j;\omega_{\ne j})}\,m_j(dx_j),
+\]
+$m_j$ a probability measure, $U_{j,\lambda}$ containing the effective action, the fibre Jacobian and the interpolated twist terms.
+\begin{lemma}[Conditional finite energy]\label{lem:FE}
+If \textup{(FE1)} $m_j(G_j\mid\omega_{\ne j})\ge v_0$ and \textup{(FE2)} $\osc_{x_j}U_{j,\lambda}\le K$, uniformly in $a,V,j,\omega_{\ne j},\lambda$, then
+\[
+\nu_{\lambda,V}(G_j\mid\mathcal G_j)\ge v_0e^{-K},\qquad\nu_{\lambda,V}(G_j\mid\mathcal F_{j-1})\ge v_0e^{-K},
+\]
+so \textup{(ii)} of Proposition~\ref{prop:bridge} holds with $p_*=v_0e^{-K}$.
+\end{lemma}
+\begin{proof}
+$\int_{G_j}e^{-U}dm_j\ge m_j(G_j)e^{-\sup U}$ and $\int e^{-U}dm_j\le e^{-\inf U}$; divide. The second bound is the tower property, $\nu(G_j\mid\mathcal F_{j-1})=\E[\nu(G_j\mid\mathcal G_j)\mid\mathcal F_{j-1}]$.
+\end{proof}
+\begin{lemma}[Force identity]\label{lem:force}
+If $e^{-U_{j,\lambda}(x;\omega)}=\int e^{-S_\lambda(x,y;\omega)}J_j(x,y;\omega)\,dy$, with $y$ the remaining fibre variables and $\rho_{\lambda,x,\omega}$ the normalized measure $e^{-S_\lambda}J_j\,dy$, then
+\begin{align*}
+\nabla_xU_{j,\lambda}&=\E_{\rho_{\lambda,x,\omega}}\big[\nabla_xS_\lambda-\nabla_x\log J_j\big],\\
+\nabla^2_xU_{j,\lambda}&=\E\big[\nabla^2_x(S_\lambda-\log J_j)\big]-\Cov\big(\nabla_x(S_\lambda-\log J_j)\big).
+\end{align*}
+Consequently, if $S_\lambda=\sum_X\Phi_{X,\lambda}+B_{j,\lambda}$ with only $X\ni j$ depending on $x_j$,
+\[
+\osc_{x_j}U_{j,\lambda}\le D\Big(\sum_{X\ni j}\|\nabla_j\Phi_{X,\lambda}\|_\infty+\|\nabla_j\log J_j\|_\infty+\|\nabla_jB_{j,\lambda}\|_\infty\Big),
+\]
+and also, without derivatives, $\osc_{x_j}U_{j,\lambda}\le2\sum_{X\ni j}\|\Phi_{X,\lambda}\|_\infty+\osc\log J_j+\osc B_{j,\lambda}\le2\|\Phi_\lambda\|_m+\osc\log J_j+\osc B_{j,\lambda}$.
+\end{lemma}
+\begin{proof}
+Differentiate under the integral; the first derivative is an average, so its norm is at most the supremum of the integrand, and $\osc\le D\sup\|\nabla\|$ on a connected manifold of diameter $D$. For the second bound, $e^{-U}$ changes by at most the factor $\exp(\osc_{x_j}(\cdot))$ of the integrand; $\osc\Phi_X\le2\|\Phi_X\|_\infty$ and $|X|e^{m\operatorname{diam}X}\ge1$ in \eqref{eq:normm}.
+\end{proof}
+\begin{lemma}[Jacobian oscillation]\label{lem:Josc}
+On the all-good region, where the Gram operator $G_j$ of the $d_j=n_j(N^2-1)$ graft directions has spectrum in $[\frac1{19},\frac{16}{171}]$ (per-bond bounds from Proposition~\ref{w:prop:gram}; extension to the full operator not yet verified), the coarea Jacobian $J_j=\det(G_j)^{1/2}$ satisfies $\osc\log J_j\le K_J:=n_j\frac{N^2-1}2\log\frac{304}{171}$.
+\end{lemma}
+\begin{proof}
+$\det G_j\in[19^{-d_j},(16/171)^{d_j}]$, so $\osc\log J_j\le\frac{d_j}2\log\frac{16\cdot19}{171}$.
+\end{proof}
+\begin{definition}[(LF) uniform local force]\label{def:LF}
+$\sup_{a,V,j,\lambda}\big[\sum_{X\ni j}\|\nabla_j\Phi^{(a)}_{X,\lambda}\|_\infty+\|\nabla_jB^{(a)}_{j,\lambda}\|_\infty\big]\le L_*<\infty$, all large-field and multi-block terms of the exact conditional interaction in the graft coordinates included.
+\end{definition}
+\begin{theorem}[Uniform graft probability from local force]\label{thm:LF}
+Assume \textup{(FE1)}, \textup{(LF)}, and that graft $j$ lies in the all-good region. Then, uniformly in $a,V,j,\lambda$ and $\omega_{\ne j}$,
+\[
+\nu^{(a)}_{\lambda,V}(G_j\mid\omega_{\ne j})\ \ge\ p_*:=v_0\exp\big(-DL_*-K_J\big)>0 .
+\]
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:force} with $\|\nabla\log J_j\|$ replaced by the direct oscillation bound of Lemma~\ref{lem:Josc} gives $\osc_{x_j}U_{j,\lambda}\le DL_*+K_J$; apply Lemma~\ref{lem:FE}.
+\end{proof}
+\noindent The interaction part of \textup{(LF)} would follow from the boundedness clause \textup{(R2)} of Definition~\ref{def:R} if the graft coordinates were coordinates of the exact reference specification; the $19$-path map is an averaging map, not a coordinate projection, so the conditional specification must be established in the graft coordinates themselves. At the bare scale the Wilson coefficient grows like $\beta(a)$ and the force sum diverges; \textup{(LF)} is a statement at a fixed physical scale, after the renormalization group has absorbed that growth. The same interaction control gives (iii) of Proposition~\ref{prop:bridge}: if $\sup_{a,V}\sum_{X\cap\partial\Lambda_R\ne\varnothing}\osc\Phi_X\le C_\partial R$, then $|\mathcal E_{\partial R}|\le C_\partial R$.
+

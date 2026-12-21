@@ -1,0 +1,204 @@
+\section{Numerical record}\label{sec:num}
+\newcommand{\TWISTVERDICT}{\emph{What this changed.} At $L\sqrt\sigma\approx1.47$ the two couplings disagree: $F=0.814\pm0.025$ at $\beta=2.3$, $4^4$ against $0.473\pm0.099$ at $\beta=2.5$, $8^4$, a difference of $3.3$ standard errors. At $L\sqrt\sigma\approx2.21$ they agree: $F=0.126\pm0.044$ at $\beta=2.3$, $6^4$ against $-0.017\pm0.155$ at $\beta=2.5$, $12^4$, a difference of $0.9$ standard errors. The negative central value is compatible with the bound $z\le1$ of Theorem~H, i.e.\ $F\ge0$, within $0.1$ standard errors. At both couplings the twist free energy has fallen to zero within errors by $L\sqrt\sigma\approx2.2$, so $z\in[0.88,1]$ there. This is the behaviour expected in the area-law regime, where the flux probability $p(e{=}1)$ vanishes for large boxes. The disagreement at $1.47$ involves a box of only $4$ lattice sites at $\beta=2.3$ and is plausibly a discretisation effect, but these data do not show that. The agreement at $2.21$ is weak evidence, since the $12^4$ error is $3.5$ times the $6^4$ error. Within those limits, the test is consistent with Condition~\ref{cond:M} at torus level at one physical box size and two couplings. It is not evidence for \hlink{cond:M}{(M)} at the block level with exterior conditioning, and it is not a proof.}
+
+\newcommand{\TWISTSTATUS}{consistent at $L\sqrt\sigma\approx2.2$ ($0.9$ s.e.), not at $1.47$ ($3.3$ s.e.); open}
+This section collects every Monte Carlo test run for the present version, in the order in which they bear on the argument. Each test probes one named input of \S\ref{sec:map}. All entries carry the status \textup{[N]}: they are finite-coupling, finite-volume estimates with statistical errors only. They can falsify a proposed estimate, or show that it is not visible at the couplings reached. They cannot establish an estimate uniform in $a$, and none of them is used in a proof. The subsection headings say what each test measured. The closing paragraph of each says what it changed.
+
+\subsection{Protocol and constants}\label{sec:num:protocol}
+All runs use $G=SU(2)$ with the Wilson action $S=\beta\sum_p(1-\frac12\Tr U_p)$ on the periodic lattice $(\Z/L\Z)^4$, with links stored as unit quaternions. One update is a checkerboard heat-bath sweep (Kennedy--Pendleton sampling of the $a_0$ component) followed by over-relaxation sweeps and reunitarisation. The checkerboard partition by the parity of $x_0+\dots+x_3$ is a valid two-colouring of the link-update graph only for even $L$. With odd $L$ the two sites across the periodic seam carry the same parity and are updated simultaneously, which breaks detailed balance (\S\ref{sec:num:rhc}). Frozen links are held fixed at their thermalised values or at $\mathbf 1$, as stated. Errors are binning errors with $20$ or $25$ bins, or jackknife errors where marked. The physical scale is set by the string tension, with the approximate literature values $a\sqrt\sigma\approx0.368$, $0.268$, $0.184$ at $\beta=2.3$, $2.4$, $2.5$; these enter only through the horizontal axes, and a $3\%$ change in them moves no conclusion below. Table~\ref{tab:num:const} lists the run constants.
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Run constants for the tests of \S\ref{sec:num}. ``Sweeps'' counts updates between measurements times measurements; ``OR'' is the number of over-relaxation sweeps per update; $\alpha_{\mathrm{APE}}=0.5$ throughout.}\label{tab:num:const}
+\begin{tabular}{llccccl}
+\hline
+test & $\beta$ & $L$ & therm. & meas.\ (OR) & APE $n$ & estimator\\
+\hline
+Gaussian checks & --- & --- & --- & $4\times10^5$ & --- & exact vs.\ sampled\\
+Link curvature & $2.0,2.3,2.5$ & $8$ & $200$ & $2500$ (0) & --- & $\E H''-\Var H'$\\
+Pinned transport & $2.3$ & $8$ & $200$ & $2500$ (0) & --- & $\E a_0(w)$, $r\le4$\\
+Unit cubes & $2.3,2.5$ & $8$ & $300{+}100$ & $2500$ (0) & --- & $s_i(\E\Ad_w)$\\
+Physical blocks & $2.3$ / $2.5$ & $8$ / $16$ & $150{+}50$ & $1500$ (3) & $2$ / $8$ & $s_i(\E\Ad_w)$\\
+Directional test & $2.3$ / $2.5$ & $8$ / $16$ & $150{+}50$ & $1200{\times}2$ / $600{\times}2$ (3) & $2$ / $8$ & $\lambda_{\min}$, trace\\
+Twist free energy & $2.3$ / $2.5$ & $4,6$ / $8,10,12$ & $500$ & $2\cdot10^4$ / $10^4$ (2) & --- & $\langle D\rangle_\lambda$, 10 nodes\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Geometry.} Figure~\ref{fig:num:slice} shows the two geometries in an isometric projection of a three-dimensional slice of the four-dimensional lattice, with the fourth direction drawn as displaced, fading copies. In the frozen-frame tests three hypercubes $A,B,C$ of side $b$ lie along the $x_0$ axis, and the measured object is the relative holonomy $w$ of the straight path of $d$ links between two of them. In the twist test the plaquettes $P_*$ of the plane $(0,1)$ at $x_0=x_1=0$, for all $(x_2,x_3)$, carry coupling $\beta(1-2\lambda)$. At $\lambda=0$ this is the untwisted theory and at $\lambda=1$ the theory with one unit of centre flux.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/fig_v34_slice.pdf}
+\caption{Isometric view of the test geometries. (a) Frozen hypercubes $A,B,C$ and the relative-holonomy paths $w_{AB}$, $w_{BC}$ (orange) in the slice $x_3=0$; the faint copy is the slice $x_3=1$. (b) The twist sheet $P_*$, shown in the slices $x_3=0,1,2$ displaced along a fourth screen axis.}\label{fig:num:slice}
+\end{figure}
+
+\subsection{Foundational checks}\label{sec:num:checks}
+\paragraph{Gaussian identities.} On $200$ random positive-definite block matrices $\begin{psmallmatrix}M&B^{\!\top}\\B&D\end{psmallmatrix}$ ($n=5$, $m_f=7$), the Schur complement $S=M-B^{\top}D^{-1}B$ satisfied $\min\operatorname{eig}(M-S)=2.76\times10^{-2}>0$, $\max\|D^{-1/2}BM^{-1/2}\|=0.9945<1$, the operator inequality $S^{-1}-M^{-1}\ge M^{-1/2}T^{\top}TM^{-1/2}$ with smallest eigenvalue of the difference $3.3\times10^{-7}\ge0$ (round-off), and agreement of the marginal precision with $S$ to $7.6\times10^{-14}$. The curvature lost on integrating out the fast block equals the variance of the force: sampled $7.143$ against the exact $v^{\top}B^{\top}D^{-1}Bv=7.156$ ($4\times10^5$ samples).
+
+\paragraph{Link curvature.} For one link $U_l=e^{\theta X}$ held fixed, the free energy $f(\theta)=-\log Z(U_l=e^{\theta X})$ has $f''(0)=\E H''-\Var H'$. With nothing else fixed, gauge invariance makes the single-link marginal exactly Haar, so $f''\equiv0$. Pinning the links at both endpoints breaks the gauge orbit and allows $f''>0$. The data (Figure~\ref{fig:num:checks}a) are $f''=-0.26\pm0.15$, $0.07\pm0.23$, $-0.02\pm0.29$ free and $0.27\pm0.23$, $1.34\pm0.31$, $1.21\pm0.45$ pinned, at $\beta=2.0,2.3,2.5$.
+
+\paragraph{Pinned transport.} Pinning all links at two sites except the first and last link of the path leaves the path holonomy exactly Haar: the pinned set is a star, hence a tree, and the gauge freedom at the interior vertices integrates it out (Theorem~\ref{thm:relhol}). The measured $\E a_0(w)$ is $-0.031(53)$, $-0.011(38)$, $-0.010(23)$, $-0.034(21)$ for $r=1,\dots,4$ at $\beta=2.3$, all within $1.6$ standard errors of $0$ (Figure~\ref{fig:num:checks}b).
+
+\paragraph{Fixed physical time.} For the free massive field ($m=1$) the per-step transfer factor $q(a)=e^{-aE(a)}$ tends to $1$ as $a\to0$ ($0.610$ at $a=0.5$, $0.995$ at $a=0.005$), while the factor over a fixed physical time, $q(a)^{T/a}$ with $T=2$, is $0.1353\ldots=e^{-mT}$ to four digits at every $a$ (Figure~\ref{fig:num:checks}c).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/fig_v34_checks.pdf}
+\caption{Foundational checks. (a) Curvature of the single-link free energy, free (open) and with neighbours pinned (filled). (b) Mean of $a_0=\frac12\Tr w$ for the path between two pinned sites. (c) Per-step and fixed-physical-time contraction for the free field; the dashed line is $e^{-mT}$.}\label{fig:num:checks}
+\end{figure}
+
+\emph{What these changed.} (a) and (b) confirm the exact identities and fixed the design of everything that follows: a frozen frame must contain closed loops, so hypercubes, not stars, and coercivity is to be sought only after the gauge orbit is broken. This is the obstruction recorded in Theorem~G: curvature vanishes exactly when the law is conjugation-invariant. Since $\E w=0$ by centre symmetry, all later tests use the centre-blind adjoint $\Ad_w\in SO(3)$. (c) fixed the form of every uniformity statement: contraction is stated over a fixed physical distance, never per lattice step, since the latter tends to $1$ even for a theory with a uniform spectral gap.
+
+\subsection{Adjoint transport between frozen blocks}\label{sec:num:blocks}
+Table~\ref{tab:num:blocks} lists the singular values $s_1\ge s_2\ge s_3$ of the frame-averaged $\E\Ad_w$ and the mean singular value against the $95\%$ quantile of its sign-flip null. The null multiplies the bin means of $\Ad_w-\E\Ad_w$ by independent random signs, $200$ or $300$ times. It is the distribution of the statistic for a frame that transmits nothing.
+
+\begin{table}[ht]\centering\small
+\caption{Adjoint transport between frozen blocks. Unit cubes: blocks of side $1$ at lattice distance $r$ (path of $r-1$ links), two seeds each. Physical blocks: side $b$, path of $d$ links, four ($\beta=2.3$) or two ($\beta=2.5$) frames; mean $\pm$ spread over frames. ``Pass'' counts frames whose mean singular value exceeds the $95\%$ null.}\label{tab:num:blocks}
+\begin{tabular}{lccccc}
+\hline
+setting & $\beta$ & separation & $(s_1,s_2,s_3)$, first frame & mean $s$ vs.\ null$_{95}$ & pass\\
+\hline
+unit cubes & $2.3$ & $1$ link & $(0.18,0.05,0.00)$ & $0.078$ vs.\ $0.053$ & $2/2$\\
+unit cubes & $2.3$ & $2$ links & $(0.03,0.02,0.02)$ & $0.022$ vs.\ $0.032$ & $1/2$\\
+unit cubes & $2.5$ & $1$ link & $(0.25,0.10,0.02)$ & $0.120$ vs.\ $0.065$ & $2/2$\\
+unit cubes & $2.5$ & $2$ links & $(0.03,0.02,0.00)$ & $0.019$ vs.\ $0.039$ & $0/2$\\
+\hline
+$b=1$, $8^4$ & $2.3$ & $d=1$ ($d\sqrt\sigma\approx0.37$) & $(0.13,0.03,0.03)$ & $0.075\pm0.015$ vs.\ $0.032$ & $4/4$\\
+$b=1$, $8^4$ & $2.3$ & $d=2$ ($0.74$) & $(0.02,0.02,0.01)$ & $0.020\pm0.004$ vs.\ $0.031$ & $0/4$\\
+$b=2$, $16^4$ & $2.5$ & $d=2$ ($0.37$) & $(0.04,0.02,0.01)$ & $0.023\pm0.003$ vs.\ $0.035$ & $0/2$\\
+$b=2$, $16^4$ & $2.5$ & $d=4$ ($0.74$) & $(0.05,0.02,0.00)$ & $0.021\pm0.004$ vs.\ $0.036$ & $0/2$\\
+\hline
+\end{tabular}
+\end{table}
+
+\emph{What this changed.} At $\beta=2.3$ a frozen block orients its neighbour at $d\sqrt\sigma\approx0.37$ in every frame, and at $d\sqrt\sigma\approx0.74$ in none. At $\beta=2.5$ and the same physical separation the signal is below the null in both frames. The unit-cube rows show the same pattern at the lattice scale. A coercivity estimate uniform in $a$ at fixed physical separation therefore had to be tested with more frames and with smearing, which is the next test.
+
+\subsection{The directional test}\label{sec:num:rhc}
+For each frame the statistic $\lambda_{\min}=3(s_2+s_3)$ of $\E\Ad_w$ is the smallest directional coercivity of the pair. It is compared with the $95\%$ quantile of its own sign-flip null ($300$ flips) and carries a jackknife error. Each frame gives a near pair ($d\sqrt\sigma\approx0.37$) and a far pair ($\approx0.74$), raw and after $n$ APE steps. Figure~\ref{fig:num:rhc} plots every frame; points above the diagonal exceed their null.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/fig_v34_rhc.pdf}
+\caption{Directional test, one point per frame and pair. Filled: near pair; open: far pair. The shaded region is $\lambda_{\min}>$ its $95\%$ null. Error bars are jackknife errors on $\lambda_{\min}$.}\label{fig:num:rhc}
+\end{figure}
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Frames passing the directional test ($\lambda_{\min}>$ null$_{95}$). The $\beta=2.4$ rows were run at $L=11$ and are invalid (see text); they are listed only to record the defect.}\label{tab:num:rhc}
+\begin{tabular}{lcccccc}
+\hline
+point & frames & plaquette & near, raw & near, smeared & far, raw & far, smeared\\
+\hline
+$\beta=2.3$, $8^4$, $b=1$ & $9$ & $0.596$--$0.608$ & $4/9$ & $6/9$ & $0/9$ & $0/9$\\
+$\beta=2.5$, $16^4$, $b=2$ & $4$ & $0.652$ & $1/4$ & $1/4$ & $0/4$ & $0/4$\\
+\hline
+$\beta=2.4$, $11^4$, $b=1$ (invalid) & $6$ & $0.180$--$0.185$ & $0/6$ & $1/6$ & $0/6$ & $0/6$\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{A defect caught by the plaquette.} The $\beta=2.4$ frames returned a mean plaquette $\frac12\langle\Tr U_p\rangle\approx0.18$, against $\approx0.60$ at $\beta=2.3$ and $0.652$ at $\beta=2.5$; the true value at $\beta=2.4$ lies between those two. The cause is the odd lattice size: for odd $L$ the parity colouring of \S\ref{sec:num:protocol} is not a proper colouring across the periodic seam. Those frames, and a twist run at $3^4$, were discarded, and every run reported here has even $L$.
+
+\emph{What this changed.} At matched physical separation the pass rate falls from $4/9$ (raw) and $6/9$ (smeared) at $\beta=2.3$ to $1/4$ at $\beta=2.5$, and no far pair passes at either coupling. A pointwise directional estimate \textup{(RHC)} at fixed physical separation is therefore not visible at $\beta=2.5$. This moved the analysis from the pointwise statement to the averaged one, \textup{(RHC$_{\mathrm{avg}}$)}, whose lower bound is the subject of Theorem~G. It also fixed the logical relation between the two. Neither is claimed to imply the other, since one is a bound on an event and the other a bound on a mean (\S\ref{sec:thmG}).
+
+\subsection{Mean root-plane curvature (Theorem G)}\label{sec:num:G}
+Theorem~G(iv) bounds the summed mean curvature below by $(s_1-s_3)^2$ for $SU(2)$. This needs only the anisotropy of $\E\Ad_w$, not a lower bound on its smallest singular value. Figure~\ref{fig:num:sv} shows the singular values of every frame as points in $(s_1,s_2,s_3)$-space. The isotropic diagonal $s_1=s_2=s_3$ is where the bound of Theorem~G vanishes; the farther a point lies from that diagonal, the larger the bound. Figure~\ref{fig:num:aniso} and Table~\ref{tab:avgnum} give the means.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/fig_v34_svcloud.pdf}
+\caption{Singular values of $\E\Ad_w$, one point per frame and pair, in an isometric projection of $(s_1,s_2,s_3)$-space. Vertical stems drop to the shadow on $s_3=0$. Theorem~G(iv) bounds the mean curvature by $(s_1-s_3)^2$, the squared distance between the largest and smallest coordinate.}\label{fig:num:sv}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/fig_v34_aniso.pdf}
+\caption{(a) The lower bound $(s_1-s_3)^2$ of Theorem~G(iv), per frame (grey) and mean $\pm$ standard error. (b) Trace of $\E\Ad_w$ bias-corrected by the mean of the sign-flip null, raw and smeared. Open markers are the far (floor) separations.}\label{fig:num:aniso}
+\end{figure}
+
+\emph{What this changed.} The bound is positive at both couplings at the near separation and at the noise floor at the far one. At matched physical separation it falls from $0.0152\pm0.0028$ to $0.0052\pm0.0014$. The bias-corrected trace falls from $0.240\pm0.029$ to $0.053\pm0.028$. That is $20$--$35\%$ retained, and the $\beta=2.5$ trace is only about $2$ standard errors above zero. Two couplings do not determine the behaviour as $a\to0$. These data do not show the stabilisation at fixed physical separation that a uniform \textup{(RHC$_{\mathrm{avg}}$)} would require. An earlier reading of the same runs as $60$--$77\%$ retained was withdrawn after the trace was bias-corrected.
+
+\subsection{Twist free energy and the collapse test}\label{sec:num:twist}
+This is the test closest to Condition~\ref{cond:M}. For the full-torus twist through $P_*$, interpolate the coupling on $P_*$ as $\beta(1-2\lambda)$. Then
+\[
+F=-\log z=\int_0^1\langle D\rangle_\lambda\,d\lambda,\qquad D=2\beta\sum_{p\in P_*}\tfrac12\Tr U_p,
+\]
+with no subtraction, evaluated by $10$-point Gauss--Legendre quadrature in $\lambda$. Theorem~H identifies $z$ with a flux characteristic, $z=\sum_ep_a(e)e^{\pi ie\cdot k}$, and for one twist in $SU(2)$ the flux probability is $p(e{=}1)=(1-z)/2$. Condition~\ref{cond:M} at the torus level predicts that, at fixed physical box size $L\sqrt\sigma$, $z$ stays bounded below as $a\to0$. The test compares two couplings at matched $L\sqrt\sigma$.
+
+The integrand is nearly antisymmetric about $\lambda=\frac12$ (Figure~\ref{fig:num:twist}a), so $F$ is a small difference of large numbers: $|D|$ reaches $465$ at $\beta=2.5$, $12^4$, while $F<1$. Pairing the nodes $\lambda_i$, $1-\lambda_i$ gives the symmetric part, which integrates to $2F$ and carries all of the signal (Figure~\ref{fig:num:twist}b). Table~\ref{tab:num:D} lists every node and Table~\ref{tab:num:twist} the results.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/fig_v34_twist.pdf}
+\caption{(a) Twist integrand $\langle D\rangle_\lambda$ normalised by its value at the first node. Colour: $\beta$; open/filled markers: smaller/larger box. (b) The symmetric part $D(\lambda)+D(1-\lambda)$ on the five lower nodes, which integrates to $2F$.}\label{fig:num:twist}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/fig_v34_collapse.pdf}
+\caption{Collapse test. (a) Twist free energy and (b) flux probability $p(e{=}1)$ against the box size in physical units. Points at equal $L\sqrt\sigma$ are offset by $\pm0.025$ for legibility. The shaded band $F<0$ is excluded by Theorem~H. Condition~\ref{cond:M} at torus level requires the two couplings to agree at fixed $L\sqrt\sigma$ as $a\to0$.}\label{fig:num:collapse}
+\end{figure}
+
+\begin{table}[ht]\centering\small
+\caption{Twist free energy. $F$ from $10$-point Gauss--Legendre quadrature of $\langle D\rangle_\lambda$, errors combined in quadrature; $z=e^{-F}$; $p(e{=}1)=(1-z)/2$.}\label{tab:num:twist}
+\input{tab_v34_twist}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\caption{The twist integrand $\langle D\rangle_\lambda$ at every Gauss--Legendre node, with the binning error in the last two digits.}\label{tab:num:D}
+\input{tab_v34_D}
+\end{table}
+
+\TWISTVERDICT
+
+\subsection{The pinned edge}\label{sec:num:edge}
+Theorem~\ref{thm:edge} rests on two hypotheses: \textup{(A)} hole filling and \textup{(B)} the holed twist. This test measures the two free energies whose behaviour those hypotheses describe, on $SU(2)$ at $\beta=2.3$ and $2.5$.
+
+\emph{Geometry.} The block is $Q=[1,n_Q]^4$ in a lattice of side $n_Q+2$. The links not internal to $Q$ are frozen at $\mathbf 1$. The twist sheet is the set of $(0,1)$ plaquettes at $(x_0,x_1)=(n_Q/2,n_Q/2)$, with weight $1-2\lambda$. The pinned free energy is $\Delta H_{\mathrm{fixed}}=\int_0^1\langle D\rangle_\lambda\,d\lambda$, where $D=2\beta\sum\tfrac12\operatorname{tr}U_p$ runs over the sheet plaquettes with a dynamical link. In the holed system, the plaquettes $T$ containing a link of the edge neighbourhood $R$ of the defect cubes are removed and $R$ is frozen. The holed free energy $-\log\hat z_{\mathrm{hole}}$ is the same integral over the sheet minus $T$.
+
+\emph{Protocol.} Each run uses 10 Gauss--Legendre nodes, 500 thermalisation and 2000 measurement sweeps (heat bath plus two over-relaxation steps), and 20 bins. The seed is $3000+\lfloor10^4\lambda\rfloor$ (pinned) or $4000+\lfloor10^4\lambda\rfloor$ (holed). At $n_Q=10$ the pinned runs reached 8 of 10 nodes within the time limit. The last two nodes were rerun separately with the same seed rule, and no partial run enters a fit.
+
+\begin{table}[ht]\centering\footnotesize
+\caption{Pinned and holed twist free energies. The number of defect cubes is $4(n_Q-2)$; ``per cube'' is $\Delta H_{\mathrm{fixed}}/4(n_Q-2)$.}\label{tab:num:edge}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$\beta$ & $n_Q$ & $\Delta H_{\mathrm{fixed}}$ & per cube & $-\log\hat z_{\mathrm{hole}}$ & holed/pinned\\\midrule
+2.3 & 4 & $6.956\pm0.025$ & 0.869 & -- & --\\
+2.3 & 6 & $16.051\pm0.064$ & 1.003 & $0.033\pm0.031$ & 0.2\%\\
+2.3 & 8 & $24.794\pm0.111$ & 1.033 & $0.383\pm0.069$ & 1.5\%\\
+2.3 & 10 & $33.209\pm0.140$ & 1.038 & $0.539\pm0.106$ & 1.6\%\\
+2.5 & 4 & $8.297\pm0.031$ & 1.037 & -- & --\\
+2.5 & 6 & $20.138\pm0.067$ & 1.259 & $0.259\pm0.039$ & 1.3\%\\
+2.5 & 8 & $32.334\pm0.128$ & 1.347 & $1.205\pm0.094$ & 3.7\%\\
+2.5 & 10 & $44.286\pm0.186$ & 1.384 & $2.180\pm0.131$ & 4.9\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Fits.} Fitting $s\,n_Q+b$ over $n_Q=6$--$10$:
+\begin{itemize}
+\item pinned, $\beta=2.3$: $s_{\mathrm{fixed}}=4.307\pm0.036$, $b=-9.77$, $\chi^2=1.5$ on one degree of freedom;
+\item pinned, $\beta=2.5$: $s_{\mathrm{fixed}}=6.055\pm0.044$, $b=-16.18$, $\chi^2=0.6$;
+\item holed, $\beta=2.3$: $s_{\mathrm{hole}}=0.142\pm0.024$, $b=-0.82$, $\chi^2=1.2$;
+\item holed, $\beta=2.5$: $s_{\mathrm{hole}}=0.478\pm0.030$, $b=-2.61$, $\chi^2=0.02$.
+\end{itemize}
+Including $n_Q=4$ in the pinned fits raises $\chi^2$ to 18.6 and 4.2 on two degrees of freedom. A pure sheet-area model for the holed cost fits worse, with $\chi^2\approx4.3$ and $4.5$ on two degrees of freedom.
+
+\emph{Reading.} Three features of the data are robust.
+\begin{itemize}
+\item The pinned cost per defect cube levels off, near $1.04$ at $\beta=2.3$ and $1.4$ at $\beta=2.5$, and it grows with $\beta$. This is the edge line tension that Theorem~\ref{thm:edge} predicts, not an area cost.
+\item Freeing the edge removes $92$--$99.8\%$ of the cost at every point. The holed slope is $3.3\%$ of the pinned slope at $\beta=2.3$ and $7.9\%$ at $\beta=2.5$.
+\item The holed slope grows faster with $\beta$, by a factor $3.4$ against $1.41$ for the pinned slope. Per defect cube it is $0.036$ and $0.12$, far below the edge tension, which is consistent with \textup{(B)} in the form $K_1=o(\beta)$.
+\end{itemize}
+The last ratio is the quantity a third coupling would have to settle. Four sizes at two couplings in the crossover region do not establish an asymptotic law, do not prove \textup{(A)} or \textup{(B)}, and do not bear on the torus route of \S\ref{sec:torusroute}, which avoids pinned twists altogether.
+
+\subsection{Summary: how the tests moved the hypotheses}\label{sec:num:summary}
+Table~\ref{tab:num:moves} records, for each hypothesis or design choice that a test touched, its status before the test and after. None of the entries changes a hypothesis into a theorem. The status of every input is the one recorded in \S\ref{sec:map}.
+
+\begin{table}[ht]\centering\small
+\caption{How the tests moved the hypotheses.}\label{tab:num:moves}
+\begin{tabular}{p{0.24\textwidth}p{0.30\textwidth}p{0.36\textwidth}}
+\hline
+item & test & status after\\
+\hline
+Frame design & pinned transport (\S\ref{sec:num:checks}) & stars give exactly Haar $w$; frames are hypercubes; adjoint estimator\\
+Form of uniformity & fixed-time contraction & stated over fixed physical distance, never per step\\
+Pointwise \textup{(RHC)} & directional test (\S\ref{sec:num:rhc}) & not visible at $\beta=2.5$, matched separation; open\\
+\textup{(RHC)} vs.\ \textup{(RHC$_{\mathrm{avg}}$)} & logic, \S\ref{sec:thmG} & neither implies the other; implication withdrawn\\
+\textup{(RHC$_{\mathrm{avg}}$)} & Theorem~G bound (\S\ref{sec:num:G}) & positive at both couplings; falls to $20$--$35\%$; open\\
+Hypothesis H & Theorem~\ref{w:thm:energy} & bare form false; effective form (Remark~\ref{rem:Hcorr}); open\\
+Condition~\ref{cond:M} & collapse test (\S\ref{sec:num:twist}) & \TWISTSTATUS\\
+Data validity & plaquette diagnostic & odd-$L$ runs discarded\\
+\hline
+\end{tabular}
+\end{table}

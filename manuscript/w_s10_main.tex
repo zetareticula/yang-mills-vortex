@@ -1,0 +1,236 @@
+\subsection{Clustering and electric flux in the block formulation}\label{w:sec:main}
+
+\subsubsection{Two exact equivalences}
+The two infrared conclusions of Theorem~A are each equivalent, at every lattice spacing and with the same rate, to a statement about correlations of the untwisted measure. These equivalences are unconditional.
+
+Let $\langle\cdot\rangle$ be a state on $\cA$ obtained from the Wilson measure at spacing $a$ by an infinite-volume limit, reflection positive and invariant under lattice translations and the hypercubic group. Let $\mathscr H$ be its Osterwalder--Schrader space built from loop observables supported in boxes at positive times, $\Omega$ the vacuum and $T_t$, $t\in a\mathbb N$, the transfer operators in direction $0$. For $F$ supported in a box, let $\mathrm{Box}(F)$ be the smallest lattice box containing its support, and write $d_\infty(F,G)$ for the sup-norm distance between $\mathrm{Box}(F)$ and $\mathrm{Box}(G)$. For two boxes this equals $\max_\mu g_\mu$, where $g_\mu$ is the gap between their projections on axis $\mu$: the $\ell^\infty$ distance minimizes $\max_\mu|x_\mu-y_\mu|$ over a product set, and the minimum of the maximum is attained by choosing each coordinate separately. For arbitrary supports the sup-norm distance between the supports themselves can be large while no coordinate slab separates them, for example $\{(0,0),(R,R)\}$ and $\{(0,R),(R,0)\}$; the theorem is not stated for that distance.
+
+\begin{theorem}[Gap $\Leftrightarrow$ clustering]\label{w:thm:gapclus}
+For $m>0$ the following are equivalent:
+\begin{enumerate}[(i)]
+\item $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ for all $t$;
+\item $|\Cov(F,G)|\le C_{F,G}\,e^{-m\,d_\infty(F,G)}$ for all $F,G\in\cA$ supported in boxes, for some constants $C_{F,G}$.
+\end{enumerate}
+Moreover (i) implies (ii) with $C_{F,G}=\|F\|_\infty\|G\|_\infty$.
+\end{theorem}
+\begin{proof}
+(i)$\Rightarrow$(ii). If $d=d_\infty(F,G)>0$, then $d$ is the largest gap between their projections on a coordinate axis; by hypercubic symmetry we may take that axis to be time, so the supports are separated by a slab of width $d$ in direction $0$. Translating, $G=\tau_{d/2}G_0$ and $F=\theta\tau_{d/2}F_0$ with $F_0,G_0$ supported at nonnegative times. Then $\langle FG\rangle=(F_0,T_dG_0)_{\mathscr H}$ and $\Cov(F,G)=(P^\perp F_0,T_dP^\perp G_0)$, with $P^\perp$ the projection on $\Omega^\perp$, so $|\Cov(F,G)|\le e^{-md}\|F_0\|_{\mathscr H}\|G_0\|_{\mathscr H}\le e^{-md}\|F\|_\infty\|G\|_\infty$.
+(ii)$\Rightarrow$(i). For $F$ supported at times in $[0,s]$, $\langle P^\perp F,T_tP^\perp F\rangle=\Cov(\theta\bar F,\tau_tF)$ and $d_\infty(\theta F,\tau_tF)\ge t$. The reconstruction space is the completion of $\cA_+$ modulo null vectors, and every element of $\cA_+$ has bounded time support. So the vectors $P^\perp F$ with $F\in\cA_+$ are dense in $\Omega^\perp$, since $P^\perp$ is continuous. $T_t$ is a positive self-adjoint contraction fixing $\Omega$ \cite{OS78}, so Lemma~\ref{w:lem:gap} applies with $C_\psi=C_{\theta\bar F,F}$.
+\end{proof}
+
+
+
+Now fix a spatial torus and let the temporal extent tend to infinity. Let $T$ be Lüscher's transfer matrix on the gauge-invariant subspace $\mathscr H_s$ of $L^2$ of spatial link configurations, $\Omega$ the central unitary of Lemma~\ref{w:lem:trace}, $P_e$ its spectral projections, and $E_e-E_0=-a^{-1}\log(\|P_eT\|/\|T\|)$. The kernel of $T$ is continuous and strictly positive, so $\|T\|$ is a simple eigenvalue with a continuous, strictly positive, gauge-invariant eigenvector $\Omega_0\in P_0\mathscr H_s$. Write $\langle\cdot\rangle_\infty$ for the limit state.
+
+\begin{theorem}[Electric flux $\Leftrightarrow$ charged-loop decay]\label{w:thm:fluxloop}
+For $e\ne0$ and $\mu>0$ the following are equivalent:
+\begin{enumerate}[(i)]
+\item $E_e-E_0\ge\mu$;
+\item $|\langle\bar\psi(0)\psi(t)\rangle_\infty|\le C_\psi e^{-\mu t}$ for every $\psi\in\cA$ supported in one time slice with center charge $e$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For such $\psi$, viewed as a multiplication operator, $\Omega\psi\Omega^{-1}=z^e\psi$, so $\psi\Omega_0\in P_e\mathscr H_s$; by simplicity of the top eigenvalue, $\langle\bar\psi(0)\psi(t)\rangle_\infty=\langle\psi\Omega_0,(T/\|T\|)^{t/a}\psi\Omega_0\rangle$. Hence (i) gives (ii) with $C_\psi=\|\psi\Omega_0\|^2$. Conversely, traces of holonomies of closed loops in all representations generate the algebra of gauge-invariant functions of the spatial links \cite{Dur80}, so by Stone--Weierstrass their span is dense in $\mathscr H_s$. Each product of loops is an eigenfunction of $\Omega$ with eigenvalue $z^{\text{charge}}$, so the products of charge $e$ span a dense subspace of $P_e\mathscr H_s$. Multiplication by $\Omega_0$ is bounded and boundedly invertible, so the vectors $\psi\Omega_0$ are dense in $P_e\mathscr H_s$, and the argument of Lemma~\ref{w:lem:gap}, applied to $T/\|T\|$ on $P_e\mathscr H_s$, gives (i).
+\end{proof}
+
+\begin{corollary}[Equivalent correlation formulations]\label{w:cor:minimal}
+Along the trajectory, a gap $m$ uniform in $a$ is equivalent to uniform-rate clustering of loop observables, which we call (Clus) (not to be confused with the isotropy hypothesis \textup{(H3)} of \S\ref{sec:closures}), and an electric-flux tension, $E_e-E_0\ge\sigma'L_3$ uniformly in $a$, is equivalent to uniform area-law decay of charged-loop correlations,
+\[
+\textup{(H2$_u$)}\qquad|\langle\bar\psi(0)\psi(t)\rangle_\infty|\le C_\psi\,e^{-\sigma'L_3t}\quad\text{for all charged }\psi.
+\]
+\end{corollary}
+Any proof of the gap or of the electric-flux tension therefore establishes (Clus) or (H2$_u$), since these are equivalent to the respective conclusions. This identifies the target correlation estimates; it does not show that \hlink{w:hyp:P1}{(P1$'$)} is necessary. Both are statements about the untwisted Wilson measure and make no reference to renormalization. Hypothesis \hlink{w:hyp:P1}{(P1$'$)} is a common sufficient condition that delivers both by one mechanism, together with the area law (Theorem~A).
+
+\subsubsection{The transfer matrix in finite volume}\label{w:sec:TMfinite}
+Three statements are distinct: a gap on a fixed spatial torus at fixed $a$; a gap uniform in the spatial volume at fixed $a$; a gap uniform in $a$ in physical units.
+
+\begin{proposition}[Finite-volume gap]\label{w:prop:TMfinite}
+Let $\Lambda_s$ be a spatial torus with $n_s$ spatial plaquettes and $n_\ell$ spatial links, and $T$ the transfer matrix of the Wilson action in temporal gauge, acting on gauge-invariant $L^2$. Then $T$ is compact, positivity improving, its largest eigenvalue $\lambda_0$ is simple, and every other eigenvalue satisfies
+\[
+\frac{|\lambda|}{\lambda_0}\le\frac{\kappa-1}{\kappa+1},\qquad\kappa=e^{4\beta(n_s+n_\ell)} .
+\]
+Hence the gap is $\ge\log\frac{\kappa+1}{\kappa-1}\ge2e^{-4\beta(n_s+n_\ell)}$.
+\end{proposition}
+\begin{proof}
+In temporal gauge, $T(U,U')=e^{-\frac\beta2(S_s(U)+S_s(U'))}\int\prod_xdg_x\,e^{-\beta\sum_{\ell}\sigma(U_\ell\,g\,U'^{-1}_\ell g^{-1})}$, with $S_s$ the spatial action, $\ell$ over spatial links and $g$ the gauge transformations at the endpoints of $\ell$. Since $0\le\sigma\le2$, the kernel lies in $[e^{-2\beta(n_s+n_\ell)},1]$: continuous, strictly positive, bounded on a compact space. So $T$ is Hilbert--Schmidt and positivity improving; Jentzsch's theorem gives simplicity of $\lambda_0$. Hopf's inequality \cite{Hop63} bounds $|\lambda|/\lambda_0$ by $(\kappa-1)/(\kappa+1)$, with $\kappa$ the supremum of the cross-ratios $K(x,y)K(x',y')/(K(x,y')K(x',y))$, which is at most $(\sup K/\inf K)^2\le e^{4\beta(n_s+n_\ell)}$; $\log\frac{\kappa+1}{\kappa-1}\ge\frac2\kappa$.
+\end{proof}
+The bound is exponentially small in the spatial volume and useless for uniformity; it is sharp in that respect.
+
+\begin{proposition}[No volume-uniform cross-ratio bound for slice kernels]\label{w:prop:CRvol}
+For a positive kernel $K$ put $\mathrm{CR}(K)=\inf K(x,y)K(x',y')/(K(x,y')K(x',y))$. If $K=\bigotimes_{i=1}^nk_i$ on a product space, then $\mathrm{CR}(K)=\prod_i\mathrm{CR}(k_i)$. In particular, for $n$ independent copies of one non-constant kernel $k$, $\mathrm{CR}(K)=\mathrm{CR}(k)^n\to0$ exponentially in $n$, although the gap $-\log(\lambda_1/\lambda_0)$ of $K$ equals that of $k$, independent of $n$.
+\end{proposition}
+\begin{proof}
+The cross-ratio of a product factorizes coordinatewise, and the infimum of a product of functions of disjoint variables is the product of the infima. $\mathrm{CR}(k)<1$ when $k$ is not of product form $f(x)g(y)$. The spectrum of $\bigotimes k_i$ is the set of products of eigenvalues, so the ratio of the two largest is that of one factor.
+\end{proof}
+Hence a lower bound on the cross-ratio of a whole-slice transfer kernel, blocked or not, cannot be uniform in the volume, even for a trivially gapped system. Hopf's inequality is a finite-volume tool. Volume-uniform control must be local: single-site or single-block influence coefficients (Lemma~\ref{w:lem:dobcov}, Theorem~\ref{w:thm:dobgen}), which is how Theorem~\ref{w:thm:hybrid} is built. It says only that the problem is never the existence of a gap, but its uniformity: in the volume (Theorem~\ref{w:thm:gapclus}), and in $a$ (Theorem~\ref{w:thm:hybrid}, \hlink{w:hyp:flat}{(Flat$_\diamond$)}). At strong coupling the gap is uniform in the volume \cite{OS78}, and Theorem~B gives explicit flux energies.
+
+\subsubsection{Controls: what a polymer estimate supplies}
+\begin{proposition}[Maxwell theory, exactly]\label{w:prop:maxwell}
+Consider the non-compact $U(1)$ lattice theory with action $\frac\beta2\sum_p(dA)_p^2$ on a periodic lattice with $n_\mu$ sites per side, and insert flux $\alpha\in\R$ through the 't~Hooft twist, $\frac\beta2\sum_p\big((dA)_p+\alpha\,\omega_T(p)\big)^2$. With partition functions defined on the orthogonal complement of $\ker d$, the same in both sectors,
+\[
+z_T(\alpha)=\exp\Big(-\frac{\beta\alpha^2}2\,\frac{n_1n_2}{n_0n_3}\Big)=\exp\Big(-\frac{\beta\alpha^2}2\,\frac{L_1L_2}{L_0L_3}\Big).
+\]
+\end{proposition}
+\begin{proof}
+On the finite cochain complex of the torus, $C^2=\operatorname{im}d\oplus\mathcal H^2\oplus\operatorname{im}d^*$ orthogonally, and since $\delta\omega_T=0$, $\omega_T=dc+h$ with $h$ harmonic. Shifting $A\mapsto A-\alpha c$, the action becomes $\frac\beta2(\|dA\|^2+2\alpha\langle dA,h\rangle+\alpha^2\|h\|^2)$, and $\langle dA,h\rangle=\langle A,d^*h\rangle=0$. Hence the ratio is $e^{-\beta\alpha^2\|h\|^2/2}$ exactly. The harmonic $2$-cochains are the constant forms $\epsilon_{\mu\nu}$, mutually orthogonal, with $\|\epsilon_{03}\|^2=n_0n_1n_2n_3$ and $\langle\omega_T,\epsilon_{03}\rangle=n_1n_2$, so $h=\epsilon_{03}/(n_0n_3)$ and $\|h\|^2=n_1n_2/(n_0n_3)$.
+\end{proof}
+
+The formula is exact and scale invariant, and it separates three properties that are easily conflated.
+\begin{itemize}[leftmargin=*]
+\item \emph{Twist ratios are bounded below} on tori of fixed aspect ratio: $z_T=e^{-\beta\alpha^2/2}$ on symmetric tori. Positivity of twist ratios holds in a gapless theory.
+\item \emph{The twist cost decays only as a power} of the transverse area, $-\log z_T\propto L_1L_2/(L_0L_3)$, and on symmetric tori it does not decay at all. Compare Theorem~\ref{w:thm:TY}, where $1-z_T\le2n_1n_2e^{-\sigma n_0n_3}$. The twist is carried by the harmonic mode, a single global degree of freedom that costs the same at every scale.
+\item \emph{There is no gap}: the photon is massless, and correlations of $dA$ decay as $|x|^{-4}$.
+\end{itemize}
+
+\begin{example}[Gap without area law]\label{w:ex:Z2}
+In the four-dimensional $\Z_2$ lattice gauge theory at large $\beta$, the low-temperature expansion in closed surfaces of frustrated plaquettes converges. It gives exponential clustering of local gauge-invariant observables, hence a gap by Theorem~\ref{w:thm:gapclus}, and a perimeter law for Wilson loops \cite{MMS79}. A twist forces an odd number of frustrated plaquettes on each of the $n_1n_2$ $(0,3)$-tori, and the same expansion gives $z_T\le e^{-(2\beta-c)n_1n_2}\to0$. The theory is gapped with a perimeter law, and its twist ratios tend to $0$.
+\end{example}
+
+The three models fill a table:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & gap & $1-z_T$ & Wilson loops\\ \midrule
+Maxwell & no & does not decay & perimeter\\
+$\Z_2$, large $\beta$ & yes & $\to1$ & perimeter\\
+$SU(N)$, $\beta\le\beta_0$, or under \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)} & yes & $\le Ce^{-\sigma'L_0L_3}$ & area\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither a spectral gap in a single state nor positivity of twist ratios can replace the polymer estimate: the first holds in the $\Z_2$ example and the second in the Maxwell theory, and neither model has an area law.
+
+\subsubsection{The vortex condensation rate $\rho_2$}\label{w:sec:rho2}
+A natural starting point is a vortex density $\rho_2$. Defined as a fraction of twisted blocks, a density is a \emph{linear} functional of twist ratios, and Proposition~\ref{w:prop:maxwell} shows that it is positive in a gapless theory. The quantity that carries the area law and the flux tension is \emph{nonlinear}: the exponential rate at which the twisted and untwisted partition functions merge.
+
+\begin{definition}[Vortex condensation rate]\label{w:def:rho2}
+For lattice spacing $a$ and a spatial torus with periods $L_1,L_2,L_3$, put
+\[
+\rho_2(a;L_1,L_2,L_3)=\liminf_{L_0\to\infty}\frac{-\log\big(1-z_T\big)}{L_0L_3},\qquad \rho_2=\inf_{a\le a_*}\ \inf_{L_1,L_2,L_3}\rho_2(a;L_1,L_2,L_3).
+\]
+\end{definition}
+$\rho_2>0$ says that center vortices are condensed: a twist through any cross-section is invisible up to an error exponentially small in the area of the complementary plane.
+
+\begin{theorem}[$\rho_2$ is the electric-flux tension]\label{w:thm:rho2}
+At every lattice spacing and for every spatial torus the limit exists, and
+\[
+\lim_{L_0\to\infty}\frac{-\log(1-z_T)}{L_0}=\min_{e\ne0}\,(E_e-E_0).
+\]
+Hence $\rho_2(a;L_1,L_2,L_3)=\min_{e\ne0}(E_e-E_0)/L_3$. Each $\rho_2(a;L_1,L_2,L_3)$ is strictly positive (Remark~\ref{w:rem:TYbridge}(iv)); the infimum $\rho_2$ of Definition~\ref{w:def:rho2} is positive if and only if electric flux has tension $\rho_2$ uniformly in $a$, if and only if (H2$_u$) holds with $\sigma'=\rho_2$ (Theorem~\ref{w:thm:fluxloop}).
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{w:lem:eflux}, $1-z_T=\sum_{e\ne0}(1-\cos\frac{2\pi e}N)Z_e/Z^0$ with weights in $[c_N,2]$. For each $e$, $P_eT\ge0$ is compact, so $\|P_eT\|^{n_0}\le Z_e\le\|P_eT\|^{n_0-2}\Tr T^2$, and likewise $\|T\|^{n_0}\le Z^0\le\|T\|^{n_0-2}\Tr T^2$, with $\Tr T^2$ independent of $L_0$. Hence $L_0^{-1}\log(Z_e/Z^0)\to-(E_e-E_0)$, and a finite sum of positive terms decays at the slowest of their rates.
+\end{proof}
+
+\begin{corollary}\label{w:cor:rho2}
+\textup{(a)} At strong coupling, $\rho_2\ge\sigma(\beta)$ in lattice units (Corollary~\ref{w:cor:fluxstrong}).
+\textup{(b)} Under \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)}, $\rho_2\ge b/\ell^2$ (Theorem~A(d)).
+\textup{(c)} In the Maxwell theory and in the $\Z_2$ theory at large $\beta$, $\rho_2=0$: in the first, $1-z_T\sim\frac{\beta\alpha^2}{2}\frac{L_1L_2}{L_0L_3}$ decays only as a power of $L_0$; in the second, $1-z_T\ge1-e^{-(2\beta-c)n_1n_2}$ does not decay at all.
+\end{corollary}
+
+The factor $1-\cos(2\pi/N)$ of the original relation $\sigma\sim\rho_2(1-\cos2\pi/N)$ has an exact counterpart: by Lemma~\ref{w:lem:eflux}, when the unit-flux sectors $e=\pm1$ have the lowest energy, $1-z_T=2(1-\cos\frac{2\pi}N)\,(Z_1/Z^0)(1+o(1))$, so $1-\cos(2\pi/N)$ is the weight of the condensate and $\rho_2$ is its rate. Through the Tomboulis--Yaffe inequality \cite{TY85,Kan08}, $\rho_2$ bounds the Wilson-loop string tension from below, and 't~Hooft's duality \cite{tH79} predicts equality. Remark~\ref{w:rem:TYbridge} states this precisely.
+
+\begin{remark}[The Tomboulis--Yaffe bridge, per torus]\label{w:rem:TYbridge}
+\textup{(i)} \emph{Geometry.} Inserting $\Omega$ in $\Tr(\Omega T^{n_0})$ multiplies the links $U_3(x)$ with $x_3=c$ on one time slice by $z$. Spatial $(i,3)$ plaquettes contain two such links with opposite orientation and are unchanged, so the twisted plaquettes are the $(0,3)$ plaquettes of one time step at $x_3=c$. They form a vortex that wraps directions $1,2$. The Tomboulis--Yaffe inequality \cite{TY85}, proved from site reflection positivity, bounds the fundamental Wilson loop of a rectangle $C$ of area $A$ in a $(0,3)$ plane:
+\[
+\langle W(C)\rangle_\Lambda\le2\Big(\tfrac12(1-z_T)\Big)^{A/(L_0L_3)} .
+\]
+This form is proved in \cite{TY85} for $SU(2)$; for $SU(N)$ this work relies on the generalization in \cite{Kan08}, whose exact form it does not re-derive.
+
+\textup{(ii)} \emph{Rate.} The proof of Lemma~\ref{w:lem:eflux} gives $Z_e/Z^0\le e^{-(n_0-2)a(E_e-E_0)}\Tr T^2/\|T\|^2$, so $1-z_T\le C_L\,e^{-L_0\Delta}$ with $\Delta=\min_{e\ne0}(E_e-E_0)$ and $C_L$ independent of $L_0$. Hence, at fixed $a$ and spatial torus, in the state with $L_0\to\infty$,
+\[
+|\langle W(C)\rangle_\infty|\le2\lim_{L_0\to\infty}\big(\tfrac12C_Le^{-L_0\Delta}\big)^{A/(L_0L_3)}=2\,e^{-\rho_2(a;L)\,A},\qquad\rho_2(a;L)=\Delta/L_3 .
+\]
+So positivity of ${\rhoT}$ (Definition~\ref{w:def:rho2}) gives an area law for these rectangles, uniform in $a$ and in the tori, with no static potential and no transfer matrix with sources.
+
+\textup{(iii)} \emph{What it does not give.} The temporal decay of Theorem~\ref{w:thm:fluxloop} is a torelon energy, and the static potential $V(R)$ of a rectangle is the lowest energy in the sector with two static sources. These are different spectral quantities, and this work proves no comparison between them. The bridge in (ii) does not pass through $V(R)$. It also does not give the minimal-core bound of Proposition~\ref{w:prop:TD1}, which concerns free-boundary expectations on block sets.
+
+\textup{(iv)} \emph{Every single torus has a positive rate; the content is uniformity.} By Proposition~\ref{w:prop:TMfinite}, $\lambda_0=\|T\|$ is a simple eigenvalue with a strictly positive eigenfunction $\psi_0$, and every other eigenvalue $\lambda$ satisfies $|\lambda|/\lambda_0\le(\kappa-1)/(\kappa+1)$. The operator $\Omega$ is composition with the centre multiplication, so $\Omega\psi_0>0$ is again a top eigenvector; simplicity and $\Omega^N=1$ give $\Omega\psi_0=\psi_0$, that is, $\psi_0\in\operatorname{ran}P_0$. For $e\ne0$, $\|P_eT\|$ is therefore an eigenvalue other than $\lambda_0$, and
+\[
+E_e-E_0\ \ge\ a^{-1}\log\frac{\kappa+1}{\kappa-1}\ >0,\qquad\kappa=e^{4\beta(n_s+n_\ell)} .
+\]
+So $\rho_2(a;L_1,L_2,L_3)>0$ at every spacing and on every torus. The bound is exponentially small in the spatial volume, and no argument of this kind gives a lower bound uniform in $a$ or in the torus, which is what $\rho_2>0$ in Definition~\ref{w:def:rho2} asks. Since $L_0\to\infty$ is taken first, constants such as $\Tr T^2/\|T\|^2$, which may grow with the spatial volume, do not enter the rate.
+
+\textup{(v)} \emph{Magnetic backgrounds.} With time in direction $0$, $H^2(\mathbb T^4;\Z_N)\cong H^2(\mathbb T^3;\Z_N)\oplus H^1(\mathbb T^3;\Z_N)$. A spatial class $m$ can be inserted in the spatial plaquettes of every slice, giving a kernel $T_m(U,U')=W_m(U)^{1/2}K(U,U')W_m(U')^{1/2}$ with the same temporal factor $K$. It is again strictly positive, and $T_m\ge0$ as for $m=0$. For $\eta\in H^1(\mathbb T^3;\Z_N)\cong\Z_N^3$, the centre multiplications $U_\eta$ by a closed cochain leave spatial plaquettes unchanged, so they commute with $T_m$. The projections $P_e=N^{-3}\sum_\eta z^{-\langle e,\eta\rangle}U_\eta$, $e\in\Z_N^3$, then give 't~Hooft's sector partition functions $Z_{m,e}=\Tr(P_eT_m^{n_0})\ge0$, with $\Tr(U_\eta T_m^{n_0})=\sum_ez^{\langle e,\eta\rangle}Z_{m,e}$. The argument of (iv) applies verbatim, so the top eigenvector of each $T_m$ lies in $e=0$ and every $e\ne0$ sector lies strictly below it at fixed $a$ and volume.
+\end{remark}
+
+\subsubsection{Strong mixing: a bridge to existing technology}\label{w:sec:SM}
+A gap in a single state cannot give the area law (Example~\ref{w:ex:Z2}). Mixing under \emph{all} boundary conditions can.
+
+\begin{definition}[Strong mixing in physical units]\label{w:def:SM}
+The theory satisfies (SM) with constants $K,m>0$ if, for every $a\le a_*$, every cube $B$, every boundary condition on $\partial B$ and all functions $f,g$ of the links in $B$ with $|f|,|g|\le1$,
+\[
+|\Cov_{B,\eta}(f,g)|\le K\,e^{-m\,\dist(\operatorname{supp}f,\operatorname{supp}g)},
+\]
+with distances in physical units.
+\end{definition}
+
+\begin{proposition}\label{w:prop:SM}
+\textup{(i)} (SM) implies uniqueness of the infinite-volume Gibbs measure and (Clus) at rate $m$, uniformly in $a$; hence spectral isolation with gap $m$ at every $a$ (Theorem~\ref{w:thm:gapclus}) and in every continuum limit (Proposition~\ref{w:prop:limits}).
+\textup{(ii)} At each fixed $a$, (SM) implies unbroken center symmetry and an area law for rectangular Wilson loops in every representation acting nontrivially on the center \cite[Thm.~2.4]{Cha21}.
+\textup{(iii)} For finite-range lattice systems at fixed lattice spacing, a finite-size strong-mixing condition on cubes yields a convergent cluster expansion after coarse graining, for real interactions \cite{Oli88,OP90}; the cited proofs are written for finite single-spin spaces. A logarithmic Sobolev inequality uniform in the boundary condition implies strong mixing \cite{SZ92}.
+\end{proposition}
+\begin{proof}
+(i) Strong mixing implies uniqueness and exponential decay in the unique Gibbs measure by the Dobrushin--Shlosman theory \cite{DS87}; every infinite-volume limit of periodic measures is a Gibbs measure, hence that one. Loop observables are bounded local functions. (ii) and (iii) are the cited theorems.
+\end{proof}
+
+At fixed $a$: \hlink{w:hyp:P1}{(P1$'$)}, (SM), boundary-uniform LSI each give the gap; (SM) gives the area law \cite{Cha21}; $\Z_2$ is gapped in one state and fails (SM). None is uniform in $a$: a block of side $\ell$ couples to its exterior through $O((\ell/a)^3)$ plaquettes. Uniform forms:
+\begin{itemize}[leftmargin=*]
+\item prove (SM) with physical constants along the trajectory, for instance by a renormalization-group proof of a boundary-uniform logarithmic Sobolev inequality in the spirit of the Polchinski-flow method \cite{BBD24}, which reaches criticality in scalar models, combined with the curvature input of \cite{SZZ23} at the final scales;
+\item make \cite[Thm.~2.4]{Cha21} quantitative, with a string tension expressed through $K$ and $m$ so that it is physical when they are.
+\end{itemize}
+These two statements would give spectral isolation and the area law. The first is the crossover problem in another form; the second is a question about constants in a known proof.
+
+\subsubsection{Proof of Theorem A}
+\begin{lemma}[Dual paths need not avoid the cluster]\label{w:lem:dualpath}
+Let $\mathrm{pr}$ be the projection of the four-dimensional lattice onto a coordinate $(\mu,\nu)$-torus, let $f\ne g$ be faces of that torus, and let $\gamma$ be any dual path from $f$ to $g$. Let $\bar m$ be the $\Z_N$-valued $1$-cochain equal to $\pm1$ on the edges crossed by $\gamma$, oriented so that $\delta\bar m=\mathbf 1_f-\mathbf 1_g$, and let $m=\mathrm{pr}^*\bar m$, extended by $0$ on links in the other two directions. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\delta m$ is supported on the $(\mu,\nu)$-plaquettes that project onto $f$ or $g$. In particular $\delta m=0$ on every plaquette whose projection is neither $f$ nor $g$, whatever the route of $\gamma$.
+\item For a loop $C$ in a $(\mu,\nu)$-plane with $C=\partial D$, $\langle m,C\rangle=\mathbf 1_D(f)-\mathbf 1_D(g)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) On a $(\mu,\nu)$-plaquette, $\delta m=\delta\bar m$ evaluated on its projection. On a $(\mu,\rho)$-plaquette with $\rho\notin\{\mu,\nu\}$, the two $\mu$-links project onto the same edge with opposite orientations, and the $\rho$-links carry $0$, so $\delta m=0$; the same holds for $(\nu,\rho)$ and $(\rho,\sigma)$-plaquettes. (ii) $\langle m,\partial D\rangle=\langle\delta\bar m,\mathrm{pr}(D)\rangle$.
+\end{proof}
+Both statements are also checked numerically (\S\ref{w:app:numerics}). On a $6\times5\times4\times3$ torus, for $300$ random dual paths that may wrap around the torus, revisit faces and cross themselves, it confirms that $\delta m\equiv0$ modulo $N$ on every plaquette of all six orientations except those projecting onto $f$ or $g$, and it confirms (ii) for rectangles, including rectangles that wrap. The proof above does not depend on the check. Central covariance \hlink{w:hyp:P2}{(P2)} requires $\delta m=0$ on the plaquettes of $R(X)$, not $m=0$ there. The dual path may therefore cross $R(X)$, including any ring that separates $f$ from $g$. A cluster is killed as soon as its projection misses one face inside $D$ and one outside; no separation property is involved.
+
+\begin{lemma}[Central cancellation]\label{w:lem:centralcancel}
+Assume \textup{\hlink{w:hyp:P2}{(P2)}}. Let $X\subset\Lambda_\ell$ be connected, let $F_1,\dots,F_n\in\cA$ carry sources $J_1,\dots,J_n$, and let $m\in C^1(\Lambda;\Z_N)$ satisfy $\delta m=0$ on every plaquette of $R(X)$, with $q_i=q_i(m)$ as in \textup{\hlink{w:hyp:P2}{(P2)}}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item For every multi-index $\alpha\in\mathbb N^n$, $\big(z^{\sum_i\alpha_iq_i}-1\big)\,\partial_J^\alpha\Phi(X;0)=0$. In particular $\partial_J^\alpha\Phi(X;0)=0$ unless $\sum_i\alpha_iq_i\equiv0\pmod N$.
+\item Let $C=\partial D$ be a loop in a $(\mu,\nu)$-plane with $D$ of area $A$, and let $R$ be a representation of $N$-ality $k\not\equiv0\pmod N$. If the projection of $R(X)$ to the $(\mu,\nu)$-torus misses a fine face inside $D$ and a fine face outside $D$, then $\partial_{J}\Phi(X;0)=0$ for the source $J$ of $W_R(C)$. Consequently every $X$ with $\partial_J\Phi(X;0)\ne0$ satisfies $|X|\ge A'/\ell^2$, where $A'=\min(A,L_\mu L_\nu-A)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Differentiate the identity of \textup{\hlink{w:hyp:P2}{(P2)}} at $J=0$; the left side contributes the factor $\prod_iz^{\alpha_iq_i}$. (ii) A dual path from the missed face in $D$ to the missed face outside $D$ gives, by Lemma~\ref{w:lem:dualpath}, a cochain $m$ with $\delta m=0$ on $R(X)$ and $\langle m,C\rangle=1$, so $q=k$ for $W_R(C)$, and (i) applies with $\alpha=1$. A cluster not killed in this way projects onto all of $D$ or all of its complement. Each block of side $\ell$ projects onto at most $\ell^2$ of area, so $|X|\ge A'/\ell^2$.
+\end{proof}
+
+
+\emph{(a) Clustering.} For $F,G\in\cA$, $\Cov(F,G)=\partial_{J_F}\partial_{J_G}\log Z(J)|_{J=0}$. By \hlink{w:hyp:P1}{(P1$'$)} only clusters with $R(X)$ meeting both supports contribute, and such a connected set of blocks has $|X|\ge d(F,G)/(2\ell)$, where $d(F,G)=\dist_\infty(\operatorname{supp}F,\operatorname{supp}G)$ is the distance between the supports. Put $\rho_F=r/(2\|F\|_\infty)$ and $\rho_G=r/(2\|G\|_\infty)$; the polydisc $|J_F|\le\rho_F$, $|J_G|\le\rho_G$ satisfies the weighted budget of \hlink{w:hyp:P1}{(P1$'$)}. Each contributing $X$ contains one of the $n_F$ blocks meeting $\operatorname{supp}F$. For each such block $v$, Cauchy's formula in integral form, $|\partial_{J_F}\partial_{J_G}\Phi(X;0)|\le(\rho_F\rho_G)^{-1}\int|\Phi(X;z)|\,d\mu(z)$ with $\mu$ the normalized measure on the torus $|z_F|=\rho_F$, $|z_G|=\rho_G$, and Fubini give $\sum_{X\ni v}e^{b|X|}|\partial_{J_F}\partial_{J_G}\Phi(X;0)|\le(\rho_F\rho_G)^{-1}a_0$. Hence
+\[
+|\Cov(F,G)|\le 4r^{-2}n_Fa_0\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(F,G)/(2\ell)},
+\]
+with $n_F$ the number of blocks meeting $\operatorname{supp}F$. (An earlier version had $r^{-2}$ without the norms. Under the weighted budget the admissible radii are $\rho_F,\rho_G$, and the factor $\frac12$ allows both sources to meet one block. The max-modulus form of Cauchy's estimate for each $X$ separately does not justify the sum over $X$; the integral form does.) This is (Clus) with $m=b/(2\ell)$.
+
+\emph{(b) Gap and (e) continuum limit.} The bound of (a) holds on every torus with the same constants, so for fixed $F,G$ it passes to every infinite-volume limit state at spacing $a$; Theorem~\ref{w:thm:gapclus} is stated for such a state, not for the transfer matrix of a finite spatial torus. Theorem~\ref{w:thm:gapclus} at each $a$, and Proposition~\ref{w:prop:limits} in every limit. \emph{Split status: CONDITIONAL, not PROVED.} Items (a) and (b) cite only \hlink{w:hyp:P1}{(P1$'$)}, through the cluster bound of (a), and the operator equivalence of Theorem~\ref{w:thm:gapclus}, whose hypotheses (i) and (ii) (lines 8--14) involve only $T_t$ and the covariance. Neither cites \hlink{w:hyp:P2}{(P2)}, Lemma~\ref{w:lem:centralcancel}, or Theorem II-A/13.4. For (e): (b) passes to limits by Proposition~\ref{w:prop:limits}(b). For bare dyadic loop products $F,G$ of fixed physical support, and for a fixed physical loop $C$, the covariance in (a) and the expectation in (c) are combinations of expectations of bare dyadic loop products, which converge along the subsequences of Proposition~\ref{w:prop:limits}(a). The right sides of (a) and (c) depend on $a$ only through $O(a)$ corrections to physical lengths and block counts. So both bounds pass to every such limit. (d) in the limit would need the electric-flux sectors of the limiting theory, which are not defined here, and remains NOT ESTABLISHED.
+
+\emph{(c) Area law.} Let $C$ be a loop in a $(\mu,\nu)$-plane bounding a region $D$ of area $A$, and $R$ a representation of $N$-ality $k\ne0$. Then $\langle W_R(C)\rangle=\partial_J\log Z(J)|_{J=0}=\sum_X\partial_J\Phi(X;0)$ over $X$ with $R(X)\cap C\ne\varnothing$. By Lemma~\ref{w:lem:centralcancel}(ii), every contributing $X$ has $|X|\ge A'/\ell^2$ with $A'=\min(A,L_\mu L_\nu-A)$. Cauchy's estimate on the disc of radius $r$ and \textup{\hlink{w:hyp:P1}{(P1$'$)}}, summed over the at most $c|C|/\ell+1$ blocks meeting $C$, give
+\[
+|\langle W_R(C)\rangle|\le r^{-1}\Big(\frac{c\,|C|}\ell+1\Big)a_0\,e^{-(b/\ell^2)A'}.
+\]
+This is the area law with string tension at least $b/\ell^2$, for every representation of nonzero $N$-ality, uniformly in $a$ and $L$, and it passes to every limit. It uses neither the twisted sector nor the Tomboulis--Yaffe inequality.
+
+\noindent\emph{Covering sum.} The display follows by grouping; this closes the step recorded in earlier versions as an open lemma. Each contributing $X$ has $R(X)\cap C\ne\varnothing$, so it contains one of the at most $c|C|/\ell+1$ blocks meeting $C$; assign it to one such block $v$. For each $v$, Cauchy's formula in integral form on $|J|=r$ (here $\|W_R(C)\|_\infty=1$) and Fubini give
+\[
+\sum_{X\ni v,\ |X|\ge A'/\ell^2}|\partial_J\Phi(X;0)|\le r^{-1}e^{-(b/\ell^2)A'}\sup_{|J|\le r}\sum_{X\ni v}e^{b|X|}|\Phi(X;J)|\le r^{-1}a_0\,e^{-(b/\ell^2)A'}.
+\]
+Summing over $v$ gives the display, with $c$ and $b$ independent of $C$. No factor $e^{b\,n_C}$ arises: that factor belongs to the weight $e^{b|X\setminus B_S|}$ of Remark~\ref{w:rem:mobiusP1}, not to \hlink{w:hyp:P1}{(P1$'$)}. \emph{Caveat (long loops).} The constant $a_0$ enters uniformly in $C$ only because \hlink{w:hyp:P1}{(P1$'$)} asks for $a_0$ uniform over all of $\cA$. For long loops that uniformity is part of the hypothesis and is not known in any regime: at strong coupling \hlink{w:hyp:P1}{(P1$'$)} is proved only for source families of bounded support (Theorem~\ref{thm:final0}(a), Remark~\ref{w:rem:mobiusP1}(iii)), and the tree reduction of \S\ref{sc:sec} gives a constant growing with the number of blocks met by the source (Theorem~\ref{sc:thm:sum}). For each fixed loop the statement is unaffected.
+
+\emph{(d) Electric flux.} Let $\psi\in\cA$ be supported in the slice $x_0=0$ with charge $e\ne0$ in direction $3$, and $t\le L_0/2$. By the global center symmetry of Lemma~\ref{w:lem:trace}(a), $\langle\psi\rangle=0$, so $\langle\bar\psi(0)\psi(t)\rangle$ is the mixed second derivative of $\log Z(J)$ and is a sum over $X$ meeting both slices. For $c\in\{0,\dots,n_3-1\}$ and $0<\tau_1<t\le\tau_2<L_0$, a dual path in the $(0,3)$-torus from the face $(\tau_1,c)$ to the face $(\tau_2,c)$ in the time direction gives, by Lemma~\ref{w:lem:dualpath}, $m=\mathrm{pr}^*\bar m$ with $\delta m$ supported over those two faces. It multiplies $\psi(t)$ by $z^e$, since the path crosses the circle $\{x_0=t\}$ once, and leaves $\psi(0)$ unchanged. If the projection of $R(X)$ misses both faces, the contribution of $X$ vanishes by Lemma~\ref{w:lem:centralcancel}(i). A surviving $X$ must therefore, for every $c$, cover all faces $(\tau,c)$ with $0<\tau<t$ or all with $t\le\tau<L_0$, so $|X|\ge L_3(t-a)/\ell^2$. Cauchy's estimate gives $|\langle\bar\psi(0)\psi(t)\rangle|\le C_\psi e^{-(b/\ell^2)L_3t}$ uniformly in $L_0$, and Theorem~\ref{w:thm:fluxloop} gives $E_e-E_0\ge(b/\ell^2)L_3$; by Theorem~\ref{w:thm:rho2}, $\rho_2\ge b/\ell^2$. \qed
+
+\begin{proposition}[Twisted add-on]\label{w:prop:twistedaddon}
+If \hlink{w:hyp:P1}{(P1$'$)} also holds in the twisted sector (\S\ref{w:sec:rg}), then $0\le1-z_T\le2a_0\frac{L_1L_2}{\ell^2}e^{-(b/\ell^2)L_0L_3}$, and periodic block twists whose sides are multiples of $\ell$ satisfy $-\log z^{\mathrm{per}}_Q\le2a_0/(eb)$.
+\end{proposition}
+\begin{proof}
+At $J=0$, $\log z_T=\sum_X(\Phi^{\omega_T}(X;0)-\Phi(X;0))$ over clusters to which the class of $\omega_T$ restricts nontrivially. By the argument of Lemma~\ref{w:lem:topo}(a), such an $X$ covers every face of the $(0,3)$-torus of $\Lambda_\ell$, so $|X|\ge L_0L_3/\ell^2$, and it contains one of the $L_1L_2/\ell^2$ blocks over the face carrying the twist. Use $z_T\in(0,1]$ and $\max_xxe^{-bx}=1/(eb)$.
+\end{proof}
+Combined with the Tomboulis--Yaffe inequality \cite{TY85,Kan08}, this gives a second route to the area law, which Theorem~A does not need.

@@ -1,0 +1,470 @@
+\subsubsection{Reduction of (P1$'$) to uniform tree amplitudes}\label{sc:sec}
+
+This subsection reduces \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)}, through the free-boundary representation of Theorem~\ref{w:thm:freeMob}, to a single estimate on tree amplitudes, Hypothesis~\ref{sc:hyp:UTA}. The reduction gives \hlink{w:hyp:P1}{(P1$'$)} only for source families of bounded support: the tree representation runs over the source-augmented graph $\mathcal G_J$, and its count carries a source-dependent factor (Lemma~\ref{sc:lem:subtreeJ}, Theorem~\ref{sc:thm:sum}). Each statement is proved, proved conditionally on named hypotheses, or a no-go statement. Nothing here proves Hypothesis~\ref{sc:hyp:UTA}.
+
+\paragraph{The chain from the Wilson measure to Corollary~\ref{w:cor:P1gap}.} The reduction has nine links. Eight are identities, combinatorics or conditional bounds and are closed. One is open, and it carries the physics.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.05\textwidth}>{\raggedright}p{0.50\textwidth}>{\raggedright}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}\toprule
+Link & Content & Status & Where\\\midrule
+L0 & Free-boundary partition functions $Z_Y(J;\eta)$; activities $\Phi_{\rm fr}$, $\Delta\Phi_{\rm fr}$ & defined & Thm~\ref{w:thm:freeMob}\\
+L1 & Zero-freeness for $\sum_i|J_i|<\log2$, uniformly in $a,\Lambda,\eta$ and along every interpolation used below & PROVED & Lem.~\ref{sc:lem:zf}\\
+L2 & Möbius inversion; source derivatives as cumulants; selection by total charge chain; regional consistency & PROVED & Lem.~\ref{sc:lem:cum}, Prop.~\ref{dr:prop:sel}, \ref{dr:prop:regional}\\
+L3 & \hlink{w:hyp:P2}{(P2)} for $\Phi_{\rm fr}$ & PROVED & Thm~\ref{w:thm:freeMob}(iv)\\
+L4 & \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} reduce to (TD$^{\rm free}_\ell$) with nonvanishing & PROVED & Rem.~\ref{w:rem:freeMob}(i)\\
+L5 & Exact tree representation on the source-augmented graph $\mathcal G_J$; adjacency degree; subtree counts & PROVED & Thm~\ref{sc:thm:tree}, Lem.~\ref{sc:lem:deg}, \ref{sc:lem:subtree}, \ref{sc:lem:subtreeJ}\\
+L6 & Insertion algebra: star derivatives, set-partition formula, two-star expansion & PROVED & Lem.~\ref{sc:lem:star}, \ref{sc:lem:twostar}\\
+L7 & Cumulant and fluctuation bounds; mixed response; conditional-mixing theorem; prefactor absorption & PROVED & Prop.~\ref{sc:prop:mixed}, Thm~\ref{sc:thm:cm}, Lem.~\ref{sc:lem:absorb}\\
+L8 & A uniform bound on the tree amplitudes at the physical block scale & OPEN & Hyp.~\ref{sc:hyp:UTA}\\
+L9 & \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} $\Rightarrow$ gap, area law, flux tension & CONDITIONAL & Cor.~\ref{w:cor:P1gap}\\\bottomrule
+\end{tabular}
+\end{center}
+
+Link L8 is not a combinatorial statement. By Theorem~\ref{thm:Dposition}(ii)(b), \hlink{w:hyp:P1}{(P1$'$)} fails when $\ell\propto a$, so no bound valid for every gauge-invariant measure can supply it. By Remark~\ref{w:rem:freeMob}(ii), (TD$^{\rm free}_\ell$) is confinement at scale $\ell$. Proposition~\ref{sc:prop:nogo} makes this precise for the tree amplitudes.
+
+Throughout this subsection, $\sigma(U)=1-\frac1N\operatorname{Re}\operatorname{Tr}U\in[0,2]$, the gauge group is $SU(N)$ unless stated otherwise, $d=4$, and blocks have side $\ell=La$ in lattice units $L$.
+
+\paragraph{Analytic lemmas.}
+
+\begin{lemma}[Zero-freeness and density bound]\label{sc:lem:zf}
+Let $\mu$ be a probability measure and $\mathcal J$ a complex measurable function with $|\mathcal J|\le j<\log2$. Then
+\[
+\big|\mathbb E_\mu e^{\mathcal J}-1\big|\le e^j-1<1,\qquad
+\Big\|\frac{e^{\mathcal J}}{\mathbb E_\mu e^{\mathcal J}}\Big\|_\infty\le M(j):=\frac{e^j}{2-e^j},\qquad
+\big|\log\mathbb E_\mu e^{\mathcal J}\big|\le-\log(2-e^j),
+\]
+with the principal branch of the logarithm.
+\end{lemma}
+\begin{proof}
+$|e^w-1|\le e^{|w|}-1$, so $|\mathbb E e^{\mathcal J}-1|\le\mathbb E|e^{\mathcal J}-1|\le e^j-1$. Hence $|\mathbb E e^{\mathcal J}|\ge2-e^j>0$ and $|e^{\mathcal J}|\le e^j$, which gives the density bound. For $|w|\le\delta<1$, $|\log(1+w)|\le\sum_k\delta^k/k=-\log(1-\delta)$; take $\delta=e^j-1$.
+\end{proof}
+
+\begin{lemma}[Source derivatives are cumulants]\label{sc:lem:cum}
+Let $Z(J)=\int e^{-S+\sum_iJ_iF_i}\,d\mu$ with $J$-independent bounded $F_i$, and $Z(J)\ne0$ near $J$. For pairwise distinct $i_1,\dots,i_n$, $\partial_{J_{i_1}}\cdots\partial_{J_{i_n}}\log Z(J)=\langle F_{i_1};\dots;F_{i_n}\rangle^T_J$, the joint cumulant under the normalised (possibly complex) measure.
+\end{lemma}
+\begin{proof}
+$\partial_{J_k}$ acts on normalised expectations as the derivation $\langle\mathcal O\rangle\mapsto\langle\mathcal OF_k\rangle-\langle\mathcal O\rangle\langle F_k\rangle$; induction on $n$ with the moment--cumulant recursion gives the claim. No positivity is used.
+\end{proof}
+
+\begin{lemma}[Multilinear star derivatives]\label{sc:lem:star}
+Let $S_t=S_{\rm loc}+\beta\sum_{p}\big(\prod_{w\in e_p}t_{a_pw}\big)\sigma(U_p)$, with one incidence parameter $t_{a_pw}\in[0,1]$ for each plaquette $p$ and each block $w$ it meets. For a set $H$ of distinct incidence edges, $\partial_HS_t\ne0$ only if all edges of $H$ lie in the star of a single plaquette $p$, and then $\partial_HS_t=\beta\big(\prod_{w\in e_p\setminus Z_H}t_{a_pw}\big)\sigma(U_p)$, so $|\partial_HS_t|\le2\beta$. Consequently
+\[
+\partial_{h_1}\cdots\partial_{h_m}\log Z_t=\sum_{\pi}\big\langle\partial_B(-S_t):B\in\pi\big\rangle^T_t,
+\]
+summed over set partitions $\pi$ of $\{h_1,\dots,h_m\}$ whose blocks each lie in one star.
+\end{lemma}
+\begin{proof}
+Each $t_{a_pw}$ occurs in exactly one product, to the first power, so the product is multilinear; differentiate. The partition formula is the multivariate chain rule for $\log\int e^{-S_t}$.
+\end{proof}
+
+\begin{lemma}[Affine edge decomposition is impossible]\label{sc:lem:affine}
+If $S_1(s_1,s_2)=s_1V_1+s_2V_2$ satisfies $S_1(0,1)=S_1(1,0)=0$, then $S_1\equiv0$. In particular, no nonzero plaquette term meeting two blocks can be written as a sum of independent affine edge contributions that vanishes on every single-edge cut.
+\end{lemma}
+\begin{proof}
+$S_1(0,1)=V_2=0$ and $S_1(1,0)=V_1=0$.
+\end{proof}
+
+\begin{lemma}[Elementary cumulant bounds]\label{sc:lem:elem}
+For bounded $X_1,\dots,X_n$ and a normalised measure whose density with respect to a probability measure is bounded by $M\ge1$,
+\[
+|\kappa(X_1,\dots,X_n)|\le c_n(M)\prod_i\|X_i\|_\infty,\qquad c_n(M)=\sum_{\pi}(|\pi|-1)!\,M^{|\pi|}.
+\]
+For $M=1$: $c_3=6$, $c_4=26$, $c_5=150$.
+\end{lemma}
+\begin{proof}
+Moment--cumulant formula $\kappa=\sum_\pi(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}\mathbb E[\prod_{i\in B}X_i]$, with each moment bounded by $M\prod_{i\in B}\|X_i\|_\infty$. The Stirling numbers $S(3,\cdot)=(1,3,1)$, $S(4,\cdot)=(1,7,6,1)$, $S(5,\cdot)=(1,15,25,10,1)$ give the values.
+\end{proof}
+
+\begin{lemma}[Fluctuation bounds, positive measures]\label{sc:lem:fluct}
+Under a probability measure, with $X=\sigma_1-\mathbb E\sigma_1$, $Y=\sigma_2-\mathbb E\sigma_2$, $s_X^2=\operatorname{Var}\sigma_1$, $s_Y^2=\operatorname{Var}\sigma_2$:
+\[
+|\kappa(\sigma_1,\sigma_1,\sigma_2)|\le\min\{2s_X^2,2s_Xs_Y\},\qquad
+|\kappa(\sigma_1,\sigma_1,\sigma_2,\sigma_2)|\le4s_Xs_Y+2s_X^2s_Y^2,
+\]
+and $s_X,s_Y\le1$.
+\end{lemma}
+\begin{proof}
+$\kappa(\sigma_1,\sigma_1,\sigma_2)=\mathbb E[X^2Y]$; use $|Y|\le2$, or $\mathbb E[X^2Y]=\operatorname{Cov}(X^2,Y)$ with $\operatorname{Var}X^2\le\mathbb EX^4\le4s_X^2$. Next, $\kappa(\sigma_1,\sigma_1,\sigma_2,\sigma_2)=\operatorname{Cov}(X^2,Y^2)-2\operatorname{Cov}(X,Y)^2$, with Cauchy--Schwarz on each term. Popoviciu's inequality gives $s_X,s_Y\le1$ for values in $[0,2]$.
+\end{proof}
+
+\begin{lemma}[Bianchi bound]\label{sc:lem:bianchi}
+For a 3-cube with faces $p_1,\dots,p_6$, $\sigma(U_{p_1})\le5\sum_{k=2}^6\sigma(U_{p_k})$ pointwise. In $d=4$ every plaquette lies in four 3-cubes, and at least three of them avoid any other given plaquette.
+\end{lemma}
+\begin{proof}
+The boundary of a 3-cube is a closed surface, so the holonomy of $p_1$ is a product of conjugates of $U_{p_k}^{\pm1}$, $k=2,\dots,6$ (lattice Bianchi identity). With $\theta_p=\|U_p-1\|_{\rm HS}$, unitary invariance and $\|AB-1\|\le\|A-1\|+\|B-1\|$ give $\theta_{p_1}\le\sum_{k\ge2}\theta_{p_k}$. Since $\sigma(U)=\theta^2/(2N)$, Cauchy--Schwarz gives $\sigma_{p_1}\le5\sum_{k\ge2}\sigma_{p_k}$. Two distinct plaquettes are faces of at most one common 3-cube.
+\end{proof}
+
+\begin{lemma}[Finite-difference Leibniz rule]\label{sc:lem:leib}
+For functions on $\{0,1\}^2$ with $\Delta f=f_{11}-f_{10}-f_{01}+f_{00}$,
+\[
+\Delta(fg)=(\Delta f)g_{11}+f_{00}(\Delta g)+(f_{10}-f_{00})(g_{11}-g_{10})+(f_{01}-f_{00})(g_{11}-g_{01}).
+\]
+\end{lemma}
+\begin{proof}
+Expand the right-hand side; all cross terms cancel.
+\end{proof}
+
+\paragraph{Response propositions.}
+
+Fix two bridge plaquettes $p_1,p_2$ and put $\mu_{x,y}\propto e^{-S_{\rm base}-\beta x\sigma_1-\beta y\sigma_2}\,dU$, where $S_{\rm base}$ contains neither $\sigma_1$ nor $\sigma_2$. Let $G(x,y)=\langle F_1;F_2;F_3\rangle^T_{x,y}$ for bounded $F_i$, and
+\[
+\Delta_{xy}G=G(1,1)-G(1,0)-G(0,1)+G(0,0).
+\]
+
+\begin{proposition}[Mixed response]\label{sc:prop:mixed}
+$\partial_x\partial_yG=\beta^2\langle F_1;F_2;F_3;\sigma_1;\sigma_2\rangle^T_{x,y}$ and $\Delta_{xy}G=\beta^2\int_{[0,1]^2}\kappa_5\,dx\,dy$. Hence $\big|\int_{[0,1]^2}\kappa_5\big|\le24\beta^{-2}\prod\|F_i\|_\infty$, uniformly in $a$, $\Lambda$ and $\eta$.
+\end{proposition}
+\begin{proof}
+$\partial_x\kappa_n(\cdot)=-\beta\kappa_{n+1}(\cdot,\sigma_1)$, and likewise in $y$. Integrate over the square, and bound $|G|\le6\prod\|F_i\|_\infty$ at each corner by Lemma~\ref{sc:lem:elem}.
+\end{proof}
+
+\begin{proposition}[Two-plaquette corner bound]\label{sc:prop:corner}
+Let $g(x,y)=\log Z_{x,y}(J)-\log Z_{x,y}(0)$ for sources independent of $(x,y)$. Then $\partial_x\partial_yg=\beta^2\Delta_J\operatorname{Cov}_{x,y}(\sigma_1,\sigma_2)$. For real sources $|\Delta_{xy}g|\le2\beta^2$. For complex sources with $|\mathcal J|\le j<\log2$, $|\Delta_{xy}g|\le\beta^2\big(4M(j)+4M(j)^2+1\big)$.
+\end{proposition}
+\begin{proof}
+The identity follows from Lemma~\ref{sc:lem:star} with an affine action in $(x,y)$. For real sources, $|\operatorname{Cov}|\le s_Xs_Y\le1$ under each measure. For complex sources, Lemma~\ref{sc:lem:zf} gives $|\mathbb E_J[\sigma_1\sigma_2]|\le4M$ and $|\mathbb E_J\sigma_i|\le2M$.
+\end{proof}
+
+\begin{theorem}[Conditional mixing gives the integrated two-bridge response]\label{sc:thm:cm}
+Let $\omega_j$ be the link variables of $p_j$, $\nu_{00}$ the law of $(\omega_1,\omega_2)$ under $\mu_{0,0}$, and $m_B=\mathbb E_{\mu_{0,0}}[\prod_{i\in B}F_i\mid\omega_1,\omega_2]$ for $B\subseteq\{1,2,3\}$, with $\|F_i\|_\infty\le1$. Put $I_1=\max_B\sup_{\omega_2}\operatorname{osc}_{\omega_1}m_B$, symmetrically $I_2$, and suppose $d\nu_{00}/d(\alpha\otimes\gamma)\in[1-\varepsilon,1+\varepsilon]$ for its marginals $\alpha,\gamma$, with $\varepsilon<1$. With $\eta_\varepsilon=2\varepsilon/(1-\varepsilon)$,
+\[
+|\Delta_{xy}G|\le26\min(I_1,I_2)+26\eta_\varepsilon(I_1+I_2)+18\big[I_1+\eta_\varepsilon(I_1+I_2)\big]\big[I_2+\eta_\varepsilon(I_1+I_2)\big],
+\]
+for every $\beta$. Here $\|\cdot\|_{\rm TV}$ is the total mass of $|\lambda|$ (the $L^1$ norm); the constants $26$ and $18$ refer to this convention and to $\|F_i\|_\infty\le1$.
+\end{theorem}
+\begin{proof}
+Since $\sigma_j$ depends only on $\omega_j$, the conditional law given $(\omega_1,\omega_2)$ is the same for every $(x,y)$, and $\mathbb E_{x,y}[F_B]=\int m_B\,d\nu_{xy}$ with $\nu_{xy}\propto e^{-\beta x\sigma_1-\beta y\sigma_2}\nu_{00}$. Writing $\alpha_x,\gamma_y$ for the separately tilted marginals, $d\nu_{xy}/d(\alpha_x\otimes\gamma_y)\in\big[\frac{1-\varepsilon}{1+\varepsilon},\frac{1+\varepsilon}{1-\varepsilon}\big]$, so $\|\nu_{xy}-\alpha_x\otimes\gamma_y\|_{\rm TV}\le\eta_\varepsilon$ for every $\beta$. For a zero-mass signed measure $\lambda$, $|\int h\,d\lambda|\le\frac12\|\lambda\|\operatorname{osc}h$, and $\operatorname{osc}m_B\le I_1+I_2$. Hence:
+\begin{itemize}
+\item the double difference of $M_B=\mathbb E[F_B]$ is at most the mixed oscillation of $m_B$, which is at most $2\min(I_1,I_2)$, plus $2\eta_\varepsilon(I_1+I_2)$;
+\item each single difference is at most $I_j+\eta_\varepsilon(I_1+I_2)$.
+\end{itemize}
+Expand $\kappa_3=M_{123}-\sum M_iM_{jk}+2M_1M_2M_3$ and apply Lemma~\ref{sc:lem:leib} with $|M_B|\le1$. The double-difference coefficients total $13$ and the cross-product coefficients total $18$.
+\end{proof}
+
+\paragraph{Exact tree representation.}
+
+\begin{definition}[Assigned-link family]\label{sc:def:assigned}
+Assign each link to the half-open block containing its base point. For a set $Y$ of blocks, let $\widetilde Z_Y(J)$ be the integral over links assigned to $Y$ of $\exp\big(-\beta\sum_{p\in\widetilde P(Y)}\sigma(U_p)+\sum_{i\in\widetilde I(Y)}J_iF_i\big)$, where $\widetilde P(Y)$ and $\widetilde I(Y)$ are the plaquettes and sources all of whose links are assigned to $Y$. Set $\widetilde\Phi(X;J)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log\widetilde Z_Y(J)$, A plaquette or source \emph{meets} a block if one of its links is assigned to it; $B_i$ is the set of blocks met by $F_i$, and $n_i=|B_i|$. Let $\mathcal G$ be the graph on blocks with $u\sim v$ if a plaquette meets both, and $\mathcal G_J$ the graph with $u\sim v$ if a plaquette \emph{or a source} meets both. Thus $\mathcal G_J$ is $\mathcal G$ together with a clique on each $B_i$. It depends on the sources, and its degree is not bounded uniformly in them.
+\end{definition}
+
+\begin{lemma}[Adjacency degree]\label{sc:lem:deg}
+A plaquette meets at most the blocks $b$, $b+\hat\mu$, $b+\hat\nu$. Hence $\mathcal G$ has maximal degree at most $20$ in $d=4$.
+\end{lemma}
+\begin{proof}
+The links of the plaquette at $x$ in the plane $(\mu,\nu)$ are based at $x$, $x+\hat\mu$, $x+\hat\nu$. Neighbour displacements are therefore $\pm\hat\mu$ (8 choices) or $\hat\mu-\hat\nu$ with $\mu\ne\nu$ (12 choices).
+\end{proof}
+
+\begin{theorem}[Exact tree representation]\label{sc:thm:tree}
+Let $\|F_i\|_\infty\le1$ and $\sum_i|J_i|\le j<\log2$. For every finite set $X$ of blocks with $|X|\ge2$,
+\[
+\widetilde\Phi(X;J)-\widetilde\Phi(X;0)=\sum_{T}\int_{[0,1]^T}\partial^T\Big[\log\widetilde Z_X\big(s^T(t);J\big)-\log\widetilde Z_X\big(s^T(t);0\big)\Big]\,dt,
+\]
+summed over spanning trees $T$ of $\mathcal G_J[X]$. Here $\widetilde Z_X(s;J)$ multiplies each plaquette and source term by $\lambda(s)=\prod s_{uv}$ over the pairs of distinct blocks it meets, and $s^T_{uv}(t)$ is the minimum of $t_e$ along the $T$-path from $u$ to $v$. Moreover $\log\widetilde Z=\sum_X\widetilde\Phi(X)$ on the torus, $\widetilde\Phi(X;J)\ne0$ only for $\mathcal G_J$-connected $X$ (only for $\mathcal G$-connected $X$ when $J=0$), and each tree amplitude is covariant under centre substitutions.
+\end{theorem}
+\begin{proof}
+\emph{Smoothness.} $\lambda\in[0,1]$, so the source exponent has modulus at most $j$ for every $s$; by Lemma~\ref{sc:lem:zf}, $f(s)=\log\widetilde Z_X(s;J)$ is smooth on $[0,1]^{\binom X2}$ with the principal branch relative to $J=0$.
+
+\emph{Forest formula.} The Brydges--Kennedy--Abdesselam--Rivasseau formula gives $f(\mathbf1)=\sum_F\int_{[0,1]^F}\partial^Ff(s^F(t))\,dt$ over forests $F$ on $X$. This is cited, not re-derived.
+
+\emph{Localisation.} At $s^F$, a term survives only if all its blocks lie in one component of $F$, and $\partial_B\lambda$ with $B\subseteq F$ vanishes unless they do. So the measure factorises over components, and every insertion in Lemma~\ref{sc:lem:star} is measurable with respect to one component. A joint cumulant of a family that splits into two nonempty independent subfamilies vanishes. Hence only forests with at most one nontrivial tree $T$, spanning some $Y$, contribute, and the integrand equals $\partial^T\log\widetilde Z_Y(s^T(t))$, which depends only on $Y$. A plaquette term carries $s_{uv}$ only for pairs of blocks it meets, which are $\mathcal G$-edges; a source term carries $s_{uv}$ for every pair of blocks it meets, which are $\mathcal G_J$-edges. So derivatives along pairs that are not $\mathcal G_J$-edges vanish, and $T\subseteq\mathcal G_J[Y]$. (An earlier version of this theorem had $\mathcal G$ in place of $\mathcal G_J$. That is correct for plaquette terms, but false for a source that meets two blocks no plaquette joins.)
+
+\emph{Möbius.} Thus $\log\widetilde Z_X=\sum_{u\in X}\log\widetilde Z_{\{u\}}+\sum_{Y\subseteq X,|Y|\ge2}A(Y)$, with $A$ independent of $X$. Uniqueness of Möbius inversion gives $\widetilde\Phi(X)=A(X)$. Subtract the same identity at $J=0$.
+
+\emph{Covariance.} A centre-valued cochain $m$ on the links assigned to $X$ with $\delta m=0$ on $\widetilde P(X)$ preserves Haar measure and every plaquette term, and maps $F_i\mapsto z^{q_i(m)}F_i$. So $\widetilde Z_X(s;J)=\widetilde Z_X(s;z^{q(m)}J)$ for every $s$, and the same holds for every derivative in $s$.
+\end{proof}
+
+\begin{lemma}[Subtree count]\label{sc:lem:subtree}
+In a graph of maximal degree $\Delta$, the number of subtrees with $k$ vertices containing a given vertex is at most $(e\Delta)^{k}$.
+\end{lemma}
+\begin{proof}
+Standard: the count is at most the corresponding count in the infinite $\Delta$-regular tree, which is at most $\frac{\Delta}{(\Delta-2)k+2}\binom{(\Delta-1)k}{k-1}\le e\,(e(\Delta-1))^{k-1}\le(e\Delta)^k$. The comparison step is cited, not re-derived.
+\end{proof}
+
+\begin{lemma}[Source-augmented subtree count]\label{sc:lem:subtreeJ}
+Let at most two sources be present, $S=B_1\cup B_2$ and $n_S=|S|$. The number $N_k(v)$ of subtrees of $\mathcal G_J$ with $k$ vertices containing a block $v$ satisfies
+\[
+N_k(v)\le c_1\,(40e)^k,\qquad c_1=c_1(n_1,n_2)=2^{n_S+1}(n_1+1)^{n_1-1}(n_2+1)^{n_2-1}.
+\]
+In particular $\log c_1=O(n_S\log n_S)$, and $c_1$ does not depend on $k$.
+\end{lemma}
+\begin{proof}
+Let $T$ be such a subtree. Call an edge of $T$ a plaquette edge if it is an edge of $\mathcal G$, and a source edge otherwise, and let $Q$ be the set of source edges. A source edge joins two blocks of $B_1$ or two of $B_2$; assign it to $B_1$ if both endpoints lie in $B_1$, and to $B_2$ otherwise. Then $Q=Q_1\sqcup Q_2$, with $Q_i$ an acyclic edge set on the vertex set $B_i$. The number of forests on $n$ labelled vertices is at most the number of rooted forests, $(n+1)^{n-1}$ (Cayley), so there are at most $(n_1+1)^{n_1-1}(n_2+1)^{n_2-1}$ choices of $Q$.
+
+Removing $Q$ from $T$ leaves $|Q|+1$ components, each a subtree of $\mathcal G$. If $Q=\varnothing$, the single component contains $v$. Otherwise, since $T$ is connected, every component contains an endpoint of a source edge, which lies in $S$. So every component contains a vertex of $\{v\}\cup S$; take as its root the least such vertex in a fixed order of the blocks. Distinct components have distinct roots, so the set of roots is one of at most $2^{n_S+1}$ subsets of $\{v\}\cup S$. List the components in the order of their roots. Their sizes form a composition of $k$, one of at most $2^{k-1}$, and the component with root $u$ and $k_i$ vertices is one of at most $(20e)^{k_i}$ subtrees of $\mathcal G$ containing $u$ (Lemmas~\ref{sc:lem:deg} and~\ref{sc:lem:subtree}). $T$ is the union of its components and $Q$, so it is determined by these data, and
+\[
+N_k(v)\le(n_1+1)^{n_1-1}(n_2+1)^{n_2-1}\,2^{n_S+1}\,2^{k-1}(20e)^k\le c_1(40e)^k.\qedhere
+\]
+\end{proof}
+
+\paragraph{The load-bearing hypothesis and its consequences.}
+
+\begin{hypothesis}[Uniform tree amplitudes, (UTA)]\label{sc:hyp:UTA}
+There are $A_0<\infty$ and $\varepsilon_*>0$ such that, for all $a\le a_*$, all volumes, all admissible exterior data $\eta$, all sources with $\|F_i\|_\infty\le1$ and at most two sources with $|J_i|\le r$ (so $j=2r<\log2$), all $\mathcal G_J$-connected $X$ with $|X|\ge2$, all spanning trees $T$ of $\mathcal G_J[X]$ and all $t\in[0,1]^T$,
+\[
+\Big|\partial^T\Big[\log\widetilde Z_X\big(s^T(t);J\big)-\log\widetilde Z_X\big(s^T(t);0\big)\Big]\Big|\le A_0\,\varepsilon_*^{|X|-1}.
+\]
+Blocks have side $\ell$ fixed in physical units, so $L=\ell/a\to\infty$ as $a\to0$. Status: OPEN.
+\end{hypothesis}
+
+\begin{theorem}[UTA implies anchored summability]\label{sc:thm:sum}
+Assume Hypothesis~\ref{sc:hyp:UTA}, and let $b\ge0$ satisfy $q:=40e^{b+1}\varepsilon_*<1$. Then, uniformly in $a$, the volume, $\eta$, the block $v$ and $J$, for sources meeting $n_1$ and $n_2$ blocks,
+\[
+\sum_{X\ni v}e^{b|X|}\big|\widetilde\Phi(X;J)-\widetilde\Phi(X;0)\big|\le e^b\Big(-\log(2-e^{2r})+c_1(n_1,n_2)\,40e\,A_0\frac{q}{1-q}\Big),
+\]
+with $c_1$ as in Lemma~\ref{sc:lem:subtreeJ}. The bound is uniform over source families with $n_1,n_2\le n_0$, for each fixed $n_0$; it is not uniform over all sources. (An earlier version had $20e$ in place of $40e$, no factor $c_1$, and uniformity in the sources. Its count used the degree bound of $\mathcal G$ and omitted the source edges of Theorem~\ref{sc:thm:tree}.)
+\end{theorem}
+\begin{proof}
+The term $X=\{v\}$ is $\log\widetilde Z_v(J)-\log\widetilde Z_v(0)$, bounded by Lemma~\ref{sc:lem:zf}. For $|X|=k\ge2$, Theorem~\ref{sc:thm:tree} and Hypothesis~\ref{sc:hyp:UTA} bound the activity by $A_0\varepsilon_*^{k-1}$ times the number of spanning trees of $\mathcal G_J[X]$. Each pair $(X,T)$ is a subtree of $\mathcal G_J$ through $v$ with $k$ vertices, so by Lemma~\ref{sc:lem:subtreeJ} the sum over $k\ge2$ is at most $\sum_{k\ge2}e^{bk}A_0\varepsilon_*^{k-1}c_1(40e)^k=c_1\,40e\,e^bA_0\sum_{k\ge2}q^{k-1}$.
+\end{proof}
+
+\begin{hypothesis}[Admissibility of the assigned-link family, (Adm)]\label{sc:hyp:adm}
+The proofs of Remark~\ref{w:rem:freeMob}(i) and Theorem~A use only exactness, connectedness, locality and central covariance of the activities. They therefore apply verbatim to $\widetilde\Phi$ in place of $\Phi_{\rm fr}$. Status: NOT CHECKED. This is a reading task, not a dynamical estimate.
+\end{hypothesis}
+
+\begin{corollary}[Conditional reduction]\label{sc:cor:P1}
+Under Hypotheses~\ref{sc:hyp:UTA} and~\ref{sc:hyp:adm}, and for each $n_0$, the activities $\widetilde\Phi$ satisfy the free-boundary estimate (TD$^{\rm free}_\ell$) with a constant $a_0(n_0)$ for source families meeting at most $n_0$ blocks each, and \hlink{w:hyp:P2}{(P2)}. Hence \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} hold for $\widetilde\Phi$ on that class, and the conclusions of Corollary~\ref{w:cor:P1gap} follow for observables in it. The unrestricted \hlink{w:hyp:P1}{(P1$'$)}, with $a_0$ uniform over all of $\cA$, does not follow.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{sc:thm:sum} gives the weighted anchored bound on each such class, and Theorem~\ref{sc:thm:tree} gives covariance term by term. Hypothesis~\ref{sc:hyp:adm} transfers the manuscript's reduction.
+\end{proof}
+
+\begin{corollary}[Charged suppression]\label{sc:cor:charged}
+Let $F$ be a single source with $\|F\|_\infty\le1$, and let $\mathcal N(F)$ be the least $|X|$ such that every centre cochain $m$ with $\delta m=0$ on $\widetilde P(X)$ has $q(m)=0$. Under Hypothesis~\ref{sc:hyp:UTA}, for any block $v$ meeting the support of $F$,
+\[
+|\langle F\rangle_\Lambda|\le\frac{a_0}{r}\,e^{-b\,\mathcal N(F)},
+\]
+where $a_0=a_0(F)$ is the bound of Theorem~\ref{sc:thm:sum} with $n_1=n_F$, $n_2=0$, and $n_F$ is the number of blocks met by $F$. By Lemma~\ref{sc:lem:subtreeJ}, $\log a_0(F)=O(n_F\log n_F)$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{sc:thm:tree}, $\langle F\rangle=\partial_J\log Z|_{J=0}=\sum_{X\ni v}\partial_J\widetilde\Phi(X;0)$. Covariance forces the linear coefficient to vanish unless $|X|\ge\mathcal N(F)$. Every contributing $X$ contains all blocks met by $F$, hence $v$. By Cauchy's formula in integral form, $|\partial_J\widetilde\Phi(X;0)|\le r^{-1}\int|\Delta\widetilde\Phi(X;z)|\,d\mu(z)$, with $\mu$ the normalized measure on $|z|=r$. Weight by $e^{b|X|}\ge e^{b\mathcal N(F)}$, sum over $X\ni v$, and exchange sum and integral; Theorem~\ref{sc:thm:sum} bounds the result.
+\end{proof}
+
+\paragraph{Selection by total charge chain.}\label{dr:sel}
+For sources $F_\alpha$ with charge chains $c_\alpha\in C_1(\Lambda;\mathbb Z_N)$ and a multi-index $\mathbf n=(n_\alpha)$ put $c(\mathbf n)=\sum_\alpha n_\alpha c_\alpha$, the total charge chain of the monomial $J^{\mathbf n}$. For a set $X$ of blocks let $K_X$ be the fine cell complex with links $L(X)$ and plaquettes $P(X)$. Call a cochain $m\in C^1(L(X);\mathbb Z_N)$ \emph{admissible} on $K_X$ if $\delta m=0$ on $P(X)$. Classify $c=c(\mathbf n)$ as
+\begin{itemize}[itemsep=1pt]
+\item \emph{neutral} if $c=0$;
+\item \emph{locally bounding on $X$} if $c\in B_1(K_X;\mathbb Z_N)$;
+\item \emph{globally bounding} if $c\in B_1(\Lambda;\mathbb Z_N)$;
+\item \emph{nonbounding} if $c\notin B_1(\Lambda;\mathbb Z_N)$, for instance a loop of nonzero $\mathbb Z_N$ winding around the torus.
+\end{itemize}
+Local bounding implies global bounding, since $K_X$ is a subcomplex. The \emph{spanning cost} is
+\[
+\operatorname{Span}(c)=\min\{|X|:\ X\text{ link-connected},\ c\in B_1(K_X;\mathbb Z_N)\},\qquad \operatorname{Span}(c)=\infty\text{ for nonbounding }c.
+\]
+On the torus, regions $R(X)$ that wrap a cycle are allowed. They do not make a nonbounding class bound, because $B_1(K_X)\subseteq B_1(\Lambda)$.
+
+\begin{proposition}[Selection rule for the free-boundary activities]\label{dr:prop:sel}
+Let $\Phi_{\rm fr}(X;J)=\sum_{\mathbf n}\Phi_{\mathbf n}(X)J^{\mathbf n}$ be the Taylor expansion at $J=0$ of the free-boundary activity of Theorem~\ref{w:thm:freeMob}. If $c(\mathbf n)\notin B_1(K_X;\mathbb Z_N)$, then $\Phi_{\mathbf n}(X)=0$. Consequently $\Phi_{\mathbf n}(X)=0$ whenever $|X|<\operatorname{Span}(c(\mathbf n))$, and $\Phi_{\mathbf n}(X)=0$ for every $X$ when $c(\mathbf n)$ is nonbounding.
+\end{proposition}
+\begin{proof}
+$B_1(K_X;\mathbb Z_N)$ is a subgroup of the finite abelian group $G=C_1(L(X);\mathbb Z_N)$. The pairing $C^1\times C_1\to\mathbb Z_N$ is perfect, and the coboundary $\delta:C^1\to C^2$ is dual to $\partial:C_2\to C_1$. By duality for finite abelian groups, the annihilator of $\ker\delta=Z^1(K_X;\mathbb Z_N)$ in $G$ is $\operatorname{im}\partial=B_1(K_X;\mathbb Z_N)$. If $c(\mathbf n)\notin B_1(K_X)$ there is therefore an admissible $m$ with $\langle m,c(\mathbf n)\rangle\not\equiv0$. By Theorem~\ref{w:thm:freeMob}(iv), $\Phi_{\rm fr}(X;z^{q(m)}J)=\Phi_{\rm fr}(X;J)$ with $q_\alpha(m)=\langle m,c_\alpha\rangle$, on a polydisc invariant under the phases. Comparing Taylor coefficients of $J^{\mathbf n}$ gives $z^{\langle m,c(\mathbf n)\rangle}\Phi_{\mathbf n}(X)=\Phi_{\mathbf n}(X)$, and $z^{\langle m,c(\mathbf n)\rangle}\ne1$. The other two claims follow from the definition of $\operatorname{Span}$ and from $B_1(K_X)\subseteq B_1(\Lambda)$.
+\end{proof}
+
+\begin{remark}[What the selection rule is]\label{dr:rem:sel}
+\textup{(i)} It is \emph{selection only}. It removes the terms with $|X|<\operatorname{Span}(c(\mathbf n))$ and gives no bound on the others. A charged spanning estimate, a decay in $\operatorname{Span}$, is the missing input and is open.
+\textup{(ii)} For one source and $n=1$ it is the statement that a single charged source has vanishing one-source activity on every region that does not bound it.
+\textup{(iii)} The same selection holds for a block representation exactly when its activities satisfy \hlink{w:hyp:P2}{(P2)}. That is open for the renormalization-group block representation and is the content of Section~\ref{mk:sec} for the marked family, where it is reduced to (P1$'_{\rm cov}$).
+\end{remark}
+
+\paragraph{Regional consistency.}\label{dr:reg}
+\begin{proposition}[Regional consistency]\label{dr:prop:regional}
+For finite sets $Y$ of blocks let $Z_Y(J)$ be the free-boundary partition functions of Theorem~\ref{w:thm:freeMob}, with the branches of $\log Z_Y$ fixed there on a domain $\mathcal D$. Suppose $\Psi(X;J)$, for finite nonempty $X$, are analytic on $\mathcal D$ and \emph{regionally consistent}: for every finite $Y$,
+\[
+\log Z_Y(J)=\sum_{\emptyset\ne X\subseteq Y}\Psi(X;J)\qquad(J\in\mathcal D).
+\]
+Then $\Psi=\Phi_{\rm fr}$. Conversely $\Phi_{\rm fr}$ is regionally consistent. Hence a regionally consistent representation satisfies \hlink{w:hyp:P1}{(P1$'$)} if and only if $\Phi_{\rm fr}$ does, that is, iff $(\mathrm{TD}^{\rm free}_\ell)$ of Remark~\ref{w:rem:freeMob} holds. It satisfies \hlink{w:hyp:P2}{(P2)} automatically.
+\end{proposition}
+\begin{proof}
+For finite $X$,
+\[
+\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log Z_Y=\sum_{X'\subseteq X}\Psi(X')\sum_{X'\subseteq Y\subseteq X}(-1)^{|X\setminus Y|}=\Psi(X),
+\]
+since the inner sum is $(1-1)^{|X\setminus X'|}$, which vanishes unless $X'=X$ (with $Z_\emptyset=1$ and the empty set excluded from $\Psi$). The left side is $\Phi_{\rm fr}(X)$ by definition. Conversely, M\"obius inversion on the Boolean lattice of subsets of $Y$ gives $\log Z_Y=\sum_{\emptyset\ne X\subseteq Y}\Phi_{\rm fr}(X)$ for every $Y$. The last sentence is Remark~\ref{w:rem:freeMob} together with Theorem~\ref{w:thm:freeMob}(iv).
+\end{proof}
+
+\begin{remark}[A reduction, not a bound]\label{dr:rem:regional}
+Regional consistency is no shortcut to \hlink{w:hyp:P1}{(P1$'$)}: it is equivalent to the free-boundary estimate $(\mathrm{TD}^{\rm free}_\ell)$. A representation of the single torus partition function is not unique, and locality does not select $\Phi_{\rm fr}$ (Proposition~\ref{w:prop:locnotP2}). The regional family $\{Z_Y\}$ is exactly the extra datum that does. For the renormalization-group block representation, regional consistency would require the fibre integrals over blocks of $Y$ to depend only on links of $R(Y)$, with free boundary. The $19$-path stencil couples neighbouring blocks through bond tubes, so this is not established, and it is open there.
+\end{remark}
+
+\paragraph{Further exact and conditional statements.}
+
+\begin{lemma}[Two-star expansion and corner bound]\label{sc:lem:twostar}
+Let $S=S_{\rm base}+\beta s_1s_2\sigma_1+\beta s_3s_4\sigma_2$ with $S_{\rm base}$ independent of $\mathbf s\in[0,1]^4$, and let $f(\mathbf s)=\log Z(\mathbf s;J)-\log Z(\mathbf s;0)$ for sources independent of $\mathbf s$, with $\Delta_J\kappa$ the cumulant at source $J$ minus that at $J=0$. Then
+\[
+\partial_1\partial_2\partial_3\partial_4f=\beta^4s_1s_2s_3s_4\Delta_J\kappa(\sigma_1,\sigma_1,\sigma_2,\sigma_2)-\beta^3s_3s_4\Delta_J\kappa(\sigma_1,\sigma_2,\sigma_2)-\beta^3s_1s_2\Delta_J\kappa(\sigma_1,\sigma_1,\sigma_2)+\beta^2\Delta_J\kappa(\sigma_1,\sigma_2).
+\]
+The corner difference $\Delta_{1234}f$ over $\{0,1\}^4$ equals $\Delta_{xy}g$ of Proposition~\ref{sc:prop:corner}, and $|\Delta_{1234}f|\le\frac{\beta^4}{16}K_4+\frac{\beta^3}4(K_{3,112}+K_{3,122})+\beta^2K_2$, where each $K$ is the supremum over $\mathbf s$ of the corresponding $|\Delta_J\kappa|$.
+\end{lemma}
+\begin{proof}
+The nonzero derivatives of $-S$ are $X_1=-\beta s_2\sigma_1$, $X_2=-\beta s_1\sigma_1$, $X_3=-\beta s_4\sigma_2$, $X_4=-\beta s_3\sigma_2$, $X_{12}=-\beta\sigma_1$ and $X_{34}=-\beta\sigma_2$. By Lemma~\ref{sc:lem:star}, exactly four partitions of $\{1,2,3,4\}$ contribute: $\{1\}\{2\}\{3\}\{4\}$, $\{12\}\{3\}\{4\}$, $\{1\}\{2\}\{34\}$ and $\{12\}\{34\}$. Substitute and subtract the $J=0$ expression. Since $f$ depends on $\mathbf s$ only through $x=s_1s_2$ and $y=s_3s_4$, and $s_1s_2\in\{0,1\}$ equals $1$ only at $s_1=s_2=1$, the corner sum reduces to $g(1,1)-g(1,0)-g(0,1)+g(0,0)$. The bound follows from $\Delta_{1234}f=\int_{[0,1]^4}\partial_{1234}f$, with $\int s_1s_2s_3s_4=\frac1{16}$ and $\int s_1s_2=\int s_3s_4=\frac14$.
+\end{proof}
+
+\begin{lemma}[Prefactor absorption]\label{sc:lem:absorb}
+Suppose $\beta(a)=O(\log(1/a))$ as $a\downarrow0$ and $\beta$ is bounded on compact subintervals of $(0,a_*]$. For fixed $\ell,m>0$ and $q,s\ge0$, $\sup_{0<a\le a_*}a^{-s}\beta(a)^qe^{-m\ell/a}<\infty$.
+\end{lemma}
+\begin{proof}
+With $x=\ell/a$ and $\beta(a)\le C_\beta\log(1/a)$ on $(0,a_0]$, the quantity is at most a constant times $x^s(\log x)^qe^{-mx}$ for large $x$, which is bounded. On $[a_0,a_*]$ it is bounded by assumption.
+\end{proof}
+The lemma absorbs prefactors only. It requires a microscopic decay $e^{-m\ell/a}$ with $m$ independent of $a$, which is not available: by Theorem~\ref{thm:Dposition}(ii)(b) and the relation $m_{\rm lat}=a\,m_{\rm phys}$, decay at a fixed lattice rate would be a lattice correlation length of order $a$.
+
+\begin{lemma}[One-link conditional law]\label{sc:lem:onelink}
+Let $e$ be an interior link in $d=4$.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item Given all other links, $U_e$ has Haar density proportional to $\exp\big(\frac\beta N\operatorname{Re}\operatorname{Tr}(U_eK_e)\big)$, where $K_e$ is the sum of the six staples, and $\sum_{p\ni e}\sigma(U_p)=6-\frac1N\operatorname{Re}\operatorname{Tr}(U_eK_e)$. The conditional law depends on the exterior only through $K_e$.
+\item For fixed $L\in SU(N)$ and Haar $U$, $\operatorname{Var}\sigma(UL)=\frac1{2N^2}$ if $N\ge3$ and $=\frac14$ if $N=2$.
+\item For $SU(2)$, if $\|K_e\|_{\rm HS}<\delta$ then $\sum_{p\ni e}\sigma(U_p)\ge6-\delta/\sqrt2$ for every $U_e$.
+\item As $K_e\to0$ the conditional density tends to $1$ uniformly. So no lower bound on the concentration of $U_e$, uniform over staple data, holds.
+\item For the isolated plaquette law $\nu_\gamma\propto e^{-\gamma\sigma(U)}dU$ on $SU(N)$, $\mathbb E\sigma=\frac{d}{2\gamma}+O(\gamma^{-2})$ and $\operatorname{Var}\sigma=\frac d{2\gamma^2}+O(\gamma^{-3})$, with $d=N^2-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Collect the six plaquettes through $e$. (ii) $\mathbb E\operatorname{Tr}V=0$ and $\mathbb E|\operatorname{Tr}V|^2=1$ for Haar $V=UL$. Moreover $\mathbb E(\operatorname{Tr}V)^2$ is the multiplicity of the trivial representation in $V\otimes V$, which is $0$ for $N\ge3$ and $1$ for $N=2$. So $\mathbb E(\operatorname{Re}\operatorname{Tr}V)^2=\frac12(1+\operatorname{Re}\mathbb E(\operatorname{Tr}V)^2)$, and $\operatorname{Var}\sigma=N^{-2}\mathbb E(\operatorname{Re}\operatorname{Tr}V)^2$. (iii) $|\operatorname{Re}\operatorname{Tr}(UK)|\le\|K\|_*\le\sqrt2\|K\|_{\rm HS}$ for $2\times2$ matrices, with $N=2$ in (i). (iv) The density is $e^{h}/\int e^h$ with $|h|\le\frac\beta N\|K_e\|_*$. (v) Laplace's method at the unique minimum $U=1$, where $\sigma(e^{iA})=\frac1{2N}\operatorname{Tr}A^2+O(\|A\|^4)$; this is standard.
+\end{proof}
+
+\begin{remark}[The plaquette second moment]\label{sc:rem:H2}
+Proposition~\ref{sc:prop:corner} gives $|\Delta_{xy}g|\le2\beta^2$ for real sources. A bound $\sup_{x,y}|\Delta_J\operatorname{Cov}_{x,y}(\sigma_1,\sigma_2)|\le C\beta^{-2}$ would make it uniform. Writing $\Delta_J\operatorname{Cov}=\int_0^1\sum_iJ_i\kappa_{tJ}(\sigma_1,\sigma_2,F_i)\,dt$ and using Lemma~\ref{sc:lem:zf}, it follows from a zero-source second moment $\sup\beta^2\mathbb E_{x,y,0}[\sigma_i^2]\le C_2$, with constant $C_2M(j)(1+M(j))^3j$. That second moment, uniform in the volume, is open. On the faces $x=0$ or $y=0$, Lemma~\ref{sc:lem:bianchi} bounds the uncoupled plaquette by fully coupled neighbours, so the faces add no separate obstruction. Lemma~\ref{sc:lem:onelink}(iv) shows that the second moment cannot be derived from worst-case one-link conditioning.
+\end{remark}
+
+\begin{proposition}[Staple cancellation and its probability]\label{sc:prop:staple}
+Let $e=(x,x+\hat1)$ be a link of a periodic lattice with all sides at least $3$, and orient the six staples $S_p$ so that $\sigma(U_p)=1-\frac1N\operatorname{Re}\operatorname{Tr}(U_eS_p)$ and $K_e=\sum_{p\ni e}S_p$.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \emph{Explicit cancellation, $N=2$.} Put every transverse link equal to $\mathbf 1$ and every $\hat1$-link equal to $\mathbf 1$, except $U_1(x\pm\hat\nu)=\operatorname{diag}(e^{i\theta_\nu^\pm},e^{-i\theta_\nu^\pm})$ with $(\theta_2^+,\theta_2^-)=(0,0)$, $(\theta_3^+,\theta_3^-)=(\frac{2\pi}3,-\frac{2\pi}3)$, $(\theta_4^+,\theta_4^-)=(-\frac{2\pi}3,\frac{2\pi}3)$. The six sites $x\pm\hat\nu$ are distinct, so the assignment is single-valued. Then $K_e=0$, $\sum_{p\ni e}\sigma(U_p)=6$ for every $U_e$, and the conditional law of $U_e$ is Haar.
+\item \emph{No rank deficiency, $N=2$.} Every real-linear combination of $SU(2)$ matrices is $\rho W$ with $\rho\ge0$, $W\in SU(2)$, and $\rho=\|K\|_{\rm HS}/\sqrt2$. If $K_e=\rho W\ne0$, the conditional law of $U_e$ has density proportional to $e^{\beta\rho\cos\theta}$, where $\theta\in[0,\pi]$ is the angle from $U_e$ to $W^{-1}$, and for every plaquette $p\ni e$,
+\[
+\operatorname{Var}\big(\sigma(U_p)\mid U_{\ne e}\big)\le\frac{3}{\beta\rho}=\frac{3\sqrt2}{\beta\|K_e\|_{\rm HS}}.
+\]
+\item \emph{Near-cancellation is rare, $N=2$.} In the setting of Proposition~\ref{w:prop:CB}, for $0<\delta<6\sqrt2$ and uniformly in the volume,
+\[
+\mu\big(\|K_e\|_{\rm HS}<\delta\big)\le6\,\varepsilon_\beta\big(1-\tfrac{\delta}{6\sqrt2}\big),\qquad
+\mathbb E_\mu\operatorname{Var}\big(\sigma(U_p)\mid U_{\ne e}\big)\le\frac{3\sqrt2}{\beta\delta}+6\,\varepsilon_\beta\big(1-\tfrac{\delta}{6\sqrt2}\big),
+\]
+where $\varepsilon_\beta(\eta)$ is the constant of Proposition~\ref{w:prop:CB} at threshold $\eta$.
+\item \emph{Plaquette second moment, every $N$.} In the setting of Proposition~\ref{w:prop:CB}, for $\beta\ge1$ and every plaquette $p$, uniformly in the volume,
+\[
+\beta^2\,\mathbb E_\mu\big[\sigma(U_p)^2\big]\le64N^4(\log\beta)^2+4A_N,\qquad A_N=(2\pi\sqrt N)^{4(N^2-1)}e^{48/N}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) With all transverse links equal to $\mathbf 1$, the staple of the forward and backward plaquettes in the $(1,\nu)$-plane reduces to $U_1(x\pm\hat\nu)^{-1}$. The six staples are therefore $\operatorname{diag}(\zeta,\bar\zeta)$ with $\zeta\in\{1,1,\omega^2,\omega,\omega,\omega^2\}$, $\omega=e^{2\pi i/3}$, and $2(1+\omega+\omega^2)=0$. The rest is Lemma~\ref{sc:lem:onelink}(i). \textbf{COMPUTED} check: on the $3^4$ torus, with the plaquettes evaluated as ordered link products, $\sum_{p\ni e}\sigma(U_p)=6$ to machine precision for random $U_e$.
+
+(ii) Write $SU(2)$ matrices as unit quaternions $a\mathbf 1+i\mathbf b\cdot\boldsymbol\sigma$. A real-linear combination has the same form with $(a,\mathbf b)\in\mathbb R^4$ arbitrary, so it is $\rho W$ with $\rho=|(a,\mathbf b)|$, and $\|\rho W\|_{\rm HS}=\sqrt2\rho$. By Lemma~\ref{sc:lem:onelink}(i) the exponent is $\frac\beta2\operatorname{Re}\operatorname{Tr}(U_e\rho W)=\beta\rho\cos\theta$. Haar measure in the angle $\theta$ from a fixed point of $S^3$ is $\frac2\pi\sin^2\theta\,d\theta$. Let $U_*=W^{-1}$ be the mode. Since $U_e-U_*$ is again of quaternion form, $|\sigma(U_p)-\sigma_p(U_*)|=\frac12|\operatorname{Re}\operatorname{Tr}((U_e-U_*)S_p)|\le\frac12\|U_e-U_*\|_*=\frac1{\sqrt2}\|U_e-U_*\|_{\rm HS}$, and $\|U_e-U_*\|_{\rm HS}^2=4(1-\cos\theta)$. Hence the conditional variance is at most $2m$, $m=\mathbb E(1-\cos\theta)$. Put $u=1-\cos\theta$, so that $\sin^2\theta\,d\theta=\sqrt{u}\sqrt{2-u}\,du$ on $[0,2]$, and the law of $u$ is proportional to $\sqrt{2-u}$ times $\nu(du)\propto\sqrt u\,e^{-\kappa u}\mathbf 1_{[0,2]}du$, $\kappa=\beta\rho$. Since $u$ is increasing and $\sqrt{2-u}$ is decreasing, Chebyshev's sum inequality gives $m\le\mathbb E_\nu u$. The law $\nu$ is the $\Gamma(\frac32,\kappa)$ law conditioned on $\{u\le2\}$, whose mean is at most $\frac3{2\kappa}$. So the variance is at most $3/\kappa$.
+
+(iii) If $\|K_e\|_{\rm HS}<\delta$, then by (ii) $\frac12|\operatorname{Re}\operatorname{Tr}(U_eK_e)|\le\rho<\delta/\sqrt2$ for the realised $U_e$, so $\sum_{p\ni e}\sigma(U_p)>6-\delta/\sqrt2$ and some $p\ni e$ has $\sigma(U_p)>1-\delta/(6\sqrt2)$. Proposition~\ref{w:prop:CB} with $S=\{p\}$ and a union over the six plaquettes gives the first bound. For the second, split according to $\|K_e\|_{\rm HS}\ge\delta$, where (ii) applies, and its complement, where the variance is at most $1$ because $\sigma\in[0,2]$.
+
+(iv) Let $\eta=8N^2\beta^{-1}\log\beta$. Then $\mathbb E\sigma^2\le\eta^2+4\mu(\sigma>\eta)$, and Proposition~\ref{w:prop:CB} gives $\mu(\sigma>\eta)\le A_N\beta^{2(N^2-1)}\beta^{-2N^2}=A_N\beta^{-2}$.
+\end{proof}
+
+\begin{remark}[What Proposition~\ref{sc:prop:staple} does and does not give]\label{sc:rem:staple}
+(a) Part (i) makes explicit the cancelling configuration used in Lemma~\ref{lem:sharpcoef}(d). Together with Lemma~\ref{sc:lem:onelink}(ii) it shows that the conditional variance of an incident plaquette equals $\frac14$ at some exterior configuration for every $\beta$, so no bound $O(\beta^{-2})$ uniform over exterior data holds. Parts (ii)--(iii) show that the bad set is rare: averaged over the torus measure, the conditional variance is $O(\beta^{-1})$, uniformly in the volume. For $N=2$, the small-singular-value regime is the same as the small-norm regime, because a staple sum is a multiple of an $SU(2)$ matrix.
+
+(b) Part (iv) is a zero-source second moment for the periodic Wilson measure. It is within $(\log\beta)^2$ of the bound required in Remark~\ref{sc:rem:H2}, but that remark needs it under the interpolated measures $\mathbb E_{x,y,0}$, which are not known to be reflection positive. So Remark~\ref{sc:rem:H2} stays open. The constant $A_N$ makes (iii) and (iv) vacuous unless $\beta$ is large (compare the numerical test of the chessboard route in the Fork~F1 appendix).
+
+(c) A bound uniform over arbitrary fixed exterior data does not follow, because the chessboard estimate uses the reflection-symmetric torus measure. With flat exterior data, Lemma~\ref{sc:lem:onelink}(iii) gives a deterministic excess action of at least $6-\delta/\sqrt2$ on $\{\|K_e\|_{\rm HS}<\delta\}$.
+
+(d) All four parts are statements at the lattice scale, and their analogues hold for $U(1)$ lattice gauge theory, where the staple sum is a complex number. By Proposition~\ref{sc:prop:nogo} they therefore cannot imply Hypothesis~\ref{sc:hyp:UTA}. They bear on the size of local fluctuations, not on decay at the physical scale (Remark~\ref{sc:rem:scale}).
+\end{remark}
+
+\begin{lemma}[Gauge reduction for bridge links]\label{sc:lem:gaugebridge}
+Let $p_1,p_2$ be interior plaquettes with no common vertex, and let $\omega_j$ be the four links of $p_j$. The density of the law of $(\omega_1,\omega_2)$ under a gauge-invariant measure with respect to the product of its marginals depends only on the conjugacy classes of $U_{p_1}$ and $U_{p_2}$. The conditional moments $m_B$ of Theorem~\ref{sc:thm:cm} depend on $\omega_j$ only through the same classes. Moreover, $|\operatorname{Cov}(f(\omega_1),g(\omega_2))|\le\varepsilon\,\|f-\mathbb Ef\|_{L^1}\|g-\mathbb Eg\|_{L^1}$ for the constant $\varepsilon$ of Theorem~\ref{sc:thm:cm}.
+\end{lemma}
+\begin{proof}
+Gauge transformations at the eight vertices preserve the measure, the marginals and every gauge-invariant source. Their only joint invariants on $(\omega_1,\omega_2)$ are the two holonomy classes. For the covariance, centre $f$ and $g$ against the marginals and write $\operatorname{Cov}=\iint fg(\rho-1)\,d\alpha\,d\gamma$ with $|\rho-1|\le\varepsilon$.
+\end{proof}
+
+\begin{proposition}[Bridge decoupling fails uniformly in the exterior data]\label{sc:prop:z2}
+Consider $\mathbb Z_2$ lattice gauge theory in $d=2$ with the Wilson action on a lattice disc $R$ of $n+2$ plaquettes, with all boundary links fixed by $\eta$, and with the couplings of two plaquettes $p_1,p_2\in R$ removed. Then the law of $(s_{p_1},s_{p_2})$ has density $1+h(\eta)\,s_{p_1}s_{p_2}(\tanh\beta)^n$ with respect to the product of its (uniform) marginals, where $h(\eta)$ is the boundary holonomy. So the optimal $\varepsilon$ equals $(\tanh\beta)^n$ for every position of $p_1,p_2$ in $R$. It tends to $1$ when $\beta\gg\log n$. With a free boundary the plaquette variables are independent and $\varepsilon=0$.
+\end{proposition}
+\begin{proof}
+With $E_i$ interior links, $V_i$ interior vertices and $P=n+2$ plaquettes, Euler's formula for the disc gives $E_i-V_i=P-1$. The map from interior link configurations to plaquette variables has kernel the gauge transformations at interior vertices, of dimension $V_i$, since the disc is simply connected. Its image is therefore the coset $\{\prod_ps_p=h(\eta)\}$, and every image point has the same number of preimages. Hence the $s_p$ are independent with $\mathbb Es_p=\tanh\beta$ for coupled $p$, and uniform for $p_1,p_2$, conditioned on $\prod_ps_p=h$. Then $\mathbb P(\prod_{p\ne p_1,p_2}s_p=x)=\frac12(1+x(\tanh\beta)^n)$, which gives the density.
+\end{proof}
+
+\begin{lemma}[Stokes constraint from fixed exterior links]\label{sc:lem:stokes}
+If a loop $C$ consists of fixed exterior links with holonomy $h$, then $\sum_{p\in\Sigma}\|U_p-1\|_{\rm HS}\ge\|h-1\|_{\rm HS}$ for every lattice surface $\Sigma$ spanning $C$ in the region.
+\end{lemma}
+\begin{proof}
+By the lattice non-abelian Stokes theorem, $h$ is a product of conjugates of the $U_p^{\pm1}$, $p\in\Sigma$. Use unitary invariance and $\|AB-1\|\le\|A-1\|+\|B-1\|$.
+\end{proof}
+Proposition~\ref{sc:prop:z2} shows that the decoupling hypothesis of Theorem~\ref{sc:thm:cm} must restrict the exterior data, be conditioned on the boundary holonomies, or allow dependence on region size rather than on separation. Lemma~\ref{sc:lem:stokes} is the four-dimensional source of the same effect. Whether it keeps $\varepsilon$ near $1$ for $SU(N)$ on the physical trajectory is open.
+
+\begin{proposition}[Collective analyticity without a summable envelope]\label{sc:prop:collective}
+Let $u_n=e^{i/n}$ and $f_n(J)=\big((1+\bar u_nJ/r)/2\big)^{n^5}$ on $|J|\le r$. Then $\sup_{|J|\le r}\sum_n|f_n(J)|<\infty$, while $\sup_J|f_n(J)|=1$ for every $n$, so $\sum_n\sup_J|f_n|=\infty$.
+\end{proposition}
+\begin{proof}
+At $J=ru_n$, $f_n=1$. For $|J|=\tau r$ with $\tau\le\frac12$, $|f_n|\le(3/4)^{n^5}$. For $\tau\in(\frac12,1]$ and $J=\tau re^{i\theta}$, $|1+\tau e^{i\alpha}|/2\le\exp(-\frac29(1-\cos\alpha))$ with $\alpha=\theta-1/n$, and $1-\cos\alpha\ge2\alpha^2/\pi^2$. At most three indices $n\ge6$ satisfy $|\theta-1/n|<1/n^2$. Each contributes at most $1$; the remaining $n$ have $|\alpha|\ge1/n^2$ and contribute at most $e^{-cn}$ with $c=4/(9\pi^2)$.
+\end{proof}
+So summability of the supremum over sources, as \hlink{w:hyp:P1}{(P1$'$)} requires with the supremum outside the sum, does not follow from analyticity and boundedness of each activity on the source polydisc.
+
+\begin{remark}[Conditional thresholds and the linking premise]\label{sc:rem:thresholds}
+\textup{(i)} If $|\Delta\Phi(X;J)|\le A\,e^{-b's_X}\epsilon^{|X|-s_X}$, with $s_X$ a backbone length, and connected sets through a block number at most $C\nu^n$, then the anchored weighted sum is at most $AC\sum_n(\nu e^bq)^n$ with $q=\max\{\epsilon,e^{-b'}\}$. It is finite if $b+\log\nu+\log\epsilon<0$ and $b'>b+\log\nu$. The prefactor $C$ enters only the bound. For the charged sector, a comparison $s_{\rm span}(X)\ge c\,s_X-C'$ would be needed; it is not proved.
+\textup{(ii)} Hypotheses on auxiliary objects (cumulants, charged weights, coefficient functions) imply \hlink{w:hyp:P1}{(P1$'$)} only through a linking premise $|\Delta\Phi(X;J)|\le A_N+A_C+A_E$, with each term bounded by its hypothesis uniformly in $J$. No decomposition of $\Delta\Phi$ into neutral, charged and excess parts is derived here.
+\end{remark}
+
+\begin{remark}[Scale conventions]\label{sc:rem:constants}
+\textup{(i)} $m_{\rm lat}(a)=a\,m_{\rm phys}$, and a block-scale rate $\mu_{\rm blk}$ independent of $a$ is a physical mass $\mu_{\rm blk}/\ell$. Such a rate is the target, not a consequence.
+\textup{(ii)} A per-step renormalisation factor $C_{\rm RG}>1$ over $k(a)=\log_{L_0}(\ell/a)$ steps gives $(\ell/a)^{|Y|\log C_{\rm RG}/\log L_0}$, which is not uniform in $a$.
+\textup{(iii)} Integrating a Gaussian buffer of $L$ links gives an effective coupling $\beta/(2L)$ between its ends. Under asymptotic freedom $\beta(a)/L\to0$ as $a\to0$ at fixed $\ell$, so buffer integration does not decouple.
+\textup{(iv)} Failure of a single-link Dobrushin contraction does not decide clustering. The low-temperature Ising model has Dobrushin coefficient above $1$ and clusters exponentially in the plus state. The one-dimensional chain has $C_{i,i+1}=\tanh\beta$.
+\textup{(v)} Compactness yields subsequential infinite-volume states. Uniqueness, independence of boundary conditions and clustering each need a separate input.
+\end{remark}
+
+\begin{remark}[Routes that do not give Hypothesis~\ref{sc:hyp:UTA}]\label{sc:rem:routes}
+Each item records an implication that fails and the reason.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Two-point mixing, even uniform under both bridge tilts, does not control bridge-inserted higher cumulants (Proposition~\ref{sc:prop:5spin}).
+\item Factorisation of the measure at a cut does not make a cumulant containing a cross-cut insertion vanish. On the face $x=0$ the measure is $\mu_{0,y}$, and $\sigma_1$ remains an observable.
+\item Locality, compactness, free boundary and zero-freeness do not give the tree amplitudes a uniform decay (Proposition~\ref{sc:prop:nogo}).
+\item A contraction per cut, $\rho<1$, holds only where $2\beta\times(\text{number of cut plaquettes})$ is small, which is strong coupling. Removing $k$ cuts one at a time gives a sum of $k$ terms, not a product.
+\item With at most two sources, smallness of the sources cannot produce a factor per source-free block.
+\item Pairing $Y$ with $Y\cup\{w\}$ in the Möbius sum does not cancel terms, since adding $w$ changes the measure.
+\item Routing a multi-block plaquette to one pair of blocks does not factorise across all cuts, and block interfaces carry about $(\ell/a)^3$ plaquettes.
+\item Activity zeta functions, transfer-operator contractions and generating functions restate the needed coefficient bound. For nonnegative coefficients, Pringsheim's theorem places a singularity on the positive axis, so no continuation supplies the radius.
+\item Real-source positivity gives no complex-source fluctuation bound. The density bound of Lemma~\ref{sc:lem:zf} gives boundedness, not decay.
+\item Boundary-uniform bridge decoupling fails in a Wilson-type model (Proposition~\ref{sc:prop:z2}).
+\end{enumerate}
+\end{remark}
+
+\paragraph{No-go statements.}
+
+\begin{proposition}[Model independence]\label{sc:prop:nogo}
+Lemmas~\ref{sc:lem:zf}--\ref{sc:lem:subtree}, Propositions~\ref{sc:prop:mixed}--\ref{sc:prop:corner}, Theorems~\ref{sc:thm:cm}--\ref{sc:thm:sum} and Corollary~\ref{sc:cor:charged} hold verbatim with $SU(N)$ replaced by $U(1)$ or $\mathbb Z_N$ (Lemma~\ref{sc:lem:bianchi} for $U(1)$ and $\mathbb Z_N$ with the same proof). Both models have a perimeter law at weak coupling in $d=4$ (cited, not re-derived). Hence the analogue of Hypothesis~\ref{sc:hyp:UTA} fails for them at weak coupling, and any proof of Hypothesis~\ref{sc:hyp:UTA} for $SU(N)$ must use a property of the $SU(N)$ Wilson measure that those models lack.
+\end{proposition}
+\begin{proof}
+None of the listed proofs uses non-commutativity or the specific group. If UTA held, Corollary~\ref{sc:cor:charged} would give $|\langle F\rangle|\le r^{-1}a_0(F)e^{-b\mathcal N(F)}$ with $\log a_0(F)=O(n_F\log n_F)$. By the duality used in Remark~\ref{w:rem:freeMob}(ii), $\mathcal N(F)$ for a Wilson loop is at least the number of blocks needed to close a spanning surface, which grows like the minimal spanning area in block units, while $n_F$ grows like the perimeter in block units. So for large loops the bound decays like the exponential of minus the area. A perimeter law at fixed large $\beta$ and large volume contradicts this for large loops.
+\end{proof}
+
+\begin{proposition}[Two-point mixing is insufficient]\label{sc:prop:5spin}
+Let $Z_1,Z_2,Z_3,W_1,W_2\in\{\pm1\}$ be uniform on $\{Z_1Z_2Z_3W_1W_2=1\}$, with $\sigma_j=(1-W_j)/2$. Under every tilt $\mu_{x,y}$, all pairwise covariances vanish, yet $\Delta_{xy}G=\tanh^2(\beta/2)$ for $G=\kappa(Z_1,Z_2,Z_3)$.
+\end{proposition}
+\begin{proof}
+Under the tilt, $W_1$ and $W_2$ stay independent with means $\tanh(\beta x/2)$ and $\tanh(\beta y/2)$. Given $P=W_1W_2$, the $Z_i$ are uniform on $\{Z_1Z_2Z_3=P\}$, so any two of the five spins are independent, while $\kappa(Z_1,Z_2,Z_3)=\mathbb E[W_1W_2]$. Checked by exact enumeration at $\beta=1,4,10$.
+\end{proof}
+
+\begin{remark}[Scale]\label{sc:rem:scale}
+By Theorem~\ref{thm:Dposition}(ii)(b), \hlink{w:hyp:P1}{(P1$'$)} fails when $\ell\propto a$. So Hypothesis~\ref{sc:hyp:UTA} cannot hold with blocks of fixed lattice size. It is a statement at the physical scale $\ell$, where each interface carries about $L^3$ plaquettes and each tree edge carries an insertion of size about $\beta L^3$.
+\end{remark}
+
+\paragraph{Dependency map.}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{0.30\textwidth}>{\raggedright}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}\toprule
+Statement & Status & Depends on\\\midrule
+Lemmas \ref{sc:lem:zf}--\ref{sc:lem:leib}, \ref{sc:lem:deg} & PROVED & --\\
+Lemma \ref{sc:lem:subtree} & CITED & --\\
+Lemma \ref{sc:lem:subtreeJ} & PROVED (Cayley's forest count cited) & Lemmas \ref{sc:lem:deg}, \ref{sc:lem:subtree}\\
+Propositions \ref{sc:prop:mixed}, \ref{sc:prop:corner} & PROVED & Lemmas \ref{sc:lem:zf}, \ref{sc:lem:star}, \ref{sc:lem:elem}\\
+Theorem \ref{sc:thm:cm} & PROVED & Lemma \ref{sc:lem:leib}\\
+Theorem \ref{sc:thm:tree} & PROVED (forest formula cited) & Lemmas \ref{sc:lem:zf}, \ref{sc:lem:star}, \ref{sc:lem:deg}\\
+Hypothesis \ref{sc:hyp:UTA} (UTA) & OPEN, load-bearing & --\\
+Theorem \ref{sc:thm:sum} & PROVED conditionally; uniform only for bounded source support & UTA; Theorem \ref{sc:thm:tree}; Lemma \ref{sc:lem:subtreeJ}\\
+Hypothesis \ref{sc:hyp:adm} (Adm) & NOT CHECKED & --\\
+Corollary \ref{sc:cor:P1} & CONDITIONAL; bounded source support only & UTA, Adm\\
+Corollary \ref{sc:cor:charged} & CONDITIONAL & UTA\\
+Propositions \ref{dr:prop:sel}, \ref{dr:prop:regional} & PROVED & Theorem~\ref{w:thm:freeMob}\\
+Lemmas \ref{sc:lem:twostar}--\ref{sc:lem:onelink}, \ref{sc:lem:gaugebridge}, \ref{sc:lem:stokes} & PROVED & Lemmas \ref{sc:lem:star}, \ref{sc:lem:zf}\\
+Propositions \ref{sc:prop:z2}, \ref{sc:prop:collective} & PROVED & --\\
+Propositions \ref{sc:prop:nogo}, \ref{sc:prop:5spin} & PROVED (perimeter law cited) & --\\\bottomrule
+\end{tabular}
+\end{center}
+
+Every route to \hlink{w:hyp:P1}{(P1$'$)} in this section passes through Hypothesis~\ref{sc:hyp:UTA}. By Proposition~\ref{sc:prop:nogo}, its proof must use non-abelian dynamics. By Remark~\ref{sc:rem:scale}, it must hold at fixed physical block size, uniformly as $L=\ell/a\to\infty$. Theorem~\ref{sc:thm:cm} isolates one candidate input: boundary-uniform conditional influence bounds for the bridge-removed measure. No implication from that input to Hypothesis~\ref{sc:hyp:UTA} is proved here.

@@ -1,0 +1,18 @@
+\begin{definition}[(TF) transverse flux cost]\label{def:TF}
+There are $\tau>0$ and $C$, independent of $a$, such that on every torus with sides $L_0,\dots,L_3\in\ell\mathbb N$ and every $e\ne0$, with $R^2=L_0L_3/\ell^2$,
+\[
+\nu_{a,L}(e)\ \le\ C\,e^{-\tau R^2+CR}.
+\]
+\end{definition}
+\begin{proposition}[Flux cost gives the flux tension and the magnetic minoration]\label{prop:TF}
+Assume \textup{(TF)}. Then \textup{(i)} \textup{(F)} holds with $\rho=\tau/\ell^2$; \textup{(ii)} for every $k\in\Z_N^3$,
+\[
+\Re z(k)\ \ge\ 1-2(N^3-1)\,C\,e^{-\tau R^2+CR},
+\]
+so $z(k)\ge\frac12$ once $R\ge R_1(\tau,C,N)$, uniformly in $a$.
+\end{proposition}
+\begin{proof}
+(i) By Theorem~\ref{thm:fluxmeasure}(i), $\nu(e)=\Tr(P_eT^{n_0})/\Tr T^{n_0}$, and $-\frac1{L_0}\log\nu(e)\to E_e-E_0$ as $L_0\to\infty$ at fixed spatial torus (as in the proof of Theorem~\ref{w:thm:rho2}). Since $R=\sqrt{L_0L_3}/\ell$, \textup{(TF)} gives $-\frac1{L_0}\log\nu(e)\ge\frac{\tau L_3}{\ell^2}-\frac{C}{\ell}\sqrt{L_3/L_0}-\frac{\log C}{L_0}$, and the last two terms vanish as $L_0\to\infty$; so $E_e-E_0\ge(\tau/\ell^2)L_3$, which is \textup{(F)} by Theorem~\ref{w:thm:rho2}. (ii) By Theorem~\ref{thm:fluxmeasure}(ii), $z(k)=\sum_e\omega^{e\cdot k}\nu(e)$, so $\Re z(k)\ge\nu(0)-\sum_{e\ne0}\nu(e)=1-2\sum_{e\ne0}\nu(e)$.
+\end{proof}
+\noindent The tensor bound of Corollary~\ref{cor:transverse} is the configuration-wise form of \textup{(TF)}; turning it into \textup{(TF)} needs the conditional measure of the selected bonds uniformly in $a$ and control of the correlations between grafted branches, for which the tree-graph bound \hlink{w:def:TG}{(TG)} is the natural tool. Statement~(ii) is a minoration of the twist ratio on the torus; the block form \textup{\hlink{cond:M}{(M)}} of Condition~\ref{cond:M} is its localization to a block $Q$ with exterior data $\eta$.
+

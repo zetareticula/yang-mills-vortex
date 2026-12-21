@@ -1,0 +1,42 @@
+\paragraph{The graft force of the Wilson action.} Take as graft coordinates private links $l$ of the $19$-path field, $x_j=(U_l)_{l\in\mathcal L_j}$, $|\mathcal L_j|=n_j$, with the right-invariant derivative $\partial_{l,X}F=\frac d{dt}F(\dots,e^{tX}U_l,\dots)|_{t=0}$, $X\in\mathfrak{su}(N)$. For a plaquette $p\ni l$ let $W_{p,l}$ be its holonomy written with $U_l$ first (inverted if $p$ traverses $l$ backwards).
+\begin{proposition}[Decomposition and size of the graft force]\label{prop:graftforce}
+\textup{(i)} \emph{Bare force.} $\partial_{l,X}S^{(a)}=-\frac\beta N\sum_{p\ni l}\pm\Re\Tr(XW_{p,l})$; only the $2(d-1)$ plaquettes containing $l$ contribute, and
+\[
+\|\nabla_lS^{(a)}\|\le\beta\sqrt{2/N}\sum_{p\ni l}\sqrt{\sigma(U_p)},\qquad\osc_{U_l}S^{(a)}\le4(d-1)\beta .
+\]
+\textup{(ii)} \emph{Effective force.} With $U_{j,\lambda}$ the conditional potential of Lemma~\ref{lem:force},
+\[
+\nabla_{x_j}U_{j,\lambda}=\underbrace{\E_\rho\Big[\sum_{l\in\mathcal L_j}\nabla_lS^{(a)}\Big]}_{\text{local}}+\underbrace{\E_\rho\big[\nabla_{x_j}\Delta S_\lambda\big]}_{\text{twist}}-\underbrace{\E_\rho\big[\nabla_{x_j}\log J_j\big]}_{\text{coarea}},
+\]
+and the dependence on other blocks enters only through the conditional law $\rho$: there is no multi-block term in the bare force, and the multi-block forces of the block interaction are the $V$-derivatives of $\E_\rho[\cdot]$.
+\textup{(iii)} \emph{Available bounds.} On average over the Wilson measure, by Lemma~\ref{w:lem:plaqenergy} and Jensen,
+\[
+\E\,\big\|\E_\rho\textstyle\sum_{l\in\mathcal L_j}\nabla_lS^{(a)}\big\|\le2(d-1)n_j\sqrt{2C'_N\,\beta(1+\log\beta)/N},
+\]
+and pointwise $\osc_{x_j}U_{j,\lambda}\le4(d-1)n_j\beta+\osc\Delta S_\lambda+K_J$.
+\end{proposition}
+\begin{proof}
+(i) $\sigma(U)=1-\frac1N\Re\Tr U$ and $\frac d{dt}\Re\Tr(e^{tX}W)=\Re\Tr(XW)$; $\Tr X=0$ gives $|\Re\Tr(XW)|=|\Re\Tr(X(W-\mathbf 1))|\le\|X\|\,\|W-\mathbf 1\|_{\mathrm{HS}}$, and $\|W-\mathbf 1\|^2_{\mathrm{HS}}=2N\sigma(W)$. A link lies in $2(d-1)$ plaquettes and $0\le\sigma\le2$. (ii) Lemma~\ref{lem:force}, with $S_\lambda=S^{(a)}+\lambda\Delta S$. (iii) $\E\sqrt{\sigma_p}\le(\E\sigma_p)^{1/2}$ and $\E\sigma_p\le C'_N(1+\log\beta)/\beta$; the oscillation bound is (i) summed over $\mathcal L_j$.
+\end{proof}
+\begin{corollary}[Bare graft coordinates do not give uniform finite energy]\label{cor:barefe}
+With private links as graft coordinates, the bounds available in this paper give $p_*\ge v_0\exp\big(-4(d-1)n_j\beta(a)-\osc\Delta S_\lambda-K_J\big)$ and an averaged force of order $\sqrt{\beta(a)\log\beta(a)}$. Along the trajectory $\beta(a)\to\infty$, so neither is uniform in $a$. \textup{(LF)} with constants independent of $a$ can hold only for graft coordinates at a fixed physical scale, where the force is that of the block interaction; there it is the boundedness \textup{(R2)} in the graft coordinates, which is Hypothesis~\textup{(R)}.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:FE} with $K$ from Proposition~\ref{prop:graftforce}(iii).
+\end{proof}
+\noindent The lower bound of Corollary~\ref{cor:barefe} is a bound, not the value. If $\Gamma_j/P$ is a forest (Definition~\ref{def:pinned}), the conditional law of $x_j$ is exactly $\Haar^{\otimes n_j}$, so $p_*=\Haar^{\otimes n_j}(G_j)$ for every $a$ (Theorem~\ref{thm:relhol}(vi)). The price is that $x_j$ then carries no dependence on the twist.
+
+
+\paragraph{The relative force.} With $D_a=S_{1,a}-S_{0,a}$, $S_{t,a}=S_{0,a}+tD_a$, $F_{j,t,a}=\nabla_{x_j}S_{t,a}-\nabla_{x_j}\log J_a$ and $\rho_{t,a}$ the conditional law at fixed $x_j$, Lemma~\ref{lem:force} applied at each $t$ and integrated gives
+\[
+\nabla_{x_j}\big(U^\eta_j-U^0_j\big)=\int_0^1\Big[\E_{\rho_{t,a}}\nabla_{x_j}D_a-\Cov_{\rho_{t,a}}\big(D_a,F_{j,t,a}\big)\Big]dt .
+\]
+If the twist plaquettes $\mathcal T$ avoid the private links of graft $j$ and the coordinate map and Jacobian are twist-independent, $\nabla_{x_j}D_a=0$, and with $h_q=\Re\Tr(\eta_qW_q)-\Re\Tr W_q$, $g_{p,j}=\pm\Re\Tr(XW_{p,l_j})$,
+\[
+\Cov_{\rho_{t,a}}\big(D_a,F^{\mathrm{bare}}_{j,a}\big)=\frac{\beta(a)^2}{N^2}\sum_{q\in\mathcal T}\sum_{p\ni l_j}\Cov_{\rho_{t,a}}(h_q,g_{p,j}).
+\]
+\begin{definition}[(IR$'$) renormalized connected response]\label{def:IR}
+$\sup_{a,V,t,j}\big|\Cov_{\rho_{t,a}}(D_a,F_{j,t,a})\big|<\infty$.
+\end{definition}
+\noindent\textup{\hlink{def:IR}{(IR$'$)}} bounds the twisted-minus-untwisted force and lets twist-independent ultraviolet components cancel inside the covariance; it is narrower than \textup{(R2)} and does not by itself give the untwisted finite-energy bound. The elementary bound is $C_N|\mathcal T|\beta(a)^2$; \textup{\hlink{def:IR}{(IR$'$)}} requires a cancellation or decay in the connected response compensating $\beta(a)^2$.
+

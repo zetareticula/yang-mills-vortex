@@ -1,0 +1,58 @@
+\subsubsection{Quantitative frustration: grafted trees and the transverse tensor}\label{sec:graft}
+For unit vectors $v_i\in\C^N$ put $P_i=v_iv_i^*$, $f_i=2\pi i(P_i-\frac1N\mathbf 1)$, and for $X\in\mathfrak{su}(N)$ write $Xv_i=\mu_iv_i+r_i$ with $\mu_i=\langle v_i,Xv_i\rangle\in i\R$ and $r_i\perp v_i$. Norms are $\|X\|^2=-\Tr X^2$.
+\begin{lemma}[Commutator identity]\label{lem:commid}
+$\|\ad_{f_i}X\|^2=8\pi^2\|(\mathbf 1-P_i)Xv_i\|^2=8\pi^2\|r_i\|^2$.
+\end{lemma}
+\begin{proof}
+$\ad_{f_i}X=2\pi i[P_i,X]$ and $A=[P_i,X]$ is Hermitian, so $\|\ad_{f_i}X\|^2=4\pi^2\Tr A^2=4\pi^2\big(2\Tr(P_iXP_iX)-2\Tr(P_iX^2)\big)=8\pi^2\big(\|Xv_i\|^2-|\mu_i|^2\big)=8\pi^2\|r_i\|^2$, using $P_i^2=P_i$, $X^*=-X$ and $\langle v_i,Xv_i\rangle^2=-|\mu_i|^2$.
+\end{proof}
+\begin{definition}[Grafted tree]\label{def:graft}
+A grafted tree is a family $\mathcal T=(v_1,\dots,v_k)$ with a spanning tree $T$ on $\{1,\dots,k\}$ such that $\langle v_i,v_j\rangle\ne0$ for every edge $ij\in T$. Its constants are the overlap $\gamma=\min_{ij\in T}|\langle v_i,v_j\rangle|$, the depth $D$ of $T$ from a root, and $s=\max_B\lambda_{\min}(V_B^*V_B)$ over $N$-element subsets $B$, $V_B$ the matrix with columns $v_i$, $i\in B$.
+\end{definition}
+Grafting $v_j$ onto a vertex $v_i$ with $\langle v_i,v_j\rangle\ne0$ and $v_j\notin\operatorname{span}\{v_1,\dots,v_{j-1}\}$ keeps $T$ a tree and raises the span; after $N-1$ such grafts the family spans $\C^N$, so $s>0$ and the joint kernel vanishes (Lemma~\ref{w:lem:frustration}).
+\begin{theorem}[Quantitative coercivity of a grafted tree]\label{thm:graft}
+For a grafted tree with $s>0$,
+\[
+\sum_{i=1}^k\|\ad_{f_i}X\|^2\ \ge\ \lambda_*\|X\|^2\qquad(X\in\mathfrak{su}(N)),\qquad
+\lambda_*=\frac{2\pi^2\,s}{N^2\,(1+2D/\gamma)^2}.
+\]
+\end{theorem}
+\begin{proof}
+Put $Q=\sum_i\|r_i\|^2$. For an edge $ij$, $\langle v_j,Xv_i\rangle=\mu_i\langle v_j,v_i\rangle+\langle v_j,r_i\rangle$, and, since $X^*=-X$ and $\bar\mu_j=-\mu_j$, also $\langle v_j,Xv_i\rangle=-\langle Xv_j,v_i\rangle=\mu_j\langle v_j,v_i\rangle-\langle r_j,v_i\rangle$. Hence $|\mu_i-\mu_j|\,\gamma\le\|r_i\|+\|r_j\|\le2\sqrt Q$. Along the path of length $\le D$ from the root $1$, $|\mu_i-\mu_1|\le2D\sqrt Q/\gamma$, so $e_i:=(X-\mu_1)v_i=(\mu_i-\mu_1)v_i+r_i$ has $\|e_i\|\le(1+2D/\gamma)\sqrt Q$. For the optimal $N$-subset $B$, $X-\mu_1\mathbf 1=E_BV_B^{-1}$ with $E_B$ the matrix of columns $e_i$, so
+\[
+\|X-\mu_1\mathbf 1\|_{\mathrm{op}}\le\|E_B\|_{\mathrm{HS}}\,s^{-1/2}\le\sqrt N(1+2D/\gamma)\sqrt Q\,s^{-1/2}.
+\]
+Since $\Tr X=0$, $N|\mu_1|=|\Tr(X-\mu_1\mathbf 1)|\le N\|X-\mu_1\mathbf 1\|_{\mathrm{op}}$, so $\|X\|\le\sqrt N\|X\|_{\mathrm{op}}\le2\sqrt N\|X-\mu_1\mathbf 1\|_{\mathrm{op}}\le2N(1+2D/\gamma)\sqrt{Q/s}$. Lemma~\ref{lem:commid} gives $\sum_i\|\ad_{f_i}X\|^2=8\pi^2Q\ge8\pi^2s\|X\|^2/(4N^2(1+2D/\gamma)^2)$.
+\end{proof}
+\begin{corollary}[Transverse tensor]\label{cor:transverse}
+Let $\mathcal B_R$ be a family of bonds whose defect directions, transported to a common frame, contain $M$ disjoint grafted trees with constants $(\gamma,D,s)$, and $w_b\ge w>0$. Then
+\[
+\mathcal F_R=\sum_{b\in\mathcal B_R}w_b\,\ad_{f_b}^*\ad_{f_b}\ \succeq\ M\,w\,\lambda_*\,\mathbf 1_{\mathfrak{su}(N)} .
+\]
+If $M\ge m R^2$ on a slab of transverse side $R$, then $\mathcal F_R\succeq c_0R^2\mathbf 1$ with $c_0=m\,w\,\lambda_*$.
+\end{corollary}
+\begin{proof}
+Each $\ad_{f_b}^*\ad_{f_b}\succeq0$; apply Theorem~\ref{thm:graft} to each tree and sum.
+\end{proof}
+Theorem~\ref{thm:graft} and Corollary~\ref{cor:transverse} are pointwise in the configuration: they assume the common frame and the count $M$. The step from the tensor to a free-energy cost is \textup{(TF)} of \S\ref{sec:entryF}. When the common root is not pinned, $X$ is a residual gauge direction, and the effective second variation of the tensor vanishes identically (Theorem~\ref{thm:sumrule}, Remark~\ref{rem:tensorgauge}). Only rotations relative to pinned frames, i.e.\ \textup{(RHC)} of Corollary~\ref{cor:RHC}, can carry the cost.
+
+
+\begin{lemma}[Dirichlet domains of the center]\label{lem:dirichlet}
+For $z\in\Z_N$ let $D_z=\{U\in SU(N):d(U,z)\le d(U,z')\ \forall z'\in\Z_N\}$, $d$ the bi-invariant distance of $-\Tr XY$. The $D_z$ cover $SU(N)$, have disjoint interiors, and $D_z=zD_{\mathbf 1}$. With a measurable choice $z(U)\in\operatorname{argmin}_zd(U,z)$ and $X(U)=\operatorname{Log}(z(U)^{-1}U)$, every $U$ is $U=z(U)e^{X(U)}$ with $\|X(U)\|\le r_N:=\max_U\min_zd(U,z)$. Every plaquette configuration thereby splits into identity-cell plaquettes, center-cell plaquettes carrying a $\Z_N$ label, and a residual set of plaquettes with $\|X(U_p)\|>r$ for a chosen $r<r_N$.
+\end{lemma}
+\begin{proof}
+Left multiplication by $z$ is an isometry permuting the center, so $D_z=zD_{\mathbf 1}$; finitely many closed cells defined by $\le$ cover; interiors are disjoint since on a common interior point two distances would be strictly smaller than each other. $d(U,z)=\|\operatorname{Log}(z^{-1}U)\|$ for $d(U,z)<\pi\sqrt2$, and the bound is the definition of $r_N$.
+\end{proof}
+A single plaquette in $D_z$, $z\ne\mathbf 1$, is a center-near plaquette; a thin vortex is a coherent pattern of such labels with nontrivial center flux.
+\begin{proposition}[Frustration as absence of an orthogonal splitting]\label{prop:splitting}
+For unit vectors $v_1,\dots,v_k\in\C^N$, the joint kernel $K=\bigcap_i\ker\ad_{f_i}\cap\mathfrak{su}(N)$ is nonzero if and only if there is an orthogonal projection $P\ne0,\mathbf 1$ with $Pv_i\in\{v_i,0\}$ for every $i$. The quantity
+\[
+\lambda_{\mathrm{sp}}=\min_{P\ne0,\mathbf 1}\ \sum_i\min\{\|Pv_i\|^2,\|(\mathbf 1-P)v_i\|^2\}
+\]
+is positive if and only if $K=0$.
+\end{proposition}
+\begin{proof}
+If $P$ exists, $X=i\big(P-\frac{\operatorname{rk}P}N\mathbf 1\big)\ne0$ is traceless anti-Hermitian, each $v_i$ is an eigenvector, so $X\in K$. Conversely, if $0\ne X\in K$, each $v_i$ is an eigenvector of $X$; $X$ is not scalar, so the spectral projection $P$ of one eigenvalue is proper, and $Pv_i\in\{v_i,0\}$ since eigenvectors for distinct eigenvalues are orthogonal. The set of proper projections is a finite union of compact Grassmannians, and the sum is continuous, so the minimum is attained; it is $0$ exactly when some $P$ splits the family.
+\end{proof}
+In the language of the spherical building of $SL(N,\C)$, the $[v_i]$ are vertices of type one and a splitting projection is a pair of complementary subspaces spanned by vertices of a common apartment; $\lambda_{\mathrm{sp}}$ measures the distance of the graft family from every such configuration, and Theorem~\ref{thm:graft} gives a lower bound in terms of overlaps.
+

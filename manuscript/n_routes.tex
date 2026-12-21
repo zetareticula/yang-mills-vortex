@@ -1,0 +1,249 @@
+\section{Conditional routes to the mass gap, and their relation to confinement}\label{rt:sec}
+
+This section collects the conditional routes from the lattice theory to the mass gap of Theorem~\ref{w:thm:gapclus}, and records which of them pass through confinement. Every route here is conditional. None of the hypotheses introduced below is proved along the trajectory $\beta(a)\to\infty$, and nothing here changes the status of \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)} or the claims of the abstract. Three things are new: a declared-hull variant of \hlink{w:hyp:P1}{(P1$'$)} (\S\ref{rt:sec:hull}); the observation that the anchored bound on the free-boundary activities already contains the area law (\S\ref{rt:sec:circ}); and two gap routes that use neither \hlink{w:hyp:P1}{(P1$'$)} nor an area law (\S\ref{rt:sec:MA}, \S\ref{rt:sec:hybrid}).
+
+\subsection{Overview}\label{rt:sec:overview}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.14\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}\toprule
+Route & Input & Output & Passes through confinement? & Main open issue\\\midrule
+Theorem~A(b) & \hlink{w:hyp:P1}{(P1$'$)}; on the free-boundary route (TD-SD) & gap; with (P2) also area law & on the free-boundary route, yes (Theorem~\ref{rt:thm:circ}) & (TD-SD) on the trajectory\\
+Declared hulls & (TD-SD$_{\mathrm c}$) (Definition~\ref{w:def:TDSDc}) & gap, area law & yes (Corollary~\ref{rt:cor:import}) & (TD-SD$_{\mathrm c}$)\\
+Mixed activities & \textup{(MA)} (Hypothesis~\ref{w:hyp:MA}), or \textup{(MUTA)} (Hypothesis~\ref{w:hyp:MUTA}) & gap & no single-source input & uniform mixed-source cumulant control at all orders\\
+Hybrid conditional covariance & (U$_*$) at $a_\diamond$ with $\sup_k\alpha_m(\Phi^\diamond_k)\le A$, plus a Dobrushin margin or (PI$_*$) (Theorem~\ref{w:thm:hybrid}) & gap on the loop vectors & no & uniform block-level mixing along the trajectory\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The last two rows give the following structural statement. It is a statement about the logical form of conditional theorems, not a result about Yang--Mills theory.
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering The conditional mass-gap routes of Proposition~\ref{w:prop:MAgap} and Theorem~\ref{w:thm:hybrid} do not use \hlink{w:hyp:P1}{(P1$'$)} or an area law. Neither route is closed: their inputs are not established along the trajectory.}}
+\end{center}
+
+\noindent Two further gap routes in the paper also avoid \hlink{w:hyp:P1}{(P1$'$)}: the minimum viable model with the single clustering axiom \textup{(MVM-G)} (Theorem~\ref{mg:thm:mvmg}), and the crossover bridge, whose exit needs only Dobrushin mixing (obligation \textup{(O2)} of the roadmap). The hybrid route of \S\ref{rt:sec:hybrid} is of the same type: its coarse input is a Dobrushin or Poincaré condition at a fixed physical scale.
+
+\subsection{Sources with declared hulls}\label{rt:sec:hull}
+
+Theorem~\ref{w:thm:freeMob} is stated for sources whose supports are connected sets of links, while \hlink{w:hyp:P1}{(P1$'$)} quantifies over all of $\cA$, which contains products of distant loops. The following variant removes this mismatch by making a connected hull part of the source datum. It is a new conditional hypothesis; it does not replace \hlink{w:hyp:P1}{(P1$'$)}.
+
+\begin{definition}[Sources with declared hulls]\label{w:def:hull}
+A \emph{source datum} is a pair $(F,H)$ with $F\in\cA$ and $H$ a finite set of links that is connected and contains the full link-dependency set $D(F)$ of $F$, the smallest set of links on which $F$ depends. The set $H$ is part of the datum: two data with the same $F$ and different $H$ are different sources. We call $(F,H)$ \emph{homogeneous} if, for every $m\in C^1(\Lambda;\Z_N)$, $F(z^mU)=z^{q(m)}F(U)$ for some $q(m)\in\Z_N$. Then $q(m)$ depends only on $m$ restricted to $D(F)$.
+\end{definition}
+
+\begin{hypothesis}[(P1$'_{\mathrm c}$) Convergent polymer estimate for declared-hull sources]\label{w:hyp:P1c}
+\textup{(P1$'$)} with the following changes. The quantifier runs over families of at most two source data $(F_1,H_1),(F_2,H_2)$ with complex sources satisfying
+\[
+\sum_{i:\,H_i\cap R(v)\ne\varnothing}|J_i|\,\|F_i\|_\infty\le r\qquad\text{for every block }v.
+\]
+The activities $\Phi(X;J)$ depend only on the links in $R(X)$ and on the $J_i$ with $H_i\cap R(X)\ne\varnothing$, and the anchored bound $\sup_J\sum_{X\ni v}|\Phi(X;J)|e^{b|X|}\le a_0$ is taken over sources satisfying this budget. The constants $a_*,a_0,b,r$ are as in \textup{(P1$'$)}, independent of $a\le a_*$, of the torus and of the source data. Status: OPEN.
+\end{hypothesis}
+
+\noindent\emph{Relation to \textup{(P1$'$)}.} For sources with connected dependency set, taking $H_i=D(F_i)$ gives back \textup{(P1$'$)} on that class. For a source with disconnected dependency set, such as a product of distant loops, \textup{(P1$'_{\mathrm c}$)} asks for less than \textup{(P1$'$)}: the budget is charged, and locality is measured, over the larger set $H_i$. \textup{(P1$'_{\mathrm c}$)} is not known to imply \textup{(P1$'$)}.
+
+\paragraph{Free-boundary construction with hulls.} For a set $Y$ of blocks let $Z^{\mathrm h}_Y(J)$ be the free-boundary partition function of Theorem~\ref{w:thm:freeMob}, except that source $i$ enters \emph{if and only if $H_i\subseteq L(Y)$}. It is not enough that $D(F_i)\subseteq L(Y)$. Put $\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log Z^{\mathrm h}_Y(J)$. For a single Wilson loop with $H=D(F)$, $\Phi^{\mathrm h}_{\mathrm{fr}}=\Phi_{\mathrm{fr}}$.
+
+\begin{proposition}[Theorem~\ref{w:thm:freeMob} for declared hulls]\label{w:prop:freeMobH}
+Let $(F_1,H_1),(F_2,H_2)$ be source data. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $\log Z(J)=\sum_X\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$ on every periodic $\Lambda$ with sides that are multiples of $\ell$.
+\item $\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)=0$ unless $X$ is connected, at every $J$.
+\item $\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$ depends only on the $J_i$ with $H_i\subseteq L(X)$; in particular only on the $J_i$ with $H_i\cap R(X)\ne\varnothing$.
+\item If $(F_i,H_i)$ is homogeneous for each $i$, then \hlink{w:hyp:P2}{(P2)} holds for $\Phi^{\mathrm h}_{\mathrm{fr}}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Möbius inversion on the Boolean lattice of blocks. For the full set of blocks, $L(\Lambda_\ell)$ contains every link, so every source enters and $Z^{\mathrm h}_{\Lambda_\ell}=Z$. Connectedness is not used.
+
+(ii) As in Theorem~\ref{w:thm:freeMob}(ii): if $X=X_1\sqcup X_2$ with disjoint closed regions, then for $Y\subseteq X$ the links and plaquettes of $Y$ split between $Y\cap X_1$ and $Y\cap X_2$. A source enters $Z^{\mathrm h}_Y$ only if $H_i\subseteq L(Y)$. Since $H_i$ is connected and the two parts share no site, $H_i$ lies in one part, and so does $D(F_i)\subseteq H_i$. The integrand of $Z^{\mathrm h}_Y$ therefore factorizes, $\log Z^{\mathrm h}_Y=f(Y\cap X_1)+g(Y\cap X_2)$, and the Möbius transform of such a sum vanishes at $X$. The argument uses only that the entry condition is $H_i\subseteq L(Y)$ with $H_i$ connected, and that $F_i$ depends only on links in $H_i$.
+
+(iii) Immediate from the entry rule.
+
+(iv) Let $\delta m=0$ on the plaquettes of $R(X)$ and $Y\subseteq X$. The substitution $U_l\mapsto z^{m_l}U_l$ on $L(Y)$ preserves Haar measure and fixes $U_p$ for $p\in P(Y)$. For an entering source, $D(F_i)\subseteq H_i\subseteq L(Y)$, and by homogeneity $F_i\mapsto z^{q_i(m)}F_i$, with $q_i(m)$ determined by $m$ on $D(F_i)$. Values of $m$ on $H_i\setminus D(F_i)$ do not enter: no covariance property of the hull beyond $D(F_i)\subseteq H_i$ is used. Hence $Z^{\mathrm h}_Y(z^qJ)=Z^{\mathrm h}_Y(J)$ for every $Y\subseteq X$, and (P2) follows by linearity of the Möbius transform.
+\end{proof}
+
+\noindent\emph{On homogeneity.} \hlink{w:hyp:P2}{(P2)} defines $q_i(m)$ as ``the phase exponent of $F_i$'', which presupposes that $F_i$ is an eigenfunction of central substitutions. A general element of $\cA$, for example a sum of Wilson loops of different $N$-alities, is not. This condition is already implicit in \hlink{w:hyp:P2}{(P2)} and Theorem~\ref{w:thm:freeMob}(iv); it is not introduced by the hulls. Theorem~A applies (P2) only to single Wilson loops and to the charged $\psi$ of (d), which are homogeneous.
+
+\noindent\emph{Two source domains.} Homogeneity is required only for the covariance statement, Proposition~\ref{w:prop:freeMobH}(iv) and the (P2) part of Corollary~\ref{w:cor:P1c}. \textup{(P1$'_{\mathrm c}$)} itself, Proposition~\ref{w:prop:freeMobH}(i)--(iii), zero-freeness, and the clustering of Remark~\ref{w:rem:P1cA}(a) are stated for all source data, homogeneous or not. So clustering for a nonhomogeneous $F=\sum_qF_q$ is covered directly, with no decomposition into homogeneous components.
+
+\begin{definition}[(TD-SD$_{\mathrm c}$)]\label{w:def:TDSDc}
+$\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)=\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)-\Phi^{\mathrm h}_{\mathrm{fr}}(X;0)$, for families of at most two source data, satisfies the anchored bound of \textup{(P1$'_{\mathrm c}$)}, uniformly in $a\le a_*$ on the trajectory. Status: OPEN.
+\end{definition}
+
+\begin{corollary}[Conditional closure for declared hulls]\label{w:cor:P1c}
+Zero-freeness holds for $Z^{\mathrm h}_Y$ under the budget of \textup{(P1$'_{\mathrm c}$)} whenever $r<\tfrac12\log2$. If \textup{(TD-SD$_{\mathrm c}$)} holds, then $\Phi:=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$, $E_\Lambda:=\log Z(0)$ satisfy \textup{(P1$'_{\mathrm c}$)}, and, for homogeneous source data, \hlink{w:hyp:P2}{(P2)}.
+\end{corollary}
+\begin{proof}
+Zero-freeness: each $H_i$ meets a block, so the budget gives $|J_i|\,\|F_i\|_\infty\le r$ and $\|\sum_iJ_iF_i\|_\infty\le2r$; the proof of Theorem~\ref{w:thm:wJ}(i) applies verbatim to $w^{\mathrm h}_J(Y)=Z^{\mathrm h}_Y(J)/Z^{\mathrm h}_Y(0)$, the sum running over $i$ with $H_i\subseteq L(Y)$. Hence each $\log Z^{\mathrm h}_Y$ is analytic in $J$. The representation, connectedness and locality are Proposition~\ref{w:prop:freeMobH}(i)--(iii); $E_\Lambda$ does not depend on $J$. The anchored bound is \textup{(TD-SD$_{\mathrm c}$)}. (P2) is Proposition~\ref{w:prop:freeMobH}(iv).
+\end{proof}
+
+\begin{remark}[Theorem~A under \textup{(P1$'_{\mathrm c}$)}]\label{w:rem:P1cA}
+The proofs of Theorem~A in \S\ref{w:sec:main} go through with declared hulls, as follows.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
+\item \emph{Clustering, hull form only.} The proof gives
+\[
+|\Cov(F,G)|\le 4r^{-2}\,n_{H_F}\,a_0\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(H_F,H_G)/(2\ell)},
+\]
+with $n_{H_F}$ the number of blocks meeting $H_F$ and $d(H_F,H_G)$ the distance between the hulls. This is \emph{not} the displayed estimate of Theorem~A(a), which uses actual supports. For a product of distant loops the hull is large, so $n_{H_F}$ grows and the distance shrinks.
+\item \emph{Gap, unchanged.} Theorem~\ref{w:thm:gapclus}(ii) asks for $|\Cov(F,G)|\le C_{F,G}e^{-m\,d_\infty(F,G)}$ for $F,G\in\cA$ supported in boxes, with constants allowed to depend on $F,G$; there $d_\infty(F,G)$ is the distance between $\mathrm{Box}(F)$ and $\mathrm{Box}(G)$. Take $H_F$, $H_G$ to be all links of $\mathrm{Box}(F)$, $\mathrm{Box}(G)$. These are connected, and $d(H_F,H_G)=d_\infty(F,G)$ exactly. So (a) gives (ii) with $m=b/(2\ell)$ and $C_{F,G}=4r^{-2}n_{\mathrm{Box}(F)}a_0\|F\|_\infty\|G\|_\infty$. The cost of the hull goes into $C_{F,G}$ only; the rate is unchanged.
+\item \emph{Area law, unchanged.} A single loop has connected dependency set; take $H=D(W_R(C))$. It is homogeneous.
+\item \emph{Electric flux, unchanged.} Take $H_\psi$ inside the slice $x_0=0$, whose links form a connected set. The proof uses only the time localization of $\psi$, its phase $z^e$ under the dual-path cochain (computed on $D(\psi)$), Lemma~\ref{w:lem:centralcancel}(i), and a constant $C_\psi$ that may depend on $\psi$.
+\item \emph{Limits.} As in Theorem~A(e). The gap passes by Proposition~\ref{w:prop:limits}(b), whose input is an operator bound with $m$ independent of $a$; the hull-dependent constants enter only at fixed $a$, in deriving that bound, so no uniform choice of hulls is needed. For (a) and (c), choose for a fixed physical loop product the hull as the lattice approximation of one fixed physical connected set, for instance the loops joined by a fixed physical path. Then $n_{H_F}$ counts physical blocks and $d(H_F,H_G)$ is a physical distance, both uniform in $a$ up to $O(a)$, and the bounds pass to the limits of Proposition~\ref{w:prop:limits}(a). Item (d) in the limit is not established, under \textup{(P1$'$)} or \textup{(P1$'_{\mathrm c}$)}.
+\end{enumerate}
+\end{remark}
+
+\subsection{What the anchored bound already contains}\label{rt:sec:circ}
+
+On the free-boundary route, \hlink{w:hyp:P1}{(P1$'$)} is reduced to the anchored bound (TD-SD) (Theorem~\ref{thm:td-free-conditional-closure}). The next theorem shows that (TD-SD), applied to a single charged loop, is already an area law. So any proof of (TD-SD), or of (TD-SD$_{\mathrm c}$), proves confinement at scale $\ell$; a covariance or cumulant estimate without area-type decay cannot establish it.
+
+\begin{theorem}[The anchored bound contains the area law]\label{rt:thm:circ}
+Let $C=\partial D$ be a planar loop of area $A$, $R$ a representation with $k(R)\not\equiv0\pmod N$, and $0<r<\tfrac12\log2$. Suppose that, for the single-source family $J\,W_R(C)$,
+\[
+\sup_{|J|\le r}\ \sum_{X\ni v}e^{b|X|}\,|\Delta\Phi_{\mathrm{fr}}(X;J)|\le a_0\qquad\text{for every block }v.
+\]
+Then
+\[
+|\langle W_R(C)\rangle|\le r^{-1}\Big(\frac{c\,|C|}{\ell}+1\Big)a_0\,e^{-(b/\ell^2)A'},\qquad A'=\min(A,L_\mu L_\nu-A),
+\]
+with $c$ the constant of Theorem~A(c). In particular \textup{(TD-SD)}, and \textup{(TD-SD$_{\mathrm c}$)} for the datum $(W_R(C),D(W_R(C)))$, imply this bound. No separate use of \hlink{w:hyp:P2}{(P2)} is made.
+\end{theorem}
+\begin{proof}
+\emph{Exactness and analyticity.} By Theorem~\ref{w:thm:wJ}(i) no $Z_Y$ vanishes for $|J|\le r$, so each $\log Z_Y$ is analytic there, and by Theorem~\ref{w:thm:freeMob}(i) $\langle W_R(C)\rangle=\partial_J\log Z|_{J=0}=\sum_X\partial_J\Delta\Phi_{\mathrm{fr}}(X;0)$, a finite sum on each torus.
+
+\emph{Support.} Let $\omega=e^{2\pi ik(R)/N}$, of order $N'>1$. For $g$ analytic near $0$, $\partial_J(P_{\mathrm{ch}}g)(0)=\partial_Jg(0)\big(1-\frac1{N'}\sum_{j<N'}\omega^j\big)=\partial_Jg(0)$, since $\sum_{j<N'}\omega^j=0$. By Proposition~\ref{prop:disc-support}(1), $P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;\cdot)=0$ unless $X$ closes a disc. So only disc-closing $X$ contribute. Such an $X$ has $C\subseteq L(X)$, so it contains one of the at most $c|C|/\ell+1$ blocks meeting $C$, and the projection of $R(X)$ covers every fine face inside $D$ or every one outside, so $|X|\ge A'/\ell^2$.
+
+\emph{Grouping and Cauchy.} Assign each contributing $X$ to one block $v$ meeting $C$ that it contains. For each $v$, Cauchy's formula in integral form on $|J|=r$ and Fubini give
+\[
+\sum_{X\ni v,\ |X|\ge A'/\ell^2}|\partial_J\Delta\Phi_{\mathrm{fr}}(X;0)|\le r^{-1}e^{-(b/\ell^2)A'}\sup_{|J|\le r}\sum_{X\ni v}e^{b|X|}|\Delta\Phi_{\mathrm{fr}}(X;J)|\le r^{-1}a_0e^{-(b/\ell^2)A'}.
+\]
+Sum over the blocks $v$. For the last sentence: (TD-SD) contains the displayed hypothesis, and for a single loop with $H=D(W_R(C))$ the hull construction gives $\Phi^{\mathrm h}_{\mathrm{fr}}=\Phi_{\mathrm{fr}}$.
+\end{proof}
+
+\noindent The max-modulus form of Cauchy's estimate, $|\partial_J\Delta\Phi(X;0)|\le r^{-1}\sup_J|\Delta\Phi(X;J)|$ for each $X$, does not justify the sum over $X$, since $\sup_J\sum_X$ does not control $\sum_X\sup_J$. The integral form does. For two sources the polydisc must satisfy the weighted budget, which gives radius $r/2$ for each when both sources meet a common block.
+
+\begin{corollary}[Gap routes through the anchored bound import confinement]\label{rt:cor:import}
+On the free-boundary route, Theorem~A(b) is obtained from \textup{(TD-SD)}, and its declared-hull form (Remark~\ref{w:rem:P1cA}(b)) from \textup{(TD-SD$_{\mathrm c}$)}. Each of these hypotheses implies the area law of Theorem~\ref{rt:thm:circ} for every planar loop of nonzero $N$-ality. So the gap obtained through either hypothesis rests on an input that contains confinement at scale $\ell$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{rt:thm:circ}, applied to each loop.
+\end{proof}
+
+\noindent\emph{What this does not show.} Corollary~\ref{rt:cor:import} concerns these routes. It does not show that the mass gap requires confinement: the gap argument of Theorem~\ref{w:thm:gapclus}(ii) consumes only mixed covariances decaying in distance, and the routes of \S\ref{rt:sec:MA} and \S\ref{rt:sec:hybrid} ask for no single-source bound.
+
+\begin{remark}[Two charged sources: the tube-support conjecture]\label{rt:rem:tube}
+For two charged loops one expects the mixed activity $\partial_{J_1}\partial_{J_2}\Delta\Phi_{\mathrm{fr}}$ to be supported on sets $X$ that close a surface cobounding $C_1\cup(\pm C_2)$, of area roughly distance times perimeter. Proposition~\ref{prop:disc-support} is stated for one source only and does not give this. Status: OPEN conjecture. It is not used anywhere.
+\end{remark}
+
+\subsection{The mixed-activity route}\label{rt:sec:MA}
+
+The gap needs only Theorem~\ref{w:thm:gapclus}(ii), a bound on mixed covariances. The following hypothesis asks for exactly that, at the level of activities, and for nothing about single sources. Throughout, $F,G\in\cA$ are supported in boxes and have $\|F\|_\infty,\|G\|_\infty\le1$; the gap statement for general $F,G$ follows by bilinearity.
+
+\begin{definition}[Admissible representation and mixed activities]\label{w:def:MArep}
+A family $\Psi(X;J_F,J_G)$, indexed by finite sets $X$ of blocks of a torus $\Lambda_\ell$, is an \emph{admissible representation} for the pair $(F,G)$ if:
+\begin{enumerate}[label=\textup{(R\arabic*)},leftmargin=*,itemsep=0pt]
+\item \emph{exactness:} $\log Z(J_F,J_G)=\sum_X\Psi(X;J_F,J_G)$ for $(J_F,J_G)$ in a polydisc around $0$, each $\Psi(X;\cdot)$ analytic there, with finitely many nonzero terms on each torus;
+\item \emph{connectedness:} $\Psi(X;\cdot)\ne0$ only if $X$ is connected in a graph on blocks, specified with the representation;
+\item \emph{locality:} the mixed activity $M_{F,G}(X)=\partial_{J_F}\partial_{J_G}\Psi(X;0,0)$ vanishes unless $R(X)$ meets both $\operatorname{supp}F$ and $\operatorname{supp}G$.
+\end{enumerate}
+By \textup{(R1)}, $\Cov(F,G)=\sum_XM_{F,G}(X)$ on every torus.
+\end{definition}
+
+\begin{hypothesis}[(MA) Anchored mixed activities]\label{w:hyp:MA}
+There are $m>0$, uniform in $a\le a_*$, and constants $C(F,G)<\infty$, uniform in the torus, such that for an admissible representation and every block $v$,
+\[
+\sum_{X\ni v}e^{m\operatorname{diam}_\infty R(X)}\,|M_{F,G}(X)|\le C(F,G).
+\]
+The constants $C(F,G)$ may depend on $F$, $G$ and $a$. \textup{(MA)} carries no bound on single-source activities. Status: OPEN.
+\end{hypothesis}
+
+\begin{proposition}[\textup{(MA)} implies the gap]\label{w:prop:MAgap}
+Assume \textup{(MA)} for every pair $F,G\in\cA$ supported in boxes. Then, for every infinite-volume limit state at spacing $a$ that is reflection positive and invariant under lattice translations and the hypercubic group, $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ for all $t$. Since $m$ is uniform in $a$, Proposition~\ref{w:prop:limits}\textup{(b)} carries this bound to $\mathscr H^\tau$ in every subsequential limit.
+\end{proposition}
+\begin{proof}
+On a torus, by \textup{(R3)} every $X$ with $M_{F,G}(X)\ne0$ has $R(X)$ meeting $\operatorname{supp}F\subseteq\mathrm{Box}(F)$ and $\operatorname{supp}G\subseteq\mathrm{Box}(G)$, so $\operatorname{diam}_\infty R(X)\ge d_\infty(F,G)$, and $X$ contains one of the $n_F$ blocks meeting $\operatorname{supp}F$. Hence
+\begin{align*}
+|\Cov(F,G)|&\le\sum_{v}\ \sum_{X\ni v}|M_{F,G}(X)|\le e^{-m\,d_\infty(F,G)}\sum_{v}\ \sum_{X\ni v}e^{m\operatorname{diam}_\infty R(X)}|M_{F,G}(X)|\\
+&\le n_F\,C(F,G)\,e^{-m\,d_\infty(F,G)},
+\end{align*}
+the sums over the blocks $v$ meeting $\operatorname{supp}F$. The constants are uniform in the torus, so for fixed $F,G$ the bound passes to every infinite-volume limit state. This is Theorem~\ref{w:thm:gapclus}(ii) with $C_{F,G}=n_FC(F,G)$, and (ii)$\Rightarrow$(i) gives the gap. The rate $m$ is uniform in $a$ and the operator bound has constant $1$, so Proposition~\ref{w:prop:limits}(b) applies.
+\end{proof}
+
+\begin{proposition}[\textup{(TD-SD$_{\mathrm c}$)} implies \textup{(MA)}]\label{w:prop:TDSDMA}
+Assume \textup{(TD-SD$_{\mathrm c}$)} with constants $a_0,b,r$, and take hulls $H_F=\mathrm{Box}(F)$, $H_G=\mathrm{Box}(G)$. Let $\rho=r/2$ if some block meets both hulls, and $\rho=r$ otherwise. Then \textup{(MA)} holds for $\Psi=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with any $m\le b/\ell$ and $C(F,G)=\rho^{-2}a_0$.
+\end{proposition}
+\begin{proof}
+\textup{(R1)}--\textup{(R2)} are Corollary~\ref{w:cor:P1c} and Proposition~\ref{w:prop:freeMobH}(ii). For \textup{(R3)}: by the entry rule, $\partial_{J_F}\partial_{J_G}\log Z^{\mathrm h}_Y$ vanishes at $0$ unless both hulls lie in $L(Y)$, so $M_{F,G}(X)\ne0$ forces both hulls into $L(X)$. The polydisc $\{|J_F|\le\rho,\ |J_G|\le\rho\}$ satisfies the weighted budget: if a block meets both hulls, $|J_F|+|J_G|\le r$; otherwise each block sees at most one source. Cauchy's formula in integral form gives $|M_{F,G}(X)|\le\rho^{-2}\int|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;z)|\,d\mu(z)$, with $\mu$ the normalized measure on the torus $|z_F|=|z_G|=\rho$. Weight by $e^{b|X|}$, sum over $X\ni v$, and exchange sum and integral:
+\[
+\sum_{X\ni v}e^{b|X|}|M_{F,G}(X)|\le\rho^{-2}\sup_z\sum_{X\ni v}e^{b|X|}|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;z)|\le\rho^{-2}a_0.
+\]
+A connected set of $|X|$ blocks of side $\ell$ has $\operatorname{diam}_\infty R(X)\le\ell|X|$, so $e^{m\operatorname{diam}_\infty R(X)}\le e^{b|X|}$ for $m\le b/\ell$.
+\end{proof}
+
+\noindent By Theorem~\ref{rt:thm:circ}, \textup{(TD-SD$_{\mathrm c}$)} also implies the single-loop area law. \textup{(MA)} contains no single-source term, and the converse \textup{(MA)} $\Rightarrow$ \textup{(TD-SD$_{\mathrm c}$)} is not claimed.
+
+\paragraph{The assigned-link family.} Let $\widetilde Z_Y$, $\widetilde\Phi$, $B_i$ and the source-augmented graph $\mathcal G_J$ be as in Definition~\ref{sc:def:assigned}, with $F_1=F$, $F_2=G$, $n_F=|B_F|$, $n_G=|B_G|$. By Theorem~\ref{sc:thm:tree}, $\widetilde\Phi$ satisfies \textup{(R1)} and \textup{(R2)} for $\mathcal G_J$. It satisfies \textup{(R3)}: $J_F$ enters $\widetilde Z_Y$ only if all links of $F$ are assigned to $Y$, so $M_{F,G}(X)\ne0$ forces $X\supseteq B_F\cup B_G$, and $R(X)$ then contains the base points of links of $F$ and of $G$. The admissibility hypothesis (Adm) (Hypothesis~\ref{sc:hyp:adm}) is not needed for this route.
+
+\begin{lemma}[Diameter on the source-augmented graph]\label{w:lem:diamJ}
+Every $\mathcal G_J$-connected $X$ satisfies $\operatorname{diam}_\infty R(X)\le\ell|X|+c_2(F,G)$, with $c_2(F,G)=n_F\big(\operatorname{diam}_\infty\mathrm{Box}(F)+2\ell\big)+n_G\big(\operatorname{diam}_\infty\mathrm{Box}(G)+2\ell\big)$.
+\end{lemma}
+\begin{proof}
+Join two blocks of $X$ by the path between them in a spanning tree of $\mathcal G_J[X]$; it has at most $|X|-1$ edges. A plaquette edge joins blocks at $\infty$-distance at most $\ell$. A source edge joins two blocks of $B_F$, each containing a point of $\mathrm{Box}(F)$, at distance at most $\operatorname{diam}_\infty\mathrm{Box}(F)+2\ell$, or the same with $G$. The path is simple, so the edges with both endpoints in $B_F$ form a linear forest on at most $n_F$ vertices, and there are at most $n_F-1$ of them; likewise for $B_G$. Adding the side $\ell$ of a block gives the bound.
+\end{proof}
+
+\begin{hypothesis}[(MUTA) Mixed uniform tree amplitudes]\label{w:hyp:MUTA}
+There are $A_2<\infty$ and $\varepsilon_2>0$, uniform in $a\le a_*$, the volume, the admissible exterior data and the norm-one sources $F,G$, such that for every $\mathcal G_J$-connected $X$ with $|X|\ge2$, every spanning tree $T$ of $\mathcal G_J[X]$ and every $t\in[0,1]^T$,
+\[
+\Big|\partial_{J_F}\partial_{J_G}\partial^T\log\widetilde Z_X\big(s^T(t);J\big)\Big|_{J=0}\Big|\le A_2\,\varepsilon_2^{|X|-1}.
+\]
+The source derivatives are taken before $J=0$ is set. No one-source derivative is bounded. Status: OPEN.
+\end{hypothesis}
+
+\begin{corollary}[\textup{(MUTA)} implies \textup{(MA)} for $\widetilde\Phi$]\label{w:cor:MUTAMA}
+Assume \textup{(MUTA)} and let $m>0$ satisfy $q_J:=40e\,e^{m\ell}\varepsilon_2<1$. Then \textup{(MA)} holds for $\Psi=\widetilde\Phi$ with
+\[
+C(F,G)=e^{m\ell}\Big(2+e^{m\,c_2(F,G)}\,c_1(n_F,n_G)\,40e\,A_2\,\frac{q_J}{1-q_J}\Big),
+\]
+with $c_1$ of Lemma~\ref{sc:lem:subtreeJ} and $c_2$ of Lemma~\ref{w:lem:diamJ}. The rate condition involves only $\varepsilon_2$, the constant $40e$ and $\ell$; it does not depend on the sources.
+\end{corollary}
+\begin{proof}
+For $X=\{v\}$, $|M_{F,G}(\{v\})|=|\Cov_{\widetilde Z_v}(F,G)|\le2$ and $\operatorname{diam}_\infty R(\{v\})\le\ell$. For $|X|=k\ge2$, differentiate the tree formula of Theorem~\ref{sc:thm:tree} in $J_F$, $J_G$ under the integral, which is legitimate since the integrand is smooth on a compact set (Lemma~\ref{sc:lem:zf}). By \textup{(MUTA)}, $|M_{F,G}(X)|\le A_2\varepsilon_2^{k-1}$ times the number of spanning trees of $\mathcal G_J[X]$. Each pair $(X,T)$ is a subtree of $\mathcal G_J$ through $v$ with $k$ vertices. By Lemmas~\ref{sc:lem:subtreeJ} and~\ref{w:lem:diamJ},
+\begin{multline*}
+\sum_{X\ni v,\,|X|\ge2}e^{m\operatorname{diam}_\infty R(X)}|M_{F,G}(X)|\le e^{mc_2}\sum_{k\ge2}e^{m\ell k}A_2\varepsilon_2^{k-1}c_1(40e)^k\\=e^{m(\ell+c_2)}c_1\,40e\,A_2\,\frac{q_J}{1-q_J}.\qedhere
+\end{multline*}
+\end{proof}
+
+\noindent\emph{Status of the mixed-activity route.} Proposition~\ref{w:prop:MAgap} is proved, conditional on \textup{(MA)}. Proposition~\ref{w:prop:TDSDMA} is proved, conditional on \textup{(TD-SD$_{\mathrm c}$)}. Lemma~\ref{w:lem:diamJ} and Lemma~\ref{sc:lem:subtreeJ} are proved. Corollary~\ref{w:cor:MUTAMA} is proved, conditional on \textup{(MUTA)}. \textup{(MA)} and \textup{(MUTA)} are OPEN. The open estimate behind \textup{(MUTA)} is a conditional cumulant bound at arbitrary order with summable growth in the order; Theorem~\ref{sc:thm:cm} covers the third cumulant only. Neither \textup{(MA)} nor \textup{(MUTA)} is shown to imply an area law.
+
+\subsection{The hybrid conditional-covariance route}\label{rt:sec:hybrid}
+
+\begin{remark}[An independent conditional gap route]\label{w:rem:hybridroute}
+Theorem~\ref{w:thm:hybrid} gives a conditional spectral gap from the following inputs at the fixed physical scale $a_\diamond=L^{K_0}a_*$: clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)}, that is, fine conditional mixing and quasi-locality of conditional means, which the theorem assumes and does not prove; the bound $\sup_k\alpha_m(\Phi^\diamond_k)\le A<\infty$ on the block interactions, which is part of its clause (a) and is used in both branches; and coarse control of the block marginal, either a Dobrushin margin $\sup_k\alpha_m(\Phi^\diamond_k)<1$ or \hlink{w:hyp:PIstar}{(PI$_*$)} with constant $\lambda>0$. In the second branch the rate $m_{\mathrm b}=\min(\lambda m/(2A),m/4)$ depends on $A$ and $\lambda$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item Its proof bounds the total covariance through $\Cov(F,G)=\E[\Cov(F,G\mid V)]+\Cov(f_F,f_G)$. It uses no regional decomposition of source-dependent activities, no \hlink{w:hyp:P1}{(P1$'$)}, and no area law.
+\item Clause (i) of \hlink{w:hyp:Ustar}{(U$_*$)} alone would not supply the coarse input. A Gibbs law for an exponentially decaying interaction need not be unique or mixing: the low-temperature Ising model is Gibbs for a nearest-neighbour interaction and has two coexisting phases. Coarse mixing is the separate clause (b).
+\item The hypotheses are not established uniformly along the trajectory $\beta(a)\to\infty$. The ultraviolet input is proved only at fixed $\beta\le3\times10^{-6}$ (Theorem~\ref{w:thm:Ustrong}). The theorem is a conditional reduction, not a mass-gap result, and its conclusion is stated on the closure of the loop vectors.
+\end{enumerate}
+\end{remark}
+
+\subsection{Status and non-implications}\label{rt:sec:status}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}\toprule
+Statement & Status\\\midrule
+Proposition~\ref{w:prop:freeMobH}; zero-freeness in Corollary~\ref{w:cor:P1c} & PROVED\\
+Theorem~\ref{rt:thm:circ}, Corollary~\ref{rt:cor:import} & PROVED (conditional implications)\\
+Propositions~\ref{w:prop:MAgap}, \ref{w:prop:TDSDMA}; Corollary~\ref{w:cor:MUTAMA} & PROVED, conditional on (MA), (TD-SD$_{\mathrm c}$), (MUTA) respectively\\
+Theorem~\ref{sc:thm:tree} on $\mathcal G_J$; Lemmas~\ref{sc:lem:subtreeJ}, \ref{w:lem:diamJ} & PROVED (forest formula and Cayley's count cited)\\
+Theorem~\ref{w:thm:hybrid} & PROVED, conditional on its clauses (a), (b)\\
+(P1$'_{\mathrm c}$), (TD-SD$_{\mathrm c}$), (MA), (MUTA), Remark~\ref{rt:rem:tube} & OPEN\\
+(U$_*$) and clause (b) of Theorem~\ref{w:thm:hybrid} along the trajectory & OPEN\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\emph{Non-implications.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Clause (i) of \hlink{w:hyp:Ustar}{(U$_*$)} does not imply mixing of the coarse marginal (Remark~\ref{w:rem:hybridroute}(ii)).
+\item ``The gap route through (TD-SD) or (TD-SD$_{\mathrm c}$) imports confinement'' (Corollary~\ref{rt:cor:import}) is not ``the mass gap requires confinement'', which is not established.
+\item (MA) and (MUTA) are not shown to imply an area law, and (MA) is not known to imply (TD-SD$_{\mathrm c}$).
+\item (P1$'_{\mathrm c}$) is not known to imply \hlink{w:hyp:P1}{(P1$'$)}.
+\item The tree reduction of \S\ref{sc:sec} gives \hlink{w:hyp:P1}{(P1$'$)} only for source families of bounded support (Theorem~\ref{sc:thm:sum}).
+\end{itemize}

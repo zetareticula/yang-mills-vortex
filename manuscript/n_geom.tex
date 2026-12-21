@@ -1,0 +1,386 @@
+\subsubsection{Geometric and information-theoretic structure of the coarse reduction}\label{sec:geomstruct}
+This subsection collects, in one place and with their status, the geometric and measure-theoretic facts on which the coarse reduction rests. It adds one elementary statement, Lemma~\ref{lem:relconstraint}. The rest is a map to results proved elsewhere in the paper.
+
+\paragraph{Regular and curved branches.} For a coarse bond $b$ write $A_b=\frac1{19}\sum_rg_{b,r}$ and $V_b=\Pi(A_b)$. The branches of Proposition~\ref{w:prop:dichotomy} are defined by curvature, not by $s_{\min}$: $b$ is \emph{bad} if some plaquette of its tube $T_b$ has $\sigma(U_p)>\eta_{N,L}$, and \emph{good} otherwise. On the good branch the Tube lemma (Lemma~\ref{w:lem:tube}) gives $|A_b-g_{b,0}|\le\frac{30L}{19}\max_{T_b}|U_p-\mathbf 1|\le\delta_N/2$, hence $s_{\min}(A_b)\ge\frac34$, and Proposition~\ref{w:prop:gram} gives, in the summed product metric on the $19$ path variables,
+\[
+\tfrac1{19}\ \le\ D_bD_b^*\ \le\ \tfrac1{19\,s_{\min}(A_b)^2}\ \le\ \tfrac{16}{171}.
+\]
+The lower bound is the surjectivity of $D_b$, with the exact right inverse $R(Y)=(Y,\dots,Y)$. Leaving the good set does not mean that $\Pi$ is singular: a bad bond may still have $s_{\min}(A_b)>0$. It means that the uniform chart is no longer available, and the branch is controlled by the energy $\beta\eta$ that a bad plaquette carries (Propositions~\ref{w:prop:onebad}, \ref{w:prop:multibad}).
+
+\paragraph{Coarea.} On the good set $\Pi\circ A_b$ is a submersion, and the coarea formula (Proposition~\ref{w:prop:coarea}) disintegrates the fine measure into the coarse variable, the fibre $Q_b^{-1}(V_b)$, and the Jacobian, which Proposition~\ref{w:prop:gram}(ii) bounds above and below. So the regular branch has controlled fibre geometry, and the curved branch has controlled energy. Each statement is about its own branch only.
+
+\paragraph{Relative holonomies.} Under a gauge transformation $h$, $g_{b,r}\mapsto h_xg_{b,r}h_y^{-1}$ and $A_b\mapsto h_xA_bh_y^{-1}$. The polar map is equivariant on both sides, $\Pi(h_xAh_y^{-1})=h_x\Pi(A)h_y^{-1}$, so $V_b\mapsto h_xV_bh_y^{-1}$. The relative holonomies $R_{b,r}=g_{b,r}V_b^{-1}$ transform by conjugation at one endpoint, $R_{b,r}\mapsto h_xR_{b,r}h_x^{-1}$. The coordinates $k_{b,r}=V_b^{-1}g_{b,r}$ of Proposition~\ref{w:prop:fibercoord} are the same variables at the other endpoint. The ordering of the factors is kept, and the $R_{b,r}$ are not independent.
+
+\begin{lemma}[The constraint satisfied by relative holonomies]\label{lem:relconstraint}
+Let $b$ be good and $M_b=\frac1{19}\sum_rR_{b,r}$. Then $\Pi(M_b)=\mathbf 1$: $M_b$ is a positive Hermitian matrix times a scalar phase fixed by the determinant normalization. Conversely, if $(R_r)\in SU(N)^{19}$ has $\Pi(\frac1{19}\sum_rR_r)=\mathbf 1$ and $V\in SU(N)$, then $g_r=R_rV$ has $\Pi(A)=V$.
+\end{lemma}
+\begin{proof}
+$A_b=M_bV_b$. For $W\in SU(N)$ and invertible $A$, $A^*A\mapsto W^*A^*AW$, so $(AW)\big((AW)^*(AW)\big)^{-1/2}=A(A^*A)^{-1/2}W$, and the determinant phase is unchanged. Hence $\Pi(AW)=\Pi(A)W$, and $V_b=\Pi(M_bV_b)=\Pi(M_b)V_b$. If $\Pi(M)=\mathbf 1$ then $M(M^*M)^{-1/2}$ is a scalar, so $M=e^{i\alpha}(M^*M)^{1/2}$. The converse is the same computation read backwards.
+\end{proof}
+So the relative holonomies of a good bond lie on the submanifold $\{\Pi(M)=\mathbf 1\}\subset SU(N)^{19}$, and the coarea formula is what makes the measure induced on it legitimate.
+
+\paragraph{Gauge directions and physical directions.} Let $\mathcal K$ be the residual gauge group, trivial at the pinned sites. The holonomy of a path between fixed endpoints is invariant under gauge transformations at its interior vertices, so every $g_{b,r}$, hence $V_b$, is $\mathcal K$-invariant. The tangent to a $\mathcal K$-orbit therefore lies in $\ker D_b$. The kernel of $D_b$ is the tangent space of the coarse fibre. It contains the $\mathcal K$-orbit directions and the genuine fibre fluctuations, and it is not the space of physical transverse directions. Gauge transformations at the two endpoints act on $V_b$ itself, $\delta V=\phi_xV-V\phi_y$, and are not in the kernel. The paper's decomposition is local and uses the metric: the $\mathcal K$-orbit tangent, the relative-holonomy directions that carry the twist cost (Theorems~\ref{thm:sumrule} and~\ref{thm:relhol}), and the remaining fibre directions. It is not asserted to be a global direct sum.
+
+\paragraph{Relative entropy and Theorem~G.} For $d\nu=e^{-\Delta S}d\mu/\E_\mu e^{-\Delta S}$,
+\[
+D(\nu\|\mu)=-\E_\nu[\Delta S]-\log\E_\mu e^{-\Delta S},
+\]
+exactly, at every coupling (Theorem~\ref{thm:reductionC}(a)). Theorem~G(i) gives $\E_\mu[\kappa_X]=\Var_\mu(\partial_X\widetilde U)\ge0$. These two facts are structural. The strict bounds $\E_\mu\kappa_X\ge c|X|^2$ and $D(\nu_1\|\nu_0)\ge dM_R$, together with the uniform suppression of the curved branch, are separate inputs; see $\mathsf T_D$ and $\mathsf T_E$ of Appendix~\ref{app:arch}.
+
+\begin{center}\small
+\begin{tabular}{p{0.20\textwidth}p{0.24\textwidth}p{0.46\textwidth}}
+\toprule
+Component & Role & Where, and status\\\midrule
+$19$-path map & finite-dimensional coarse map & Proposition~\ref{w:prop:fibercoord}; [P]\\
+Gram bounds & submersion, Jacobian & Proposition~\ref{w:prop:gram}; [P] on the good set\\
+Coarea & controlled disintegration & Proposition~\ref{w:prop:coarea}; [P]\\
+Good or curved & geometry versus energy & Propositions~\ref{w:prop:dichotomy}, \ref{w:prop:multibad}; [P] for $\beta\ge\beta_1$\\
+Relative holonomies & endpoint transport versus path geometry & Lemma~\ref{lem:relconstraint}, Theorem~\ref{thm:relhol}; [P]\\
+Relative entropy & exact twisted/untwisted identities & Theorem~\ref{thm:reductionC}(a)--(c); [P]\\
+Theorem~G & mean curvature $=$ variance of the score & Theorem~G(i), Corollary~\ref{cor:Gmatrix}; [P]; strict bounds [H]\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}[Margin ball in the fibre]\label{lem:marginball}
+Give the link space $SU(N)^{I_b}$ the product of the bi-invariant metrics $\langle X,Y\rangle=-\Tr XY$, and the coarse fibre $\mathcal F_v=\{Q_c=v_c,\ c\in\mathcal C_b\}$ the induced distance. Let $r>0$ and let $U\in\mathcal F_v$ satisfy $\|\mathbf 1-U_p\|_F\le\sqrt{2N\eta}-4r$ for every plaquette $p$ of the tubes $T_c$, $c\in\mathcal C_b$. Then every $U'\in\mathcal F_v$ at fibre distance at most $r$ from $U$ satisfies $\sigma(U'_p)\le\eta$ on these tubes, so every $c\in\mathcal C_b$ is good at $U'$, with $s_{\min}(A_c(U'))\ge\frac34$.
+\end{lemma}
+\begin{proof}
+$\|\mathbf 1-W\|_F^2=2N\sigma(W)$, so $\sigma\le\eta$ means $\|\mathbf 1-W\|_F\le\sqrt{2N\eta}$. A fibre distance $r$ bounds the geodesic displacement of every link by $r$, and $\|e^{X}-\mathbf 1\|_F\le\|X\|_F$, so each link moves by at most $r$ in Frobenius norm. A plaquette is a product of four links, Frobenius norm is unitarily invariant, and telescoping gives $\|U'_p-U_p\|_F\le4r$. Plaquettes outside $Q_b$ do not move. Then $\|\mathbf 1-U'_p\|_F\le\|\mathbf 1-U_p\|_F+4r\le\sqrt{2N\eta}$. The last claim is Proposition~\ref{w:prop:dichotomy}(a).
+\end{proof}
+
+\begin{remark}[Data of large coarse curvature: what is open, and what the frustration functional would be]\label{rem:frustration}
+\textup{(i)} \emph{What the paper has.} The one-box fibre estimate (Theorem~\ref{w:thm:Fcon}) assumes a small mismatch $\Delta(v;\omega,U')$, where $\Delta$ is taken as a minimum over gauge transformations at the two endpoints of $b$. Theorem~\ref{w:thm:coarsecurv} bounds $\Delta$ two-sidedly and linearly by the coarse curvature $\kappa(v;\omega)$, which is gauge invariant, and Corollary~\ref{w:cor:alldata} gives the estimate for every $v$ with $\kappa(v;\omega)\le\kappa_{\max}$. For $N=2$, $L=6$ this is $\kappa_{\max}\approx2.7\times10^{-6}$ at $\theta_1=0$ (Remark~\ref{w:rem:coarsesharp}(iv)). Data with larger $\kappa$ are exactly the open case. Their frequency is $O((1+\log\beta)/\beta)$ per block (Proposition~\ref{w:prop:blockfreq}), which is not an exponential bound, and an extra factor $e^{c\beta F}$ in the conditional ratio cannot be paid by it.
+
+\textup{(ii)} \emph{The frustration functional.} For admissible $(v,\omega)$ put $\mathfrak F_b(v;\omega)=\inf\sum_{p\subset Q_b}\sigma(U_p)$ over configurations of $Q_b$ that agree with $\omega$, have all $c\in\mathcal C_b$ good, and satisfy $Q_c=v_c$, the infimum being also taken over the endpoint gauge. It is the plaquette cost of realizing the data, and it is a function of the gauge class of $(v,\omega)$. The target is a matched pair: a reference-fibre lower bound $Z_b\ge e^{-C|I_b|}\beta^{-n_G|I_b|/2}e^{-C_2\beta\mathfrak F_b}$ and an upper bound for the bad event, defined \emph{relative} to $\mathfrak F_b$ as excess action $\ge\mathfrak F_b+\eta$, with the same coefficient of $\beta\mathfrak F_b$. A denominator bound alone is not enough, since a $v$ that forces a bad plaquette makes the absolute event likely. This is a reformulation of the open case and a target, not a result: it changes the definition of ``bad'' used by the polymer expansion, and Propositions~\ref{w:prop:onebad} and~\ref{w:prop:multibad} would have to be re-derived for it.
+
+\textup{(iii)} \emph{The comparison does not need $s_{\min}$ at the minimizer.} A natural program would treat $s_{\min}(A_c)$ at a minimizer as the analytic core, and would try a Łojasiewicz argument for $s_{\min}\ge c_1e^{-c_2\mathfrak F_b}$, with $Q_c$ defined wherever $s_{\min}>0$. With the paper's definition of the admissible set this is unnecessary. Every $c\in\mathcal C_b$ is good, so $s_{\min}(A_c)\ge\frac34$ at \emph{every} admissible configuration (Proposition~\ref{w:prop:dichotomy}), and the Gram bounds above hold uniformly there. The set is closed and $Q_c$ is continuous on it, so the infimum is attained. The argument has gaps as well: the step that a minimizer cannot approach the singular locus is not proved, because $\Pi$ is not continuous there and the constraint $Q_c=v_c$ does not prevent the approach; and the claim that each factor $e^{-1}$ in $s_{\min}$ costs $O(1)$ additional action is asserted without a mechanism. The only quantitative link in the paper is the Tube lemma, which is linear in $L$, not $L^2$, and holds below the threshold $\eta$. Note that the Gram bounds are $\frac1{19}\le DD^*\le\frac1{19s_{\min}^2}$ as displayed above, and not the inverted form $19\le DD^*\le19s_{\min}^{-2}$, which would contradict the exact value $\frac1{19}$ when all $g_{b,r}$ coincide.
+
+\textup{(iv)} \emph{The boundary of the good set.} Lemma~\ref{lem:marginball} is the quantitative form of the repair by an interior reference. A near-minimizer with margin $4r$ has a whole fibre ball of radius $r$ in the good set. A minimizer on the boundary $\{\max_{T_c}\sigma=\eta\}$ has no such ball, and a one-sided ball needs an interior-cone density bound that is not proved. The remaining choice is to minimize over the set with margin, $\mathfrak F_b^{(r)}=\inf\{\sum\sigma:\ \text{margin }4r\}$, and then the continuity of $\mathfrak F_b^{(r)}$ in $r$, or the value of $\mathfrak F_b^{(r)}-\mathfrak F_b$, enters the comparison. The paper's own small-data proof is of this type: its reference has $|U'_p-\mathbf 1|\le\theta_1\ll\theta_b$ and the ball radius is $\varepsilon=\frac1{2(L+4)\beta}$ (Theorem~\ref{w:thm:Fcon}). Two bookkeeping points follow from the same proof. The radius is proportional to $\beta^{-1}$, from the Lipschitz bound on the action, and not $\beta^{-1/2}$, which needs a fibre-critical point; so the prefactor is $\beta^{n_G|I_b|}$, as in the theorem, and not $\beta^{-n_G|I_b|/2}$. And a near-minimizer has to be chosen with action within $O(1)$, that is $\sum\sigma\le\mathfrak F_b+O(\beta^{-1})$, and not $\mathfrak F_b+1$, which would cost a factor $e^{-\beta}$. Since the admissible set is compact, an exact minimizer exists.
+
+\textup{(v)} \emph{The relative inequality.} The statement that closes the probabilistic step is the ratio bound
+\[
+\textup{(RF)}\qquad Z_{\mathrm{bad}}(\omega,v)\le C(\beta)\,e^{-\beta\eta'}\,Z_{\mathrm{all}}(\omega,v),
+\]
+over the same constrained fibre, with $\eta'>0$ and $C(\beta)$ polynomial in $\beta$. Theorem~\ref{w:thm:Fcon} is \textup{(RF)} for data of small coarse curvature, with $\eta'=\frac{31}{32}\eta$ and $C(\beta)=e^{O(1)}(4\pi\sqrt N(L+4)\beta)^{n_G|I_b|}$, and its proof uses one reference for both integrals: the numerator is bounded by the energy $\beta\eta$ that a bad plaquette carries, the denominator by a ball around the reference transported onto $v$ (Lemma~\ref{w:lem:transport}, with fibre volumes exactly equal). The gap in this proof is absolute, and the reference action is a small fraction of $\beta\eta$. Two points on the extension to all data. First, estimating numerator and denominator by separate references does not give a ratio bound, because a mismatch $(1\mp\epsilon)\beta\mathfrak F$ in the two exponents leaves a factor $e^{2\epsilon\beta\mathfrak F}$. A single reference removes the problem, and so would a comparison map $T:B_b\to G_b$ inside the fibre with energy gain $\eta$, bounded Jacobian and bounded multiplicity. Such a map is not constructed. The exact transport changes $v$ and is not a map within a fibre, so a repair followed by a transport back would have to be shown to keep the energy gain. Second, defining the bad event relative to the common reference, as excess action $\ge\eta$, makes \textup{(RF)} close to a tautology for that event: the content moves to the denominator ball. It also changes the event. If $v$ forces the minimizer itself to be bad in the sense of Proposition~\ref{w:prop:dichotomy}, the absolute event has conditional probability of order one, and the excess-action event does not control it. The polymer activity of such a bond is not small, and the weight of the data $v$ in the full measure, which carries the frustration cost, has to be the source of suppression. Proposition~\ref{w:prop:blockfreq} supplies only a frequency $O((1+\log\beta)/\beta)$ for non-small data. So \textup{(RF)} for relative badness is necessary for the large-curvature case and does not by itself bound the polymer activities of bad bonds. It also has to be stated with one normalization: the action is $\beta\sum\sigma$ and the gap $\eta$ is in units of $\sum\sigma$, so $e^{-\beta\Delta\Sigma}$ with $\Delta\Sigma\ge\eta$, and not $\Delta S\ge\beta\eta$ inside $e^{-\beta\Delta S}$.
+
+\textup{(vi)} \emph{What does remain.} The $\beta\mathfrak F_b$ coefficients are matched in a single-reference proof, but its denominator ball must be shown to lie in the good set and to lose at most polynomial factors uniformly in $v$; the gap for the bad event must be shown for the event that the polymer expansion uses; and the extension to a connected union of bad bonds needs a frustration functional that is subadditive up to boundary terms (Proposition~\ref{prop:gluing} and Remark~\ref{rem:gluing} record what the gluing argument does and does not give). None of these is proved.
+\end{remark}
+
+
+\paragraph{Composition of frustration over unions.}\label{sec:frustcomp}
+For a finite set $P$ of coarse bonds with region $Q_P$, data $(v,\omega)$ and a prescribed centre sector $s$, let
+\[
+\mathfrak F(P;v,\omega,s)=\inf\sum_{p\subset Q_P}\sigma(U_p),\qquad \sigma(U_p)=1-\tfrac1N\Re\operatorname{Tr}U_p\in[0,2],
+\]
+over configurations that agree with $\omega$ outside $Q_P$, have every prescribed $c$ good with $Q_c=v_c$, and lie in the sector $s$. The functional has no $\beta$: the Boltzmann weight is $e^{-\beta\mathfrak F}$, and the reference energy is $0$, which is additive over plaquettes.
+
+\begin{lemma}[A closed separating hypersurface is pure gauge]\label{lem:puregauge}
+Let $R$ be a set of lattice sites, $z\in Z(SU(N))$, and let $U'_\ell=z^{[x\in R]-[y\in R]}U_\ell$ for each link $\ell$ from $x$ to $y$, so that only the links crossing $\partial R$ change. Then $U'$ is the gauge transform of $U$ by $g_x=z^{[x\in R]}$. Every plaquette holonomy and every closed Wilson loop is unchanged, hence so is every sector defined by closed-loop holonomies. An open path from $x$ to $y$ has its holonomy multiplied by $z^{[x\in R]-[y\in R]}$, so $Q_c$ changes, by a central factor, exactly for the coarse bonds whose endpoints are separated by $\partial R$.
+\end{lemma}
+\begin{proof}
+$g_xU_\ell g_y^{-1}=z^{[x\in R]-[y\in R]}U_\ell$ because $z$ is central. Gauge invariance of closed-loop holonomies up to conjugation gives the rest.
+\end{proof}
+
+\begin{lemma}[Action counts]\label{lem:actioncount}
+\textup{(i)} If a set $\mathcal L$ of links is modified arbitrarily, $\bigl|\Delta\sum_p\sigma\bigr|\le12|\mathcal L|$, because each link lies in $6$ plaquettes and $\sigma\in[0,2]$. \textup{(ii)} For the exact transport $T_h$ of Lemma~\ref{w:lem:transport} on the designated links of a set $\mathcal K$ of bonds, $\bigl|\Delta\sum_p\sigma\bigr|\le114\sum_{c\in\mathcal K}|h_c-\mathbf 1|/\sqrt N\le228|\mathcal K|$; this is the count in the proof of Lemma~\ref{w:lem:transport}\textup{(iv)} without the factor $\beta$.
+\end{lemma}
+
+\begin{proposition}[Conditional gluing]\label{prop:gluing}
+Let $P_1,P_2$ be sets of coarse bonds whose regions have disjoint plaquette sets and are joined through a collar $\mathcal K$ of bonds, and let $U_i$ be $\varepsilon$-minimizers for $\mathfrak F(P_i)$. Suppose a configuration $\tilde U$ exists with the following properties.
+\begin{enumerate}[label=\textup{(G\arabic*)},leftmargin=*]
+\item $\tilde U=U_i$ on the links of $Q_{P_i}$ outside the collar;
+\item $\tilde U$ differs from the paste of $U_1,U_2$ and a fixed collar filling by a modification of a set $\mathcal L$ of links in the collar, which realizes the sector $s$ and does not alter any holonomy $g_{c,r}$ or any tube plaquette of a bond prescribed in $P_1\cup P_2$;
+\item the transport $T_h$ on the designated links of the collar bonds, with $h_c=V_c\tilde v_c^{-1}$ if the designated link is of type $k=1$ and $h_c=\tilde v_c^{-1}V_c$ if of type $k=L-2$, restores $Q_c=V_c$ on $\mathcal K$, keeps $\max_c|h_c-\mathbf 1|$ below the stability threshold of the sector, and keeps every bond good.
+\end{enumerate}
+Then
+\[
+\mathfrak F(P_1\cup P_2)\le\mathfrak F(P_1)+\mathfrak F(P_2)+12|\mathcal L|+228|\mathcal K|+(\text{collar filling}).
+\]
+\end{proposition}
+\begin{proof}
+$T_h\tilde U$ is a competitor: it agrees with $\omega$, has $Q_c=V_c$ for all prescribed $c$, is good, and lies in $s$ by (G3). Its plaquette sum is that of the two minimizers plus the collar and modified plaquettes. Lemma~\ref{lem:actioncount} bounds the two modifications. Let $\varepsilon\to0$.
+\end{proof}
+
+\begin{remark}[What the gluing argument gives]\label{rem:gluing}
+\textup{(i)} \emph{What is sound.} The $\beta$-free normalization, the count $12|\mathcal L|$, and the structure paste, insert flux, restore $Q_c$ by $T_h$, count. Lemma~\ref{w:lem:transport}\textup{(iv)} already gives a direct, $\beta$-free, linear bound on the cost of restoring $Q_c$. No lower bound $s_{\min}\ge c_1e^{-c_2\mathfrak F}$ is used or needed, and the cost is not $e^{O(|\partial|)}$ but additive and absolute.
+
+\textup{(ii)} \emph{Which centre insertions exist.} In four dimensions the object dual to a link is a $3$-cell, so a centre-valued change of links is Poincar\'e dual to a dual hypersurface. If the hypersurface bounds a region $R$ of sites it is pure gauge (Lemma~\ref{lem:puregauge}). It changes no plaquette and no closed loop, and it multiplies $Q_c$ by $z$ for the bonds it cuts. A closed insertion that acts on a closed loop is a nonexact class $a\in H^1(K;\Z_N)$ with $\delta a=0$ and $\langle a,\gamma_*\rangle=q\ne0$. For $\gamma_*$ a noncontractible spatial loop winding once around a periodic direction $\nu$, the class is realized by $a(e)=1$ on the positively oriented $\nu$-links crossing a complete slice $\{x_\nu=s\}\cong T^3$, and then $\delta a=0$ and $S$ is unchanged. This is the centre-symmetry action whose charge is the electric flux, and it does not change the twist class. A cocycle supported in a contractible collar patch is exact there and has zero pairing with $\gamma_*$.
+
+\textup{(iii)} \emph{Fixed background and the sector.} Take the sector to be the background twist $[B]\in H^2(K;\Z_N)$ of the twisted action $\sum_p[1-\frac1N\Re\operatorname{Tr}(z^{B(p)}U_p)]$. Then neither $T_h$ nor a closed insertion changes $[B]$, and the sector imposes no constraint on configurations. The electric-flux partition functions are the Fourier transforms $Z_e=\frac1N\sum_kz^{ek}Z^{[k]}$ of the twisted ones. In this formulation the insertion is not needed to match sectors, and the gluing is carried out at each fixed twist, with constants uniform in $k$. The transform itself loses positivity, so a bound on each $Z^{[k]}$ does not bound $Z_e$ for $e\ne0$ relative to $Z_{\rm all}$. For a dynamical holonomy sector, $T_h$ is sector-preserving only if its support meets none of the cycles defining the sector, or the $h_c$ are small enough for the nearest-centre label to be stable. After a central insertion $h_c=z^q$ is not small, and $T_h$ with a central $h_c$ puts flux on the plaquettes of the designated link unless that link is the one the insertion multiplied. The left or right convention of Lemma~\ref{w:lem:transport}\textup{(ii)} must be tracked, as in \textup{(G3)}.
+
+\textup{(ii$'$)} \emph{Exact criterion for a collar-supported cocycle.} Let $F$ be the set of links of the protected paths, $A=C_1\setminus F$ the allowed collar links, and $L$ the maximal subcomplex whose $1$-skeleton is $K_1\setminus A$. A cocycle $a$ with $\operatorname{supp}a\subset A$ is a relative cocycle, and a class $\alpha\in H^1(K;\Z_N)$ has such a representative if and only if $i^*\alpha=0$ in $H^1(L;\Z_N)$: if $a|_L=\delta c$ on the vertices, subtract $\delta\tilde c$ for any extension $\tilde c$. A cocycle with $\langle a,\gamma_*\rangle=q$ exists if and only if $q\in\{\langle\alpha,[\gamma_*]\rangle:\alpha\in\ker i^*\}$. Equivalently the linear system $Mx=0$, $t^{\top}x=q$ over $\Z_N$ is solvable, with $M$ the plaquette-link incidence on $A$ and $t$ the traversal vector of $\gamma_*$. For prime $N$ this is $\operatorname{rank}\binom{M}{t^\top}=\operatorname{rank}M+1$. For composite $N$ one uses the Smith normal form. In the periodic slab realization the condition is that no protected path uses a $\nu$-link crossing the slice. Choosing $s$ in the middle of a block removes the transverse steps of every path, since these sit at coordinates congruent to $-1,0,1$ modulo $L$. What remains are the longitudinal $\nu$-links of the $\nu$-bonds of the one coarse layer containing $s$. A complete slice crosses all of them, at every transverse coarse position. So the slice avoids the protected paths only if $P_1$ and $P_2$ contain no $\nu$-bond of that layer, in particular only if the layer lies between them in the direction $\nu$. Every prescribed bond of the layer is cut and has $Q_c$ multiplied by $z^q$. Restoring it by $T_h$ costs a constant per such bond, and the cut bonds fill the whole cross-section, not only the interface. The cost is extensive in the number of prescribed bonds in the layer, not $O(|\partial(P_1,P_2)|)$, unless the bonds of the layer other than the collar ones are not prescribed.
+
+\textup{(iv)} \emph{Connected polymers are not separated.} The paths of a bond meet $14$ other bonds, so the bonds of a connected polymer are adjacent, and a collar of width three blocks between them does not exist. The thick-collar device uses overlapping supports, and then the collar plaquettes appear in both $\mathfrak F(P_1)$ and $\mathfrak F(P_2)$ and need inclusion and exclusion. The gluing has to be done across a shared interface. With a free-interface functional, in which the interface links are not prescribed, the inequality $\mathfrak F(P_1\cup P_2)\ge\mathfrak F_{\rm free}(P_1)+\mathfrak F_{\rm free}(P_2)$ is immediate by restriction when the plaquette sets and the prescribed bonds split. The content of subadditivity is the reverse inequality, which requires matching the two minimizers on the interface.
+
+\textup{(v)} \emph{The boundary term carries $\beta$.} If the reference for $Z_{\rm all}(P)$ is a glued configuration, its excess over the true minimum is at most $C_\partial|\partial P|$ in $\sum\sigma$, hence $e^{+\beta C_\partial|\partial P|}$ in the ratio. The polymer bound reads $R(P)\le C^{|P|}\exp[-\beta(\eta|P|-C_\partial|\partial P|)]$, not $\exp[-\beta\eta|P|+C_\partial|\partial P|]$. Suppression then needs $\eta|P|>C_\partial|\partial P|$, which is a condition on constants and not a large-$\beta$ condition. Since $C_\partial\ge12|\mathcal L|$ is an absolute count and $\eta$ is small, it is not available from the absolute estimate. It can only hold if the gluing cost is the same for the bad and the unrestricted configurations and cancels, which requires applying the same gluing map to a bad competitor and keeping its bad bonds. If the true minimizer is used as the reference, no gluing is needed for the denominator.
+
+\textup{(vi)} \emph{Which direction the polymer needs.} $\mathfrak F_{\rm all}(P)\le\sum_i\mathfrak F_{\rm all}(P_i)+C_\partial$ is an upper bound on the unrestricted minimum. The suppression of a bad polymer needs $\mathfrak F_{\rm bad}(P)-\mathfrak F_{\rm all}(P)\ge\eta|P|-o(|P|)$, a lower bound on the bad energy. Subadditivity helps only on the second term. The first needs the restriction direction, with the induced boundary data of a joint minimizer on each $P_i$ and a bound on how $\mathfrak F(P_i;v,\omega)$ depends on $(v,\omega)$. The paper controls that dependence only through the coarse curvature for small data (Theorem~\ref{w:thm:coarsecurv}). So the two-sided estimate is open, and the one-sided estimate is not sufficient for the polymer expansion.
+
+\textup{(vii)} \emph{Status.} Proved here: Lemmas~\ref{lem:puregauge} and \ref{lem:actioncount}, and Proposition~\ref{prop:gluing} as an implication. Open: the avoidance geometry of \textup{(ii)} and \textup{(ii$'$)}, which requires the layer to lie between $P_1$ and $P_2$ and fixes the cost by the prescribed bonds of the layer, sector stability of the transport for a dynamical sector in \textup{(iii)}, which the fixed-background formulation avoids, interface gluing for adjacent bonds in \textup{(iv)}, and the lower direction in \textup{(vi)}.
+
+\textup{(viii)} \emph{The Fourier step.} For $e\ne0$ the inversion $Z_e=\frac1N\sum_kz^{ek}Z^{[k]}$ may be written with $Z^{[k]}-Z^{[0]}$ in place of $Z^{[k]}$, since $\sum_kz^{ek}=0$. With $Z_e=\operatorname{Tr}(P_eT^{L_0})\ge0$ this gives $0\le Z_e\le\frac1N\sum_{k\ne0}|Z^{[k]}-Z^{[0]}|$. Dividing by $Z^{[0]}$, the right side is $\frac1N\sum_{k\ne0}(1-z^{(k)})$ in terms of the twist ratios $z^{(k)}=Z^{[k]}/Z^{[0]}$ of \S\ref{w:sec:identities}, when these are at most $1$. So the bound is the $e\ne0$ case of the exact identities there, and the required input, that twisted and untwisted partition functions merge at a rate, is the statement already recorded as the nonlinear quantity carrying the flux tension (Theorem~H and the map of \S\ref{sec:map}). It is separate from the polymer suppression: the local frustration estimates feed the second, and a twist-merging estimate feeds the first. The gluing at fixed background twist, with no insertion, is the construction to attack, and the costs of the slab in \textup{(ii$'$)} show why the insertion is not to be used in it. Nothing in this paragraph changes the status of any result.
+\end{remark}
+
+\paragraph{Sources of the effective Hessian in fixed fibre coordinates.}\label{sec:sources}
+For a bond $i$ and $v\in\mathfrak{su}(N)$, let $T^{(i)}_{t}$ multiply each designated link $u_{i,r}$ by $P_{i,r}^{-1}e^{tv}P_{i,r}$ on the left, and let $X_{i,v}$ be its generator. Since $P_{i,r}$ consists of non-designated links, $h\mapsto T_h$ is an action of $SU(N)^{\mathsf B}$, and the $X_{i,v}$ for distinct bonds commute. Let $U(V)=-\log\mathcal Z(V)$ with $\mathcal Z$ as in Proposition~\ref{w:prop:fibercoord}(i).
+
+\begin{lemma}[Exact sources and their range]\label{lem:sources}
+\textup{(a)} $\Psi_{(e^{tv})_iV}=T^{(i)}_t\circ\Psi_V$, and
+\[
+D_iU[v]=\E_{\nu_V}[X_{i,v}S],\qquad D_iD_jU[v,w]=\E_{\nu_V}[X_{i,v}X_{j,w}S]-\Cov_{\nu_V}(X_{i,v}S,X_{j,w}S),
+\]
+in the left trivialization, with no Jacobian and no geometric correction terms.
+\textup{(b)} $X_{i,v}S$ is a function of the links of the $114$ plaquettes that contain a designated link of $i$, and $|X_{i,v}S|\le114\beta|v|/\sqrt N$. For $i\ne j$, $X_{i,v}X_{j,w}S=0$ unless one plaquette contains designated links of both $i$ and $j$.
+\textup{(c)} For $\beta\le\beta_0(L)$ of Theorem~\ref{w:thm:strongfiber}, every $V$ and every torus,
+\[
+\big|\Cov_{\nu_V}(X_{i,v}S,X_{j,w}S)\big|\le2e(L+4)\cdot456\cdot\Big(\frac{114\beta}{\sqrt N}\Big)^2|v||w|\,e^{-\mathrm{dist}(\mathsf S_i,\mathsf S_j)/(2L+4)},
+\]
+where $\mathsf S_i$ is the link set of \textup{(b)}. So the off-diagonal effective Hessian has an exponentially summable tail at strong coupling, uniformly in $V$ and the volume.
+\end{lemma}
+\begin{proof}
+(a) $u_{i,r}=P^{-1}V_ik_{i,r}R^{-1}$ becomes $P^{-1}e^{tv}V_ik_{i,r}R^{-1}=(P^{-1}e^{tv}P)u_{i,r}$, and $P,R$ do not change. The reference measure $\rho_0$ does not depend on $V$, so $\mathcal Z((e^{tv})_iV)=\int e^{-S\circ T^{(i)}_t\circ\Psi_V}d\rho_0$. The integrand is smooth in $t$ on a compact space, so one may differentiate twice under the integral. (b) Each of the $19$ designated links lies in $6$ plaquettes. For a plaquette $p$ and $Y\in\mathfrak{su}(N)$, $|\frac{d}{dt}\sigma(e^{tY}U_p)|\le|Y|/\sqrt N$, and conjugation preserves $|v|$. A product $X_iX_jS$ involves only plaquettes containing links moved by both. (c) Theorem~\ref{w:thm:strongfiber} with $|\mathsf S_i|\le4\cdot114$ and the bound of (b).
+\end{proof}
+
+\begin{remark}[What the source lemma settles, and what it does not]\label{rem:sources}
+\textup{(i)} \emph{Jacobian.} The coarea density on a fibre is $J^{-1}$ (Proposition~\ref{w:prop:coarea}). Absorbing it gives $S+\sum_b\log J_b$, not $\Psi-\log J$. In the fixed coordinates of Proposition~\ref{w:prop:fibercoord} the Jacobian sits in $m_0$, which does not depend on $V$. It contributes nothing to $D_iU$ or $D_iD_jU$. The Gram pseudo-inverse lift $\widetilde D_i^*(\widetilde D_i\widetilde D_i^*)^{-1}$, the geometric terms $\mathcal G_{ij}$, and the second-derivative bounds on the Gram matrix and polar map that such a lift would need are all unnecessary. The lift is the group action $T_h$.
+
+\textup{(ii)} \emph{Locality.} The direct terms are finite range (Lemma~\ref{lem:sources}(b)). The only long-range contribution to $D_iD_jU$ is the fibre covariance of two local sources. At strong coupling this is controlled by Lemma~\ref{lem:sources}(c). For $\beta>\beta_0(L)$ a covariance bound of the form $|\Cov(X_{i,v}S,X_{j,w}S)|\le C|v||w|e^{-\mu\,\mathrm{dist}}$, uniform in $a$, $V$ and volume, is open. A single-site Dobrushin argument on the fine fibre cannot give it at weak coupling. The influences compare a conditional curvature of order $\beta$ with mixed terms of order $\beta$, so they are of order one, not small.
+
+\textup{(iii)} \emph{Gap and decay.} For a finite-range heat-bath or local Langevin dynamics, a spectral gap uniform in the volume does imply exponential decay of covariances, by the standard argument $\frac d{ds}\Cov(P_sF,P_sG)=-2\mathcal E(P_sF,P_sG)$ together with finite propagation. So a uniform fibre Poincar\'e inequality for a local generator is at least as strong as the covariance decay. It is the open input, not a weaker substitute for it. The hard-core good-set constraint has to be included in the generator.
+
+\textup{(iv)} \emph{Form of the Dobrushin covariance bound.} The comparison bound used in the paper is $|\Cov(F,G)|\le\frac14\sum\delta_b(F)D_{bb'}\delta_{b'}(G)$, with oscillations and total-variation influences (Lemma~\ref{w:lem:dobcov}). A Wasserstein version with Lipschitz seminorms $\delta_x$ needs an extra single-site factor, such as the single-site Poincar\'e constant or a squared diameter. Without it the two sides have different units.
+
+\textup{(v)} \emph{Coercivity and the influence.} The Gaussian example $U=\frac m2\sum x_i^2+\frac J2\sum_{\langle ij\rangle}(x_i-x_j)^2$ has $D^2U\ge m$ and Dobrushin row sum $dJ/(m+dJ)\to1$. The criterion $\sum_j\|D_iD_jU\|/\kappa_i$ is exact there with the conditional curvature $\kappa_i=m+dJ$. With the global bound $\lambda_{\min}\ge m$ in place of $\kappa_i$ it gives $dJ/m$, which is weaker. Schur coercivity bounds $\kappa_i$ from below and nothing more. The coercivity condition written with $C_{\rm fib}\E\|\nabla_\xi D_V\widehat\Psi\|^2$ is the scalar form, and it fails by an order of magnitude at Gaussian order (Remark~\ref{w:rem:gcc}\textup{(vii)}).
+
+\textup{(vi)} \emph{Status.} Proved: Lemma~\ref{lem:sources}, including the exponentially summable mixed Hessian for $\beta\le\beta_0(L)$. Open: the covariance decay of the sources at weak coupling, the operator-form margin, and the passage from a second-order bound on $U$ to the full interaction norm $\alpha_m$, which needs the higher-order and large-field parts of the effective interaction.
+\end{remark}
+
+\paragraph{Simultaneous bad bonds under conditioning.}\label{sec:sepbox}
+For a bond $b$ let $G_b=\bigcap_{c\in\mathcal C_b}\mathrm{good}_c$, and let $A_b$ be the event that $|U_p-\mathbf 1|\le\theta_0$ on the plaquettes of $\partial Q_b$ and $\Delta(V_{\mathcal C_b};\omega)\le\Delta_0$, with $\theta_1=4A\theta_0$ and $\Delta_0$ satisfying \eqref{w:eq:thetastar}. Put $E_b=\{b\text{ bad}\}\cap G_b\cap A_b$. Let $\mathsf D_b$ be the set of links on which $E_b$ depends, and write $\varepsilon_b$ for the right side of Theorem~\ref{w:thm:Fcon}.
+
+\begin{proposition}[Separated boxes]\label{prop:sepbox}
+Let $\mu$ be the Wilson measure on a finite region with an arbitrary boundary condition, or on a torus. Let $\Gamma'$ be a set of bonds with $I_b\cap\mathsf D_{b'}=\varnothing$ for all $b\ne b'$ in $\Gamma'$. Then
+\[
+\mu\Big(\bigcap_{b\in\Gamma'}E_b\Big)\le\prod_{b\in\Gamma'}\varepsilon_b .
+\]
+For an arbitrary finite set $\Gamma$ of bonds, $\mu(\bigcap_{b\in\Gamma}E_b)\le\max_b\varepsilon_b^{\,|\Gamma|/(D_L+1)}$, where $D_L$ is the maximal degree of the graph joining $b\ne b'$ when $I_b\cap\mathsf D_{b'}\ne\varnothing$ or $I_{b'}\cap\mathsf D_b\ne\varnothing$. $D_L$ is finite for fixed $L$.
+\end{proposition}
+\begin{proof}
+Fix $b_1\in\Gamma'$ and let $\mathcal F$ be generated by the links outside $I_{b_1}$, by $\mathbf 1_{G_{b_1}}$, and by $V_{\mathcal C_{b_1}}$ on $G_{b_1}$. Given the links outside $I_{b_1}$, the law of $U_{I_{b_1}}$ is proportional to $e^{-\beta\sum_{p\in P_{b_1}}\sigma_p}\Haar$ for every boundary condition. By \eqref{w:eq:coareaQb} its conditional law given $\mathcal F$ on $G_{b_1}$ is $\nu_{\omega,v}$. $A_{b_1}$ and $G_{b_1}$ are $\mathcal F$-measurable, and by hypothesis so is $R=\bigcap_{b\ne b_1}E_b$. Theorem~\ref{w:thm:Fcon} gives $\mu(E_{b_1}\cap R)=\E[\mathbf 1_R\mathbf 1_{G_{b_1}\cap A_{b_1}}\nu_{\omega,v}(b_1\text{ bad})]\le\varepsilon_{b_1}\mu(R)$. Induct on $|\Gamma'|$. For general $\Gamma$, a greedy independent set of the conflict graph has at least $|\Gamma|/(D_L+1)$ elements, and $\bigcap_\Gamma E_b\subset\bigcap_{\Gamma'}E_b$.
+\end{proof}
+
+\begin{remark}[What the separated-box bound gives]\label{rem:sepbox}
+\textup{(i)} \emph{Conditioning.} The bound is for the Wilson measure, or for conditioning on links and on the coarse variables of $\mathcal C_b$. It is not for the fibre law $\nu_{V,\omega}$ with $V_b$ prescribed for $b\in\Gamma$. $V_b$ is defined only where $b$ is good, so under that law $\{b\text{ bad}\}$ has probability zero and the ratio $Z_{V,\omega}(\Gamma)/Z_{V,\omega}(\varnothing)$ with $\prod_c\mathbf 1_{\mathrm{good}_c}$ over all bonds vanishes identically. This is the reason Theorem~\ref{w:thm:Fcon} conditions on $\mathcal C_b$ and not on $V_b$.
+
+\textup{(ii)} \emph{Admissibility is an event.} The small-field and mismatch hypotheses of Theorem~\ref{w:thm:Fcon} hold on the random event $A_b$, not for every exterior. The proposition bounds the joint event $\{b\text{ bad}\}\cap G_b\cap A_b$, and nothing is said about $\{b\text{ bad}\}\cap A_b^c$. For the polymer expansion the activity of a bond is carried by $\{b\text{ bad}\}\cup A_b^c\cup G_b^c$. The complement of $A_b$ is the large-boundary-field and large-curvature case of Remark~\ref{rem:frustration}, which remains open. Only the relative part is closed here. Unlike Proposition~\ref{w:prop:CB}, the bound holds for every boundary condition and needs no reflection positivity.
+
+\textup{(iii)} \emph{Jacobian.} In $V$-derivatives the Jacobian does not enter at all (Lemma~\ref{lem:sources}). In comparisons inside one fibre it enters through the density $J^{-1}$ of $m_0$ with respect to the induced volume. The ratio is bounded by $(16/9)^{n_G/2}$ per affected bond (Proposition~\ref{w:prop:coarea}), and Theorem~\ref{w:thm:Fcon} already includes it. A contour tension $\beta\eta/m_*-C$ therefore carries a coarea correction that is bounded, of order $n_G$ per bond, and does not grow with $\beta$. The pointwise bound $\beta\sum\sigma\ge\beta\eta|X|/m_*$ on the tube plaquettes of a set $X$ of bad bonds, with $m_*$ the tube multiplicity of a plaquette, is correct. It is an absolute cost and not a cost relative to the fibre minimum, so it does not control the ratio when the data force frustration.
+
+\textup{(iv)} \emph{Mixtures.} Within-phase clustering does not give clustering of a mixture. By the law of total covariance, $\Cov_\nu(A_i,A_j)=\sum_{\mathfrak s}\pi(\mathfrak s)\Cov_{\nu^{\mathfrak s}}(A_i,A_j)+\Cov_\pi(\E_{\nu^{\mathfrak s}}A_i,\E_{\nu^{\mathfrak s}}A_j)$. The second term needs uniqueness of the fibre phase or neutrality of the sources $X_{i,v}S$ of Lemma~\ref{lem:sources}. Neither is proved, and whether the constrained fibre has competing phases at weak coupling is not known. The contour count $\#\{\Gamma\ni b_0:|\Gamma|=n\}\le\Delta_L^{2(n-1)}$ follows from a depth-first walk along a spanning tree, and it is not the difficulty.
+\end{remark}
+
+\paragraph{A repair by fibre gradient flow.}\label{par:fibreflow}
+The sufficient repair criterion for the large-field part of \textup{\hlink{hyp:BR}{(BR$_\kappa$)}(b)--(c)} asks for a map from configurations with large-field set $Y$ to all-small configurations in the \emph{same} constrained fibre, with an action gain and controlled Jacobian. Exact fibre preservation and the boundary and twist conditions are automatic if the map is the flow of a vector field tangent to the fibre. What remains is quantitative. The statements below are implications; their hypotheses contain the open large-curvature input.
+
+\begin{lemma}[Flow inside a constrained fibre]\label{lem:fibreflow}
+Let $\mathcal M$ be a smooth Riemannian manifold, $F:\mathcal M\to G^m$ smooth, $\mathcal F=F^{-1}(V)$ a regular level set, and $\Psi\in C^2(\mathcal M)$. Let $X=-\nabla_{\mathcal F}\Psi=-P_{\ker DF}\nabla\Psi$ on $\mathcal F$, and let $\Phi_t$ be its flow, defined on $[0,T]$ for the points considered, with $\Phi_t(U)$ in the regular set. Then:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $F(\Phi_t(U))=V$ for all $t\in[0,T]$. If the coordinates held fixed are not moved by $X$ \textup{(}boundary links\textup{)}, they are unchanged, and the twist sector, being locally constant on a connected path of configurations, is unchanged.
+\item $\frac d{dt}\Psi(\Phi_t U)=-|\nabla_{\mathcal F}\Psi|^2\le0$, so $\Psi(U)-\Psi(\Phi_TU)=\int_0^T|\nabla_{\mathcal F}\Psi|^2(\Phi_tU)\,dt$.
+\item For the Riemannian volume $\mathrm{vol}_{\mathcal F}$, $\det D\Phi_T(U)=\exp\!\big(-\int_0^T\Delta_{\mathcal F}\Psi(\Phi_tU)\,dt\big)$.
+\item $\Phi_T$ is injective on its domain.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\frac d{dt}F(\Phi_tU)=DF\,X=0$ since $X\in\ker DF$. The fixed coordinates carry no component of $X$ by construction. (b) Chain rule, $d\Psi(X)=-\langle\nabla\Psi,P_{\ker DF}\nabla\Psi\rangle=-|P_{\ker DF}\nabla\Psi|^2$. (c) Liouville's formula $\frac d{dt}\log\det D\Phi_t=\operatorname{div}_{\mathcal F}X=-\Delta_{\mathcal F}\Psi$. (d) Uniqueness for the ODE with a locally Lipschitz field.
+\end{proof}
+
+\begin{proposition}[Repair by local fibre flow: reduction]\label{prop:flowreduction}
+Let $\mathrm{vol}_{\mathcal F}$ and $\Psi=\widehat\Psi=S+\sum_b\log J_b$ be the fibre measure and potential of the $19$-path map, so that the fibre law is $\propto e^{-\widehat\Psi}\,\mathrm{vol}_{\mathcal F}$. For a connected set $Y$ of coarse bonds assume:
+\begin{enumerate}[label=\textup{(LF\arabic*)},itemsep=1pt]
+\item \emph{Local sub-fibre.} There is a link set $N\supset Y$, $|N|\le c_N|Y|$, such that for every admissible exterior $\xi=U|_{N^c}$ with collar all-small, the set $\mathcal F_N(\xi)=\{U_N:Q(U_N,\xi)=V\}$ is a regular level set in the links of $N$, with $N$ closed under the private-link structure: every block constraint $Q_b$ that depends on a link of $N$ has enough private freedom inside $N$ for $DQ$ to remain onto there. The flow below moves only the links of $N$.
+\item \emph{Landing and good domain.} For every $U_N\in\mathcal F_N(\xi)$ whose large-field set is exactly $Y$, the flow $\Phi_t$ of $-\nabla_{\mathcal F_N}\widehat\Psi$ exists on $[0,T_*]$, stays in the good domain, and $\Phi_{T_*}(U_N)$ is all-small.
+\item \emph{Gradient gap.} $\int_0^{T_*}|\nabla_{\mathcal F_N}\widehat\Psi|^2(\Phi_tU_N)\,dt\ge\Delta_*|Y|$.
+\item \emph{Hessian trace bound.} $\Delta_{\mathcal F_N}\widehat\Psi\le c_H|Y|$ along the orbit.
+\end{enumerate}
+Then, with $Z_Y$ the fibre integral over configurations whose large-field set is exactly $Y$, and $Z_\varnothing$ the same with $N$ all-small and the same exterior,
+\[
+\frac{Z_Y(V)}{Z_\varnothing(V)}\ \le\ e^{-(\Delta_*-c_HT_*)\,|Y|}.
+\]
+That is, the six conditions of the repair criterion hold with $C_M=0$, $C_0=1$, $C_J=c_HT_*$ and gain $\Delta_*$.
+\end{proposition}
+\begin{proof}
+Fix $\xi$. By Lemma~\ref{lem:fibreflow}, $\Phi=\Phi_{T_*}$ maps $\{U_N$ with large-field set $Y\}$ injectively into the all-small part of $\mathcal F_N(\xi)$, with $\widehat\Psi(U)\ge\widehat\Psi(\Phi U)+\Delta_*|Y|$ by \textup{(LF3)}, and $(\det D\Phi)^{-1}=\exp(\int_0^{T_*}\Delta_{\mathcal F_N}\widehat\Psi)\le e^{c_HT_*|Y|}$ by \textup{(LF4)}. Then
+\[
+\int e^{-\widehat\Psi(U)}\,d\mathrm{vol}(U)\le e^{-\Delta_*|Y|}\int e^{-\widehat\Psi(\Phi U)}(\det D\Phi)^{-1}\det D\Phi\,d\mathrm{vol}(U)\le e^{-\Delta_*|Y|}e^{c_HT_*|Y|}\int_{\mathrm{image}}e^{-\widehat\Psi}d\mathrm{vol},
+\]
+and the image lies in the all-small part, by injectivity (so $C_M=0$) and the change of variables. Integrate over $\xi$.
+\end{proof}
+\begin{remark}[What is and is not proved]\label{rem:flowreduction}
+Exact fibre preservation, the boundary condition and the twist sector, the hardest items in the repair criterion, are lemma-level consequences of working inside the fibre (Lemma~\ref{lem:fibreflow}); injectivity removes the multiplicity, and freezing the exterior removes the reference-fibre comparison constant. Locality in the global fibre is \emph{not} automatic: a flow on the whole fibre contracts the far field and has an extensive Jacobian, so the flow has to be confined to a sub-fibre, which is the content of \textup{(LF1)}. The hypotheses \textup{(LF2)}--\textup{(LF3)} are the open input. They say that, from every large-field configuration in a fibre, the fibre gradient flow reaches the all-small region with an action gain linear in $|Y|$ and does not stall near a critical point of $\widehat\Psi|_{\mathcal F_N}$ that is large-field or curved. That is the large-curvature complement of Proposition~\ref{prop:sepbox} and Proposition~\ref{w:prop:dichotomy}, and it is not proved here. \textup{(LF4)} is controlled by Lemma~\ref{lem:secvar} and Lemmas~\ref{w:lem:jacobian}, \ref{w:lem:fibreII} on the good domain, and is the quantitative comparison with $\Delta_*$ that must hold with $\Delta_*>c_HT_*$.
+\end{remark}
+\begin{remark}[Critical points and the exceptional set in \textup{(LF2)}]\label{rem:LFcrit}
+\textup{(LF2)} asks the flow to land from every configuration with large-field set exactly $Y$. That fails at any critical point of $\widehat\Psi$ on $\mathcal F_N(\xi)$ with large-field set $Y$, because the flow does not move there. When $\mathcal F_N(\xi)$ is a compact regular level set, critical points of this kind are forced by topology, not by fine structure. A smooth function on a compact manifold has at least as many critical points as the Lusternik--Schnirelmann category of the manifold, and in particular it attains its maximum. Every maximum of $\widehat\Psi$ that lies in the large-field region is such a point. By continuity, \textup{(LF2)}--\textup{(LF3)} with a fixed $T_*$ also fail on a neighbourhood of positive measure. The statement that can hold is therefore \textup{(LF2)}--\textup{(LF3)} off an exceptional set $E_Y$ containing these neighbourhoods. Since the change-of-variables argument uses only the configurations it transports,
+\[
+Z_Y(V)\le e^{-(\Delta_*-c_HT_*)|Y|}Z_\varnothing(V)+Z_Y(V;E_Y),
+\]
+and $E_Y$ needs its own bound, for instance from the action excess $\widehat\Psi\ge\widehat\Psi_{\min}+\Delta_*|Y|$ near large-field critical points. A finite-dimensional target for the $19$-path fibre is to show that no constrained local minimum of the curvature functional lies in the large-field region. That rules out every trap except saddles and maxima, which the flow leaves. The stronger form, that no constrained critical point at all is large-field, is false by the maximum argument, and so is a global constrained gradient inequality $|P_U\nabla\mathcal B|^2\ge2\lambda_*(\mathcal B-\mathcal B_{\min})$.
+\end{remark}
+
+\begin{proposition}[Horizontal coercivity of the effective potential from a fibre Poincaré inequality]\label{prop:horizcoerc}
+Fix $a$. Let $\mathcal K$ be an open set of coarse configurations on which every bond is good. In the fixed-fibre coordinates of Proposition~\ref{w:prop:fibercoord}, write $Z(V)=\int e^{-\widehat\Psi(V,\omega)}d\rho_0(\omega)$, with $\widehat\Psi=(S+\log J)\circ\Psi_V$ as in the proof of Proposition~\ref{prop:quasiloc}. Put $U=-\log Z$, and let $\mu_V\propto e^{-\widehat\Psi(V,\cdot)}\rho_0$ be the fibre measure. Then, for every tangent vector $u$ at $V\in\mathcal K$,
+\[
+D^2U(V)[u,u]=\E_{\mu_V}\big[D_V^2\widehat\Psi[u,u]\big]-\operatorname{Var}_{\mu_V}\big(D_V\widehat\Psi[u]\big).
+\]
+Suppose $\mu_V$ satisfies a Poincaré inequality $\operatorname{Var}_{\mu_V}(f)\le\gamma_*^{-1}\E_{\mu_V}|\nabla_\omega f|^2$, and put $h_*=\inf_{\mathcal K}\lambda_{\min}\E_{\mu_V}[D_V^2\widehat\Psi]$ and $M_*=\sup_{\mathcal K}\|D_\omega D_V\widehat\Psi\|$. Then
+\[
+\lambda_{\min}\big(D^2U(V)\big)\ge h_*-\frac{M_*^2}{\gamma_*}\qquad(V\in\mathcal K).
+\]
+\end{proposition}
+\begin{proof}
+Differentiate $-\log\int e^{-\widehat\Psi}d\rho_0$ twice in $V$ under the integral, which is allowed since $\widehat\Psi$ is $C^2$ on $\mathcal K$ times a compact fibre. The first derivative is $\E[D_V\widehat\Psi]$, and the second is $\E[D_V^2\widehat\Psi]-\E[(D_V\widehat\Psi)^2]+(\E D_V\widehat\Psi)^2$. Apply the Poincaré inequality to $f_u=D_V\widehat\Psi[u]$, for which $|\nabla_\omega f_u|\le M_*|u|$.
+\end{proof}
+
+\begin{remark}[Scope of Proposition~\ref{prop:horizcoerc}]\label{rem:horizcoerc}
+\textup{(i)} The geometric contributions, namely horizontal transport, the curvature of the fibration and the coarea density, are not a separate term. They are the $V$-derivatives of $\log J$ and of $\Psi_V$ inside $\widehat\Psi$. Splitting them off as a term $\mathcal G_V$ is bookkeeping, and it changes neither the identity nor the bound.
+\textup{(ii)} The set $\mathcal K$ must be proper. $U$ is a non-constant $C^2$ function on a compact connected configuration space, so by Lemma~\ref{w:lem:hessneg} its Hessian has a negative eigenvalue somewhere. A condition $h_*>M_*^2/\gamma_*$ can therefore hold only on a small-field region, and it says nothing about the bad bonds. By Proposition~\ref{prop:allgoodrare}, configurations without bad bonds are exponentially rare in large volume.
+\textup{(iii)} At weak coupling $h_*$, $M_*$ and $\gamma_*$ are each of order $\beta(a)$, so the condition compares $O(1)$ shape constants and involves no smallness. At the flat point, Lemma~\ref{w:lem:flatcoerc} gives the second-order fibre Hessian $\ge\frac{4}{N}\beta$ in the $L=3$ model, which is the natural candidate for $\gamma_*$ there. A proof would need $M_*$, the private-link mixed derivative, to be small enough relative to it, uniformly in $a$. That has not been done.
+\end{remark}
+
+\begin{corollary}[Conditional uniform polymer summability]\label{cor:polymersumm}
+Assume the hypotheses of Proposition~\textup{\ref{prop:flowreduction}}, so that $Z_Y(V)/Z_\varnothing(V)\le e^{-\lambda|Y|}$ with $\lambda=\Delta_*-c_HT_*>0$. Assume further that the normalized connected fibre contributions $\{z(Y)\}_{Y\subset\mathcal B,\,Y\text{ connected}}$ are the polymer activities: for every finite $\Lambda$ and every admissible coarse field $V\in\mathcal V_{\mathrm{adm}}$,
+\[
+  \frac{Z_Y^{\mathrm{connected}}(V)}{Z_\varnothing(V)}\ =\ z(Y),
+\]
+with factorization $z(Y_1\cup Y_2)=z(Y_1)\,z(Y_2)$ whenever $Y_1,Y_2$ are compatible connected sets \textup{(}decoupled collar condition\textup{)}. Let $n_d(n)$ be the number of lattice animals of $n$ bonds containing a fixed bond in $\Z^d$, so that $n_d(n)\le C_d^{n-1}$. If $\sigma\ge0$ accounts for the collar enlargement and
+\[
+  C_d\,e^{-(\lambda-\sigma)}\ <\ 1,
+\]
+then
+\[
+  \sum_{\substack{Y\ni b_0\\Y\text{ connected},\,|Y|=n}}|z(Y)|\ \le\ C_d^{n-1}\,e^{-(\lambda-\sigma)n}
+\]
+for every $n\ge1$, and the full polymer sum converges:
+\[
+  \sum_{n\ge1}\sum_{\substack{Y\ni b_0\\|Y|=n}}|z(Y)|\ \le\ \frac{e^{-(\lambda-\sigma)}}{1-C_d\,e^{-(\lambda-\sigma)}}.
+\]
+In particular the Koteck\'y--Preiss criterion holds with $\epsilon_*=C_d\,e^{-(\lambda-\sigma)}<\epsilon_{\mathrm{KP}}$, and the large-field part of \textup{\hlink{def:axiomC}{(I1)}} follows.
+\end{corollary}
+\begin{proof}
+The bound $|z(Y)|\le e^{-\lambda|Y|}$ is Proposition~\ref{prop:flowreduction}. The lattice-animal count gives $\sum_{Y\ni b_0,|Y|=n}|z(Y)|\le C_d^{n-1}e^{-\lambda n}$. Including the collar enlargement cost $e^{\sigma n}$ and summing the geometric series gives the stated bound.
+\end{proof}
+\begin{remark}[Hypotheses and status]\label{rem:polymersumm}
+\textup{(i)} The factorization hypothesis is not proved. The fibre measure couples the blocks of $Y_1$ and $Y_2$ through the global constraint $Q(U)=V$ and through the collar links. A decoupling bound $|z(Y_1\cup Y_2)-z(Y_1)z(Y_2)|\le\delta\,|z(Y_1)|\,|z(Y_2)|$ with $\delta$ small would suffice. Neither is proved.
+
+\textup{(ii)} The corollary is conditional on \textup{(LF2)--(LF3)} (the open large-curvature input) through Proposition~\textup{\ref{prop:flowreduction}}, on the factorization, and on the admissibility of the coarse field.
+\end{remark}
+
+\begin{proposition}[Bad components map into the all-small image]\label{prop:badsmall}
+Let $\Phi_T:\mathcal F_N(\xi)\to\mathcal F_N(\xi)$ be the repair flow of Proposition~\textup{\ref{prop:flowreduction}}, with domain the configurations whose large-field set is exactly $Y$, and landing set contained in the all-small part $\mathcal S=\{U_N:\text{every block of }N\text{ is small}\}$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\Phi_T(\{U_N:\text{large-field set }Y\})\subset\mathcal S\subset\Phi_T^{-1}(\mathcal S)$. In particular the image of the bad-component configurations is contained in the all-small image.
+\item For every $V\in\mathcal V_{\mathrm{adm}}$, $Z_\varnothing(V)>0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The landing hypothesis \textup{(LF2)} says $\Phi_T(U_N)$ is all-small, so the image lands in $\mathcal S$. (b) The all-small set $\mathcal S$ contains a neighbourhood of the identity (or of the flat twisted configuration in a twisted sector), on which $e^{-\widehat\Psi}>0$ and $\mathrm{vol}_{\mathcal F}>0$.
+\end{proof}
+\begin{remark}[Coarse fields outside the admissible domain]\label{rem:badsmall}
+The corollary and the proposition above are stated for $V\in\mathcal V_{\mathrm{adm}}=\{V:0<Z_\varnothing(V)<\infty\}$. The coarse integral also runs over $V$ outside $\mathcal V_{\mathrm{adm}}$, where the all-small fibre may be empty and the ratio $Z_Y/Z_\varnothing$ is undefined. The mass of that region needs separate control. At fixed lattice spacing, $\mathcal V_{\mathrm{adm}}$ contains a neighbourhood of the identity and is open (by continuity of $Z_\varnothing$), so the complement is a large-field event in the coarse variables. Uniform control as $a\to0$ of the probability of that complement is not proved here and is part of the open input \textup{(UV-LF)}.
+\end{remark}
+
+\paragraph{Second variation of the Wilson action and the flat constrained gap.}\label{sec:secvar}
+Use $\langle X,Y\rangle=-\Re\operatorname{Tr}(XY)$ on $\mathfrak{su}(N)$ and $S=\frac\beta N\sum_p(N-\Re\operatorname{Tr}U_p)$. For a tangent vector $h=(X_\ell)$ let $U_\ell(t)=e^{tX_\ell}U_\ell$, a geodesic of the bi-invariant metric. For an oriented plaquette $U_p=G_1G_2G_3G_4$, put $\xi_r=X_\ell$ if $G_r=U_\ell$ and $\xi_r=-\mathrm{Ad}_{U_\ell^{-1}}X_\ell$ if $G_r=U_\ell^{-1}$, and $\eta_r=\mathrm{Ad}_{G_1\cdots G_{r-1}}\xi_r$. Write $d_Uh=(Y_p)_p$ with $Y_p=\sum_r\eta_r$.
+
+\begin{lemma}[Second variation]\label{lem:secvar}
+\textup{(a)} $U_p(t)=e^{t\eta_1}e^{t\eta_2}e^{t\eta_3}e^{t\eta_4}U_p$, $\dot U_pU_p^{-1}|_0=Y_p$, $\frac d{dt}(\dot U_pU_p^{-1})|_0=\sum_{s<r}[\eta_s,\eta_r]$, and
+\[
+\frac{d^2}{dt^2}S_p\Big|_0=-\frac\beta N\Re\operatorname{Tr}\Big[\Big(\sum_{s<r}[\eta_s,\eta_r]+Y_p^2\Big)U_p\Big].
+\]
+At $U_p=\mathbf 1$ the commutator term vanishes, because it is traceless, and $D^2S(\mathbf 1)[h,h]=\frac\beta N\|d_{\mathbf 1}h\|^2$, the lattice Maxwell form.
+\textup{(b)} If $\|U_p-\mathbf 1\|_{\rm op}\le\theta<1$ on every plaquette meeting $\operatorname{supp}h$, then
+\[
+D^2S(U)[h,h]\ge\frac\beta N(1-\theta)\|d_Uh\|^2-\frac{18}{\sqrt N}\beta\theta\|h\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+(a) Each factor moves along a left-translated one-parameter group, so $U_p(t)=\prod_re^{t\eta_r}U_p$ exactly. Expanding $W(t)=\prod_re^{t\eta_r}$ to second order gives $\dot WW^{-1}=\sum\eta_r+t\sum_{s<r}[\eta_s,\eta_r]+O(t^2)$, and $\ddot U_p=(\dot Y+Y^2)U_p$. (b) $-\Re\operatorname{Tr}(U_pY_p^2)=\|Y_p\|^2-\Re\operatorname{Tr}((U_p-\mathbf 1)Y_p^2)\ge(1-\theta)\|Y_p\|^2$, since $-Y_p^2\ge0$. The commutator sum is traceless, so $|\Re\operatorname{Tr}(U_p\dot Y)|\le\|U_p-\mathbf 1\|_F\|\dot Y\|_F\le\sqrt N\theta\cdot3\sum_r\|\eta_r\|^2$, using $\|[A,B]\|\le2\|A\|\|B\|$ and $2\sum_{s<r}a_sa_r\le3\sum a_r^2$. Each link lies in $6$ plaquettes and $\mathrm{Ad}$ is isometric, so $\sum_p\sum_r\|\eta_{p,r}\|^2=6\|h\|^2$.
+\end{proof}
+
+\begin{lemma}[Flat constrained gap]\label{lem:flatgap}
+On a torus with $n_\mu\ge1$ coarse sites in each direction, let $\mathcal K\subset\ker DQ(\mathbf 1)$ be the orthogonal complement of the interior gauge directions $\{\delta\varphi:\varphi=0$ at coarse sites$\}$. Then $d_{\mathbf 1}$ is injective on $\mathcal K$, so $\kappa=\min_{h\in\mathcal K,\|h\|=1}\|d_{\mathbf 1}h\|^2>0$ for every finite torus.
+\end{lemma}
+\begin{proof}
+At $\mathbf 1$ the problem splits into $n_G$ abelian copies, and $DQ_b(h)=\frac1{19}\sum_r\langle h,\gamma_{b,r}\rangle$, since the polar map has derivative the identity on $\mathfrak{su}(N)$ at $\mathbf 1$. If $dh=0$, then $h=\delta\varphi+c$ with $c$ constant, by the cohomology of the cubical torus. Every path of $b=(x,\mu)$ runs from $x$ to $x+L\hat\mu$, so $DQ_b(h)=\varphi(x+L\hat\mu)-\varphi(x)+Lc_\mu$. Summing $DQ_b(h)=0$ around a coarse cycle in direction $\mu$ gives $n_\mu Lc_\mu=0$. So $c=0$ and $\varphi$ is constant on the coarse sites. After subtracting that constant, $h$ is an interior gauge direction, and orthogonality gives $h=0$.
+\end{proof}
+
+\begin{remark}[What the second variation gives]\label{rem:secvar}
+\textup{(i)} \emph{No global fibre coercivity.} Lemma~\ref{w:lem:hessneg} already excludes it. An explicit instance: a $\mu$-link whose three transverse coordinates are $\equiv2\pmod L$ lies on no path (Lemma~\ref{w:lem:private}). Set it to a central $z$ with $\Re z<0$ and every other link to $\mathbf 1$. Every bond is good with $A_b=\mathbf 1$, and varying that link by $e^{tX}$ stays in the fibre, changes no Jacobian, and has second derivative $\frac{6\beta}N\Re z\,\|X\|^2<0$. Since $\mathrm{Ric}_{SU(N)}=\frac N2$ in this metric, the Bakry--\'Emery tensor is negative there once $\beta>N^2/(12|\Re z|)$. Goodness controls path averages, not plaquettes (Proposition~\ref{w:prop:dichotomy}).
+
+\textup{(ii)} \emph{What is proved.} Lemma~\ref{lem:secvar} is the ambient bound on the small-field set, and Lemma~\ref{lem:flatgap} is the qualitative gap at the flat point. To combine them into $\mathrm{Hess}_{\mathcal F_V}\widehat\Psi\ge(\frac{\kappa}{2N}\beta-C\beta\theta-C)\|h\|^2$ one still needs four things. The first is the second fundamental form term $\langle(\nabla S)^\perp,\mathrm{II}(h,h)\rangle$ of the fibre, which is of order $\beta\theta$ on the good set. The second is the Hessian of $\sum_b\log J_b$ in fibre directions, where the Jacobian does enter, unlike in $V$-derivatives. The third is the Ricci curvature of the induced metric. The fourth is a perturbation of $\kappa$ from the flat point to the small-field set. The size of $\kappa$, its dependence on $L$, and its uniformity in the volume are not proved here. On the torus, $\kappa$ is a constrained block Poincar\'e constant.
+
+\textup{(iii)} \emph{A Hessian bound on a subset is not a Poincar\'e inequality.} The bound holds where $\|U_p-\mathbf 1\|\le\theta$ for every plaquette. In large volume that set has vanishing probability, and it is not geodesically convex. Bakry--\'Emery needs the bound everywhere. A bounded perturbation (Holley--Stroock) costs $e^{\mathrm{osc}}$, which grows with the volume. The small-field sector has to be local, with the curved blocks treated as polymers (Proposition~\ref{prop:sepbox}). The fibre laws of Proposition~\ref{w:prop:coarea} are conditioned on the all-good set $\mathcal R$, whose probability also tends to $0$ with the volume, so the same applies to them.
+
+\textup{(iv$'$)} \emph{Where the commutator term acts.} Since $\operatorname{Tr}\dot Y_p=0$, $\Re\operatorname{Tr}(U_p\dot Y_p)=\Re\operatorname{Tr}((U_p-z)\dot Y_p)$ for every $z\in Z(SU(N))$, so in Lemma~\ref{lem:secvar}(b) the factor $\theta$ of the commutator term may be replaced by $\min_z\|U_p-z\|$. At a central plaquette the commutator term vanishes exactly. In the example of \textup{(i)} the negative curvature is therefore carried entirely by $-\Re\operatorname{Tr}(U_pY_p^2)=-\Re z\,\|Y_p\|^2$. To first order, $U_p-\mathbf 1\approx F_p\in\mathfrak{su}(N)$, and ad-invariance gives $\langle F_p,[\eta_s,\eta_r]\rangle=\langle[F_p,\eta_s],\eta_r\rangle$. This vanishes when $\eta_s$ lies in the centralizer of $F_p$, so only the components of the link variations off that centralizer couple to the background curvature. This is the lattice form of the $F\cdot[A,A]$ term of the background-field expansion. Its directions lie in the adjoint bundle, and are a different notion of transversality from the normal bundle of the fibre, where the coarea Jacobian lives. On the good set the fibre is a smooth complete intersection of codimension $n_G$ per bond (Proposition~\ref{w:prop:gram}). Local algebraic invariants of the fibre, such as the Cohen--Macaulay property or the height of its ideal, are therefore automatic and carry no further information.
+
+\textup{(iv)} \emph{Constants in Theorem~\ref{w:thm:Fcon}.} The factor $(4\pi\sqrt N(L+4)\beta)^{n_G|I_b|}$ is the inverse Haar volume of the denominator ball of radius $\frac1{2(L+4)\beta}$, not a coarea Jacobian. The exponent $\frac{31}{32}$ is what remains of $\beta\eta$ after the reference action and the ball are paid for. Proposition~\ref{w:prop:blockfreq} gives the frequency of the hypotheses, not a multi-block bound. The multi-block bound is Proposition~\ref{prop:sepbox}.
+\end{remark}
+
+\paragraph{The twisted action at the flat configuration.}\label{sec:twistsaddle}
+By Remark~\ref{rem:twistsecvar}(i), at $U=\mathbf 1$
+\[
+\mathrm{Hess}\,S^n(\mathbf 1)[h,h]=\frac\beta N\Big(\sum_{p\notin P_T^*}\|Y_p\|^2+\Re z\sum_{p\in P_T^*}\|Y_p\|^2\Big),
+\]
+and $\mathbf 1$ is a critical point of $S^n$, because $\Re\operatorname{Tr}(zY_p)=\Re(z\operatorname{Tr}Y_p)=0$.
+
+\begin{proposition}[The flat configuration is a saddle of the twisted action inside a fibre]\label{prop:twistsaddle}
+Let the twist plaquettes lie at $(x_\mu,x_\nu)=(c_\mu,c_\nu)$, inside a square $D$ of $m$ plaquettes of one coarse $(\mu,\nu)$ block face whose links are at distance at least $2$ from the block edges, so that $m\le(L-4)^2$, and let $a$ below vanish on the boundary edges of $D$. If $\Re z<-\frac1{m-1}$, there is an $h\in\ker DQ(\mathbf 1)$ with $\mathrm{Hess}\,S^n(\mathbf 1)[h,h]<0$. If $\Re z\ge0$, then $\mathrm{Hess}\,S^n(\mathbf 1)\ge\frac\beta N\Re z\,\|d_{\mathbf 1}h\|^2\ge0$.
+\end{proposition}
+\begin{proof}
+Fix $T\in\mathfrak{su}(N)$ with $\|T\|=1$ and take $X_\ell=a_\ell T$, with $a$ a real $1$-form in the $(\mu,\nu)$ directions that does not depend on $x_\rho,x_\sigma$. At $\mathbf 1$ the conjugations are trivial, so $Y_p=(da)_pT$, and every plaquette with a $\rho$ or $\sigma$ direction has $Y_p=0$. Let $F=1$ on the twist plaquette of $D$ and $F=-\frac1{m-1}$ on the other plaquettes of $D$. $F$ has total $0$ on the square $D$, so $F=da$ with $a$ supported on the interior links of $D$, because the relative coboundary onto $2$-cochains of the square is onto the cochains of total $0$. These links are not on any line of a path, because the lines lie within distance $1$ of the block edges in their transverse coordinates, and the transverse steps lie near coarse sites (Lemma~\ref{w:lem:private}). Hence $DQ(\mathbf 1)h=0$. The Hessian is $\frac\beta N\,n_\rho n_\sigma\big(\Re z+\frac1{m-1}\big)<0$. The second statement is immediate from the display.
+\end{proof}
+
+\begin{remark}[Convexity donors, couplings and diffusions]\label{rem:twistsaddle}
+\textup{(i)} \emph{Who donates convexity.} At the flat point, the deficit on the twist plane is $\frac\beta N(1-\Re z)$ per unit $\|Y_p\|^2$. Two sources can offset it. The off-plane plaquettes supply convexity proportional to $\beta$. In the flux-spreading direction of Proposition~\ref{prop:twistsaddle} they supply only $\frac\beta N\cdot\frac1{m-1}$, because the compensating flux is spread over $m-1$ plaquettes. The Ricci curvature of $SU(N)$ supplies $\frac N2$, independently of $\beta$. So for $\Re z<-\frac1{m-1}$ and $\beta$ large the Bakry--\'Emery tensor of the twisted measure is negative at $\mathbf 1$, in a direction tangent to the fibre. This is an explicit case of Lemma~\ref{w:lem:hessneg}, with the negative direction identified. It spreads the twist flux over the block face, toward the constant-curvature configuration that minimizes the twisted action.
+
+\textup{(ii)} \emph{Stochastic differential equations.} The Langevin diffusion $dU=-\nabla S^n\,dt+\sqrt2\,dB$ on $SU(N)^{\rm links}$, with $B$ the Brownian motion of the bi-invariant metric, has the twisted measure as invariant law. Under synchronous coupling the distance contracts at rate $\inf(\mathrm{Ric}+\mathrm{Hess}\,S^n)$, which is negative at the saddle once $\beta$ is large. Reflection coupling tolerates a non-convex region, at a cost exponential in the product of its size and its concavity. Here the concavity is proportional to $\beta$, so the resulting rate is not uniform along the trajectory. A diffusion on configurations therefore does not supply the missing convexity. It also controls the Langevin generator, not the transfer matrix (Remark~\ref{w:rem:dobtensor}).
+
+\textup{(iii)} \emph{Coarse geometry.} The negative direction lies in a fibre: it keeps every coarse variable and the coarse plaquette holonomy fixed, because the total flux through the block face is unchanged. So the loss of convexity under a twist is a fibre phenomenon at the scale of one block face. It is not removed by passing to coarse variables. Larger block faces make it easier to find: the sufficient condition $m-1>1/|\Re z|$ holds as soon as $(L-4)^2>1+1/|\Re z|$. This is a condition on the block factor and not on $\beta$. For $N=2$ and $N=3$ it already holds at $L=6$.
+\end{remark}
+
+\begin{remark}[Vortex cores, restricted measures and covariance formulas]\label{rem:vortexcore}
+\textup{(i)} \emph{Core action.} Spreading the centre flux $\theta_z$ over a transverse disk of radius $\rho$ gives curvature of order $\theta_z/(\pi\rho^2)$ and action per unit worldsheet area of order $\beta\theta_z^2/(\pi\rho^2)$. This decreases as $\rho$ grows, rather than growing like $\rho^2$. Classically the flux spreads, which is the direction found in Proposition~\ref{prop:twistsaddle}. A finite core size is therefore not a consequence of the action, and has to come from entropy or fluctuations. The $2$-dimensional capacity of the annulus $\rho_1<r<\rho_2$ is $2\pi/\log(\rho_2/\rho_1)$, so a lower bound on $\log(\rho_2/\rho_1)$ bounds the capacity from above, not away from zero.
+
+\textup{(ii)} \emph{Restricting to linking sectors.} The area law is a statement about $\langle W(C)\rangle$ under the full measure. An expectation restricted to configurations whose vortices link $C$ is a different quantity, and choosing that restriction assumes what is to be proved. A worldsheet $\Sigma(U)$, and hence $\mathrm{Lk}_\Sigma(U)$, is defined only after a centre projection, which depends on a gauge fixing. The gauge-invariant vortex data of the paper are the twist ratios and $\rho_2$ (\S\ref{w:sec:identities}, Theorem~\ref{w:thm:rho2}).
+
+\textup{(iii)} \emph{Coupling factors.} With $\beta=2N/g_0^2$ one has $(\beta g_0)^{-2}=g_0^2/(4N^2)$. The bare coupling does not change along the blocking, so this factor cannot become of order one ``at coarse scales''. A group factorization with that remainder is not defined in the paper.
+
+\textup{(iv)} \emph{Covariance formulas.} For a reversible diffusion with generator $\mathscr L$ and invariant law $\nu$, $\Cov_\nu(f,g)=\int_0^\infty\E_\nu\langle\nabla f,\nabla e^{-t\mathscr L}g\rangle\,dt$. One has $\nabla e^{-t\mathscr L}g=e^{-t\mathscr L^{(1)}}\nabla g$, with $\mathscr L^{(1)}$ the Witten Laplacian on $1$-forms, which contains $\mathrm{Hess}\,\widehat\Psi+\mathrm{Ric}$ (Helffer--Sj\"ostrand). Replacing it by the scalar semigroup acting on $\nabla g$ is correct only when the Hessian is constant and the space is flat. Exponential decay of $(\mathrm{Hess}^{-1})_{ij}$ from a weighted diagonal dominance $\sup_i\sum_{j\ne i}e^{\gamma d(i,j)}\|H_{ij}\|<\inf_i\lambda_{\min}(H_{ii})$ is a correct finite-dimensional statement, by a Neumann series. It controls covariances only where the Hessian is positive everywhere on the support of the measure. Lemma~\ref{w:lem:hessneg} and Proposition~\ref{prop:twistsaddle} exclude this for the full fibre, so the route applies to a convex local region together with a separate treatment of the rest.
+
+\textup{(v)} \emph{Loop equations.} In Euclidean lattice gauge theory, invariance of Haar measure gives $\E[(X_\ell S)F]=\E[X_\ell F]$ for every left-invariant derivative $X_\ell$. There is no factor $i$. With $F$ a Wilson loop these are the lattice loop equations. With $F=X_\ell\widehat\Psi$ on a fibre they give the identities behind Lemma~\ref{lem:sources} and Lemma~\ref{w:lem:hesscov}.
+\end{remark}
+
+\paragraph{Alcove labels and their quantization.}\label{sec:alcove}
+Conjugacy classes of $SU(N)$ correspond to the points of the fundamental alcove, a simplex whose $N$ vertices are the central elements $z^k=e^{2\pi ik/N}\mathbf 1$. Multiplication by $z$ permutes the vertices cyclically. Put
+\[
+d_Z(U)=\min_k\|U-z^k\|_F,\qquad r_N=\min_{k\ne0}\|z^k-\mathbf 1\|_F=\sqrt N\,|1-e^{2\pi i/N}|.
+\]
+$d_Z$ is conjugation invariant, so it is a function of the alcove point, and it vanishes exactly at the vertices. On $\{d_Z(U)<r_N/2\}$ the nearest vertex $\zeta(U)\in\Z_N$ is unique and conjugation invariant. Hence the label $\zeta(U_p)$ of a plaquette does not depend on its base point.
+
+\begin{lemma}[Quantized labels form a cocycle]\label{lem:alcove}
+Let $c$ be a $3$-cube whose six faces satisfy $d_Z(U_f)\le\delta$ with $6\delta<r_N$, hence also $\delta<r_N/2$. Then $\prod_{f\subset\partial c}\zeta(U_f)^{\pm1}=1$, with the orientations induced by $\partial c$. On any region where every plaquette has $d_Z<r_N/6$, the labels form a closed $\Z_N$-valued $2$-cochain. This is a gauge-invariant lattice vortex surface, with no centre projection.
+\end{lemma}
+\begin{proof}
+Write $U_f=\zeta_fW_f$ with $\|W_f-\mathbf 1\|_F=d_Z(U_f)$. The lattice Bianchi identity says that a product of the six face holonomies, each conjugated by a path to a common base point and with the induced orientation, is $\mathbf 1$. Central factors pass through conjugations, so $\prod\zeta_f^{\pm1}=(\prod W_f')^{-1}$, with $W_f'$ conjugates of $W_f^{\pm1}$. By telescoping and unitarity, $\|\prod W_f'-\mathbf 1\|_F\le\sum\|W_f-\mathbf 1\|_F\le6\delta<r_N$, which leaves only the trivial central element.
+\end{proof}
+
+\begin{remark}[One convex function per depth, and what does not collapse]\label{rem:collapse}
+\textup{(i)} \emph{The twist hypotheses are slopes of one convex function.} For each depth $k$ let $f_k(\lambda)=\log\E[e^{-\lambda Y_k}]$. By the tower property, $f_k(1)=\log z_Q$ at every $k$ (Theorem~\ref{thm:exact}). By convexity, $f_k'(0)\le\log z_Q\le f_k'(1)$, and the tilted law at $\lambda=1$ is the twisted law. A lower bound on $z_Q$ is therefore an upper bound on a cost at $\lambda=0$, restricted to an event: $\log z_Q\ge\log\mu(A)-\E[Y_k\mid A]$. This is Hypothesis~\ref{lem:31} and \hlink{cond:M}{(M)}. An upper bound on $z_Q$, the minoration behind the area law and the tension, is a lower bound on the twisted mean of the cost. This is $\mathsf T_E$ and the first-moment reduction (Lemma~\ref{lem:GMCend}, Proposition~\ref{prop:bridge1}). Every twist hypothesis of the paper is one of these two endpoint inequalities at some depth $k$ and on some event. They differ only in $k$ and in the event.
+
+\textup{(ii)} \emph{What does not collapse into it.} The Dobrushin margin (W1), the fibre-mixing bounds (FM$_k$) and (Q$_*$), the margins of $\mathsf T_D$, the covariance decay of the sources of Lemma~\ref{lem:sources}, and the large-curvature complement of Proposition~\ref{prop:sepbox} are statements about influences, mixing and geometry. They are not bounds on $f_k$, and they remain separate inputs.
+
+\textup{(iii)} \emph{No global concavity on configurations.} The concave object is $-f_k$, a function of $\lambda$. The twist increment $\sum_p\Re\operatorname{Tr}((1-z)U_p)$ is a non-constant smooth function on a compact group, so by Lemma~\ref{w:lem:hessneg} applied to it and to its negative, it is neither convex nor concave globally. The statement before Hypothesis~\ref{lem:31} that it is ``concave globally on $SU(N)$'' is incorrect, and the convexity used there holds only near $\mathbf 1$.
+
+\textup{(iv)} \emph{The alcove distance as the coarse norm.} $d_Z$ enters three places already. It is the factor in the commutator bound of Remark~\ref{rem:secvar}\textup{(iv$'$)}. It vanishes on the plaquettes where the twist Hessian of Remark~\ref{rem:twistsecvar} has no commutator part. Through Lemma~\ref{lem:alcove}, it quantizes plaquette holonomies into $\Z_N$ vortex surfaces. Applied to coarse plaquette holonomies built from the $V_b$, it gives the coarse version: a coarse plaquette with $d_Z<r_N/6$ carries a well-defined flux label, and the labels are closed. Goodness, the vortex labels and the twist act on the same alcove at different vertices, and the twist moves between vertices by a symmetry of the alcove. That a measure concentrates near the vertices, uniformly in $a$, is not proved.
+\end{remark}
+

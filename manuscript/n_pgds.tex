@@ -1,0 +1,5 @@
+\paragraph{Non-stationary count models for the numerical diagnostics.} The quantities that the sampling tests of this section measure are counts indexed by the blocking depth $k$: numbers of bad bonds, of twisted coarse plaquettes, of disagreement sites. A Poisson--Gamma dynamical system with time-varying transitions,
+\[
+n_k\sim\mathrm{Pois}(\Phi\,\theta_k),\qquad\theta_k\sim\mathrm{Gamma}(\tau\,\Pi_k\theta_{k-1},\tau),\qquad\Pi_k(\cdot,j)\sim\mathrm{Dir}\big(\eta\,\Pi_{k-1}(\cdot,j)\big),
+\]
+with $k$ the depth in place of time, models such counts with a scale-dependent transition $\Pi_k$, which is what the crossover produces: the flow is not stationary across $a_*\le\ell_k\le a_{\mathrm{ref}}$. The posterior of $\Pi_k$ estimates the per-step contraction of the bad-set density, i.e.\ the empirical counterpart of $\theta$ in Lemma~\ref{lem:subcrit} and of the decrement in \textup{(AC1)}, with uncertainty. This is a statistical diagnostic for choosing $a_1$, $a_{\mathrm{ref}}$ and the truncation of Remark~\ref{rem:check}; it proves nothing.

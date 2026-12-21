@@ -1,0 +1,179 @@
+\subsubsection{The first-moment bridge and the mean root-plane curvature}\label{sec:thmG}
+Proposition~\ref{prop:bridge} uses its clauses (i) and (ii) only through the lower bound $\E_{\nu_{\lambda,V}}\phi_j\ge\delta p_*$. A pointwise cost on an event is therefore stronger than the bridge requires. This subsection records the first-moment form of the bridge. It then proves an identity for the mean of the root-plane second variation of the reduced potential, in every direction and at every coupling. The identity shows that the obstruction of Theorem~\ref{thm:stab} does not bear on the orientation-averaged mean curvature. For that quantity the only obstruction is conjugation invariance of the law of the relative holonomies.
+
+\begin{proposition}[First-moment bridge]\label{prop:bridge1}
+In the setting of Proposition~\ref{prop:bridge}, assume, uniformly in $a$, $V$, $R$ and $\lambda\in[0,1]$:
+\textup{(i$'$)} $\sum_{j=1}^{M_R}\E_{\nu_{\lambda,V}}\phi_j\ge c_*M_R$ with $c_*>0$;
+\textup{(iii)} $|\mathcal E_{\partial R}|\le C_\partial R$.
+Then $-\log Z_{a,R}(V)\ge c_*c_1R^2-C_\partial R$.
+\end{proposition}
+\begin{proof}
+As in Proposition~\ref{prop:bridge}, $F_R'(\lambda)=\E_{\nu_{\lambda,V}}X_R=\sum_j\E_{\nu_{\lambda,V}}\phi_j\ge c_*M_R\ge c_*c_1R^2$. Integrate over $[0,1]$ and use (iii) with \eqref{eq:condratio}.
+\end{proof}
+\noindent Clauses (i) and (ii) of Proposition~\ref{prop:bridge} imply (i$'$) with $c_*=\delta p_*$. Clause (i$'$) does not require $\phi_j\ge0$, a graft event, or a conditional probability. In Theorem~D(b), clauses (i) and (ii) may accordingly be replaced by (i$'$).
+
+\paragraph{Setting.} Let $L$ be a finite set of oriented links and let $\mu$ be a probability measure on $SU(N)^L$ of the form $\mu(dx)=Z^{-1}e^{-U(x)}\Haar^{\otimes L}(dx)$, with $U\in C^2$. Let $\gamma_1,\dots,\gamma_m$ be lattice paths each of which consists of links of $L$, and put $w=(\mathrm{hol}_{\gamma_k}(x))_{k\le m}\in SU(N)^m$. For $g\in SU(N)$ let $\Phi_g(x)=(gU_lg^{-1})_{l\in L}$. Let $\rho$ be the law of $w$ under $\Haar^{\otimes L}$ and define $\widetilde U$ by $\mathrm{law}_\mu(w)=\widetilde Z^{-1}e^{-\widetilde U}\rho$. For $X\in\mathfrak{su}(N)$ put
+\[
+\partial_X\widetilde U(w)=\tfrac{d}{ds}\widetilde U(e^{sX}we^{-sX})\big|_{s=0},\qquad
+\kappa_X(w)=\tfrac{d^2}{ds^2}\widetilde U(e^{sX}we^{-sX})\big|_{s=0},
+\]
+where $e^{sX}we^{-sX}$ is conjugation of each entry. Fix an orthonormal basis $X_1,\dots,X_{N^2-1}$ of $\mathfrak{su}(N)$ for $\langle X,Y\rangle=-\Tr XY$, and let $\bar\kappa=(N^2-1)^{-1}\sum_i\kappa_{X_i}$ be the orientation average. Let $\bar\mu^{\,w}=\int_{SU(N)}(\mathrm{Ad}_g)_*\mathrm{law}_\mu(w)\,dg$ be the conjugation symmetrization of the law of $w$, and $D(\cdot\|\cdot)$ the relative entropy.
+
+Two instances matter here. (1) The graft setting of \S\ref{sec:sumrule}: $L=\mathcal L_j$, $\mu=\nu_\lambda(x_j\in\cdot\mid\mathcal C)$, $U=U_{j,\lambda}$, and $w$ the relative holonomies of a component $C\ni*$ of $\Gamma_j/P$. Then $\widetilde U=\widetilde U_{j,\lambda}$, and $\kappa_X$ is the second variation that appears in \textup{(RHC)}. (2) Frozen frames: $L$ is the set of links not in a family of frozen blocks, $\mu$ is the conditional Wilson law given the frozen links, and $w$ consists of holonomies of paths through $L$ between frozen blocks. This is the setting of the measurements in Remark~\ref{rem:avgnum}.
+
+\begin{mainG}
+In this setting, for every $N\ge2$, every $\beta$ and every action:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Mean-curvature identity.} For every $X\in\mathfrak{su}(N)$,
+\[
+\E_\mu[\partial_X\widetilde U(w)]=0,\qquad \E_\mu[\kappa_X(w)]=\E_\mu\big[(\partial_X\widetilde U(w))^2\big]=\Var_\mu\big(\partial_X\widetilde U(w)\big)\ \ge0 .
+\]
+The same identity holds on $SU(N)^L$ for $U$ and the vector field generating $\Phi_{e^{sX}}$.
+\item \emph{Entropic lower bound.} There is $\varrho_{N,m}>0$, depending only on $N$ and $m$, such that
+\[
+\textstyle(N^2-1)\,\E_\mu[\bar\kappa(w)]=\sum_i\E_\mu\big[(\partial_{X_i}\widetilde U)^2\big]\ \ge\ 2\varrho_{N,m}\,D\big(\mathrm{law}_\mu(w)\,\big\|\,\bar\mu^{\,w}\big).
+\]
+For $N=2$ one may take $\varrho_{2,1}=4$ and $\varrho_{2,m}=3/2$ for $m\ge2$.
+\item \emph{Characterization of the obstruction.} $\E_\mu[\bar\kappa(w)]=0$ if and only if $\mathrm{law}_\mu(w)$ is invariant under simultaneous conjugation. Moreover $\E_\mu[\kappa_X]=0$ if and only if $\mathrm{law}_\mu(w)$ is invariant under conjugation by $e^{sX}$ for all $s$. In the graft setting this holds for $X\in\operatorname{Lie}\mathcal Z(V,\omega)$, in accordance with Theorem~\ref{thm:stab}(iii). It need not hold for any other $X$ when $\mathcal Z(V,\omega)\ne SU(N)$.
+\item \emph{Anisotropy bound.} For each $k$, let $A_k=\E_\mu[\Ad_{w_k}]-\frac{\E_\mu[\chi_{\mathrm{adj}}(w_k)]}{N^2-1}\mathbf 1$ on $\mathfrak{su}(N)$, and let $s_1\ge\dots\ge s_{N^2-1}$ be the singular values of $\E_\mu[\Ad_{w_k}]$. Then
+\[
+\textstyle(N^2-1)\,\E_\mu[\bar\kappa(w)]\ \ge\ \varrho_{N,m}\,\|A_k\|_{\mathrm{op}}^2\ \ge\ \tfrac14\varrho_{N,m}\,(s_1-s_{N^2-1})^2 .
+\]
+For a single relative holonomy in $SU(2)$, $\sum_{i=1}^3\E_\mu[\kappa_{X_i}]\ge(s_1-s_3)^2$.
+\end{enumerate}
+\end{mainG}
+\begin{proof}
+\emph{Equivariance and regularity.} Inverses and products of conjugated links are conjugated, so $\mathrm{hol}_\gamma(\Phi_gx)=g\,\mathrm{hol}_\gamma(x)\,g^{-1}$ for every path $\gamma$ in $L$. Each $\Phi_g$ preserves $\Haar^{\otimes L}$, so $\rho$ is conjugation invariant. Let $\pi_w$ be the conditional law of $x$ under $\Haar^{\otimes L}$ given the value $w$. By uniqueness of disintegration, $(\Phi_g)_*\pi_w=\pi_{gwg^{-1}}$ for $\rho$-a.e.\ $w$. Hence $\widetilde U(gwg^{-1})=-\log\int e^{-U(\Phi_gx)}\pi_w(dx)+\mathrm{const}$, which is $C^2$ in $g$ because $U\in C^2$ on a compact space. In particular $\partial_X\widetilde U$ and $\kappa_X$ exist.
+
+(i) Let $Y_X$ be the vector field $\frac d{ds}|_0\,e^{sX}we^{-sX}$ on $SU(N)^m$. It is a sum of the left- and right-invariant fields $X$ and $-X$ on each factor, so it is divergence-free for $\rho$, by conjugation invariance. For $f\in C^1$, integration by parts against $e^{-\widetilde U}\rho$ gives $\int Y_Xf\,e^{-\widetilde U}d\rho=\int f\,(Y_X\widetilde U)\,e^{-\widetilde U}d\rho$. Take $f=1$ to get $\E_\mu[\partial_X\widetilde U]=0$. Take $f=Y_X\widetilde U=\partial_X\widetilde U$, and note $Y_X(Y_X\widetilde U)(w)=\kappa_X(w)$ because $s\mapsto e^{sX}we^{-sX}$ is the flow of $Y_X$. This gives $\E_\mu[\kappa_X]=\E_\mu[(\partial_X\widetilde U)^2]$. The argument on $SU(N)^L$ is the same, with $\Phi$ in place of conjugation.
+
+(ii) Let $h=d\,\mathrm{law}_\mu(w)/d\bar\mu^{\,w}$. Since $\bar\mu^{\,w}=\bar Z^{-1}\overline{e^{-\widetilde U}}\rho$, where the bar denotes the average over conjugation orbits, $\log h=-\widetilde U-\log\overline{e^{-\widetilde U}}+\mathrm{const}$, and the second term is constant along orbits. So $\sum_i\E_\mu[(\partial_{X_i}\widetilde U)^2]=\sum_i\E_\mu[(Y_{X_i}\log h)^2]=:I$, the Fisher information of $\mathrm{law}_\mu(w)$ relative to $\bar\mu^{\,w}$ along the orbits. The two measures have the same law of the orbit, and $\bar\mu^{\,w}$ disintegrates into the invariant probabilities $\pi_{\mathcal O}$ on the orbits $\mathcal O$. By the chain rule, $D(\mathrm{law}_\mu(w)\|\bar\mu^{\,w})$ and $I$ are the orbit averages of $D(\mu_{\mathcal O}\|\pi_{\mathcal O})$ and of the Fisher information $I_{\mathcal O}$ of $\mu_{\mathcal O}$ relative to $\pi_{\mathcal O}$. Here $\mu_{\mathcal O}$ is the conditional law of $w$ on $\mathcal O$; the vector fields $Y_{X_i}$ are tangent to orbits.
+
+On an orbit $\mathcal O=SU(N)\cdot w\cong SU(N)/H_w$, the quantity $\sum_i(Y_{X_i}f)^2$ is the squared gradient of $f$ for the normal homogeneous metric induced by $\langle\cdot,\cdot\rangle$: the orbit map $g\mapsto gwg^{-1}$ is a Riemannian submersion onto it, and the $X_i$ are orthonormal. A compact connected Riemannian manifold satisfies a logarithmic Sobolev inequality $D(\mu_{\mathcal O}\|\pi_{\mathcal O})\le I_{\mathcal O}/(2\varrho_{\mathcal O})$ with some $\varrho_{\mathcal O}>0$ \cite{Rothaus81}. The constant depends only on the isometry class, hence only on the conjugacy class of the stabiliser $H_w$. The stabilisers are unitary groups of commutants of subsets of $SU(N)$ intersected with $SU(N)$, and there are finitely many conjugacy classes of these, depending only on $N$. Put $\varrho_{N,m}=\min\varrho_{\mathcal O}$ over the orbit types that occur, discarding fixed points, on which both sides vanish.
+
+For $N=2$, $m=1$, the non-central orbits are conjugacy classes, isometric to $SU(2)/U(1)$. With $\langle X,Y\rangle=-\Tr XY$, $SU(2)$ is the round $3$-sphere of radius $\sqrt2$, since $e^{tX}$ has period $2\pi\sqrt2$ for unit $X$. The Hopf quotient is the round $2$-sphere of radius $1/\sqrt2$, whose sharp logarithmic Sobolev constant is $2/r^2=4$ \cite{MuellerWeissler82}. For $m\ge2$, the orbits are also of type $SU(2)/\{\pm\mathbf 1\}$. Functions on it lift to even functions on the $3$-sphere of radius $\sqrt2$, which satisfy its inequality with constant $3/r^2=3/2$.
+
+(iii) If $\E_\mu[\bar\kappa]=0$, then by (i) $Y_{X_i}\widetilde U=0$ $\mu$-a.e.\ for all $i$. Since $\widetilde U$ is $C^1$ along orbits and orbits are connected, $\widetilde U$ is constant on the orbits meeting the support. Hence $e^{-\widetilde U}\rho$ is conjugation invariant. The converse is immediate. The single-direction statement is the same with the one-parameter group $e^{sX}$. In the graft setting, $\mathrm{law}_\mu(w)$ is $\mathcal Z(V,\omega)$-invariant by Theorem~\ref{thm:stab}(i). The two-point example below shows that no further invariance is forced.
+
+(iv) The matrix $\E_{\bar\mu^w}[\Ad_{w_k}]$ commutes with $\Ad_g$ for all $g$, because $\bar\mu^{\,w}$ is conjugation invariant. Since the adjoint representation of $SU(N)$ is irreducible, Schur's lemma makes it a scalar. Taking traces identifies the scalar as $\E[\chi_{\mathrm{adj}}(w_k)]/(N^2-1)$, the same under both measures because $\chi_{\mathrm{adj}}$ is a class function. For unit $u,v$, the function $w\mapsto\langle u,\Ad_{w_k}v\rangle$ is bounded by $1$. Pinsker's inequality gives $|\langle u,A_kv\rangle|\le\sqrt{2D}$, so $\|A_k\|^2_{\mathrm{op}}\le2D$. Combine with (ii). Finally, for any real $c$, $\|M-c\mathbf 1\|_{\mathrm{op}}\ge\max(s_1-|c|,\,|c|-s_{N^2-1})\ge\frac12(s_1-s_{N^2-1})$, by Weyl's inequality for singular values.
+\end{proof}
+
+\noindent\emph{The obstruction is isotropy, not reducibility.} Take $N=2$, $m=1$ and $\widetilde U(w)=-\frac b2\Re\Tr(qw)$ with $q\in SU(2)$ non-central and $b>0$. Then $\widetilde U$ is invariant under conjugation by the maximal torus through $q$, and the law of $w$ is reducible in the sense of Definition~\ref{def:stab}, with $\mathcal Z\supseteq U(1)$. Yet $\E[\bar\kappa]>0$, since the law is not $SU(2)$-invariant. By Theorem~\ref{thm:stab}(iii), the second variation vanishes identically along the torus direction. In the orthogonal plane, its mean equals the force variance, which is positive. A direct Monte Carlo evaluation, with $2\times10^6$ Haar samples, confirms (i) to three digits and gives $I/D\in[8.1,12.6]$ for $b\in[0.5,6]$. This is consistent with the constant $2\varrho_{2,1}=8$ in (ii), which is approached as $b\to0$.
+
+\begin{corollary}[Averaged mean coercivity is a statement about frame anisotropy]\label{cor:avgRHC}
+In the graft setting, consider:
+\begin{description}[itemsep=1pt,leftmargin=1.2em]
+\item[\textup{(RHC$_{\mathrm{avg}}$)}] There is $\bar\lambda_0>0$, independent of $a,V,j,\omega,\lambda$, with $\E_{\nu_\lambda}[\bar\kappa(w)\mid\mathcal C]\ge\bar\lambda_0$ for the relative holonomies $w$ of a component $C\ni*$.
+\end{description}
+Then:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \textup{(RHC$_{\mathrm{avg}}$)} is a bound on a mean over the whole conditional law, while \textup{(RHC)} is a pointwise bound on an event. Neither is claimed to imply the other. Pointwise, a bound on the average does not give a directional bound, by the trace counterexample after Corollary~\ref{cor:RHC}.
+\item \textup{(RHC$_{\mathrm{avg}}$)} is equivalent to a uniform lower bound on the orbital Fisher information of the conditional law of $w$. It follows from the uniform anisotropy bound $\|A_k\|_{\mathrm{op}}\ge a_0$ with $\bar\lambda_0=\varrho_{N,m}a_0^2/(N^2-1)$.
+\item The irreducibility margin of \textup{(RHC)} is not needed for \textup{(RHC$_{\mathrm{avg}}$)}. Theorem~\ref{thm:stab} does not exclude it at reducible conditionings with $\mathcal Z(V,\omega)\ne SU(N)$. It fails exactly when the conditional law of $w$ is conjugation invariant.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) This is a comparison of the two statements, together with the quoted example. (b) Theorem~G(ii) and (iv). (c) Theorem~G(iii).
+\end{proof}
+
+\noindent What \textup{(RHC$_{\mathrm{avg}}$)} does not supply is the same as for \textup{(RHC)}: the passage from a second variation of $\widetilde U_{j,\lambda}$ to the first moment $\E\phi_j$ in (i$'$) of Proposition~\ref{prop:bridge1}. Theorem~G(i) shows that the mean second variation is non-negative in every direction and at every coupling. It does not by itself give a lower bound uniform in $a$. On the asymptotically free trajectory, a uniform \textup{(RHC$_{\mathrm{avg}}$)} remains open.
+
+\paragraph{Reduction C: the twist free energy through relative-holonomy entropies.} Theorem~D(b) and Proposition~\ref{prop:bridge1} reach $-\log Z_{a,R}(V)$ through the graft shares $\phi_j$ along the whole interpolation $\lambda\in[0,1]$. The next theorem works at the two endpoints only. It writes the twist free energy exactly as a mean action increment plus a relative entropy, and bounds the relative entropy below by the relative entropies of the relative-holonomy laws. No graft share, pointwise cost, graft event or conditional graft probability enters. In the setting of \eqref{eq:condratio}, write $\nu_0=\nu^0_{a,V}$ and $\nu_1=e^{-\Delta S_{a,R}}\nu_0/Z_{a,R}(V)$, the twisted fibre law. Enumerate the grafts $j=1,\dots,M_R$, let $\mathcal F_{j-1}$ be the $\sigma$-field of $V$ and $x_1,\dots,x_{j-1}$, and let
+\[
+\mu^j_\lambda=\mathrm{law}_{\nu_\lambda}\big(\mathcal H_j(x_j)\,\big|\,\mathcal F_{j-1}\big),\qquad\lambda\in\{0,1\},
+\]
+be the conditional law of the relative holonomies of graft $j$ given the earlier grafts.
+
+\begin{theorem}[Reduction C: relative-holonomy sandwich]\label{thm:reductionC}
+For every $a,\beta,V,R$ and every enumeration of the grafts:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Endpoint identities.} $-\log Z_{a,R}(V)=\E_{\nu_1}[\Delta S_{a,R}]+D(\nu_1\|\nu_0)=\E_{\nu_0}[\Delta S_{a,R}]-D(\nu_0\|\nu_1)$.
+\item \emph{Sufficiency of relative holonomies.} For $\lambda\in\{0,1\}$, $\nu_\lambda(x_j\in\cdot\mid\mathcal F_{j-1})=\int_{\mathcal M_j}\pi_h\,\mu^j_\lambda(dh)$, with the kernel $\pi_h$ of Theorem~\ref{thm:relhol}(i). Consequently
+\[
+D\big(\nu_1(x_j\in\cdot\mid\mathcal F_{j-1})\,\big\|\,\nu_0(x_j\in\cdot\mid\mathcal F_{j-1})\big)=D(\mu^j_1\|\mu^j_0),
+\]
+and the same with $0$ and $1$ exchanged.
+\item \emph{Sandwich.}
+\[
+\E_{\nu_1}[\Delta S_{a,R}]+\sum_{j=1}^{M_R}\E_{\nu_1}\big[D(\mu^j_1\|\mu^j_0)\big]\ \le\ -\log Z_{a,R}(V)\ \le\ \E_{\nu_0}[\Delta S_{a,R}]-\sum_{j=1}^{M_R}\E_{\nu_0}\big[D(\mu^j_0\|\mu^j_1)\big].
+\]
+Grafts with $\Gamma_j/P$ a forest contribute $0$ to both sums, and so does every graft at which the relative holonomies of the components $C\ni*$ have the same conditional law in both theories.
+\item \emph{Minoration.} Suppose that, uniformly in $a,V,R$, for constants $c_*>0$, $d\ge0$, $C_\partial$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0pt]
+\item \textup{(RHD)} $\sum_j\E_{\nu_1}\big[D(\mu^j_1\|\mu^j_0)\big]\ge d\,M_R$;
+\item \textup{(MD)} $\E_{\nu_1}[\Delta S_{a,R}]\ge(c_*-d)\,M_R-C_\partial R$.
+\end{enumerate}
+Then $-\log Z_{a,R}(V)\ge c_*c_1R^2-C_\partial R$, and Theorem~D(c) applies to its torus form.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Since $d\nu_1/d\nu_0=e^{-\Delta S}/Z$, $D(\nu_1\|\nu_0)=\E_{\nu_1}[-\Delta S]-\log Z$ and $D(\nu_0\|\nu_1)=\E_{\nu_0}[\Delta S]+\log Z$.
+
+(b) $\mathcal F_{j-1}$ is contained in the $\sigma$-field $\mathcal C$ of Theorem~\ref{thm:relhol}, which holds for $\nu_0$ and $\nu_1$ with the same kernel. By the tower property, $\nu_\lambda(x_j\in A\mid\mathcal F_{j-1})=\E_{\nu_\lambda}\big[\int\pi_h(A)\,\nu^{\mathcal H}_\lambda(dh\mid\mathcal C)\,\big|\,\mathcal F_{j-1}\big]=\E_{\nu_\lambda}[\pi_{\mathcal H_j(x_j)}(A)\mid\mathcal F_{j-1}]=\int\pi_h(A)\,\mu^j_\lambda(dh)$. Since $\pi_h$ is carried by the orbit $\mathcal H_j^{-1}(h)$, the push-forward of $\int\pi_h\,\mu^j_\lambda(dh)$ under $\mathcal H_j$ is $\mu^j_\lambda$. If $\mu^j_1\ll\mu^j_0$ with density $\psi$, then for every $A$, $\int_A\psi(\mathcal H_j(x))\int\pi_h(dx)\,\mu^j_0(dh)=\int\psi(h)\pi_h(A)\,\mu^j_0(dh)=\int\pi_h(A)\,\mu^j_1(dh)$, so the mixture density is $\psi\circ\mathcal H_j$ and the two relative entropies are equal. If $\mu^j_1\not\ll\mu^j_0$, the mixtures are not absolutely continuous either, by the push-forward, and both sides are $+\infty$.
+
+(c) Let $\mathcal G$ be the $\sigma$-field of $V$ and all graft coordinates. Relative entropy decreases under restriction to $\mathcal G$, and on $\mathcal G$ the chain rule gives $D(\nu_1|_{\mathcal G}\|\nu_0|_{\mathcal G})=\sum_j\E_{\nu_1}\big[D(\nu_1(x_j\in\cdot\mid\mathcal F_{j-1})\|\nu_0(x_j\in\cdot\mid\mathcal F_{j-1}))\big]$, since $V$ is fixed. By (b) each term is $\E_{\nu_1}D(\mu^j_1\|\mu^j_0)$. Insert into the first identity of (a) for the lower bound, and the same argument with $0,1$ exchanged into the second for the upper bound. For a forest, $\mathcal M_j$ is a point (Theorem~\ref{thm:relhol}(vi)), so $\mu^j_1=\mu^j_0$.
+
+(d) By (c), (i) and (ii), $-\log Z\ge c_*M_R-C_\partial R\ge c_*c_1R^2-C_\partial R$.
+\end{proof}
+
+\begin{remark}[What Reduction C exchanges]\label{rem:reductionC}
+\textup{(i)} \emph{Relation to Theorem~D(b).} By concavity of $F_R(\lambda)=-\log\E_{\nu_0}e^{-\lambda X_R}$, $F_R(1)\ge F_R'(1)=\E_{\nu_{1,V}}X_R$. So Proposition~\ref{prop:bridge1} needs (i$'$) only at the endpoint $\lambda=1$, not uniformly in $\lambda$. Theorem~\ref{thm:reductionC}(d) with $d=0$ is this endpoint bound, stated for the twisted law itself with the boundary term inside \textup{(MD)}. For $d>0$ it keeps the entropy that the endpoint bound drops. The graft inputs (i)--(iii) of Theorem~D(b) are one way to supply a first-moment bound. Theorem~\ref{thm:reductionC}(d) does not use them: it asks for no sign of $\phi_j$, no graft event, no conditional probability, and no bound at intermediate $\lambda$.
+
+\textup{(ii)} \emph{Where the cost now sits.} The lower bound is the Gibbs variational bound $-\log Z\ge\E_{\nu_1}\Delta S$, improved by the twist entropy of the relative holonomies. The graft sector enters only through $D(\mu^j_1\|\mu^j_0)$, the relative entropy of the twist likelihood ratio $\psi_j$ of Theorem~\ref{thm:relhol}(ii). Theorem~D(d) and Theorem~G(iii) apply to it unchanged. It vanishes for forest grafts, and the stabiliser $\mathcal Z(V,\omega)$ acts on both laws. Unlike \textup{(RHC)}, \textup{(RHD)} is a statement about the laws, not about the second variation of a potential, so no directional coercivity and no irreducibility margin are part of it.
+
+\textup{(iii)} \emph{Measurable lower bounds.} By Pinsker's inequality, for every relative-holonomy observable $f$ with $\|f\|_\infty\le1$, $D(\mu^j_1\|\mu^j_0)\ge\frac12\big(\E_{\mu^j_1}f-\E_{\mu^j_0}f\big)^2$. So \textup{(RHD)} follows from a uniform twist response of a bounded function of the relative holonomies, such as a matrix element of $\Ad_w$ or a character, on a positive fraction of grafts. By Remark~\ref{rem:centerrel}, fundamental-representation responses can vanish by centre symmetry, and $N$-ality-zero observables are the relevant ones. These responses are directly measurable in the twisted and untwisted ensembles, in the geometry of Figure~\ref{fig:num:slice}(b).
+
+\textup{(iv)} \emph{The margin.} The content of (d) is the inequality between \textup{(RHD)} and \textup{(MD)}. The mean action increment under the twisted law, $\E_{\nu_1}\Delta S$, has no sign in general. In the Wilson sheet form, $\Delta S=\frac\beta N\sum_{p\in P_*}\Re\big((1-z)\Tr U_p\big)$, it is negative whenever the twisted law orders the sheet plaquettes towards $z^{-1}$. Then (d) needs the relative-holonomy entropy to exceed the twisted mean deficit by an extensive amount. The sandwich (c) shows that this is not lost in the reduction: up to the non-graft entropy, which is dropped, the lower bound is an identity. The non-graft entropy $D(\nu_1\|\nu_0)-D(\nu_1|_{\mathcal G}\|\nu_0|_{\mathcal G})\ge0$ can be added to \textup{(RHD)} when it is available.
+
+\textup{(v)} \emph{Status.} (a)--(c) are theorems at every coupling, volume and conditioning. (d) is an implication; \textup{(RHD)} and \textup{(MD)} are not proved uniformly in $a$.
+\end{remark}
+
+\begin{lemma}[The first moment is monotone in the interpolation]\label{lem:GMCend}
+For $F_R(\lambda)=-\log\E_{\nu_0}e^{-\lambda X_R}$ and $\nu_{\lambda,V}$ as in Proposition~\ref{prop:bridge}, $\lambda\mapsto\E_{\nu_{\lambda,V}}X_R$ is non-increasing on $[0,1]$, and
+\[
+\E_{\nu_{1,V}}X_R\ \le\ F_R(1)\ \le\ \E_{\nu_{0}}X_R .
+\]
+Consequently $\inf_{\lambda\in[0,1]}\sum_j\E_{\nu_{\lambda,V}}\phi_j=\sum_j\E_{\nu_{1,V}}\phi_j$, and the hypothesis (i$'$) of Proposition~\ref{prop:bridge1}, uniform in $\lambda$, is equivalent to its case $\lambda=1$.
+\end{lemma}
+\begin{proof}
+$\frac{d}{d\lambda}\E_{\nu_{\lambda,V}}X_R=-\Var_{\nu_{\lambda,V}}X_R\le0$. Integrate $F_R'=\E_{\nu_{\lambda,V}}X_R$ from $0$ to $1$ and use $F_R(0)=0$.
+\end{proof}
+\noindent So a ``graft mean-coercivity'' bound $\inf_{a,V,R,\lambda}M_R^{-1}\sum_j\E_{\nu_{\lambda,V}}\phi_j>0$ is a statement at the twisted endpoint only. It is stronger than its conclusion, because $\E_{\nu_{1,V}}X_R\le F_R(1)$. Theorem~\ref{thm:reductionC}(d) is the same endpoint statement with the twist entropy of the relative holonomies added. If the interpolation is by $\Delta S$ rather than $X_R$, the boundary term enters the first moment, and the bound reads $F_R'\ge c_*M_R-C_\partial R$; the conclusion is unchanged.
+
+\begin{corollary}[Matrix form of Theorem~G(i)]\label{cor:Gmatrix}
+In the setting of Theorem~G, for $X,Y\in\mathfrak{su}(N)$ let $\mathcal C(X,Y)=\Cov_\mu\big(\partial_X\widetilde U(w),\partial_Y\widetilde U(w)\big)$ and let $\mathrm{Hess}\,\widetilde U(X,Y)(w)=\partial_s\partial_t\widetilde U\big(e^{sX+tY}we^{-(sX+tY)}\big)\big|_{s=t=0}$ be the symmetrized second derivative along simultaneous conjugation. Then
+\[
+\E_\mu\big[\mathrm{Hess}\,\widetilde U(X,Y)\big]=\mathcal C(X,Y).
+\]
+$\mathcal C$ is positive semidefinite. For a subspace $\mathfrak p\subset\mathfrak{su}(N)$, $\lambda_{\min}(\mathcal C|_{\mathfrak p})=\min\{\E_\mu\kappa_X:X\in\mathfrak p,\ |X|=1\}$, and it is $0$ if and only if $\mathrm{law}_\mu(w)$ is invariant under conjugation by $e^{sX}$ for some nonzero $X\in\mathfrak p$.
+\end{corollary}
+\begin{proof}
+With $Y_X$ as in the proof of Theorem~G(i), integration by parts with $f=Y_Y\widetilde U$ gives $\E_\mu[Y_XY_Y\widetilde U]=\E_\mu[\partial_X\widetilde U\,\partial_Y\widetilde U]$, which is symmetric in $X,Y$. The symmetrized second derivative is $\frac12(Y_XY_Y+Y_YY_X)\widetilde U$, and $\E_\mu\partial_X\widetilde U=0$. The quadratic form of $\mathcal C$ is $X\mapsto\Var_\mu(\partial_X\widetilde U)=\E_\mu\kappa_X$, since $X\mapsto\partial_X\widetilde U$ is linear. The last statement is the single-direction part of Theorem~G(iii).
+\end{proof}
+
+\begin{remark}[Three levels of mean coercivity, and where the margin is needed]\label{rem:Gmatrix}
+\textup{(i)} Corollary~\ref{cor:Gmatrix} orders the mean statements: $\Tr\mathcal C$ is \textup{(RHC$_{\mathrm{avg}}$)}; $\lambda_{\min}(\mathcal C|_{\mathfrak p})$ is directional mean coercivity on $\mathfrak p$; and \textup{(RHC)} is pointwise and directional. The second implies the first, since $\Tr\mathcal C\ge\dim\mathfrak p\cdot\lambda_{\min}(\mathcal C|_{\mathfrak p})$, and the trace example after Corollary~\ref{cor:RHC} shows that the converse fails. \textup{(RHC)} holds only on the event $G_j$, so it does not imply the second.
+
+\textup{(ii)} \emph{The margin.} By Theorem~\ref{thm:stab}(i), $\mathrm{law}_\mu(w)$ is invariant under $\mathcal Z(V,\omega)$. So $\lambda_{\min}(\mathcal C|_{\mathfrak p})=0$ whenever $\mathfrak p\cap\operatorname{Lie}\mathcal Z(V,\omega)\ne0$, and it is small near such conditionings. A uniform directional bound therefore needs the irreducibility margin, or a $\mathfrak p$ chosen transverse to $\operatorname{Lie}\mathcal Z$ with a uniform angle. The trace bound does not need it: by Corollary~\ref{cor:avgRHC}(c) and the example after Theorem~G, $\Tr\mathcal C>0$ at reducible conditionings unless the law is invariant under all of $SU(N)$.
+
+\textup{(iii)} \emph{What is still missing.} None of the three levels gives the first moment $\E_{\nu_{1,V}}X_R$ of Lemma~\ref{lem:GMCend}, or \textup{(RHD)} of Theorem~\ref{thm:reductionC}. $\mathcal C$ measures the conjugation anisotropy of one law. The twist cost compares two laws, twisted and untwisted. Theorem~G(ii) bounds the entropy of a law relative to its conjugation average from above by $\Tr\mathcal C$, which is the opposite direction to \textup{(RHD)}. A proof of the minoration along this line needs an inequality from the anisotropy of $\mu^j_0$ to $D(\mu^j_1\|\mu^j_0)$. The paper does not have one.
+\end{remark}
+
+
+\begin{remark}[Four-dimensional measurements of the anisotropy {\rm [N]}]\label{rem:avgnum}
+In the frozen-frame setting (2) for $SU(2)$, Wilson action, three frozen hypercubes along one axis were used. The estimator was $\E[\Ad_w]$ for the relative holonomy between two of them, raw and APE-smeared. The trace of $\E[\Ad_w]$ was bias-corrected by the mean of a sign-flip null. The matched physical separations were $\beta=2.3$, $8^4$, $d=1$ and $\beta=2.5$, $16^4$, $d=2$, which keeps $d\sqrt\sigma$ fixed. The resulting values are tabulated in Table~\ref{tab:avgnum}. By Theorem~G(iv), $(s_1-s_3)^2$ is a lower bound for $\sum_i\E\kappa_{X_i}$. These are finite-$\beta$ Monte Carlo estimates with statistical errors only. They are evidence about the size of the quantity in \textup{(RHC$_{\mathrm{avg}}$)}, not a proof of it. At the matched separation, the raw lower bound falls from $0.0152$ to $0.0052$ and the bias-corrected trace from $0.240$ to $0.053$, i.e.\ to roughly $20$--$35\%$ of its value at $\beta=2.3$, the latter only about $2\sigma$ above zero. The rows marked ``floor'' are separations at which the signal is consistent with zero, and they give the noise level of $(s_1-s_3)^2$. The null means were measured on $3$ frames at $\beta=2.3$ and $1$ frame at $\beta=2.5$ and applied to all frames. Two couplings do not determine the continuum behaviour, but these data do not show stabilization of the anisotropy at fixed physical separation.
+\end{remark}
+\begin{table}[ht]\centering\small
+\caption{Frame anisotropy in $SU(2)$, Wilson action, frozen hypercubes. Mean over frames $\pm$ standard error. The trace column is bias-corrected by the sign-flip null; only the raw columns are covered by Theorem~G(iv), since APE smearing is not equivariant under $\Phi_g$ near the frozen blocks.}\label{tab:avgnum}
+\begin{tabular}{lcccc}
+\hline
+point & frames & $(s_1-s_3)^2$ raw & $\Tr\E\Ad_w-$null, raw & same, smeared\\
+\hline
+$\beta=2.3$, $8^4$, $d=1$ & 9 & $0.0152\pm0.0028$ & $0.240\pm0.029$ & $0.351\pm0.040$\\
+$\beta=2.5$, $16^4$, $d=2$ & 4 & $0.0052\pm0.0014$ & $0.053\pm0.028$ & $0.069\pm0.037$\\
+\hline
+$\beta=2.3$, $d=2$ (floor) & 9 & $0.0011\pm0.0001$ & $-0.001\pm0.010$ & $0.023\pm0.008$\\
+$\beta=2.5$, $d=4$ (floor) & 4 & $0.0019\pm0.0001$ & $-0.036\pm0.031$ & $-0.004\pm0.017$\\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,49 @@
+\subsection{Notation and index of hypotheses}\label{w:sec:index}
+The subsections numbered from \S\ref{w:sec:setting} onward use the following conventions, and the pillars, bridges and status tags of every named condition are listed in \S\ref{sec:map}; all statements are proved in this paper unless marked as a hypothesis.
+\begin{center}\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.63\textwidth}@{}}\toprule
+symbol & meaning\\\midrule
+$\beta=2N/g_0^2$ & bare coupling, with $S=\beta\sum_p\sigma(U_p)$ and $\sigma=1-N^{-1}\Re\Tr$; equivalently $S=\beta_{\mathrm W}\sum_p(N-\Re\Tr U_p)$ with $\beta_{\mathrm W}=\beta/N=2/g_0^2$. This is the only convention used\\
+$L$ (in \S\S\ref{w:sec:stencil}--\ref{w:sec:frustum}) & blocking factor, written $b$ in \S\S1--14; $L_\mu$ with an index is a torus side\\
+$\alpha_m(\Phi)$ & weighted Dobrushin seminorm $\sup_b\frac12\sum_{X\ni b}(|X|-1)\osc(\Phi_X)e^{m\operatorname{diam}X}$; not the LSI constant $\alpha$\\
+$\kappa_{\mathrm{geom}}$, $\kappa_G$ & variance constant of \S6.2, fibre value $N$ (Theorem~\ref{thm:lsi}); group curvature $\frac{h^\vee}{2I_\rho}-\frac{8(d-1)\beta}n$. Other $\kappa$'s carry subscripts ($\kappa_*$, $\kappa_{\mathrm f}$, $\kappa_{\mathrm q}$, $\kappa_s$) and are decay rates or spectral densities\\
+$c_{\mathrm{adj}}=\frac{8\pi^2}{N+1}$ & $26.32$, $19.74$, $15.79$ for $N=2,3,4$; the Schur average of Lemma~\ref{lem:schur}\\
+$s_N$ & $\osc_{SU(N)}\sigma$; $s_N=2$ for even $N$, $s_3=\frac32$\\
+$c_0$, $c_*$; $c_0^{\mathrm S}$, $c_*^{\mathrm S}$; $c_\sharp$; $q_*$; $\bar c$ & $c_{\Haar}e^{-2C}$, $c_0e^{-C_0}$ (Prop.~\ref{prop:CA}); $c_{\Haar}e^{-C-C'}$, $c^{\mathrm S}_0e^{-C_0}$ (\S\ref{sec:closures}); margin $2C_DC_JC_P^2\ell^2/c_{\mathrm{adj}}$ (Def.~\ref{def:standing}); twist probability $\frac{(N-1)c_*}{1+(N-1)c_*}$; $\bar c=q_*(1-\varepsilon)$, $\rho_{\min}=\bar c/\ell^2$ (Thm.~\ref{thm:dilute})\\
+H1, H2, H3; \textup{(H$_q$)}, \textup{(U)} & pillars of \S\ref{sec:map}; H2 is Hypothesis H $=$ Lemma~\ref{lem:31}$(*)$, \textup{(H$_q$)} its quantitative form; \textup{(U)} items 1--3 of \S\ref{sec:uniformity}\\
+$\ell$, $\ell_k=b^ka$, $k_*$, $k_c$ & physical block side; scale at depth $k$; first step with $g_k\ge g_*$; depth with $\ell_{k_c}=\ell$\\
+$a_*$, $a_\diamond=L^{K_0}a_*$, $a_{\mathrm{ref}}$ & crossover scale; top face of the frustum; reference scale of Hypothesis~\textup{(R)}\\
+$m_{\mathrm{SM}}$ & mixing rate at the top face, Theorem~\ref{w:thm:hybrid}\\
+$P$, $\mathcal K$, $\Gamma_j/P$, $\mathcal H_j$, $\mathcal M_j$, $\psi_j$ & pinned sites, residual gauge group, graft graph with pinned sites identified, holonomy map, relative-holonomy space, twist likelihood ratio (Definition~\ref{def:pinned}, Theorem~\ref{thm:relhol})\\
+$n_2(\Phi)$, \hlink{def:C2norm}{(Flat$^{(2)}_\diamond$)} & $C^2$-weighted interaction norm and $C^2$ flatness at the crossover (Definition~\ref{def:C2norm})\\
+$\mathcal S(V,\omega)$, $\mathcal Z(V,\omega)$, $\lambda_{\mathrm{red}}$ & stabiliser of the conditioning data, its constant part (centraliser), irreducibility margin (Definition~\ref{def:stab})\\\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+{\small\noindent
+\begin{tabular}{@{}llp{0.52\textwidth}@{}}
+\toprule
+Name & Where & Content\\
+\midrule
+\hlink{w:hyp:P1}{(P1$'$)} & Hyp.~\ref{w:hyp:P1}, p.~\pageref{w:hyp:P1} & convergent polymer estimate at scale $\ell$\\
+\hlink{w:hyp:P2}{(P2)} & Hyp.~\ref{w:hyp:P2}, p.~\pageref{w:hyp:P2} & central covariance of the activities\\
+\hlink{hyp:NT}{(NT$_\ell$)} & Hyp.~\ref{hyp:NT}, p.~\pageref{hyp:NT} & a state of energy $\le C_{\mathrm{nt}}/\ell$; upper half of (O7) for $m_A$\\
+\hlink{hyp:WL}{(WL$_\ell$)} & Hyp.~\ref{hyp:WL}, p.~\pageref{hyp:WL} & Wilson-loop lower bound; upper half of (O7) for $\sigma$\\
+\hlink{w:hyp:Ustar}{(U$_*$)} & Hyp.~\ref{w:hyp:Ustar}, p.~\pageref{w:hyp:Ustar} & ultraviolet input at $a_*$\\
+\hlink{w:hyp:LSIstar}{(LSI$_*$)} & Hyp.~\ref{w:hyp:LSIstar}, p.~\pageref{w:hyp:LSIstar} & boundary-uniform log-Sobolev inequality\\
+\hlink{w:hyp:PIstar}{(PI$_*$)} & Hyp.~\ref{w:hyp:PIstar}, p.~\pageref{w:hyp:PIstar} & heat-bath Poincar\'e inequality\\
+\hlink{w:hyp:PIgrad}{(PI$^\nabla_*$)} & Hyp.~\ref{w:hyp:PIgrad}, p.~\pageref{w:hyp:PIgrad} & gradient Poincar\'e inequality\\
+\hlink{w:hyp:MBE}{(MBE)} & Hyp.~\ref{w:hyp:MBE}, p.~\pageref{w:hyp:MBE} & multiscale Bakry--\'Emery condition\\
+\hlink{w:hyp:AC}{(AC)} & Hyp.~\ref{w:hyp:AC}, p.~\pageref{w:hyp:AC} & additive contraction above $a_*$\\
+\hlink{w:hyp:flat}{(Flat$_\diamond$)} & Hyp.~\ref{w:hyp:flat}, p.~\pageref{w:hyp:flat} & flat block weight at the top face\\
+(Z1)--(Z2) & \S\ref{w:sec:zenoLSI}, p.~\pageref{w:sec:zenoLSI} & per-scale constants and gradient transfer\\
+\hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}, \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} & Hyp.~\ref{w:hyp:Ufr}, \ref{w:hyp:Uexp}, p.~\pageref{w:hyp:Uexp} & convergent block interaction\\
+\hlink{w:ext:OP}{(OP$_{\mathrm{Haar}}$)} & Post.~\ref{w:ext:OP}, p.~\pageref{w:ext:OP} & finite-size criterion for Haar spins\\
+\hlink{w:def:TG}{(TG)}, \hlink{w:def:ES}{(ES)} & Def.~\ref{w:def:TG}, \ref{w:def:ES}, p.~\pageref{w:def:TG} & tree-graph cumulants; extended sources\\
+Input A, A$_{\mathbb R}$ & Hyp.~\ref{w:hyp:inputA}, \ref{w:hyp:inputAR}, p.~\pageref{w:hyp:inputA} & complex- and real-source finite-size inputs\\
+\hlink{w:hyp:CRK}{(C$_{R,K}$)} & Hyp.~\ref{w:hyp:CRK}, p.~\pageref{w:hyp:CRK} & one-box crossover condition\\
+(L1)--(L3) & Thm.~\ref{w:thm:condrecon}, p.~\pageref{w:thm:condrecon} & action density: off-diagonal bounds, uniform gap, $SO(4)$ invariance\\
+\bottomrule
+\end{tabular}}
+
+

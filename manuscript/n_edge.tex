@@ -1,0 +1,992 @@
+\subsection{The pinned edge}\label{sec:edge}
+Condition~\ref{cond:M} and Lemma~\ref{lem:31}$(*)$ are posed for the block twist ratio $z_Q(\eta)$ with the exterior $\eta$ fixed. By the boundary-voltage identity (Theorem~\ref{w:thm:voltage}) such a twist is exactly a $\Z_N$ voltage on $\partial Q$, and its defect, the set $\mathcal C_\partial$ of $3$-cubes with $(\delta\omega)(c)\ne0$, runs along the edge of the sheet where it meets the fixed exterior. Proposition~\ref{w:prop:monopole} bounds the twisted \emph{action} from below by $\beta\sin^2(\pi/N)/72$ per defect cube, for every interior configuration; Theorem~\ref{w:thm:edge} proves that the \emph{free energy} grows linearly in the block size at strong coupling. This subsection reduces the corresponding free-energy bound along the continuum trajectory to two explicit estimates.
+
+\paragraph{Setting.} Fix $Q$, $\eta$ and the twist cochain $\omega$ of a sheet of side $n=\ell/a$ ending on $\partial Q$. Let $\mathcal C'\subset\mathcal C_\partial$ be a face-disjoint family satisfying the frozen-face hypothesis of Proposition~\ref{w:prop:monopole}, with $|\mathcal C'|\ge2n$. Let $R$ be the set of dynamical links belonging to cubes of $\mathcal C_\partial$, $K$ the other dynamical links, $T$ the plaquettes containing a link of $R$, and $O$ the remaining plaquettes. Write $S^\omega=S^\omega_T+S^\omega_O$ accordingly, and
+\[
+\widehat Z{}^\omega_O=\int e^{-S^\omega_O(U_K)}\,dU_K,\qquad \widehat\E{}^0_O=\text{expectation under }(\widehat Z{}^0_O)^{-1}e^{-S^0_O(U_K)}\,dU_K,
+\]
+the twisted and untwisted systems with the edge neighbourhood $R$ removed. The \emph{hole-filling energy} of a configuration $U_K$ is
+\[
+\delta(U_K)=\min_{U_R}\sum_{p\in T}\sigma\big(U_p(U_R,U_K)\big).
+\]
+
+\begin{theorem}[Pinned-edge free energy, conditional]\label{thm:edge}
+Let $s_0=\sin^2(\pi/N)/72$. For every $\beta\ge1$,
+\[
+\begin{aligned}
+\Delta H_{\mathrm{fixed}}:=-\log z_Q(\eta)\ \ge\ {}&\beta s_0|\mathcal C'|-|R|(N^2-1)\Big(\tfrac12\log\beta+\log(2\pi\sqrt N)\Big)\\
+&-\frac{16|T|}N-2\beta\,\widehat\E{}^0_O[\delta]-\log\frac{\widehat Z{}^\omega_O}{\widehat Z{}^0_O}.
+\end{aligned}
+\]
+Consequently, if along the continuum trajectory, uniformly for $\eta$ in a good set,
+\begin{enumerate}[label=\textup{(\Alph*)},itemsep=1pt]
+\item \textup{(hole filling)} $\widehat\E{}^0_O[\delta]\le K_0|\mathcal C_\partial|\,\dfrac{1+\log\beta}{\beta}$, i.e.\ the dimensionless filling energy $\delta$ \textup{(}a sum of $\sigma$'s, without the factor $\beta$\textup{)} is $O((1+\log\beta)/\beta)$ per defect cube, and
+\item \textup{(holed twist)} $\log\big(\widehat Z{}^\omega_O/\widehat Z{}^0_O\big)\le K_1|\mathcal C_\partial|$,
+\end{enumerate}
+then, since $|\mathcal C_\partial|$, $|R|\le12|\mathcal C_\partial|$ and $|T|\le6|R|$ are all $O(n)$,
+\[
+\Delta H_{\mathrm{fixed}}\ \ge\ \frac\ell a\Big(2s_0\,\beta(a)-C_1\log\beta(a)-C_2\Big)\ \longrightarrow\ \infty .
+\]
+The constants $K_0,K_1$ need not be uniform: it suffices that $K_0(1+\log\beta)+K_1=o(\beta)$ along the trajectory, for then $\Delta H_{\mathrm{fixed}}\ge(\ell/a)(2s_0\beta-o(\beta))$. A bound with $K_1\asymp\beta$ would not suffice.
+\end{theorem}
+
+\begin{proof}
+\emph{Numerator.} For $c\in\mathcal C'$, Proposition~\ref{w:prop:monopole} gives a non-frozen face $f_c$ with $\sigma(z^{\omega(f_c)}U_{f_c})\ge s_0$; it contains a dynamical link of $c$, which lies in $R$, so $f_c\in T$. The faces $f_c$ are distinct because the cubes are face-disjoint, and every term of $S^\omega_T$ is non-negative, so $S^\omega_T\ge\beta s_0|\mathcal C'|$ pointwise. Integrating $U_R$ against Haar measure,
+\[
+Z^\omega_Q(\eta)=\int e^{-S^\omega_O}\Big(\int e^{-S^\omega_T}\,dU_R\Big)dU_K\le e^{-\beta s_0|\mathcal C'|}\,\widehat Z{}^\omega_O .
+\]
+\emph{Denominator.} Fix $U_K$ and let $U_R^*$ attain $\delta(U_K)$. Restrict each link of $R$ to the geodesic ball of radius $r=\beta^{-1/2}$ about $U^*_\ell$. Each plaquette of $T$ contains at most four links of $R$, so $|U_p-U^*_p|\le4r$ and, by \eqref{w:eq:sigma} and $(x+y)^2\le2x^2+2y^2$, $\sigma(U_p)\le2\sigma(U_p^*)+16r^2/N$. Hence $S^0_T\le2\beta\delta(U_K)+16|T|/N$ on the product of balls, and with the Bishop--Gromov bound $\Haar(B_r)\ge(r/(2\pi\sqrt N))^{N^2-1}$ of Lemma~\ref{w:lem:plaqenergy},
+\[
+\int e^{-S^0_T}\,dU_R\ \ge\ \exp\Big(-|R|(N^2-1)\big(\tfrac12\log\beta+\log(2\pi\sqrt N)\big)-\frac{16|T|}N-2\beta\delta(U_K)\Big).
+\]
+Multiply by $e^{-S^0_O}$, integrate over $U_K$, and apply Jensen's inequality to $e^{-2\beta\delta}$ under $\widehat\E{}^0_O$:
+\[
+Z^0_Q(\eta)\ \ge\ \widehat Z{}^0_O\exp\Big(-|R|(N^2-1)\big(\tfrac12\log\beta+\log(2\pi\sqrt N)\big)-\frac{16|T|}N-2\beta\,\widehat\E{}^0_O[\delta]\Big).
+\]
+Divide. A $3$-cube has $12$ links and each link lies in $2(d-1)=6$ plaquettes, which gives the counts.
+\end{proof}
+
+\begin{remark}[Status of \textup{(A)} and \textup{(B)}, and what the theorem would mean]\label{rem:edge}
+\textup{(i)} \textup{(A)} is a local form of Lemma~\ref{w:lem:plaqenergy}: the expected $\beta$-weighted energy needed to fill the removed neighbourhood of the edge, given the rest, is $O(1+\log\beta)$ per defect cube. Lemma~\ref{w:lem:plaqenergy} proves the averaged version on symmetric tori; the local version near a fixed boundary is not proved here.
+
+\textup{(ii)} \textup{(B)} is an \emph{upper} bound on a twist ratio, for the system in which the edge has been freed: the twist is not exponentially favoured once its pinning is removed. Theorem~H gives an inequality in the same direction, $|z|\le1$, for closed twists on tori, but \textup{(B)} is not a consequence of it: the holed block carries a fixed exterior and has a different topology, and the positivity behind Theorem~H, the spectral decomposition of the transfer matrix into flux sectors, is not available there. \textup{(B)} is not proved here, and it is the harder of the two hypotheses; \textup{(A)} is a local regularity estimate of the kind proved in Lemma~\ref{w:lem:plaqenergy} and in the denominator bounds of \S\ref{w:sec:stencil}.
+
+\textup{(iii)} The constants are crude: the coefficient of $\beta$ per unit edge length is $2s_0=\sin^2(\pi/N)/36$, against a coefficient of $\log\beta$ of order $(N^2-1)|R|/n+K_0|\mathcal C_\partial|/n$, so the bound bites only at very large $\beta$. The content is the asymptotic statement: under \textup{(A)} and \textup{(B)}, $z_Q(\eta)\to0$ along the trajectory for good $\eta$.
+
+\textup{(iv)} In that case Condition~\ref{cond:M} and Lemma~\ref{lem:31}$(*)$, as posed with a fixed exterior, are false: by Theorem~\ref{thm:exact}(iv), $(*)$ gives $z_Q(\eta)\ge pe^{-C_0}$. The tower identity does not help, since it represents the same ratio. The edge cost is the lattice form of the perimeter divergence of an 't~Hooft loop on $\partial Q$, which must be renormalized, as the perimeter term of a Wilson loop is. A version of \textup{\hlink{cond:M}{(M)}} consistent with the theorem must therefore use twists without a pinned edge, either closed twists on periodic blocks or tori (Theorems~\ref{w:thm:unifnQ} and~H), or a twist ratio renormalized by an edge counterterm. Numerical estimates of $\Delta H_{\mathrm{fixed}}$ at $\beta=2.3$ and $2.5$ are in \S\ref{sec:num:edge}.
+\end{remark}
+
+\begin{remark}[Interior twists are invisible; boundary twists act through their class]\label{rem:interiortwist}\emph{(proved)}
+Let $Z^Q_0(\eta)=\int\prod_{e\in Q}dU_e\,e^{-S(U_Q,\eta)}$, the integral over the interior links of a finite block $Q$ with exterior data $\eta$ fixed, at fixed spacing. (i) $e^{-2\beta n_P}\le Z^Q_0(\eta)\le1$, where $n_P$ is the number of plaquettes meeting $Q$, since $\sigma\in[0,2]$ and the Haar measure is a probability measure; the integrand is continuous on a compact group, so there is no ambiguity in the order of summation and integration. (ii) For a $\Z_N$ $1$-cochain $c=c_{\rm int}+c_\partial$ with $c_{\rm int}$ supported on interior links and $c_\partial$ on exterior links, $Z^Q_0(z^{c}\eta)=Z^Q_0(z^{c_\partial}\eta)$: substitute $U_e'=z^{c(e)}U_e$ on interior links; Haar measure is invariant, and no invariance of the action is needed. (iii) If $c_\partial=d\lambda$ on the exterior links for a $\Z_N$ $0$-cochain $\lambda$, the shift is a central gauge transformation, every plaquette phase is $z^{(dd\lambda)_p}=1$, and $Z^Q_0$ is unchanged. Hence $Z^Q_0$ depends on the twist only through the class of $c_\partial$ modulo such coboundaries, the flux $dc$ through the straddling plaquettes. This identity says nothing about the size of that dependence, which is the twist ratio of $Q$.
+\end{remark}
+
+\begin{definition}[Edge tension]\label{def:edgetension}
+For a sheet of side $n=\ell/a$ with defect set $\mathcal C_\partial(n)$, put
+\[
+\mu_-(a)=\liminf_{n\to\infty}\ \inf_{\eta\in E_{\mathrm{osc}}}\frac{\Delta H_{\mathrm{fixed}}(n,\eta)}{|\mathcal C_\partial(n)|},\qquad
+\mu_+(a)=\limsup_{n\to\infty}\ \sup_{\eta\in E_{\mathrm{osc}}}\frac{\Delta H_{\mathrm{fixed}}(n,\eta)}{|\mathcal C_\partial(n)|}.
+\]
+The pinned edge has a \emph{tension} at spacing $a$ if $\mu_-(a)=\mu_+(a)=:\mu(a)$, and is \emph{edge-additive} if, in addition,
+\[
+\sup_{n}\ \sup_{\eta,\eta'\in E_{\mathrm{osc}}}\big|\Delta H_{\mathrm{fixed}}(n,\eta)-\mu(a)|\mathcal C_\partial(n)|\big|\le C_{\mathrm{edge}}
+\]
+with $C_{\mathrm{edge}}$ independent of $a$.
+\end{definition}
+\begin{remark}[What the inf--sup encodes]\label{rem:infsup}
+Theorem~\ref{thm:edge} bounds $\mu_-(a)$ from below, by $2s_0\beta-C_1\log\beta-C_2$ per unit length under \textup{(A)} and \textup{(B)}; Theorem~\ref{w:thm:edge} gives both bounds at strong coupling. Edge additivity is exactly what a renormalized fixed-exterior closure needs: with $Y^{\mathrm{ren}}_{k_c}=Y_{k_c}-\mu(a)|\mathcal C_\partial|$, which differs from $Y_{k_c}$ by a constant in $V$, the tower identity and Theorem~\ref{thm:equiv} hold verbatim, and $z_Q^{\mathrm{ren}}=z_Qe^{\mu(a)|\mathcal C_\partial|}$ is bounded below uniformly if and only if $-\log z_Q-\mu(a)|\mathcal C_\partial|$ is bounded above. It does not restore the sector law of Definition~\ref{def:rho2}: if $\mu(a)|\mathcal C_\partial|\to\infty$, the physical weights $z^{(w)}_Q(\eta)$ tend to $0$, the twisted-block fraction $\theta_L$ tends to $0$, and the renormalized weights define a different law, whose relation to the area law would have to be proved anew. The torus route of \S\ref{sec:torusroute} avoids this.
+\end{remark}
+
+\subsection{The unpinned target: the torus condensation rate}\label{sec:torusroute}
+Route \textup{(P)} of Theorem~\ref{thm:main} reaches spectral isolation without twist ratios. What remains for the vortex mechanism is the area law, and for that the paper already contains an observable with no pinned edge. For a closed 't~Hooft twist $z_T$ through a cross-section of the four-torus, the condensation rate ${\rhoT}$ of Definition~\ref{w:def:rho2} is
+\[
+{\rhoT}(a;L_1,L_2,L_3)=\liminf_{L_0\to\infty}\frac{-\log(1-z_T)}{L_0L_3},\qquad {\rhoT}=\inf_{a\le a_*}\ \inf_{L_1,L_2,L_3}{\rhoT}(a;L_1,L_2,L_3).
+\]
+\begin{proposition}[The torus route]\label{prop:torusroute}
+\textup{(i)} \emph{Normalization is exact.} The flux-sector law $\nu_{a,L}(e)=Z_e/\sum_{e'}Z_{e'}$ is a probability measure on $\Z_N^3$ with Fourier transform $z(k)$, at every spacing (Theorem~\ref{thm:fluxmeasure}), and every continuum limit of the twist ratios is of this form (Theorem~H).
+\textup{(ii)} \emph{The rate is a tension.} At every spacing and torus, ${\rhoT}(a;L_1,L_2,L_3)=\min_{e\ne0}(E_e-E_0)/L_3$ (Theorem~\ref{w:thm:rho2}).
+\textup{(iii)} \emph{Consequences of positivity.} If ${\rhoT}>0$, then electric flux has tension at least ${\rhoT}$ uniformly in $a$, equivalently every center-charged loop observable decays at rate at least ${\rhoT}L_3$ in Euclidean time (Theorem~\ref{w:thm:fluxloop}), and by the Tomboulis--Yaffe inequality the Wilson-loop string tension is bounded below by ${\rhoT}$.
+\end{proposition}
+\begin{proof}
+(i)--(iii) restate Theorems~\ref{thm:fluxmeasure}, H, \ref{w:thm:rho2} and~\ref{w:thm:fluxloop} and Corollary~\ref{w:cor:rho2}'s discussion of \cite{TY85,Kan08}; no new argument is used.
+\end{proof}
+\begin{remark}[What remains, and what does not follow]\label{rem:torusroute}
+The torus route removes the pinned edge and the need for a new sector law. It does not supply positivity: the open statement is ${\rhoT}>0$, a lower bound on $\min_{e\ne0}(E_e-E_0)/L_3$ uniform in $a$ and in the spatial torus, taken in the order of limits of Definition~\ref{w:def:rho2} ($L_0\to\infty$ first). A positive rate at one spacing, or on one torus, does not give it. Positivity is proved at strong coupling (Corollary~\ref{w:cor:rho2}(a)) and under \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}} (Corollary~\ref{w:cor:rho2}(b)); it fails in the Maxwell theory and in the $\Z_2$ theory at large $\beta$ (Corollary~\ref{w:cor:rho2}(c)). The torus twist ratios of \S\ref{sec:num:twist} are consistent with a rate of this kind at $L\sqrt\sigma\approx2.2$, but they are measured on symmetric boxes, not as $L_0\to\infty$, and they do not estimate ${\rhoT}$. In the present architecture, ${\rhoT}>0$ is the vortex route's target for Theorem~\ref{thm:main}(ii), replacing the fixed-exterior Condition~\ref{cond:M}. The Tomboulis--Yaffe step in Proposition~\ref{prop:torusroute}(iii) goes in one direction: a small magnetic twist free energy, $1-z_T\le e^{-{\rhoT}L_0L_3}$, gives an upper bound on Wilson loops, hence a lower bound on the string tension, and excludes $\langle W\rangle\equiv1$. A matching lower bound $|\langle W(C)\rangle|\ge c\,e^{-\sigma'A(C)}$, which would make the string tension finite and exclude Haar-like behaviour, is a separate statement and is not established here.
+
+\begin{lemma}[Twist free energy, twist ratio and flux sectors]\label{lem:twistfe}
+At fixed $a$ and $L$, let $z(k)=Z(k)/Z(0)$ for $k\in\Z_N^3$, with $Z(k)$ and the sector law $\nu=\nu_{a,L}$ of Theorem~\textup{\ref{thm:fluxmeasure}}, and put $F_k=-\log z(k)$ and $\mathcal N_k=\nu\{e:e\cdot k\ne0\bmod N\}$. Then $0<z(k)\le1$, and
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\big(1-\cos\tfrac{2\pi}N\big)\mathcal N_k\le1-z(k)\le2\mathcal N_k$;
+\item $1-z(k)\le F_k$, and if $1-z(k)\le\frac12$ then $F_k\le2(1-z(k))$.
+\end{enumerate}
+Consequently, for $A>0$ and $\tau>0$, the three statements $F_k\le Ce^{-\tau A}$, $1-z(k)\le Ce^{-\tau A}$, and $\mathcal N_k\le Ce^{-\tau A}$ are equivalent up to the constant $C$, once $Ce^{-\tau A}\le\frac12$.
+\end{lemma}
+\begin{proof}
+$Z(k)>0$ is the integral of a positive weight, and by Fourier inversion $z(k)=\sum_e\nu(e)\omega^{e\cdot k}$ with $\nu$ a probability measure, so $z(k)$ is real, positive and at most $1$, and $1-z(k)=\sum_e\nu(e)\big(1-\cos\frac{2\pi e\cdot k}N\big)$. Each term with $e\cdot k\ne0$ lies between $1-\cos\frac{2\pi}N$ and $2$, which is (a). For (b), $1-e^{-F}\le F$, and $-\log z\le(1-z)/z\le2(1-z)$ for $z\ge\frac12$.
+\end{proof}
+\noindent With $A=L_0L_3$ and the twist $z_T$ of Definition~\ref{w:def:rho2}, an exponentially small magnetic twist free energy is therefore the same statement as an exponentially small weight of the charged flux sectors, and, by Theorem~\ref{w:thm:rho2}, as ${\rhoT}>0$. It is the torus route's open input, not a new condition.
+
+\begin{remark}[Interpolation does not localize the twist cost]\label{rem:twistinterp}
+For a family $S_s$ with $S_0$ the untwisted and $S_1$ the twisted action, $\frac d{ds}\log Z_s=-\E_s[\partial_sS_s]$ exactly, so $F_k=\int_0^1\E_s[\partial_sS_s]\,ds$. For the Wilson action and the linear family $S_s=S_0+s(S_1-S_0)$, the integrand is a sum over the plaquettes of a twist sheet, of area proportional to $A$, of terms of order $\beta$, while $F_k$ is to be exponentially small in $A$. For $0<s<1$ the interpolating weight is not the action of a center twist, so a sheet move does not remove it, and nothing forces $\E_s[\partial_sS_s]$ to be small; the smallness of $F_k$ appears only as a cancellation in the $s$-integral. A uniform local fluctuation estimate bounds each term, not the cancellation, and so cannot give the bound of Lemma~\ref{lem:twistfe}. The global input is the one stated there: an exponential bound on the charged sectors of $\nu$, equivalently a lower bound on $\min_{e\ne0}(E_e-E_0)$.
+\end{remark}
+
+\begin{remark}[Three remarks on the twist ratio]\label{rem:twistpos}
+\textup{(i)} \emph{Positivity for every plane.} Lemma~\ref{lem:twistfe} gives $0<z(k)\le1$ for twists on $(0,i)$-plaquettes. On a periodic lattice any coordinate direction can serve as the transfer direction, so the same holds for a twist in any coordinate plane. The bound is strict as soon as some sector with $e\cdot k\ne0$ has $Z_e>0$. The pointwise route fails: $\Re\Tr(zU)\le\Re\Tr U$ is false (take $N=2$, $z=U=-1$). The character-expansion route also fails. The coefficients $c_r(\beta)$ of $e^{-\beta\sigma(U)}$ are nonnegative, but after the link integrations the weights of closed representation surfaces in $d\ge3$ are spin-network evaluations, which take both signs. So the triangle inequality gives only $|Z(k)|\le\sum_{\mathcal S}|w(\mathcal S)|$, not $|Z(k)|\le Z(0)$.
+
+\textup{(ii)} \emph{Strong coupling.} The twist-insensitivity bound at fixed small $\beta$ is Theorem~\ref{w:thm:TY}, $0\le1-z_T\le2n_1n_2e^{-\sigma(\beta)n_0n_3}$. Its prefactor grows with the transverse sides, so the rate is in $n_0n_3$ at fixed $n_1n_2$. At fixed $\beta$ the spacing is fixed, so the bound says nothing about uniformity along a trajectory $\beta(a)\to\infty$.
+
+\textup{(iii)} \emph{Screening at a blocking scale is the same statement.} $Z(k)/Z(0)$ is unchanged by exact blocking (Theorem~\ref{thm:exact}(i)). So a screening bound $1-z\le C_*e^{-\tau_*A}$ for the exact effective theory at $a_*$, on the same physical torus, is the bound at spacing $a$, and with constants uniform in $a$ it is ${\rhoT}>0$. The transport from $a_*$ to $a$ is the identity, with no loss: $\tau'=\tau_*$ and $C'=C_*$. Here $a_*$ is a fixed physical scale and only the depth $\log_L(a_*/a)$ grows. A sufficient polymer form of the uniform bound is Proposition~\ref{w:prop:twistedaddon}: \textup{\hlink{w:hyp:P1}{(P1$'$)}} in both sectors together with central covariance \textup{\hlink{w:hyp:P2}{(P2)}} gives $0\le1-z_T\le2a_0\frac{L_1L_2}{\ell^2}e^{-(b/\ell^2)L_0L_3}$ uniformly in $a$. Twist-sensitive clusters need not be estimated separately: by Lemma~\ref{w:lem:dualpath} they cover a whole face torus, which supplies the minimal size, and the convergence of \hlink{w:hyp:P1}{(P1$'$)} supplies the counting. The same hypotheses give the area law directly (Theorem~A(c)), without the Tomboulis--Yaffe inequality.
+
+\textup{(iv)} \emph{Weak coupling in a small box.} For a twist in a single plane, the twisted bundle carries flat connections, for instance with holonomies a clock and a shift matrix in the twisted directions and central holonomies in the others. So the twisted sector has classical action $0$, like the untwisted one, and is not suppressed by a factor $e^{-c/g^2}$. Such a factor arises only for twists with fractional topological charge $\kappa=n\cdot\tilde n/N\notin\Z$, i.e.\ two orthogonal twisted planes, where the action is at least $8\pi^2|\kappa|/g^2$ \cite{tH81}. In a small symmetric box the electric-flux sectors are related by center transformations of the perturbative vacua, so they are degenerate to all orders in $g(L)$ \cite{tH79}. Then $\nu$ is close to uniform on $\Z_N^3$, $z(k)$ is far from $1$, and $1-z$ is not small. Twist insensitivity therefore appears only for $L\gtrsim\Lambda^{-1}$: the small-field regime, where Ba{\l}aban's expansions apply, is the regime in which the screening bound fails. A crossover theorem has content only if its hypothesis concerns an approximate effective action at $a_*$. Its proof is then the control, uniform in $a$, of the truncation error in the twisted sector, which is the input \textup{(UV-b)} with the normalization row \textup{(A4)}.
+\end{remark}
+
+\paragraph{Twist screening is neither perturbative nor local.} The following results make Remark~\ref{rem:twistpos}(iii)--(iv) precise. Throughout, $Z(k)$, $z(k)=Z(k)/Z(0)$, $F_k=-\log z(k)$ and $\Delta^{\mathrm{tw}}(k)=1-z(k)$ (not to be confused with the flux gap $\Delta(a,L)=\min_{e\ne0}(E_e-E_0)$ of Remark~\ref{rem:canaries}) are as in Lemma~\ref{lem:twistfe}, on a periodic lattice with $|\Lambda_1|$ links. $D=N^2-1$ and $\omega=e^{2\pi i/N}$.
+
+\begin{lemma}[Zero-action twisted configurations]\label{lem:flattwist}
+For every $k\in\Z_N^3$ there is a configuration $T$ at which every term of the twisted Wilson action vanishes. Hence $\min S^{(k)}=\min S^{(0)}=0$.
+\end{lemma}
+\begin{proof}
+Let $P=\zeta\,\mathrm{diag}(1,\omega,\dots,\omega^{N-1})$ and let $Q=\zeta'\times$ the cyclic shift, with scalars $\zeta,\zeta'$ chosen so that $\det P=\det Q=1$. Then $PQ^m=\omega^mQ^mP$ for all $m$. Place the twist on the $(0,i)$-plaquettes whose projection to the $(0,i)$-torus is the corner face $(x_0,x_i)=(n_0-1,n_i-1)$. Other placements give the same $Z(k)$ by the change of variables of Lemma~\ref{w:lem:dualpath}. Put $T_\ell=P$ on the $0$-links from $x_0=n_0-1$ to $x_0=0$, $T_\ell=Q^{m_i}$ on the $i$-links from $x_i=n_i-1$ to $x_i=0$, and $T_\ell=\mathbf 1$ elsewhere. A plaquette that contains no crossing link, or one crossing link and its partner across the plaquette, has $T_p=\mathbf 1$. The spatial corner plaquettes have $T_p=Q^{m_i}Q^{m_j}Q^{-m_i}Q^{-m_j}=\mathbf 1$. The $(0,i)$ corner plaquettes have $T_p=\omega^{\pm m_i}$, with the sign fixed by orientation. Choosing $m_i\equiv\mp k_i$ makes $\omega^{k_i}T_p=\mathbf 1$ on the twisted plaquettes, so every term $\sigma(\cdot)$ vanishes.
+\end{proof}
+
+\begin{proposition}[No area-proportional twist cost at fixed lattice]\label{prop:twistsemiclass}
+With $c_d=4(d-1)/N$ and $\beta\ge2D/(c_d\pi^2)$,
+\[
+0\le F_k\le|\Lambda_1|\Big(\frac D2\log\frac{\beta c_d}\pi+\log\big(2\,\mathrm{Vol}\,SU(N)\big)+N(N-1)\log\frac\pi2\Big).
+\]
+In particular, on a fixed lattice $F_k/\beta\to0$ as $\beta\to\infty$. There is no weak-coupling bound $F_k\ge c\beta A$ with $c>0$.
+\end{proposition}
+\begin{proof}
+$F_k\ge0$ is Lemma~\ref{lem:twistfe}. Since $S^{(0)}\ge0$, $Z(0)\le1$ and $F_k\le-\log Z(k)$. Write $U_\ell=T_\ell e^{Y_\ell}$ with $T$ from Lemma~\ref{lem:flattwist}. Moving the $T$'s to the right by conjugation gives $U_p=\big(\prod_{i=1}^4e^{Y'_i}\big)T_p$, with $|Y'_i|=|Y_{\ell_i}|$. Since $\omega^{k}T_p=\mathbf 1$ is central, the twisted plaquette variable is $W=\prod_ie^{Y'_i}$. By bi-invariance $d(W,\mathbf 1)\le\sum_i|Y_{\ell_i}|$. For $W=e^X$ with eigenvalues $e^{i\theta_j}$, $|\theta_j|\le\pi$, one has $1-\frac1N\Re\Tr W\le\frac1{2N}\sum_j\theta_j^2=\frac{d(W,\mathbf 1)^2}{2N}$. So each twisted plaquette term is at most $\frac2N\sum_{\ell\in p}|Y_\ell|^2$. Each link lies in $2(d-1)$ plaquettes, so $S^{(k)}(Te^Y)\le c_d\sum_\ell|Y_\ell|^2$. By left invariance of Haar measure and $j\ge(2/\pi)^{N(N-1)}$ on $|Y|\le\pi/\sqrt2$ (Remark~\ref{rem:haarconst}),
+\[
+Z(k)\ge\prod_\ell\frac{(2/\pi)^{N(N-1)}}{\mathrm{Vol}\,SU(N)}\int_{|Y|\le\pi/\sqrt2}e^{-\beta c_d|Y|^2}\,dY .
+\]
+The Gaussian integral equals $(\pi/\beta c_d)^{D/2}$ times the probability that a centred Gaussian with $\E|G|^2=D/(2\beta c_d)$ has $|G|^2\le\pi^2/2$. By Markov's inequality this probability is at least $\frac12$ once $\beta c_d\pi^2\ge2D$. Take logarithms.
+\end{proof}
+\noindent Proposition~\ref{prop:twistsemiclass} is an upper bound only. It does not say $F_k\to0$. At fixed lattice and $\beta\to\infty$ one expects the opposite, $F_k\to+\infty$ logarithmically. Modulo gauge, untwisted flat connections form a family of dimension $4(N-1)$ (commuting holonomies). When some $k_i$ is coprime to $N$, the twisted ones of Lemma~\ref{lem:flattwist} are isolated, since every other holonomy must commute with an irreducible pair. Laplace's method then suggests $z(k)\asymp\beta^{-2(N-1)}$. This is not proved here. It is consistent with Remark~\ref{rem:twistpos}(iv): a fixed lattice at $\beta\to\infty$ is a small physical box, where $z$ is far from $1$.
+
+\begin{theorem}[Status of twist screening]\label{thm:screenstatus}
+Let $A=L_0L_3$ and consider the uniform screening bound
+\[
+\textup{(Scr)}\qquad\sup_{a\le a_0}\Delta^{\mathrm{tw}}_{L,a}(k)\le Ce^{-\tau A}\quad\text{for all }k\ne0\text{ and }A\ge A_0 .
+\]
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Scale invariance.} The twist ratio of the exact effective measure at any depth of the tower, on the same torus, equals $z(k)$. So \textup{(Scr)} at a blocking scale $a_*$ and \textup{(Scr)} at $a$ are the same statement.
+\item \emph{Equivalent forms.} \textup{(Scr)} holds if and only if $F_k\le C_1e^{-\tau A}$ for all $k\ne0$ and $A\ge A_1$, and if and only if $\nu(e)\le C_2e^{-\tau A}$ for all $e\ne0$. Here one may take $C_1=2C$, $A_1=\max(A_0,\tau^{-1}\log2C)$ in one direction and $C=C_1$ in the other, and $C_2=C/(1-\cos\frac{2\pi}N)$.
+\item \emph{Not perturbative.} On a fixed lattice the twisted sector has the same classical minimum as the untwisted one (Lemma~\ref{lem:flattwist}), and $F_k=O(|\Lambda_1|\log\beta)$ as $\beta\to\infty$ (Proposition~\ref{prop:twistsemiclass}).
+\item \emph{Not local.} No condition on the block law, the block specification and the local gauge-invariant correlations alone implies \textup{(Scr)}. There is a reflection-positive theory sharing all of these with the Wilson theory, in which $Z(k)=0$ for $k\ne0$, so $\Delta^{\mathrm{tw}}\equiv1$ (Theorem~\ref{thm:nogo}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) is Theorem~\ref{thm:exact}(i): the twisted and untwisted partition functions are computed by the same exact integration, so their ratio does not depend on the depth. (ii) By Lemma~\ref{lem:twistfe}(b), $\Delta^{\mathrm{tw}}\le F$, and $F\le2\Delta^{\mathrm{tw}}$ when $\Delta^{\mathrm{tw}}\le\frac12$, which holds for $A\ge\tau^{-1}\log2C$. By Lemma~\ref{lem:twistfe}(a), $(1-\cos\frac{2\pi}N)\nu(e)\le(1-\cos\frac{2\pi}N)\mathcal N_k\le\Delta^{\mathrm{tw}}(k)$ for any $k$ with $e\cdot k\ne0$. Conversely $\Delta^{\mathrm{tw}}(k)\le2\mathcal N_k\le2N^3\max_{e\ne0}\nu(e)$, which adjusts the constant. (iii) and (iv) restate Lemma~\ref{lem:flattwist}, Proposition~\ref{prop:twistsemiclass} and Theorem~\ref{thm:nogo}. In the theory of Theorem~\ref{thm:nogo} the seam forces $\sigma_p=\omega^{-k}\ne1$ against $\sigma_p=1$ elsewhere on a closed surface, so $\Xi_k=+\infty$, i.e.\ $Z(k)=0$.
+\end{proof}
+
+\begin{corollary}[A crossover screening hypothesis is the conclusion]\label{cor:CROSS}
+Let \textup{(CROSS)} be the statement that the twist free energy of the exact effective measure at a scale $a_*$ satisfies $F_k\le C_*e^{-\tau_*A}$ uniformly in $a$, on the same tori. Then \textup{(CROSS)} is equivalent to \textup{(Scr)} with rate $\tau_*$. Any theorem of the form ``\textup{\hlink{led:UV}{(UV)}}, \textup{(IR)} and \textup{(CROSS)} imply \textup{(Scr)}'' therefore holds with \textup{\hlink{led:UV}{(UV)}} and \textup{(IR)} deleted, and has no content beyond Theorem~\ref{thm:screenstatus}(i)--(ii). A reduction of \textup{(Scr)} must assume something else. One option is a bound for an approximate effective action at $a_*$, together with control of the truncation error in the twisted sector, which is \textup{(UV-b)} with row \textup{(A4)}. Another is the slab inputs \textup{\hlink{def:axiomC}{(I5)}}, \textup{\hlink{def:axiomC}{(I6)}} of Theorem~\ref{thm:axiomC}(ii). A third is \textup{\hlink{w:hyp:P1}{(P1$'$)}} in both sectors (Proposition~\ref{w:prop:twistedaddon}).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:screenstatus}(i) identifies $F_k$ at $a_*$ with $F_k$ at $a$, and (ii) identifies the bound on $F_k$ with \textup{(Scr)}.
+\end{proof}
+
+\begin{remark}[Rates versus prefactors]\label{rem:rateprefactor}
+The exact finite-volume duality is $z(k)=\sum_e\nu(e)\omega^{e\cdot k}$ with $\nu(e)\propto Z_e=\Tr(P_eT^{L_0/a})$, $e\in\Z_N^3$ (Theorem~\ref{thm:fluxmeasure}). It is a full trace over each sector, not a sum over lowest states with multiplicities. Two different uniform statements follow from it.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0pt]
+\item \emph{Rates.} At fixed $(a,L)$, $T$ is trace class and the lowest eigenvalue in each sector has finite multiplicity. So $\lim_{L_0\to\infty}-L_0^{-1}\log\big(1-z(k)\big)=\min_{e\cdot k\ne0}(E_e-E_0)$, which is Theorem~\ref{w:thm:rho2}. This holds exactly at every $a$, so $\inf_a{\rhoT}(a)>0$ and $\inf_a\min_{e\ne0}(E_e-E_0)/L_3>0$ are the same statement. No control of degeneracies or of a continuum spectrum is needed, because both sides are defined at fixed $a$ with $L_0\to\infty$ first.
+\item \emph{Prefactors.} \textup{(Scr)} of Theorem~\ref{thm:screenstatus}, with $C$ and $A_0$ uniform, implies ${\rhoT}\ge\tau$ by letting $L_0\to\infty$. The converse holds for the rate only. ${\rhoT}\ge\tau$ gives $1-z\le C(a,L,\varepsilon)e^{-(\tau-\varepsilon)L_0L_3}$ for $L_0\ge L_0(a,L)$. A uniform $C$ and threshold need bounds on $Z_e/Z_0$ at finite $L_0$, i.e.\ on the excited spectrum in the charged sectors relative to the vacuum sector.
+\end{enumerate}
+So ``$F_k\to0$ uniformly $\iff$ uniform electric gap'' is exact at the level of rates. It is one-directional at the level of uniform finite-$L_0$ bounds. The paper's target ${\rhoT}>0$ is the rate statement.
+\end{remark}
+
+\begin{remark}[Vortex-surface models and the twist ratio]\label{rem:vortexmodels}
+Effective center-vortex models express the area law through the characteristic functional $\mathcal Z_a(C)=\E[\omega^{L(C,\Sigma)}]$ of the linking number of a loop with a random vortex surface $\Sigma$, and a string tension $\sigma_{\mathrm{vortex}}=-\lim_{\mathcal A\to\infty}\mathcal A^{-1}\log|\mathcal Z_a(C)|$. Three points relate this to the paper. First, a measure on vortex surfaces is obtained from the lattice theory only after gauge fixing and center projection, so it depends on that choice; the paper uses no such measure. Its gauge-invariant counterpart is the twist ratio, which by Lemma~\ref{lem:twistfe} is the characteristic function of the flux-sector law $\nu$, $z(k)=\sum_e\nu(e)\omega^{e\cdot k}$. Second, a minimal surface of physical area $\mathcal A$ meets about $\mathcal A/a^2$ plaquettes, so a finite string tension requires a piercing probability per plaquette of order $a^2\Lambda^2$, a finite density per physical area; this is the scaling of $\rho_2\ge\rho_{\min}=c/\ell^2$, and Theorem~\ref{thm:edge} shows how pinned twists fail it. Third, the decomposition of $-\log|\mathcal Z_a|$ into even cumulants of a lifted linking number shows that correlations, not the density alone, set the string tension; the lift is not canonical for $N\ge3$, where vortex sheets branch, and the expansion converges only where the characteristic function has no zeros. The law $\nu$ encodes all of these correlations through its characteristic function, with no lift and no convergence condition. In this language the target is ${\rhoT}>0$, which gives string tension at least ${\rhoT}$ by Proposition~\ref{prop:torusroute}(iii). For independent Poisson piercings of density $\rho_a$ with unit charge of random sign, $\mathcal Z_a(C)=e^{-\rho_a\mathcal A(1-\cos\frac{2\pi}N)}$, so $\sigma_{\mathrm{vortex}}=2\rho_a\sin^2\frac\pi N$, the factor of Lemma~\ref{w:lem:eflux}. If the density is written as $\rho_a=B_2(a)(a\Lambda)^{\gamma-2}\Lambda^2$ for a bare suppression $(a\Lambda)^\gamma$, then a finite nonzero limit is the statement $B_2(a)(a\Lambda)^{\gamma-2}\to c_2$. This restates the target with $B_2$ as the unknown; it does not reduce it. The same counting governs point defects, and the instanton weight $e^{-8\pi^2/g^2}$ \cite{BPST75,tH76} is the relevant example. With $N_a\asymp V/a^4$ cells and weight $w_a\le C(a\mu)^\gamma$ per defect, a product upper bound gives $\sum_{k\ge1}Z_{a,k}/Z_{a,0}\le\exp\big(CV\mu^4(a\mu)^{\gamma-4}\big)-1$, which tends to $0$ if $\gamma>4$. At one loop, $1/g^2(a)=2b_0\log\frac1{a\Lambda}$ with $b_0=\frac{11N}{48\pi^2}$, so the instanton weight is $e^{-8\pi^2/g^2}=(a\Lambda)^{11N/3}$ and $\gamma=\frac{11N}3>4$ for $N\ge2$. Lattice-size instantons are therefore diluted away. A nonzero topological susceptibility must come from configurations at the scale $\Lambda^{-1}$, where the size integral $\int d\rho\,\rho^{-5}(\rho\Lambda)^{11N/3}$ diverges and the dilute-gas formula $\chi_t=2z$ does not apply.
+\end{remark}
+
+\begin{lemma}[Variance lower bound for a local charge]\label{lem:chivar}
+Let $\mu$ be a Gibbs measure for a nearest-neighbour gauge-invariant action on a periodic lattice of physical volume $V$. Let $B_1,\dots,B_n$ be boxes whose interior link sets are pairwise disjoint, such that no plaquette contains interior links of two different boxes. Let $\mathcal E$ be the $\sigma$-algebra generated by all other links. Suppose $Q=q_{\mathrm{ext}}+\sum_jq_j$, where $q_{\mathrm{ext}}$ is $\mathcal E$-measurable and each $q_j$ is a function of the interior links of $B_j$ and of $\mathcal E$. Suppose there are $\mathcal E$-measurable events $G_j$, an $\mathcal E$-measurable $x_j$, and $p>0$ such that on $G_j$
+\[
+\mu(q_j=x_j\mid\mathcal E)\ge p,\qquad\mu(q_j=x_j+1\mid\mathcal E)\ge p .
+\]
+Then $\operatorname{Var}_\mu(Q)\ge p^2\sum_j\mu(G_j)$. In particular, if $n\ge c_0V/R^4$ and $\mu(G_j)\ge q_*$ for all $j$, then $\operatorname{Var}_\mu(Q)/V\ge c_0q_*p^2/R^4$.
+\end{lemma}
+\begin{proof}
+Given $\mathcal E$, the conditional density of the interior links is a product over boxes, since every plaquette meets the interior of at most one box. So the $q_j$ are conditionally independent and $\operatorname{Var}(Q\mid\mathcal E)=\sum_j\operatorname{Var}(q_j\mid\mathcal E)$. For a random variable $X$ with independent copy $X'$, $\operatorname{Var}X=\frac12\E(X-X')^2\ge\frac12\cdot2\,P(X=x)P(X=x+1)$. So $\operatorname{Var}(q_j\mid\mathcal E)\ge p^2\mathbf 1_{G_j}$. Finally $\operatorname{Var}Q\ge\E\operatorname{Var}(Q\mid\mathcal E)$.
+\end{proof}
+
+\begin{remark}[Topological activity, multiplicity and the twist sector]\label{rem:chivar}
+Lemma~\ref{lem:chivar} gives $\liminf_{a\to0}\chi_t(a)\ge c_0q_*p^2/R^4>0$ with $R=\kappa/\Lambda$, without a dilute-gas assumption. Its inputs are where the difficulty lies.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Locality and additivity.} The lemma needs an integer charge that is local and additive over separated boxes. The geometric charge is such a charge on admissible fields. The Wilson measure is not supported on admissible fields, so this requires either an admissibility-constrained action or a relative charge defined with a fixed boundary interpolation. The flowed charge is finite but not local, so additivity holds for it only up to tails.
+\item \emph{Uniform sector probabilities.} The bound $p$ is a fixed-exterior conditional estimate, uniform in $a$. A unit of charge in a box of size $R$ costs bare action at least $8\pi^2/g_0^2$. Its probability is governed by the size integral $\int_a^R d\rho\,\rho^{-5}(\rho\Lambda)^{11N/3}$, i.e.\ by $g(R)$ and not $g_0$, so $p$ is a renormalization-group statement at scale $R$. Changing variables between sectors needs an insertion map whose action and Jacobian changes are bounded uniformly in $a$. Its Jacobian involves the conditional covariance of Lemma~\ref{w:lem:hesscov}, the same term that obstructs the convexity route.
+\item \emph{Which susceptibility.} If lattice-scale dislocations of action $s\cdot8\pi^2/g_0^2$ with $s<12/(11N)$ exist, they supply $p$ trivially. Then $\chi_t(a)$ diverges and the bound says nothing about the continuum susceptibility (the counting of Remark~\ref{rem:vortexmodels}). So the charge must be one for which such defects are suppressed.
+\item \emph{Balance laws and the twist sector.} Writing $\chi_t=2z_a$ with $z_a=a^{-4}w_a\mathcal R_a$, or $\rho_a=a^{-2}w^\Sigma_a\mathcal R^\Sigma_a$, and requiring finite limits, restates the targets with $\mathcal R_a$, $\mathcal R^\Sigma_a$ as unknowns. The formula $\chi_t=2z_a$ holds only for an independent gas. In the twist sector, the confining quantity is the decay rate of $1-z$, not of $-\log z$ (Remark~\ref{rem:twistpos}, Theorem~\ref{thm:screenstatus}). The Tomboulis--Yaffe inequality is a theorem for the Wilson action \cite{TY85,Kan08}, not a hypothesis. $\chi_t>0$, ${\rhoT}>0$ and local non-degeneracy are logically independent targets.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[A cooling check of the dislocation exponent]\label{rem:coolcheck}
+Item (iii) of Remark~\ref{rem:chivar} and Remark~\ref{rem:BIren}(iv) depend on the smallest action $s\cdot8\pi^2/g^2$ of a lattice configuration carrying unit charge, compared with the threshold $12/(11N)=6/11$ for $SU(2)$. A regular-gauge instanton was placed in boxes of side $16$ and $20$ with $\rho=3$ and $3.5$, inside a frozen shell carrying the exact lattice pure gauge $g(x)^{-1}g(x+\hat\mu)$, $g(x)=x/|x|$, of winding $1$. It was then cooled by exact minimization of the Wilson action, one link at a time (script \texttt{anc/coolq.py}). Write $s=\sum_p(1-\frac12\Tr U_p)/2\pi^2$, so that a continuum instanton has $s=1$, and $Q_{\mathrm{cl}}$ for the clover charge normalized to $1$ for the smooth instanton. In the side-$16$ box:
+\begin{center}\small
+\begin{tabular}{rcccc}
+\toprule
+sweep & $s$ & max plaquette angle & $Q_{\mathrm{cl}}$\\\midrule
+$15$ & $1.018$ & $0.22$ & $1.00$\\
+$80$ & $0.948$ & $0.48$ & $0.85$\\
+$88$ & $0.898$ & $0.64$ & $0.69$\\
+$90$ & $0.828$ & $0.70$ & $0.54$\\
+$91$ & $0.725$ & $0.69$ & $0.39$\\
+$93$ & $0.348$ & $0.37$ & $0.12$\\
+$110$ & $0.011$ & $0.007$ & $0.00$\\\bottomrule
+\end{tabular}
+\end{center}
+The side-$20$ box gives the same profile; its collapse begins at $s\approx0.94$, at sweep $\approx180$. The instanton shrinks with $s$ slowly decreasing, as expected from $s(\rho)=1-\frac15(a/\rho)^2+\dots$, and then falls through the lattice along a path on which $s$ decreases monotonically to $0$. There is no barrier and no metastable dislocation on this path. The clover charge crosses $\frac12$ at $s\approx0.78$, between sweeps $90$ and $91$. So the charge-carrying configurations met by cooling have $s\gtrsim0.78>6/11$, and this family does not violate the threshold. This is one family, not the infimum of the action over a charge sector. At the crossing the largest plaquette angle is about $0.7$, far outside admissibility, so the answer depends on the charge definition. The decisive computation is a constrained minimization of the Wilson action at fixed geometric charge. For an admissibility-constrained action the question does not arise.
+\end{remark}
+\end{remark}
+
+\subsubsection{Slab gluing: formulation and obstruction}\label{sec:slab}
+Proposition~\ref{prop:superadd} turns the flux gap of Proposition~\ref{prop:fluxgap} into a tension, given superadditivity of $\mathcal F(n)=E_e-E_0$ on tori with $L_3=n\ell_3$, with defect $c<m_{\mathrm{SM}}/a_\diamond$. We record how far the natural proof from \textup{(Clus)} goes.
+
+\begin{lemma}[No flux label on an open slab]\label{lem:openslab}
+Let $A$ be a slab $\{c_-\le x_3\le c_+\}$ of the spatial torus with the links crossing its two faces removed, and $\mathcal H_A$ the gauge-invariant $L^2$ space of its links. For $c_-\le c<c_+$, the substitution $\Omega_c$ multiplying by $z$ the $3$-links crossing the plane $x_3=c+\frac12$ acts as the identity on $\mathcal H_A$.
+\end{lemma}
+\begin{proof}
+Let $g(x)=\mathbf 1$ for $x_3\le c$ and $g(x)=z\mathbf 1$ for $x_3>c$, $x\in A$. Under $U_{xy}\mapsto g(x)U_{xy}g(y)^{-1}$, a link with both ends on one side is unchanged because $z$ is central, and a link crossing the plane is multiplied by $z^{-1}$. So $\Omega_c^{-1}$ is the gauge transformation $g$, which acts trivially on gauge-invariant functions. On the torus the same $g$ is not single-valued, which is why $\Omega_c$ is nontrivial there.
+\end{proof}
+
+The lemma uses that $\mathcal H_A$ imposes the Gauss law at every site of $A$, including the boundary sites, so that gauge transformations with arbitrary boundary values are redundancies. If gauge transformations at the boundary sites are not quotiented out, or boundary states transform nontrivially, $g$ acts on the boundary Hilbert space as a symmetry and its center charge is a genuine label of the boundary data. The torus flux label is thus not an intrinsic bulk label of the slab: it moves into the boundary representation.
+
+\paragraph{Where the label must go.} On an open slab the electric flux can be represented only by charges on its faces: the boundary sites are not subject to the Gauss law, the slab space carries a representation of the boundary gauge group, and sector $e$ of the torus corresponds to states on which the center of the boundary gauge group at the face $x_3=c_-$ (respectively $c_+$) acts by $\omega^{e}$ (respectively $\omega^{-e}$). This is the static-charge formulation, and it reintroduces a pinned interface at each cut, the analogue of the edge of \S\ref{sec:edge}.
+
+\paragraph{The localization inequality and its defect.} To avoid the non-locality of $-\log\mathsf T$, work in the Euclidean form: with time extent $L_0\to\infty$ first, condition on the links crossing the two cut planes, of number $\asymp L_0L_1L_2$. Writing the torus partition functions in sectors $e$ and $0$ as integrals over these links of products of open-slab partition functions, the comparison
+\[
+\big(E_e-E_0\big)(n+n')\ \ge\ \big(E_e-E_0\big)(n)+\big(E_e-E_0\big)(n')-c
+\]
+holds with $c$ equal to the limit, per unit time, of the \emph{difference between sectors} of the free energy of the two cuts. Each cut free energy is extensive in its area: it is of order $L_1L_2$ per unit time in every sector. The defect $c$ is therefore bounded independently of $L_1L_2$ only if the sector-$e$ measure coincides with the vacuum measure near the cut except in a transversely localized region. That is a statement about the \emph{charged} sector. \textup{(Clus)} is a statement about the vacuum, and does not give it.
+
+\begin{definition}[Flux localization in summed form]\label{def:FL}
+Let $h(x)$ be the local action density (the plaquette terms of the Euclidean action at $x$), and let $X$ be a measurable estimator of the transverse position of the flux, for instance the centre of the excess action in a cross-section. The finite-volume sector-$e$ ground state is translation invariant, so its one-point function shows no tube at a fixed place; write it as a mixture $\langle\,\cdot\,\rangle_e=\int\langle\,\cdot\,\rangle_{e,X}\,p_e(dX)$ of states conditioned on $X$. \textup{(FL$^*$)} is the statement that, with $\delta h_e(x_\perp;X)=\langle h(x_\perp,x_3)\rangle_{e,X}-\langle h(x_\perp,x_3)\rangle_0$,
+\[
+\sup_{a,\,L_1,L_2,L_3}\ \sup_X\ \sum_{x_\perp}\big|\delta h_e(x_\perp;X)\big|\ \le\ C_{\mathrm{tube}} .
+\]
+A pointwise bound $|\delta h_e(x_\perp;X)|\le C_0e^{-m|x_\perp-X|}$ implies it with $C_{\mathrm{tube}}\lesssim C_0(1+m^{-2})$; what the gluing argument consumes is the summability, uniform in transverse volume.
+\end{definition}
+
+\begin{remark}[Outcome of the attempt, and the three targets]\label{rem:slabout}
+\textup{(i)} \emph{Established.} The flux label is not an intrinsic bulk label of an open slab (Lemma~\ref{lem:openslab}, with the boundary qualification above). Under \textup{(Clus)} alone the gluing defect is $O(L_1L_2)$ per unit time, and Proposition~\ref{prop:superadd} does not apply: \textup{(Clus)} concerns the vacuum representation, while the gluing needs control of the charged sector, a different representation of the observable algebra.
+\textup{(ii)} \emph{Missing.} \textup{(FL$^*$)}, not proved and not a hypothesis of any theorem here. The remaining argument separates into three statements, which we record as targets.
+\textup{(A$'$)} \emph{Charged-sector localization:} \textup{(FL$^*$)}.
+\textup{(B$'$)} \emph{Flux-preserving slab gluing:} a cut-and-glue construction that carries the label through the boundary representation and gives $\mathcal F(n+n')\ge\mathcal F(n)+\mathcal F(n')-c$ with $c\le C_{\mathrm{glue}}C_{\mathrm{tube}}+C_{\mathrm{boundary}}$; the boundary-state mismatch $C_{\mathrm{boundary}}$ is not controlled by summability of the bulk excess and must be estimated separately.
+\textup{(C$'$)} \emph{Tension:} if route \textup{(P)} gives $\mathcal F(n)\ge\Delta_*=m_{\mathrm{SM}}/a_\diamond$ and \textup{(B$'$)} holds with $c<\Delta_*$, then $\mathcal F(kn)\ge k\mathcal F(n)-(k-1)c$, and the tension is at least $(\Delta_*-c)/(n\ell_3)$ (Proposition~\ref{prop:superadd}). Here $\mathcal F$, $c$ and $\Delta_*$ must all be energies for the same transfer direction in units of mass, and $n\ell_3$ a physical length; $m_{\mathrm{SM}}$ is dimensionless and $\Delta_*$ has dimension mass (Remark~\ref{rem:units}).
+\textup{(iii)} \emph{A sharper question.} \textup{(FL$^*$)} would follow from a representation-theoretic statement: that the charged-sector state is a localized excitation of the vacuum representation, uniformly in $a$. Whether it is, is open; a negative answer would itself say something about the nature of the flux sector.
+\end{remark}
+
+\subsection{The area-law route through slab uniqueness}\label{sec:slabunique}
+Proposition~\ref{w:prop:SM}(ii) records Chatterjee's theorem \cite{Cha21}: at fixed coupling, decay of correlations under \emph{arbitrary} boundary conditions gives unbroken center symmetry and an area law. Its mechanism is uniqueness of slab Gibbs measures, which is exactly the control of the flux across an interface that vacuum clustering lacks (\S\ref{sec:slab}). We apply it to the block theory at $a_*$, where route \textup{(P)} supplies boundary-uniform mixing, and prove the steps that must be uniform in the blocking depth: the boundary influence (Lemmas~\ref{lem:SMK}--\ref{lem:finitediff}), the slab coupling at a common thickness (Lemmas~\ref{lem:cubecoupling}--\ref{lem:iterate}, Theorem~\ref{thm:slabunique}), and an area law for block charged loops on the torus (Proposition~\ref{prop:blockarea}).
+
+\paragraph{Setting.} $\mathscr K=\{\Phi_k:k\ge k_0\}\cup\{\Phi_\infty\}$ are the block interactions at $a_*$ under \textup{\hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}}: common range $R_0$, $\|\Phi\|\le M$, and $\|\Phi_k-\Phi_\infty\|\to0$; so $\mathscr K$ is compact in norm, and for every finite region the Gibbs densities depend continuously on $(\Phi,\text{boundary data})$. Each $\Phi_k$ satisfies \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} with constant $\lambda$ and $\alpha_m(\Phi_k)\le A$. Distances are in block units. A \emph{boundary condition} on a set $D$ of bonds is a configuration $\xi$ of the bonds outside $D$; since every $X$ with $\Phi_X\ne0$ has $\operatorname{diam}X\le R_0$, the Gibbs measure $\mu_{D,\xi}$ depends only on $\xi$ on the collar $\partial_{R_0}D$ of bonds outside $D$ within distance $R_0$, and the conditional law of $\omega_D$ given $\omega_{D^c}$ is $\mu_{D,\omega_{D^c}}$. This is the sense of ``every boundary condition'' in \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}}. Distances between bonds are $\ell^\infty$ distances between base points.
+
+\begin{lemma}[Boundary-uniform mixing on $\mathscr K$]\label{lem:SMK}
+For every $\Phi\in\mathscr K$, every cube $B$ of the block lattice, every boundary condition on $\partial B$, and all bounded $F,G$ supported in bond sets $A_F,A_G$ at distance $d$,
+\[
+|\Cov_{\Phi,B,\delta}(F,G)|\le\Big(1+\frac{8|A_F|}{eA}\Big)\|F\|_\infty\|G\|_\infty\,e^{-m'd},\qquad m'=\min\Big(\frac{\lambda m}{2A},\frac m4\Big).
+\]
+\end{lemma}
+\begin{proof}
+For $\Phi_k$ this is Proposition~\ref{w:prop:PIcov}, which applies to every cube and boundary condition by \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}}; it holds for all bounded $F,G$, gauge-invariant or not. For fixed $B$, $\delta$, $F$, $G$ the covariance is continuous in $\Phi$, so the bound passes to $\Phi_\infty$.
+\end{proof}
+
+\begin{lemma}[Boundary influence without derivatives]\label{lem:finitediff}
+Let $\Phi\in\mathscr K$, $B$ a cube, $\delta,\delta'$ boundary conditions differing on one boundary bond $u$, and $\Delta_u=H_{\delta'}-H_\delta$, the sum of the interaction terms meeting $u$. Then $\|\Delta_u\|_\infty\le J:=2M$, $\Delta_u$ is supported in the bonds within distance $R_0$ of $u$, and for bounded $f$ supported at distance $r>R_0$ from $u$,
+\[
+\mathbb E_{\delta'}f-\mathbb E_\delta f=\frac{\Cov_\delta\big(f,e^{-\Delta_u}\big)}{\mathbb E_\delta e^{-\Delta_u}},\qquad
+|\mathbb E_{\delta'}f-\mathbb E_\delta f|\le K_1e^{2J}\|f\|_\infty e^{-m'(r-R_0)},
+\]
+with $K_1=1+8|A_u|/(eA)$, $|A_u|\le C_dR_0^d$. Consequently, if $f$ is supported on a bond $e$ and $\delta_{\mathrm{near}}$ agrees with $\delta$ within distance $r$ of $e$ and equals $\mathbf 1$ elsewhere on $\partial B$, then
+\[
+\big|\mathbb E_\delta f-\mathbb E_{\delta_{\mathrm{near}}}f\big|\le C\,|B|^{(d-1)/d}\,e^{-m'(r-R_0)}\|f\|_\infty,\qquad C=c_dK_1e^{2J}.
+\]
+\end{lemma}
+\begin{proof}
+$d\mu_{\delta'}/d\mu_\delta=e^{-\Delta_u}/\mathbb E_\delta e^{-\Delta_u}$, which gives the identity. $e^{-\Delta_u}\in[e^{-J},e^J]$, so Lemma~\ref{lem:SMK} bounds the numerator by $K_1e^{J}\|f\|_\infty e^{-m'(r-R_0)}$ and the denominator is at least $e^{-J}$. For the last statement, change the boundary bonds at distance $>r$ from $e$ to $\mathbf 1$ one at a time; Lemma~\ref{lem:SMK} holds for every intermediate boundary condition, and there are at most $c_d|B|^{(d-1)/d}$ boundary bonds.
+\end{proof}
+Lemma~\ref{lem:finitediff} replaces the gradient bound of \cite[Lemma~7.1]{Cha21}, the one place where that proof differentiates the Hamiltonian, with the same conclusion and without a smoothness assumption on $\Phi$.
+
+\emph{Decaying tails.} Say that an interaction $\Phi$ satisfies \textup{(H$_\gamma$)} with constants $(M,A,m')$ if $\sup_b\sum_{X\ni b}\|\Phi_X\|_\infty e^{\gamma\operatorname{diam}X}\le M$ and the bound of Lemma~\ref{lem:SMK} holds for $\Phi$, with these $A$ and $m'$, for every cube, every boundary condition and all bounded $F,G$.
+
+\begin{lemma}[Boundary influence with exponential tails]\label{lem:finitedifftail}
+Let $\Phi$ satisfy \textup{(H$_\gamma$)} with constants $(M,A,m')$, let $\delta,\delta'$ be boundary conditions on a cube that differ at one boundary bond $u$, and $\Delta_u=H_{\delta'}-H_\delta$. For bounded $f$ supported at distance $r\ge2$ from $u$,
+\[
+|\mathbb E_{\delta'}f-\mathbb E_\delta f|\le K_\gamma\|f\|_\infty e^{-\mu r},\qquad \mu=\tfrac14\min(m',\gamma),\qquad K_\gamma=e^{4M}\Big(1+\frac{8C_d}{eA}\Big(\frac{2d}{em'}\Big)^d+4M\Big).
+\]
+\end{lemma}
+\begin{proof}
+Only terms $X\ni u$ change, each by at most $2\|\Phi_X\|_\infty$, so $\|\Delta_u\|_\infty\le J:=2M$. Let $\Delta_u^R$ be the sum over $\operatorname{diam}X\le R$. It is supported within distance $R$ of $u$, on at most $C_dR^d$ bonds, and $\|\Delta_u-\Delta_u^R\|_\infty\le2Me^{-\gamma R}$. Since $|e^{-s}-e^{-t}|\le e^J|s-t|$ for $|s|,|t|\le J$, $\|e^{-\Delta_u}-e^{-\Delta_u^R}\|_\infty\le2e^JMe^{-\gamma R}$. As in Lemma~\ref{lem:finitediff}, $\mathbb E_{\delta'}f-\mathbb E_\delta f=\Cov_\delta(f,e^{-\Delta_u})/\mathbb E_\delta e^{-\Delta_u}$ with denominator at least $e^{-J}$. Replacing $e^{-\Delta_u}$ by $e^{-\Delta_u^R}$ changes the covariance by at most $4e^JM\|f\|_\infty e^{-\gamma R}$. Take $R=r/2$; then $\operatorname{supp}\Delta_u^R$ is at distance at least $r/2$ from $\operatorname{supp}f$, and \textup{(H$_\gamma$)} bounds the remaining covariance by $(1+8C_d(r/2)^d/(eA))e^J\|f\|_\infty e^{-m'r/2}$. Hence
+\[
+|\mathbb E_{\delta'}f-\mathbb E_\delta f|\le e^{4M}\|f\|_\infty\Big[\Big(1+\frac{8C_d(r/2)^d}{eA}\Big)e^{-m'r/2}+4Me^{-\gamma r/2}\Big],
+\]
+and $\sup_{x>0}x^de^{-m'x/2}=(2d/(em'))^d$ with $x=r/2$ gives the claim.
+\end{proof}
+\noindent Truncating at $R=\theta r$ with $\theta=m'/(m'+\gamma)$ improves the rate to any value below $m'\gamma/(m'+\gamma)$. The collar radius $R_0$ of Lemma~\ref{lem:finitediff} is replaced by the distance-dependent threshold $r/2$. The corresponding forms of Lemmas~\ref{lem:cubecoupling}--\ref{lem:iterate}, which use the $R_0$-collar as Markov blanket, are not written here.
+
+\begin{lemma}[Uniform decay of chain variables]\label{lem:uniformV}
+Fix a slab thickness $N$. Suppose every $\Phi\in\mathscr K$ is invariant under the center transformation of the layer of vertical bonds between times $0$ and $1$, and has unbroken center symmetry on the infinite slab of thickness $N$: for every boundary condition, every Gibbs measure is invariant. Then, for the finitely many chain variables $f$ of a vertical chain,
+\[
+V_{\mathscr K}(R):=-\log\sup_{\Phi\in\mathscr K}\ \sup_\delta\ \sup_f\big|\mathbb E_{\Phi,R,\delta}f\big|\ \longrightarrow\ \infty\qquad(R\to\infty).
+\]
+\end{lemma}
+\begin{proof}
+If not, there are $\varepsilon>0$, $R_j\to\infty$, $\Phi_j\in\mathscr K$, boundary data $\delta_j$ and a chain variable $f$ with $|\mathbb E_{\Phi_j,R_j,\delta_j}f|\ge\varepsilon$. Pass to a subsequence with $\Phi_j\to\Phi_*\in\mathscr K$ and, by compactness of $SU(N)$ and a diagonal argument, $\delta_j\to\delta$ on every finite part of the slab. For fixed $R$, the DLR equations write $\mathbb E_{\Phi_j,R_j,\delta_j}f$ as an average of $\mathbb E_{\Phi_j,R,\eta}f$ over lateral data $\eta$ agreeing with $\delta_j$ on the temporal faces, so some $\eta_{j,R}$ has $|\mathbb E_{\Phi_j,R,\eta_{j,R}}f|\ge\varepsilon$; extract $\eta_{j,R}\to\eta_R$ and use continuity of the finite-volume kernels to get $|\mathbb E_{\Phi_*,R,\eta_R}f|\ge\varepsilon$ for every $R$. A limit point as $R\to\infty$ is, by finite range, a Gibbs measure $\mu$ for $\Phi_*$ on the infinite slab with temporal boundary $\delta$, and $|\mathbb E_\mu f|\ge\varepsilon$. The center transformation maps $f$ to $cf$ with $c\ne1$ and preserves $\mu$, so $\mathbb E_\mu f=0$, a contradiction.
+\end{proof}
+
+
+\paragraph{The slab coupling for finite-range interactions.}
+We now carry out \cite[\S\S8--11]{Cha21} for $\Phi\in\mathscr K$. The one structural change is that the Markov blanket of a region is its $R_0$-collar rather than its boundary bonds. Put
+\[
+K:=K_1e^{2J}=\Big(1+\frac{8C_dR_0^d}{eA}\Big)e^{4M},\qquad m'=\min\Big(\frac{\lambda m}{2A},\frac m4\Big),
+\]
+so that $K,m'$ depend only on $(d,R_0,M,A,\lambda,m)$.
+
+\begin{lemma}[Cube coupling; finite-range form of {\cite[Lemma~8.1]{Cha21}}]\label{lem:cubecoupling}
+Let $\Phi\in\mathscr K$, $B$ a cube, $\xi,\xi'$ boundary conditions on $B$, $\mathsf A=\{u\in\partial_{R_0}B:\xi_u\ne\xi'_u\}$, $r>R_0$, and $O_r=\{b\in B:\operatorname{dist}(b,\mathsf A)>r\}$. There is a coupling $\gamma$ of $\mu_{B,\xi}$ and $\mu_{B,\xi'}$ with
+\[
+\gamma\big(\exists\,b\in O_r:\ \omega_b\ne\omega'_b\big)\le|\mathsf A|\,K\,e^{-m'(r-R_0)},
+\]
+and $\gamma$ can be chosen to depend measurably on $(\xi,\xi')$.
+\end{lemma}
+\begin{proof}
+Enumerate $\mathsf A=\{u_1,\dots,u_q\}$ and let $\xi^{(i)}$ equal $\xi'$ on $u_1,\dots,u_i$ and $\xi$ elsewhere. Consecutive boundary conditions differ at the one bond $u_i$, at distance $>r$ from $O_r$. For $F$ on $O_r$ with $\|F\|_\infty\le1$, Lemma~\ref{lem:finitediff}, which holds for every intermediate boundary condition, gives $|\mathbb E_{\xi^{(i)}}F-\mathbb E_{\xi^{(i-1)}}F|\le Ke^{-m'(r-R_0)}$. Summing, the total variation distance of the $O_r$-marginals of $\mu_{B,\xi}$ and $\mu_{B,\xi'}$ is at most $qKe^{-m'(r-R_0)}$. Take a maximal coupling of these marginals and extend it to $B\setminus O_r$ by the two conditional laws $\mu_{B\setminus O_r,(\omega_{O_r},\xi)}$ and $\mu_{B\setminus O_r,(\omega'_{O_r},\xi')}$, drawn independently. The marginals are correct by the DLR property, and $\{\exists b\in O_r:\omega_b\ne\omega'_b\}$ has the maximal-coupling probability. The finite-volume densities are continuous in $(\omega,\xi)$ because each $\Phi_X$ is continuous, which is all that the measurability argument of \cite[Lemmas~5.1, 6.1 and \S8]{Cha21} uses.
+\end{proof}
+Compared with \cite[Lemma~8.1]{Cha21}, the factor $r^{d-1}$ is absent, because Lemma~\ref{lem:SMK} charges only the support of $e^{-\Delta_u}$, which has size $C_dR_0^d$.
+
+\emph{Thin regions.} A \emph{thin region} of half-width $N$ is a finite set of bonds $D=I\times\Lambda'$, where $I$ is an interval of $2N+1$ sites in one coordinate direction (the \emph{thin direction}) and $\Lambda'$ is a product, over the other $d-1$ directions, of intervals and of cycles $\mathbb Z_L$ with $L\ge2N+2R_0+2$. The \emph{thin collar} is the part of $\partial_{R_0}D$ outside $I$ in the thin direction; the rest is the \emph{lateral collar}. For $e\in D$, $\delta(e)$ denotes the distance from $e$ to the lateral collar (infinite if every lateral direction is a cycle). Let $\mathcal B$ be the set of cubes of side $2N$ contained in $D$; each spans $I$, so its own collar meets the outside of $D$ only through the thin collar and the lateral collar of $D$. Let $\mu=\mu_{D,\xi}$ and $\mu'=\mu_{D,\xi'}$, where $\xi=\xi'$ on the thin collar. For a coupling $\gamma$ of $\mu,\mu'$ put $\rho(\gamma,e)=\gamma(\omega_e\ne\omega'_e)$ for $e\in D$ and $\rho(\gamma,u)=\mathbf 1\{\xi_u\ne\xi'_u\}$ for $u\notin D$. The \emph{local update} $\tau_B\gamma$ keeps $(\omega,\omega')$ off $B$ and resamples $(\omega_B,\omega'_B)$ from the coupling of Lemma~\ref{lem:cubecoupling} for the boundary conditions $(\omega_{D\setminus B},\xi)$, $(\omega'_{D\setminus B},\xi')$. By the DLR property, $\tau_B\gamma$ is again a coupling of $\mu,\mu'$. Write $\mathrm{Lat}(B)$ for the bonds of $\partial_{R_0}B$ not in the thin collar of $D$, $U(e)=\{u:\operatorname{dist}(u,e)\le r\}$ and $V(e)=\{u:\operatorname{dist}(u,e)\le2N+R_0+1\}$.
+
+\begin{lemma}[Collar local update; finite-range form of {\cite[Lemma~9.1]{Cha21}}]\label{lem:localupdate}
+If $e\notin B$, then $\rho(\tau_B\gamma,e)=\rho(\gamma,e)$. If $e\in B$ and $R_0<r$, then
+\[
+\rho(\tau_B\gamma,e)\le Ke^{-m'(r-R_0)}\sum_{u\in\mathrm{Lat}(B)}\rho(\gamma,u)+\sum_{u\in\mathrm{Lat}(B)\cap U(e)}\rho(\gamma,u).
+\]
+\end{lemma}
+\begin{proof}
+The first claim holds because $\tau_B$ does not move bonds off $B$. Let $e\in B$ and condition on $(\omega,\omega')$ off $B$. The disagreement set $\mathsf A$ of the two boundary conditions on $B$ lies in $\mathrm{Lat}(B)$, since $\xi=\xi'$ on the thin collar. By Lemma~\ref{lem:cubecoupling}, $\omega_e\ne\omega'_e$ after the update has conditional probability at most $\mathbf 1\{\operatorname{dist}(e,\mathsf A)\le r\}+|\mathsf A|Ke^{-m'(r-R_0)}$. Bound the indicator by $\sum_{u\in\mathrm{Lat}(B)\cap U(e)}\mathbf 1\{u\in\mathsf A\}$ and $|\mathsf A|$ by $\sum_{u\in\mathrm{Lat}(B)}\mathbf 1\{u\in\mathsf A\}$, and take expectations.
+\end{proof}
+
+\begin{lemma}[Global update and iteration; finite-range form of {\cite[Lemmas~10.1, 11.1]{Cha21}}]\label{lem:iterate}
+Let $\tau\gamma=|\mathcal B|^{-1}\sum_{B\in\mathcal B}\tau_B\gamma$ and $\mathcal B(e)=\{B\in\mathcal B:e\in B\}$. Then, with $c_*=c_*(d)$,
+\[
+\rho(\tau\gamma,e)\le\Big(1-\frac{|\mathcal B(e)|}{|\mathcal B|}\Big)\rho(\gamma,e)+\frac{c_*R_0N^{d-2}}{|\mathcal B|}\Big[Ke^{-m'(r-R_0)}\sum_{u\in V(e)}\rho(\gamma,u)+\sum_{u\in U(e)}\rho(\gamma,u)\Big].
+\]
+Let $r=\lfloor(\log N)^2\rfloor$ and let $N_0$ be the least integer such that for every $N\ge N_0$: $R_0<r\le N$, $N\ge R_0+1$, and
+\[
+a_1(N):=\frac{c_*R_0K\,d\,(4N+2R_0+3)^d}{N}e^{-m'(r-R_0)}\le\tfrac14,\qquad a_2(N):=\frac{c_*R_0\,d\,(2r+1)^d}{N}\le\tfrac14 .
+\]
+$N_0$ is finite and depends only on $(d,R_0,M,A,\lambda,m)$. For every $\Phi\in\mathscr K$, every thin region of half-width $N\ge N_0$ and all $\xi,\xi'$ agreeing on the thin collar, there is a coupling $\gamma$ of $\mu_{D,\xi}$ and $\mu_{D,\xi'}$ with
+\[
+\rho(\gamma,e)\le2\cdot2^{-\delta(e)/(2N+R_0+1)}\qquad(e\in D).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Global update.} Average Lemma~\ref{lem:localupdate} over $\mathcal B$. Cubes not containing $e$ leave $\rho(\cdot,e)$ unchanged, which gives the first term. For the others, exchange the sums. A bond $u$ lies in $\mathrm{Lat}(B)$ for at most $(2N+2R_0+2)^{d-1}-(2N+1)^{d-1}\le c_*R_0N^{d-2}$ cubes $B\in\mathcal B$, using $N\ge R_0\ge1$; and $u\in\mathrm{Lat}(B)$ with $e\in B$ forces $u\in V(e)$.
+
+\emph{Limit coupling.} Start from $\gamma_0=\mu\otimes\mu'$ and put $\gamma_n=\tau^n\gamma_0$ and $p(e)=\limsup_n\rho(\gamma_n,e)$, with $p(u)=\rho(\gamma_0,u)$ off $D$. The configuration space is compact, so a subsequence converges weakly to some $\gamma$, which is a coupling of $\mu,\mu'$; $\{\omega_e\ne\omega'_e\}$ is open, so $\rho(\gamma,e)\le p(e)$. Taking $\limsup$ in the global update, whose sums are finite,
+\[
+\frac{|\mathcal B(e)|}{|\mathcal B|}\,p(e)\le\frac{c_*R_0N^{d-2}}{|\mathcal B|}\Big[Ke^{-m'(r-R_0)}|V(e)|\max_{V(e)}p+|U(e)|\max_{U(e)}p\Big].
+\]
+
+\emph{Contraction.} If $\delta(e)\ge2N+1$, every lateral translate of a cube through $e$ lies in $D$, so $|\mathcal B(e)|\ge N^{d-1}$. With $|V(e)|\le d(4N+2R_0+3)^d$, $|U(e)|\le d(2r+1)^d$ and $U(e)\subset V(e)$ (as $r\le N$), this gives $p(e)\le(a_1+a_2)\max_{V(e)}p\le\frac12\max_{V(e)}p$.
+
+\emph{Iteration.} Put $s=2N+R_0+1$; then $\delta(e')\ge\delta(e)-s$ for $e'\in V(e)$. By induction on $j\ge0$, $p\le2^{-j}$ wherever $\delta>2N+1+(j-1)s$. For $j=0$ this is $p\le1$. For the inductive step, such an $e$ has $\delta(e)>2N+1$, so $p(e)\le\frac12\max_{V(e)}p$, and every $e'\in V(e)$ has $\delta(e')>2N+1+(j-2)s$. Taking $j=\lceil(\delta(e)-2N-1)/s\rceil$ and using $(2N+1)/s\le1$ gives the bound. Finally, $a_1,a_2\to0$ as $N\to\infty$, the first faster than any power of $N$, so $N_0<\infty$. The constants entering $a_1,a_2$ are $d,R_0,K,m',c_*$.
+\end{proof}
+
+\begin{theorem}[Slab uniqueness at a common thickness]\label{thm:slabunique}
+Let $N\ge N_0$ (Lemma~\ref{lem:iterate}). For every $\Phi\in\mathscr K$ and every configuration $\delta$ of the thin collar of the infinite slab $S_N=\{-N,\dots,N\}\times\mathbb Z^{d-1}$, there is exactly one Gibbs measure for $\Phi$ on $S_N$ with thin-collar data $\delta$. Quantitatively, if $f$ is bounded and supported on bonds within lateral distance $\varrho$ of the origin, then for any two boundary conditions $\xi,\xi'$ on $S_{N,M}=\{-N,\dots,N\}\times\{-M,\dots,M\}^{d-1}$ that agree on the thin collar,
+\[
+|\mathbb E_{S_{N,M},\xi}f-\mathbb E_{S_{N,M},\xi'}f|\le4\|f\|_\infty\,|\operatorname{supp}f|\,2^{-(M-\varrho)/(2N+R_0+1)}.
+\]
+If moreover \textup{(P2$^{\mathrm{loc}}$)} holds (Remark~\ref{rem:slabunique}(i)), the hypothesis of Lemma~\ref{lem:uniformV} holds at every thickness $N\ge N_0$, so $V_{\mathscr K}(R)\to\infty$.
+\end{theorem}
+\begin{proof}
+The bound is Lemma~\ref{lem:iterate} with $|\mathbb E_\xi f-\mathbb E_{\xi'}f|\le2\|f\|_\infty\sum_{e\in\operatorname{supp}f}\rho(\gamma,e)$. If $\nu,\nu'$ are Gibbs measures on $S_N$ with thin-collar data $\delta$, the DLR equations write $\nu f$ and $\nu'f$ as averages of $\mathbb E_{S_{N,M},\zeta}f$ over boundary conditions $\zeta$ equal to $\delta$ on the thin collar. Hence $|\nu f-\nu'f|$ is at most the bound, which tends to $0$ as $M\to\infty$. A local $f$ is arbitrary, so $\nu=\nu'$. Under \textup{(P2$^{\mathrm{loc}}$)}, the center rotation of the layer of thin-direction bonds between two interior sites maps the specification of $\Phi$ with data $\delta$ to itself. So it maps the unique Gibbs measure to itself, and every chain variable, which it multiplies by $c\ne1$, has mean zero. This is the hypothesis of Lemma~\ref{lem:uniformV}.
+\end{proof}
+Theorem~\ref{thm:slabunique} resolves item (ii) of the previous version of this route: the common thickness exists, with $N_0$ explicit in the route-(P) constants. Unlike \cite{Cha21}, whose hypothesis is decay of correlations under all boundary conditions at one coupling, the input here is Lemma~\ref{lem:SMK}, uniform over $\mathscr K$ and hence over the blocking depth.
+
+\paragraph{An area law for block charged loops on the torus.}
+On the block torus $\mathbb T=\mathbb Z_{L_0}\times\mathbb Z_{L_1}\times\mathbb Z_{L_2}\times\mathbb Z_{L_3}$, take direction $3$ as the thin direction. Split $\mathbb Z_{L_3}$ into $K_3=\lfloor L_3/(2N_0+R_0+2)\rfloor$ intervals $I_k$ of $2N_0+1$ sites, separated by gaps of at least $R_0+1$ sites. Let $S_k$ be the bonds with both endpoints over $I_k$, and $\Gamma$ the remaining bonds. No term of $\Phi$ meets two different $S_k$, so given $\omega_\Gamma$ the $\omega_{S_k}$ are independent with laws $\mu_{S_k,\omega_\Gamma}$. Let $c_k$ be the middle site of $I_k$, and $g_k$ the multiplication by $z=e^{2\pi i/N}$ of the direction-$3$ bonds from $x_3=c_k$ to $c_k+1$ (with base points in a set specified when used). A function $f$ of bonds of $S_k$ has \emph{charge $e$ at $k$} if $f\circ g_k=z^ef$, where $g_k$ acts on the bonds of $\operatorname{supp}f$. A \emph{slab product in the window $W$} is $F=h\prod_kf_k$, where $f_k$ is a bounded function of the bonds of $S_k$ with base points at times in $W$, and $h$ a bounded function of the bonds of $\Gamma$ at times in $W$.
+
+\begin{proposition}[Block charged loops obey an area law]\label{prop:blockarea}
+Assume \textup{(P2$^{\mathrm{loc}}$)}, $L_1,L_2\ge2N_0+2R_0+2$ and $L_3\ge2N_0+R_0+2$. Let $F$ be a slab product in $[0,w]$ and $G=h'\prod_kf'_k$ a slab product in $[t,t+w]$ with every $f'_k$ of charge $e\ne0$ at $k$. If $t\ge4w+4R_0$ and $L_0\ge3t$, then
+\[
+|\mathbb E_{\Phi,\mathbb T}[F\,G]|\le\|h\|\|h'\|\prod_{k=1}^{K_3}\frac{4\|f_k\|\|f'_k\|\,|\operatorname{supp}f'_k|}{|1-z^e|}\,2^{-(t/2-w-R_0)/(2N_0+R_0+1)} .
+\]
+In particular, $|\mathbb E[F\,G]|\le C_{F,G}\,e^{-\kappa t}$ with $\kappa=K_3\log2/(2(2N_0+R_0+1))$, uniformly in $\Phi\in\mathscr K$, $L_0\ge3t$ and $L_1,L_2$.
+\end{proposition}
+\begin{proof}
+By conditional independence, $\mathbb E[FG]=\mathbb E\big[hh'\prod_k\mathbb E_{S_k,\omega_\Gamma}[f_kf'_k]\big]$, so it suffices to bound each factor uniformly in $\omega_\Gamma$. Fix $k$. Let $D$ be the bonds of $S_k$ with base-point time in $(t/2,L_0-t/2)$. This is a thin region of half-width $N_0$, with lateral directions an interval in direction $0$ and the cycles $\mathbb Z_{L_1},\mathbb Z_{L_2}$. Moreover $f_k$ is a function of bonds outside $D$, and $\operatorname{supp}f'_k\subset D$ lies at distance at least $t/2-w$ from the lateral collar. Then $\mathbb E_{S_k,\omega_\Gamma}[f_kf'_k]=\mathbb E[f_k\,\mathbb E_{D,\xi}f'_k]$, with $\xi=\omega_{D^c}$.
+
+Let $g$ multiply by $z$ the bonds of $D$ that cross from $x_3=c_k$ to $c_k+1$. The change of variables $\omega_D\mapsto g\omega_D$ preserves Haar measure. By \textup{(P2$^{\mathrm{loc}}$)}, each term with $\Phi_X(g^{-1}\omega_D,\xi)\ne\Phi_X(\omega_D,\xi)$ equals $\Phi_X(\omega_D,\tilde\xi)$, where $\tilde\xi$ multiplies the crossing bonds of $\xi$ by $z$. Hence $z^e\,\mathbb E_{D,\xi}f'_k=\mathbb E_{D,\xi}[f'_k\circ g]=\mathbb E_{D,\tilde\xi}f'_k$. Here $\xi$ and $\tilde\xi$ agree on the thin collar, which lies in $\Gamma$ (since $c_k$ is interior to $I_k$), and differ only on crossing bonds within $R_0$ of the two faces of $D$ in direction $0$. Lemma~\ref{lem:iterate}, with $\delta\ge t/2-w-R_0$ on $\operatorname{supp}f'_k$, gives
+\[
+|1-z^e|\,|\mathbb E_{D,\xi}f'_k|\le2\|f'_k\|\sum_{b\in\operatorname{supp}f'_k}\rho(\gamma,b)\le4\|f'_k\|\,|\operatorname{supp}f'_k|\,2^{-(t/2-w-R_0)/(2N_0+R_0+1)}.
+\]
+Multiply by $\|f_k\|$ and take the product over $k$.
+\end{proof}
+In physical units, with $L_3^{\mathrm{phys}}=a_*L_3$ and $t^{\mathrm{phys}}=a_*t$, the rate is
+\[
+\frac{\kappa}{a_*}\ \ge\ \sigma_{\mathrm{blk}}\,L_3^{\mathrm{phys}}-\frac{\log2}{2(2N_0+R_0+1)a_*},\qquad \sigma_{\mathrm{blk}}=\frac{\log2}{2(2N_0+R_0+1)(2N_0+R_0+2)\,a_*^2},
+\]
+of dimension mass$^2$ and independent of $a$. A block winding loop $\operatorname{tr}\prod_{b\in\mathcal P}U_b$ along a block path $\mathcal P$ winding once in direction $3$ expands, over matrix indices at the $\Gamma$-bonds, into at most $N^{2K_3}$ slab products, each of whose slab factors contains one crossing bond and so has charge $1$ at $k$. Proposition~\ref{prop:blockarea} therefore gives, for block winding loops $\psi$,
+\begin{equation}\label{eq:blockH2}
+|\langle\bar\psi(0)\psi(t)\rangle|\le C_\psi\,e^{-(\sigma_{\mathrm{blk}}L_3^{\mathrm{phys}}-c)\,t^{\mathrm{phys}}},
+\end{equation}
+which is \textup{(H2$_u$)} of Corollary~\ref{w:cor:minimal} for block-measurable charged loops. Here $c=\log2/(2(2N_0+R_0+1)a_*)$ and $C_\psi$ includes the factor $N^{4K_3}$.
+
+\begin{remark}[What remains on this route]\label{rem:slabunique}
+\textup{(i)} \emph{(P2$^{\mathrm{loc}}$)}: each $\Phi_X$ is invariant under multiplication by a center element of the bonds of $X$ crossing a lattice hyperplane in the positive direction. It holds whenever each $\Phi_X$ is invariant under gauge transformations at the vertices of its bonds and $R_0$ is smaller than the torus sides: restricted to such an $X$, the rotation is the center-valued gauge transformation equal to $z$ on one side of the hyperplane. If the block Hamiltonian $H_\Phi$ is gauge invariant, as it is for a gauge-covariant blocking map, termwise invariance can always be arranged: replace each $\Phi_X$ by its Haar average over the gauge transformations at the vertices of its bonds. For a finite region $D$, write $H_D$ for the sum of the terms meeting $D$. The averaged $\bar H_D=\int H_D(g\,\cdot)\,dg$ differs from $H_D$ by a function of the exterior configuration alone, because $H_\Phi$ is gauge invariant. So every conditional law, and hence the specification, is unchanged. The range does not grow, $\|\bar\Phi\|\le\|\Phi\|$, and averaging is a norm contraction, so $\mathscr K$ stays compact. The rotation of the bonds of $X$ crossing a hyperplane is the center-valued gauge transformation equal to $z$ on one side, because $X$ does not wrap the torus, so $\bar\Phi_X$ is invariant under it by right invariance of Haar measure. So \textup{(P2$^{\mathrm{loc}}$)} holds for gauge-covariant blockings and is not an additional hypothesis.
+
+\textup{(ii)} \emph{Common thickness: done} (Theorem~\ref{thm:slabunique}).
+
+\textup{(iii)} \emph{From block loops to the flux sector: see \S\ref{sec:bridge}.} Equation~\eqref{eq:blockH2} controls block-measurable charged loops. Theorem~\ref{w:thm:fluxloop} needs every charged $\psi$ of one time slice of the original lattice. In the fine theory, which is reflection positive, a block observable $F$ supported in a time strip defines a vector $[F]$ in the charge-$e$ sector, and \eqref{eq:blockH2} places the spectral measure of $[F]$ in $[\sigma_{\mathrm{blk}}L_3-c,\infty)$, provided the blocking is reflection covariant: a spectral measure obeying $\int e^{-tx}d\nu_F\le C_Fe^{-\kappa t}$ for all $t$ has no mass below $\kappa$. Hence:
+\begin{gather*}
+\textup{(Cyc)}\quad\text{the block charged vectors $[F]$ are dense in $P_e\mathscr H_s$}\\
+\Longrightarrow\quad E_e-E_0\ge\sigma_{\mathrm{blk}}L_3-c\quad\Longrightarrow\quad{\rhoT}\ge\sigma_{\mathrm{blk}}-c/L_3 .
+\end{gather*}
+It is enough that the lowest state of each sector $e\ne0$ has nonzero overlap with some $[F]$. The route through fine observables does not supply (Cyc). Step~2 of Theorem~\ref{w:thm:hybrid} splits a fine correlation into a block term, covered by \eqref{eq:blockH2}, and a fibre term $\mathbb E[\Cov(\bar\psi(0),\psi(t)\mid V)]$. The fibre term is bounded by \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(ii) at rate $\kappa_{\mathrm f}$, independent of $L_3$. So the missing input is one of: (Cyc); a charged-fibre estimate at rate proportional to $L_3$; or an expression of $Z_e/Z^0$, which is invariant under blocking (Theorem~\ref{thm:fluxmeasure}(ii)), as a block expectation to which Proposition~\ref{prop:blockarea} applies.
+
+With \textup{(P2$^{\mathrm{loc}}$)} and one of these, the vortex route's area-law target ${\rhoT}>0$ follows from the route-\textup{(P)} inputs. No hypothesis on pinned twists, \textup{\hlink{cond:M}{(M)}} or \textup{(FL$^*$)} is used. The restriction $L_1,L_2\ge(2N_0+2R_0+2)a_*$ excludes small transverse tori, where center symmetry in a compact direction may break and \textup{(P)} need not hold.
+\end{remark}
+
+\subsection{From the block area law to the flux sector}\label{sec:bridge}
+This subsection treats item (iii) of Remark~\ref{rem:slabunique}. Lemma~\ref{lem:bridgeexact} collects the exact identities. Proposition~\ref{prop:blocksector} proves that the block specification has an area law for its own flux sectors. Theorem~\ref{thm:nogo} shows that the block data cannot determine the physical sector law. Theorem~\ref{thm:bridge} derives ${\rhoT}>0$ from the one fibre property that Theorem~\ref{thm:nogo} shows to be unavoidable.
+
+\paragraph{Setting.} The blocking map $q$ from the fine torus to the block torus at $a_*$ is gauge covariant and center covariant: for a lattice hyperplane between block layers in direction $3$, multiplying the fine bonds crossing it by $z$ multiplies the block bonds crossing it by $z$. Hence the twisted fine torus is mapped to the twisted block torus. By Remark~\ref{rem:slabunique}(i), $\Phi$ is termwise gauge invariant and satisfies \textup{(P2$^{\mathrm{loc}}$)}. Fine twist ratios are $z(k)=Z(k)/Z(0)$, $k\in\mathbb Z_N$, for the twist in the $(0,3)$ plaquettes (Theorem~\ref{thm:fluxmeasure}). All block lengths are in units of $a_*$, and $L_0=nR_0$.
+
+\emph{Block transfer operator.} In block temporal gauge, with every temporal bond set to $\mathbf 1$ except one layer, a gauge-invariant expectation on the block torus is an integral over the spatial bonds. Let $\Sigma$ be the spatial bonds with base times in $[0,R_0)$, a \emph{thick slice}. Since $\operatorname{diam}X\le R_0$, every term of $\Phi$ meets at most two consecutive thick slices. Write $H_\Phi=\sum_j\big(h(\sigma_j)+w(\sigma_j,\sigma_{j+1})\big)$ and $K(\sigma,\sigma')=e^{-h(\sigma)-w(\sigma,\sigma')}$, a strictly positive continuous kernel on $\Sigma\times\Sigma$. The remaining temporal layer acts as the average $\Pi$ over time-independent gauge transformations of the slice, and $K$ commutes with $\Pi$ by termwise gauge invariance. Write $A=K\Pi$ on $\mathscr K_\Sigma=\Pi L^2(\Sigma)$. Let $\Omega_{\mathrm b}$ multiply by $z$ the bonds of $\Sigma$ crossing $x_3=c_1$. It commutes with $A$ by \textup{(P2$^{\mathrm{loc}}$)}, and on $\mathscr K_\Sigma$ it does not depend on $c_1$, because two such rotations differ by a time-independent gauge transformation. Let $P^{\mathrm b}_e$ be its spectral projections. The block twist ratio, the twist ratio of the specification $\Phi$ itself, is
+\[
+z_{\mathrm{blk}}(k)=\frac{\Tr(\Omega_{\mathrm b}^kA^n)}{\Tr(A^n)}=\sum_e\omega^{ek}\,\nu_{\mathrm{blk}}(e),\qquad\nu_{\mathrm{blk}}(e)=\frac{\Tr(P^{\mathrm b}_eA^n)}{\Tr(A^n)} .
+\]
+\emph{Fibre twist remainder.} Let $\Delta_k=H^{(k)}_\Phi-H_\Phi$ be the change of the block Hamiltonian under the block twist; it is supported within $R_0$ of the twist plane. Put $\Xi_k=Y_{k_c}-\Delta_k$, where $Y_{k_c}=-\log\mathbb E[e^{-Y}\mid\mathcal G_{k_c}]$ (Theorem~\ref{thm:exact}).
+
+\begin{lemma}[Exact identities]\label{lem:bridgeexact}
+\textup{(i)} $z(k)=\mathbb E_\Phi[e^{-Y_{k_c}}]=\mathbb E_\Phi[e^{-\Delta_k-\Xi_k}]$ and $z_{\mathrm{blk}}(k)=\mathbb E_\Phi[e^{-\Delta_k}]$. Hence $z\equiv z_{\mathrm{blk}}$ whenever $\Xi_k\equiv0$.
+
+\textup{(ii)} $Z_e/Z^0=\mathbb E_\Phi[\varrho_e]$ with $\varrho_e=N^{-1}\sum_k\omega^{-ek}e^{-Y_{k_c}}$. Each $e^{-Y_{k_c}}$, and therefore $\varrho_e$, is invariant under $\Omega_{\mathrm b}$ applied at all times.
+
+\textup{(iii)} If $\psi$ is a fine observable with $\psi\circ\Omega=z^e\psi$, then $\mathbb E[\psi\mid\mathcal G_{k_c}]\circ\Omega_{\mathrm b}=z^e\,\mathbb E[\psi\mid\mathcal G_{k_c}]$.
+\end{lemma}
+\begin{proof}
+(i) The first equality is Theorem~\ref{thm:exact}(i) at depth $k_c$, and the second is the definition of $\Xi_k$. The block identity is the ratio of the twisted to the untwisted block partition function, written as an expectation. (ii) Fourier inversion of (i) over $\mathbb Z_N$, as in Theorem~\ref{thm:fluxmeasure}. The twisted and untwisted fine measures are both invariant under the center rotation of the bonds crossing a hyperplane at all times, because each plaquette, the twisted ones included, contains such bonds in pairs. By center covariance of $q$, the block marginals and their density $e^{-Y_{k_c}}/z$ are invariant. (iii) $\mu$ is $\Omega$-invariant and $q\circ\Omega=\Omega_{\mathrm b}\circ q$.
+\end{proof}
+By Lemma~\ref{lem:bridgeexact}(ii), the sector ratio is exactly a block expectation, but of a function that is neutral under the center rotation. Proposition~\ref{prop:blockarea} gains its factor in each slab only from a charged slab factor, so it does not apply to $\varrho_e$. Applying it to $\varrho_e$ would replace the physical sector ratio by a different observable. The usable link is instead (i): it splits the physical twist ratio into the twist ratio of the block specification and the fibre remainder $\Xi_k$.
+
+\begin{proposition}[The block specification has an area law for its flux sectors]\label{prop:blocksector}
+Assume the setting of \S\ref{sec:slabunique} and $L_1,L_2\ge2N_0+2R_0+2$. Let $r$ be the spectral radius of $A$ and $r_e$ that of $A$ on $P^{\mathrm b}_e\mathscr K_\Sigma$. For $e\ne0$,
+\[
+r_e\le r\,e^{-\kappa R_0},\qquad\kappa=\frac{K_3\log2}{2(2N_0+R_0+1)},
+\]
+and there are $n_0$ and $C_{\mathrm{blk}}=8(N-1)\|A\|_{\mathrm{HS}}^2/r^2$, both independent of $L_0$, such that for $n\ge n_0$
+\[
+\nu_{\mathrm{blk}}(e)\le\tfrac{2\|A\|_{\mathrm{HS}}^2}{r^2}\,e^{-\kappa R_0(n-2)}\quad(e\ne0),\qquad|1-z_{\mathrm{blk}}(k)|\le C_{\mathrm{blk}}\,e^{-\kappa(L_0-2R_0)} .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Perron--Frobenius.} $A$ has the strictly positive continuous kernel $\int K(\sigma,g\sigma')\,dg$ on the compact space $\Sigma$. By Jentzsch's theorem, $r$ is a simple eigenvalue with continuous eigenvectors $\varphi_0,\psi_0>0$ of $A$ and $A^{\mathsf T}$, and the rest of the spectrum lies in a disc of radius $r_2<r$. $A$ is Hilbert--Schmidt, so $A^n$ is trace class for $n\ge2$.
+
+\emph{Correlations.} For $\Pi$-invariant bounded $F,G$ on $\Sigma$, the torus correlation is $\mathbb E[F(0)G(m)]=\Tr(M_FA^mM_GA^{n-m})/\Tr A^n$. As $n\to\infty$ this tends to $\langle\psi_0,M_FA^mM_G\varphi_0\rangle/(r^m\langle\psi_0,\varphi_0\rangle)$, in the bilinear pairing.
+
+\emph{Area law on a dense set.} A gauge transform of a slab product is a slab product with the same per-slab charges, norms and supports. Proposition~\ref{prop:blockarea} therefore applies, with uniform constants, to the averages $\Pi s$ of slab products in the window $[0,R_0)$, written in temporal gauge as functions of the spatial bonds transported along the temporal bonds of their own slab. With $t=mR_0$ and $L_0\ge3t$, it gives $|\langle\psi_0F,A^mG\varphi_0\rangle|\le C_{F,G}\,r^me^{-\kappa R_0m}$ for $F$ in $\mathcal D=\{\Pi s\}$ and $G$ in $\mathcal D_e=\{\Pi s: s\text{ of charge $e$ at every }k\}$. $\mathcal D$ is dense in $\mathscr K_\Sigma$. To see that $\mathcal D_e$ is dense in $P^{\mathrm b}_e\mathscr K_\Sigma$, take $g$ in that space. Then $g$ has charge $e$ at every $c_k$, because on $\mathscr K_\Sigma$ the rotations at $c_k$ and $c_1$ coincide. Approximate $g$ in $L^2$ by finite sums of slab products, which are dense by Stone--Weierstrass. Apply the per-slab charge projections, which fix $g$ and act factorwise, and then $\Pi$. Multiplication by $\varphi_0$ and by $\psi_0$ is bounded and boundedly invertible, so $\psi_0\mathcal D$ and $\varphi_0\mathcal D_e$ are dense.
+
+\emph{Spectral radius.} Suppose $r_e>re^{-\kappa R_0}$. Let $P$ be the Riesz projection of $A|_{P_e^{\mathrm b}}$ for its finitely many eigenvalues of modulus $r_e$; then $P\ne0$ and $P$ has finite rank. For $u,v$ in the dense sets, $\langle u,A^mv\rangle=\langle u,A^mPv\rangle+O((r_e-\delta)^m)$. The first term is $r_e^m\sum_jp_j(m)e^{im\theta_j}$ with polynomials $p_j$ and distinct $\theta_j$, and it vanishes identically only if $\langle u,Pv\rangle=0$. Choose $u,v$ with $\langle u,Pv\rangle\ne0$. A nonzero exponential polynomial with unimodular frequencies is not $o(\rho^m)$ for any $\rho<r_e$, which contradicts the bound $C\,r^me^{-\kappa R_0m}$.
+
+\emph{Traces.} By Lidskii's and Weyl's inequalities, $|\Tr(P^{\mathrm b}_eA^n)|\le r_e^{n-2}\|A\|_{\mathrm{HS}}^2$, and $\Tr A^n\ge r^n-r_2^{n-2}\|A\|_{\mathrm{HS}}^2\ge\frac12r^n$ for $n\ge n_0$. Finally $|1-z_{\mathrm{blk}}(k)|\le\sum_{e\ne0}|1-\omega^{ek}|\,|\nu_{\mathrm{blk}}(e)|$.
+\end{proof}
+Proposition~\ref{prop:blocksector} needs no reflection positivity of the block theory: the Perron--Frobenius structure of a finite-range Gibbs kernel replaces it. Inside the block theory, (Cyc) is automatic, because every gauge-invariant charged function of a block slice is a block observable.
+
+\begin{theorem}[No-go: block data do not determine the flux sector]\label{thm:nogo}
+For every fine theory and blocking map satisfying the hypotheses of \S\S\ref{sec:slabunique}--\ref{sec:bridge}, there is another with the same block law, the same block specification $\Phi$, the same local gauge-invariant observables and their correlations, and hence the same conclusions of Lemmas~\ref{lem:SMK}--\ref{lem:iterate}, Theorem~\ref{thm:slabunique} and Propositions~\ref{prop:blockarea}--\ref{prop:blocksector}, which is reflection positive and satisfies Theorem~\ref{thm:exact}, and in which $E_e=E_0$ for every $e$, so that ${\rhoT}=0$ at every spacing and on every torus. In it, $\Xi_k\equiv+\infty$ for $k\ne0$, and the lowest state of each sector $e\ne0$ is orthogonal to every vector of block charge $e$.
+\end{theorem}
+\begin{proof}
+Adjoin an independent flat $\mathbb Z_N$ gauge field $\sigma$ with weight $\prod_p\mathbf 1\{\sigma_p=1\}$. The center rotation and the twist act on $(U,\sigma)$ diagonally; the twisted $\sigma$-weight on a seam plaquette is $\mathbf 1\{z^k\sigma_p=1\}$. Keep $q(U,\sigma)=q(U)$, which remains gauge and center covariant.
+
+\emph{Unchanged data.} $\sigma$ is independent of $U$ and invisible to $q$, so the block law and $\Phi$ are unchanged. A local gauge-invariant observable depends on $\sigma$ only through contractible $\sigma$-holonomies, which equal $1$, so the local algebra and its correlations are unchanged. The weight $\mathbf 1\{\sigma_p=1\}=N^{-1}\sum_\chi\chi(\sigma_p)$ is a positive combination of characters, so the product theory is reflection positive.
+
+\emph{Collapse of the sector law.} For fixed $(x_1,x_2)$, every bond of the $(0,3)$ two-torus appears in two of its plaquettes with opposite orientations, so $\prod_p\sigma_p=1$ over it. The twisted constraint requires $z^{-k}$ on its one seam plaquette and $1$ elsewhere. So for $k\ne0$ the twisted $\sigma$-integral vanishes, $Z(k)=Z_U(k)\cdot0$, and $z(k)=0$. Then $\nu(e)=N^{-3}$ for every $e\in\Z_N^3$, $1-z_T=1$, and Theorem~\ref{w:thm:rho2} gives $\min_{e\ne0}(E_e-E_0)=0$. Also $r_k=\mathbb E[e^{-Y}\mid\mathcal G_{k_c}]=0$, so $\Xi_k=+\infty$, while $z_{\mathrm{blk}}=z_U$.
+
+\emph{Orthogonality.} The state space is $\mathscr H_U\otimes\mathscr H_\sigma$, where $\mathscr H_\sigma$ is spanned by the flat classes, labelled by their holonomies, with trivial dynamics. $\Omega$ acts as $\Omega_U\otimes\Omega_\sigma$. Let $\chi_q$ be the charge-$q$ eigenvectors of $\Omega_\sigma$, the Fourier modes in the direction-$3$ holonomy. The lowest state of total charge $e$ is $\varphi_0^U\otimes\chi_e$, at energy $E_0$. A vector of block charge $e$ in the total charge-$e$ sector is $(f\varphi_0^U)\otimes\chi_0$ with $\Omega_U$-charge $e$, which is orthogonal to $\chi_e$.
+\end{proof}
+Theorem~\ref{thm:nogo} is the precise obstruction. Every estimate proved so far concerns the block law, and the block law determines $z_{\mathrm{blk}}$, not $z$. The two are linked only through the fibre remainder $\Xi_k$, which the block data do not constrain. The obstruction is structural. Including $\sigma$ in the blocking would put the flat $\mathbb Z_N$ field into the block law, and its slab measures break center symmetry, contradicting Theorem~\ref{thm:slabunique}; so route-\textup{(P)} inputs and hidden flux cannot both be removed by choosing the map differently. The same counterexample shows that nonzero overlap of block charged vectors with the lowest sector state is not automatic. It must come from a property of the fine theory.
+
+\paragraph{No bridge from the periodic $U$-law.} Theorem~\ref{thm:nogo} has a consequence for every quantity computed from the $U$-field alone. Throughout, $T$ ranges over the class of theories of Theorem~\ref{thm:nogo}, $T'$ denotes the theory it assigns to $T$, and $\mu^L_T$ is the law of the $U$-field of $T$ under periodic boundary conditions on the torus of side $L$.
+
+\begin{definition}[$U$-determined quantities]\label{def:Udet}
+A map $\Psi$ from the class to $[-\infty,\infty]$ is \emph{$U$-determined} if $\Psi(T)=\Psi(\tilde T)$ whenever $\mu^L_T=\mu^L_{\tilde T}$ for every $L$.
+\end{definition}
+
+\begin{lemma}[Gauge-invariant, gauge-fixed and Ward quantities are $U$-determined]\label{lem:Udet}\emph{(proved)}
+The following are $U$-determined, and so is every function of countably many of them.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\E_T[F(U)]$ for a measurable $F$, gauge invariant or not, whenever the integral is defined.
+\item $\E_T[G(U^{s(U)})]$ for measurable $G$, where $s$ is a measurable selector of lattice Landau gauge: $s(U)$ maximizes $\Phi_U(g)=\sum_{e=(x,y)}\operatorname{Re}\Tr(g_xU_eg_y^{-1})$ over $g\in G^{\Lambda}$. In particular the expectations of the ordered eigenvalues of the lattice Faddeev--Popov matrix $M(U)$, among them $\lambda_{\min}$ and $\lambda_2$, of $\det M(U)$, of the indicator of the Gribov region $\{\lambda_{\min}\ge0\}$, and, on the measurable set where they are defined, of the slopes and second-order coefficients of $\lambda_{\min}$ at simple horizon points.
+\item The same with $s(U)$ replaced by a random choice among the maximizers, made independently of every other field.
+\item Any quantity obtained from Ward or Slavnov--Taylor identities, which are equalities among expectations of the types (i)--(iii) once the ghosts are integrated out into $\det M(U)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\E_T[F(U)]=\int F\,d\mu^L_T$. (ii) The map $(U,g)\mapsto\Phi_U(g)$ is continuous and $G^\Lambda$ is compact, so the set of maximizers is nonempty and compact for each $U$, and the maximizer correspondence is upper hemicontinuous with compact values. The measurable maximum theorem \cite[Theorem~18.19]{AB06} gives a measurable selector $s$, which uses $U$ alone. At a maximizer, the lattice Faddeev--Popov matrix $M(U)$ is the Hessian of $-\Phi_{U^{s(U)}}$ at the identity on the complement of constant gauge transformations: a real symmetric matrix whose entries are polynomials in the entries of $U^{s(U)}$. Its ordered eigenvalues are $1$-Lipschitz in the matrix by Weyl's inequality, its determinant is a polynomial, and $\{\lambda_{\min}\ge0\}$ is closed. All these are therefore measurable functions of $U$, and their expectations are integrals against $\mu^L_T$. The slopes and second-order coefficients are given by first- and second-order perturbation formulas in the entries of $M$ and its simple zero mode, measurable on the set where the zero is simple. (iii) The choice is made with a fixed auxiliary law independent of all fields, so the joint law of $U$ and the choice is $\mu^L_T$ times that law. (iv) Integrating out the ghosts replaces them by $\det M(U)$, so every term of such an identity is of type (i)--(iii).
+\end{proof}
+
+\begin{lemma}[$T$ and $T'$ have the same periodic $U$-law]\label{lem:sameUlaw}\emph{(proved)}
+For every $L$, $\mu^L_{T'}=\mu^L_T$.
+\end{lemma}
+\begin{proof}
+Under periodic boundary conditions the measure of $T'$ is the measure of $T$ times the weight $\prod_p\mathbf 1\{\sigma_p=1\}$ on an independent centre field $\sigma$ (proof of Theorem~\ref{thm:nogo}). This weight does not involve $U$ and has positive total mass, since $\sigma\equiv1$ satisfies it. Integrating $\sigma$ out leaves the measure of $T$ up to a positive constant, which normalization removes.
+\end{proof}
+
+\begin{lemma}[The flux tension of $T'$ vanishes]\label{lem:twinrho}\emph{(proved)}
+${\rhoT}(T')=0$ at every spacing and on every torus, while the twisted partition functions of $T'$ vanish: $Z_{T'}(k)=Z_U(k)\cdot0$ for $k\ne0$.
+\end{lemma}
+\begin{proof}
+This is Theorem~\ref{thm:nogo}. In its proof the twisted $\sigma$-integral vanishes for $k\ne0$, so $z(k)=0$ and $\nu(e)$ is uniform. Then $1-z_T=1$, and Theorem~\ref{w:thm:rho2} gives $\min_{e\ne0}(E_e-E_0)=0$.
+\end{proof}
+
+\begin{theorem}[No $U$-determined lower bound on the flux tension]\label{prop:nofpbridge}\emph{(proved)}
+Let $\Psi$ be $U$-determined. If ${\rhoT}(T)\ge\Psi(T)$ for every $T$ in the class, then $\Psi(T)\le0$ for every $T$ in the class. In particular no $U$-determined $\Psi$ yields ${\rhoT}\ge\rho_*>0$ on the class.
+\end{theorem}
+\begin{proof}
+Suppose $\Psi(T)>0$ for some $T$. By Lemma~\ref{lem:sameUlaw}, $\mu^L_{T'}=\mu^L_T$ for every $L$, so $\Psi(T')=\Psi(T)>0$ by Definition~\ref{def:Udet}. The hypothesis applied to $T'$ gives ${\rhoT}(T')\ge\Psi(T')>0$, which contradicts Lemma~\ref{lem:twinrho}.
+\end{proof}
+\noindent Applied to the density chain this gives Corollary~\ref{sh:cor:nobridge}: no inequality ${\rhoT}\ge c\,\rho_2^{\mathrm{dens}}$ holds on the class. Corollary~\ref{sh:cor:quasilocal} and Remark~\ref{sh:rem:images}(ii) record the same fact for every quasi-local property.
+
+
+\begin{corollary}[Gauge-fixed data]\label{cor:nofpdata}\emph{(proved)}
+No bound of the form ${\rhoT}\ge\Psi>0$, valid on the class, can have for $\Psi$ a function of the quantities of Lemma~\ref{lem:Udet}: the Faddeev--Popov floor $\lambda_2$ or $L^2\lambda_2$, the Gribov-region probability, horizon slopes or second-order coefficients, $\det M$, gauge-invariant expectations, or consequences of Ward and Slavnov--Taylor identities.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:Udet} each such $\Psi$ is $U$-determined; apply Theorem~\ref{prop:nofpbridge}.
+\end{proof}
+
+\begin{corollary}[What a proof of $(\mathfrak T)$ must use]\label{cor:mustuse}\emph{(proved)}
+Let $T_W$ be the Wilson theory and $T_W'$ the theory of Theorem~\ref{thm:nogo} for it. No set of hypotheses satisfied by both $T_W$ and $T_W'$ implies ${\rhoT}(T_W)\ge\rho_*>0$. The two theories have the same periodic $U$-law, block law, block specification and local gauge-invariant correlations, and differ in their twisted partition functions, $Z_W(k)=Z_U(k)>0$ against $0$, and in the extra $\sigma$-sector of $T_W'$.
+\end{corollary}
+\begin{proof}
+If such hypotheses implied ${\rhoT}(T_W)\ge\rho_*>0$, they would imply the same for $T_W'$, contradicting Lemma~\ref{lem:twinrho}. The list of shared data is Theorem~\ref{thm:nogo} and Lemma~\ref{lem:sameUlaw}; the differences are Lemma~\ref{lem:twinrho} and the construction of $T_W'$.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:mustuse} constrains which hypotheses a proof can use. Since $T_W$ has no $\sigma$-sector, the property separating it from $T_W'$ that is available about $T_W$ is in the twisted sector: its twisted weight is generated by $U$ alone, $Z_W(k)=\int e^{-S_k(U)}\,dU$. In this sense a lower bound on ${\rhoT}$ for the Wilson theory must come from its twisted partition functions. This reading is drawn from the counterexample; it is not a separate theorem on how such a proof is built.
+\end{remark}
+
+\begin{remark}[The Faddeev--Popov operator]\label{rem:fpoperator}
+(i) \emph{Ordering.} $\partial_\mu D^A_\mu\varphi-D^A_\mu\partial_\mu\varphi=[\partial_\mu A_\mu,\varphi]$, so $-\partial\cdot D_A=-D_A\cdot\partial$ exactly on the Landau slice $\partial\cdot A=0$. With anti-Hermitian $A$, $(-\partial_\mu D^A_\mu)^*=-D^A_\mu\partial_\mu$, so $M_A$ is symmetric exactly on that slice; the Gribov region, its horizon $\partial F_L=\{\lambda_{\min}(M_A)=0\}$ and the spectral statements about them live there. (ii) \emph{Gauge.} $M_A$ is not gauge covariant. With $A^g_\mu=gA_\mu g^{-1}-(\partial_\mu g)g^{-1}$, $D^{A^g}_\mu(g\omega g^{-1})=g(D^A_\mu\omega)g^{-1}$, and the product rule gives the exact defect $M_{A^g}(g\omega g^{-1})=g(M_A\omega)g^{-1}-\big[(\partial_\mu g)g^{-1},\,g(D^A_\mu\omega)g^{-1}\big]$, which vanishes for constant $g$. The covariant operator $-D_A\cdot D_A$ has a gauge-invariant spectrum and no horizon. (iii) \emph{The constant-Cartan stratum} ($SU(2)$, $A=s\,\mathbf e_1T_3$ constant, $k=2\pi/L$). The nonconstant spectrum is $|\kappa|^2$ on Cartan modes and $|\kappa|^2\pm\kappa\cdot a$ on charged modes, $\kappa\in k\Z^4\setminus\{0\}$. At distance $t=k-s$ from the horizon $\lambda_{\min}=kt$ exactly. On the horizon there are two nonconstant zero modes and the next eigenvalue is $k^2$, so $L^2\lambda_2(M_A)=4\pi^2$ there. Along $A(t)=A_0+tB$, $M'\varphi=-[B_\mu,\partial_\mu\varphi]$; on this stratum $M'\psi_0=k\psi_0$, so the slope, the gap and the constant of the linear window are $c_0=K=k$ and $g_0=k^2$, and the window has width $t_0=c_0g_0/2K^2=\pi/L$. Every scale vanishes as $L\to\infty$. These values were checked numerically for $L=4,10,40$. (iv) By Corollary~\ref{cor:nofpdata}, none of these quantities bounds ${\rhoT}$ from below on the class of Theorem~\ref{thm:nogo}.
+\end{remark}
+
+\paragraph{Faddeev--Popov geometry at fixed volume.} The next two results concern the Landau slice $\partial\cdot A=0$ on $\mathbb T^4_L$ at fixed $L$. They use the linear law for the lowest Faddeev--Popov eigenvalue at a simple horizon point, $\frac{c_0}2t\le\lambda_{\min}(t)\le Kt$ for $0\le t\le t_0=c_0g_0/(2K^2)$, where $g_0$ is the gap above the zero eigenvalue, $c_0$ the slope along the path and $K=\|M'\psi_0\|$; this is proved in the author's companion work on the Faddeev--Popov spectral floor and is cited, not reproved, here. Distances are taken in one Hilbert norm $\|\cdot\|$ on the slice, fixed in advance; the same norm defines nearest points, normals and the Lipschitz constant.
+
+\begin{proposition}[Horizon distance equivalence at fixed $L$]\label{prop:distequiv}\emph{(proved, given the cited linear law)}
+Let $\Gamma\subset\partial F_L$ be a patch of simple horizon points on which $\partial F_L$ is $C^2$, and suppose $c_0\ge c>0$, $g_0\ge g>0$ and $K\le\bar K$ on $\Gamma$, with $c_0$ the slope along the unit normal. Suppose $\lambda_{\min}$ is Lipschitz on the slice with constant $\mathrm{Lip}_L$. If $\operatorname{dist}(A,\partial F_L)\le cg/(2\bar K^2)$ and the nearest horizon point of $A$ lies in $\Gamma$, then
+\[
+\tfrac c2\,\operatorname{dist}(A,\partial F_L)\ \le\ \lambda_{\min}(A)\ \le\ \mathrm{Lip}_L\,\operatorname{dist}(A,\partial F_L).
+\]
+\end{proposition}
+\begin{proof}
+Upper bound: if $A_*$ is a nearest horizon point, $\lambda_{\min}(A)=|\lambda_{\min}(A)-\lambda_{\min}(A_*)|\le\mathrm{Lip}_L\|A-A_*\|$. Lower bound: since $\partial F_L$ is $C^2$ near $\Gamma$, small distances are attained and $A=A_*+d\,\nu$ with $d=\operatorname{dist}(A,\partial F_L)$ and $\nu$ the unit normal at $A_*$. Along this path $t=d$, and $d\le cg/(2\bar K^2)\le c_0g_0/(2K^2)$, so the linear law gives $\lambda_{\min}(A)\ge\frac{c_0}2d\ge\frac c2d$.
+\end{proof}
+
+\begin{remark}[Scope and norm]\label{rem:distequiv}
+On the lattice, $\lambda_{\min}$ is Lipschitz by Weyl's inequality and the slice is finite-dimensional; in the continuum, local Lipschitz continuity in $L^4$ follows from the form bound for $M_A$, with a constant depending on the low modes. The constants depend on the norm. On the constant-Cartan stratum ($SU(2)$, Remark~\ref{rem:fpoperator}(iii)), a constant field of amplitude $s$ has $L^4$ norm $|s|L$, so in the $L^4$ norm $\lambda_{\min}=(2\pi/L^2)\operatorname{dist}$ exactly along the normal, on the window $\operatorname{dist}\le\pi$: the window is independent of $L$, the slope vanishes as $L\to\infty$. By Corollary~\ref{cor:nofpdata}, no statement of this kind bounds ${\rhoT}$ from below.
+\end{remark}
+
+\begin{proposition}[Negative moments of the normalized floor]\label{prop:negmoments}\emph{(proved; conditional on (PM$'$))}
+Let $\mathbb P_{a,L}$ be the Wilson measure transported to Landau gauge by the measurable selection of Lemma~\ref{lem:Udet}, distances be taken in $L^4$, and $\Lambda_L=L^2\lambda_{\min}$. Suppose that, uniformly in $0<a<a_0$ and $L\ge L_0$,
+\[
+\begin{aligned}
+&\textup{(PM$'$)}\qquad \mathbb P_{a,L}\big(\operatorname{dist}(A,\partial F_L)\le\varepsilon\big)\le C\varepsilon^\alpha\quad(0<\varepsilon\le\varepsilon_1),\\
+&\phantom{\textup{(PM$'$)}}\qquad \Lambda_L(A)\ge c\,\min\big(\operatorname{dist}(A,\partial F_L),\varepsilon_1\big)\ \text{for all }A,
+\end{aligned}
+\]
+with $\Lambda_L>0$ almost surely. Then for $0<s<\alpha$,
+\[
+\sup_{a<a_0,\ L\ge L_0}\E_{a,L}\big[\Lambda_L^{-s}\big]\ \le\ (c\varepsilon_1)^{-s}+\frac{C\,c^{-\alpha}s}{\alpha-s}\,(c\varepsilon_1)^{\alpha-s}.
+\]
+\end{proposition}
+\begin{proof}
+For $0<t\le c\varepsilon_1$, $\{\Lambda_L\le t\}\subseteq\{\operatorname{dist}\le t/c\}$, so $\mathbb P(\Lambda_L\le t)\le C(t/c)^\alpha$. Write $\E[\Lambda_L^{-s}]=\int_0^\infty su^{s-1}\mathbb P(\Lambda_L<u^{-1})\,du$ and split at $u_*=(c\varepsilon_1)^{-1}$. The part $u\le u_*$ is at most $u_*^s$. For $u>u_*$, $u^{-1}<c\varepsilon_1$, so the integrand is at most $sC c^{-\alpha}u^{s-1-\alpha}$, whose integral over $(u_*,\infty)$ is $Cc^{-\alpha}s\,u_*^{s-\alpha}/(\alpha-s)$ since $s<\alpha$.
+\end{proof}
+
+\begin{remark}[Why the normalization, and what remains]\label{rem:negmoments}
+(i) Without the factor $L^2$ the statement is vacuous for large $L$: the floor satisfies $\lambda_{\min}\le\lambda_2(M_A)\le(2\pi/L)^2$ for every background, so $\E[\lambda_{\min}^{-s}]\ge(L/2\pi)^{2s}\to\infty$, and a bound $\lambda_{\min}\ge c\operatorname{dist}$ with $c$ uniform in $L$ would force $\mathbb P(\operatorname{dist}\le\varepsilon)=1$ for large $L$. On the Cartan stratum $\Lambda_L=2\pi\operatorname{dist}_{L^4}$, so $c=2\pi$ is uniform there. (ii) Whether (PM$'$) holds is open. The heuristic that in large volume the gauge-fixed measure concentrates near the Gribov horizon is the risk; (PM$'$) is testable on the lattice by Landau gauge fixing and a Lanczos computation of $\lambda_{\min}$ at several $(a,L)$. (iii) $\E[\Lambda_L^{-s}]$ is $U$-determined, so by Corollary~\ref{cor:nofpdata} it does not bound ${\rhoT}$. Theorem~\ref{prop:nofpbridge} concerns ${\rhoT}$ only: it does not exclude $U$-determined inputs to $\hyperref[core:G]{(\mathfrak G)}$, but no bridge from (PM$'$) or from the Faddeev--Popov spectrum to Hypotheses~\ref{ct:hyp:V2} or~\ref{ct:hyp:V3} is established.
+\end{remark}
+
+\begin{theorem}[Conditional bridge to the flux tension]\label{thm:bridge}
+Assume the setting of \S\ref{sec:slabunique}, route \textup{(P)} (so that Proposition~\ref{prop:fluxgap} gives $E_e-E_0\ge m_\ast:=m_{\mathrm{SM}}/a_\diamond$), $L_1,L_2\ge(2N_0+2R_0+2)a_*$, and
+\[
+\textup{(TW$_q$)}\qquad|z(1)-z_{\mathrm{blk}}(1)|\le C_{\mathrm f}\,e^{-\sigma_{\mathrm f}L_0L_3}\qquad\text{for all }L_0,
+\]
+with $\sigma_{\mathrm f}\in(0,\infty]$ independent of $a$ and of the torus, and $C_{\mathrm f}=C_{\mathrm f}(L_0)$ subexponential: $L_0^{-1}\log C_{\mathrm f}(L_0)\to0$ at fixed $a,L_1,L_2,L_3$. Then for every $e\ne0$, with $\sigma_{\mathrm{blk}}$ and $c=\log2/(2(2N_0+R_0+1)a_*)$ as in \eqref{eq:blockH2},
+\[
+E_e-E_0\ \ge\ \max\Big\{\min\big(\sigma_{\mathrm{blk}}L_3-c,\ \sigma_{\mathrm f}L_3\big),\ m_*\Big\},\qquad
+{\rhoT}\ \ge\ \min\Big(\frac{\sigma_{\mathrm{blk}}\,m_*}{m_*+c},\ \sigma_{\mathrm f}\Big)>0,
+\]
+uniformly in $a$, in $L_3$, and in $L_1,L_2\ge(2N_0+2R_0+2)a_*$.
+\end{theorem}
+\begin{proof}
+$z(1)$ is real. By Proposition~\ref{prop:blocksector} and \textup{(TW$_q$)}, $1-z(1)\le C_{\mathrm{blk}}e^{-(\kappa/a_*)(L_0-2R_0a_*)}+C_{\mathrm f}e^{-\sigma_{\mathrm f}L_0L_3}$ in physical units. The proof of Lemma~\ref{w:lem:eflux} gives $e^{-L_0(E_e-E_0)}\le C'(1-z(1))$, with $C'=\Tr T^2/(c_N\|T\|^2)$ independent of $L_0$. Take $-L_0^{-1}\log$ and let $L_0\to\infty$; the prefactors $C',C_{\mathrm{blk}}$ and $C_{\mathrm f}(L_0)$ drop out, being independent of $L_0$ or subexponential in it. This gives $E_e-E_0\ge\min(\kappa/a_*,\sigma_{\mathrm f}L_3)$, and use $\kappa/a_*\ge\sigma_{\mathrm{blk}}L_3-c$, the computation before \eqref{eq:blockH2}. That comparison holds for every $L_3$, because $\kappa=K_3\log2/(2(2N_0+R_0+1))$ with $K_3=\lfloor L_3/(2N_0+R_0+2)\rfloor$ the number of slabs, which grows linearly in $L_3$, and $\lfloor x\rfloor\ge x-1$. It would fail for large $L_3$ only if $K_3$ were held fixed. For the tension, $\max(\sigma_{\mathrm{blk}}-c/L_3,\,m_*/L_3)\ge\sigma_{\mathrm{blk}}m_*/(m_*+c)$: if $L_3\ge(m_*+c)/\sigma_{\mathrm{blk}}$ the first term is at least this, and otherwise the second is.
+\end{proof}
+
+\begin{remark}[Audit of Theorem~\ref{thm:bridge}]\label{rem:bridgeaudit}
+\emph{Two gaps, kept separate.} Proposition~\ref{prop:blocksector} bounds the block specification's transfer operator: $r_e/r\le e^{-\kappa R_0}$, which is a statement about $\Phi$ alone. The physical quantity is the fine $E_e-E_0$. It enters only through the fine trace inequality of Lemma~\ref{w:lem:eflux}, applied to the fine twist ratio $z(1)$. The block bound reaches $z(1)$ only through \textup{(TW$_q$)}.
+
+\emph{Order of limits.} At fixed $a$ and $L_1,L_2,L_3$, the limit $L_0\to\infty$ is taken first, as in Definition~\ref{w:def:rho2}. The constants $C'$, $C_{\mathrm{blk}}$, $n_0$ and $C_{\mathrm f}(L_0)$ may depend on $a$ and on the transverse sides; only the rates survive the limit.
+
+\emph{Uniformity of the rates.} $\kappa$ depends on $(N_0,R_0,K_3)$, and $N_0$ on $(d,R_0,M,A,\lambda,m)$ alone (Lemma~\ref{lem:iterate}). $m_*=m_{\mathrm{SM}}/a_\diamond$ holds for every torus (Proposition~\ref{prop:fluxgap}). $\sigma_{\mathrm f}$ is assumed independent of $a$ and of the torus. Hence the final bound depends on none of $a$, $L_3$, $L_1$, $L_2$.
+
+\emph{Range of validity.} The bound requires:
+\begin{itemize}
+\item spacings with $k\ge k_0$, the depths in $\mathscr K$;
+\item torus sides that are multiples of $a_*$ and $L_0\in R_0a_*\mathbb N$, so that the block lattice and the thick slices are defined;
+\item $L_1,L_2\ge(2N_0+2R_0+2)a_*$.
+\end{itemize}
+For flux in direction $i\ne3$, the same argument applies with the roles of $L_3$ and $L_i$ exchanged, and with the corresponding transverse conditions.
+
+\emph{Absent constants.} No constant depends on $L_0$ after the limit, and $c$ does not depend on $L_3$. The combination with $m_*$ removes the additive $c$ uniformly, by the two-case argument in the proof.
+\end{remark}
+
+\begin{remark}[Status of the bridge]\label{rem:bridge}
+The passage from the block area law to ${\rhoT}$ has three exact parts and one estimate.
+\begin{itemize}
+\item \emph{Exact identity:} Lemma~\ref{lem:bridgeexact}(i).
+\item \emph{Charges survive blocking:} Lemma~\ref{lem:bridgeexact}(iii).
+\item \emph{Proved block statement:} Proposition~\ref{prop:blocksector}.
+\item \emph{Spectral conversion with explicit constants:} Theorem~\ref{thm:bridge}.
+\item \emph{The estimate:} \textup{(TW$_q$)}.
+\end{itemize}
+By Theorem~\ref{thm:nogo}, some fibre condition of this kind cannot be avoided. \textup{(TW$_q$)} is a statement about the fluctuations below $a_*$ alone: they carry no center flux that the block field does not see, up to an area-law error. It is the first point at which the weak-coupling structure of the Wilson action must enter, since the counterexample satisfies every block-level hypothesis. The natural attack is the tower of Theorem~\ref{thm:exact}: write $\Xi_{k_c}$ as a sum of single-step fibre twist responses. In a gauge-covariant blocking, center flux through a block plaquette is visible in the block field, so a single-step fibre response can only come from flux that crosses the step's fibre without changing any block holonomy. Bounding that with the thin-vortex cost of Proposition~\ref{w:prop:monopole} is the next target. We do not claim ${\rhoT}>0$.
+\end{remark}
+
+\subsection{The fibre twist remainder}\label{sec:fibre}
+By Theorem~\ref{thm:nogo}, \textup{(TW$_q$)} is a property of the fluctuations below $a_*$. Here we decompose the fibre remainder $\Xi$ exactly over the renormalization-group steps. We then identify exactly which fibre configurations can contribute to each step, and reduce \textup{(TW$_q$)} to one single-step free-energy estimate, with explicit constants and summation over scales.
+
+\paragraph{Seams and seam terms.} Fix the twist plane at a dual point $p$ of the $(0,3)$ two-torus of the $a_*$-lattice, extended over directions $1,2$; $p$ is then a dual point at every depth $j\le k_c$. Let $V_j$ be the field at depth $j$, at spacing $a_j=b^ja$, with $V_0=U$, $V_{j+1}=q_j(V_j)$, and each $q_j$ block-local, gauge covariant and center covariant. A \emph{sheet move} $g_{p\to p'}$ multiplies by $z$ the depth-$j$ bonds crossing a three-dimensional sheet of depth-$(j+1)$ block faces whose boundary is the twist plane at $p'$ minus the one at $p$. By center covariance, $q_j\circ g_{p\to p'}=g^{\mathrm b}_{p\to p'}\circ q_j$. For a local term $\Phi_X$ whose $(0,3)$-projection $\pi(X)$ misses a dual point $p'$ (we say $X$ is \emph{not full}), put $\Phi^p_X=\Phi_X\circ g_{p\to p'}$. By \textup{(P2$^{\mathrm{loc}}$)} this does not depend on the choice of $p'$ or of the sheet: two choices differ on $X$ by a center-valued gauge transformation, since $X$ does not wrap the torus. For full $X$ put $\Phi^p_X=\Phi_X$. For $H=\sum_X\Phi_X$ let $\Delta^p(H)=\sum_X(\Phi^p_X-\Phi_X)$. At depth $0$, $\Delta^p$ of the Wilson action is the fine twist action, so $\Delta_0=Y$.
+
+\begin{lemma}[Exact tower for the fibre remainder]\label{lem:tower}
+Suppose the law of $V_j$ is $\propto e^{-H_j}$ with $H_j=\sum_X\Phi_{j,X}$, for $0\le j\le k_c$, and put $\Delta_j=\Delta^p(H_j)$ and $\Xi_j=Y_j-\Delta_j$, with $Y_j$ as in Theorem~\ref{thm:exact}. Define the \emph{single-step fibre twist response}
+\[
+\varepsilon_j(V_{j+1})=-\log\mathbb E\big[e^{-\Delta_j}\mid V_{j+1}\big]-\Delta_{j+1}(V_{j+1})=-\log\frac{Z^{\,p}_{\mathrm{fib},j}(V_{j+1})}{Z_{\mathrm{fib},j}(V_{j+1})}-\Delta_{j+1}(V_{j+1}),
+\]
+where $Z_{\mathrm{fib},j}$ and $Z^p_{\mathrm{fib},j}$ are the integrals of $e^{-H_j}$ and $e^{-H_j-\Delta_j}$ over the fibre $\{q_j(V_j)=V_{j+1}\}$. Then $\Xi_0=0$ and, exactly,
+\[
+\Xi_{j+1}=\varepsilon_j-\log\widehat{\mathbb E}_j\big[e^{-\Xi_j}\big],\qquad\text{hence}\qquad\|\Xi_{k_c}\|_\infty\le\sum_{j<k_c}\|\varepsilon_j\|_\infty,
+\]
+where $\widehat{\mathbb E}_j$ is the fibre measure tilted by $e^{-\Delta_j}$ and normalized.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:exact}(i), $e^{-Y_{j+1}}=\mathbb E[e^{-Y_j}\mid V_{j+1}]=\mathbb E[e^{-\Delta_j}e^{-\Xi_j}\mid V_{j+1}]$. Factor out $\mathbb E[e^{-\Delta_j}\mid V_{j+1}]$. The conditional law of $V_j$ given $V_{j+1}$ is $e^{-H_j}$ restricted to the fibre, so this factor is $Z^p_{\mathrm{fib},j}/Z_{\mathrm{fib},j}$. Taking logarithms gives the recursion, and $|\log\widehat{\mathbb E}_j[e^{-\Xi_j}]|\le\|\Xi_j\|_\infty$.
+\end{proof}
+The accumulation over scales is therefore additive in the single-step responses. Nothing compounds multiplicatively.
+
+\begin{lemma}[Covering principle]\label{lem:covering}
+Let $V_{j+1}$ be fixed. Suppose
+\[
+\log Z_{\mathrm{fib},j}=\sum_C\phi_C(V_{j+1}),\qquad \log Z^p_{\mathrm{fib},j}=\sum_C\phi^p_C(V_{j+1}),
+\]
+are cluster expansions over connected clusters $C$ of depth-$(j+1)$ blocks. Assume they are built from the local Boltzmann factors of $H_j$ and $H_j+\Delta_j$ by the same algebraic rules, with $\phi_C$ and $\phi^p_C$ depending only on factors within distance $r$ of $C$. Call $C$ \emph{full} if the $r$-neighbourhood of $\pi(C)$ covers the $(0,3)$ two-torus of the depth-$(j+1)$ lattice. Then:
+\begin{enumerate}[(a)]
+\item $\phi^p_C(V_{j+1})=\phi_C(g^{\mathrm b}_{p\to p'}V_{j+1})$ for every non-full $C$, where $p'$ is any dual point at distance more than $r$ from $\pi(C)$;
+\item grouping by support, $H_{j+1}=-\sum_C\phi_C$ up to a constant, so that $\Phi_{j+1,X}=-\sum_{\operatorname{supp}C=X}\phi_C$;
+\item exactly,
+\[
+\varepsilon_j(V_{j+1})=-\sum_{C\text{ full}}\big(\phi^p_C(V_{j+1})-\phi_C(V_{j+1})\big).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The change of variables $V_j\mapsto g_{p\to p'}V_j$ preserves Haar measure. It maps the fibre over $V_{j+1}$ onto the fibre over $g^{\mathrm b}_{p\to p'}V_{j+1}$, and termwise maps the Boltzmann factors of $H_j+\Delta^p(H_j)$ to those of $H_j+\Delta^{p'}(H_j)$. The plaquettes of the Wilson action, and by induction the terms of $H_j$, satisfy \textup{(P2$^{\mathrm{loc}}$)}. So every polymer activity, and hence every cluster term, transforms covariantly: $\phi^p_C(V_{j+1})=\phi^{p'}_C(g^{\mathrm b}V_{j+1})$. If $p'$ is farther than $r$ from $\pi(C)$, no seam factor enters $\phi^{p'}_C$, so $\phi^{p'}_C=\phi_C$. (b) is the definition of the depth-$(j+1)$ interaction by the expansion. (c) By (a) and (b), the non-full clusters contribute $-\sum_{X\text{ not full}}(\Phi_{j+1,X}\circ g^{\mathrm b}-\Phi_{j+1,X})=-\Delta_{j+1}$. Full supports contribute nothing to $\Delta_{j+1}$ by convention.
+\end{proof}
+Lemma~\ref{lem:covering} is the precise form of ``flux visible in the block field is already represented there.'' Every fibre fluctuation whose influence misses one dual point of the $(0,3)$ torus is a change of variables away from untwisted, and is absorbed exactly into the coarse seam term $\Delta_{j+1}$. Only fluctuations that sweep the entire $(0,3)$ torus can register the twist.
+
+\begin{hypothesis}[\textup{(FCE$_\tau$)}: fibre cluster expansion with size decay]\label{hyp:FCE}
+For every $a\le a_*L^{-k_0}$, every $j<k_c$ and every $V_{j+1}$, both fibre partition functions admit expansions as in Lemma~\ref{lem:covering}, with range $r$ and
+\[
+\sum_{C\ni x}\big(|\phi_C|+|\phi^p_C|\big)\,e^{\tau|C|}\le1\qquad\text{for every block }x,
+\]
+with $\tau>0$ and $r$ independent of $a$, $j$, $V_{j+1}$ and the volume. At the last step, the grouped interaction is $\Phi\in\mathscr K$ on non-full supports. Its full-support part $H^{\mathrm{full}}$ is bounded as above, being a sum of full clusters.
+\end{hypothesis}
+
+\begin{theorem}[Reduction of \textup{(TW$_q$)} to one single-step estimate]\label{thm:FCE}
+Assume \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}} and put $\theta=\tau/(2r+1)^2$, $A_*=L_0L_3/a_*^2$, $|\Lambda_*|=4L_0L_1L_2L_3/a_*^4$. If $\theta A_*\ge1$, then
+\[
+\|\varepsilon_j\|_\infty\le2|\Lambda_{j+1}|\,e^{-\theta A_{j+1}},\qquad
+\|\Xi\|_\infty\le C_b\,|\Lambda_*|\,e^{-\theta A_*},\qquad C_b=2\sum_{m\ge0}b^{4m}e^{-(b^{2m}-1)},
+\]
+where $A_{j+1}=L_0L_3/a_{j+1}^2$ and $|\Lambda_{j+1}|$ is the number of depth-$(j+1)$ bonds. Consequently \textup{(TW$_q$)} holds with
+\[
+\sigma_{\mathrm f}=\frac{\tau}{(2r+1)^2a_*^2},\qquad C_{\mathrm f}(L_0)=4(C_b+2)\,|\Lambda_*|,
+\]
+which is linear in $L_0$, hence subexponential, and independent of $a$.
+\end{theorem}
+\begin{proof}
+A full cluster satisfies $(2r+1)^2|C|\ge A_{j+1}$, because the $r$-neighbourhood of the projection of each block covers at most $(2r+1)^2$ dual points. Rooting at a block, Lemma~\ref{lem:covering}(c) and \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}} give $\|\varepsilon_j\|_\infty\le\sum_x\sum_{C\ni x,\,|C|\ge A_{j+1}/(2r+1)^2}(|\phi_C|+|\phi^p_C|)\le2|\Lambda_{j+1}|e^{-\theta A_{j+1}}$. With $m=k_c-1-j$, $|\Lambda_{j+1}|=b^{4m}|\Lambda_*|$ and $A_{j+1}=b^{2m}A_*$, so Lemma~\ref{lem:tower} gives
+\[
+\|\Xi\|_\infty\le2|\Lambda_*|e^{-\theta A_*}\sum_{m\ge0}b^{4m}e^{-\theta A_*(b^{2m}-1)}\le C_b|\Lambda_*|e^{-\theta A_*},
+\]
+using $\theta A_*\ge1$. The sum is over all depths, so the bound does not grow with $k_c\sim\log_b(a_*/a)$.
+
+For \textup{(TW$_q$)}, the block law is $\mu_{\Phi+\mathrm{full}}\propto e^{-H_\Phi-H^{\mathrm{full}}}$. Its density with respect to $\mu_\Phi$ lies in $[e^{-2h},e^{2h}]$, where $h=\|H^{\mathrm{full}}\|_\infty\le|\Lambda_*|e^{-\theta A_*}$ by the same rooting. By Lemma~\ref{lem:bridgeexact}(i), $z=\mathbb E_{\Phi+\mathrm{full}}[e^{-\Delta-\Xi}]$ and $z_{\mathrm{blk}}=\mathbb E_\Phi[e^{-\Delta}]$. Since $e^{-\Delta}\ge0$, $z/z_{\mathrm{blk}}\in[e^{-x},e^{x}]$ with $x=\|\Xi\|_\infty+2h$, so $|z-z_{\mathrm{blk}}|\le z_{\mathrm{blk}}(e^x-1)\le2z_{\mathrm{blk}}x$ for $x\le1$. With $z_{\mathrm{blk}}\le2$ for large $L_0$ (Proposition~\ref{prop:blocksector}), $|z-z_{\mathrm{blk}}|\le4(C_b+2)|\Lambda_*|e^{-\theta A_*}$, and $\theta A_*=\sigma_{\mathrm f}L_0L_3$.
+\end{proof}
+
+\begin{corollary}\label{cor:FCErho}
+Under the hypotheses of Theorem~\ref{thm:bridge} with \textup{(TW$_q$)} replaced by \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}},
+\[
+{\rhoT}\ \ge\ \min\Big(\frac{\sigma_{\mathrm{blk}}\,m_*}{m_*+c},\ \frac{\tau}{(2r+1)^2a_*^2}\Big),
+\]
+uniformly in $a$, in $L_3$ and in $L_1,L_2\ge(2N_0+2R_0+2)a_*$.
+\end{corollary}
+
+\begin{remark}[Which configurations hide flux, and what Proposition~\ref{w:prop:monopole} supplies]\label{rem:fibre}
+\textup{(i)} \emph{The contributing configurations are the full clusters, not thin vortices.} By Lemma~\ref{lem:covering}, the twist-sensitive part of a step is exactly the set of fibre clusters whose influence sweeps the whole $(0,3)$ torus at the resolution of that step. A thin center-vortex sheet along directions $1,2$ at one point of the $(0,3)$ torus, the configuration dual to the twist, is \emph{not} full. Its effect is a change of variables away from the coarse seam, and it is absorbed into $\Delta_{j+1}$. The full configurations include sheets wrapping the $(0,3)$ torus, which pierce $(1,2)$ plaquettes. They also include small-field fluctuations whose propagator networks reach every point of the $(0,3)$ torus. A one-dimensional network must have length at least $A_{j+1}/(2r+1)^2$ to do so, which is why the suppression is an area and not a length. Flux invisibility is therefore not equivalent to a thin vortex, and the class to be controlled is strictly larger.
+
+\textup{(ii)} \emph{Proposition~\ref{w:prop:monopole} does not supply \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}}.} It bounds the action of configurations with a nonzero coboundary $\delta\omega$, a monopole cube, forced by a twist pinned on a frozen boundary. In the fibre twist response the twist is closed, $\delta\omega=0$, and can be moved by sheet moves, so the hypothesis $\mathcal C_\partial\ne\emptyset$ is empty and the proposition gives nothing. More basically, \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}} is a free-energy statement: it bounds cluster sums, entropy included, by the Kotecký--Preiss form. An action lower bound on one configuration class cannot replace it, because full small-field clusters carry no action penalty at all. Their suppression comes from the size decay of the fibre activities.
+
+\textup{(iii)} \emph{Where \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}} can come from.} It is a size-decay bound, uniform in scale, for the single-step fibre expansion, in units of the current blocks. Bounds of this type are what Ba{\l}aban's renormalization group produces in the ultraviolet region: polymer activities decaying exponentially in tree length, which for a connected polymer is at least its number of blocks, with large-field regions suppressed per block \cite{Bal87,Bal88b,Bal89a,Bal89b}. Alternatively, uniform strong mixing of each single-step fibre under all boundary conditions yields a size-decaying expansion at a larger scale \cite{Oli88,OP90}, if the inter-block fibre interaction is uniformly bounded. That holds for single steps of fixed ratio $b$, but not for the one-step fibre from $a$ to $a_*$, whose inter-block coupling grows like $(a_*/a)^3$. This is why the tower is needed. We have verified neither source for the twisted fibre. The new ingredients they would need are the seam covariance of Lemma~\ref{lem:covering}, which holds for any covariant expansion, and the same constants on the twisted torus.
+
+\textup{(iv)} \emph{Status.} Exact: Lemmas~\ref{lem:tower} and~\ref{lem:covering}. Proved: Theorem~\ref{thm:FCE} and Corollary~\ref{cor:FCErho}, from \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}}. Open: \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}} for the Wilson fibre, a single-step, scale-uniform cluster bound. The finite range of $\Phi$ at the last step is the idealization \textup{\hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}} of \S\ref{sec:slabunique}. The no-go Theorem~\ref{thm:nogo} shows that the added $\mathbb Z_N$ field violates \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}}: its fibre clusters are the flat configurations, with no size decay. So \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}} is exactly the kind of property that excludes the counterexample.
+\end{remark}
+
+\subsection{The full-cluster estimate and Ba{\l}aban's representation}\label{sec:balaban}
+Hypothesis~\ref{hyp:FCE} is stronger than Lemma~\ref{lem:covering} requires, in two respects. It weights every cluster, although only full clusters enter $\varepsilon_j$. And it asks for uniformity over every block field, through the sup norm of Lemma~\ref{lem:tower}. The first is a convenience. The second is a real mismatch with the ultraviolet machinery. Ba{\l}aban's renormalization group, in Dimock's exposition \cite{Dim11,Dim12,Dim13}, controls the effective activities only on small-field domains, where the norm is $\sup_X\|E(X)\|e^{\kappa d_M(X)}$ over analytic field domains. Large fields enter as a sum over nested large-field regions with a suppression factor per cube, not as a bound on fibre integrals uniform in the block field. We remove both: first the weighting, then the tower.
+
+\begin{theorem}[Full clusters suffice]\label{thm:fullonly}
+In Theorem~\ref{thm:FCE}, replace \textup{\hlink{hyp:FCE}{(FCE$_\tau$)}} by \textup{(FC$_\theta$)}: covariant expansions as in Lemma~\ref{lem:covering}, with
+\[
+\textup{(i)}\ \sup_x\sum_{C\ni x}\big(|\phi_C|+|\phi^p_C|\big)\le K_0,\qquad
+\textup{(ii)}\ \sum_{C\text{ full}}\big(|\phi_C|+|\phi^p_C|\big)\le K\,|\Lambda_{j+1}|\,e^{-\theta A_{j+1}},
+\]
+uniformly as in Hypothesis~\ref{hyp:FCE}, and the same bound (ii) for the full-support part at the last step. Then the conclusions of Theorem~\ref{thm:FCE} hold, with $C_b$ replaced by $KC_b/2$ and $C_{\mathrm f}=2(KC_b+2K)|\Lambda_*|$.
+\end{theorem}
+\begin{proof}
+(i) is the absolute convergence needed to regroup the expansion by support and to split it into full and non-full clusters, so Lemma~\ref{lem:covering} holds. Its conclusion (c) together with (ii) gives $\|\varepsilon_j\|_\infty\le K|\Lambda_{j+1}|e^{-\theta A_{j+1}}$. The rest of the proof of Theorem~\ref{thm:FCE} uses only this bound and the same bound for $H^{\mathrm{full}}$.
+\end{proof}
+No size weighting of non-full clusters is required. They are removed exactly, and only their summability is used.
+
+\begin{lemma}[Tree length forces area]\label{lem:treearea}
+Let $d(X)$ be the length of the shortest lattice tree in the torus that meets every block of $X$, in block units. If $X$ is full at reach $r$, then
+\[
+d(X)\ge\frac{A}{c_d(2r+1)^2}-1,\qquad A=\text{number of dual points of the $(0,3)$ torus}.
+\]
+Consequently, if activities $K_X$ satisfy $|K_X|\le\epsilon\,e^{-\kappa d(X)}$, and $\sum_{X\ni x}e^{-\kappa_0d(X)}\le K_0$ (the entropy bound of \cite[\S2]{Dim11}), then for $\kappa\ge\kappa_0+\theta'$
+\[
+\sum_{X\ni x,\ X\text{ full}}|K_X|\le\epsilon K_0\,e^{-\theta'(A/(c_d(2r+1)^2)-1)}.
+\]
+\end{lemma}
+\begin{proof}
+A tree of length $\ell$ meets at most $c_d(\ell+1)$ blocks. The $r$-neighbourhoods of their projections cover at most $c_d(\ell+1)(2r+1)^2$ dual points, and fullness requires all $A$ of them. For the sum, split $e^{-\kappa d}=e^{-\kappa_0d}e^{-(\kappa-\kappa_0)d}$ and use the lower bound on $d$.
+\end{proof}
+So tree-length decay, which is the norm Ba{\l}aban controls, yields the area decay of full polymers, with an explicit entropy threshold $\kappa_0$. The relation $d_M(X)\le|X|_M\le3^d(1+d_M(X))$ \cite{Dim11} makes size and tree length interchangeable up to constants. The same holds for clusters: by Kotecký--Preiss \cite{KP86}, a polymer gas with $|K_X|\le\epsilon e^{-\kappa d(X)}$, $\epsilon$ small and $\kappa\ge\kappa_0+2\theta'+1$, has a cluster expansion satisfying (i). The weight $e^{\theta'd(\operatorname{supp}C)}$ is summable, so Lemma~\ref{lem:treearea} gives (ii) with $\theta=\theta'/(c_d(2r+1)^2)$.
+
+\paragraph{One-shot form at $a_*$.} The tower and its sup norm are not needed if the ultraviolet representation is used where it is valid.
+
+\begin{hypothesis}[\textup{(BR$_\kappa$)}: covariant ultraviolet representation at $a_*$]\label{hyp:BR}
+For $\star\in\{0,p\}$, the untwisted and twisted fine partition functions have the form
+\[
+Z^\star=c\int dW\,e^{-H^\star_\Phi(W)}\sum_{\mathcal X}\prod_{X\in\mathcal X}K^\star_X(W),
+\]
+where:
+\begin{enumerate}[(a)]
+\item $W$ is the $a_*$-block field, $H^p_\Phi=H_\Phi+\Delta^p(H_\Phi)$, $\mathcal X$ runs over families of pairwise disjoint polymers of $a_*$-blocks, and the constant $c$ is the same for $\star=0,p$;
+\item $K^\star_X(W)$ depends only on $W$ within distance $r$ of $X$, and contains the indicator functions and suppression factors of the small- and large-field regions inside $X$;
+\item $|K^\star_X(W)|\le\epsilon\,e^{-\kappa d(X)}$ for \emph{all} $W$, with $\epsilon,\kappa,r$ independent of $a$, the volume and the twist;
+\item \emph{twist covariance}: $K^p_X(W)=K^0_X(g^{\mathrm b}_{p\to p'}W)$ for every non-full $X$.
+\end{enumerate}
+\end{hypothesis}
+
+\begin{theorem}[\textup{\hlink{hyp:BR}{(BR$_\kappa$)}} gives \textup{(TW$_q$)}]\label{thm:BR}
+Assume \textup{\hlink{hyp:BR}{(BR$_\kappa$)}} with $\epsilon\le\epsilon_0(d)$ and $\kappa\ge\kappa_0+2\theta'+1$. Let $\Phi_{\mathrm{eff}}$ be $\Phi$ plus the non-full cluster terms of the polymer gas, grouped by support, and let $z_{\mathrm{eff}}$ be its block twist ratio. Then
+\[
+|z(1)-z_{\mathrm{eff}}(1)|\le C\,|\Lambda_*|\,e^{-\theta A_*},\qquad\theta=\frac{\theta'}{c_d(2r+1)^2},\qquad A_*=\frac{L_0L_3}{a_*^2},
+\]
+so \textup{(TW$_q$)} holds for $\Phi_{\mathrm{eff}}$ with $\sigma_{\mathrm f}=\theta/a_*^2$ and subexponential $C_{\mathrm f}$. No renormalization-group tower and no bound uniform in arbitrary block fields beyond (c) is used.
+\end{theorem}
+\begin{proof}
+Pointwise in $W$, Kotecký--Preiss gives $\sum_{\mathcal X}\prod K^\star_X=\exp\sum_C\phi^\star_C$, with (i) and the weighted summability, uniformly in $W$ by (c). Covariance (d) passes to the clusters exactly as in Lemma~\ref{lem:covering}(a), because the cluster terms are algebraic functions of the activities on their supports. The non-full clusters therefore give $-\Delta^p$ of their grouped interaction. The constant $c$ cancels in $z=Z^p/Z^0$ by (a). With $\varepsilon=-\sum_{C\text{ full}}(\phi^p_C-\phi^0_C)$,
+\[
+z(1)=\mathbb E_{\Phi_{\mathrm{eff}}}\big[e^{-\Delta^p(H_{\Phi_{\mathrm{eff}}})-\varepsilon}\big],\qquad z_{\mathrm{eff}}(1)=\mathbb E_{\Phi_{\mathrm{eff}}}\big[e^{-\Delta^p(H_{\Phi_{\mathrm{eff}}})}\big],
+\]
+where the full-support terms are treated as in the proof of Theorem~\ref{thm:FCE}. Lemma~\ref{lem:treearea} bounds $\|\varepsilon\|_\infty$ and the full-support part by $\epsilon K_0'|\Lambda_*|e^{-\theta A_*}$, and the estimate of the proof of Theorem~\ref{thm:FCE} concludes.
+\end{proof}
+
+\begin{remark}[Comparison with the ultraviolet machinery, and the missing lemma]\label{rem:balaban}
+\begin{itemize}
+\item \emph{Norms already controlled.} For the scalar model on a periodic torus, \cite{Dim11} controls polymer activities in $\|E\|_{k,\kappa}=\sup_X\|E(X)\|_ke^{\kappa d_M(X)}$, where $\|E(X)\|_k$ is a sup over an analytic small-field domain, with the entropy bound $\sum_{X\supset\square}e^{-\kappa_0d_M(X)}\le K_0$. \cite{Dim12} gives large-field regions a suppression of $e^{-O(1)p_k^2}$ per cube, and \cite{Dim13} assembles the nested large-field sum into a convergent expansion. For four-dimensional lattice gauge fields, the corresponding construction is Ba{\l}aban's \cite{Bal87,Bal88b,Bal89a,Bal89b}. These are size or tree-length norms, which is what Lemma~\ref{lem:treearea} needs.
+\item \emph{Tree length versus cluster size.} The geometric step from tree length to area is Lemma~\ref{lem:treearea}; nothing more is needed. The entropy threshold $\kappa_0$ is the one already used in those works.
+\item \emph{Uniformity in the block background.} The tower form (Hypothesis~\ref{hyp:FCE}) asks for fibre bounds uniform in every block field. That is not what the ultraviolet construction provides, and it fails at small $a$ (Proposition~\ref{prop:FCEfails}). The form \hlink{hyp:BR}{(BR$_\kappa$)}(c) asks only for bounds on activities that already contain the domain indicators and the large-field suppression. That is the form in which \cite{Dim13} and Ba{\l}aban's large-field papers state their results.
+\item \emph{Torus topology.} The cited constructions are set on periodic tori, and every scale used stays below $a_*\ll L$. So no torus zero mode or toron is integrated; they remain in $W$. Wrapping polymers occur and are bounded by the same local estimates.
+\item \emph{Common expansion and twist covariance.} On the twisted torus, define every local operation (block averaging of parallel transports, gauge fixing inside blocks, domain decomposition, localization) in twist-plane coordinates. Near a non-full region, define it as the untwisted operation conjugated by a sheet move. Gauge covariance makes this independent of the sheet, and (d) then holds by construction for non-full polymers. The bounds (c) for non-full polymers then follow from the untwisted ones.
+\end{itemize}
+\emph{The missing lemma} is therefore one statement:
+\begin{quote}
+\textup{(TB)} The four-dimensional ultraviolet construction of \cite{Bal87,Bal88b,Bal89a,Bal89b}, run to the scale $a_*$ on the twisted torus in twist-plane coordinates, produces activities of \emph{full} polymers obeying the same bound $\epsilon e^{-\kappa d(X)}$ as on the untwisted torus, with the same field-independent constants.
+\end{quote}
+We expect (TB) because every bound in the construction is a product of local bounds: random-walk expansions of propagators, local large-field suppressions and analyticity domains. None of them refers to the global bundle. But it requires a line-by-line pass through the gauge-field papers, which we have not done. The one global object is the constant $c$ in (a). Its equality for the two bundles is part of (TB), and it is exactly what fails in Theorem~\ref{thm:nogo}.
+
+The block interaction produced is $\Phi_{\mathrm{eff}}$, with exponentially decaying tails, not the finite-range $\Phi$ of \textup{\hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}}. Applying Proposition~\ref{prop:blocksector} to it requires the decaying-tail form of Lemmas~\ref{lem:SMK}--\ref{lem:iterate}, the idealization already recorded for \S\ref{sec:slabunique}.
+\end{remark}
+
+\begin{proposition}[The tower form of \textup{(FCE$_\tau$)} fails at small $a$]\label{prop:FCEfails}
+Read Hypothesis~\ref{hyp:FCE} with two conventions it leaves implicit: \textup{(Z)} at $j=0$, $Z_{\mathrm{fib},0}(V)$ is, up to a factor independent of $V$, the density of the law of $V_1$ with respect to Haar measure; and \textup{(L)} $\phi_C$ depends on $V$ only through blocks within distance $r$ of $C$. Then for every $\tau>0$ and $r$ there is $\beta_D(N,L,r,\tau)<\infty$ such that \textup{(FCE$_\tau$)} fails at $j=0$, for the Wilson measure on a symmetric torus, whenever $\beta\ge\beta_D$. The same holds for clause~\textup{(i)} of Theorem~\ref{thm:fullonly}, with $K_0$ in place of $e^{-\tau}$.
+\end{proposition}
+\begin{proof}
+\emph{Bounded oscillation.} Since $|C|\ge1$, the hypothesis gives $\sum_{C\ni x}|\phi_C|\le e^{-\tau}$ for every block $x$. By \textup{(L)}, changing one block variable $V_b$ changes only clusters containing a block within distance $r$ of $b$. By Lemma~\ref{lem:covering}(b), $\log Z_{\mathrm{fib},0}$ therefore changes by at most $\Delta:=2(2r+1)^4e^{-\tau}$. By \textup{(Z)}, the conditional law of $V_b$ given the other block variables has density in $[e^{-\Delta},e^\Delta]$ with respect to Haar measure.
+
+\emph{Lower bound on the block plaquette energy.} For a coarse plaquette $P\ni b$, $V_P=V_bM$ with $M$ fixed by the conditioning. By right invariance, $\mathbb P(\sigma(V_P)\le\varepsilon)\le e^\Delta\,\mathrm{Haar}\{\sigma\le\varepsilon\}$, and the right side tends to $0$ as $\varepsilon\to0$. Choose $\varepsilon_0(N,\Delta)>0$ with $e^\Delta\mathrm{Haar}\{\sigma\le\varepsilon_0\}\le\frac12$. Then $\E\,\sigma(V_P)\ge\varepsilon_0/2$, for every $\beta$.
+
+\emph{Upper bound.} If the four bonds of $P$ are good, then $|V_b-g_{b,0}|\le\frac43|A_b-g_{b,0}|$ (Lemma~\ref{w:lem:polar}, with $s_{\min}\ge\frac34$ along the segment), and Lemma~\ref{w:lem:tube} bounds $|A_b-g_{b,0}|$ by $\frac{30L}{19}\max_{T_b}|U_p-\mathbf 1|$. The product of the $g_{b,0}$ around $P$ is the fine $L\times L$ Wilson loop, which differs from $\mathbf 1$ by at most the sum of $|U_p-\mathbf 1|$ over the enclosed plaquettes. Since $|U-\mathbf 1|^2=2N\sigma(U)$, Cauchy--Schwarz gives $\sigma(V_P)\le C(N,L)\sum_{p\in S_P}\sigma(U_p)$ on this event, with $S_P$ the square and the four tubes. Otherwise $\sigma(V_P)\le2$, and some bond of $P$ is bad with probability at most $4\cdot273\,C'_NN^3L^2(1+\log\beta)/\beta$ (Proposition~\ref{w:prop:twosided}(i)). With Lemma~\ref{w:lem:plaqenergy}, $\E\,\sigma(V_P)\le K(N,L)(1+\log\beta)/\beta$.
+
+The two bounds are incompatible once $K(N,L)(1+\log\beta)/\beta<\varepsilon_0/2$. The argument for Theorem~\ref{thm:fullonly}(i) is the same with $\Delta=2(2r+1)^4K_0$.
+\end{proof}
+
+\begin{remark}[An explicit threshold for the failure of the tower form]\label{dr:betaD}
+Proposition~\ref{prop:FCEfails} states that the tower form of Hypothesis~\ref{hyp:FCE} fails at small $a$. The statement below turns the existence of a threshold into numbers. It is a numerical evaluation of the closed formulae of that proposition and of the constant $K(N,L)$ in its proof.
+
+For $SU(2)$ write $\sigma(U)=1-\cos\theta$ for eigenvalues $e^{\pm i\theta}$. The Weyl density is $\frac2\pi\sin^2\theta$ on $[0,\pi]$, so
+\[
+h_2(\varepsilon):=\operatorname{Haar}\{\sigma\le\varepsilon\}=\frac{\theta_\varepsilon-\sin\theta_\varepsilon\cos\theta_\varepsilon}{\pi},\qquad\theta_\varepsilon=\arccos(1-\varepsilon).
+\]
+Take $\varepsilon_0$ the largest $\varepsilon$ with $e^{\Delta}h_N(\varepsilon)\le\frac12$, where $\Delta=2(2r+1)^4e^{-\tau}$. Then $\mathbb E\,\sigma(V_P)\ge\varepsilon_0/2$, and $\beta_D$ is the least $\beta\ge1$ with
+\[
+K(N,L)\,\frac{1+\log\beta}{\beta}<\frac{\varepsilon_0}{2},\qquad K(N,L)=C'_N\Big[\big(1+\tfrac{160L}{19}\big)^2(L^2+72L)^2+2184\,N^3L^2\Big],
+\]
+with $C'_N=\max\{\frac23(N^2-1),\ \frac43(N^2-1)\log(2\pi\sqrt N)+\frac{16}N\}$. For $N=3$, $h_3$ is the Weyl integral, evaluated on a $1800\times1800$ grid of the maximal torus. The values are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$N$ & $L$ & $(r,\tau)$ & $K(N,L)$ & $\varepsilon_0$ \hfill $\log_{10}\beta_D$\\
+\midrule
+$2$ & $3$ & $(0,1)$ & $5.871\times10^{8}$ & $0.578$ \hfill $10.72$\\
+$2$ & $3$ & $(0,3)$ & $5.871\times10^{8}$ & $0.926$ \hfill $10.50$\\
+$2$ & $3$ & $(1,3)$ & $5.871\times10^{8}$ & $4.09\times10^{-3}$ \hfill $12.95$\\
+$2$ & $6$ & $(0,1)$ & $9.744\times10^{9}$ & $0.578$ \hfill $11.98$\\
+$3$ & $3$ & $(0,1)$ & $1.092\times10^{9}$ & $0.841$ \hfill $10.83$\\
+$3$ & $3$ & $(1,3)$ & $1.092\times10^{9}$ & $0.127$ \hfill $11.68$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row recomputes to $10.5046$. The script is \texttt{numerics/betaD\_check.py}.
+
+\end{remark}
+
+\begin{remark}[Reading the threshold]\label{dr:rem:betaD}
+The refutation holds for $\beta\gtrsim10^{11}$--$10^{13}$, that is, only far into the ultraviolet. It refutes the uniform-in-volume form of (FCE$_\tau$) at $j=0$ along the trajectory. It does not, by itself, refute a uniform-in-$a$ form that excludes the steps with $\beta(a)\ge\beta_D$, nor any averaged or relative form. The size of $\beta_D$ is set by the constant $K(N,L)$ of the proof, which is not optimized.
+\end{remark}
+Proposition~\ref{prop:FCEfails} says that the tower form asks the next effective action to be at high temperature, with bounded single-bond oscillation, at every ultraviolet step. That is false, because the block plaquettes concentrate near $\mathbf 1$. It does not touch the one-shot route through \hlink{hyp:BR}{(BR$_\kappa$)}, whose polymers are corrections relative to $e^{-H_\Phi}$ rather than all of $\log Z$, nor an averaged or relative form of the fibre expansion. Theorem~\ref{thm:FCE} and its corollaries remain correct as implications, but their hypothesis cannot hold at ultraviolet steps in the stated form.
+
+\paragraph{The three parts of (TB), and the global normalization.} We split (TB) into
+\begin{itemize}
+\item (TB-a): bounds on full-polymer activities;
+\item (TB-b): twist covariance of every operation;
+\item (TB-c): the global prefactor $c_{\mathrm{tw}}/c_0$.
+\end{itemize}
+The next two lemmas prove the parts of (TB-b) and (TB-c) that do not depend on the specific definitions in \cite{Bal87,Bal88b,Bal89a,Bal89b}. They reduce the audit of those papers to a finite checklist.
+
+\begin{lemma}[Center covariance of path-averaging]\label{lem:avgcov}
+Let a block bond $b$ from block $B$ to block $B'$ have block variable
+\[
+V(b)=U(\Gamma_b)\,\Psi\big(\{U(\lambda)\}_{\lambda\in\mathcal L_b}\big),
+\]
+where $\Gamma_b$ is a fixed reference path from the centre of $B$ to that of $B'$, and $\mathcal L_b$ is a fixed family of closed loops based at the centre of $B$ and contained in $B\cup B'$. Let a sheet move multiply by $z$ the fine bonds crossing a union $S$ of block faces in the positive direction. Then the move sends $V(b)$ to $z^{\pm1}V(b)$ if $b$ crosses $S$, and leaves it unchanged otherwise. The same holds with $U(\Gamma_b)$ replaced by any center-equivariant function of the parallel transports from $B$ to $B'$.
+\end{lemma}
+\begin{proof}
+Under the move, the holonomy of a path is multiplied by $z^{n}$, where $n$ is its signed number of crossings of $S$; this uses that $z$ is central. A closed loop inside $B\cup B'$ crosses the common face of $B$ and $B'$ a net zero number of times, and no other face of $S$ meets $B\cup B'$ in its interior. So every $U(\lambda)$ is unchanged. $\Gamma_b$ crosses $S$ once if $b$ does and otherwise not at all.
+\end{proof}
+Averaging operations of this type preserve the twist. In particular, gauge fixing inside blocks by trees is untouched by sheets along block faces, because tree bonds lie inside blocks. Which form Ba{\l}aban's averaging operations take, and whether his gauge-fixing trees avoid block faces, is checklist item (i) below.
+
+\begin{lemma}[Normalization ledger]\label{lem:normledger}
+Suppose every field-independent factor produced by the construction up to $a_*$ is of one of three types:
+\begin{enumerate}[(N1)]
+\item a product over blocks or bonds of constants that depend only on the scale and on local shapes;
+\item a determinant or Gaussian integral of an operator built only from adjoint parallel transports of the trivial reference configuration $U\equiv\mathbf 1$;
+\item the field-independent part of a polymer activity $K_X$.
+\end{enumerate}
+Then
+\[
+\Big|\log\frac{c_{\mathrm{tw}}}{c_0}\Big|\le\sum_{X\text{ full}}\big(|K^p_X(0)|+|K^0_X(0)|\big),
+\]
+which is bounded by the full-cluster tail of Lemma~\ref{lem:treearea}.
+\end{lemma}
+\begin{proof}
+(N1) factors are identical on both bundles, because the lattices and their blocks are the same. For (N2): in twist-plane coordinates both bundles have the same configuration space, and $\operatorname{Ad}(z)=\mathbf 1$. So an operator built from adjoint transports of $U\equiv\mathbf 1$ is literally the same matrix in both cases. For (N3), let $X$ be non-full, so its $r$-neighbourhood does not cover the $(0,3)$ torus. Choose a dual point $p'$ at distance more than $r$ from $X$. The sheet move $g=g^{\mathrm b}_{p\to p'}$ is a center-valued gauge transformation that changes only the links crossing the sheet through $p'$. These links lie outside the $r$-neighbourhood of $X$, and $K_X$ depends only on fields within distance $r$ of $X$ (Definition~\ref{def:admissible}, (A1)). Hence $K^p_X(0)=K^0_X(g\cdot0)=K^0_X(0)$, the first equality by twist covariance of (A3) and the second because $g$ acts trivially on the $r$-neighbourhood of $X$. Only full polymers therefore contribute to the ratio.
+\end{proof}
+
+\begin{remark}[What is \emph{not} twist-blind]\label{rem:notblind}
+Field-dependent Gaussian factors are \emph{not} twist-blind. A fluctuation operator around a background contains the background plaquettes in the fundamental representation: the second variation of $\operatorname{Re}\operatorname{tr}(U_pe^{iA})$ involves $U_p$ itself. On the twisted bundle, the seam plaquettes enter as $zU_p$. Adjoint parallel transport is seam-blind, but the curvature coefficients are not. So the twisted and untwisted determinants at the same block field are \emph{different} functions. They are related by twist covariance: twisted at $W$ equals untwisted at $g^{\mathrm b}_{p\to p'}W$, up to terms located at $p$ and $p'$. In a random-walk localization, only walks whose reach covers the $(0,3)$ torus survive, and such walks have length at least $A/(2r+1)^2$. Hence these factors belong to (N3) and to (TB-a), not to (N2). Only the field-independent normalizations built at the trivial reference configuration are exactly blind.
+\end{remark}
+
+\paragraph{Checklist for the gauge-field papers.} With Lemmas~\ref{lem:avgcov} and~\ref{lem:normledger}, (TB) reduces to locating six items in \cite{Bal87,Bal88b,Bal89a,Bal89b} and the earlier papers on propagators, averaging and gauge fixing that they build on.
+\begin{enumerate}[(i)]
+\item The averaging operations have the form of Lemma~\ref{lem:avgcov}, and the gauge-fixing trees avoid block faces. This gives (TB-b) for averaging and gauge fixing.
+\item The small- and large-field conditions are stated for gauge-invariant plaquette or curvature variables. They are then covariant in twist-plane coordinates.
+\item Every normalization constant of the renormalization transformation is of type (N1) or (N2). This gives (TB-c).
+\item The background-dependent determinants and propagators are localized by expansions whose terms are supported on polymers or walks, with decay in tree length or walk length. This puts them in (N3) and (TB-a).
+\item The R-operation of the large-field papers produces only local terms of type (N3), with no global constant.
+\item The setting is a periodic torus, polymers may wrap it with $d(X)$ in the torus metric, and the bounds are uniform in the volume. This gives (TB-a) for full polymers and the limit $L_0\to\infty$.
+\end{enumerate}
+Items (i), (ii) and (vi) are definitional checks. Items (iii)--(v) carry the content of (TB-c) and (TB-a).
+
+\paragraph{Transfer to the twisted torus.} The twisted case adds nothing to the ultraviolet problem beyond a structural property of the untwisted construction.
+
+\begin{definition}[Admissible construction]\label{def:admissible}
+A construction of a representation $Z=c\int dW\,e^{-H_\Phi(W)}\sum_{\mathcal X}\prod_{X\in\mathcal X}K_X(W)$ is \emph{admissible} if:
+\begin{enumerate}[label=\textup{(A\arabic*)},itemsep=1pt]
+\item every function it introduces is \emph{local}. That is, it depends on the fields in a set of diameter at most $R_{\mathrm{loc}}$, in units of the current blocks, and is built from:
+\begin{itemize}
+\item plaquette Boltzmann factors;
+\item averaging maps of the form of Lemma~\ref{lem:avgcov};
+\item gauge-fixing factors on trees inside blocks;
+\item cutoff functions of gauge-invariant local variables;
+\end{itemize}
+\item every non-local object, meaning inverses of fluctuation operators, background minimizers and determinants, enters only through expansions $\sum_\gamma T_\gamma$ whose terms are products of local functions supported along $\gamma$;
+\item every bound on $K_X$ and on $\sum_\gamma T_\gamma$ is obtained by majorizing each term by the product of the sup norms of its local factors, over domains defined by gauge-invariant local conditions, and summing with the polymer entropy bound;
+\item every field-independent constant is of type \textup{(N1)}--\textup{(N3)} of Lemma~\ref{lem:normledger}.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Transfer of the ultraviolet representation]\label{thm:transfer}
+Suppose an admissible construction produces, on the untwisted torus with $L>2R_{\mathrm{loc}}$, a representation with constants $(\epsilon,\kappa,r)$ as in Hypothesis~\ref{hyp:BR}(b),(c). Run the same construction in twist-plane coordinates. It produces a representation of $Z^p$ satisfying Hypothesis~\ref{hyp:BR} with:
+\begin{itemize}
+\item the same $(\epsilon,\kappa,r)$;
+\item twist covariance (d);
+\item in place of (a), the bound $|\log(c_{\mathrm{tw}}/c_0)|\le\sum_{X\text{ full}}(|K^p_X(0)|+|K^0_X(0)|)$.
+\end{itemize}
+Consequently Theorem~\ref{thm:BR} applies with the same $\theta$.
+\end{theorem}
+\begin{proof}
+A local function $f$ with support $A$ of diameter at most $R_{\mathrm{loc}}<L/2$ does not wrap the torus. In twist-plane coordinates its twisted version is $f\circ g_A$, where $g_A$ is the center-valued gauge transformation on $A$ equal to $z^{\pm1}$ on one side of the twist plane; this is the argument of Lemma~\ref{lem:avgcov}. The domains in (A3) are defined by gauge-invariant local conditions, so $g_A$ maps the twisted domain onto the untwisted one. Hence every local factor has the same sup norm in both cases.
+
+A term $T_\gamma$, or a polymer activity, is a product of local factors. By (A3) its bound is the product of the factor norms, which are the same in both cases, whether or not $\gamma$ is full. The twisted term itself equals an untwisted term composed with one global sheet move only when $\gamma$ is not full, because then the $g_A$ glue along $\gamma$. That is (d). For full $\gamma$ the twisted term may differ, but its bound does not, which gives (c) with the same constants. The constants are treated by Lemma~\ref{lem:normledger} through (A4).
+\end{proof}
+
+\begin{remark}[What (UV) now requires, and the role of the flat field]\label{rem:transfer}
+By Theorem~\ref{thm:transfer}, \textup{\hlink{led:UV}{(UV)}} of Theorem~\ref{thm:umbrella} reduces to two statements about the \emph{untwisted} theory.
+\begin{itemize}
+\item \textup{(UV-a)}: at $a_*$, the untwisted fine measure has a representation of the form of Hypothesis~\ref{hyp:BR}, with the all-field bound (c), large fields included as localized factors. This is the form of the effective densities in \cite{Bal89a,Bal89b}, together with the bounds uniform in the number of steps behind the ultraviolet stability of \cite{Bal87,Bal88b,Bal89a,Bal89b}.
+\item \textup{(UV-b)}: that construction is admissible in the sense of Definition~\ref{def:admissible}.
+\end{itemize}
+Items (i)--(vi) of the checklist above are the verification of (UV-b). Together with \hlink{w:hyp:Ustar}{(U$_*$)}, this is a verification task inside an existing construction, not a new estimate.
+
+The flat $\Z_N$ field of Theorem~\ref{thm:nogo} is excluded by (A4). Its weight $\prod_p\mathbf 1\{\sigma_p=1\}$ is a hard global constraint, and its normalization counts flat configurations on the torus. That number depends on the bundle: it vanishes on the twisted one. So it is not a product of local constants. In that model $c_{\mathrm{tw}}/c_0=0$, and the representation fails (a). It does not hold trivially.
+\end{remark}
+\begin{remark}[Conditional estimates in the twisted sector]\label{rem:transfercond}
+Theorem~\ref{thm:transfer} transfers polymer bounds. The conditional clauses (ii) and (iii) of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}} transfer in the same way for observables and conditioning regions of diameter below $L/2$: there the twisted conditional law is the untwisted one composed with a local sheet transformation. Their long-range parts involve wrapping regions and behave like full polymers. So in the twisted sector the conditional estimates hold with the same constants up to a full-polymer term, which must be bounded separately, as \textup{(TB)} bounds the activities. Conditional mixing and quasi-locality are not consequences of the polymer bound. They remain part of the ultraviolet input in each sector. A boundary-uniform functional inequality such as \textup{\hlink{w:hyp:LSIstar}{(LSI$_*$)}} is stronger than either and is not obtained by transfer.
+\end{remark}
+
+\paragraph{The normalization row.} Condition (A4) is the one that excludes the flat field of Theorem~\ref{thm:nogo}. The next lemma reduces it to one property of the renormalization transformation.
+
+\begin{lemma}[Normalized transformations carry no global constant]\label{lem:normkernel}
+Suppose every step has the form $\rho_{k+1}(V)=\int K_k(V,U)\,\rho_k(U)\,dU$. Suppose $K_k(\cdot,U)$ is a probability density with respect to $\lambda_{k+1}$ for every $U$, depends on $U$ and $V$ block by block, and is center covariant: $K_k(z^{C_S}V,z^{c_S}U)=K_k(V,U)$ for every sheet $S$ of block faces. Then:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\int\rho^\star_k\,d\lambda_k=Z^\star$ for $\star\in\{0,p\}$ and every $k$; the transformation itself produces no constant;
+\item $K_k$ is defined on the twisted bundle in twist-plane coordinates, and the twisted run uses the same kernels;
+\item writing $\rho^\star_{k_c}=e^{-H^\star_\Phi}\sum_{\mathcal X}\prod K^\star_X$ with $c=1$, every field-independent factor of the construction lies in a polymer activity. Then (A4) follows from (A2)--(A3), and $|\log(c_{\mathrm{tw}}/c_0)|$ is bounded by the full-cluster tail.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) is Fubini's theorem with $\int K_k(V,U)\,d\lambda_{k+1}(V)=1$. (ii) Covariance makes $K_k$ invariant under sheet moves, so it does not depend on the choice of twist-plane coordinates. (iii) With $c=1$ in both bundles, a field-independent constant can only be the value at a fixed field of a polymer activity. By (A2)--(A3) these are local, and covariant for non-full polymers, so only full polymers contribute to the ratio.
+\end{proof}
+In the flat model, the field $\sigma$ lies in the fibre. Its fluctuation integral contains the number of flat $\Z_N$ configurations, which is a topological count. That count has no convergent expansion into local polymers, so (A2) fails. Under Lemma~\ref{lem:normkernel} the exclusion is carried by (A2), and the normalization row becomes the question whether the transformation is normalized.
+
+\begin{table}[ht]\centering\footnotesize
+\caption{Verification table for Definition~\ref{def:admissible} against the ultraviolet construction. Attributions are at the level of papers. The check consists in inserting the section and equation numbers and confirming each property as stated.}\label{tab:admissible}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.41\textwidth}p{0.18\textwidth}p{0.14\textwidth}@{}}\toprule
+property & what must hold & where & status\\\midrule
+(A1) locality & averaging maps of path form (Lemma~\ref{lem:avgcov}); gauge fixing by trees inside blocks; small- and large-field conditions on gauge-invariant local variables & \cite{Bal85a}, \cite{Bal85b}, \cite{Bal87}, \cite{Bal89a} & to be confirmed\\
+(A2) local expansions & propagators and background minimizers by random-walk or local expansions; fluctuation determinants by cluster expansion & \cite{Bal84a,Bal84b}, \cite{Bal87}, \cite{Bal88b} & to be confirmed\\
+(A3) bounds & activities bounded by products of local norms with tree-length decay, uniformly in the number of steps, large fields included & \cite{Bal88b}, \cite{Bal88c}, \cite{Bal89b} & to be confirmed\\
+(A4) normalization & each transformation is a normalized kernel (Lemma~\ref{lem:normkernel}); Gaussian normalizations at the trivial background or per block; vacuum-energy terms per block or inside polymers; the R-operation produces no global factor & \cite{Bal87}, \cite{Bal88c}, \cite{Bal89a,Bal89b} & to be confirmed; reduced by Lemma~\ref{lem:normkernel}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Audit of \S\S\ref{sec:fibre}--\ref{sec:balaban}]\label{rem:fibreaudit}
+\begin{itemize}
+\item \emph{Metric.} Reach and fullness are measured in $\ell^\infty$ on the $(0,3)$ torus of the current block lattice, which gives the factor $(2r+1)^2$. Tree length is lattice-path length, and the conversion is $c_d$.
+\item \emph{Rooting.} In Theorem~\ref{thm:FCE}, $|\Lambda_{j+1}|$ may be taken as the number of blocks; counting bonds overcounts by a factor $4$.
+\item \emph{Scale sum.} $C_b$ depends only on $b$ when $\theta A_*\ge1$.
+\item \emph{Torus geometries.} The area bound holds for all tori, with $A$ the number of dual points of the $(0,3)$ torus; nothing requires $L_0,L_3$ large except $\theta A_*\ge1$, which holds as $L_0\to\infty$.
+\item \emph{Corollary~\ref{cor:FCErho} and order of limits.} The order of limits and the constants are as in Remark~\ref{rem:bridgeaudit}. Every prefactor is independent of $L_0$ or linear in it, so it disappears under $-L_0^{-1}\log$. The rates $\sigma_{\mathrm{blk}}$, $m_*$ and $\sigma_{\mathrm f}$ are independent of $a$.
+\item \emph{Three gaps kept separate.} The block-specification gap is $r_e/r$ (Proposition~\ref{prop:blocksector}). The fibre contribution is $\Xi$ or $\varepsilon$. The physical sector gap is $E_e-E_0$, which is reached only through Lemma~\ref{w:lem:eflux}.
+\item \emph{Haar averaging.} The center covariance of the averaged terms is the right invariance shown in Remark~\ref{rem:slabunique}(i). Averaging commutes with sheet moves, because these are center-valued gauge transformations on non-full supports. So $\bar\Phi^p_X=\overline{\Phi^p_X}$, and the twisted specification is also unchanged.
+\end{itemize}
+\end{remark}

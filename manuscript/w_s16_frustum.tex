@@ -1,0 +1,666 @@
+\subsection{The frustum}\label{w:sec:frustum}
+The statements of this section are the geometric core of Part~III. Their proofs use Lemmas~\ref{w:lem:osctransport}, \ref{w:lem:dobcov}, \ref{w:lem:dobPI}, Propositions~\ref{w:prop:PIcov}, \ref{w:prop:PIgradcov}, \ref{w:prop:curv} and Lemma~\ref{w:lem:rootcurv} of \S\S\ref{w:sec:flow}--\ref{w:sec:FS}, which do not depend on this section.
+\begin{definition}[Frustum]\label{w:def:frustum}
+$a=L^{-k}a_*$; $a_\diamond=L^{K_0}a_*$, $K_0$ independent of $a$; $V^{(j)}$ the coarse field on $L^ja\Z^4$; $\Phi^\diamond_k$ the block interaction at $a_\diamond$; $d$ the $\ell^\infty$ distance in units of $a$. For a depth-$k$ bond $b$,
+\[
+\mathsf F_k(b)=\bigcup_{0\le j\le k}\{j\}\times\big\{b'\text{ a depth-}j\text{ bond}:\ d(b',\mathrm{seg}\,b)\le\rho_{k,j}\big\},\qquad\rho_{k,j}=\frac{L^k-L^j}{L-1},
+\]
+Bottom face: $j=0$. Top face: $j=k$. Height between $a_*$ and $a_\diamond$: $K_0$.
+\end{definition}
+
+\subsubsection{The cone across scales and across time}
+
+\begin{lemma}[The dependency frustum of the iterated coarse field]\label{w:lem:frustum}
+Let $V^{(0)}=U$ be the fine links at spacing $a$, and for $k\ge1$ let $V^{(k)}$ be the $19$-path coarse field of \S\ref{w:sec:stencil} built from $V^{(k-1)}$ on the lattice $L^k a\Z^4$, defined where every bond involved at every intermediate depth is good. Measure distances in units of $a$. For $0\le j<k$, a depth-$k$ bond $b$ along $\hat\mu$ with segment $[x,x+L^k\hat\mu]$ depends only on depth-$j$ bonds contained in the closed $\ell^\infty$-neighbourhood of radius
+\[
+\rho_{k,j}=\sum_{i=j}^{k-1}L^i=\frac{L^k-L^j}{L-1}
+\]
+of that segment. In particular $V^{(k)}_b$ depends only on fine links within distance $\rho_{k,0}<L^k/(L-1)\le L^k/2$ of its segment. The iterated field is gauge covariant: under a gauge transformation $h$ of the fine links, $V^{(k)}_b\mapsto h_xV^{(k)}_bh_{x+L^k\hat\mu}^{-1}$.
+\end{lemma}
+\begin{proof}
+For $k=j+1$: every path $\gamma_{b,r}$ consists of transverse steps of length at most $1$ in depth-$j$ units, which is $L^j$ in units of $a$, together with a longitudinal run parallel to the segment. So every depth-$j$ bond on it lies within $\ell^\infty$-distance $L^j$ of the segment, and $\rho_{j+1,j}=L^j$. For the induction step, let $k>j+1$. By the case just proved, $V^{(k)}_b$ depends on depth-$(k-1)$ bonds within distance $L^{k-1}$ of its segment. By induction, each of those depends on depth-$j$ bonds within distance $\rho_{k-1,j}$ of its own segment, which lies inside the $L^{k-1}$-neighbourhood. The triangle inequality for $\ell^\infty$ gives the radius $L^{k-1}+\rho_{k-1,j}=\rho_{k,j}$. For $L\ge3$, $\rho_{k,0}<L^k/(L-1)\le L^k/2$. Covariance follows from Lemma~\ref{w:lem:polar} at each depth, since by induction the depth-$(k-1)$ field transforms as a link variable.
+\end{proof}
+\begin{remark}
+$\rho_{k,0}/L^k<1/(L-1)$ for all $k$: the coarse field at each depth is local on its own scale.
+\end{remark}
+
+\begin{lemma}[The propagation cone of the dynamics]\label{w:lem:cone}
+Let $\mu$ be a block Gibbs measure on a finite set of bonds with any boundary condition, or on a torus, and let $G$ be bounded and supported in $B$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For the heat-bath semigroup, if $A_m=\alpha_m(\Phi)<\infty$, then for every bond $b$ and $t\ge0$ \[\delta_b(P_tG)\le2\|G\|_\infty\,e^{t(A_m-1)-m\,d(b,B)}.\]
+\item For the Langevin semigroup of a $C^2$ interaction with $\gamma_\nu=\gamma_\nu(\Phi)<\infty$ and $G\in C^1$, \[\|\nabla_bP_tG\|_\infty\le|\nabla G|_\infty\,e^{(t\gamma_\nu-\nu\,d(b,B))/2}.\]
+\end{enumerate}
+Influence is exponentially small outside $d(b,B)\le vt$, $v=A_m/m$, resp.\ $\gamma_\nu/\nu$.
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{w:lem:osctransport}, $\delta_b(P_tG)\le e^{-t}\sum_{b'\in B}(e^{tC})_{b'b}\,\delta_{b'}(G)$. The weighted column sums of $C$ are at most $A_m$ (proof of Proposition~\ref{w:prop:PIcov}) and are submultiplicative, so $\sum_{b'\in B}(e^{tC})_{b'b}\le e^{tA_m-md(b,B)}$. Also $\delta_{b'}(G)\le2\|G\|_\infty$. (b) This is the estimate derived in the proof of Proposition~\ref{w:prop:PIgradcov} from Lemma~\ref{w:lem:gradtransport}, first for smooth $H$ and then for $C^2$ $H$ by the approximation given there.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig_frustums.pdf}
+\caption{The two frustums of Lemmas~\ref{w:lem:frustum} and~\ref{w:lem:cone}. (a) Cross-sections of radius $(L^k-L^j)/(L-1)$ of the dependency region of one depth-$k$ bond (black), for $L=3$, $k=4$. (b) The propagation bound $2e^{t(A_m-1)-md}$ of Lemma~\ref{w:lem:cone}(a), with $A_m=2$, $m=1$: influence is confined to the cone $d\le(A_m-1)t/m$, and the covariance proofs cut it at $t=md/(2A_m)$ (dashed).}\label{w:fig:frustums}
+\end{figure}
+
+\begin{remark}
+Propositions~\ref{w:prop:PIcov}, \ref{w:prop:PIgradcov} cut the cone at $t=md/(2A_m)$, resp.\ $\nu d/(2\gamma_\nu)$: below, Lemma~\ref{w:lem:cone}; above, the gap.
+\end{remark}
+
+
+
+\subsubsection{The top face}
+\begin{definition}[Entry into a locus at the crossover scale]
+The block interaction $\Phi^\diamond_k$ \emph{enters a locus} if $\sup_k\alpha_m(\Phi^\diamond_k)<1$, or $\sup_k\eta(\Phi^\diamond_k)<\frac N2$, or \hlink{w:hyp:PIstar}{(PI$_*$)} holds at $a_\diamond$.
+\end{definition}
+
+\begin{lemma}[The Dobrushin and curvature loci]\label{w:lem:locus}
+$\alpha_m$ is a seminorm on interactions: $\alpha_m(\Phi+\Psi)\le\alpha_m(\Phi)+\alpha_m(\Psi)$ and $\alpha_m(c\Phi)=|c|\alpha_m(\Phi)$. Hence the Dobrushin locus $\mathcal D_m=\{\alpha_m<1\}$ is convex, balanced, and open in $\|\cdot\|_{\kappa_*}$ for $m<\kappa_*$. Likewise $\eta$ of Proposition~\ref{w:prop:curv} is subadditive and positively homogeneous, so the curvature locus $\{\eta<\frac N2\}$ is convex and open in the $C^2$ topology. Both contain the zero interaction.
+\end{lemma}
+\begin{proof}
+$\delta(\Phi_X+\Psi_X)\le\delta(\Phi_X)+\delta(\Psi_X)$ and $\delta(c\Phi_X)=|c|\delta(\Phi_X)$, so the claims for $\alpha_m$ follow term by term, and openness is Lemma~\ref{w:lem:dobopen}. For $\eta$, $\lambda_{\min}(A+B)\ge\lambda_{\min}(A)+\lambda_{\min}(B)$ and $x\mapsto\max(0,-x)$ is subadditive.
+\end{proof}
+\begin{remark}[Coercivity is depth]
+$\|\cdot\|_{\kappa_*}$ measures size and locality. Coercivity is depth in a locus: gap $\ge1-\alpha_0$ (Lemma~\ref{w:lem:dobPI}); curvature $\frac N2-\eta$ (Proposition~\ref{w:prop:curv}).
+\end{remark}
+
+\begin{theorem}[The hybrid target suffices]\label{w:thm:hybrid}
+Let $a_*$ be the physical scale at which the running coupling reaches $g_*$, and $a=L^{-k}a_*$. Suppose there is an integer $K_0$, independent of $a$, such that, with $a_\diamond=L^{K_0}a_*$:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \hlink{w:hyp:Ustar}{(U$_*$)} holds at the scale $a_\diamond$ in place of $a_*$, with block interactions $\Phi^\diamond_k$, constants $C_{\mathrm f},\kappa_{\mathrm f},C_{\mathrm q},\kappa_{\mathrm q}$, and $\sup_k\alpha_m(\Phi^\diamond_k)\le A<\infty$ for some $m>0$; and
+\item either $\sup_k\alpha_m(\Phi^\diamond_k)=:\alpha<1$, or \hlink{w:hyp:PIstar}{(PI$_*$)} holds at $a_\diamond$ with constant $\lambda>0$.
+\end{enumerate}
+Put
+\[
+m_{\mathrm b}=\begin{cases}m&\text{in the first case},\\ \min\big(\frac{\lambda m}{2A},\frac m4\big)&\text{in the second},\end{cases}\qquad m_{\mathrm{SM}}=\min\Big\{\kappa_{\mathrm f},\frac{\kappa_{\mathrm q}}8,\frac{m_{\mathrm b}}4\Big\}.
+\] Then, for every $a\le a_*$ on the trajectory and every volume, the transfer matrix satisfies $\|T_t|_{\Omega^\perp}\|\le e^{-(m_{\mathrm{SM}}/a_\diamond)t}$ for every physical time $t\in a\mathbb N$, on the closure of the loop vectors.
+\end{theorem}
+\begin{proof}
+\emph{Step 0: scales.} $a_*$ is a physical length, fixed by the running coupling and independent of $a$, and $K_0$ is independent of $a$. So $a_\diamond$ is a fixed physical length, and $a_\diamond/a=L^{k+K_0}$ is an integer power of $L$. The block lattice at $a_\diamond$ is therefore well defined for every $a\le a_*$, and \hlink{w:hyp:Ustar}{(U$_*$)} at $a_\diamond$ is a statement about one block system for each $a$, with constants independent of $a$.
+
+\emph{Step 1: block mixing at $a_\diamond$.} Fix $a$, a cube of the $a_\diamond$-block lattice with any boundary condition, or a block torus. In the first case of (b), Lemma~\ref{w:lem:dobcov} gives, for bounded block functions $h,k$ supported in bond sets $A',B'$, $|\Cov(h,k)|\le(1-\alpha)^{-1}|A'|\,\|h\|\|k\|e^{-m\,d_\diamond(A',B')}$, where $d_\diamond$ is the distance in units of $a_\diamond$. In the second case, Proposition~\ref{w:prop:PIcov} gives the same with $(1+8|A'|/(eA))$ in place of $(1-\alpha)^{-1}|A'|$ and $m_{\mathrm b}$ in place of $m$. If $A=0$ the measure is a product and the covariance vanishes for disjoint supports. In every case the hypothesis of Proposition~\ref{w:prop:LSIstar} holds at $a_\diamond$, with $C_{\mathrm b}$ and $m_{\mathrm b}$ independent of $a$, the volume and the boundary condition.
+
+\emph{Step 2: fine observables.} Proposition~\ref{w:prop:LSIstar}, applied at $a_\diamond$ with clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)} at $a_\diamond$, gives
+\[
+|\Cov(F,G)|\le C_{\mathrm{SM}}\big(|A||B|+|A|+|B|\big)\|F\|\|G\|e^{-m_{\mathrm{SM}}d_\diamond(A,B)}
+\]
+for bounded gauge-invariant $F,G$ supported in disjoint $a_\diamond$-block sets $A,B$. Bookkeeping, with $D=d_\diamond(A,B)$ and $R=\lfloor D/4\rfloor$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item $\Cov(F,G)=\mathbb E[\Cov(F,G\mid V)]+\Cov(f_F,f_G)$, $f_F=\mathbb E[F\mid V]$ a function of the $a_\diamond$-block variables $V$;
+\item first term: \hlink{w:hyp:Ustar}{(U$_*$)}(ii), $\le C_{\mathrm f}|A||B|\|F\|\|G\|e^{-\kappa_{\mathrm f}D}$;
+\item $f_F^{(R)}=\mathbb E[f_F\mid V_{A^{(R)}}]$ depends only on the blocks of $A^{(R)}$, the $R$-neighbourhood of $A$, $|A^{(R)}|\le c_4|A|(1+R)^4$; by \hlink{w:hyp:Ustar}{(U$_*$)}(iii), $\|f_F-f_F^{(R)}\|\le C_{\mathrm q}|A|\|F\|e^{-\kappa_{\mathrm q}R}$; same for $G$; replacing costs $\le2C_{\mathrm q}(|A|+|B|)\|F\|\|G\|e^{-\kappa_{\mathrm q}R}$;
+\item $d_\diamond(A^{(R)},B^{(R)})\ge D-2R\ge D/2$; Step~1 gives $\le C_{\mathrm b}c_4^2|A||B|(1+R)^8\|F\|\|G\|e^{-m_{\mathrm b}D/2}$; absorb $(1+R)^8$ into half the rate.
+\end{enumerate}
+Each constant is one of $C_{\mathrm f},\kappa_{\mathrm f},C_{\mathrm q},\kappa_{\mathrm q}$ (uniform by \hlink{w:hyp:Ustar}{(U$_*$)}) or $C_{\mathrm b},m_{\mathrm b}$ (uniform by Step~1); none depends on $a$, the volume or the boundary condition.
+
+\emph{Step 3: from blocks to boxes.} Let $F,G\in\cA$ be supported in boxes at box distance $D$ in physical units, and let $A,B$ be the sets of $a_\diamond$-blocks meeting those boxes. Then $d_\diamond(A,B)\ge D/a_\diamond-2$, and $|A|,|B|$ depend only on the boxes. Hence $|\Cov(F,G)|\le C_{F,G}\,e^{-(m_{\mathrm{SM}}/a_\diamond)D}$, with $C_{F,G}$ independent of $a$ and of the volume. This is (Clus) at physical rate $m_{\mathrm{SM}}/a_\diamond$.
+
+\emph{Step 4: the gap.} At spacing $a$, a physical separation $D$ is $D/a$ lattice steps, so in lattice units (Clus) holds at rate $m_{\mathrm{SM}}a/a_\diamond$. Theorem~\ref{w:thm:gapclus}, whose clause (ii) allows constants $C_{F,G}$, gives $\|T_n|_{\Omega^\perp}\|\le e^{-(m_{\mathrm{SM}}a/a_\diamond)n}$ for the one-step transfer matrix. With $t=na$ this is the claim. Every constant comes from $(A,\alpha\text{ or }\lambda,m,C_{\mathrm f},\kappa_{\mathrm f},C_{\mathrm q},\kappa_{\mathrm q})$ and from the supports of $F$ and $G$, so none depends on $a$ or on the volume.
+\end{proof}
+\noindent\emph{Place among the gap routes.} The proof of Theorem~\ref{w:thm:hybrid} uses neither \hlink{w:hyp:P1}{(P1$'$)} nor an area law; it assumes clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)} and does not prove them. Its relation to the other conditional gap routes, and what remains open, are set out in Remark~\ref{w:rem:hybridroute} and \S\ref{rt:sec}.
+
+
+\begin{table}[ht]\centering\footnotesize
+\caption{Proof dependencies of Theorem~\ref{w:thm:hybrid}.}\label{w:tab:hybriddeps}
+\begin{tabular}{@{}llll@{}}\toprule
+Step & Input & Output & Uniform in\\\midrule
+1 & (b): Lemma~\ref{w:lem:dobcov} or Prop.~\ref{w:prop:PIcov}; (a): $\sup_k\alpha_m\le A$ & block mixing $(C_{\mathrm b},m_{\mathrm b})$ & $a$, volume, b.c.\\
+2 & Step 1; \hlink{w:hyp:Ustar}{(U$_*$)}(ii),(iii) at $a_\diamond$; Prop.~\ref{w:prop:LSIstar} & fine covariance, rate $m_{\mathrm{SM}}$ & $a$, volume, b.c.\\
+3 & geometry: $d_\diamond\ge D/a_\diamond-2$ & (Clus) at $m_{\mathrm{SM}}/a_\diamond$ & $a$, volume\\
+4 & Theorem~\ref{w:thm:gapclus}(ii) & transfer-matrix gap & $a$, volume\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Curvature form of the crossover criterion]\label{w:cor:flames}
+In Theorem~\ref{w:thm:hybrid}, hypothesis~(b) may be replaced by the following. The block interactions $\Phi^\diamond_k$ at the top face $a_\diamond$ of the frustum are $C^2$, with $\sup_k\eta(\Phi^\diamond_k)<\frac N2$ and $\sup_k\gamma_\nu(\Phi^\diamond_k)<\infty$ for some $\nu>0$, and the $C^1$ clause of Corollary~\ref{w:cor:PIgradgap} holds at $a_\diamond$. The conclusion then holds with $m_{\mathrm b}=\min(\lambda\nu/(2\sup_k\gamma_\nu),\nu/4)$ and $\lambda=\frac N2-\sup_k\eta(\Phi^\diamond_k)$.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{w:prop:curv} gives \hlink{w:hyp:PIgrad}{(PI$^\nabla_*$)} at $a_\diamond$ with constant $\lambda$, for every cube, boundary condition and torus. Proposition~\ref{w:prop:PIgradcov} gives block mixing for the $C^1$ approximants. Steps~2--4 of the proof of Theorem~\ref{w:thm:hybrid}, through Corollary~\ref{w:cor:PIgradgap}, then apply unchanged.
+\end{proof}
+
+
+\subsubsection{Additive contraction and bounded-depth entry}\label{w:sec:AC}
+
+
+\begin{hypothesis}[(AC) Uniform additive contraction above $a_*$]\label{w:hyp:AC}
+There are $c>0$ and $\varepsilon_*\in(0,1)$, independent of $a$, such that for all $a\le a_*$ and $j\ge0$:
+\begin{enumerate}[label=(AC\arabic*),leftmargin=*,itemsep=0pt]
+\item $x_j(a)>\varepsilon_*\ \Rightarrow\ x_{j+1}(a)\le x_j(a)-c$;
+\item $x_j(a)\le\varepsilon_*\ \Rightarrow\ x_{j+1}(a)\le\varepsilon_*$.
+\end{enumerate}
+\end{hypothesis}
+
+\noindent \hlink{w:hyp:AC}{(AC)} may be weakened to its transient form: $x_j\le\Lambda x_0$ for $j\le j_0$, followed by (AC1)--(AC2) for $j\ge j_0$. Lemma~\ref{w:lem:ACtransient} shows that this gives the same bounded-depth entry, and the Migdal--Kadanoff computations of Remark~\ref{w:rem:ACMK} indicate that the transient form is the natural one when $x_j$ is an oscillation seminorm.
+
+\begin{proposition}[\hlink{w:hyp:AC}{(AC)} gives bounded-depth entry]\label{w:prop:ACentry}
+Assume \hlink{w:hyp:AC}{(AC)}. Let $J=\lceil(A-\varepsilon_*)/c\rceil^+$. Then $x_J(a)\le\varepsilon_*$ for every $a\le a_*$. If moreover \hlink{w:hyp:Ustar}{(U$_*$)} holds at $a_\diamond=L^Ja_*$, then Theorem~\ref{w:thm:hybrid} applies with $K_0=J$, first case, and
+\[
+\operatorname{spec}(H)\subset\{0\}\cup\big[m_{\mathrm{SM}}/(L^Ja_*),\infty\big)\quad\text{uniformly in }a .
+\]
+\end{proposition}
+\begin{proof}
+Let $j_0=\min\{j:x_j\le\varepsilon_*\}$. By (AC1), $\varepsilon_*<x_j\le A-cj$ for $j<j_0$, so $j_0\le J$. By (AC2), $x_j\le\varepsilon_*$ for $j\ge j_0$, in particular $j=J$. $J$ depends on $A,c,\varepsilon_*$ only. Hypothesis (b) of Theorem~\ref{w:thm:hybrid} holds with $\alpha=\varepsilon_*<1$.
+\end{proof}
+
+
+\begin{proposition}[\hlink{w:hyp:AC}{(AC)} in two dimensions]\label{w:prop:AC2d}
+Let $d=2$, heat-kernel action, any physical area $X_*=g^2a_*^2>0$, $L\ge2$, $\varepsilon_*\in(0,1)$, $m\ge0$. Then $x_j=3e^m\log\frac{\max p_{X_j}}{\min p_{X_j}}$, $X_j=L^{2j}X_*$, independently of $a$; $j\mapsto x_j$ is strictly decreasing to $0$; and \hlink{w:hyp:AC}{(AC)} holds with
+\[
+c=\min\{x_j-x_{j+1}:x_j>\varepsilon_*\}>0 .
+\]
+\end{proposition}
+\begin{proof}
+$\Phi^{(j)}_\square=-\log p_{X_j}$ exactly (Proposition~\ref{w:prop:2dblock}); single plaquettes have diameter $1$, so $\alpha_m=e^m\alpha_0$. $p_{X+s}=p_X*p_s$ with $p_s$ a probability density: $\min p$ does not decrease. $\max p_X=1+\vartheta_0(X)$ strictly decreases. So $x_j$ strictly decreases; $x_j\to0$ since $\vartheta_0\to0$. The set $\{j:x_j>\varepsilon_*\}$ is finite, so $c>0$. (AC2) by monotonicity.
+\end{proof}
+
+\begin{lemma}[\hlink{w:hyp:AC}{(AC)} with a bounded transient]\label{w:lem:ACtransient}
+Suppose $x_0(a)\le A$, $x_j(a)\le\Lambda A$ for $j\le j_0$, and (AC1)--(AC2) hold for $j\ge j_0$, with $A,\Lambda,j_0,c,\varepsilon_*$ independent of $a$. Then $x_J(a)\le\varepsilon_*$ for every $a\le a_*$, where $J=j_0+\lceil(\Lambda A-\varepsilon_*)_+/c\rceil$.
+\end{lemma}
+\begin{proof}
+Apply Proposition~\ref{w:prop:ACentry} to the sequence $(x_{j_0+j})_{j\ge0}$, whose first term is at most $\Lambda A$.
+\end{proof}
+
+\begin{remark}[\hlink{w:hyp:AC}{(AC)} in the four-dimensional Migdal--Kadanoff recursion; numerical]\label{w:rem:ACMK}
+For $G=SU(2)$, $d=4$, $b=2$, the Migdal--Kadanoff map acts on a single class function $f$ by $c_j\mapsto c_j^{\,4}$ (decimation), followed by $f\mapsto f^4$ (bond moving). That it flows to the strong-coupling fixed point from every $\beta$ is a theorem \cite{Ito85}. \hlink{w:hyp:AC}{(AC)} asks for more: a uniform decrement per step. We computed the map in high precision, with convolutions evaluated in $\theta$-space through the positive kernel of $SU(2)$, checked against the character expansion to $10^{-5}$ and on refined grids. Starting from Wilson weights with $\beta\in[0.5,256]$:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=0pt]
+\item In the coefficient coupling $y=-1/\log c_{1/2}$, every step lowers $y$ by at least $0.230$ while $y>0.25$, from the first step on. At weak coupling the decrement tends to $2/3$.
+\item In the oscillation $x=\operatorname{osc}\log f$, the decrement is at least $0.58$ while $x>0.5$, but only from the third step on. From a Wilson start, $x$ first grows by a factor up to $\approx\pi^2/4$. This is the change of shape from $e^{\beta\cos\theta}$ to a heat kernel, not a growth of the coupling; Lemma~\ref{w:lem:ACtransient} absorbs it with $j_0=2$, $\Lambda=\pi^2/4$.
+\item The weak-coupling value is explained at leading order. With $K_t\propto e^{-\theta^2/t}$ on $SU(2)$, one step sends $K_t\mapsto K_{4t}^4\propto K_t\,(\theta/\sin\theta)^3\approx K_t\,e^{\theta^2/2}$, i.e.\ $1/t'=1/t-\frac12$. This gives $\Delta y=\frac23$ and $\Delta x=\pi^2/2$, in agreement with the computed $0.673$ and $4.9$.
+\end{enumerate}
+Status: (a) and (b) are numerical; no interval arithmetic was used. (c) is a leading-order computation without error bounds. A proof of \hlink{w:hyp:AC}{(AC)} for the Migdal--Kadanoff map would need error bounds in (c) at weak coupling and a certified computation on the compact remaining range. Even then, it would concern the hierarchical approximation, not the Wilson trajectory. The remark shows that \hlink{w:hyp:AC}{(AC)} is consistent with a four-dimensional non-abelian flow, and that the choice of seminorm matters: \hlink{w:hyp:AC}{(AC)} holds from the first step in $y$, but only after a bounded transient in $x$.
+\end{remark}
+
+\begin{lemma}[Certified weak-coupling step of the Migdal--Kadanoff map]\label{w:lem:MKhk}
+Let $G=SU(2)$, $d=4$, $b=2$, and let $K_t=\sum_j(2j+1)e^{-tj(j+1)}\chi_j$ be the heat-kernel weight, so that $y(K_t)=-1/\log c_{1/2}(K_t)=\frac4{3t}$. Let $\mathrm{MK}$ be the map $c_j\mapsto c_j^4$ followed by $f\mapsto f^4$. Then
+\[
+y\big(\mathrm{MK}(K_t)\big)\le y(K_t)-\tfrac12\quad(0<t\le\tfrac1{10}),\qquad y\big(\mathrm{MK}(K_t)\big)\le y(K_t)-\tfrac35\quad(0<t\le\tfrac1{20}).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Step 1 (image terms).} $\mathrm{MK}(K_t)=K_s^4$ with $s=4t$. Poisson summation gives
+\[
+K_s(\theta)=2\sqrt\pi\,e^{s/4}s^{-3/2}\,(\sin\theta)^{-1}\textstyle\sum_{k\in\Z}(\theta+2\pi k)e^{-(\theta+2\pi k)^2/s}.
+\]
+Let $G_s$ be the $k=0$ term. Pair $k$ with $-k$ and apply the mean value theorem to $h(u)=ue^{-u^2/s}$. On $I_1=[0,\pi/2]$ this gives $K_s=G_s(1+\rho)$ with
+\[
+|\rho|\le r(t)=\pi e^{\pi^2/(16t)}\sum_{k\ge1}\Big(1+\tfrac{(2\pi k+\pi/2)^2}{2t}\Big)e^{-(2\pi k-\pi/2)^2/(4t)} .
+\]
+\emph{Step 2 (reduction to $I_1$).} On $[\pi/2,\pi]$ we have $\cos\theta\le0$ and $K_s^4\ge0$. Hence, with $W(\theta)=\theta^2(\theta/\sin\theta)^2e^{-\theta^2/t}$, which is $G_s^4\sin^2\theta$ up to a constant,
+\[
+c_{1/2}(K_s^4)\le\Big(\tfrac{1+r}{1-r}\Big)^4\Big(1-\tfrac{\int_{I_1}W(1-\cos\theta)}{\int_{I_1}W}\Big).
+\]
+\emph{Step 3 (elementary inequalities).} $x/\sin x$ has a Taylor series with positive coefficients, so $(\theta/\sin\theta)^2\ge1+\theta^2/3$, and on $I_1$ also $(\theta/\sin\theta)^2\le1+\theta^2/3+a\theta^4$ with $a=16(\pi^2/6-1)/\pi^4<0.10594$. In addition $1-\cos\theta\ge\theta^2/2-\theta^4/24\ge0$ on $I_1$. With the Gaussian moments $M_{2m}(t)=\int_0^\infty\theta^{2m}e^{-\theta^2/t}d\theta$ and the tail bound $\int_{\pi/2}^\infty\theta^{2m}e^{-\theta^2/t}\le2^{m+1/2}e^{-\pi^2/(8t)}M_{2m}(t)$, and in units of $\frac{\sqrt\pi}2$:
+\[
+\tfrac{\int_{I_1}W(1-\cos)}{\int_{I_1}W}\ \ge\ t\,\frac{\frac38(1-\epsilon_4)+\frac{15}{64}(1-\epsilon_6)t-\frac{105}{1152}t^2}{\frac12+\frac t4+\frac{15a}8t^2}=:t\,\frac{N(t)}{D(t)},
+\]
+with $\epsilon_{2m}=2^{m+1/2}e^{-\pi^2/(8t)}\le2^{m+1/2}\big(\tfrac{4}{e\pi^2/8}\big)^4t^4$.
+
+\emph{Step 4 (reduction to a polynomial).} Put $z=tN/D$. Using $-\log(1-z)\ge z+z^2/2$ and $\log\frac{1+r}{1-r}\le3r$,
+\[
+y(K_s^4)\le\big(z+\tfrac{z^2}2-12r\big)^{-1}.
+\]
+The function $r(t)/t^2$ is increasing on $(0,\pi^2/6)$, and $12r(\frac1{10})/10^{-2}<5\times10^{-16}$, so $12r/t\le10^{-6}t$ on $(0,\frac1{10}]$. The claim $y\le\frac4{3t}-\delta$ is therefore implied by
+\[
+Q_\delta(t)=t^{-1}\Big[2ND(4-3\delta t)+tN^2(4-3\delta t)-2\cdot10^{-6}tD^2(4-3\delta t)-6D^2\Big]>0 ,
+\]
+where $N$ and $D$ are replaced by the rational lower and upper bounds obtained from $\pi\in[3.14159265,3.14159266]$ and $e\ge2.718281828$. The bracket vanishes at $t=0$, so $Q_\delta$ is a polynomial with rational coefficients, and $Q_\delta(0)=\frac34-\frac{9\delta}8$, which is positive exactly when $\delta<\frac23$, the asymptotic decrement.
+
+\emph{Step 5 (certification).} On each subinterval $[u,v]$, $Q_\delta\ge Q_\delta(u)-(v-u)\sum_kk|q_k|v^{k-1}$. Bisecting $(0,t_1]$ in exact rational arithmetic gives $\min Q_{1/2}>0.037$ on $(0,\frac1{10}]$ and $\min Q_{3/5}>0.003$ on $(0,\frac1{20}]$. This is the script \texttt{certify\_hk.py}, which uses only Python's \texttt{fractions} module.
+\end{proof}
+
+\begin{remark}[Certification programme for \hlink{w:hyp:AC}{(AC)} of the Migdal--Kadanoff map]\label{w:rem:MKcert}
+Lemma~\ref{w:lem:MKhk} is the weak-coupling half of a certified \hlink{w:hyp:AC}{(AC)}, but only for exact heat-kernel inputs. Following trajectories with interval arithmetic cannot complete the proof. In the log-sup norm one step is Lipschitz with constant $\le32$, so enclosures grow geometrically over the $\sim250$ steps from $\beta=256$. And $dy\approx y^2dc_{1/2}$ demands accuracy $10^{-5}$ at $y\approx170$. The certification must instead be a one-step statement on an invariant class:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item \emph{Invariant class.} Take $\mathcal C=\{K_te^{h}:\ t\in(0,t_*],\ \|h\|_{\mathcal C}\le\eta(t)\}$, with $h$ a class function, $\|h\|_{\mathcal C}$ a weighted $C^2$ norm on $[0,\pi/2]$, $h$ bounded on $[\pi/2,\pi]$, and $\eta(t)=O(t)$. Prove $\mathrm{MK}(\mathcal C)\subseteq\mathcal C\cup\mathcal C_{\mathrm{sc}}$, where $\mathcal C_{\mathrm{sc}}$ is a strong-coupling class $\{f:\operatorname{osc}\log f\le\omega_0\}$.
+\item \emph{Decrement on $\mathcal C$.} Extend Steps 1--5 of Lemma~\ref{w:lem:MKhk} to $f=K_te^h$, uniformly in $\|h\|_{\mathcal C}\le\eta(t)$, so that the perturbation enters $N$ and $D$ as $O(\eta)$ corrections. On the compact remainder $\{t\in[t_1,t_*]\}\cup\mathcal C_{\mathrm{sc}}$, certify $y(\mathrm{MK}f)\le y(f)-c$ by interval arithmetic in the finitely many parameters of a finite-dimensional cover (truncated character expansion with an explicit tail bound, and $\theta$-quadrature with an explicit error bound).
+\item \emph{Entry.} Show that Wilson weights $e^{\beta\cos\theta}$ enter $\mathcal C\cup\mathcal C_{\mathrm{sc}}$ after at most two steps, uniformly in $\beta$. Lemma~\ref{w:lem:ACtransient} then absorbs the transient with $j_0=2$.
+\end{enumerate}
+Step (i) is the analytic core; it is the quantitative counterpart of \cite{Ito85}. The result would be a certified \hlink{w:hyp:AC}{(AC)} for the four-dimensional hierarchical model. It would not be \hlink{w:hyp:AC}{(AC)} for the Wilson trajectory, which remains [H]. No comparison lemma bounding the Wilson renormalization-group map by the Migdal--Kadanoff map in the $y$-seminorm is known. Bond moving has no counterpart in the Wilson flow, so such a bound is not expected to be uniform at intermediate coupling. The Migdal--Kadanoff results fix target constants for a proof of \hlink{w:hyp:AC}{(AC)} for the Wilson theory; they are not a step in one.
+\end{remark}
+For $SU(2)$ (metric $-\Tr XY$, $C_j=2j(j+1)$, $X=g^2a_*^2$): the extrema of $p_X$ are at $\pm\mathbf 1$ (verified on a $2000$-point grid; Figure~\ref{w:fig:2dcross}): $\max p_X=\sum_j(2j+1)^2e^{-Xj(j+1)}$ at $\mathbf 1$ and $\min p_X=\sum_j(-1)^{2j}(2j+1)^2e^{-Xj(j+1)}$ at $-\mathbf 1$. With $L=2$, $m=0$, $X_*=1$: $x_0=18.7$, $x_1=1.21$, $x_2=1.5\times10^{-4}$; with $\varepsilon_*=\frac12$, $c=1.21$; entry at $j_0=2$, while the bound of Proposition~\ref{w:prop:ACentry} gives $J=16$ (\S\ref{w:app:numerics}).
+
+\begin{remark}[Why \hlink{w:hyp:AC}{(AC)} is posed above $a_*$, not from the bare scale]\label{w:rem:ACbare}
+Posed from $a$, \hlink{w:hyp:AC}{(AC)} with $x(a)\le C_{\mathrm{UV}}\log\frac1a+C_0$ gives entry within $K(a)=\log_L\frac\ell a$ steps if $C_{\mathrm{UV}}/c<1/\ln L$. In $d=4$ this compatibility is expected to fail, by perturbation theory (not a theorem):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item $x\approx18\beta$ (Wilson-like action), and $\beta(a)=4Nb_0\ln\frac1{a\Lambda}+\frac{2Nb_1}{b_0}\ln\ln\frac1{a\Lambda}+O(1)$ with $b_1>0$. So $C_{\mathrm{UV}}>72Nb_0=\frac{33N^2}{2\pi^2}$.
+\item The decrement per step in the ultraviolet tends to $72Nb_0\ln L$ from above, so a uniform $c\le72Nb_0\ln L$.
+\item Hence $C_{\mathrm{UV}}/c>1/\ln L$.
+\end{enumerate}
+Leading orders cancel exactly; entry is decided at $O(1)$, i.e.\ by the physical scale. That is the content of \hlink{w:hyp:Ustar}{(U$_*$)}: the ultraviolet segment is controlled by bounding $x_0(a)\le A$ at $a_*$, not by a uniform decrement. Above $a_*$, $J$ is finite and independent of $a$ (Proposition~\ref{w:prop:ACentry}): the bounded depth of Theorem~\ref{w:thm:hybrid}.
+\end{remark}
+
+\begin{remark}[Dependency structure]\label{w:rem:AClemmas}
+These are not new lemmas but the paper's existing inputs; a proof of \hlink{w:hyp:AC}{(AC)} in $d=4$ needs all four:
+\begin{enumerate}[label=(L\arabic*),leftmargin=*,itemsep=0pt]
+\item gauge-covariant fluctuation decomposition with the large-field sector, without a global slice; single-block and single-step forms: \S\S\ref{w:sec:stencil}, \ref{w:sec:coarsecurv};
+\item \emph{the decrement} (AC1), all induced multi-block terms included; proved in $d=2$ (Proposition~\ref{w:prop:AC2d}); open in $d=4$;
+\item stability of the constants under iteration, volume and boundary conditions, in the norm $\alpha_m$ itself: \hlink{w:hyp:Ustar}{(U$_*$)} and Lemma~\ref{w:lem:FSstab}.
+\end{enumerate}
+A Hessian bound (L2) does not imply it: coercivity must be converted into a decrease of $\alpha_m$ after integrating fluctuations. In $d=2$ this conversion is the semigroup property $p_{X+s}=p_X*p_s$, absent in $d=4$ (Remark~\ref{w:rem:monotone}(i)).
+\end{remark}
+
+\subsubsection{Stability of the loci under decimation}\label{w:sec:locstab}
+Stability is a separate question from entry: once the flow is in a locus, does one RG step keep it there? Below, the step is a \emph{decimation}, i.e.\ a coordinate projection. For such steps each locus is preserved separately, so their union is preserved too.
+
+\paragraph{Setting.} Sites $S=\mathsf K\sqcup\mathsf R$ (kept, removed), single-site spaces standard Borel, a specification $\gamma$ (all finite-volume conditional laws of a Gibbs measure of a bounded interaction). $\mathsf K\subset L\Z^d$, so distinct kept sites are at distance $\ge L$; coarse distance $d'=d/L$ on $\mathsf K$. The \emph{decimated specification} $\gamma'$ has, for finite $B\subset\mathsf K$, the conditional laws of $\sigma_B$ given $\sigma_{\mathsf K\setminus B}$ and the boundary condition, all removed sites of the volume integrated out. For a specification put
+\[
+C_{xy}=\sup\big\{\|\gamma_x(\cdot\mid\eta)-\gamma_x(\cdot\mid\eta')\|_{\mathrm{TV}}:\eta=\eta'\text{ off }y\big\},\qquad c_m(\gamma)=\sup_x\sum_yC_{xy}e^{m\,d(x,y)} ,
+\]
+the influence of $y$ on $x$. By Lemma~\ref{w:lem:dobcov}, $c_m(\gamma)\le\alpha_m(\Phi)$.
+
+\begin{theorem}[The Dobrushin locus under decimation]\label{w:thm:dobdecim}
+Put, with all sums weighted by $e^{m\,d}$ in fine units,
+\begin{gather*}
+q_{\mathsf R}=\sup_{i\in\mathsf R}\sum_{j\in\mathsf R}C_{ij}e^{md(i,j)},\qquad
+Q_{\mathsf{KK}}=\sup_{x\in\mathsf K}\sum_{y\in\mathsf K\setminus x}C_{xy}e^{md(x,y)},\\
+Q_{\mathsf{KR}}=\sup_{x\in\mathsf K}\sum_{i\in\mathsf R}C_{xi}e^{md(x,i)},\qquad
+Q_{\mathsf{RK}}=\sup_{i\in\mathsf R}\sum_{y\in\mathsf K}C_{iy}e^{md(i,y)} .
+\end{gather*}
+\textup{(i)} If $q_{\mathsf R}<1$ and $s:=Q_{\mathsf{KR}}Q_{\mathsf{RK}}/(1-q_{\mathsf R})<1$, then, in coarse units,
+\[
+c_m(\gamma')\le e^{-m(L-1)}\,\frac{Q_{\mathsf{KK}}+Q_{\mathsf{KR}}Q_{\mathsf{RK}}/(1-q_{\mathsf R})}{1-s}.
+\]
+Only the integrated subsystem must satisfy a Dobrushin condition; the cross terms need only make $s<1$.
+
+\textup{(ii)} If $c_m(\gamma)\le\alpha<1$, then $c_m(\gamma')\le e^{-m(L-1)}\alpha$. In particular decimation never increases the Dobrushin coefficient, and halves it whenever $e^{m(L-1)}\ge2$.
+\end{theorem}
+\begin{proof}
+Fix kept $x\ne y$ and kept configurations $\eta,\eta'$ differing only at $y$. The law of $\sigma_x$ under $\gamma'(\cdot\mid\eta)$ is the $x$-marginal of the Gibbs measure $\nu_\eta$ on the finite set $W=\{x\}\cup\mathsf R_V$ with boundary $\eta$. The kernels of $\nu_\eta,\nu_{\eta'}$ agree except at $j\in W$, where they differ in total variation by $b_j\le C_{jy}$. On the finite set $W$ Dobrushin's comparison theorem holds whenever $D^W=\sum_n(C|_W)^n<\infty$ \cite[Cor.~2.6, Cor.~2.8(1)]{RvH14}, \cite[Thm.~8.20]{Geo11}; with $f=\mathbf 1_A(\sigma_x)$,
+\[
+C'_{xy}\le\sum_{j\in W}D^W_{xj}C_{jy}.
+\]
+(i) In block form $C|_W=\begin{pmatrix}0&c_{x\mathsf R}\\c_{\mathsf Rx}&C_{\mathsf{RR}}\end{pmatrix}$. Decomposing paths from $x$ by their returns to $x$: $D^W_{xx}=\sum_ns_x^n$, $s_x=c_{x\mathsf R}D_{\mathsf R}c_{\mathsf Rx}\le s<1$, $D_{\mathsf R}=\sum_nC_{\mathsf{RR}}^n$, and $D^W_{xi}=D^W_{xx}(c_{x\mathsf R}D_{\mathsf R})_i$. Hence $C'_{xy}\le(1-s)^{-1}\big(C_{xy}+(c_{x\mathsf R}D_{\mathsf R}C_{\mathsf R y})\big)$. Weighted sums are submultiplicative along paths (triangle inequality), $\sum_jD_{\mathsf R,ij}e^{md(i,j)}\le(1-q_{\mathsf R})^{-1}$, and $e^{m d}\ge1$ bounds the unweighted return loops; so $\sum_{y\ne x}C'_{xy}e^{md(x,y)}\le(1-s)^{-1}\big(Q_{\mathsf{KK}}+Q_{\mathsf{KR}}Q_{\mathsf{RK}}/(1-q_{\mathsf R})\big)$.
+(ii) Decompose paths by their last visit to $x$: $C'_{xy}\le D^W_{xx}\big(C_{xy}+\sum_{i\in\mathsf R}C_{xi}G_{iy}\big)$, where $G_{iy}=\sum_{j\in\mathsf R}D_{\mathsf R,ij}C_{jy}$ is the mass of paths that stay in $\mathsf R$ and leave it at $y\in\mathsf K$, and $D^W_{xx}=(1-\rho)^{-1}$, $\rho=\sum_iC_{xi}G_{ix}$. Put $E_i=\sum_{y\in\mathsf K}G_{iy}e^{md(i,y)}$ and $E=\sup_iE_i<\infty$. From $G_{iy}=C_{iy}+\sum_{j\in\mathsf R}C_{ij}G_{jy}$ and the triangle inequality, $E_i\le c_i+q_iE$, where $c_i$ and $q_i$ are the weighted sums of row $i$ over $\mathsf K$ and over $\mathsf R$, so $c_i+q_i\le\alpha$. If $E>1$, then $E_i\le\alpha+q_i(E-1)\le\alpha E<E$ for every $i$, a contradiction; so $E\le1$ and $E_i\le c_i+q_i\le\alpha$. Hence, with $a_x,b_x$ the weighted sums of row $x$ over $\mathsf K\setminus x$ and over $\mathsf R$,
+\[
+A_x:=\sum_{y\in\mathsf K\setminus x}C_{xy}e^{md(x,y)}+\sum_{i\in\mathsf R}C_{xi}e^{md(x,i)}E_i\le a_x+\alpha b_x\le\alpha .
+\]
+$A_x$ contains the returns to $x$ with weight $\ge\rho$, so $\sum_{y\ne x}C'_{xy}e^{md(x,y)}\le(A_x-\rho)/(1-\rho)\le A_x\le\alpha$, since $A_x\le1$.
+In both cases, $d(x,y)\ge L$ for distinct kept sites, so $e^{m\,d'(x,y)}=e^{m\,d(x,y)/L}\le e^{m\,d(x,y)}e^{-m(L-1)}$.
+\end{proof}
+The factor $(1-s)^{-1}$ in (i) accounts for feedback $x\to\mathsf R\to x$. Without it, the bound $C'\le C_{\mathsf{KK}}+C_{\mathsf{KR}}D_{\mathsf R}C_{\mathsf{RK}}$ is not justified by the comparison theorem, since influence paths may revisit $x$.
+
+\begin{proposition}[The obstruction at the fine scale]\label{w:prop:finefail}
+For the Wilson action, if links $i,j$ share a plaquette, then $C_{ij}\to1$ as $\beta\to\infty$. Hence, at weak coupling, $q_{\mathsf R}\ge1$ for every set $\mathsf R$ in which some link shares plaquettes with two others of $\mathsf R$. Likewise the fiber block $A_{\mathsf{RR}}$ of $\mathrm{Ric}+\mathrm{Hess}$ has a direction with value $\le\frac N2-\frac{2(d-1)\beta}N$.
+\end{proposition}
+\begin{proof}
+The conditional law of $U_i$ is $\propto\exp\{\frac\beta N\Re\Tr(U_iS)\}$, $S$ the sum of the $2(d-1)$ staples. Take all other links $\mathbf 1$, so $S=2(d-1)\mathbf 1$; and $\eta'$ with $U_j=e^{X}$, $|X|$ small, so that one staple becomes $e^{\pm X}$ up to conjugation and $S'=(2d-3)\mathbf 1+e^{X'}$. $F(U)=\Re\Tr(US)$ has a unique nondegenerate maximum at $\mathbf 1$; at $U=e^Y$, $\Re\Tr(US')=\mathrm{const}-(d-1)|Y|^2-\langle Y,X'\rangle+O(|Y|^3+|X|^3)$, so $F'$ has a unique maximum at $e^{-X'/(2(d-1))}+O(|X|^2)\ne\mathbf 1$. By the Laplace principle each law puts mass $\to1$ on any ball around its maximizer; for disjoint balls the total variation tends to $1$.
+\end{proof}
+
+
+
+\begin{lemma}[Brascamp--Lieb on a weighted compact manifold]\label{w:lem:BL}
+Let $M$ be compact Riemannian, $\mu=e^{-V}\mathrm{vol}/Z$, $V\in C^2$, and $A=\mathrm{Ric}+\mathrm{Hess}\,V\ge\kappa g$, $\kappa>0$. Then $\mathrm{Var}_\mu f\le\int\langle A^{-1}\nabla f,\nabla f\rangle d\mu$ for $f\in C^1$ (for smooth $V,f$ as below; in general by approximation).
+\end{lemma}
+\begin{proof}
+Let $L=\Delta-\nabla V\cdot\nabla$ and $g=f-\mu f$. By Bakry--\'Emery $L$ has a spectral gap, so $Lu=-g$ has a solution $u\in C^2$. By the integrated Bochner formula, $\int(Lu)^2=\int\Gamma_2(u)\ge\int\langle A\nabla u,\nabla u\rangle$. Then $\mathrm{Var}f=\int g^2=-\int g\,Lu=\int\langle\nabla f,\nabla u\rangle\le\big(\int\langle A^{-1}\nabla f,\nabla f\rangle\big)^{1/2}\big(\int\langle A\nabla u,\nabla u\rangle\big)^{1/2}$, and $\int\langle A\nabla u,\nabla u\rangle\le\int(Lu)^2=\mathrm{Var}f$.
+\end{proof}
+
+\begin{theorem}[The curvature locus is preserved by marginals, without loss]\label{w:thm:curvdecim}
+Let $M=M_{\mathsf K}\times M_{\mathsf R}$ be a product of compact Lie groups with bi-invariant metrics, $\mu\propto e^{-V}$, $V\in C^2$, and $\mathrm{Ric}+\mathrm{Hess}\,V\ge\kappa g$. Then the marginal $\propto e^{-W}$ on $M_{\mathsf K}$ satisfies $\mathrm{Ric}_{\mathsf K}+\mathrm{Hess}\,W\ge\kappa g_{\mathsf K}$. Consequently, if every finite-volume conditional law of $\gamma$ satisfies the bound, so does every conditional law of $\gamma'$.
+\end{theorem}
+\begin{proof}
+For a geodesic $x_t$ in $M_{\mathsf K}$ and $y$ fixed, $(x_t,y)$ is a geodesic of $M$. With $\nu_x$ the conditional law of $y$ given $x$ and $V_X=\partial_tV$, $\frac{d^2}{dt^2}W=\mathbb E_{\nu_x}[V_{XX}]-\mathrm{Var}_{\nu_x}(V_X)$. Write $A=\mathrm{Ric}+\mathrm{Hess}V$ in blocks $A_{\mathsf{KK}},A_{\mathsf{KR}},A_{\mathsf{RR}}$; $\mathrm{Ric}$ has no mixed block. $\nu_x\propto e^{-V(x,\cdot)}$ on $M_{\mathsf R}$ has curvature tensor $A_{\mathsf{RR}}\ge\kappa$, and $\nabla_y V_X=A_{\mathsf{RK}}X$. By Lemma~\ref{w:lem:BL},
+\[
+\mathrm{Ric}_{\mathsf K}(X,X)+\mathrm{Hess}W(X,X)\ge\mathbb E_{\nu_x}\big\langle(A_{\mathsf{KK}}-A_{\mathsf{KR}}A_{\mathsf{RR}}^{-1}A_{\mathsf{RK}})X,X\big\rangle\ge\kappa|X|^2,
+\]
+since the Schur complement of a matrix $\ge\kappa$ is $\ge\kappa$. For the conditional laws: those of $\gamma'$ are marginals of conditional laws of $\gamma$ on $B\cup\mathsf R_V$, whose curvature tensor is a principal block of one $\ge\kappa$.
+\end{proof}
+
+\begin{proposition}[Gradient Poincaré is preserved]\label{w:prop:PIdecim}
+If every conditional law of $\gamma$ on every finite set satisfies the gradient Poincaré inequality with constant $\lambda$, so does every conditional law of $\gamma'$.
+\end{proposition}
+\begin{proof}
+A conditional law of $\gamma'$ on $B$ is the marginal of a conditional law of $\gamma$ on $B\cup\mathsf R_V$; the projection is $1$-Lipschitz, so $\mathrm{Var}(f\circ\pi)\le\lambda^{-1}\mathbb E|\nabla(f\circ\pi)|^2=\lambda^{-1}\mathbb E|\nabla f|^2$.
+\end{proof}
+
+\begin{corollary}[(AC2) for decimation flows]\label{w:cor:AC2decim}
+By Theorem~\ref{w:thm:dobdecim}(ii), for every flow of decimations the specification form of (AC2) holds: $c_m\le\varepsilon_*$ at depth $j$ implies $c_m\le\varepsilon_*$ at depth $j+1$. If $e^{m(L-1)}\ge2$, then $c_m$ halves at each step after entry. Entry into the curvature locus or the uniform Poincaré locus is likewise permanent.
+\end{corollary}
+\begin{theorem}[Every bipartite decimation]\label{w:thm:dobgen}
+Let $S=\mathsf K\sqcup\mathsf R$ be an arbitrary bipartition, $d$ a metric on $S$, $d'$ any metric on $\mathsf K$, $m,m'\ge0$, and
+\[
+\theta=\sup_{x\ne y\in\mathsf K}\exp\big(m'\,d'(x,y)-m\,d(x,y)\big)<\infty .
+\]
+Then the bounds of Theorem~\ref{w:thm:dobdecim} hold for $c_{m'}(\gamma')$, computed with $d'$, with $e^{-m(L-1)}$ replaced by $\theta$:
+\[
+c_{m'}(\gamma')\le\theta\,\frac{Q_{\mathsf{KK}}+Q_{\mathsf{KR}}Q_{\mathsf{RK}}/(1-q_{\mathsf R})}{1-s},\qquad\text{resp.}\qquad c_{m'}(\gamma')\le\theta\,\alpha.
+\]
+In particular, if distinct kept sites are at $d$-distance $\ge s\ge1$ and $d'\le d/s$, then $\theta\le e^{-m(s-1)}$ for $m'=m$.
+\end{theorem}
+\begin{proof}
+The proof of Theorem~\ref{w:thm:dobdecim} uses the geometry only in its last line, $e^{m'd'(x,y)}\le\theta\,e^{md(x,y)}$ for $x\ne y$ in $\mathsf K$. For the last claim: $m\,d/s-m\,d=-m\,d(1-1/s)\le-m(s-1)$ when $d\ge s$.
+\end{proof}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $\mathsf K=L\Z^d$, $d'=d/L$: $\theta=e^{-m(L-1)}$ (Theorem~\ref{w:thm:dobdecim}).
+\item Anisotropic blocks $L_1\times\dots\times L_d$, $d'$ the coarse $\ell^\infty$ distance: $\theta\le e^{-m(\min_iL_i-1)}$.
+\item Irregular kept sets: $\theta\le e^{-m(s-1)}$ with $s$ the minimal separation.
+\end{itemize}
+
+\begin{corollary}[Many steps at once]\label{w:cor:dobmulti}
+A composition of decimations is a decimation: the marginal of a marginal is a marginal. Hence $k$ steps by $L$ are one step with $\mathsf K_k=L^k\Z^d$, and if $c_m(\gamma)\le\alpha<1$, then in units of the depth-$k$ lattice
+\[
+c_m\big(\gamma^{(k)}\big)\le e^{-m(L^k-1)}\,\alpha.
+\]
+This is better than iterating Theorem~\ref{w:thm:dobdecim}, which gives $e^{-mk(L-1)}\alpha$, since $L^k-1\ge k(L-1)$.
+\end{corollary}
+
+\begin{proposition}[Dobrushin times single-site curvature]\label{w:prop:dobcurv}
+Let every conditional law of $\gamma$ satisfy $c_0\le\alpha<1$, and every single-site conditional law $\gamma_b(\cdot\mid\eta)$ on $SU(N)$ satisfy the gradient Poincar\'e inequality with constant $\rho>0$. Then every conditional law of $\gamma$ satisfies the gradient Poincar\'e inequality with constant
+\[
+\lambda\ge(1-\alpha)\,\rho .
+\]
+One may take $\rho\ge\kappa$ if $\mathrm{Ric}+\mathrm{Hess}H_b\ge\kappa$ for the single-site energy $H_b$ (Bakry--\'Emery), or $\rho\ge\frac{N^2-1}N\,e^{-\sup_b\delta(H_b)}$ (Holley--Stroock \cite{HS87}; $\frac{N^2-1}N$ is the first nonzero eigenvalue of $-\Delta$ on $SU(N)$ for $-\Tr XY$).
+\end{proposition}
+\begin{proof}
+The proof of Lemma~\ref{w:lem:dobPI} uses only the row sums of $C$, so it applies to $\gamma$: $\mathrm{Var}f\le(1-\alpha)^{-1}\sum_b\mathbb E[\mathrm{Var}_{\gamma_b}f]$. Then $\mathrm{Var}_{\gamma_b}f\le\rho^{-1}\mathbb E_{\gamma_b}|\nabla_bf|^2$, and summing over $b$ gives $\mathbb E|\nabla f|^2$.
+\end{proof}
+The entropy version, with LSI in place of Poincar\'e on both sides, is \cite{Zeg92}; we do not track its constant. By Gross's theorem \cite{Gro75}, LSI($\lambda$) is equivalent to hypercontractivity of the Langevin semigroup and gives $\mathrm{Ent}(P_tf)\le e^{-2\lambda t}\mathrm{Ent}(f)$.
+
+\begin{remark}[What these constants are, and are not]\label{w:rem:dobcurvscope}
+$\lambda$ is a gap of the Langevin or heat-bath generator, not of the transfer matrix. The two are linked only through covariance decay (Propositions~\ref{w:prop:PIcov}, \ref{w:prop:PIgradcov}), which also uses locality; the spectral gap is then $\ge$ the covariance rate (Theorem~\ref{w:thm:hybrid}), not a multiple of $\lambda$. Combined with Theorem~\ref{w:thm:dobgen}, Proposition~\ref{w:prop:dobcurv} shows that once a decimation flow enters the Dobrushin region, the coarse conditional laws satisfy a gradient Poincar\'e inequality uniformly, with constant $\ge(1-c_0')\rho'$. As before, all of this concerns persistence after entry. At the lattice scale on the trajectory the Dobrushin sums exceed $1$ (Proposition~\ref{w:prop:finefail}), and entry at bounded depth above $a_*$ remains \hlink{w:hyp:flat}{(Flat$_\diamond$)}.
+\end{remark}
+
+
+\begin{remark}[Scope]\label{w:rem:locstab}
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item \emph{Which RG steps are decimations.} Coordinate projections. In gauge theory, the holonomy along one straight line of $L$ links becomes a coordinate after the Haar-preserving change of variables $(u_1,\dots,u_L)\mapsto(u_1\cdots u_L,u_2,\dots,u_L)$; the hypotheses must then hold in the new product coordinates. The two-dimensional flow of \S\ref{w:sec:2d} is of this kind. The $19$-path average of \S\ref{w:sec:stencil} is not a projection, and for averaging maps preservation can fail: images need not be Gibbsian \cite{vEFS93}.
+\item \emph{Union versus parts.} For decimations each locus is preserved separately, so the union is too.
+\item \emph{The resolvent.} $D=\sum_nC^n=(1-C)^{-1}$ is a sum over influence paths. In incidence-algebra terms \cite{Rot64}, $C\mapsto D$ is inversion of $1-C$, and $C'\le(DC)|_{\mathsf K}$ restricts the path sum to paths ending on kept sites.
+\end{enumerate}
+\end{remark}
+
+\subsubsection{The sufficient regions}\label{w:sec:obligation}
+$\mathcal G=\mathcal G_D\cup\mathcal G_R\cup\mathcal G_P$, the three sufficient regions of Theorem~\ref{w:thm:hybrid}(b) and Corollary~\ref{w:cor:flames}, each uniform in volume and boundary condition:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $\mathcal G_D=\{\sup_k\alpha_m(\Phi_k)<1\}$, with $\alpha_m$ summing over \emph{all} terms $\Phi_X$, multi-block ones included; it bounds the Dobrushin matrix by Lemma~\ref{w:lem:dobcov};
+\item $\mathcal G_R=\{\Phi_k\in C^2,\ \sup_k\eta(\Phi_k)<\frac N2,\ \sup_k\gamma_\nu(\Phi_k)<\infty\text{ for some }\nu>0\}$, with the $C^1$ clause of Corollary~\ref{w:cor:PIgradgap}; $\eta$ is the full negative Hessian part, large fields included, in the metric $-\Tr XY$ of Lemma~\ref{w:lem:ricci};
+\item $\mathcal G_P=\{$\hlink{w:hyp:PIstar}{(PI$_*$)} with constant $\lambda>0\}$ (Hypothesis~\ref{w:hyp:PIstar}).
+\end{itemize}
+$\Phi^{(k)}_a$ is the exact block interaction after $k$ steps from $a$.
+
+\begin{hypothesis}[(Flat$_\diamond$) Flatness at the top face]\label{w:hyp:flat}
+There are $K_0<\infty$ and $m>0$ such that, uniformly in $a$, volume, boundary condition and large fields, the block action at $a_\diamond=L^{K_0}a_*$ satisfies one of
+\[
+\sup_b\sum_{X\ni b}(|X|-1)\,\delta(\Phi^\diamond_X)\,e^{m\operatorname{diam}X}<2,\qquad\sup_b\sum_{X\ni b}h(\Phi^\diamond_X)<\frac N2 ,
+\]
+the second together with the remaining conditions of $\mathcal G_R$ ($C^2$, $\gamma_\nu<\infty$, $C^1$ clause).
+\end{hypothesis}
+\emph{``Flat'' refers to the weight}: $e^{-\Phi^\diamond}$ is nearly constant, i.e.\ the block theory at $a_\diamond$ is at high effective temperature (strong effective coupling). It is not a perturbative neighbourhood of a flat connection; that regime is the opposite one, where Proposition~\ref{w:prop:finefail} shows the loci fail. So \hlink{w:hyp:flat}{(Flat$_\diamond$)} is a two-branch sufficient target: it asserts membership in $\mathcal G_D\cup\mathcal G_R\subset\mathcal G$. Proposition~\ref{w:prop:lyap} below concerns all of $\mathcal G$; $\mathcal G_P$ is a third, independent alternative.
+The first is $\alpha_m<1$, which gives \hlink{w:hyp:AC}{(AC)} and the Dobrushin case of Theorem~\ref{w:thm:hybrid}; the second is $\eta<\frac N2$, which gives the curvature case (Corollary~\ref{w:cor:flames}). Both measure the distance of the block action from a constant. In $d=2$ both hold for $X\ge X_c$, since $p_X\to1$ in $C^2$. In $d=4$ both hold for $\beta<\frac1{18}$, resp.\ $\beta<\frac{N^2}{48}$, and both fail at the bare scale on the trajectory (Proposition~\ref{w:prop:finefail}).
+
+\begin{proposition}[Lyapunov criterion]\label{w:prop:lyap}
+Let $F_k(a)\ge0$ satisfy, uniformly in $a$, volume and boundary condition:
+\textup{(i)} $F_0(a)\le A$ at $a_*$ (from \hlink{w:hyp:Ustar}{(U$_*$)});
+\textup{(ii)} $F_{k+1}\le F_k-c$ whenever $F_k>\varepsilon$, and $F_{k+1}\le\varepsilon$ whenever $F_k\le\varepsilon$;
+\textup{(iii)} $F_k\le\varepsilon\Rightarrow\Phi^{(k)}\in\mathcal G$.
+Then $\Phi^{(J)}\in\mathcal G$ for $J=\lceil(A-\varepsilon)_+/c\rceil$, independently of $a$; with \hlink{w:hyp:Ustar}{(U$_*$)} at $L^Ja_*$, Theorem~\ref{w:thm:hybrid} gives the gap.
+\end{proposition}
+\begin{proof}
+If $F_0\le\varepsilon$, then $J=0$ and (iii) applies. Otherwise let $j_0=\min\{j:F_j\le\varepsilon\}$. For $j<j_0$, (ii) gives $F_j\le F_0-jc\le A-jc$. If $j_0>J$, then $F_J\le A-Jc\le\varepsilon$, a contradiction; so $j_0\le J$. By the second half of (ii), $F_{j_0+r}\le\varepsilon$ for all $r\ge0$, in particular $F_J\le\varepsilon$, and (iii) gives $\Phi^{(J)}\in\mathcal G$.
+
+\emph{Physical scale.} Steps are counted from $a_*$: the entry scale is $a_{\mathrm{entry}}=L^Ja_*$, and from the lattice
+\[
+k_{\mathrm{entry}}(a)=\log_L(a_*/a)+J=\log_L(\ell_*/a)+O(1),
+\]
+since $a_*$, $\ell_*$ and $J$ do not depend on $a$. The $\log_L(a_*/a)$ ultraviolet steps are \hlink{w:hyp:Ustar}{(U$_*$)}.
+\end{proof}
+
+
+
+\subsubsection{Zeno across scales: summable losses and the log-Sobolev constant}\label{w:sec:zenoLSI}
+Here that idea is made precise for the log-Sobolev constant, and its consequence is drawn: summable losses in lattice units close the Zeno product, but they close it onto the trivial theory.
+
+\paragraph{Setting.} $\mu$ is a probability measure on a product $\mathsf M=\prod_{b\in\mathsf B_0}G_b$ of compact Riemannian manifolds with a smooth positive density; $\mathsf B_0\supset\mathsf B_1\supset\dots\supset\mathsf B_K$ are nested coordinate sets; $\nu_k$ is the marginal of $\mu$ on $\mathsf M_k=\prod_{b\in\mathsf B_k}G_b$ ($\nu_0=\mu$); and $\nu_{k,V}$ is the conditional law of the coordinates in $\mathsf B_k\setminus\mathsf B_{k+1}$ given $V\in\mathsf M_{k+1}$. $r(\nu)$ denotes the smallest $r$ with $\mathrm{Ent}_\nu(f^2)\le2r\,\mathbb E_\nu|\nabla f|^2$ for all smooth $f$ (the inverse log-Sobolev constant). For $k<K$ assume:
+\begin{enumerate}[label=(Z\arabic*),leftmargin=*,itemsep=0pt]
+\item every $\nu_{k,V}$ satisfies $r(\nu_{k,V})\le A_k$;
+\item \emph{gradient transfer}: for smooth $f$ on $\mathsf M_k$ and $h(V)=\big(\mathbb E_{\nu_{k,V}}f^2\big)^{1/2}$,
+\[
+|\nabla h|^2(V)\le(1+\varepsilon_k)\,\mathbb E_{\nu_{k,V}}|\nabla_{\mathsf B_{k+1}}f|^2+\varepsilon_k\,\mathbb E_{\nu_{k,V}}|\nabla_{\mathsf B_k\setminus\mathsf B_{k+1}}f|^2 .
+\]
+\end{enumerate}
+For a product measure (Z2) holds with $\varepsilon_k=0$, by Cauchy--Schwarz; $\varepsilon_k$ measures the coupling between consecutive scales.
+
+\begin{lemma}[Zeno product]\label{w:lem:zeno}
+Under \textup{(Z1)--(Z2)},
+\[
+r(\mu)\ \le\ \prod_{j<K}(1+\varepsilon_j)\cdot\max\{A_0,\dots,A_{K-1},\,r(\nu_K)\}\ \le\ e^{\sum_{j<K}\varepsilon_j}\max\{A_0,\dots,A_{K-1},\,r(\nu_K)\}.
+\]
+\end{lemma}
+\begin{proof}
+One step. The chain rule for entropy gives $\mathrm{Ent}_{\nu_k}(f^2)=\mathbb E_{\nu_{k+1}}[\mathrm{Ent}_{\nu_{k,V}}(f^2)]+\mathrm{Ent}_{\nu_{k+1}}(h^2)$. By (Z1), (Z2) and the definition of $r(\nu_{k+1})=:r'$,
+\[
+\mathrm{Ent}_{\nu_k}(f^2)\le2(A_k+\varepsilon_kr')\,\mathbb E|\nabla_{\mathsf B_k\setminus\mathsf B_{k+1}}f|^2+2(1+\varepsilon_k)r'\,\mathbb E|\nabla_{\mathsf B_{k+1}}f|^2 ,
+\]
+and $A_k+\varepsilon_kr'\le(1+\varepsilon_k)\max\{A_k,r'\}$, so $r(\nu_k)\le(1+\varepsilon_k)\max\{A_k,r(\nu_{k+1})\}$. Induction on $k$ from $K-1$ down to $0$, using $\max\{A,(1+\varepsilon)\max\{B,C\}\}\le(1+\varepsilon)\max\{A,B,C\}$, gives the claim.
+\end{proof}
+
+\begin{remark}[Sharpness of Lemma~\ref{w:lem:zeno}; no additive lower bound]\label{w:rem:zenosharp}
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item \emph{The bound is a maximum, not a sum.} The proof also gives the cruder $r(\nu_k)\le A_k+(1+\varepsilon_k)r(\nu_{k+1})$, whose iterate $\sum_k\prod_{j<k}(1+\varepsilon_j)A_k+\prod_j(1+\varepsilon_j)r(\nu_K)$ grows linearly in $K$ even when every $A_k=A$. The maximum is sharp: for a product $\mu=\bigotimes_kG_k$ with factor constants $A_k$ (so $\varepsilon_k=0$), tensorization \cite{Gro75} gives $r(\mu)=\max_kA_k$.
+\item \emph{Lower bounds.} Functions of the coordinates in $\mathsf B_{k+1}$ alone show $r(\nu_k)\ge r(\nu_{k+1})$, so $r(\mu)\ge r(\nu_K)$. No bound $r(\mu)\ge c\sum_kA_k$ with $c>0$ independent of $K$ holds, even with $\varepsilon_k=0$: the product of $K$ copies of one factor has $r(\mu)=A$ and $\sum_kA_k=KA$.
+\item \emph{What bounded $r$ means.} A bounded inverse constant $r(\mu)$ in lattice units is not a nontrivial effective theory; by Proposition~\ref{w:prop:zenotrivial} it forces the trivial limit.
+\end{enumerate}
+\end{remark}
+
+So the log-Sobolev constant survives infinitely many scales whenever the losses are summable: $\sum_j\varepsilon_j<\infty$ is the convergent Zeno series. The bound is sharp for products: if $\nu_k=\nu_{k,\cdot}\otimes\nu_{k+1}$ with $r(\nu_{k,\cdot})=A_k$, then $\varepsilon_k=0$ and tensorization \cite{Gro75} gives $r(\mu)=\max\{A_0,\dots,A_{K-1},r(\nu_K)\}$. In particular $r(\mu)$ is a maximum over scales, not a sum: the additive bound $r(\mu)\le\sum_k\prod_{j<k}(1+\varepsilon_j)A_k+\prod_j(1+\varepsilon_j)r(\nu_K)$, obtained by adding the coefficients of the disjoint gradient blocks, is valid but loses a factor up to $K$, and no lower bound of the form $r(\mu)\ge c\sum_kA_k$ holds (take $A_k\equiv A$ in the product case). The next proposition shows what it buys for the Wilson measure.
+
+\begin{proposition}[Summable losses in lattice units force a trivial limit]\label{w:prop:zenotrivial}
+Let $d=4$ and, for a sequence $a\to0$, let $\mu_a$ be the Wilson measure at bare coupling $\beta(a)$, isotropic, in every cube with every boundary condition. Suppose that for each such $\mu_a$ there is a nested decimation with $K(a)$ steps satisfying \textup{(Z1)--(Z2)} with
+\[
+A_j\le A,\qquad r(\nu_{K(a)})\le R,\qquad\sum_{j<K(a)}\varepsilon_j\le E,
+\]
+uniformly in $a$, the cube and the boundary condition. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item every $\mu_a$ satisfies the gradient Poincar\'e inequality with constant $\lambda\ge\lambda_0:=e^{-E}/\max\{A,R\}$, uniformly;
+\item the transfer matrix at spacing $a$ has gap at least $m_{\mathrm{lat}}(a)=\min\Big\{\dfrac{\lambda_0N}{2(12+36e)\beta(a)},\dfrac14\Big\}$ per lattice step;
+\item if $a\beta(a)\to0$, which holds on the asymptotically free trajectory $\beta(a)\asymp\log\frac1a$, then the physical gap $m_{\mathrm{lat}}(a)/a\to\infty$, and every limit of Proposition~\ref{w:prop:limits} has $T_t|_{\Omega^\perp}=0$ for $t>0$: the limit is trivial.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Lemma~\ref{w:lem:zeno}, and log-Sobolev with constant $1/r$ implies Poincar\'e with the same constant (apply it to $1+tf$ and let $t\to0$).
+(ii) Proposition~\ref{w:prop:PIgradcov} with $\nu=1$ and $\gamma_1(\Phi)\le(12+36e)\beta/N$ (proof of Corollary~\ref{w:cor:flatstrong}(b), which holds for every $\beta$) gives $|\Cov(F,G)|\le C(F,G)e^{-m_{\mathrm{lat}}d}$ for $C^1$ loop observables, uniformly in volume and boundary condition. Polynomials in Wilson loops are $C^1$ and dense, so Theorem~\ref{w:thm:gapclus} gives the gap, as in Corollary~\ref{w:cor:flatstrong}(c).
+(iii) $m_{\mathrm{lat}}(a)/a\ge c/(a\beta(a))\to\infty$; then argue as in Corollary~\ref{w:cor:flatstrong}(e).
+\end{proof}
+
+\begin{corollary}[A nontrivial continuum needs non-summable losses]\label{w:cor:zenoLB}
+In the setting of Proposition~\ref{w:prop:zenotrivial}, with $A_j\le A$ and $r(\nu_K)\le R$ but no assumption on $\sum\varepsilon_j$, suppose the lattice gap satisfies $m_{\mathrm{lat}}(a)\le Ma$ with $Ma<\frac14$, as it must for a finite physical gap $M$. Then
+\[
+\sum_{j<K(a)}\varepsilon_j\ \ge\ \log\frac1a-\log\beta(a)-\log\frac{2(12+36e)M\max\{A,R\}}N .
+\]
+With $K(a)=\log_L(a_*/a)$ and $\beta(a)\asymp\log\frac1a$, the losses average at least $\log L-O\big(\frac{\log K}K\big)$ per step: they are not summable, and the Zeno series diverges linearly in the number of scales.
+\end{corollary}
+\begin{proof}
+By (ii), $Ma\ge m_{\mathrm{lat}}\ge\lambda N/(2(12+36e)\beta)$, and $\lambda\ge e^{-\sum\varepsilon_j}/\max\{A,R\}$ by Lemma~\ref{w:lem:zeno}. Take logarithms.
+\end{proof}
+
+\begin{remark}[Tropical form of Lemma~\ref{w:lem:zeno}]\label{w:rem:tropical}
+In the max-plus semiring $\mathbb R_{\max}=(\mathbb R\cup\{-\infty\},\oplus=\max,\otimes=+)$ put $x_k=\log r(\nu_k)$, $a_k=\log A_k$, $e_k=\log(1+\varepsilon_k)$. The one-step bound of Lemma~\ref{w:lem:zeno} is tropically linear,
+\[
+x_k\le e_k\otimes(a_k\oplus x_{k+1}),\qquad\text{so}\qquad x_0\le\bigoplus_{k<K}\Big(\bigotimes_{j\le k}e_j\Big)\otimes a_k\ \oplus\ \Big(\bigotimes_{j<K}e_j\Big)\otimes x_K ,
+\]
+which is the lemma. Removing the canonical rescaling is subtracting a tropical eigenvalue: with $\hat e_j=e_j-\log L$, Corollary~\ref{w:cor:zenoLB} (in its product form, $\prod_j(1+\varepsilon_j)\ge N/(2(12+36e)\beta Ma\max\{A,R\})$) reads
+\[
+\bigotimes_{j<K}\hat e_j\ =\ \sum_{j<K}\hat e_j\ \ge\ -\log\beta(a)-C,
+\]
+so the normalized tropical product of a nontrivial theory may decay at most like $1/\log\frac1a$. With several blocks per scale, $x_k$ becomes a vector in the max-plus semimodule $\mathbb R_{\max}^{\mathsf B_k}$ and $e_k$ a max-plus matrix; the growth rate is then a max-plus Lyapunov exponent. We do not develop this: the tropical form reorganizes the losses $\varepsilon_k$ but does not bound them.
+\end{remark}
+
+
+
+\subsubsection{The four-dimensional chain at strong coupling}\label{w:sec:4dstrong}
+In $d=2$ every hypothesis of Theorem~\ref{w:thm:hybrid} is verified on the trajectory (Theorem~\ref{w:thm:2dclose}). In $d=4$ we verify them at fixed strong bare coupling, at every depth, for genuine coarse gauge fields (holonomies of straight segments), with every constant explicit. Fixed $\beta$ is off the trajectory. What is checked is that the four-dimensional hypotheses are mutually consistent and nonvacuous; entry from weak coupling is not.
+
+\paragraph{Setting.} $\Lambda=(\Z/L^Kn\Z)^4$, $L\ge2$, $K\ge0$. Coarse vertices $x\in L^K\Z^4$; coarse bonds $(x,\mu)$; the segment of $(x,\mu)$ is the path of fine links $\ell_j=[x+je_\mu,x+(j+1)e_\mu]$, $0\le j<L^K$, with holonomy $W_{x\mu}=U_{\ell_0}U_{\ell_1}\cdots U_{\ell_{L^K-1}}$. The \emph{forest} $\mathsf F_K$ consists of the links $\ell_j$, $j\ge1$; the \emph{kept set} $\mathsf K$ of the links $\ell_0$; the \emph{removed set} $\mathsf R$ of the links on no segment. Fine distance $d$: $\ell^\infty$ distance of link midpoints in units of $a$; coarse distance $d_K$: the same for coarse bonds in units of $L^Ka$. Plaquettes have $d$-diameter $1$.
+
+\begin{lemma}[Tree gauge]\label{w:lem:treegauge}
+$\mathsf F_K$ is a forest: each component is a union of at most four paths ending at one coarse vertex $y$, and its vertices other than $y$ are the interior vertices of segments. For every gauge-invariant integrable $f$ on $\Lambda$,
+\[
+\int f\,d\mu_\beta=\int f|_{U_{\mathsf F_K}=\mathbf 1}\,d\mu^{\mathsf F}_\beta,\qquad d\mu^{\mathsf F}_\beta\propto e^{-\beta\sum_p\sigma(U_p)|_{U_{\mathsf F_K}=\mathbf 1}}\prod_{b\notin\mathsf F_K}d\Haar(U_b),
+\]
+and under $\mu^{\mathsf F}_\beta$, $W_{x\mu}=U_{\ell_0}$. The gauge has no copies: for every configuration exactly one gauge transformation equal to $\mathbf 1$ at all vertices off segment interiors sets $U_{\mathsf F_K}=\mathbf 1$.
+\end{lemma}
+\begin{proof}
+An interior vertex $x+je_\mu$, $0<j<L^K$, has exactly one coordinate $\not\equiv0\pmod{L^K}$, which determines $(x,\mu)$; so it lies on one segment, and the forest part of that segment is a path from $x+e_\mu$ to the coarse vertex $x+L^Ke_\mu$. Paths of distinct segments meet only at coarse vertices, and the paths ending at $y$ come from the four directions $-\mu$; there are no cycles. Gauge: walking each path from its root $y$, the condition $U^g_{\ell_j}=\mathbf 1$ fixes $g$ at the next vertex given $g$ at the previous one, so $g$ exists and is unique. Integral: remove leaves one at a time. If $v$ is a non-root leaf with forest link $b$, gauge invariance of $f$ and of the Boltzmann factor at $v$, followed by the Haar-invariant substitution $U_{b'}\mapsto U_{b'}U_b^{\pm1}$ on the other links at $v$ (none in $\mathsf F_K$), sets $U_b=\mathbf 1$; the $U_b$-integral is then $1$. $W_{x\mu}$ is invariant under gauge transformations at interior vertices.
+\end{proof}
+
+$\mu^{\mathsf F}_\beta$ is a spin system on the free links $\mathsf K\sqcup\mathsf R$ with plaquette interaction $\Phi^{\mathsf F}_p=\beta\sigma(U_p)|_{U_{\mathsf F_K}=\mathbf 1}$; its specification $\gamma^{\mathsf F}$ makes sense for every finite set and boundary condition. Let $\gamma_K$ be its decimation onto $\mathsf K$ (\S\ref{w:sec:locstab}): the specification of the coarse holonomies. For $K=0$, $\mathsf F_0=\mathsf R=\varnothing$ and $\gamma_0$ is the Wilson specification.
+
+\begin{theorem}[The four-dimensional chain at strong coupling]\label{w:thm:4dchain}
+Let $d=4$, $N\ge2$, $L\ge2$, $m>0$, and $\alpha=18\beta e^m$. Uniformly in $K\ge0$, the volume and the boundary condition:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Dobrushin branch.} If $\alpha<1$, then $c_m(\gamma^{\mathsf F})\le\alpha$ and $c_m(\gamma_K)\le\alpha$ in coarse units.
+\item \emph{\hlink{w:hyp:PIstar}{(PI$_*$)}.} If $\alpha<1$, the heat-bath inequality of Hypothesis~\ref{w:hyp:PIstar} holds for $\gamma_K$ with constant $\ge1-\alpha$.
+\item \emph{Curvature branch.} If $\beta<N^2/48$, every conditional law of $\gamma_K$ satisfies $\mathrm{Ric}+\mathrm{Hess}\ge\kappa$, $\kappa=\frac N2-\frac{24\beta}N$, hence LSI and the gradient Poincar\'e inequality with constant $\kappa$.
+\item \emph{Gradient Poincar\'e.} If $\alpha<1$, every conditional law of $\gamma^{\mathsf F}$ and of $\gamma_K$ satisfies the gradient Poincar\'e inequality with constant
+\[
+\lambda\ge(1-\alpha)\max\Big\{\frac N2-\frac{24\beta}N,\ \frac{N^2-1}N\,e^{-12\beta}\Big\}.
+\]
+\item \emph{\hlink{w:hyp:Ustar}{(U$_*$)}(ii)--(iii) at $a_\diamond=L^Ka$.} Let $\alpha<1$, $K\ge1$, and let the block of $(x,\mu)$ be the free links of direction $\mu$ with lower endpoint in $x+[0,L^K)^4$. Then \hlink{w:hyp:Ustar}{(U$_*$)}(ii) holds with $\kappa_{\mathrm f}=mL^K$, $C_{\mathrm f}=L^{4K}e^{3mL^K/2}/(1-\alpha)$, and \hlink{w:hyp:Ustar}{(U$_*$)}(iii) with $\kappa_{\mathrm q}=mL^K$, $C_{\mathrm q}=2L^{4K}e^{mL^K}\alpha$. For $K=0$, $\mathsf R=\varnothing$: conditional covariances vanish and $f_F=F$.
+\item \emph{The chain.} If $\alpha<1$, then on every torus $\Lambda$ the conclusion of Theorem~\ref{w:thm:hybrid} holds at $a_\diamond=L^Ka$, with \hlink{w:hyp:Ustar}{(U$_*$)}(i) replaced by \textup{(i)}: $m_{\mathrm{SM}}=m/4$, and $\|T_n|_{\Omega^\perp}\|\le e^{-mn/(4L^K)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) A free link lies in $6$ plaquettes; each $\Phi^{\mathsf F}_p$ has at most $4$ free links, $\delta\le2\beta$ and diameter $\le1$. So $\alpha_m(\Phi^{\mathsf F})\le\frac12\cdot6\cdot3\cdot2\beta e^m=\alpha$, and $c_m(\gamma^{\mathsf F})\le\alpha$ by Lemma~\ref{w:lem:dobcov}. For $K\ge1$ apply Theorem~\ref{w:thm:dobgen}(ii) with $m'=m$, $d'=d_K$. Kept links $\ell_0(x,\mu)$, $\ell_0(y,\nu)$ have $d=\|x-y+\frac12(e_\mu-e_\nu)\|_\infty$ and $d_K=\|(x-y)/L^K+\frac12(e_\mu-e_\nu)\|_\infty$. If $x=y$, $d=d_K=\frac12$. If $x\ne y$, $\|x-y\|_\infty\ge L^K$ and $d_K-d\le\|x-y\|_\infty(L^{-K}-1)+1\le2-L^K\le0$. So $\theta\le1$.
+
+(ii) Lemma~\ref{w:lem:dobPI} uses only the row sums of $C$ (proof of Proposition~\ref{w:prop:dobcurv}), and $c_0\le c_m\le\alpha$.
+
+(iii) By Corollary~\ref{w:cor:curvwilson}, $A=\mathrm{Ric}+\mathrm{Hess}(\beta\sum_p\sigma)\ge\kappa$ on the full product, at every point. The tensor of $\mu^{\mathsf F}_\beta$ and of its conditional laws is a principal block of $A$ at points with $U_{\mathsf F_K}=\mathbf 1$ ($\mathrm{Ric}$ is block diagonal), hence $\ge\kappa$. Theorem~\ref{w:thm:curvdecim} passes the bound to the conditional laws of $\gamma_K$; Bakry--\'Emery gives LSI and Poincar\'e.
+
+(iv) Single-site laws of $\gamma^{\mathsf F}$: the tensor is a $1\times1$ principal block of $A$, so $\rho\ge\kappa$; the single-site energy is a sum of $6$ terms in $[0,2\beta]$, so $\delta(H_b)\le12\beta$ and Holley--Stroock gives $\rho\ge\frac{N^2-1}Ne^{-12\beta}$. Proposition~\ref{w:prop:dobcurv} gives $\lambda\ge(1-\alpha)\rho$ for $\gamma^{\mathsf F}$, and Proposition~\ref{w:prop:PIdecim} passes it to $\gamma_K$.
+
+(v) Distances. If fine links lie in the blocks of $(x,\mu)$, $(y,\nu)$, their lower endpoints differ by at least $\|x-y\|_\infty-L^K+1$, so $d\ge\|x-y\|_\infty-L^K+\frac12$, while $d_K\le\|x-y\|_\infty/L^K+\frac12$. Hence
+\[
+d\ge L^K\big(d_K-\tfrac32\big).
+\]
+Each block has at most $L^{4K}$ free links. \hlink{w:hyp:Ustar}{(U$_*$)}(ii): given $V=U_{\mathsf K}$, the conditional law on $\mathsf R$ is a Gibbs measure of $\gamma^{\mathsf F}$ with boundary condition, whose Dobrushin matrix is $C|_{\mathsf R}$, with weighted row sums $\le\alpha$. Lemma~\ref{w:lem:dobcov} gives $|\Cov(F,G\mid V)|\le\|F\|\|G\||\operatorname{supp}F|e^{-md}/(1-\alpha)$, and the distance bound gives the constants. \hlink{w:hyp:Ustar}{(U$_*$)}(iii): if $V=V'$ on $A^{(R)}$, the single-site kernels of the two conditional laws on $\mathsf R$ differ at $j$ by $b_j\le\sum_{y:V_y\ne V'_y}C_{jy}$. The comparison theorem \cite[Thm.~8.20]{Geo11} gives
+\[
+|f_F(V)-f_F(V')|\le\sum_{i}\delta_i(F)\sum_jD^{\mathsf R}_{ij}b_j .
+\]
+Coarse distances are half-integers, so $V_y\ne V'_y$ forces $d_K\ge R+\frac12$ and $d(i,y)\ge L^K(R-1)$. By the estimate $E_i\le\alpha$ in the proof of Theorem~\ref{w:thm:dobdecim}(ii), $\sum_{j,y}D^{\mathsf R}_{ij}C_{jy}e^{md(i,y)}\le\alpha$; and $\delta_i(F)\le2\|F\|$ on at most $L^{4K}|A|$ links.
+
+(vi) Lemma~\ref{w:lem:treegauge} identifies gauge-invariant expectations under $\mu_\beta$ with those under $\mu^{\mathsf F}_\beta$. The proof of Theorem~\ref{w:thm:hybrid} uses \hlink{w:hyp:Ustar}{(U$_*$)}(i) only in Step~1, through Lemma~\ref{w:lem:dobcov}, whose covariance bound uses only the row sums of the Dobrushin matrix of the block specification, here $c_m(\gamma_K)$. Step~1 then holds with $C_{\mathrm b}=(1-\alpha)^{-1}$, $m_{\mathrm b}=m$; Steps~2--4 use (v). Since $L^K\ge2$ for $K\ge1$, $m_{\mathrm{SM}}=\min\{mL^K,mL^K/8,m/4\}=m/4$; for $K=0$, $\kappa_{\mathrm f}=\kappa_{\mathrm q}=\infty$. The rate $m/4$ in units of $a_\diamond$ is $m/(4L^K)$ per lattice step.
+\end{proof}
+
+\begin{corollary}[\hlink{w:hyp:flat}{(Flat$_\diamond$)} at strong bare coupling, with $K_0=0$]\label{w:cor:flatstrong}
+Let $d=4$ and take blocks to be links ($a_\diamond=a$, $K_0=0$).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{First branch.} If $\beta<\frac1{18}$, put $m(\beta)=\frac12\log\frac1{18\beta}$. Then $\alpha_{m(\beta)}(\Phi)\le\sqrt{18\beta}<1$: the first branch of \hlink{w:hyp:flat}{(Flat$_\diamond$)} holds in interaction form. In specification form it holds at every depth $K_0\ge0$ (Theorem~\ref{w:thm:4dchain}(i)).
+\item \emph{Second branch.} If $\beta<\frac{N^2}{48}$, then $\Phi$ is $C^2$ with $\eta(\Phi)\le\frac{24\beta}N<\frac N2$ and $\gamma_\nu(\Phi)\le(12+36e^\nu)\beta/N$ for every $\nu>0$. For $N\ge3$ this covers every $\beta<\frac19$; for $N=2$, every $\beta<\frac1{12}$.
+\item \emph{Gap $\Leftrightarrow$ box clustering.} In case (a), every infinite-volume state satisfies $|\Cov(F,G)|\le\|F\|\|G\||\operatorname{supp}F|e^{-m(\beta)d}/(1-\sqrt{18\beta})$, so by Theorem~\ref{w:thm:gapclus} the transfer matrix has $\|T_t|_{\Omega^\perp}\|\le e^{-m(\beta)t/a}$. In case (b), for $C^1$ loop observables $|\Cov(F,G)|\le C(F,G)e^{-m'd}$ with $m'=\min(\kappa\nu/(2\gamma_\nu),\nu/4)$, $\kappa=\frac N2-\frac{24\beta}N$, and the same conclusion holds with rate $m'$.
+\item \emph{Flux $\Leftrightarrow$ charged loops.} In either case, on every spatial torus, $E_e-E_0\ge m(\beta)$, resp.\ $m'$, for every center charge $e\ne0$ (Theorem~\ref{w:thm:fluxloop}). The electric-flux tension, $E_e-E_0$ growing linearly in $L_3$, is Theorem~\ref{w:thm:TY}, for $\beta\le9\times10^{-5}$.
+\item \emph{Flowed limits.} Proposition~\ref{w:prop:limits} applies to any sequence $a_j\to0$ at fixed $\beta$, and every limit has $T_t|_{\Omega^\perp}=0$ for $t>0$: the physical gap is $m(\beta)/a_j\to\infty$. The limit is trivial.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) $\alpha_m\le18\beta e^m$ (Proposition~\ref{w:prop:FSstrong}); at $m(\beta)$ this is $\sqrt{18\beta}$.
+(b) Corollary~\ref{w:cor:curvwilson}. In the proof of Lemma~\ref{w:lem:plaqhess}, each block $(i,j)$ of the plaquette Hessian, and of the iterated left-invariant derivatives, is a bilinear form $\Re\Tr(AY_iBY_jC)/N$ with $A,B,C$ unitary, of norm $\le\frac1N$. Two distinct links share at most one plaquette, a link has $18$ such neighbours at distance $\le1$, and lies in $6$ plaquettes; so $\kappa_b\le\frac{6\beta}N$, $K_{bc}\le\frac\beta N$, and $\gamma_\nu\le2\cdot\frac{6\beta}N+2\cdot18\cdot\frac\beta Ne^\nu$. $N^2/48\ge\frac9{48}>\frac19$ for $N\ge3$.
+(c) Lemma~\ref{w:lem:dobcov} for (a), Proposition~\ref{w:prop:PIgradcov} with $\lambda=\kappa$ for (b), uniformly in volume and boundary condition, so the bounds pass to every infinite-volume limit. In (b), polynomials in Wilson loops are $C^1$ and dense in $\cA$ \cite{Dur80}, so the vectors $P^\perp F$ with $F$ such a polynomial are dense in $\Omega^\perp$, which is all that the proof of (ii)$\Rightarrow$(i) in Theorem~\ref{w:thm:gapclus} uses.
+(d) The Wilson measure on the torus is invariant under the center transformation on the links crossing a spatial hyperplane, which multiplies $\psi$ by $z^e$, so $\langle\psi\rangle=0$ and $\langle\bar\psi(0)\psi(t)\rangle=\Cov(\bar\psi(0),\psi(t))$. Part (c) bounds it by $C_\psi e^{-mt}$, uniformly in the time extent; Theorem~\ref{w:thm:fluxloop}(ii)$\Rightarrow$(i).
+(e) At spacing $a_j$ the gap in physical units is $m(\beta)/a_j\ge m(\beta)/a_1$, so Proposition~\ref{w:prop:limits}(b) applies with every $m$, and $\|T_t|_{\Omega^\perp}\|\le e^{-Mt}$ for every $M$.
+\end{proof}
+
+\begin{remark}[Ribbon-twist form of the heat-kernel action]\label{w:rem:ribbon}
+For the heat-kernel action $w_\beta=p_{N/\beta}$, each plaquette weight is a sum of ribbon twists,
+\[
+p_{N/\beta}(U_p)=\sum_\lambda d_\lambda\,\theta_\lambda\,\chi_\lambda(U_p),\qquad\theta_\lambda=q^{\langle\lambda,\lambda+2\rho\rangle}=q^{C_2(\lambda)},\qquad q=e^{-N/(2\beta)},
+\]
+with $\rho$ the half-sum of positive roots; $\rho\ne0$ is where the bracket enters. Integrating the links gives a sum over labellings of plaquettes by irreducibles,
+\[
+Z=\sum_{\{\lambda_p\}}\ \prod_pd_{\lambda_p}\,\theta_{\lambda_p}\ \cdot\ \mathcal A(\{\lambda_p\}),
+\]
+where $\mathcal A$ contracts, at each link, the projection onto the invariants of the tensor product of the six representations meeting there. 
+\end{remark}
+
+\begin{proposition}[The decimated measure is Gibbsian at strong coupling]\label{w:prop:decimgibbs}
+Let $d=4$, $K\ge1$, and $\beta\le3\times10^{-6}$. On every torus, the law of the coarse holonomies $V=U_{\mathsf K}$ under $\mu^{\mathsf F}_\beta$ is the Gibbs measure, relative to $\Haar^{\mathsf K}$, of an interaction $\Psi^{(K)}$ on the coarse bonds with
+\[
+\alpha_1\big(\Psi^{(K)}\big)\le0.43\qquad\text{in coarse units, uniformly in }K\text{ and the torus.}
+\]
+More generally, for every $m$ with $q=e^{m+8.3}(e^\beta-1)<1$,
+\[
+\alpha_m\big(\Psi^{(K)}\big)\le\frac{12q}{(1-q)^2}.
+\] Hence the first branch of \hlink{w:hyp:flat}{(Flat$_\diamond$)} holds in interaction form at every depth $K_0\ge0$, and all hypotheses of Theorem~\ref{w:thm:dobgap} hold at $a_*=L^Ka$, with \hlink{w:hyp:Ustar}{(U$_*$)}(ii)--(iii) from Theorem~\ref{w:thm:4dchain}(v).
+\end{proposition}
+\begin{proof}
+\emph{Every plaquette meets $\mathsf R$.} A plaquette in the plane $(\mu,\nu)$ at $z$ has two $\mu$-links, based at $z$ and $z+e_\nu$. A $\mu$-link lies on a segment only if its base has $\nu$-coordinate $\equiv0\pmod{L^K}$, which cannot hold for both when $L^K\ge2$. So $\mu^{\mathsf F}_\beta(dV)=Z_{\mathsf R}(V)\,\Haar^{\mathsf K}(dV)/Z$, with $Z_{\mathsf R}(V)=\int\prod_p e^{-\beta\sigma(U_p)}\,dU_{\mathsf R}$, the kept and frozen links fixed.
+
+\emph{Expansion.} Write $e^{-\beta\sigma}=e^{-\beta}(1+f)$, $|f|\le u=e^\beta-1$, as in \S\ref{w:sec:strong}. Expanding $\prod_p(1+f_p)$ and splitting into components connected through shared $\mathsf R$-links gives a polymer gas: polymers are $\mathsf R$-connected sets $\gamma$ of plaquettes, with weight $w_\gamma(V)=\int\prod_{p\in\gamma}f_p\,dU_{\mathsf R(\gamma)}$, $|w_\gamma(V)|\le u^{|\gamma|}$, compatible if they share no $\mathsf R$-link. Plaquettes sharing only kept links are independent given $V$, so the integral factorizes. $\mathsf R$-connected sets are connected, and a polymer incompatible with $\gamma$ shares one of its at most $4|\gamma|$ links. The bounds used in Lemma~\ref{w:lem:KP} therefore hold verbatim, uniformly in $V$, and with $a_0=1$, $b=\log\frac1u-8.3$,
+\[
+\log Z_{\mathsf R}(V)=\sum_X\Phi(X)(V),\qquad\sum_{X\ni p,\ \|X\|\ge n}\sup_V|\Phi(X)(V)|\le e^{-bn},
+\]
+the sum over clusters $X$ with $\|X\|$ plaquettes counted with multiplicity. The Ursell coefficients do not depend on $V$; $\Phi(X)$ depends on $V$ only through the kept links of the plaquettes of $X$, its \emph{kept support} $Y(X)$.
+
+\emph{The interaction.} Put $\Psi^{(K)}_Y=-\sum_{X:Y(X)=Y}\Phi(X)$ for $Y\ne\varnothing$; clusters with $Y(X)=\varnothing$ are constants. Then $\mu^{\mathsf F}_\beta(dV)\propto e^{-\sum_Y\Psi^{(K)}_Y(V)}\Haar^{\mathsf K}(dV)$.
+
+\emph{The bound.} A plaquette contains at most two kept links, since at most one of its corners is a coarse vertex; so $|Y(X)|-1\le2\|X\|$. The plaquettes of a cluster form a link-connected chain, so kept links in $Y(X)$ are at fine distance $d\le\|X\|$; and $d_K\le d$ for kept links: equality if they share the coarse vertex, and otherwise $d_K\le(d+\frac12)/L^K+\frac12\le d$ since $d\ge L^K-\frac12\ge\frac32$. With $\delta(\Psi_Y)\le2\sum_{X:Y(X)=Y}\sup|\Phi(X)|$, and since a cluster whose kept support contains $b$ contains one of the $6$ plaquettes at $b$,
+\[
+\alpha_m(\Psi^{(K)})\le\tfrac12\cdot6\cdot\sup_p\sum_{X\ni p}2\|X\|\cdot2\sup|\Phi(X)|\,e^{m\|X\|}\le12\sum_{n\ge1}ne^{(m-b)n}=\frac{12q}{(1-q)^2},
+\]
+$q=e^{m-b}=e^{m+8.3}u$. At $\beta=3\times10^{-6}$, $m=1$: $u=3.0\times10^{-6}$, $q=0.0328$, bound $0.421$. The Kotecký--Preiss condition $e^b\le1/(500e^2u)$ holds since $\log(500e^2)<8.3$. The last sentence follows from Theorem~\ref{w:thm:4dchain}(v) and the definition of \hlink{w:hyp:Ustar}{(U$_*$)}.
+\end{proof}
+
+\begin{theorem}[\hlink{w:hyp:Ustar}{(U$_*$)} and \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} at strong coupling]\label{w:thm:Ustrong}
+Let $d=4$, $L\ge2$, and fix the bare coupling $\beta\le3\times10^{-6}$ at the fine scale. Put $u=e^\beta-1$, $b=\log\frac1u-8.3$, and let $0<\kappa_*<b/4$, $q_*=e^{4\kappa_*-b}<1$. For $K\ge1$ let the fine spacing be $a=a_\diamond L^{-K}$ and let $\Psi^{(K)}$ be the interaction of the coarse holonomies (Proposition~\ref{w:prop:decimgibbs}). Then, uniformly in $K$ and the torus:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Locality of the non-constant part.} If a cluster $X$ has $\Phi(X)$ non-constant in $V$, then $\|X\|\ge L^K-2$.
+\item \emph{Convergence.} Modulo constants,
+\[
+\big\|\Psi^{(K)}\big\|_{\kappa_*}\le\frac{6\,q_*^{\,L^K-2}}{1-q_*}\ \xrightarrow[K\to\infty]{}\ 0,\qquad\sum_K\big\|\Psi^{(K)}\big\|_{\kappa_*}<\infty .
+\]
+So \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} holds with $\Phi_k=\Psi^{(k)}$, $\Phi_\infty=0$, and $M=6/(1-q_*)$; the limiting block theory is the product Haar measure.
+\item \emph{Clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)}.} For $0<m<\log\frac1{18\beta}$, with $\alpha=18\beta e^m$ and $c_m=(32/(em))^4$, they hold with $\kappa_{\mathrm f}=\kappa_{\mathrm q}=\frac m4$, $C_{\mathrm f}=\max\{e^{3m/8},c_m/(1-\alpha)\}$ and $C_{\mathrm q}=\max\{2e^{m/2},2\alpha c_m\}$.
+\end{enumerate}
+Hence all of \hlink{w:hyp:Ustar}{(U$_*$)} holds, uniformly in $a=a_\diamond L^{-K}\to0$, for this family.
+\end{theorem}
+\begin{proof}
+(i) Let $x$ be a coarse vertex and $\gamma$ a polymer all of whose plaquettes are within fine distance $<L^K-2$ of $x$. Its kept links are among the $\ell_0(x,\mu)$. For $g,h_1,\dots,h_4\in G$, apply the gauge transformation equal to $g$ at $x$ and on the forest paths arriving at $x$, and to $h_\mu$ at the vertices $x+je_\mu$, $1\le j<L^K$. Within the reach of $\gamma$ it fixes every frozen link (both ends carry the same element), maps $V_{x\mu}\mapsto gV_{x\mu}h_\mu^{-1}$, and acts on the $\mathsf R$-links of $\gamma$ by Haar-preserving translations; the plaquette functions $f_p$ are gauge invariant. So $w_\gamma(V)$ is invariant under $V_{x\mu}\mapsto gV_{x\mu}h_\mu^{-1}$ with independent $h_\mu$, hence constant. A cluster with $\|X\|<L^K-2$ whose kept support is non-empty lies within distance $<L^K-2$ of one coarse vertex, since kept links at distinct coarse vertices are at fine distance $\ge L^K-1$; all its polymers are then constant.
+
+(ii) Dropping constants, $\Psi^{(K)}_Y=-\sum\Phi(X)$ over clusters with $Y(X)=Y$ and $\|X\|\ge L^K-2$. The kept links of $X$ are joined by a tree of fine length $\le4\|X\|$ (walk a spanning tree of the plaquettes of $X$), and coarse distances are at most fine distances (proof of Proposition~\ref{w:prop:decimgibbs}), so $\mathsf T(Y(X))\le4\|X\|$. A cluster with $b$ in its kept support contains one of the $6$ plaquettes at $b$, so by the tail bound of Lemma~\ref{w:lem:KP},
+\[
+\sum_{Y\ni b}e^{\kappa_*\mathsf T(Y)}\|\Psi^{(K)}_Y\|_\infty\le6\sum_{n\ge L^K-2}e^{4\kappa_*n}e^{-bn}=\frac{6\,q_*^{\,L^K-2}}{1-q_*}.
+\]
+The sum over $K$ converges since $L^K-2\ge K-1$.
+
+(iii) Theorem~\ref{w:thm:4dchain}(v) gives the clauses with rate $mL^K$ and constants $L^{4K}e^{3mL^K/2}/(1-\alpha)$, $2L^{4K}e^{mL^K}\alpha$. For $d_*\ge2$, $L^{4K}e^{-mL^K(d_*-3/2)}\le L^{4K}e^{-mL^Kd_*/4}\le c_me^{-mL^Kd_*/8}\le c_me^{-md_*/4}$, using $\sup_tt^4e^{-mt/8}=c_m$ and $L^K\ge2$; for $d_*<2$ the trivial bound $|\Cov|\le\|F\|\|G\|$ is covered by $C_{\mathrm f}\ge e^{3m/8}$. Likewise for $R\ge2$, $L^{4K}e^{-mL^K(R-1)}\le c_me^{-mR/4}$, and for $R<2$ the trivial bound $2\|F\|$ is covered by $C_{\mathrm q}\ge2e^{m/2}$.
+\end{proof}
+
+\begin{theorem}[Strong-coupling closure of \hlink{w:hyp:Ustar}{(U$_*$)}, \hlink{w:hyp:flat}{(Flat$_\diamond$)}, \hlink{w:hyp:PIstar}{(PI$_*$)}, \hlink{w:hyp:AC}{(AC)}]\label{w:thm:SCclosure}
+Let $d=4$, $N\ge2$, $L\ge2$ and $\beta\le\beta_0:=3\times10^{-6}$. Uniformly in $K\ge0$, the volume and the boundary condition:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item \textup{\hlink{w:hyp:Ustar}{(U$_*$)}} holds for the family $a=a_\diamond L^{-K}$, with the constants of Theorem~\ref{w:thm:Ustrong}.
+\item \textup{\hlink{w:hyp:flat}{(Flat$_\diamond$)}} holds in its first branch at every depth $K_0\ge0$, with $\alpha_1(\Psi^{(K)})\le0.43$, and at $K_0=0$ with $\alpha_{m(\beta)}\le\sqrt{18\beta}$.
+\item \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} holds with constant $\ge1-18\beta e\ge1-1.5\times10^{-4}$.
+\item \textup{\hlink{w:hyp:AC}{(AC)}} holds with $\varepsilon_*=\frac12$ and any $c\in(0,\frac12]$, and the entry depth of Proposition~\ref{w:prop:ACentry} is $J=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Theorem~\ref{w:thm:Ustrong}. (ii) Proposition~\ref{w:prop:decimgibbs} and Corollary~\ref{w:cor:flatstrong}(a). (iii) Theorem~\ref{w:thm:4dchain}(ii) with $m=1$, $\alpha=18\beta e$. (iv) With $m=1$, $x_j(a)=\alpha_1(\Psi^{(K+j)})\le0.43<\varepsilon_*$ for every $j\ge0$ by Proposition~\ref{w:prop:decimgibbs}. Hence (AC2) holds and (AC1) is vacuous.
+\end{proof}
+\noindent The theorem uses smallness of $\beta$ in exactly three places: $\alpha=18\beta e^m<1$; $q=e^{m+8.3}(e^\beta-1)<1$ in Proposition~\ref{w:prop:decimgibbs}; and $b=\log(1/u)-8.3>0$ in Theorem~\ref{w:thm:Ustrong}. On the trajectory of Theorem~A, $\beta(a)\to\infty$, so none of the three holds at the bare scale for small $a$. The theorem shows that the four hypotheses are consistent and non-vacuous in four dimensions. It says nothing about the $K_0$ crossover steps, and at fixed $\beta$ the flowed limit is trivial (Corollary~\ref{w:cor:flatstrong}(e)).
+
+
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Formula & $\beta=10^{-2}$, $m=1$\\
+\midrule
+Dobrushin, every depth & $\alpha=18\beta e^m$ & $0.489$\\
+Heat-bath gap \hlink{w:hyp:PIstar}{(PI$_*$)} & $1-\alpha$ & $0.511$\\
+Curvature & $\frac N2-\frac{24\beta}N$ & $0.88$ ($N=2$), $1.42$ ($N=3$)\\
+Gradient Poincar\'e & $(1-\alpha)\max\{\kappa,\frac{N^2-1}Ne^{-12\beta}\}$ & $0.68$ ($N=2$), $1.21$ ($N=3$)\\
+Rate, $K_0=0$ & $m(\beta)=\frac12\log\frac1{18\beta}$ & $0.857$\\
+Rate, depth $K$ & $m/4$ per $a_\diamond$ & $0.25$\\
+\midrule
+Thresholds & Dobrushin, every depth & $\beta<1/18=0.0556$\\
+& curvature & $\beta<N^2/48$: $0.083$, $0.188$\\
+& \hlink{w:def:ES}{(ES)}, \hlink{w:def:TG}{(TG)} (Prop.~\ref{w:prop:TGstrong}) & $96ue^{4(2+b)}\le1$\\
+& area law, string tension $\ge4.7$ (Thm~\ref{w:thm:area}) & $\beta\le3\times10^{-5}$\\
+& Gibbsian decimation (Prop.~\ref{w:prop:decimgibbs}) & $\beta\le3\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{Constants of Theorem~\ref{w:thm:4dchain}, Corollary~\ref{w:cor:flatstrong} and Proposition~\ref{w:prop:decimgibbs}. All are uniform in $K$, the volume and the boundary condition.}\label{w:tab:4dchain}
+\end{table}
+
+
+

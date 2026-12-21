@@ -1,0 +1,143 @@
+\section*{Appendix: The two-block mixed difference at strong coupling}\addcontentsline{toc}{section}{Appendix: The two-block mixed difference at strong coupling}\label{app:twoblock}
+\newtheorem{tbstep}{Step}
+\noindent\emph{Audit record of 14 December 2026, incorporated verbatim apart from heading levels. Scope: bare Wilson measure, $\beta<1/18$, no trajectory claim; it does not bear on \textup{\hlink{w:hyp:P1}{(P1$'$)}} along the trajectory.}
+
+
+\noindent\textbf{Scope.} Bare Wilson measure, $SU(N)$, $d=4$, two adjacent blocks with fixed exterior, $\beta<1/18$. No use of (P1$'$), no area functional, no trajectory claim. Every external input is quoted with its location in the v35 source. Status labels follow the project convention.
+
+\subsection*{0. Setting and inputs from v35}
+
+\begin{enumerate}[label=(I\arabic*),itemsep=2pt]
+\item \emph{Action} (w\_s2\_setting.tex, l.~7): $\sigma(U)=1-\frac1N\operatorname{Re}\operatorname{Tr}U\in[0,2]$, weight $e^{-\beta\sum_p\sigma(U_p)}$.
+\item \emph{Dobrushin quantities} (w\_s14\_P1.tex, ll.~163--165): links $\mathsf B$ with distance $d$ = $\ell^\infty$ distance of link midpoints; $\delta(\Phi_X)=\sup\Phi_X-\inf\Phi_X$;
+\[\alpha_m(\Phi)=\sup_b\tfrac12\sum_{X\ni b}(|X|-1)\,\delta(\Phi_X)\,e^{m\operatorname{diam}X}.\]
+\item \emph{Covariance lemma} w:lem:dobcov (w\_s14\_P1.tex, l.~177--179): for a Gibbs measure of $\Phi$ on a finite $V$ with arbitrary boundary condition, if $\alpha_m(\Phi)<1$ then $C_{bb'}\le\frac12\sum_{X\ni b,b'}\delta(\Phi_X)$, $\sum_{b'}C_{bb'}e^{md(b,b')}\le\alpha_m$, $\sum_{b'}D_{bb'}e^{md(b,b')}\le(1-\alpha_m)^{-1}$ with $D=\sum_{n\ge0}C^n$, and
+\[|\Cov_\mu(F,G)|\le\tfrac14\sum_{b,b'}\delta_b(F)D_{bb'}\delta_{b'}(G)\le\|F\|_\infty\|G\|_\infty\frac{|\operatorname{supp}F|\,e^{-m\,d(\operatorname{supp}F,\operatorname{supp}G)}}{1-\alpha_m}.\]
+\item \emph{Comparison theorem}, as used in v35 (w\_s16\_frustum.tex, l.~532; [Geo11, Thm.~8.20]): for two Gibbs measures on $V$ of specifications whose single-site kernels differ at $j$ by at most $b_j$ in total variation, $|\mu(F)-\mu'(F)|\le\sum_i\delta_i(F)\sum_jD_{ij}b_j$, with $D$ built from $C|_V$. \textbf{CITED}: normalization taken from v35's own use; [Geo11] not re-read.
+\item \emph{Strong-coupling count} w:prop:FSstrong (w\_s14\_P1.tex, ll.~266--270): each plaquette term has $\delta\le2\beta$, $4$ links, diameter $1$; each link lies in $6$ plaquettes; hence $\alpha_m\le\frac12\cdot6\cdot3\cdot2\beta e^m=18\beta e^m$.
+\end{enumerate}
+
+\noindent\textbf{Geometry.} Lattice units. $v=[0,L)^4$, $w=v+Le_1$, $L\ge2$. A link of direction $\mu$ belongs to the block containing its lower endpoint (w\_s16\_frustum.tex, l.~515). $R(v),R(w)$ are the free links; $D=R(v)\cup R(w)$; all other links are fixed at $\eta$. The value of the torus size plays no role: every quantity below is an integral over $D$ with $\eta$ fixed.
+
+\noindent\textbf{Twist sheets.} For a plane $(\mu,\nu)$ and $c_\mu,c_\nu\in[0,L-2]$, the sheet $P_v$ is the set of $(\mu,\nu)$-plaquettes based at $x$ with $x_\mu=c_\mu$, $x_\nu=c_\nu$, and the two remaining coordinates in $[0,L)$; $|P_v|=L^2$. Its links have lower endpoints $x$, $x+e_\mu$, $x+e_\nu$, all in $v$, so every link of every sheet plaquette lies in $R(v)$. The sheet $P_w$ is defined in the same way inside $w$. For $p$ in a sheet, $Y_p=\beta[\sigma(zU_p)-\sigma(U_p)]$, so $-2\beta\le Y_p\le2\beta$, and $Y_v=\sum_{p\in P_v}Y_p$.
+
+\begin{tbstep}[Each sheet link lies in exactly one sheet plaquette]
+A $\mu$-link with lower endpoint $y$ can lie only in the sheet plaquettes based at $y$ (if $y_\nu=c_\nu$) or at $y-e_\nu$ (if $y_\nu=c_\nu+1$); these conditions are exclusive, and the remaining coordinates of the base are those of $y$. The same holds for $\nu$-links. \textbf{PROVED.} Consequently $\delta_b(Y_v)=\delta_b(Y_p)\le\sup Y_p-\inf Y_p\le4\beta$ for the unique $p\ni b$.
+\end{tbstep}
+
+\subsection*{1. The exact decomposition}
+
+\begin{tbstep}[Definitions]
+$z_{vw}=\E_D[e^{-Y_v-Y_w}]$, $z'_v=\E_D[e^{-Y_v}]$, $z'_w=\E_D[e^{-Y_w}]$, where $\E_D$ is the untwisted Wilson measure on $D$ with exterior $\eta$. For $\xi\in SU(N)^{R(w)}$, $z_v(\xi)=\E_{v,\xi}[e^{-Y_v}]$, with $\E_{v,\xi}$ the Wilson measure on $R(v)$ with exterior $\eta$ off $D$ and $\xi$ on $R(w)$. The manuscript's single-block ratio is $z_v=z_v(\eta|_{R(w)})$. These ratios equal the ratios of twisted to untwisted partition functions because the twisted weight of $p\in P_v$ is $e^{-\beta\sigma(zU_p)}=e^{-\beta\sigma(U_p)-Y_p}$, and $P_v\cap P_w=\varnothing$. All are strictly positive.
+\end{tbstep}
+
+\begin{tbstep}[Splitting]
+With $\Delta=\log z_{vw}-\log z_v-\log z_w$, $\Delta'=\log z_{vw}-\log z'_v-\log z'_w$ and $E_v=\log z'_v-\log z_v$:
+\[\Delta=\Delta'+E_v+E_w .\]
+Algebra. \textbf{PROVED.}
+\end{tbstep}
+
+\begin{tbstep}[Mixed-difference identity]
+Let $\phi(s,t)=\log\E_D[e^{-sY_v-tY_w}]$ on $[0,1]^2$. The integrand is continuous and bounded with bounded derivatives of every order in $(s,t)$ on a compact space, so $\phi$ is smooth (differentiation under a finite Haar integral, dominated convergence), and $\E_D[e^{-sY_v-tY_w}]\ge e^{-4\beta L^2}>0$. Write $\E_{s,t}$ for the normalized tilted measure. Then $\partial_t\phi=-\E_{s,t}[Y_w]$ and
+\[\partial_s\partial_t\phi=\E_{s,t}[Y_vY_w]-\E_{s,t}[Y_v]\E_{s,t}[Y_w]=\Cov_{s,t}(Y_v,Y_w).\]
+Since $\phi(0,0)=0$, $\phi(1,0)=\log z'_v$, $\phi(0,1)=\log z'_w$, $\phi(1,1)=\log z_{vw}$,
+\[\Delta'=\phi(1,1)-\phi(1,0)-\phi(0,1)+\phi(0,0)=\int_0^1\!\!\int_0^1\Cov_{s,t}(Y_v,Y_w)\,ds\,dt.\]
+\textbf{PROVED.}
+\end{tbstep}
+
+\begin{tbstep}[Boundary terms as averages]
+Under $\E_D$, the conditional law of $U_{R(v)}$ given $U_{R(w)}=\xi$ is $\E_{v,\xi}$ (finite-volume DLR property: the density factorizes into the plaquettes containing a link of $R(v)$ and the rest). Hence $z'_v=\int z_v(\xi)\,\mu_D^{R(w)}(d\xi)$, a convex combination of positive numbers, so
+\[|E_v|\le\sup_\xi|\log z_v(\xi)-\log z_v(\eta)|.\]
+Moreover $\log z_v(\xi)=-\int_0^1\E^s_{v,\xi}[Y_v]\,ds$ exactly, by the one-variable version of Step~4. Hence
+\[|E_v|\le\sup_{\xi}\sup_{s\in[0,1]}\big|\E^s_{v,\xi}[Y_v]-\E^s_{v,\eta}[Y_v]\big|.\]
+\textbf{PROVED.}
+\end{tbstep}
+
+\subsection*{2. The Dobrushin input for the interpolating family}
+
+\begin{tbstep}[The tilted measures are Gibbs measures of a local interaction]
+$\E_{s,t}$ is the Gibbs measure on $D$, exterior $\eta$, of the plaquette interaction
+\[\Phi^{s,t}_p=\begin{cases}\beta[(1-s)\sigma(U_p)+s\,\sigma(zU_p)],&p\in P_v,\\ \beta[(1-t)\sigma(U_p)+t\,\sigma(zU_p)],&p\in P_w,\\ \beta\sigma(U_p),&\text{otherwise},\end{cases}\]
+because $\beta\sigma(U_p)+sY_p=\beta[(1-s)\sigma(U_p)+s\sigma(zU_p)]$. Likewise $\E^s_{v,\xi}$ is the Gibbs measure on $R(v)$, exterior $(\eta,\xi)$, of $\Phi^{s,0}$. Checks requested in the audit:
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item \emph{Same interaction graph.} Each $\Phi^{s,t}_p$ depends on the four links of $p$ only. \textbf{PROVED.}
+\item \emph{Oscillation.} $\Phi^{s,t}_p$ is a convex combination of two functions with values in $[0,2\beta]$, so its values lie in $[0,2\beta]$ and $\delta(\Phi^{s,t}_p)\le2\beta$; this is exactly the input (I5). Restricting to a boundary condition does not increase $\delta$. \textbf{PROVED.}
+\item \emph{Coefficient.} By (I5), $\alpha_m(\Phi^{s,t})\le18\beta e^m$ for every $(s,t)\in[0,1]^2$. With $m(\beta)=\frac12\log\frac1{18\beta}$ (w\_s16\_frustum.tex, l.~544), $e^{m(\beta)}=(18\beta)^{-1/2}$ and $\alpha:=18\beta e^{m(\beta)}=\sqrt{18\beta}$, which is $<1$ iff $\beta<1/18$. \textbf{PROVED.}
+\item \emph{Applicability of (I3).} (I3) is stated for any interaction with $\alpha_m<1$, any finite $V$ and any boundary condition, with compact single-site space and Haar a priori measure. All hold for every $(s,t)$, uniformly. \textbf{PROVED.}
+\end{enumerate}
+The interpolated potential is not a centre twist for $0<s<1$; the argument does not need it to be (it is used as an ordinary local Gibbs family; compare n\_edge.tex l.~105, whose objection concerns cancellations in the $s$-integral, which are not used here).
+\end{tbstep}
+
+\subsection*{3. The two estimates}
+
+\begin{tbstep}[Pair term]
+By bilinearity, $\Cov_{s,t}(Y_v,Y_w)=\sum_{p\in P_v}\sum_{q\in P_w}\Cov_{s,t}(Y_p,Y_q)$. Apply (I3) with $F=Y_p$, $G=Y_q$: $\|Y_p\|_\infty,\|Y_q\|_\infty\le2\beta$, $|\operatorname{supp}Y_p|=4$, so $|\Cov_{s,t}(Y_p,Y_q)|\le16\beta^2e^{-m\,d(p,q)}/(1-\alpha)$, where $d(p,q)$ is the least $\ell^\infty$ distance between link midpoints of $p$ and $q$. Integrating over $[0,1]^2$:
+\[|\Delta'|\le\frac{16\beta^2}{1-\alpha}\,S_{\mathrm{cov}},\qquad S_{\mathrm{cov}}=\sum_{p\in P_v}\sum_{q\in P_w}e^{-m\,d(p,q)} .\]
+\textbf{PROVED} (given (I3)).
+\end{tbstep}
+
+\begin{tbstep}[Boundary term: reproduction of the constant]
+Fix $s,\xi$. The specifications on $R(v)$ with exteriors $(\eta,\xi)$ and $(\eta,\eta)$ differ at a link $j\in R(v)$ only through plaquettes containing $j$ and a link of $R(w)$. Changing the exterior one link $y\in R(w)$ at a time and using the triangle inequality, the single-site kernels at $j$ differ by
+\[b_j\le\sum_{y\in R(w)}C_{jy},\]
+with $C$ the Dobrushin matrix of $\Phi^{s,0}$ on all of $D$ (this is the step of w\_s16\_frustum.tex, l.~532). By (I4), with $D^{R(v)}$ built from $C|_{R(v)}\le C$ entrywise, so $D^{R(v)}\le D$ entrywise,
+\[\big|\E^s_{v,\xi}[Y_v]-\E^s_{v,\eta}[Y_v]\big|\le\sum_{i}\delta_i(Y_v)\sum_{j}D_{ij}\sum_{y\in R(w)}C_{jy}.\]
+For $y\in R(w)$, $d(i,y)\ge d(i,R(w))$, and by the triangle inequality $e^{m d(i,R(w))}\le e^{md(i,j)}e^{md(j,y)}$. Hence
+\[\sum_jD_{ij}\sum_{y\in R(w)}C_{jy}\le e^{-m\,d(i,R(w))}\sum_jD_{ij}e^{md(i,j)}\sum_yC_{jy}e^{md(j,y)}\le e^{-m\,d(i,R(w))}\,\frac{\alpha}{1-\alpha},\]
+using both row-sum bounds of (I3). By Step~1, $\delta_i(Y_v)\le4\beta$, nonzero only for the $4$ links of each $p\in P_v$, each with $d(i,R(w))\ge d(p,R(w))$. So
+\[|E_v|\le\frac{16\alpha\beta}{1-\alpha}\,S_{\mathrm{bd}}(v),\qquad S_{\mathrm{bd}}(v)=\sum_{p\in P_v}e^{-m\,d(p,R(w))},\]
+and symmetrically for $E_w$ with $R(v)$. The factor $4\beta$ is the oscillation of $Y_p$ (range $[-2\beta,2\beta]$); the factor $4$ is the number of links per plaquette; $\alpha/(1-\alpha)$ is the product of the two row sums. \textbf{PROVED given (I4)}; (I4) is CITED with v35's normalization.
+\end{tbstep}
+
+\noindent\textbf{Collected bound.} For every $L\ge2$, every exterior $\eta$ and every placement as above, with $\alpha=\sqrt{18\beta}$ and $m=m(\beta)$,
+\[\boxed{|\Delta|\le\frac{16\beta^2}{1-\alpha}S_{\mathrm{cov}}+\frac{16\alpha\beta}{1-\alpha}\big(S_{\mathrm{bd}}(v)+S_{\mathrm{bd}}(w)\big).}\]
+
+\subsection*{4. The lattice sums}
+
+Only the $1$-coordinates (adjacency direction) and the two coordinates spanned by the sheets are used; each gives a lower bound on the $\ell^\infty$ distance. Midpoints of links of $R(v)$ have $1$-coordinate $\le L-\frac12$; those of $R(w)$ have $1$-coordinate $\ge L$.
+
+\begin{tbstep}[Case A: the twist plane contains $e_1$; take $(\mu,\nu)=(1,2)$]
+Sheet in $v$ at $x_1=c$, sheet in $w$ at $x_1=L+c'$, with $c,c'\in[0,L-2]$. Link midpoints of a $v$-sheet plaquette have $1$-coordinate in $[c,c+1]$; of a $w$-sheet plaquette, in $[L+c',L+c'+1]$. Hence, for \emph{every} pair, $d(p,q)\ge L+c'-c-1$, and $d(p,R(w))\ge L-1-c$, $d(q,R(v))\ge c'+\frac12$. Counting: $L^2\cdot L^2$ pairs and $L^2$ plaquettes per sheet, all at least at these distances. With the placement $c=0$, $c'=L-2$:
+\[S_{\mathrm{cov}}\le L^4e^{-m(2L-3)},\qquad S_{\mathrm{bd}}(v)\le L^2e^{-m(L-1)},\qquad S_{\mathrm{bd}}(w)\le L^2e^{-m(L-\frac32)}.\]
+Each tends to $0$ as $L\to\infty$, and $\sup_{L\ge2}L^ke^{-mjL}=\big(\tfrac{k}{emj}\big)^k$ when $k/(mj)\ge2$ (else attained at $L=2$), so all three are bounded uniformly in $L$. \textbf{PROVED}; checked against exact brute-force sums for $L=2,3,4$, $m=1,2$, where these bounds are attained with equality.
+\end{tbstep}
+
+\begin{tbstep}[Case B: the twist plane does not contain $e_1$; take $(\mu,\nu)=(2,3)$]
+The sheets span $x_1$ and $x_4$. Index $p\in P_v$ by $(i,k)\in[0,L)^2$ and $q\in P_w$ by $(i',k')\in[L,2L)\times[0,L)$. All link midpoints of $p$ have $1$-coordinate $i$ and $4$-coordinate $k$; likewise for $q$. Hence $d(p,q)\ge\max(i'-i,|k-k'|)\ge\frac12(i'-i)+\frac12|k-k'|$, and this holds for every transverse placement (it is attained for coplanar sheets).
+\begin{itemize}[itemsep=1pt]
+\item \emph{Pair count.} For $r=i'-i\ge1$, the number of $(i,i')$ is $\min(r,2L-r)\le r$. For $\rho=|k-k'|$, the number of $(k,k')$ is $L$ if $\rho=0$ and $2(L-\rho)\le2L$ if $\rho\ge1$. Hence
+\[S_{\mathrm{cov}}\le\Big(\sum_{r\ge1}r\,e^{-mr/2}\Big)\Big(L\sum_{\rho\in\mathbb Z}e^{-m|\rho|/2}\Big)=L\coth\!\big(\tfrac m4\big)\frac{e^{-m/2}}{(1-e^{-m/2})^2}.\]
+\item \emph{Boundary, $v$.} $d(p,R(w))\ge L-i$; there are $L$ plaquettes at each value $j=L-i\in\{1,\dots,L\}$, so $S_{\mathrm{bd}}(v)\le L\,e^{-m}/(1-e^{-m})$.
+\item \emph{Boundary, $w$.} $d(q,R(v))\ge i'-L+\frac12$; $L$ plaquettes at each $j=i'-L\in\{0,\dots,L-1\}$, so $S_{\mathrm{bd}}(w)\le L\,e^{-m/2}/(1-e^{-m})$.
+\end{itemize}
+Therefore $|\Delta|\le C_B(\beta)\,L$ with
+\[C_B(\beta)=\frac{16\beta^2}{1-\alpha}\coth\!\big(\tfrac m4\big)\frac{e^{-m/2}}{(1-e^{-m/2})^2}+\frac{16\alpha\beta}{1-\alpha}\cdot\frac{e^{-m}+e^{-m/2}}{1-e^{-m}}.\]
+This is an \emph{upper} bound. It does not show that $\Delta$ grows, and it does not establish uniform boundedness. \textbf{PROVED} as an $O(L)$ upper bound; checked against brute-force sums for $L=2,3,4$, $m=1,2$.
+\end{tbstep}
+
+\subsection*{5. Caveats}
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item \emph{Placement.} With fixed exterior, moving a sheet inside a block is not a change of variables on $R(v)$ alone; it alters plaquettes that contain exterior links. So $z_v$ and $\Delta$ depend on the placement. v35 fixes $P_*$ inside $Q$ without specifying it (main.tex, def:block). The Case~A bound is for the stated placement ($c=0$, $c'=L-2$); any placement with both sheets at distance $\gtrsim L$ from the shared face gives the same conclusion.
+\item \emph{Genuine twist.} Steps~1--10 hold for any choice of sheet plaquettes with links in the own block; whether a given sheet is a nontrivial twist for the fixed exterior is not used.
+\item \emph{Regime.} Everything is at fixed $\beta<1/18$, which does not contain the continuum trajectory.
+\item \emph{Tower identity.} By thm:exact(i), $z=\E e^{-Y_k}$ at every depth, so a depth-$k$ diagnostic for blocks of side $b^k$ equals the fine one. Using this to state Claim~A needs the scale identification (REQUIRES FORMALIZATION). It does not give trajectory control.
+\end{enumerate}
+
+\subsection*{6. Ledger}
+\begin{center}
+\begin{tabular}{p{9.2cm}p{5.6cm}}
+\toprule
+Obligation & Status\\
+\midrule
+Exact identity $\Delta'=\iint\Cov_{s,t}(Y_v,Y_w)$ & PROVED\\
+Decomposition $\Delta=\Delta'+E_v+E_w$; $|E_v|\le\sup_\xi|\log z_v(\xi)-\log z_v(\eta)|$ & PROVED\\
+Interpolated family: same graph, $\delta\le2\beta$, $\alpha=\sqrt{18\beta}<1$, (I3) applies & PROVED\\
+Pair-term bound $16\beta^2S_{\mathrm{cov}}/(1-\alpha)$ & PROVED (given (I3))\\
+Boundary-term bound $16\alpha\beta S_{\mathrm{bd}}/(1-\alpha)$ & PROVED given (I4); (I4) CITED, [Geo11] not re-read\\
+Case A full bound, uniform in $L$, $\eta$, volume; tends to $0$ & PROVED at $\beta<1/18$, subject to (I4) and to the placement caveat\\
+Case B $O(L)$ upper bound & PROVED; uniform bound NOT ESTABLISHED; no lower bound\\
+Depth-$k$ version via the tower identity & CONDITIONAL on the scale identification\\
+Trajectory-level extension & OPEN\\
+(P1$'$) & OPEN; not used, unchanged\\
+\bottomrule
+\end{tabular}
+\end{center}

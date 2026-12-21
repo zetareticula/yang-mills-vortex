@@ -1,0 +1,1629 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1.1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{mathrsfs,longtable,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,85,210}\definecolor{citegreen}{RGB}{0,140,60}\definecolor{urlpurple}{RGB}{110,0,140}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlpurple,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pagebackref=true,linktoc=all,hypertexnames=false,pdfauthor={Karl Whitford-Pollard},pdftitle={Spectral Isolation, Area-Law Decay, and the Continuum Limit of a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions},pdfkeywords={lattice gauge theory; center symmetry; spectral isolation; area law; continuum limit}]{hyperref}
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{\ifcase#1\or{\small\ [cited p.~#2]}\else{\small\ [cited pp.~#2]}\fi}
+\usepackage{bookmark}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem*{mainA}{Theorem A (Area law, electric-flux tension and spectral isolation)}
+\newtheorem*{mainC}{Theorem C (Obstructions)}
+\newtheorem*{mainD}{Theorem D (Reduction of the center-flux tension to relative holonomies)}
+\newtheorem*{mainG}{Theorem G (Mean root-plane curvature)}
+\newtheorem*{mainH}{Theorem H (Twist ratios in every continuum limit)}
+\newtheorem*{mainE}{Theorem E (Robustness)}
+\newtheorem*{mainF}{Theorem F (The top face of the frustum)}
+\newtheorem*{extinput}{Input}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Haar}{\mathrm{Haar}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\title{\textbf{Spectral Isolation, Area-Law Decay, and the Continuum Limit\\ of a Class of Compact Non-Abelian Lattice Field Theories\\ in Four Dimensions}}
+\author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
+\date{Version 5 --- December 14, 2026\thanks{Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\newcommand{\hlink}[2]{\hyperref[#1]{#2}}
+\newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
+\usepackage{fancyhdr}
+\fancypagestyle{nav}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}\fancyfoot[R]{\footnotesize\hyperref[nav:toc]{Contents}\,$\cdot$\,\hyperref[core:sec]{Axioms}\,$\cdot$\,\hyperref[sec:roadmap]{Roadmap}\,$\cdot$\,\hyperref[w:sec:index]{Index}}}
+\pagestyle{nav}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present a self-contained synthesis of a program establishing, for a compact non-abelian lattice field theory with center $\Z_N$ in four dimensions: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+\end{abstract}
+\phantomsection\label{nav:toc}\tableofcontents
+\begin{center}\fbox{\begin{minipage}{0.92\textwidth}\small
+\textbf{Navigation.} Every page footer links to the contents, the axioms, the roadmap and the index. Blue text is a link; citations link to the bibliography and back.
+\smallskip
+
+\begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
+Start here & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$}, \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
+What is proved & Theorem~\ref{thm:final0}; strong coupling, Theorem~\ref{w:thm:TY}\\
+Confinement & \hyperref[vx:sec:mvm]{Thin vortices and twist memory}, Theorem~\ref{vx:thm:mvm}; \hyperref[sec:torusroute]{the torus route}\\
+Mass gap & \hyperref[mg:sec]{The mass gap in the minimum viable frame}, Theorem~\ref{mg:thm:mvmg}; \hyperref[mg:sec:obstacle]{the obstacle on the polymer route}\\
+Key symbols & $\rhoT$ (Definition~\ref{w:def:rho2}); $\rho_2^{\mathrm{dens}}$ (Definition~\ref{def:rho2}); \hlink{w:hyp:P1}{(P1$'$)}; \hlink{w:hyp:P2}{(P2)}; all hypotheses: \hyperref[w:sec:index]{index}\\
+Numbers & \hyperref[nu:sec]{Numbers: proved, projected, measured}; window, Proposition~\ref{nu:prop:window}\\
+Continuum & \hyperref[ct:sec]{The pivot to the continuum}: read-out, Theorem~\ref{ct:thm:readout}; gluing, Theorem~\ref{ct:thm:gluing}; classification, Theorem~\ref{ct:thm:classify}; dynamical isolation, Theorem~\ref{ct:thm:dyn}\\
+Frames & \hyperref[fr:sec]{Frame geometry of the 19-path average}: XNOR spread identity, Theorem~\ref{fr:thm:spread}; frame collapse, Theorem~\ref{fr:thm:collapse}\\
+Open obligations & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref[sec:map]{dependency map}; \hyperref[sec:uniformity]{uniformity checklist}\\
+\end{tabular}
+\end{minipage}}\end{center}
+\input{n_core}
+\input{n_final}
+\input{n_roadmap}
+\input{n_vortex}
+\input{n_mvmgap}
+\input{n_numbers}
+\input{n_continuum}
+\input{n_frames}
+
+\section*{Strategy of the argument}
+\paragraph{Method.} The argument is constructive. It starts from the lattice theory, runs the blocking tower of Theorem~\ref{thm:exact} to the crossover scale, and analyses what the tower produces. It is not a global proof by contradiction. Its steps follow the pattern of a geometric flow: a monotone quantity, a non-collapsing estimate, a dichotomy, a controlled interruption, compactness with a classification of limits, and a local contradiction.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item \emph{Invariant.} The twist ratio $z$ is exactly invariant under blocking (Theorem~\ref{thm:exact}). It is a martingale, not merely monotone, and it is the quantity that keeps the coarse analysis under control.
+\item \emph{Non-collapsing.} At every scale $a\le a_*$ the fibre log-Sobolev constant $2/N$ (Theorem~\ref{thm:lsi}) and the Gram bounds $\frac1{19}\le D_bD_b^*\le\frac{16}{171}$ (Proposition~\ref{w:prop:gram}) are uniform in $a$ and in the exterior. The coarse map does not degenerate.
+\item \emph{Dichotomy.} Each coarse bond is good or curved (Proposition~\ref{w:prop:dichotomy}). Local estimates are made on the good branch.
+\item \emph{Controlled interruption.} The crossover is a finite window of $O(1)$ nonperturbative steps, from $a_*$ to the physical scale. Its ultraviolet end is the admissible construction at $a_*$. Its middle is the open window \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}, written as finitely many one-step statements in \S\ref{sec:windowstep}.
+\item \emph{Compactness and classification.} Subsequential limits exist (Proposition~\ref{w:prop:limits}(a)). They fall into three classes (Corollary~\ref{w:cor:classify}). The elimination of the two degenerate classes is conditional (Proposition~\ref{w:prop:elim}).
+\item \emph{Local contradiction.} Theorem~\ref{thm:nocollapse}(i) shows that the fibre-level hypotheses cannot force positive flux tension. It is a non-implication between hypotheses, proved by a flat $\Z_N$ model with the same fibre laws. It does not concern limits of the Wilson theory.
+\end{enumerate}
+Steps (1)--(3), and the existence and classification of limits in (5), are proved. Step (4), the elimination in (5), and the inputs collected in \S\ref{sec:axiomC} are conditional, as stated where each is used.
+
+\noindent The Yang--Mills and mass-gap statements are the destination of the programme. The Roadmap (\hyperref[sec:roadmap]{``Roadmap: from the abstract to theorems''}) maps each assertion of the abstract either to the theorem that proves it or to a numbered final obligation \textup{(O1)}--\textup{(O7)}. An assertion is claimed only to the extent that its row there is closed.
+
+\section*{The main argument in brief}\addcontentsline{toc}{section}{The main argument in brief}
+This outline sorts the results by status and gives one reference for each. Notation, the full dependency map and the uniformity checklist are collected in the appendices (\S\S\ref{w:sec:index}, \ref{sec:map}, \ref{sec:uniformity}).
+
+\paragraph{I. Lattice theorems, proved at every spacing and coupling.}
+\begin{enumerate}[label=\textup{I.\arabic*},itemsep=1pt,leftmargin=2.2em]
+\item \emph{Exact transport.} The twist ratio is a reverse martingale along the blocking tower and is unchanged by blocking (Theorem~\ref{thm:exact}).
+\item \emph{Flux sectors.} The twist ratios are the Fourier transform of a probability law on $\Z_N^3$ (Theorem~\ref{thm:fluxmeasure}). Screening of the twist and suppression of the charged sectors are equivalent with explicit constants (Lemma~\ref{lem:twistfe}, Theorem~\ref{thm:screenstatus}). The condensation rate equals the electric gap, ${\rhoT}=\min_{e\ne0}(E_e-E_0)/L_3$ (Theorem~\ref{w:thm:rho2}, Remark~\ref{rem:rateprefactor}).
+\item \emph{Fibre geometry.} Fibre log-Sobolev constant $2/N$ (Theorem~\ref{thm:lsi}), Gram bounds for the $19$-path map (Proposition~\ref{w:prop:gram}), the equivariant chart (Lemma~\ref{w:lem:chart}).
+\item \emph{Strong coupling.} Clustering, gap and the Tomboulis--Yaffe rate at small $\beta$ (Theorem~\ref{w:thm:TY}).
+\item \emph{Continuum, unconditional.} Subsequential, reflection-positive limits of the spatially flowed Wilson-loop functionals exist, with dyadic translation and cubic symmetry. A spacing-uniform lattice gap, if available, passes to the reconstruction (Proposition~\ref{w:prop:limits}). Nontriviality, full $O(4)$ symmetry and the local field content are not established. The continuum target is a compatible state on the local block algebras. Its subsequential existence, reflection positivity and dyadic symmetries are proved (Theorem~\ref{w:thm:blockstate}). Compatibility across scales holds if the limiting laws do not charge the singular set of the coarse map. Reconstruction on $\R^4$ with a gap is Theorem~\ref{w:thm:OSR4}, conditional on (T), (E4), (Clus) and (NT).
+\item \emph{Obstructions.} Effective actions are never convex (Lemma~\ref{w:lem:hessneg}). None of the crossover inputs holds at the bare scale (Theorem~\ref{thm:Dposition}). Block data do not determine the flux sector (Theorem~\ref{thm:nogo}). Twist screening is neither perturbative nor local (Lemma~\ref{lem:flattwist}, Theorem~\ref{thm:screenstatus}).
+\end{enumerate}
+
+\paragraph{II. Conditional closure.} Each item is a route to $\hyperref[core:T]{(\mathfrak T)}$ or $\hyperref[core:G]{(\mathfrak G)}$ of \hyperref[core:sec]{``The standing axioms and the two theorems''}, or an input to such a route (Proposition~\ref{core:prop:routes}).
+\begin{enumerate}[label=\textup{II.\arabic*},itemsep=1pt,leftmargin=2.2em]
+\item \emph{Spectral isolation at the block scale, route \textup{(P)}.} \textup{\hlink{def:axiomC}{(I1)}}--\textup{\hlink{def:axiomC}{(I3)}} give \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} at $\ell_\diamond$ (Theorem~\ref{thm:dobclosure}). Then Theorem~\ref{w:thm:PIgap} gives clustering and a transfer-matrix gap, uniformly in $a$ and the volume (Corollary~\ref{cor:collapsed}(a)). Route \textup{(Q)}: \textup{\hlink{w:hyp:P1}{(P1$'$)}} alone at a physical scale gives the same, with rate $b/(2\ell)$ (Theorem~\ref{thm:final}).
+\item \emph{Continuum isolation.} Proposition~\ref{prop:contgap}, given \textup{\hlink{def:OL}{(OL)}}. Here \textup{\hlink{def:OL}{(OL)}}$\Leftarrow$\textup{(BI)}$\Leftarrow$\textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}}$+$\textup{(BL)} (Propositions~\ref{prop:OLfromBI}, \ref{prop:BIren}).
+\item \emph{Flux tension and area law.} These need a separate input, because the gap does not imply tension (Theorem~\ref{thm:nogo}). The input is either the slab inputs \textup{\hlink{def:axiomC}{(I5)}}, \textup{\hlink{def:axiomC}{(I6)}} (Theorem~\ref{thm:axiomC}(ii)) or \textup{\hlink{w:hyp:P1}{(P1$'$)}} with \textup{\hlink{w:hyp:P2}{(P2)}} in the untwisted sector alone (Theorem~A); \textup{\hlink{w:hyp:P1}{(P1$'$)}} in the twisted sector adds only the Tomboulis--Yaffe rate (Proposition~\ref{w:prop:twistedaddon}). Then Proposition~\ref{prop:torusroute}(iii) gives the area law.
+\item \emph{Finite window.} \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} and \textup{(R3)} can be replaced for the gap by a uniform bound \textup{\hlink{uv:P0}{(P$_0$)}} at $a_*$, $K$ one-step window statements and a scalar check (Corollary~\ref{cor:finitewindow}). Convergence then enters only in identifying the limit.
+\item \emph{Relative-holonomy sandwich.} The twist free energy lies between the two endpoint mean action increments, corrected by the relative entropies of the relative-holonomy laws (Theorem~\ref{thm:reductionC}), at every coupling. Its minoration needs those entropies to exceed the twisted mean deficit, with no graft events or pointwise costs.
+\item \emph{Boundary influence through the window.} \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} at the block scale and \textup{(BL)} follow from the box form of the window data, $K$ fibre-mixing bounds \textup{(FM$_k$)}, and quasi-locality \textup{(Q$_*$)} at the weak-coupling entry scale $a_*$ (Theorem~\ref{thm:reductionB}). So \textup{\hlink{def:OL}{(OL)}} for renormalized fields reduces to finitely many block-variable estimates plus one ultraviolet composite-operator statement.
+\item \emph{Shortest route.} \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at a physical scale give the gap, the area law and electric-flux tension in every subsequential continuum limit of the flowed loops (Corollary~\ref{w:cor:P1gap}); the gap uses \textup{\hlink{w:hyp:P1}{(P1$'$)}} alone (Theorem~\ref{thm:collapse}). They need neither \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}, nor the slab inputs, nor the twisted sector, nor \textup{\hlink{def:OL}{(OL)}}. The caveats are stated after the corollary.
+\item \emph{Gap chain (status).} On route \textup{(Q)}, the gap is reached through \textup{\hlink{w:hyp:P1}{(P1$'$)}} alone, and \textup{\hlink{w:hyp:P1}{(P1$'$)}} would follow from uniform decay of fine-link covariances (Lemma~\ref{lem:twoblockmix}). That decay is the open node. It needs a uniform spectral gap for the conditioned fine measure, with constants independent of $a$, $L$ and the exterior, because the Poincar\'e inequality alone bounds a covariance by gradients with no distance in it. Two further steps are missing: the coarse measure must equal the pushforward of the fine one (identity (P-F)), and the conditional mean must depend on the exterior with controlled decay. The Hessian route is excluded at bare coupling, where its constant changes sign, and the Dobrushin route is not available at $\beta_{k_c}=O(1)$. Each link is stated above with its hypotheses. Each has a falsifier: a fixed exterior at which the fine block fails to mix, or a thin-loop covering that cannot be uniform with one constant.
+\end{enumerate}
+
+\paragraph{Gap programme and confinement programme.} The conditional results split into two programmes, set out in \S\ref{rt:sec}. Neither is closed.
+\begin{itemize}[itemsep=1pt,leftmargin=*]
+\item \emph{Gap.} Route \textup{(P)} of II.1, the hybrid conditional-covariance route (Theorem~\ref{w:thm:hybrid}, Remark~\ref{w:rem:hybridroute}) and the mixed-activity route (Proposition~\ref{w:prop:MAgap}) give the gap without \textup{\hlink{w:hyp:P1}{(P1$'$)}} and without an area law. Their inputs are block-level mixing along the trajectory, or a mixed-source activity bound; none is established there.
+\item \emph{Confinement.} \textup{\hlink{w:hyp:P1}{(P1$'$)}} with \textup{\hlink{w:hyp:P2}{(P2)}} (Theorem~A), or the slab inputs of II.3. On the free-boundary route the anchored bound (TD-SD) that would establish \textup{\hlink{w:hyp:P1}{(P1$'$)}} already contains the area law (Theorem~\ref{rt:thm:circ}). So route \textup{(Q)} to the gap, with \textup{\hlink{w:hyp:P1}{(P1$'$)}} obtained on the free-boundary route, passes through confinement (Corollary~\ref{rt:cor:import}); this does not show that the gap requires confinement.
+\end{itemize}
+The gap does not imply tension (Theorem~\ref{thm:nogo}), so progress on the first programme does not settle the second.
+
+\paragraph{Annotation to II.7 (Shortest route; no status change).} Item II.7 rests on \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at a physical scale. The tree reduces both to one statement: a convergent, locally invariant multiscale expansion of $\mu_W$ at scale $\ell$, uniformly in $a$ (Remark~\ref{w:rem:construction}(iv)). Centre covariance is built into the construction; convergence is what remains. Three primitive defects are open, and they are listed separately. \emph{(D1) Covariance in a dynamic environment.} Each step is covariant only if its Gaussian reference is centred at the unique covariant fibre minimizer. That needs the nonlinear part of (BP$_\ell$) (Remark~\ref{w:rem:laplace}(iv); Remark~\ref{w:rem:P2rest}). \emph{(D2) The crossover scale.} At $\beta_k=O(1)$ the fibre activities are of order one, so the perturbative bounds fail. The tree states that bad bonds can have density of order one (Remark~\ref{w:rem:laplace}(iv)), but Proposition~\ref{w:prop:twosided}(ii)--(iii) bound the good-bond probability and do not establish this; the bad-bond bound of item (i) is not small at $\beta_k=O(1)$. Also \hlink{w:hyp:P1}{(P1$'$)} cannot hold with $\ell\propto a$ (Hypothesis~\ref{w:hyp:P1}). \emph{(D3) Convergence halves.} The neutral half (BB$_\ell$) and the charged half (LOC$^{\mathrm c}_\ell$) of the convergence statement are both open (Remark~\ref{w:rem:fourkinds}; Theorem~\ref{w:thm:LOCtoP2}). The Dobrushin route would give the gap without \hlink{w:hyp:P1}{(P1$'$)}, through Theorem~\ref{thm:dobclosure}, but hypothesis~\ref{hyp:Ddiamond} is itself open at the crossover, so this route is not closed.
+
+\paragraph{III. Imported.} The continuum construction \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} is cited, not proved here (Remark~\ref{rem:citedCI}).
+
+\paragraph{IV. What is open.} After Proposition~\ref{core:prop:routes}, the open statements are $\hyperref[core:T]{(\mathfrak T)}$, $\hyperref[core:G]{(\mathfrak G)}$, $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$ on the trajectory; Theorem~\ref{core:thmII} derives the abstract from them. The list below records what the routes still need. The inputs \textup{\hlink{def:axiomC}{(I1)}}--\textup{\hlink{def:axiomC}{(I9)}} are listed in Definition~\ref{def:axiomC}. After the reductions above, four independent kinds of statement remain:
+\begin{itemize}[itemsep=0pt]
+\item ultraviolet control at $a_*$ in both sectors;
+\item the crossover input at $\ell_\diamond$, of which \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} is the weakest form;
+\item a tension input;
+\item non-triviality \textup{\hlink{def:axiomC}{(I8)}}.
+\end{itemize}
+The renormalized quasi-locality \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} is a candidate to join the first. The conditional statements of the abstract are to be read with these inputs.
+
+\paragraph{Theorem architecture.} Appendix~\ref{app:arch} arranges the results as eight statements $\mathsf T_A$--$\mathsf T_H$, with the proved and open part of each and their dependencies.
+
+\paragraph{V. Evidence.} The canaries (Remark~\ref{rem:canaries}) are the geometric ultraviolet canary of Lemma~\ref{w:lem:chart} and the torelon ratio $\Delta/(\sigma L_3)$ at four spacings. Further evidence comprises the relative-holonomy covariance near the reducible locus (Remark~\ref{rem:rhcnum}) and the sharp Jacobian constant (Remark~\ref{w:rem:jacobian}(iii)). These are finite checks, not proofs.
+
+\paragraph{Fork F1 appendix.} Appendix~\ref{app:forkF1} collects the Fork F1 results: the lemmas proved on the fork, a conditional path with Track C1 and Track C2 stated separately, the open list, proposed definitions, and Required Documentation blocks. The appendix does not promote any result to a main theorem and does not prove the mass gap or confinement. The minimum conditional path rests on the open inputs it names. Why (P$_1'$) and \hlink{w:hyp:P2}{(P2)} at the physical scale remain open: \hlink{w:hyp:P2}{(P2)} at scale $\ell$ reduces to convergence of a locally invariant multiscale expansion, which is (P$_1'$) itself, and (P$_1'$) cannot hold with $\ell\propto a$, so it is a crossover estimate. The open analytic inputs are listed in Section~F1.I of the appendix; none is proved here. This revision runs to 507 pages. No font, whitespace or spacing change was made to add length.
+
+
+\section{The model, scales, and the crossover}
+\paragraph{Organization.} Section~1 fixes the model, the scales and the crossover. Section~2 introduces the center-twist observables, the density $\rho_2$ and the non-circular order of the argument; Section~3 reduces the lower bound on twist ratios to finitely many coarse variables. Section~4 records stability and frustration, and Section~5 treats the crossover, including the exact blocking identities for the twist ratio (\S\ref{sec:exact}). Sections~6 and~7 give the second-derivative route and the exact cancellation of volume terms. Sections~8--10 contain the functional inequalities, Section~11 their consequences for composite observables, and Section~12 the thermodynamic limit, reconstruction and the main theorem. Section~13 records free-energy asymptotics, including the two-dimensional flow, Section~14 the numerical record, and Section~\ref{sec:uniformity} the uniformity checklist.
+
+\subsection{Lattice setting}
+The model is the lattice theory of Wilson \cite{Wil74}, in the Euclidean formulation of \cite{OS78,Sei82}. It is defined on the discrete torus
+\[
+\mathbb T^4_{L,a}=(a\Z/L\Z)^4
+\]
+with ultraviolet cutoff $a$ and infrared cutoff $L\gg\ell$. Configurations are $SU(N)$ link variables $U=\exp(aA)$ with $A\in\mathfrak{su}(N)$, and the dynamics is governed by a plaquette action $S^{(a)}$ at inverse coupling $\beta$. We work throughout in the regime
+\[
+\beta>\beta_c,\qquad\beta\sim2N/g_0^2,
+\]
+where $a\to0$ corresponds to $g_0\to0$.
+
+\begin{definition}[Physical block and twist surface]\label{def:block}
+A block $Q_\ell$ is a cube of physical side $\ell\asymp\Lambda^{-1}$ with $\ell$ fixed and $\ell/a\to\infty$. Inside $Q$ we fix a plaquette surface $P_*\subset Q$ with
+\[
+|P_*|\sim\ell^2/a^2\quad(\text{microscopic}),\qquad|P_*^{\mathrm{coarse}}|=O(1)\quad\text{after }k_c\text{ RG steps},
+\]
+where $k_c$ is defined by $b^{k_c}a=\ell$, $b>1$. The number of coarse link variables intersecting $Q_\ell$ stays bounded as $a\to0$.
+\end{definition}
+
+\subsection{Renormalization flow and the crossover scale}
+The exact renormalization group acts by block averaging with scale factor $b>1$, in the sense of \cite{Bal87,Bal88b}. At step $k$:
+\[
+\ell_k=b^ka,\qquad g_k=\text{running coupling at }\ell_k,
+\]
+\[
+g_{k+1}^{-2}=g_k^{-2}-\beta_0\log b+O(g_k^2),\qquad\beta_0=2b_0=\frac{11N}{24\pi^2},\quad b_0=\frac{11N}{48\pi^2},
+\]
+the one-loop beta function for the pure $SU(N)$ theory \cite{GW73,Pol73}; the running of the bare coupling along a continuum sequence of Wilson lattice theories is established in \cite{OAI26,YMG26} (\S\ref{sec:established}). The effective action:
+\[
+S^{(k)}_{\mathrm{eff}}[A]=\frac1{2g_k^2}\|dA\|^2+V_k(A),
+\]
+where $V_k$ contains gauge-fixing, ghosts, and the irrelevant operators generated by the flow. There is a crossover index $k_c$:
+\[
+g_{k_c}=O(1),\qquad\beta_{k_c}=O(1),\qquad\ell_{k_c}\sim\Lambda^{-1},
+\]
+at which $O(g_k^2)$ no longer controls the flow: perturbation theory breaks down. Crucially, the number of steps through the crossover is finite:
+\[
+K=k_c-k_0=O(1)
+\]
+for any $k_0$ where $g_{k_0}\ll1$ but $\ell_{k_0}$ is already almost physical. This is because $g^{-2}$ evolves additively by $\log b$: to go from $g_{k_0}^{-2}\gg1$ to $g_{k_c}^{-2}=O(1)$ requires $K\sim g_{k_0}^{-2}/(\beta_0\log b)$, but if $k_0$ is chosen so $g_{k_0}^{-2}=O(1)/(\text{small})$, then $K=O(1)$. In physical terms, $Q_\ell$ contains only $O(1)$ decades of scales near $\Lambda^{-1}$.
+
+\begin{remark}[Why the crossover bound cannot be multiplicative in scalar form]\label{rem:mult}
+The object that must be preserved through the crossover is exponentially small in the bare coupling:
+\[
+z_k\sim\exp\Big(-\frac C{g_k^2}\Big)\sim(a\Lambda)^{\mathrm{power}},
+\]
+which is $O(g_k^2)$-flat: its Taylor series in $g_k^2$ at $0$ is identically zero. It is invisible to any finite order in perturbation theory. Any scalar recursion of the form
+\[
+F_{k+1}\le\theta F_k+C,\quad0<\theta<1,\ C=O(1);\qquad z_{k+1}\ge A_kz_k-B_k,\quad B_k\gg z_k,
+\]
+is useless: the additive $C$ or $B_k$ dominates the exponentially small $z_k$ and drives the bound to triviality. What is required is a relative contraction,
+\[
+F_{k+1}\le(1-\varepsilon_k)F_k,\qquad z_{k+1}\ge(1-\varepsilon_k)z_k,
+\]
+with no additive loss. One cannot get this from iterating a perturbative bound. This is why compactness on $SU(N)^{O(1)}$ is the right tool. After $k_c$ steps, the block $Q_\ell$ carries only a bounded number of $SU(N)$ variables; $SU(N)^{O(1)}$ is compact, $V_{k_c}$ is continuous on it, and the Haar measure is finite. Multiplicative upper and lower bounds then follow from continuity and compactness at each fixed $a$, not from iterating $g_k^2$ estimates. Compactness of the domain gives a finite bound for each $a$; uniformity in $a$ requires a bound on the family $(V^{(a)}_{k_c})_a$, a uniform sup bound or equicontinuity, which is the content of \textup{(R2)} and \textup{(U)}. That is the only way to transport a factor $\exp(-1/(\beta_0g_0^2))$ intact through $K=O(1)$ nonperturbative steps.
+\end{remark}
+
+\begin{lemma}[Crossover stability]\label{lem:crossstab}
+On $SU(N)^{O(1)}$, the $k\to k+1$ map for $k\in[k_0,k_c]$ satisfies
+\[
+\inf\rho_{k+1}\ge(1-\varepsilon(b))\inf\rho_k
+\]
+for the twist free-energy density $\rho_k$, with $\varepsilon(b)\to0$ as $b\to1^+$.
+\end{lemma}
+For the twist ratio itself the relative contraction holds with $\varepsilon_k=0$ exactly, at every step and for every blocking: the ratio is a martingale of the blocking tower, and what each step changes is only the way it is written as an effective twist action. This is Theorem~\ref{thm:exact} below.
+
+\paragraph{The invariant and the density.} The argument is organized by one invariant functional and one density. The invariant is the twist ratio $z=Z^{(z)}/Z^{(1)}$: along the blocking tower it is carried by the reverse martingale $r_k=\E[e^{-Y}\mid\G_k]$ with $\E r_k=z$ at every depth and for every admissible scheme (Theorems~\ref{thm:exact} and~\ref{thm:towerfull}). Two monotone quantities bracket it: $\E[Y_k]$ is nonincreasing and $\E^{(z)}[Y_k]$ nondecreasing in $k$, with $\E^{(z)}[Y_k]\le F=-\log z\le\E[Y_k]$, and the gaps are relative entropies (Theorem~\ref{thm:exact}(ii),(iii)). The invariant has two uses. It transports: no step of the flow can lose any part of $z$, so a lower bound on $z$ proved at one depth holds at every depth, and the crossover needs no step-by-step estimate on the twist ratio itself. It selects the scale: the depth at which to prove the bound is chosen freely, and is taken to be $k_c$, where the coarse variables live on the compact $SU(N)^{O(1)}$ (Theorem~\ref{thm:equiv}). The invariant does not control the density. Conservation of $z$ says nothing about how $-\log z$ grows with the area of the twist, so positivity of the flux density ${\rhoT}$ is a separate statement. Theorem~\ref{thm:nocollapse} shows that it cannot be deduced from fibre-level hypotheses, \textup{(H$^\star$)} included; the inputs of Theorem~\ref{thm:umbrella} are what supply it.
+
+\input{w_s2_setting}
+\input{n_ledger}
+\section{Center-twist observables and the density \texorpdfstring{$\rho_2$}{rho2}}
+\subsection{Twisted partition functions}
+Center twists were introduced by 't~Hooft \cite{tH79} as the order parameters dual to closed-product observables; their block versions go back to \cite{MP79}. For an exterior configuration $\eta$ on $Q^c$ and a central element $z\in\Z_N$, $z\ne1$, let $Z_Q^{(z)}(\eta)$ denote the partition function with a center flux $z$ inserted through $P_*$, and $Z^{(1)}_Q(\eta)$ the untwisted one. Define
+\[
+z_Q(\eta)=\frac{Z_Q^{(z)}(\eta)}{Z_Q^{(1)}(\eta)}=\E_{Q,\eta}\big[e^{-Y_Q}\big],\qquad Y_Q=\frac\beta N\sum_{p\in P_*}\Re\big((1-z)\,t_p\big),
+\]
+where $t_p$ denotes the plaquette transport.
+
+\begin{proposition}[Free-energy representation]\label{prop:free}
+With $F^{(z)}_Q(\eta)=-\log z_Q(\eta)$ one has $\Delta_Q(\eta)=-\log z_Q(\eta)$: the insertion cost of the center flux is exactly the logarithm of the twisted-to-untwisted ratio.
+\end{proposition}
+\begin{proof}
+With $t_p=\Tr U_p$, inserting the flux replaces $1-\frac1N\Re t_p$ by $1-\frac1N\Re(zt_p)$ on $P_*$, so the twisted and untwisted actions differ by $Y_Q$ and $Z^{(z)}_Q(\eta)=Z^{(1)}_Q(\eta)\,\E_{Q,\eta}[e^{-Y_Q}]$. With $d\mu^{(z)}=z_Q^{-1}e^{-Y_Q}d\mu_{Q,\eta}$ one has $\log(d\mu_{Q,\eta}/d\mu^{(z)})=Y_Q-F^{(z)}_Q$, hence
+\[
+F^{(z)}_Q(\eta)=\E_{Q,\eta}[Y_Q]-\Ent\big(\mu_{Q,\eta}\,\big|\,\mu^{(z)}\big):
+\]
+the insertion cost is the mean twist action minus a relative entropy.
+\end{proof}
+
+The density of twisted blocks is the quantity on which the rest of the paper is built. Fix a block side $\ell$, a physical torus side $L\in\ell\mathbb N$, and partition $\Lambda_L$ into $n_L=(L/\ell)^4$ blocks $Q$ of side $\ell$; write $\eta_Q$ for the configuration on $Q^c$ and $\mu_L$ for the Wilson measure on $\Lambda_L$ at spacing $a$. For a block $Q$ and an exterior configuration $\eta$ on $Q^c$, $\mu_{Q,\eta}$ denotes the fine-level conditional Wilson law $\mu_L(\,\cdot\mid\eta_Q=\eta)$ on fine links in $Q$.
+
+\noindent\emph{Definition (two-block conditioning).} For blocks $Q,Q'$ and an exterior configuration $\eta$ on $(Q\cup Q')^c$, $\mu_{Q\cup Q',\eta}$ denotes $\mu_L(\,\cdot\mid\eta_{Q\cup Q'}=\eta)$ on fine links in $Q\cup Q'$.
+\begin{definition}[Twisted blocks and the center-vortex density]\label{def:rho2}
+For $w\in\Z_N$ the \emph{sector law} of $Q$ given $\eta$ is
+\[
+P(\sigma_Q=w\mid\eta)=\frac{z^{(w)}_Q(\eta)}{\sum_{w'\in\Z_N}z^{(w')}_Q(\eta)},\qquad z^{(1)}_Q\equiv1,
+\]
+the law of the $\Z_N$ flux through $Q$ when flux sectors are summed with equal weight (Definition~\ref{w:def:sector}). ``$Q$ is twisted'' means $\sigma_Q\ne1$; it is an event of the sector-extended ensemble, not of $\mu_L$. The expected fraction of twisted blocks and the center-vortex density are
+\[
+\theta_L=\frac1{n_L}\sum_Q\E_{\mu_L}\big[P(\sigma_Q\ne1\mid\eta_Q)\big],\qquad \rho_2=\frac1{\ell^2}\liminf_{L\to\infty}\theta_L .
+\]
+A twisted block carries one sheet of area $\ell^2$ in volume $\ell^4$, so $\rho_2$ is a sheet area per unit volume. It is a linear functional of twist ratios, and is not the condensation rate of Definition~\ref{w:def:rho2}.
+\end{definition}
+
+\subsection{The minoration condition and the dilute-gas theorem}
+The density is controlled by a single uniform lower bound on the twist ratios of physical blocks.
+\begin{condition}[(M) uniform lower bound]\label{cond:M}
+\[
+\inf_{\eta\in E_{\mathrm{osc}}}z_Q(\eta)\ge c_*>0,
+\]
+uniformly in $a$, $Q$, $\eta$ at $\ell\asymp\Lambda^{-1}$, with $\sup_Q\mu(E_{\mathrm{osc}}(Q)^c)\le\varepsilon<1$. Here $E_{\mathrm{osc}}$ is the oscillation set of Definition~\ref{def:goodsets}.
+\end{condition}
+
+\begin{theorem}[Dilute gas]\label{thm:dilute}
+Suppose that for every block $Q$ of the partition there is a measurable set $E_{\mathrm{good}}(Q)$ of exterior configurations with
+\[
+\mu_L\big(E_{\mathrm{good}}(Q)^c\big)\le\varepsilon<1\qquad\text{and}\qquad z^{(w)}_Q(\eta)\ge c_*\ \text{ for all }\eta\in E_{\mathrm{good}}(Q)\text{ and all }w\ne1 .
+\]
+Then, for every $L$ and every $a$,
+\[
+\theta_L\ \ge\ \bar c:=q_*(1-\varepsilon),\qquad\text{hence}\qquad \rho_2\ \ge\ \rho_{\min}:=\frac{\bar c}{\ell^2}>0,\qquad q_*=\frac{(N-1)c_*}{1+(N-1)c_*}.
+\]
+If the lower bound is assumed for one $w_0\ne1$ only, the same holds with $q_*$ replaced by $c_*/(1+c_*)$. In particular Condition~\ref{cond:M}, imposed for every $z\ne1$, gives $\rho_2\ge q_*(1-\varepsilon)/\ell^2$ with $\varepsilon=\sup_Q\mu_L(E_{\mathrm{good}}(Q)^c)$, with constants independent of $a$, $L$, $Q$ and $\eta$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1 (pointwise bound).} By Lemma~\ref{lem:sector}(a), $P(\sigma_Q\ne1\mid\eta)\ge q_*$ for every $\eta\in E_{\mathrm{good}}(Q)$; for every other $\eta$ it is $\ge0$. The map $\eta\mapsto P(\sigma_Q\ne1\mid\eta)$ is measurable, as a ratio of integrals of a jointly continuous positive integrand.
+
+\emph{Step 2 (one block).} Integrating Step~1 against the marginal of $\mu_L$ on $Q^c$,
+\[
+\E_{\mu_L}\big[P(\sigma_Q\ne1\mid\eta_Q)\big]\ \ge\ q_*\,\mu_L\big(E_{\mathrm{good}}(Q)\big)\ \ge\ q_*(1-\varepsilon).
+\]
+
+\emph{Step 3 (all blocks).} Averaging Step~2 over the $n_L$ blocks gives $\theta_L\ge q_*(1-\varepsilon)$ for every $L$, with no use of translation invariance, of an infinite-volume limit, or of independence between blocks. Hence $\liminf_L\theta_L\ge q_*(1-\varepsilon)$, and dividing by $\ell^2$ gives the claim. With one sector, use Lemma~\ref{lem:sector}(b) in Step~1.
+\end{proof}
+
+\begin{theorem}[Averaged dilute-gas bound]\label{thm:avgdilute}
+For all $a,L$, every block $Q$, every $z\ne1$ and every event $B\in\sigma(\eta_Q)\vee\sigma(V_Q)$ with $\mu_L(B)>0$,
+\[
+\tfrac12\,\mu_L(B)\exp\big(-\E_{\mu_L}[Y^+_{k_c}\mid B]\big)\ \le\ \E_{\mu_L}P(\sigma_Q\ne1\mid\eta_Q)\ \le\ \E_{\mu_L}\min\Big(\sum_{w\ne1}z^{(w)}_Q(\eta_Q),\,1\Big),
+\]
+where $Y_{k_c}=-\log\E_{Q,\eta}[e^{-Y^{(z)}_Q}\mid\G_{k_c}]$ and $Y^+=\max(Y,0)$. Hence
+\[
+\rho_2\ \ge\ \frac1{2\ell^2}\,\liminf_{L}\ \min_Q\ \sup_B\ \mu_L(B)\,e^{-\E[Y^+_{k_c}\mid B]} .
+\]
+\end{theorem}
+\begin{proof}
+$P(\sigma_Q\ne1\mid\eta)=f(X)$ with $f(x)=x/(1+x)$ and $X=\sum_{w\ne1}z^{(w)}_Q\ge z^{(z)}_Q$ (Lemma~\ref{lem:sector}). Since $\frac12\min(x,1)\le f(x)\le\min(x,1)$, the upper bound follows. By the tower identity (Theorem~\ref{thm:exact}), $z^{(z)}_Q(\eta)=\E_{Q,\eta}e^{-Y_{k_c}}\ge\E_{Q,\eta}[\mathbf 1_Be^{-Y^+_{k_c}}]=:Z_B(\eta)\le1$, so $f(X)\ge\frac12Z_B$. Since $\mu_{Q,\eta}$ is the conditional law of $\mu_L$ given the exterior, $\E_{\mu_L}Z_B=\E_{\mu_L}[\mathbf 1_Be^{-Y^+_{k_c}}]\ge\mu_L(B)e^{-\E[Y^+_{k_c}\mid B]}$ by Jensen. Average over blocks, take $\liminf_L$, and divide by $\ell^2$.
+\end{proof}
+\begin{remark}[Inputs of the averaged bound]\label{rem:avgdilute}
+\textup{(i)} The inputs to $\rho_2>0$ are an event $B$ with $\inf\mu_L(B)\ge p_0$ and $\sup\E[Y^+_{k_c}\mid B]\le\bar C$, which give $\rho_2\ge p_0e^{-\bar C}/(2\ell^2)$. The chain through Condition~\ref{cond:M} is the case $B=A_z\cap\{\eta\in E_{\mathrm{osc}}\}$, with $p_0=(1-\varepsilon)c_0^{\mathrm S}$ and $\bar C=C_0+C'$. With the averaged bound, Condition~\ref{cond:S}, \textup{(Eg)} and the oscillation bounds are no longer links of the chain to Theorem~\ref{thm:main}(iv).
+
+\textup{(ii)} The upper bound shows that averaging over $\eta$ does not unpin the edge. If the fixed-exterior ratios tend to $0$ on sets of exteriors whose probability tends to $1$ (Theorem~\ref{thm:edge} under \textup{(A)}, \textup{(B)}), then $\theta_L\to0$, as Remark~\ref{rem:infsup} states. The vortex-density pillar therefore reduces to the unpinned problem, ${\rhoT}>0$ of \S\ref{sec:torusroute}.
+\end{remark}
+
+\subsection{The twist condition}
+In terms of the free energy of Proposition~\ref{prop:free}, the minoration reads as follows.
+\begin{condition}[(TC) uniform two-sided bound]\label{cond:TC}
+\[
+0\le F^{(z)}_Q(\eta)\le C\qquad\text{uniformly in }\eta\in E_{\mathrm{osc}},
+\]
+where $F^{(z)}_Q(\eta)=-\log z_Q(\eta)$; i.e.
+\[
+e^{-C}\le z_Q(\eta)\le1,\qquad Y_Q\ge-O(1)
+\]
+uniformly at the physical scale.
+\end{condition}
+In words: the twist does not lower the action by more than an absolute constant. If $Y_Q$ could be arbitrarily negative, $z_Q>1$ would diverge and the system would be unstable to spontaneous creation of vortices with infinite energy gain. \hlink{cond:TC}{(TC)} implies \hlink{cond:M}{(M)} with $c_*=e^{-C}$; the upper bound $F\ge0$, i.e.\ $z_Q\le1$, is the statement that the twist costs non-negative free energy for good $\eta$.
+
+\begin{remark}[Why Jensen is useless here]\label{rem:jensen}
+With $b^{k_c}a=\ell$, the twist sheet of a block has $|P_*|=(\ell/a)^2=b^{2k_c}$ plaquettes. At one loop, $g_0^{-2}=2b_0\log(1/a\Lambda)$ with $b_0=11N/(48\pi^2)$, so $\beta=2N/g_0^2=\frac{11N^2}{12\pi^2}\log(1/a\Lambda)$. On the small-field set, Lemma~\ref{w:lem:affine} gives $Y_Q\ge\beta\gamma|P_*|$ with $\gamma=\frac12(1-\cos\frac{2\pi}N)$, hence
+\[
+Y_Q\ \ge\ \gamma\,\frac{11N^2}{12\pi^2}\,\log\frac1{a\Lambda}\;b^{2k_c}\ =\ \gamma\,\frac{11N^2}{12\pi^2}\,\log\frac1{a\Lambda}\,\frac{\ell^2}{a^2}\ \to\ +\infty .
+\]
+Hence by convexity
+\[
+\E_{Q,\eta}[e^{-Y_Q}]\ge e^{-\E_{Q,\eta}[Y_Q]}\to0 .
+\]
+This lower bound goes to zero and is useless for \hlink{cond:M}{(M)}: no uniform $c_*>0$ can come from Jensen. The correct reduction is to a large-deviation event where the twist is cheap:
+\[
+B_Q=\{\text{config in }Q:Y_Q=O(1)\}=\{Y_Q\le C_1\}
+\]
+for some $C_1=O(1)$ at scale $\ell$. Then on $B_Q$, $e^{-Y_Q}\ge e^{-C_1}$, and therefore
+\[
+z_Q(\eta)=\E_{Q,\eta}[e^{-Y_Q}]\ge\E_{Q,\eta}[e^{-Y_Q}\mathbf 1_{B_Q}]\ge e^{-C_1}\mu_{Q,\eta}(B_Q).
+\]
+Hence \hlink{cond:M}{(M)} would follow from
+\[
+\mu_{Q,\eta}(B_Q)\ge c_1>0\qquad\text{uniformly in }a,\ Q,\ \eta\in E_{\mathrm{osc}}.
+\]
+For the bare $Y_Q$ this fails: typical configurations have $Y_Q\sim a^{-2}\log(1/a)$, and Theorem~\ref{w:thm:energy} shows that $\mu(B_Q)\to0$ for every fixed $C_1$. The event must therefore be defined with the effective cost $Y_{k_c}=-\log\E[e^{-Y_Q}\mid\G_{k_c}]$, for which $z_Q=\E e^{-Y_{k_c}}\ge e^{-C_1}\mu(Y_{k_c}\le C_1)$ by Theorem~\ref{thm:exact}(iv); this is the form used in \S\ref{sec:AtoM} and in Hypothesis~\ref{lem:31}$(*)$.
+\end{remark}
+
+The elementary step in the proof of Theorem~\ref{thm:dilute} is the following.
+\begin{lemma}[Sector weight]\label{lem:sector}
+Let $c>0$. \textup{(a)} If $z_Q^{(w)}(\eta)\ge c$ for all $w\ne1$, then $P(\sigma_Q\ne1\mid\eta)\ge q_*(c):=(N-1)c/(1+(N-1)c)$. \textup{(b)} If $z_Q^{(w_0)}(\eta)\ge c$ for one $w_0\ne1$, then $P(\sigma_Q\ne1\mid\eta)\ge c/(1+c)$.
+\end{lemma}
+\begin{proof}
+Each $Z^{(w)}_Q(\eta)$ is the integral of a strictly positive continuous function over a compact group, so $z^{(w)}_Q(\eta)\in(0,\infty)$. Hence $P(\sigma_Q\ne1\mid\eta)=X/(1+X)$ with $X=\sum_{w\ne1}z^{(w)}_Q(\eta)$, and $x\mapsto x/(1+x)$ is increasing on $[0,\infty)$. In (a), $X\ge(N-1)c$; in (b), $X\ge z^{(w_0)}_Q(\eta)\ge c$, since every term is positive.
+\end{proof}
+
+\begin{remark}[What the theorem rests on, and what it does not give]\label{rem:dilute}
+\textup{(i)} The implication is unconditional: it uses only the positivity of twisted partition functions and the monotonicity in Lemma~\ref{lem:sector}, and integration; it is Proposition~\ref{w:prop:density}(a) in the present normalization. The only hypothesis is the lower bound on twist ratios, i.e.\ Condition~\ref{cond:M}.
+
+\textup{(ii)} Earlier versions stated $\rho_2\ge c_*/\ell^2$. Since $q_*\ge c_*$ only when $c_*\le\frac{N-2}{N-1}$ (so never for $N=2$), and $q_*\ge c_*/2$ when $c_*\le\frac{2N-3}{N-1}$, the correct constant is $\bar c=q_*(1-\varepsilon)$, and it is used in every later statement (Definition~\ref{def:standing}, Lemma~\ref{lem:margin}, Theorem~\ref{thm:main}).
+
+\textup{(iii)} A positive fraction of twisted blocks does not by itself give unbroken center symmetry, percolation of vortices, or an area law: by Proposition~\ref{w:prop:maxwell} the analogous block fraction is positive in a theory with no area law. In this paper those conclusions are the subject of Theorem~\ref{thm:main}, under its stated hypotheses.
+\end{remark}
+\subsection{The non-circular route}
+The order of the argument is \emph{not} $3.1\Rightarrow(M)\Rightarrow\rho_2\Rightarrow\kappa\Rightarrow3.1$. The non-circular route is
+\[
+\text{mass }1/\ell\ \Rightarrow\ E_{\mathrm{osc}}\ \Rightarrow\ \text{Hypothesis~H}\ \Rightarrow\ \hlink{cond:M}{(M)}\ \Rightarrow\ \rho_2\ge\rho_{\min}.
+\]
+\begin{itemize}[itemsep=2pt]
+\item Mass $1/\ell$ is chosen by hand in \S3 to avoid circularity: $G_B=\mathcal L_B^{-1}$ with $\mathcal L_B=-\Delta+1/\ell^2$ has Combes--Thomas decay \cite{CT73} $|G_B(x,y)|\le Ce^{-c|x-y|/\ell}$ independent of $\rho_2$. This gives the decay of $J_{vw}$ used in the definition of $E_{\mathrm{osc}}$ (Definition~\ref{def:goodsets}); the measure of its complement is the input $\varepsilon<1$ of Theorem~\ref{thm:dilute}. No $\rho_2$ enters.
+\item On $E_{\mathrm{osc}}$, the input is $\sup_{A_z}W-\inf_VW\le2C$ for $W=\beta_{k_c}S_{k_c}+\Phi_Q$ (Condition~\ref{cond:S}). It concerns $O(1)$ variables only: $|P^{*,\mathrm{coarse}}|=m=O(1)$ and $\Haar(A_z)=c_{\Haar}>0$ independent of $a$ [P]; the oscillation of $\beta_{k_c}S_{k_c}$ is at most $12\bar\beta$ deterministically, and that of $\Phi_Q$ is at most $C_0$ on $E_{\mathrm{osc}}$ by definition, so clauses 1--2 of Condition~\ref{cond:S} hold on $E_{\mathrm{osc}}$ (Proposition~\ref{prop:coarseweight}). This is \S3.2, without LSI.
+\item Proposition~\ref{prop:CA} then gives $\nu_{k_c,Q,\eta}(A_z)\ge c_{\Haar}e^{-2C}=c_0$ and $z_Q\ge c_0e^{-C_1}=c_*>0$, hence $\rho_2\ge\rho_{\min}=q_*(1-\varepsilon)/\ell^2$ by Theorem~\ref{thm:dilute}. $\rho_{\min}$ uses only $c_{\Haar}$, $C$ and $\varepsilon$, no $\kappa$.
+\end{itemize}
+So LSI is not used for \S3.2; the c-dual switch is used there only as openness of $V\mapsto\mathcal U_Q$, not as a measure pushforward (see \S5).
+
+\input{w_s3_identities}
+\section{Coarse-variable reduction and the good event}
+\subsection{Conditional measure at the crossover scale}
+The rare event of Remark~\ref{rem:jensen} is constructed in the coarse variables, where the configuration space is compact and of bounded dimension. Write the lattice field as
+\[
+U=V\cdot\xi,
+\]
+where $V$ is the block-averaged field after $k_c$ steps, $b^{k_c}a=\ell$, and $\xi$ is the UV fluctuation, $\ell_k=b^ka<\ell$. Integrating $\xi$ out, what remains in $Q_\ell$ is $O(1)$ degrees of freedom. The coarse measure given exterior $\eta$ on $Q^c$ is $\nu_{k_c,Q,\eta}:=(Q_{k_c})_\#\mu_{Q,\eta}$, the depth-$k_c$ block measure of the exact blocking tower (\S\ref{sec:exact}). Its density is displayed below; that display is the identity (P-F), which holds by the definition of $\Phi_Q$ (Remark~\ref{rem:PQdef}). It is given by
+\[
+d\nu_{k_c,Q,\eta}(V)=Z_{Q,\eta}^{-1}\exp\big(-\beta_{k_c}S_{k_c}(V)-\Phi_Q(\eta,V)\big)\,d\Haar(V),
+\]
+where:
+\begin{itemize}[itemsep=2pt]
+\item $V\in SU(N)^{O(1)}$; indeed $|P^{*,\mathrm{coarse}}|=O(1)$ after $k_c$ steps, so the number of coarse plaquettes in $Q$ is $O(1)$, and $d\Haar$ is product Haar measure on that compact manifold.
+\item $S_{k_c}$ is local, plaquette-type, with
+\[
+|S_{k_c}(V)|\le C\frac{|Q|}{\ell^4}=O(1)\qquad\text{since }|Q|\sim\ell^4\text{ and }\beta_{k_c}=O(1).
+\]
+No factor $a^{-2}$ remains: the $a^{-2}$ divergence has been absorbed into the definition of $k_c$. In particular $S_{k_c}$ is bounded uniformly in $a$.
+\item $\Phi_Q(\eta,V)$ is the tail field. It encodes the dependence on the exterior $\eta$ and the interaction between coarse variables induced by integrating $\xi$. Write it as
+\[
+\Phi_Q(\eta,V)=\sum_{v,w}J_{vw}(\eta)\,V_vV_w+\cdots
+\]
+with summable couplings
+\[
+|J_{vw}|\le Ce^{-c|v-w|/\ell}\quad\text{for }\eta\in E_{\mathrm{osc}}(Q),\qquad\sum_w|J_{vw}|\le C',
+\]
+the second being a clause of Definition~\ref{def:goodsets}(i).
+The decay comes from the decay of the quadratic form $G_B$ --- the covariance of $\xi$ --- with mass $1/\ell$ for $k<k_c$:
+\[
+\mathcal L_B=-\Delta+1/\ell^2,\qquad|G_B(x,y)|\le Ce^{-c|x-y|/\ell}\quad\text{(Combes--Thomas \cite{CT73})},
+\]
+deliberately with mass $1/\ell$, not $\sqrt{\rho_2}$: $G_B$ is given a fixed IR regulator $\ell^{-1}$ by the block, so the bound holds whether or not the area-law regime holds, because $\ell\asymp\Lambda^{-1}$ is fixed and $k<k_c$ means $\ell_k\le\ell$. There is no circularity.
+\item A second good set is the Sobolev ball of Definition~\ref{def:goodsets}(ii):
+\[
+E_{\mathrm{sob}}=\{\eta:\|\xi\|_{W^{1,4}}\le M_0\}\qquad\text{with }m=1/\ell,\ \mathcal L_B=-\Delta+m^2.
+\]
+No inclusion between $E_{\mathrm{sob}}$ and $E_{\mathrm{osc}}$ is used. On $E_{\mathrm{sob}}$, $U_p=\exp(a^2F/\ell^2)\approx1$, and the action is strictly convex:
+\[
+V_{\mathrm{eff}}=\beta\sum_p\Big(1-\tfrac1N\Re\Tr U_p\Big)+\frac1{2\ell^2}\|\xi\|^2,\qquad\Ric_{\mathbb{CP}^3}+\Hess V .
+\]
+The $\mathbb{CP}^3$ Ricci curvature $4g$ is not the Hessian of the Gibbs weight; it is the Ricci part of the Bakry--\'Emery criterion. The twist $\sum_p\Re\Tr((1-z)U_p)$ is concave globally on $SU(N)$ but convex on $E_{\mathrm{sob}}$ near $1$, because $1-\Re\Tr U\approx\frac12|\log U|^2$. Hence Brascamp--Lieb \cite{BL76} applies to the conditioned measure $\mu(\cdot\mid E_{\mathrm{sob}})$, not to the bare measure.
+\end{itemize}
+
+\begin{hypothesis}[Hypothesis H]\label{lem:31}
+The hypothesis $(*)$ is the statement \textup{(H$_{k_c}$)} of Definition~\ref{def:closures}: there is an event $A\in\G_{k_c}$ \textup{(}one may take $A=A_z$\textup{)} with $\nu_{k_c,Q,\eta}(A)\ge p$ and
+\[
+\E\big[\,Y_{k_c}\,\big|\,A\big]\le C_0,\qquad Y_{k_c}=-\log\E\big[e^{-Y_Q}\,\big|\,\G_{k_c}\big],\tag{$*$}
+\]
+uniformly in $a$, $Q$ and $\eta\in E_{\mathrm{osc}}$. It does \emph{not} assume $Y^{\mathrm{micro}}=O(\delta)$ pointwise on $A_z$.
+\end{hypothesis}
+\begin{remark}[Correction to earlier versions]\label{rem:Hcorr}
+Earlier versions phrased $(*)$ as ``the conditional expectation of the bare $Y^{\mathrm{micro}}$ is $O(1)$ with positive probability''. That statement is false: the bare twist energy carries the factor $\beta(a)$, and Theorem~\ref{w:thm:energy} excludes $\E[Y_Q\mid A]\le C_0$ on any event with $\mu(A)\ge c$ uniformly in $a$. By conditional Jensen $Y_{k_c}\le\E[Y_Q\mid\G_{k_c}]$, so the bare statement would imply $(*)$; the converse fails, and $(*)$ is the form used throughout. Under Condition~\ref{cond:S}, $(*)$ is equivalent to \textup{\hlink{cond:M}{(M)}} (Theorem~\ref{thm:equiv}); it is open.
+\end{remark}
+\noindent At fixed spacing $(*)$ holds with $C_0(a)=\beta|1-z|(\ell/a)^2$ (Proposition~\ref{sh:prop:fixedH}); its exact transport decomposition is Proposition~\ref{tc:prop:decomp}. It is $U$-determined, hence the same for a theory and its shadow (Proposition~\ref{sh:prop:invariant}), and it bounds $\rho_2^{\mathrm{dens}}$, not ${\rhoT}$ (Corollary~\ref{sh:cor:nobridge}).
+
+
+\begin{proposition}[Variational upper bound on the coarse twist cost]\label{prop:Yvar}
+Write $\mu_{\mathcal G}=\mu(\cdot\mid\G_{k_c})$ for the conditional law of the fine links given the coarse data, and let $Y_Q=S^{(z)}-S$ be the bare twist action.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item Pointwise in the coarse data, $Y_{k_c}=\min_\nu\big\{\E_\nu[Y_Q]+\Ent(\nu\,|\,\mu_{\mathcal G})\big\}$. The minimum is over probability measures on the fibre and is attained at the twisted conditional law. Hence $\E_\mu[Y_{k_c}^+]\le\E_\mu\big[\big(\E_{\nu_{\mathcal G}}[Y_Q]+\Ent(\nu_{\mathcal G}\,|\,\mu_{\mathcal G})\big)^+\big]$ for every $\G_{k_c}$-measurable family of trial measures $\nu_{\mathcal G}$.
+\item Let $T$ be a measurable bijection of the fibre that preserves Haar measure, for instance left multiplication of each fine link by a group element depending only on the coarse data. Then $\nu=T_\#\mu_{\mathcal G}$ gives
+\[
+Y_{k_c}\le\E_{\mu_{\mathcal G}}\big[S^{(z)}\circ T-S\big].
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is the Donsker--Varadhan formula $-\log\E_\mu e^{-W}=\min_\nu\{\E_\nu W+\Ent(\nu|\mu)\}$, applied to the conditional measure with $W=Y_Q$ and $Y_{k_c}=-\log\E[e^{-Y_Q}\mid\G_{k_c}]$. Then use monotonicity of $x\mapsto x^+$ and take expectations. (ii) $\mu_{\mathcal G}$ has Haar density $e^{-S}/Z$, and $T$ preserves Haar measure, so $T_\#\mu_{\mathcal G}$ has density $e^{-S\circ T^{-1}}/Z$. Hence $\Ent(T_\#\mu_{\mathcal G}|\mu_{\mathcal G})=\E_{T_\#\mu_{\mathcal G}}[S-S\circ T^{-1}]$, and $\E_{T_\#\mu_{\mathcal G}}[S^{(z)}-S]+\Ent=\E_{T_\#\mu_{\mathcal G}}[S^{(z)}-S\circ T^{-1}]=\E_{\mu_{\mathcal G}}[S^{(z)}\circ T-S]$.
+\end{proof}
+
+\begin{remark}[What the variational bound can and cannot give]\label{rem:Yvar}
+\textup{(i)} A transport $T$ as in (ii) earns no entropy credit: the bound is the mean action increment after $T$ has moved the twist. If $T$ spreads the twist smoothly over the block, the increment is the classical action of a thick centre vortex of fixed physical size. In four dimensions the classical action is scale invariant, so this is $c\,\beta(a)$ with $c$ independent of $a$, instead of the bare $\beta(a)|P_*|$. This is heuristic; Proposition~\ref{prop:twistsemiclass} is a rigorous bound of the same type on a fixed lattice, logarithmic in $\beta$ but proportional to the number of sites $|\Lambda_1|$. Since $\beta(a)\sim2N\cdot2b_0\log(1/a)$, deterministic transport improves a power-law divergence to a logarithmic one, but no further.
+\textup{(ii)} Removing the logarithm means replacing the bare coupling $\beta(a)$ by the running coupling at scale $\ell$. This needs trial measures $\nu_{\mathcal G}$ that are not pushforwards of $\mu_{\mathcal G}$ by a Haar-preserving map, which is ultraviolet renormalization input of the kind in \hlink{w:hyp:Ustar}{(U$_*$)}. So the sharpened target for \textup{\hlink{cond:M}{(M)}} is $Y_{k_c}\lesssim c\,\beta_{\mathrm{eff}}(\ell)=O(1)$ on an event of uniformly positive probability.
+\textup{(iii)} A telescoping bound $Y_{k_c}^+\le Y_{k_0}^++\sum_{j=k_0}^{k_c-1}|Y_{j+1}-Y_j|$ is valid but cannot be bounded uniformly in $a$ when $k_0=0$. By Theorem~\ref{thm:exact}(ii) the means $\E Y_j$ decrease, so $\sum_j\E|Y_{j+1}-Y_j|\ge\E Y_0-\E Y_{k_c}$. The bare mean $\E Y_0$ carries the factor $\beta(a)$ (Remark~\ref{rem:Hcorr}). Starting at a coarser $k_0$ where $Y_{k_0}$ is already bounded assumes the conclusion. The signed form, in which the entropy gains $\E D_k\ge0$ must nearly cancel $\E Y_0$, is Theorem~\ref{thm:exact}(iii).
+\textup{(iv)} \emph{Direction.} \textup{\hlink{cond:M}{(M)}} is an upper bound on twist cost, $-\log z_Q(\eta)\le C_0$. Any minoration of twist cost, of the form $Y\ge c_*$ or a positive entropy deficit, bounds $z_Q$ from above and points toward deconfinement. Such a bound cannot feed Theorem~\ref{thm:closeH2}.
+\end{remark}
+\input{n_energy}
+The same holds for $\Phi^{(z)}-\Phi^{(1)}$: it is not $\Phi^{(1)}$ at shifted variables, but the difference of two UV integrals with twisted vs.\ untwisted boundary conditions, controlled by
+\[
+J^{(z)}_{vw}-J^{(1)}_{vw}=O\big(e^{-c|v-w|/\ell}\big)\times O(\delta)\qquad\text{on }A_z\cap E_{\mathrm{osc}}.
+\]
+Everything downstream is clean.
+
+\begin{remark}[The cumulant route, and where it can work]\label{rem:cumulant}
+Let $f(\lambda)=\log\E_{Q,\eta}[e^{-\lambda Y_Q}]$, $\lambda\in[0,1]$. Then $f(0)=0$, $f(1)=\log z_Q(\eta)$, $f'(\lambda)=-\E_\lambda[Y_Q]$ and $f''(\lambda)=\Var_\lambda(Y_Q)\ge0$, where $\E_\lambda$ is the measure tilted by $e^{-\lambda Y_Q}$. For $SU(2)$ this is the interpolation of \S\ref{sec:num:twist}, with $\langle D\rangle_\lambda=-f'(\lambda)$.
+\textup{(i)} Convexity gives only $f'(0)\le\log z_Q\le f'(1)$, and $f'(0)=-\E[Y_Q]\to-\infty$ by Lemmas~\ref{w:lem:affine} and~\ref{w:lem:plaqenergy}, so the lower bound is vacuous. In the data of Table~\ref{tab:num:D}, $f'$ runs from $-465$ to $+465$ at $\beta=2.5$, $12^4$, while $f(1)=0.02\pm0.15$. A lower bound on $z_Q$ must use the cancellation between the regions $f'<0$ and $f'>0$, which neither convexity nor a bound on $f''/f'$ captures; the latter is singular where $f'$ vanishes.
+\textup{(ii)} At depth $k_c$ the same construction works. With $f_{k_c}(\lambda)=\log\E[e^{-\lambda Y_{k_c}}]$, the tower property gives $f_{k_c}(1)=\log z_Q(\eta)$ exactly (Theorem~\ref{thm:exact}(i)), and convexity gives $\log z_Q\ge f_{k_c}'(0)=-\E[Y_{k_c}]$, or, restricted to an event $A\in\G_{k_c}$, $\log z_Q\ge\log\mu(A)-\E[Y_{k_c}\mid A]$. A lower bound on $z_Q$ therefore needs an \emph{upper} bound on the effective cost on an event of positive probability, which is Hypothesis~\ref{lem:31}$(*)$. The lower bound $Y_{k_c}\ge-C'$ of Condition~\ref{cond:S} gives the opposite inequality $z_Q\le e^{C'}$, and is used only for the converse in Theorem~\ref{thm:equiv}(iii).
+\end{remark}
+
+\begin{remark}[Derivation: the convex fibre and the tail]\label{rem:convexfibre}
+\textup{(i)} \emph{Log-concavity on the good set.} If $\mu\propto e^{-V}d\xi$ and $K$ is convex with $\nabla^2V\ge\kappa_0$ on $K$, then $\mu(\cdot\mid K)$ has density $e^{-V}\mathbf 1_K/Z_K$, which is $\kappa_0$-strongly log-concave; Brascamp--Lieb \cite{BL76} and the Bakry--\'Emery inequality \cite{BE85,BGL14} give $\Var f\le\kappa_0^{-1}\E|\nabla f|^2$ and $\Ent f^2\le2\kappa_0^{-1}\E|\nabla f|^2$. With $V=\frac{\beta'}2\langle\xi,\mathcal L_B\xi\rangle+R(\xi)$, $\nabla^2R\ge-C_{\mathrm{nl}}\|\xi\|_{W^{1,4}}\beta'\mathcal L_B$ (from $1-\Re\Tr U\approx\frac12|\log U|^2$), and $K=\{\|\xi\|_{W^{1,4}}\le M_0\}$ with $C_{\mathrm{nl}}M_0\le\frac12$,
+\[
+\nabla^2V\ge\tfrac12\beta'\mathcal L_B\ge\frac{\beta'}{2\ell^2}=:c_{\mathrm{BL}} .
+\]
+\textup{(ii)} \emph{Tail.} For the Gaussian reference with covariance $(\beta'\mathcal L_B)^{-1}$, $\sigma^2\le C_G\ell^2/\beta'$ and $\E\|\xi\|\le C_E/\sqrt{\beta'}$; Borell's inequality gives, for $M_0\ge2\E\|\xi\|$,
+\[
+\mathbb P\big(\|\xi\|_{W^{1,4}}>M_0\big)\le\exp\Big(-\frac{M_0^2\beta'}{8C_G\ell^2}\Big).
+\]
+\textup{(iii)} \emph{Allocation of $M_0$.} The two requirements $M_0\ge2C_E/\sqrt{\beta'}$ and $M_0\le1/(2C_{\mathrm{nl}})$ are compatible exactly when $\beta'\ge(4C_{\mathrm{nl}}C_E)^2$. This Gaussian tail is a statement about the reference measure; it is proved neither for the Wilson measure nor for $E_{\mathrm{osc}}$ (Remark~\ref{rem:goodsets}).
+
+\textup{(iv)} \emph{The covariance of $\xi$.} If the depth-$k_c$ operator is $\mathcal L_{k_c}=\mathcal L_B+E$, the resolvent identity gives exactly $G_{k_c}-G_B=-G_{k_c}EG_B$. With $\|G_B\|\le\ell^2$ and $\|E\|\le\varepsilon/(2\ell^2)$, $\varepsilon\le\frac12$: $\|G_{k_c}\|\le2\ell^2$ and $\ell^{-2}\|G_{k_c}-G_B\|\le\varepsilon$. If the per-step corrections satisfy $\ell^2\|E_k\|\le C_1b^{-(k_c-k)}a/\ell$, their sum is $\le C_1(a/\ell)/(b-1)$, which is admissible for $a\le a_0=\ell(b-1)/(4C_1)$. Conjugating by $e^{\mu\varphi/\ell}$, $\varphi$ $1$-Lipschitz, leaves the form $\ge(1-\mu^2)\ell^{-2}$, and $\mu=\frac12$ gives $\|\mathbf 1_xG_B\mathbf 1_y\|\le\frac43\ell^2e^{-d(x,y)/(2\ell)}$ \cite{CT73}.
+
+\textup{(v)} \emph{Reading of $(*)$.} By Theorem~\ref{thm:exact}(iii) and conditional Jensen, $Y_{k_c}\le\E[Y\mid\G_{k_c}]$, the difference being the sum of the non-negative defects $\E[D_k\mid\G_{k_c}]$. The quantity bounded in $(*)$ is the effective cost $-\log\E[e^{-Y}\mid V]$ of the identity of \S3.3.
+\end{remark}
+
+\subsection{The good event \texorpdfstring{$A_z$}{Az}}
+After $k_c$ steps, $|P^{*,\mathrm{coarse}}|=m=O(1)$. Write $V=(V_p)_{p\in P^{*,\mathrm{coarse}}}\in SU(N)^m$. Define
+\[
+A_z=\Big\{V:\ \mathcal U_Q(V):=\prod_{p\in P^{*,\mathrm{coarse}}}V_p\in B_\delta(z),\ Y_Q^{\mathrm{coarse}}(V)=O(1)\Big\},
+\]
+where $B_\delta(z)\subset SU(N)$ is a $\delta$-ball around the center element $z\in\Z_N$, $z\ne1$, and
+\[
+Y^{\mathrm{coarse}}_Q(V)=\frac{\beta_{k_c}}N\Re\big((1-z^{-1})\,\mathcal U_Q(V)\big)+O(\delta).
+\]
+If $\mathcal U_Q\in B_\delta(z)$ then $(1-z^{-1}\mathcal U_Q)=O(\delta)$, hence at $\beta_{k_c}=O(1)$,
+\[
+Y^{\mathrm{coarse}}_Q=O(1)\qquad\text{on }A_z.
+\]
+The twist costs $O(1)$ at the physical scale; $A_z$ is the coarse version of $B_Q=\{Y_Q=O(1)\}$ in Remark~\ref{rem:jensen}.
+
+The product map
+\[
+\pi:SU(N)^m\to SU(N),\qquad V\mapsto\mathcal U_Q(V)
+\]
+is open, so
+\[
+\Haar(A_z)=\Haar\big(\pi^{-1}(B_\delta(z))\big)=c_{\Haar}>0
+\]
+independent of $a$. \emph{This is where the $a\to0$ uniformity comes from.} Indeed $\pi$ is continuous and takes the value $z$, so the preimage of $B_\delta(z)$ is open and nonempty, and a nonempty open subset of a compact group has positive Haar measure; the set depends only on $N$, $m$ and $\delta$.
+
+\subsection{\texorpdfstring{$Y_Q^{\mathrm{micro}}$}{YQ micro} and the thick vortex}
+The identity is
+\[
+S^{(z)}_{k_c}(V)-S^{(1)}_{k_c}(V)=-\log\E^{(1)}\big[e^{-Y_Q(V\cdot\xi)}\,\big|\,V\big],
+\]
+and $Y_Q$ lives on $P_*$, $|P_*|\sim\ell^2/a^2$. (This identity is exact for every blocking; it is part~(ii) of Theorem~\ref{thm:exact}.) \emph{The thick vortex, counted plaquette by plaquette.} The twist energy $Y_Q$ is not small on a thick vortex. If every $U_p$ on $P_*$ is close to $\mathbf 1$, each twisted plaquette contributes $\frac\beta N\Re\Tr((1-z)U_p)\approx\beta(1-\cos\frac{2\pi}N)$, and Lemma~\ref{w:lem:affine} gives $Y_Q\ge\beta\gamma\,b^{2k_c}$. What can be of order one is the \emph{action} of the configuration that carries the flux, which is a different quantity. Spread the holonomy $z^k=\exp X_k$ over the $b^{2k_c}$ plaquettes of a cross-section of the block, along all $b^{2k_c}$ positions of the sheet. Here $|X_k|^2=-\Tr X_k^2=4\pi^2k(N-k)/N$ is the squared distance from $\mathbf 1$ to $z^k$. Each plaquette then carries angle-squared $|X_k|^2b^{-4k_c}$, and $1-\frac1N\Re\Tr e^{Y}\approx\frac1{2N}|Y|^2$. The total classical action is
+\[
+S_{\mathrm{thick}}^{(k)}=b^{2k_c}\cdot b^{2k_c}\cdot\frac\beta{2N}\,|X_k|^2\,b^{-4k_c}=\frac{2\pi^2k(N-k)}{N^2}\,\beta ,
+\]
+and by Cauchy--Schwarz uniform spreading minimizes the sum of squares at fixed total. The powers of $b^{k_c}=\ell/a$ cancel exactly, so the $a$-dependence enters only through $\beta(a)$: $S^{(k)}_{\mathrm{thick}}=\frac{11k(N-k)}6\log\frac1{a\Lambda}\to\infty$ at one loop. It is of order one only at the coarse coupling $\beta_{k_c}=O(1)$. ``The thick vortex costs $O(1)$'' is therefore the statement that the effective coupling at scale $\ell$ is of order one, i.e.\ the crossover input, and not a separate fact.
+
+\subsection{From \texorpdfstring{$A_z$}{Az} to (M)}\label{sec:AtoM}
+After the reduction of Remark~\ref{rem:jensen}, the effective cost $Y_{k_c}(V)$ depends only on $V\in SU(N)^{O(1)}$, and $B_Q=\{V:Y_{k_c}(V)\le C_1\}$ is the set where the coarse plaquettes align to make the center flux cheap; it contains $A_z$ under Hypothesis~\ref{lem:31}$(*)$ in its pointwise form. The coarse measure is
+\[
+d\nu_{k_c,Q,\eta}\sim e^{-O(1)-\Phi_Q(\eta,V)}\,d\Haar
+\]
+and its density with respect to Haar measure is controlled by the \emph{oscillation} of the coarse weight $W=\beta_{k_c}S_{k_c}+\Phi_Q$ in $V$: for every Borel $B$,
+\[
+\nu_{k_c,Q,\eta}(B)=\frac{\int_Be^{-W}\,d\Haar}{\int e^{-W}\,d\Haar}\ \ge\ e^{-\operatorname{osc}_VW}\,\Haar(B).
+\]
+A function of $\eta$ alone cancels between numerator and denominator, so only $\operatorname{osc}_V\Phi_Q$ enters.
+
+\noindent\emph{Identity (P-F).} The Haar-density display above asserts that $\nu_{k_c,Q,\eta}$ has Haar density $e^{-W}/\!\int e^{-W}$. By the exact blocking tower (\S\ref{sec:exact}), the fine law marginalised to the coarse field has Haar density proportional to $e^{-F(\eta,V)}$, where $F(\eta,V)=-\log\int e^{-S}\,d\xi$ is the logarithm of the fibre integral. The identity therefore holds exactly when $\beta_{k_c}S_{k_c}+\Phi_Q$ equals $F$ up to a function of $\eta$ alone. By definition $\Phi_Q$ is the remainder of the fibre log-integral (Remark~\ref{rem:PQdef}), so $(\mathrm{P\text{-}F})$ holds on the effective domain. The open content is the oscillation bound (Remark~\ref{rem:MF}). Corollary~\ref{cor:finitewindow} does not supply the uniformity needed here at $\beta_{k_c}=O(1)$ (Remark~\ref{rem:WS}).
+\begin{proposition}[Exact density of the coarse measure]\label{prop:Pexact}
+Let $\lambda_Q$ be the normalized Haar measure on $X$, and set
+$I_{Q,\eta}(V)=\int_{\pi^{-1}(V)\cap\mathcal G(Q)}e^{-S(u)}J(u)^{-1}\,dH_V(u)$.
+Suppose $0<I_{Q,\eta}(V)<\infty$ for $\lambda_Q$-almost every $V$, and put $F=-\log I_{Q,\eta}$ there. Then
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $d\nu_{k_c,Q,\eta}(V)=e^{-F(V)}\,d\lambda_Q(V)\big/\int_Xe^{-F}\,d\lambda_Q$;
+\item for every Borel $B\subseteq X$, $\nu_{k_c,Q,\eta}(B)\ge e^{-\operatorname{osc}_XF}\lambda_Q(B)$;
+\item $\operatorname{osc}_XF\le\beta_{k_c}\operatorname{osc}_XS_{k_c}+\operatorname{osc}_X\Phi^{\mathrm{rem}}_{Q,\eta}$, where $\Phi^{\mathrm{rem}}_{Q,\eta}:=F-\beta_{k_c}S_{k_c}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Pushing $e^{-S}\,d\mathrm{vol}$ forward along $\pi$ and applying the coarea formula on $\mathcal G(Q)$, with normal Jacobian $J$, gives $\int f(\pi u)e^{-S(u)}\,d\mathrm{vol}(u)=\int_Xf(V)\,I_{Q,\eta}(V)\,dV$, since the factors $J$ and $J^{-1}$ cancel. Normalizing gives (i). The hypotheses of the coarea formula are those of Proposition~\ref{w:prop:coarea}, which should be checked against this use.
+(ii) Since $\lambda_Q(X)=1$, $\int_Be^{-F}\,d\lambda_Q\ge e^{-\sup F}\lambda_Q(B)$ and $\int_Xe^{-F}\,d\lambda_Q\le e^{-\inf F}$. Divide.
+(iii) Oscillation is subadditive, and $\operatorname{osc}(cS)=|c|\operatorname{osc}S$ for $c=\beta_{k_c}\ge0$.
+\end{proof}
+
+\begin{remark}[Identification of $\Phi_Q$ with the fibre remainder]\label{rem:PQdef}
+The manuscript defines $\Phi_Q$ as the remainder of the logarithmic fibre integral (the text following Definition~\ref{def:goodsets}). With $F=-\log I_{Q,\eta}$ this gives $\Phi_Q=\Phi^{\mathrm{rem}}_{Q,\eta}$, and then $\beta_{k_c}S_{k_c}+\Phi_Q=F$ identically on the effective domain. So $(\mathrm{P\text{-}F})$ holds by construction. The tail expansion $\Phi_Q=\sum_{v,w}J_{vw}V_vV_w+\cdots$ is heuristic, and nothing in this paper depends on it.
+\end{remark}
+
+\begin{remark}[Gradient of the remainder]\label{rem:Pgrad}
+Let $T_V:\Xi\to\mathcal G(Q)$ be a $V$-dependent chart on a fixed reference space $\Xi$. Write the full fibre weight as $w_V(\xi)=J(T_V\xi)^{-1}\,|\det DT_V(\xi)|$, so that $I_{Q,\eta}(V)=\int_\Xi e^{-S(T_V\xi)}w_V(\xi)\,d\xi$. With $\rho_V(d\xi)=I_{Q,\eta}(V)^{-1}e^{-S(T_V\xi)}w_V(\xi)\,d\xi$, differentiation gives
+\[
+\nabla_VF=\mathbb E_{\rho_V}\big[\nabla_V(S\circ T_V)-\nabla_V\log w_V\big],\qquad
+\nabla_V\Phi^{\mathrm{rem}}_{Q,\eta}=\nabla_VF-\beta_{k_c}\nabla_VS_{k_c}.
+\]
+The sign of the Jacobian term depends on the convention: if the chart absorbs $J$ rather than $J^{-1}$, the sign of $\nabla_V\log J$ flips. The formula above uses the full weight $w_V$.
+\end{remark}
+
+\begin{remark}[Finiteness almost everywhere]\label{rem:Iae}
+Taking the integrand $J^{-1}\mathbf 1_{\mathcal G(Q)}$ in the coarea formula gives $\int_XI_{Q,0}(V)\,dV=\operatorname{vol}(\mathcal G(Q))<\infty$, where $I_{Q,0}$ denotes $I_{Q,\eta}$ with $S\equiv0$. The Wilson action satisfies $S\ge0$, so $I_{Q,\eta}\le I_{Q,0}$, and $I_{Q,\eta}(V)<\infty$ for almost every $V$. This is finiteness almost everywhere only. It does not give $\sup_VI_{Q,\eta}<\infty$, and positivity on the fibre remains open (Remark~\ref{rem:504flag}).
+\end{remark}
+
+\begin{remark}[The open estimate]\label{rem:MF}
+The uniform bound $\sup_{a,Q,\eta\in E}\operatorname{osc}_X\Phi_Q(\eta,\cdot)\le C_0$ is the good-set condition $E_{\mathrm{osc}}(Q)$ of Definition~\ref{def:goodsets}. By the mean-value inequality on a connected compact $X$, $\operatorname{osc}_X\Phi_Q\le\operatorname{diam}(X)\sup_V\|\nabla_V\Phi_Q\|$, so a sufficient condition is a uniform bound on $\|\nabla_V\Phi_Q\|$. By Remark~\ref{rem:Pgrad}, this requires a cancellation in the conditional mean of the fine force. A bound on the fine force alone is not shown to suffice. Status: OPEN.
+\end{remark}
+
+\begin{proposition}[Normalization of the coarse conditional measure]\label{prop:coarsenorm}
+Let $X=SU(N)^{E_{k_c}(Q)}$ carry normalized product Haar measure $\Haar$, and let $W_{Q,\eta}=\beta_{k_c}S_{k_c}+\Phi_Q(\eta,\cdot)$ be measurable $X\to\mathbb R$ with
+\[
+0<Z_{Q,\eta}:=\int_Xe^{-W_{Q,\eta}}\,d\Haar<\infty.
+\]
+Then $\nu_{k_c,Q,\eta}$ is a probability measure on $X$, absolutely continuous with respect to $\Haar$, with density $Z_{Q,\eta}^{-1}e^{-W_{Q,\eta}}$.
+\end{proposition}
+\begin{proof}
+The density is nonnegative and measurable. Since $\Haar(X)=1$,
+\[
+\int_X d\nu_{k_c,Q,\eta}=Z_{Q,\eta}^{-1}\int_Xe^{-W_{Q,\eta}}\,d\Haar=1.
+\]
+Absolute continuity holds by construction of the density.
+\end{proof}
+
+\begin{remark}[Scope of the normalization]\label{rem:coarsenorm}
+\textup{(i)} \emph{Unconditional part.} If $S_{k_c}$ and $\Phi_Q(\eta,\cdot)$ are finite-valued and continuous on the compact space $X$, then $W_{Q,\eta}$ is bounded and
+\[
+e^{-\sup_XW_{Q,\eta}}\le Z_{Q,\eta}\le e^{-\inf_XW_{Q,\eta}}<\infty.
+\]
+No uniformity in $a$, $L$ or $\eta$ is used. For the action term alone, $\sigma\in[0,2]$ gives $\operatorname{osc}_X\,\beta_{k_c}S_{k_c}\le2\beta_{k_c}n_{k_c}$, where $n_{k_c}$ is the number of coarse plaquettes in $Q$.
+
+\textup{(ii)} \emph{Hypothesis not yet verified.} Finiteness and measurability of $\Phi_Q(\eta,\cdot)$ on all of $X$ are assumed. $\Phi_Q$ is defined as the remainder of a logarithmic fibre integral, so this must be checked against that definition.
+
+\textup{(iii)} \emph{The sandwich is not uniform.} Its size is governed by $\operatorname{osc}_XW_{Q,\eta}$. The oscillation of $\Phi_Q$ is controlled only on $E_{\mathrm{osc}}(Q)$ (Definition~\ref{def:goodsets}). Uniform bounds therefore need $\sup_{\eta\in E_{\mathrm{osc}}(Q)}\operatorname{osc}_X\Phi_Q(\eta,\cdot)$ bounded uniformly in $a$ and $L$.
+
+\textup{(iv)} \emph{Identity (P-F).} The proposition shows that the displayed density is normalized once $W_{Q,\eta}$ is given. The identification $W_{Q,\eta}=-\log I_{Q,\eta}$ holds by the definition of $\Phi_Q$ (Remark~\ref{rem:PQdef}).
+
+\textup{(v)} \emph{Normalization cancels in the twist ratio.} The twist ratio and $T_a$ are ratios over the same $Z_{Q,\eta}$, so only the oscillation of $W_{Q,\eta}$ enters the bounds.
+\end{remark}
+
+\begin{definition}[Three good sets]\label{def:goodsets}
+For a block $Q$ at depth $k_c$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $E_{\mathrm{osc}}(Q)=\{\eta:\ \osc_V\Phi_Q(\eta,V)\le C_0,\ \sum_w|J_{vw}(\eta)|\le C_J\}$;
+\item $E_{\mathrm{sob}}(Q)=\{\eta:\ \|\xi\|_{W^{1,4}}\le M_0\}$ (\S3.1, Remark~\ref{rem:convexfibre});
+\item $\mathcal G(Q)$, the all-good bond region of the $19$-path map (Propositions~\ref{w:prop:gram}--\ref{w:prop:coarea}, Lemma~\ref{lem:Josc}), which is a set of fine configurations inside $Q$.
+\end{enumerate}
+No inclusion between (i) and (ii) is proved. In physical units a lattice Gaussian field with covariance $(\beta'\mathcal L_B)^{-1}$ has $\E\int_Q|\nabla\xi|^2\asymp\ell^4a^{-4}/\beta'\to\infty$, so the bound $\E\|\xi\|\le C_E/\sqrt{\beta'}$ of Remark~\ref{rem:convexfibre}(ii) requires a lattice-averaged normalization of the norm in (ii). Below, $e^{-W(\eta,V)}$ is the Haar density of $V$ under $\mu_{Q,\eta}(\cdot\cap\mathcal G(Q))$, and $W=\beta_{k_c}S_{k_c}+\Phi_Q$ with $S_{k_c}$ of Wilson form, a fixed coefficient $\beta_{k_c}\in[0,\bar\beta]$, $\bar\beta:=2N/g_*^2$, and $\Phi_Q$ \emph{defined} as the remainder. Throughout, $E_{\mathrm{osc}}(Q)$ and $E_{\mathrm{sob}}(Q)$ are the sets in (i) and (ii).
+\end{definition}
+\begin{remark}[Which argument uses which set]\label{rem:goodsets}
+$E_{\mathrm{osc}}$: Proposition~\ref{prop:CA}, Theorems~\ref{thm:closeH1}--\ref{thm:closeH2}, Lemma~\ref{lem:margin}, Proposition~\ref{prop:coarseweight}. $E_{\mathrm{sob}}$: Remark~\ref{rem:convexfibre}, \S\S6.2--6.3, \textup{(H-fine)}. Any measurable set: Theorem~\ref{thm:dilute}. The Gaussian tail $\exp(-cL^2)$ of Remark~\ref{rem:convexfibre}(ii) is Borell's inequality for the Gaussian reference; it is proved neither for the Wilson measure nor for $E_{\mathrm{osc}}$, and only $\sup_Q\mu_L(E_{\mathrm{osc}}(Q)^c)\le\varepsilon<1$ enters Theorem~\ref{thm:dilute}.
+\end{remark}
+\begin{remark}[Open defect: the restriction to $\mathcal G(Q)$]\label{rem:504flag}
+The expression $\mu_{Q,\eta}(\cdot\cap\mathcal G(Q))$ in the paragraph above intersects a $V$-measure with a set of fine configurations. It is OPEN whether this denotes $\nu_{k_c,Q,\eta}$ restricted to the image of $\mathcal G(Q)$ under the coarse-variable map, or a third object. The line is not used as a definition of (P-F).
+\end{remark}
+\begin{remark}[When $E_{\mathrm{sob}}\subseteq E_{\mathrm{osc}}$ would hold]\label{rem:sobosc}
+Suppose that $\Phi_Q(\eta,V)$ and the currents $J_{vw}(\eta)$ were integrals over $Q$ of local polynomials of degree at most $4$ in $(\xi,\nabla\xi)$, with kernels bounded independently of $a$. This is true for the classical, tree-level part. Hölder's inequality, $\|f_1\cdots f_m\|_{L^1(Q)}\le|Q|^{1-m/4}\prod\|f_j\|_{L^4(Q)}$, would then bound $\sup_V\|D_V\Phi_Q\|$ and $\sum_w|J_{vw}|$ by polynomials in $M_0$. The mean-value inequality on the compact coarse manifold would give $\osc_V\Phi_Q\le\operatorname{diam}\cdot\sup\|D_V\Phi_Q\|$, and hence $E_{\mathrm{sob}}(Q)\subseteq E_{\mathrm{osc}}(Q)$ with $C_0,C_J$ depending on $M_0$ and $Q$ only. The representation is not available for $\Phi_Q$ as defined: it is the remainder of a logarithmic fibre integral, and the $W^{1,4}$ norm of a lattice field needs the averaged normalization of Definition~\ref{def:goodsets}. The inclusion is therefore not used.
+\end{remark}
+The absolute version $\sup_V|\Phi_Q|\le C_0$ used in earlier versions is not satisfiable: the fine boundary action is a sum of order $(\ell/a)^3$ terms of order one (\S\ref{w:sec:reduction}). On $E_{\mathrm{osc}}$,
+\[
+\nu_{k_c,Q,\eta}(B_Q)\ge e^{-C_0-\operatorname{osc}_V(\beta_{k_c}S_{k_c})}\,\Haar(B_Q)\ge e^{-C_0-12\bar\beta}\,\Haar(B_Q)
+\]
+by Proposition~\ref{prop:coarseweight}, and with $z_Q\ge e^{-C_1}\nu_{k_c,Q,\eta}(B_Q)$ gives Condition~\ref{cond:M}. The compactness on $SU(N)^{O(1)}$ is what prevents the $a^{-2}$ divergence from entering at this last step.
+
+\begin{proposition}\label{prop:CA}
+On $E_{\mathrm{osc}}$,
+\[
+\nu_{k_c,Q,\eta}(A_z)\ge c_{\Haar}e^{-2C}=c_0>0\qquad\text{uniformly in }\eta,a,
+\]
+and with the Gibbs variational choice $\nu=\mu(\cdot\mid A_z)$,
+\[
+\log\E_\mu e^{-Y_{k_c}}=\sup_{\tilde\nu\ll\mu}\big\{-\E_{\tilde\nu}Y_{k_c}-\Ent(\tilde\nu\mid\mu)\big\},\]\[\Ent(\nu\mid\mu)=-\log\mu(A_z),\qquad\E_\nu Y_{k_c}\le C_0\ \text{by }(*),
+\]
+giving
+\[
+\log\frac{Z^{(z)}}{Z^{(1)}}\ge-C_0+\log\mu(A_z),\qquad\frac{Z^{(z)}}{Z^{(1)}}\ge c_0e^{-C_0}=c_*,
+\]
+hence $\rho_2\ge\rho_{\min}=q_*(1-\varepsilon)/\ell^2$ by Theorem~\ref{thm:dilute}, with $q_*=(N-1)c_*/(1+(N-1)c_*)$.
+\end{proposition}
+\begin{proof}
+Since $z=\E e^{-Y_Q}=\E e^{-Y_{k_c}}$ by the tower property, it suffices to work with $Y_{k_c}$, which is $\G_{k_c}$-measurable. The variational formula is the Donsker--Varadhan principle \cite{DV83,Geo11}: for $\tilde\nu\ll\mu$, Jensen's inequality applied to $d\mu/d\tilde\nu$ under $\tilde\nu$ gives $\log\E_\mu e^{-Y}\ge-\E_{\tilde\nu}Y-\Ent(\tilde\nu\mid\mu)$, with equality at $\tilde\nu=\mu^{(z)}$. For $\tilde\nu=\mu(\cdot\mid A_z)$ the density is $\mathbf 1_{A_z}/\mu(A_z)$, so $\Ent(\nu\mid\mu)=-\log\mu(A_z)$. The lower bound on $\mu(A_z)$ is the ratio of $\int_{A_z}e^{-W}d\Haar\ge e^{-C}c_{\Haar}$ to $\int e^{-W}d\Haar\le e^{C}$, with $W=\beta_{k_c}S_{k_c}+\Phi_Q$ normalized by a function of $\eta$ alone so that $|W|\le C$ on $A_z$ and $W\ge-C$ everywhere; only $\sup_{A_z}W-\inf_VW\le2C$ is used.
+\end{proof}
+
+\begin{proposition}[Coarse weight on the oscillation set]\label{prop:coarseweight}
+With at most six coarse plaquettes per coarse site, $0\le\beta_{k_c}S_{k_c}\le12\beta_{k_c}$. For every $a,L,Q$ and $\eta\in E_{\mathrm{osc}}(Q)$, after subtracting $\inf_VW(\eta,\cdot)$, $0\le W(\eta,\cdot)\le C_W:=12\bar\beta+C_0$ on $SU(N)^{O(1)}$. Hence clauses 1--2 of Condition~\ref{cond:S} hold with $C=C_W$ and $C'=0$, and $\nu_{k_c,Q,\eta}(A_z)\ge c_{\Haar}(N,\delta)e^{-C_W}$, uniformly in $a,L,Q$. Clause 3 is not asserted; it is used only for the upper bound $z_Q\le e^{C'}$.
+\end{proposition}
+\begin{proof}
+$\osc(f+g)\le\osc f+\osc g$, so $\osc W\le12\beta_{k_c}+C_0\le C_W$. After subtracting the infimum, $W\ge0$ and $W\le\osc W$. Then Theorem~\ref{thm:closeH1} applies, with $\Haar(A_z)\ge c_{\Haar}$ independent of $a$ (Remark~\ref{rem:haarconst}).
+\end{proof}
+\begin{lemma}[Holley--Stroock on the coarse block]\label{lem:HScoarse}
+If $\mu=Z^{-1}e^{-W}d\Haar$ on $SU(N)^m$ with $\osc W\le\Omega$, then $\Ent_\mu(F^2)\le\frac4Ne^{\Omega}\E_\mu|\nabla F|^2$. On $E_{\mathrm{osc}}(Q)$ this applies to $\nu_{k_c,Q,\eta}$ with $\Omega=C_W$, giving $\alpha_1=\frac N2e^{-C_W}$ in the convention $\Ent\le\frac2\alpha\E|\nabla F|^2$.
+\end{lemma}
+\begin{proof}
+$\Ric_{SU(N)}=\frac N2\langle\cdot,\cdot\rangle$ (Lemma~\ref{w:lem:ricci}), so Haar measure satisfies the inequality with constant $\frac4N$, by Bakry--\'Emery and tensorization. Since $\Ent_\mu(g)=\inf_{t>0}\int(g\log g-g\log t-g+t)\,d\mu$ has a nonnegative integrand, $\Ent_\mu\le\|d\mu/d\Haar\|_\infty\Ent_{\Haar}$. Also $\E_{\Haar}|\nabla F|^2\le\|d\Haar/d\mu\|_\infty\E_\mu|\nabla F|^2$, and the product of the two norms is $e^{\osc W}$ \cite{HS87}.
+\end{proof}
+\begin{remark}[Where the first pillar stands]\label{rem:firstpillar}
+Proposition~\ref{prop:coarseweight} is unconditional, because $E_{\mathrm{osc}}$ is defined by the oscillation bound. What remains of the pillar is
+\[
+\textup{(Eg)}\qquad\sup_Q\mu_L\big(E_{\mathrm{osc}}(Q)^c\big)\le\varepsilon<1\quad\text{uniformly in }a\text{ and }L.
+\]
+Theorem~\ref{thm:avgdilute} shows that \textup{(Eg)} is not needed for $\rho_2>0$. It enters the quantitative density bound $\rho_2\ge q_*(1-\varepsilon)/\ell^2$ of Theorems~\ref{thm:dilute} and~\ref{thm:closeH2}. It is \emph{not} used on route \textup{(V)} to isolation: Lemma~\ref{lem:margin} treats exteriors outside $E_{\mathrm{osc}}$ by \textup{(Off)}, pointwise, and no step of that route uses a probability bound on $E_{\mathrm{osc}}^c$ (Remark~\ref{rem:routeVinputs}). An earlier version stated that \textup{(Eg)} is used only on route \textup{(V)}.
+\end{remark}
+
+\subsubsection{The first-moment route to \textup{(Eg)}}\label{sec:firstmoment}
+\begin{lemma}[Exact gauge symmetry of the coarse weight]\label{lem:Wgauge}
+Let $x$ be the fine site at the centre of $Q$. For $g\in SU(N)$ let $g\cdot V$ multiply the coarse links at $x$ by $g$ on the left (outgoing) or by $g^{-1}$ on the right (incoming). Then $W(\eta,g\cdot V)=W(\eta,V)$.
+\end{lemma}
+\begin{proof}
+The fine gauge transformation at $x$ preserves $\mu_{Q,\eta}$. It multiplies every path holonomy of every stencil at $x$, and hence $A_b$ and the reference path $g_{b,0}$, on the same side by $g$. So $\mathcal G$ is preserved, and $\Pi(gA)=g\Pi(A)$ since $\det g=1$.
+\end{proof}
+\begin{proposition}[Bare oscillation bound]\label{prop:bareosc}
+Suppose that for each coarse bond one private link interior to $Q$ can be chosen on each of its $19$ paths, with no plaquette containing two chosen links. Then for all $a,L,\eta$, $\osc_{SU(N)^m}W(\eta,\cdot)\le228\pi m\,\beta(a)$, where $m$ is the number of coarse links. Hence $\E_\mu\osc\Phi_Q\le228\pi m\beta(a)+12\bar\beta$, which grows like $\log(1/a)$.
+\end{proposition}
+\begin{proof}
+For a bond $b$ and unit $Y\in\mathfrak{su}(N)$, let $\Psi_s$ left-multiply the chosen link of path $r$ by $\Ad_{P_r^{-1}}e^{sY}$, where $P_r$ is the part of path $r$ before that link. Then every path holonomy, hence $V_b$, is left-multiplied by $e^{sY}$. $\Psi_s$ preserves $\mathcal G$, is an isometry carrying fibres to fibres, and leaves the coarea normal Jacobian unchanged. So $e^{-W(\eta,V(s))}=\int_{\pi^{-1}(V)}e^{-S(\Psi_su)}J(u)^{-1}d\mathcal H(u)$ and $\partial_sW=\E_{\rho_{\eta,V}}[F]$, $F=\partial_sS\circ\Psi_s|_0$. By Proposition~\ref{prop:graftforce}(i), $|F|\le\frac\beta N\cdot19\cdot6\cdot2\sqrt N$. Join any $V,V'$ by moving one coarse link at a time along geodesics of length $\le\pi\sqrt N$.
+\end{proof}
+\begin{lemma}[The loss from bounding the force by its size]\label{lem:forceloss}
+Take the orbit direction of Lemma~\ref{lem:Wgauge}, realized by $\Psi_s$ on the chosen links of all bonds at $x$ ($n=19\deg x$ links). For every $\eta,V$: $\E_\rho F=0$ and $\E_\rho F^2=\E_\rho\partial_s^2S\ge\frac{6n\beta(a)}N(1-\varepsilon_{\eta,V})$, with $\varepsilon_{\eta,V}=\max_p\E_\rho\|W_p-1\|_{HS}$ over plaquettes containing a moved link. Averaged over $\mu$, $\E\varepsilon\to0$ (Lemma~\ref{w:lem:plaqenergy}).
+\end{lemma}
+\begin{proof}
+$W(\eta,V(s))$ is constant, so $0=\E_\rho F$ and $0=\E_\rho\partial_s^2S-\Var_\rho F$. Each moved link lies in six plaquettes, no two of which share a moved link, and $\partial_s^2\sigma(e^{sY'}W)=-N^{-1}\Re\Tr(Y'^2W)\ge N^{-1}(1-\|W-1\|_{HS})$ for $\|Y'\|=1$.
+\end{proof}
+\begin{lemma}[First and second variation of the coarse weight]\label{lem:wvar}
+Let $s\mapsto S_s$ be a smooth family of functions on a compact fibre with reference probability $m$. Put $W(s)=-\log\int e^{-S_s}\,dm$, $\rho=e^{-S_0}m/\int e^{-S_0}\,dm$, $F=\partial_sS_s|_{s=0}$ and $Q=\partial_s^2S_s|_{s=0}$. Then
+\[
+W'(0)=\mathbb E_\rho F,\qquad W''(0)=\mathbb E_\rho Q-\operatorname{Var}_\rho F.
+\]
+\end{lemma}
+\begin{proof}
+Let $Z(s)=\int e^{-S_s}\,dm$. On a compact fibre with smooth integrand, differentiation under the integral is legitimate, so $Z'=-\int\partial_sS_s\,e^{-S_s}dm$ and $Z''=\int\big((\partial_sS_s)^2-\partial_s^2S_s\big)e^{-S_s}dm$. Since $W=-\log Z$,
+\[
+W'=-\frac{Z'}{Z}=\mathbb E_s[\partial_sS],\qquad
+W''=-\frac{Z''}{Z}+\Big(\frac{Z'}{Z}\Big)^2=\mathbb E_s[\partial_s^2S]-\operatorname{Var}_s(\partial_sS),
+\]
+where $\mathbb E_s$ is the average against $e^{-S_s}dm/Z(s)$. Evaluate at $s=0$.
+\end{proof}
+
+\begin{proposition}[Orbit directions]\label{prop:orbit}
+In the setting of Lemma~\ref{lem:wvar}, suppose $W$ is constant on a neighbourhood of $0$. Then $\mathbb E_\rho F=0$, $\operatorname{Var}_\rho F=\mathbb E_\rho Q$, and $\|F\|_{L^2(\rho)}^2=\mathbb E_\rho Q$.
+\end{proposition}
+\begin{proof}
+$W'\equiv0$ and $W''\equiv0$ near $0$, so Lemma~\ref{lem:wvar} gives $\mathbb E_\rho F=0$ and $\mathbb E_\rho Q=\operatorname{Var}_\rho F$. Then $\|F\|_2^2=\operatorname{Var}F+(\mathbb E F)^2=\mathbb E Q$.
+\end{proof}
+
+\begin{theorem}[Moment bounds cannot resolve the mean force]\label{thm:forceloss}
+Let $\rho$ be a probability measure and $p\ge1$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item For $F\in L^p(\rho)$, $|\mathbb E_\rho F|\le\|F\|_{L^p(\rho)}$. For each $M\ge0$, $\sup\{|\mathbb E_\rho F|:\|F\|_{L^p(\rho)}\le M\}=M$, attained at constant $F$.
+\item In an orbit direction, $\mathbb E_\rho F=0$ while $\|F\|_{L^2(\rho)}=(\mathbb E_\rho Q)^{1/2}$. So $\|F\|_{L^p}/|\mathbb E_\rho F|=+\infty$ for every $p$.
+\item If $\mathbb E_\rho Q\le C\beta$, then in an orbit direction the moment bound of (i) gives $|\mathbb E_\rho F|\le\sqrt{C\beta}$, whereas the exact value is $0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Jensen's inequality on a probability space gives $|\mathbb E F|\le\mathbb E|F|\le(\mathbb E|F|^p)^{1/p}$. For constant $F=M$ the norm is $M$ and the mean is $M$, so the supremum is $M$. (ii) is Proposition~\ref{prop:orbit}. (iii) follows from (i) and (ii), using $\|F\|_2=(\mathbb E Q)^{1/2}\le\sqrt{C\beta}$.
+\end{proof}
+
+\begin{corollary}[What a uniform mean-force bound requires]\label{cor:forcecancel}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\mathbb E_\rho F=\partial_sW(0)$ exactly. Hence the mean-force bound $\textup{(MF)}$ is equivalent to a uniform bound on $|\partial_sW|$.
+\item No bound on $|\mathbb E_\rho F|$ that is uniform in $\beta$ follows from moment bounds on $F$ alone. By Theorem~\ref{thm:forceloss}(i), the best moment bound is $\|F\|_{L^p}$ itself, which is of order $\sqrt\beta$ when $\mathbb E Q=O(\beta)$. A uniform bound must come from an estimate on $\partial_sW$, that is, on the renormalized coarse weight.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) is Lemma~\ref{lem:wvar}. (b) follows from Theorem~\ref{thm:forceloss}(i) and (iii), since moment information alone cannot certify a bound smaller than $\|F\|_{L^p}$.
+\end{proof}
+
+\begin{remark}\label{rem:forceloss}
+The exponent is $\sqrt\beta$, not $\beta$: the loss is governed by $\|F\|_2=(\mathbb E Q)^{1/2}$, and $\mathbb E Q=O(\beta)$ is the bare-force input recorded in the ledger. In orbit directions the true mean is zero, so the moment route loses everything there. This is Hypothesis \textup{(R)} or \textup{(LF)}; compare Corollary~\ref{cor:barefe}.
+\end{remark}
+\begin{corollary}[A mean-force bound gives \textup{(Eg)}]\label{cor:MF}
+If
+\[
+\textup{(MF)}\qquad|\partial_XW(\eta,V)|\le L_*\quad\text{for all }\eta,\ V\text{ and unit single-link }X,\ \text{uniformly in }a,
+\]
+then $\osc_VW\le m\pi\sqrt NL_*$ for every $\eta$. Hence $E_{\mathrm{osc}}$, with $C_0=m\pi\sqrt NL_*+12\bar\beta$, contains every exterior satisfying the $J$-bound.
+\end{corollary}
+\begin{proof}
+Join $V,V'$ by moving one coarse link at a time along geodesics of length $\le\pi\sqrt N$, as in Proposition~\ref{prop:bareosc}, and subtract the bound on $\osc\beta_{k_c}S_{k_c}$.
+\end{proof}
+\begin{corollary}[A Sobolev moment bound gives \textup{(Eg)}]\label{cor:sobEg}
+Let $d_Q=m(N^2-1)=\dim SU(N)^m$, and let $\bar W(\eta,\cdot)=W(\eta,\cdot)-\int W(\eta,\cdot)\,d\Haar$. Suppose that for some $p\ge1$ and $r>d_Q/p$,
+\[
+\textup{(SM$_p$)}\qquad\sup_{a,L,Q}\E_{\mu_L}\big[\|\bar W(\eta,\cdot)\|^p_{W^{r,p}(SU(N)^m)}\big]\le M_p .
+\]
+Then $\sup_Q\mu_L(\osc_VW(\eta,\cdot)>C)\le(2C_{\mathrm{Sob}})^pM_p/C^p$, with $C_{\mathrm{Sob}}$ the norm of the embedding $W^{r,p}\hookrightarrow C^0$ on $SU(N)^m$. Choosing $C=2C_{\mathrm{Sob}}(M_p/\varepsilon)^{1/p}$ and $C_0=C+12\bar\beta$ in Definition~\ref{def:goodsets} gives \textup{(Eg)} on exteriors satisfying the $J$-bound.
+\end{corollary}
+\begin{proof}
+$\osc W=\osc\bar W\le2\|\bar W\|_\infty\le2C_{\mathrm{Sob}}\|\bar W\|_{W^{r,p}}$ (Sobolev embedding on a compact manifold of dimension $d_Q$, $rp>d_Q$), and Markov's inequality. The bound on $\osc\beta_{k_c}S_{k_c}$ is subtracted as in Corollary~\ref{cor:MF}.
+\end{proof}
+\begin{remark}\label{rem:sobEg}
+\textup{(MF)} is the deterministic endpoint $p=\infty$, $r=1$ of \textup{(SM$_p$)}. The norm in \textup{(SM$_p$)} is taken on the fixed-dimensional coarse variables of one block, so no union bound over the $O((\ell/a)^4)$ fine links enters. The derivatives in \textup{(SM$_p$)} are derivatives of $W$, i.e.\ conditional means $\partial_XW=\E_\rho F$ and conditional cumulants of the lifted force; Remark~\ref{rem:forceloss} shows that bounding them through moments of $F$ loses $\sqrt{\beta(a)}$ per derivative, so \textup{(SM$_p$)} must also use the cancellation inside $\E_\rho F$. In some write-ups this per-block good event is called \textup{(R3)}; it is \textup{(Eg)} here, and \textup{(R3)} denotes the convergence of the reference theory in Theorem~\ref{thm:uvclose}.
+\end{remark}
+
+\begin{remark}[Derivation: the Haar mass of $A_z$ and the constants]\label{rem:haarconst}
+Near $z$ write $g=z\exp X$, $|X|^2=-\Tr X^2$. The Haar density in these coordinates is $j(X)\,dX/\mathrm{Vol}\,SU(N)$ with
+\[
+j(X)=\prod_{\alpha>0}\Big(\frac{\sin(\alpha/2)}{\alpha/2}\Big)^2 .
+\]
+For $|X|\le\pi/\sqrt2$ every root value has $|\alpha|\le\pi$, and $\sin u/u\ge2/\pi$ on $[0,\pi/2]$, so
+\[
+c_{\Haar}(N,\delta)\ \ge\ \Big(\frac2\pi\Big)^{N(N-1)}\frac{\omega_{N^2-1}}{\mathrm{Vol}\,SU(N)}\,\delta^{N^2-1},\qquad\delta\le\pi/\sqrt2 .
+\]
+For $SU(2)$, the three-sphere of radius $\sqrt2$ with $\mathrm{Vol}=4\sqrt2\,\pi^2$: $c_{\Haar}\ge0.0304\,\delta^3$, against the exact $\frac2\pi(\psi/2-\frac14\sin2\psi)$, $\psi=\delta/\sqrt2$, which is $0.0679\,\delta^3$ at $\delta=1$. The variational step of the proposition is $z=\E e^{-Y_{k_c}}\ge\mu(A)\E[e^{-Y_{k_c}}\mid A]\ge\mu(A)e^{-\E[Y_{k_c}\mid A]}$, with the effective cost $Y_{k_c}$ of $(*)$, not the bare $Y$.
+
+\emph{Allocation.} $c_{\Haar}$ depends on $N,\delta$; $C$ on $\sup|\beta_{k_c}S_{k_c}+\Phi_Q|$ over $A_z\cap E_{\mathrm{osc}}$; $C_0$ on $(*)$. Then $c_0=c_{\Haar}e^{-2C}$, $c_*=c_0e^{-C_0}$, $\bar c=q_*(1-\varepsilon)$ and $\rho_{\min}=\bar c/\ell^2$.
+
+\emph{Order counts.} With $b^{k_c}a=\ell$: $k_c=\log_b(\ell/a)$; the coarse plaquettes in $P_*$ number $m=O(1)$; $|S_{k_c}|\le12\beta_{k_c}(\ell/\ell_{k_c})^4=O(1)$. The fine surface has $|P_*|=\ell^2/a^2$ plaquettes and the fine block $(\ell/a)^4$ sites; the compactness of $SU(N)^m$ removes these powers of $a^{-1}$ from $\mu(A_z)$.
+\end{remark}
+\begin{lemma}[Graft probability for the block-conditioned law]\label{lem:blockgraft}
+Let the law of the block variables be Gibbs, with Haar a priori measure, for an interaction $\Phi=(\Phi_X)$ on the block bonds whose terms are invariant under block gauge transformations, with $\alpha_0(\Phi)\le A$ in the norm of \S\ref{w:sec:dobrushin}. This holds under the hypothesis $\sup_k\alpha_m(\Phi_k)\le A$ of Theorem~\ref{w:thm:PIgap}. Let $Q$ contain $m$ block bonds, let $\zeta$ be any configuration of the other block variables, and let $\mu_Q^\zeta=Z^{-1}e^{-H_Q^\zeta}d\Haar^{\otimes m}$ be the conditional law of the block variables in $Q$, with $H_Q^\zeta=\sum_{X\cap Q\ne\varnothing}\Phi_X$. Then $\osc H_Q^\zeta\le2mA$, and for every Borel $G\subset SU(N)^m$,
+\[
+\mu_Q^\zeta(G)\ \ge\ \Haar^{\otimes m}(G)\,e^{-2mA}.
+\]
+In particular, for $G=\{V:\max_jd(V_j,V^g_j)<r\}$, $\mu_Q^\zeta(G)\ge\Haar(B_r(1))^me^{-2mA}$, uniformly in $a$, $Q$, $\zeta$ and the target $V^g$.
+\end{lemma}
+\begin{proof}
+A term on a single bond $b=(x,y)$ is a function $f$ with $f(g_xVg_y^{-1})=f(V)$; taking $g_y=1$, $g_x=V^{-1}$ gives $f(V)=f(1)$, so it is constant. For $|X|\ge2$, $\delta(\Phi_X)\le(|X|-1)\delta(\Phi_X)$, so $\sum_{X\ni b}\delta(\Phi_X)\le2\alpha_0(\Phi)$. Hence $\osc H_Q^\zeta\le\sum_{b\in Q}\sum_{X\ni b}\delta(\Phi_X)\le2mA$. Bound the numerator of $\mu_Q^\zeta(G)$ by $\Haar^{\otimes m}(G)e^{-\sup H}$ and the denominator by $e^{-\inf H}$. Left translations are isometries for a bi-invariant metric and preserve Haar measure, so $\Haar(B_r(V^g_j))=\Haar(B_r(1))$.
+\end{proof}
+\begin{remark}[What the lemma does and does not give]\label{rem:blockgraft}
+The conditioning in Lemma~\ref{lem:blockgraft} is on the other \emph{block} variables, with the fine field integrated out, and the constant comes from the Dobrushin norm of route \textup{(P)}. The fine-scale DLR bound with the same structure is $\Haar(G)e^{-2\beta(a)M}$ for $M$ affected plaquettes, which degenerates as $a\to0$ (compare Proposition~\ref{prop:bareosc}). Proposition~\ref{prop:coarseweight} is the analogue for the fine-exterior law $\mu_{Q,\eta}$ on the set $E_{\mathrm{osc}}(Q)$. A bound uniform over \emph{all} fixed fine exteriors cannot hold for a graft that pins a twist on $\partial Q$: under \textup{(A)} and \textup{(B)} of Theorem~\ref{thm:edge}, $z_Q(\eta)\to0$ for good $\eta$ (Remark~\ref{rem:edge}(iv)). So the lemma does not give Condition~\ref{cond:M} or Hypothesis~\ref{lem:31}. It is an averaged statement, of the kind used in Theorem~\ref{thm:avgdilute}. If a graft is specified by tolerances $\delta$ on products of at most $s_0$ block links, then $d(P(V),P(V^g))\le\sum_id(V_{\ell_i},V^g_{\ell_i})$ by bi-invariance, and $r=\delta/s_0$ suffices.
+\end{remark}
+
+\input{n_edge}
+\input{w_s4_reduction}
+\section{Stability, flatness, and frustration}
+\subsection{The \texorpdfstring{$\lambda$}{lambda}-deformation and the \texorpdfstring{$\rho_2=za^{-2}$}{rho2 = z a^-2} parametrization}
+The constants of Section~3 are not perturbative quantities. To see this, penalize the good event: for a deformation parameter $\lambda\ge0$,
+\[
+c_*(\lambda)=c_0e^{-C_0-\lambda}\xrightarrow[\lambda\to\infty]{}0,\qquad F^{(z),\lambda}_{k_c}\ge\lambda-C\to\infty,
+\]
+and the dilute-gas theorem gives $\rho_2^{(\lambda)}\ge q_*(c_*(\lambda))(1-\varepsilon)/\ell^2\to0$. The undeformed and deformed actions agree to all orders in $g_0$:
+\[
+S_k^{(\lambda)}-S_k=O\big(e^{-1/(\beta_0g_0^2)}\big),
+\]
+exhibiting the nonperturbative nature of the twist sector.
+
+There is an apparent tension with the activity analysis of \S5: $z$ depends only on $g$, so $z^{(\infty)}=z^{(0)}$. But the \emph{effective} density is $\rho_2^{(\lambda)}=ze^{-\lambda}a^{-2}$, because the measure is $e^{-S-\lambda\chi_{A_z}}$. For $\lambda=\infty$, $A_z$ is forbidden and $\rho_2^{(\infty)}=0$ exactly: no contradiction.
+
+Equally, the bare parametrization $\rho_2=za^{-2}$ cannot be used. Three readings:
+\begin{itemize}[itemsep=1pt]
+\item $z$ at $k_c$ with bare $a$: $\rho_2\to\infty$.
+\item $z$ at $k_c$ with $a\mapsto\ell$: $\ell^2\rho_2\sim10^{-34}$, failing $\ell^2\rho_2\ge N_c$ (\S12) and $\alpha\gtrsim C\sum|J|$ (\S9) by 34 orders.
+\end{itemize}
+The correct parametrization is
+\[
+\rho_2=\bar z\,\ell^{-2},\qquad\bar z=e^{-\mathsf A_{\mathrm{vort}}+S_{\mathrm{ent}}},\qquad S_{\mathrm{ent}}=3r+\log(\ell/a)^2,
+\]
+where $S_{\mathrm{ent}}$ is the $\mathbb{CP}^{N-1}$ volume $e^{3r}$ and the fluctuation determinant $O(\log\ell/a)$. Then $z_{\mathrm{bare}}a^{-2}=\bar z\ell^{-2}$ is RG invariant, and $\ell^2\rho_2=\bar z=O(1)$ can satisfy $\ell^2\rho_2\ge N_c$ and $\bar c<1$ simultaneously. Here $\mathsf A_{\mathrm{vort}}$ is a number, the action of a thick vortex; it is distinct from the function $S_{\mathrm{vort}}$ on $\mathbb{CP}^{N-1}$ of \S8.
+
+\begin{remark}[Status of the statements in this subsection]\label{rem:lambdastatus}
+\textup{(i)} \emph{Proved.} If the conditional measure is replaced by $\mu^\lambda\propto e^{-\lambda\chi_{A_z}}\mu_{Q,\eta}$, then $\mu^\lambda(A_z)=e^{-\lambda}\mu(A_z)/(1-(1-e^{-\lambda})\mu(A_z))$. The proofs of Theorems~\ref{thm:closeH1}--\ref{thm:closeH2} then give the stated $c_*(\lambda)\to0$.
+\textup{(ii)} \emph{A lower bound tending to zero is not an upper bound.} $\rho_2^{(\lambda)}\ge q_*(c_*(\lambda))(1-\varepsilon)/\ell^2\to0$ shows only that the lower bound degenerates. It does not show $\rho_2^{(\lambda)}\to0$, and $\rho_2^{(\infty)}=0$ is not proved here.
+\textup{(iii)} \emph{Heuristic.} The display $S_k^{(\lambda)}-S_k=O(e^{-1/(\beta_0g_0^2)})$ and the formula $\rho_2^{(\lambda)}=ze^{-\lambda}a^{-2}$ are not proved. The first cannot be a bound uniform in $a$ whenever Condition~\ref{cond:S} holds and $\mu_{Q,\eta}(A_z)\le1-c$. Then $\mu_{Q,\eta}(A_z)\ge c_0$ by Theorem~\ref{thm:closeH1}, and the total-variation distance between $\mu^\lambda$ and $\mu_{Q,\eta}$ is at least $\mu(A_z)(1-\mu(A_z))(1-e^{-\lambda})/(1-(1-e^{-\lambda})\mu(A_z))$, which is of order one. The display can only mean that the deformation has no expansion in powers of $g_0$ at fixed block ratio, and that is also not proved.
+\textup{(iv)} \emph{Superseded number.} The value $\ell^2\rho_2\sim10^{-34}$ uses the self-dual activity $e^{-8\pi^2/g^2}$. By \S``The vortex activity is not the $8\pi^2$ bound'' below, the vortex activity at $g_{k_c}=O(1)$ is of order one. That reading therefore concerns the wrong sector. The parametrization $\rho_2=\bar z\ell^{-2}$ and the formula for $S_{\mathrm{ent}}$ are heuristic.
+\end{remark}
+
+\subsection{Frustration obstruction for \texorpdfstring{$N>3$}{N>3}}
+For two defect orientations $f_1,f_2$ on the orbit of \S8, the directions along which neither exerts a restoring force form the common kernel, and
+\[
+\dim\big(\ker\ad_{f_1}\cap\ker\ad_{f_2}\big)\ge(N-2)^2 .
+\]
+For $N=3$ the common kernel of two generic orientations is one-dimensional. For $N>3$ it has dimension at least $4$. These are directions with no linear restoring force from $f_1,f_2$, which any coercivity argument must control by other terms. They are not frustration: by Lemma~\ref{w:lem:frustration}, removing them needs at least $N$ spanning orientations.
+
+\begin{lemma}[Frustration count]\label{lem:frust}
+Let $v_1,\dots,v_k\in\C^N$ be unit vectors, $f_i=2\pi i(v_iv_i^*-\frac1N\mathbf 1)$ and $K=\bigcap_i\ker\ad_{f_i}$. Then $\dim K\ge(N-\dim\operatorname{span}\{v_i\})^2\ge(N-k)^2$.
+\end{lemma}
+\begin{proof}
+For $X\in\mathfrak{su}(N)$, $[X,vv^*]=0$ if and only if $v$ is an eigenvector of $X$. With $W=\operatorname{span}\{v_i\}$, the traceless elements $i\alpha P_W+Y$, $\alpha\in\R$, $Y\in\mathfrak u(W^\perp)$, lie in $K$ and form a real space of dimension $(N-\dim W)^2$.
+\end{proof}
+
+\begin{remark}[Exact dimension for two orientations]\label{rem:frusttwo}
+Let $v_1,v_2$ be linearly independent, so $W=\operatorname{span}\{v_1,v_2\}$ has dimension $2$. If $\langle v_1,v_2\rangle\ne0$, then $\dim K=(N-2)^2$. If $v_1\perp v_2$, then $\dim K=(N-2)^2+1$.
+\emph{Proof.} $X\in K$ commutes with $P_1,P_2$, hence preserves $W$ and $W^\perp$. On $W^\perp$ it is arbitrary in $\mathfrak u(W^\perp)$. On $W$ it lies in the commutant of the algebra generated by $P_1|_W,P_2|_W$. For non-orthogonal, non-parallel lines this algebra is all of $\operatorname{End}(W)$, so the commutant is $\C\mathbf 1_W$. For orthogonal lines it is $\C P_1\oplus\C P_2$. Taking anti-Hermitian parts and imposing $\Tr X=0$ gives real dimension $(N-2)^2+1-1$ or $(N-2)^2+2-1$.
+So the bound of Lemma~\ref{lem:frust} is attained for generic pairs. A nonzero common kernel means there is no linear restoring force along those directions. A lower bound on curvature or gap along them must come from higher-order terms, from gauge fixing, or from further orientations.
+\end{remark}
+
+\section{Crossover control: the \texorpdfstring{$c$}{c}-dual picture corrected}
+\subsection{Lie-algebra correspondence, not yet a measure pushforward}
+Cartan duality $\mathfrak k\oplus\mathfrak p\leftrightarrow\mathfrak k\oplus i\mathfrak p$ \cite{Hel78} is a Lie algebra correspondence, not a path-integral change of variables. The slice decomposition defines the diffeomorphism
+\[
+SU(N)=H\cdot\exp(\mathfrak q_{\mathfrak p}),\qquad f=\Ad_gh_0\in\mathbb{CP}^{N-1}
+\]
+for $g$ in a slice, and $\exp:\mathfrak q_{\mathfrak p}\to\exp(i\mathfrak q_{\mathfrak p})$ is a diffeomorphism for radius $<\pi$. The map $U\mapsto f$ is $U=He^{\mathfrak q_{\mathfrak p}}\mapsto f=\Ad_Hh_0$. The lattice measure pushes to $\nu_\ell\otimes e^{-W}$ \emph{modulo} the Jacobian
+\[
+J=\det(D\exp),\qquad J=1+O(\|\mathfrak q_{\mathfrak p}\|^2).
+\]
+
+\subsection{The vortex activity is not the \texorpdfstring{$8\pi^2$}{8 pi^2} bound}
+The cost $8\pi^2|c_2|/g^2$ is the self-dual topological bound \cite{BPST75}, not the center-vortex bound. A single-plane center twist $n_{12}=1$, others $0$, has $\kappa(n)=n_{12}n_{34}+\ldots=0$, so the $Q=0$ sector contains zero action, bound $0$ \cite{tH79}. The minimal action for a center vortex is
+\[
+S^{\min}(n)=\frac{8\pi^2}{g^2}\frac{|n|}N\Big(1-\frac{|n|}N\Big)\times\text{area factor},\qquad O(\ell^2/g^2),\quad\text{not }8\pi^2/g^2,
+\]
+and the activity is
+\[
+z_{\mathrm{vort}}=e^{-c_1\ell^2/g^2+c_2\log(\ell/a)},\qquad c_1=O(1).
+\]
+The $10^{-34}$ number belongs to the self-dual sector, not to vortices: the vortex $z$ is $e^{-O(1)/g_{k_c}^2}$ with $g_{k_c}=O(1)$, so $O(1)$, not $10^{-34}$. In particular the $c$-dual picture does \emph{not} supply $z=e^{-8\pi^2/g^2}$ as the small parameter; the correct small parameter at and beyond the crossover is $\bar z=O(1)$ with the entropy enhancement of \S4.1.
+
+\subsection{\texorpdfstring{$U(1)$}{U(1)} vs.\ \texorpdfstring{$SU(N)$}{SU(N)}}
+For $U(1)$ the fiber is $S^1$ with $\Ric=0$, so $\kappa_{\mathrm{geom}}=0$ and no positive isolation constant is available: the Bakry--\'Emery step requires a non-abelian structure group with nontrivial center.
+
+\subsection{The exact blocking tower}\label{sec:exact}
+The relative contraction required in Remark~\ref{rem:mult} and Lemma~\ref{lem:crossstab} holds exactly for the twist ratio, for every blocking, and the passage from the divergent bare twist action to its coarse version is an exact entropy balance. Let $\mu=\mu_{Q,\eta}$, $Y=Y_Q$, $z=\E e^{-Y}$, $F=-\log z$, $d\mu^{(z)}=z^{-1}e^{-Y}d\mu$, and let $\G_0\supset\G_1\supset\dots\supset\G_{k_c}$ be the $\sigma$-fields generated by the block fields $q_k$ at depths $0,1,\dots,k_c$. Put
+\[
+r_k=\E\big[e^{-Y}\mid\G_k\big],\qquad Y_k=-\log r_k .
+\]
+\begin{theorem}[RG tower and entropy decomposition]\label{thm:exact}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $r_{k+1}=\E[r_k\mid\G_{k+1}]$ and $\E\,r_k=z$ for every $k$: the twist ratio is preserved by each RG step, $z_{k+1}=(1-\varepsilon_k)z_k$ with $\varepsilon_k=0$.
+\item $Y_k=S_k^{(z)}-S_k$ is the difference of the twisted and untwisted effective actions at depth $k$, and
+\[
+\E^{(z)}[Y_k]\le\E^{(z)}[Y_{k+1}]\le F\le\E[Y_{k+1}]\le\E[Y_k].
+\]
+\item With $D_k=\E[Y_k\mid\G_{k+1}]-Y_{k+1}\ge0$, the relative entropy of the untwisted fiber measure of step $k$ with respect to the twisted one,
+\[
+\E[Y]-F=\sum_{k<k_c}\E[D_k]+\Ent\big(\mu\circ q_{k_c}^{-1}\,\big|\,\mu^{(z)}\circ q_{k_c}^{-1}\big).
+\]
+\item For every event $A\in\G_k$: $z\ge\mu(A)\exp(-\E[Y_k\mid A])$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) is the tower property. For bounded $f$ of the depth-$k$ field, $\E^{(z)}[f]=z^{-1}\E[fe^{-Y}]=z^{-1}\E[fr_k]$, so the depth-$k$ law under $\mu^{(z)}$ has density $r_k/z$ with respect to that under $\mu$, which is the first claim of (ii). Integrating $\log(r_k/z)$ against either law shows $\E[Y_k]-F\ge0$ and $F-\E^{(z)}[Y_k]\ge0$ are relative entropies; they are monotone in $k$ because $Y_{k+1}=-\log\E[e^{-Y_k}\mid\G_{k+1}]\le\E[Y_k\mid\G_{k+1}]$ by conditional Jensen, and symmetrically under $\mu^{(z)}$. (iii) Given $\G_{k+1}$, the twisted fiber measure has density $e^{-(Y_k-Y_{k+1})}$ with respect to the untwisted one, whose relative entropy is therefore $D_k$; and $\E[D_k]=\E[Y_k]-\E[Y_{k+1}]$ telescopes. (iv) $z\ge\E[r_k\mathbf 1_A]\ge\mu(A)e^{-\E[Y_k\mid A]}$ by Jensen on $A$.
+\end{proof}
+Thus the divergent mean twist action $\E[Y]\sim\beta|P_*|$ of Remark~\ref{rem:jensen} is removed step by step by the entropy produced at each step, the identity of \S3.3 is (ii) at depth $k_c$, and (iv) at depth $k_c$ with $A=A_z$ is the reduction used in Proposition~\ref{prop:CA}. The identities are checked numerically on random finite models (\S\ref{w:app:numerics}).
+
+\subsubsection{The tower on the torus: filtration, twist class and scheme independence}\label{sec:towerfull}
+Theorem~\ref{thm:exact} is stated for one block. Here is the same statement for the whole torus, with the twist written as a cohomology class. Let $\Omega_0=SU(N)^{\mathrm{bonds}}$ on the periodic lattice $a\Z^4/L\Z^4$, with Haar measure $dU$. For a $\Z_N$-valued $2$-cochain $n$ on plaquettes with $\delta n=0$, put
+\[
+S^n(U)=\beta\sum_p\sigma\big(z^{n_p}U_p\big),\qquad Z^n=\int e^{-S^n}dU,\qquad z^n=Z^n/Z^0,
+\]
+where $z=e^{2\pi i/N}$ and $U_p$ is the oriented plaquette product. The 't Hooft twists are the cocycles $n$ with $n_p=k$ on one coordinate $2$-plane of plaquettes and $0$ elsewhere. Let $q_k$ map depth-$(k-1)$ fields to depth-$k$ fields, with $Q_k=q_k\circ\dots\circ q_1$ and $Q_0=\mathrm{id}$. Each $q_k$ is block-local, gauge covariant, and of the path-averaging form of Lemma~\ref{lem:avgcov}. Let $\lambda_k=\Haar\circ Q_k^{-1}$, and suppose $\mu\circ Q_k^{-1}\ll\lambda_k$; this holds for the $19$-path map, whose pushforward of Haar measure on the good set is a multiple of Haar measure (Proposition~\ref{w:prop:coarea}).
+
+\begin{theorem}[Theorem~\ref{thm:exact} on the torus]\label{thm:towerfull}
+\textup{Step 1 (filtration).} $\G_k:=\sigma(Q_k)$ satisfies $\G_0\supset\G_1\supset\dots$, because $Q_{k+1}=q_{k+1}\circ Q_k$.
+
+\textup{Step 2 (tower).} Let $\mu$ be the untwisted Gibbs measure, $Y_n=S^n-S^0$, and $r_k=\E_\mu[e^{-Y_n}\mid\G_k]$. Then $\E_\mu[r_k\mid\G_{k+1}]=r_{k+1}$ and $\E_\mu r_k=z^n$ for every $k$. Equivalently, define the effective actions at depth $k$ by
+\[
+e^{-S^{n,(k)}_{\mathrm{eff}}(V)}\,\lambda_k(dV)=\Big(\int_{\{Q_k=V\}}e^{-S^n(U)}\,dU\Big),\qquad Z^n_k:=\int e^{-S^{n,(k)}_{\mathrm{eff}}}\,d\lambda_k .
+\]
+The bracket denotes the disintegration of $e^{-S^n}dU$ along $Q_k$. Then $Z^n_k=Z^n$ for every $k$, so $z^n_k:=Z^n_k/Z^0_k=z^n$, and $r_k=e^{-(S^{n,(k)}_{\mathrm{eff}}-S^{0,(k)}_{\mathrm{eff}})}\circ Q_k$.
+
+\textup{Step 3 (twist class).} $Z^n$ depends only on $[n]\in H^2(\mathbb T^4;\Z_N)$. Let $S$ be a three-dimensional sheet made of faces of depth-$k$ blocks, let $c_S$ be the fine $1$-cochain equal to $1$ on the fine bonds crossing $S$, and let $C_S$ be the depth-$k$ cochain equal to $1$ on the block bonds crossing $S$. Then
+\[
+Q_k(z^{c_S}U)=z^{C_S}Q_k(U).
+\]
+The coboundaries $\delta c_S$ and $\delta C_S$ are the fine and block twist planes along $\partial S$, and they define the same class in $H^2(\mathbb T^4;\Z_N)$. Hence moving the fine twist by sheets along block faces moves the block twist in the same class, and the block field of a configuration twisted by $n$ carries the twist class $[n]$.
+
+\textup{Step 4 (scheme independence).} For any two blocking schemes satisfying the hypotheses above, and any depths $k,k'$, the ratios $z^n_k$ and $z^n_{k'}$ coincide. They equal $z^n$, which is defined without blocking. Only the effective actions depend on the scheme.
+\end{theorem}
+\begin{proof}
+Step 1 is immediate.
+
+Step 2. $r_k$ is a conditional expectation of the integrable variable $e^{-Y_n}$ along a decreasing filtration, so the tower property gives $\E[r_k\mid\G_{k+1}]=\E[\E[e^{-Y_n}\mid\G_k]\mid\G_{k+1}]=r_{k+1}$. Hence $(r_k)$ is a reverse martingale, and $\E r_k=\E e^{-Y_n}=Z^n/Z^0$. The forward identity $\E[r_{k+1}\mid\G_k]=r_{k+1}$ holds trivially, because $\G_{k+1}\subset\G_k$; the content is in the reverse direction. For the effective actions, integrate the disintegration over $V$: $\int e^{-S^{n,(k)}_{\mathrm{eff}}}d\lambda_k=\int e^{-S^n}dU=Z^n$. The formula for $r_k$ follows by writing $\E_\mu[e^{-Y_n}\mid Q_k=V]$ as the ratio of the disintegrated weights of $e^{-S^n}$ and $e^{-S^0}$.
+
+Step 3. Let $c$ be a $\Z_N$-valued $1$-cochain, and let $(z^cU)_b=z^{c_b}U_b$. Since $z$ is central, $(z^cU)_p=z^{(\delta c)_p}U_p$, so $S^{n}(z^cU)=S^{n+\delta c}(U)$. Haar measure is invariant under $U\mapsto z^cU$, so $Z^{n+\delta c}=Z^n$. The identity $Q_k(z^{c_S}U)=z^{C_S}Q_k(U)$ is Lemma~\ref{lem:avgcov}, applied step by step. For the classes, $H_1(\mathbb T^4)$ is free, so by the universal coefficient theorem $H^2(\mathbb T^4;\Z_N)\cong\operatorname{Hom}(H_2(\mathbb T^4),\Z_N)$. A class is therefore determined by its values on the six coordinate two-tori. A fine twist plane in the $(\mu,\nu)$ plaquettes and the block twist plane on the same $2$-plane each meet every $(\mu,\nu)$ two-torus in exactly one plaquette, with value $k$, and meet the other coordinate two-tori in none. So they have the same class.
+
+Step 4. By Step 2, $z^n_k=Z^n/Z^0$ for every scheme and depth, and $Z^n/Z^0$ refers to no blocking.
+\end{proof}
+\begin{remark}[What the theorem does and does not say]\label{rem:towerfull}
+The exact object is the ratio $z^n$, together with the reverse martingale $r_k$ under the fine measure $\mu$. In block variables this is the statement $\E_{\nu_k}[\rho_k]=z^n$ with $\rho_{k+1}(W)=\E_{\nu_k}[\rho_k\mid q_{k+1}=W]$, where $\nu_k=\mu\circ Q_k^{-1}$ and $r_k=\rho_k\circ Q_k$; it holds for the renormalized block measures exactly. The theorem gives no bound on $Y_k$. Controlling $Y_k$, or its block-specification part and fibre remainder (\S\S\ref{sec:fibre}--\ref{sec:balaban}), is where all quantitative input enters.
+\end{remark}
+
+\input{n_layers}
+\input{w_s9_rg}
+\input{w_s13_stencil}
+\input{w_s18_fibre_audit}
+\input{w_s16_frustum}
+\input{w_s14_P1}
+\input{n_uv}
+\input{n_marked}
+\input{n_routes}
+\section{The second-derivative route on the Hilbertian link space}
+\subsection{Geometry of configuration space}
+The manuscript background is not $SU(N)^{\mathrm{links}}$ with the flat metric. Configuration space is the Hilbertian link space
+\[
+\mathcal A=\{U:a\Z^4\to SU(N)\},\qquad\|\delta U\|^2=\sum_\ell|\delta U_\ell U_\ell^\dagger|^2_{\mathfrak{su}},
+\]
+a left-invariant metric with Levi-Civita connection $\nabla$ and $\Hess V(\xi,\xi)=\langle\nabla_\xi\nabla V,\xi\rangle$.
+
+Twisting by an angle $\theta$ deforms the plaquette action:
+\[
+S(\theta)=\beta\sum_p\Big(1-\tfrac1N\Re\Tr e^{i\theta\mathbf 1_{P_T^*}}U_p\Big),
+\]
+\[
+\partial_\theta S=\frac\beta N\sum_{p\in P_T^*}\Im\Tr e^{i\theta}U_p,\qquad\partial^2_\theta S=\frac\beta N\sum_{p\in P_T^*}\Re\Tr e^{i\theta}U_p,
+\]
+and crucially
+\[
+|\nabla\partial_\theta S|^2=\frac\beta N\sum_{p\in P_T^*}\Re\Tr e^{i\theta}U_p+O\big(\beta a^2/\ell^2\big)=\partial^2_\theta S+O\big(\beta a^2/\ell^2\big)
+\]
+in normal coordinates at $U\approx1$: because $\nabla$ on $SU(N)$ is the $\mathfrak{su}(N)$ commutator, the gradient-squared of $\Im\Tr U$ equals $\Re\Tr U$. So the Dirichlet energy is the function whose expectation is $\langle\partial^2_\theta S\rangle$, up to the $1/\ell$ mass term put in by hand.
+
+\subsection{Variance versus curvature: the sign of \texorpdfstring{$f''$}{f''}}
+\emph{Notation.} $\kappa_{\mathrm{geom}}$ is the Brascamp--Lieb (variance) constant of $\mu_\theta(\cdot\mid E_{\mathrm{sob}})$ on the link space, whose fibre value is $\Ric_{\mathbb{CP}^{N-1}}=N$ ($=4$ for $N=4$, Lemma~\ref{lem:einstein}).
+
+For the twist free energy $f(\theta)=-\log Z(\theta)$ one has $f'=\langle\partial_\theta S\rangle_\theta$ and $f''=\langle\partial^2_\theta S\rangle_\theta-\Var_\theta(\partial_\theta S)$. The variance inequality $\Var_\mu(F)\le\kappa_{\mathrm{geom}}^{-1}\E_\mu|\nabla F|^2$ is an upper bound, so it yields no lower bound on $\langle\partial^2_\theta S\rangle$ --- that logic is valid in $\R^n$ and false on the Hilbertian link space. The correct combination is: variance \emph{plus} $\langle\partial^2S\rangle$ gives the direction, once $\langle\partial^2S\rangle$ is controlled --- and it is controlled on $E_{\mathrm{sob}}$. By Brascamp--Lieb \cite{BL76} on the conditioned measure,
+\[
+\Var_\theta(\partial_\theta S)\le\kappa_{\mathrm{geom}}^{-1}\E_\theta|\nabla\partial_\theta S|^2\le\kappa_{\mathrm{geom}}^{-1}\big(1+O(a^2/\ell^2)\big)\E_\theta[\partial^2_\theta S],
+\]
+hence
+\[
+f''(\theta)=\langle\partial^2_\theta S\rangle_\theta-\Var_\theta(\partial_\theta S)\ge\big(1-\kappa_{\mathrm{geom}}^{-1}(1+\epsilon)\big)\langle\partial^2_\theta S\rangle .
+\]
+If $\kappa_{\mathrm{geom}}>C$, then $f''\ge0$; and $f''\ge0$ follows from $\kappa_{\mathrm{geom}}>0$, not from any reverse inequality. (Writing $f''=\Var$ drops the $\langle\partial^2S\rangle$ term --- that is the finite-twist-insertion versus derivative confusion.)
+
+\subsection{Extensivity and the two flux directions}
+$\langle\partial^2_\theta S\rangle_\theta=\frac\beta N\sum_{p\in P_T^*}\Re\langle\Tr e^{i\theta}U_p\rangle_\theta$ is extensive, $\sim L^2/a^2$ (equivalently $\sim L^2/\ell^2$ at scale $k_c$), and its sign is the sign of the twisted plaquette expectation. On $E_{\mathrm{sob}}$ with mass $1/\ell$, in the thick-vortex regime $U_p\approx1$,
+\[
+\Re\langle\Tr e^{i\theta}U_p\rangle_\theta\ge c>0\quad\text{for small }\theta,\ \text{uniformly in }a,
+\]
+because $\mu(\cdot\mid E_{\mathrm{sob}})$ concentrates near $1$, where $\Re\Tr>0$. So
+\[
+\langle\partial^2S\rangle\ge c\,\beta_{k_c}L^2/\ell^2
+\]
+is positive extensive, and the variance is of the same order. For the magnetic twist, the difference $f''$ is $O(1)$: bounded $F_T$ means vortices condense, and the right inequality $Z^{(z)}/Z^{(1)}\ge c>0$ is the global \hlink{cond:M}{(M)}. For the electric-flux dual $H_{el}$ \cite{tH79}, $f''\sim L^2$ is a lower bound. The cancellation is Hypothesis H, but the cancellation \emph{to} $O(1)$ is not assumed: it is derived from $\kappa>0$, the Cohen--Macaulay height of \S7, and the mass $1/\ell$ on $E_{\mathrm{sob}}$.
+
+Under \textup{(H$_q$)}, which gives $\rho_2\ge\rho_{\min}$, the bound $\hat\chi_{\mathrm{ren}}\ge\rho_{\min}$ holds, and with the $-\log$ framing $f''\ge0$ gives a route to bounded $F_T$ --- not a restatement. A one-sided variance bound supports only the magnetic (bounded-free-energy) direction; the extensive lower bound belongs to the electric sector, so the variance bound alone cannot establish the area-law direction.
+
+\section{Exact volume cancellation and the height of the twist ideal}\label{sec:heightsec}
+\subsection{Twisting as quotient by a prime ideal}
+Twisting is quotienting by a prime ideal in the gauge-invariant algebra $\mathcal O=R^{SU(N)}$: impose holonomy $e^{i\theta}$ on $P_T^*$ via
+\[
+U_p-e^{-i\theta}=0\qquad\text{for }p\in P_T^*.
+\]
+
+\subsection{Height equals codimension}\label{sec:heightcodim}
+$R=k[x_1^{\pm1},\dots,x_4^{\pm1}]$ is regular (the algebraic version of $\mathbb T^4$), hence Cohen--Macaulay \cite{BH93,Eis95}. The prime $\mathfrak p_T$ defining the non-contractible 2-surface $P_T^*$ has
+\[
+h(\mathfrak p_T)=2=\operatorname{codim}P_T^* .
+\]
+Since $R$ is Cohen--Macaulay, $R/\mathfrak p_T^n$ is unmixed (no embedded primes), and the Koszul complex of $I(P_T^*)$ is exact. Cohen--Macaulay height is analytic height after localization, not numerology. The Hilbert--Samuel growth is
+\[
+\dim_kR/(\mathfrak m^n+\mathfrak p_T)=c\,n^2L^2+O(n),
+\]
+and the power law $2$ is an integer.
+
+\subsection{Exact cancellation of the volume terms}
+Both $Z_T^{(z)}$ and $Z_T^{(1)}$ are extensive, $\sim\exp(cL^4/a^4)$; their difference satisfies
+\[
+Z_T^{(z)}/Z_T^{(1)}=\langle e^{-Y_Q}\rangle,\qquad Y_Q\text{ supported on }P_T^*.
+\]
+The $L^4/a^4$ cancels exactly, because the two partition functions have the same links and the same action, differing only on the ideal $I(P_T^*)$; what remains is $\sim L^2/a^2$. The coefficient depends on $\beta$, $N$, and the regulator, but the exponent $2=h(\mathfrak p_T)$ is independent of $a$. Cohen--Macaulay exactness guarantees that the cancellation of volume terms is exact, not approximate.
+
+Consequently the renormalized susceptibility
+\[
+\hat\chi_{\mathrm{ren}}=\frac{a^2}{L^2}\Var Y_Q^{\mathrm{ren}}\qquad\text{or}\qquad\frac{\ell^2}{L^2}\Var_{k_c}
+\]
+has a uniform lower bound: the scaling $L^2$ comes from the height, and the coefficient is the single-block variance $v_0>0$, uniform because $\beta_{k_c}=O(1)$ and Haar dominates. The integer $2$ gives universality; $\rho_{\min}$ gives the bound.
+\subsection{Relation to the blocking tower}\label{sec:heighttower}
+\begin{proposition}[The cancellation is the tower at depth $0$]\label{prop:heighttower}
+Let $n$ be a 't Hooft twist in the $(\mu,\nu)$ plaquettes, and let $Y_n=S^n-S^0$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $Y_n$ is supported on the $L^2/a^2$ plaquettes of one $(\mu,\nu)$ plane, and $|Y_n|\le\beta s_NL^2/a^2$, with $L^2$ the area of the complementary two-torus. Hence $z^n=\E_\mu e^{-Y_n}$ with no volume term. This is Theorem~\ref{thm:towerfull}, Step~2, at $k=0$, and the exponent $2$ is the codimension of the twist plane.
+\item At every depth $k$, $z^n=\E_\mu e^{-Y_k}$ with $Y_k=S^{n,(k)}_{\mathrm{eff}}-S^{0,(k)}_{\mathrm{eff}}$, so the cancellation of volume terms holds at every depth with $\varepsilon_k=0$.
+\item Write $Y_k=\Delta_k+\Xi_k$ as in Lemma~\ref{lem:tower}. The block term $\Delta_k$ is supported within the interaction range of the block twist plane. The non-full part of the fibre response is absorbed into $\Delta_{k}$ exactly (Lemma~\ref{lem:covering}). What is not localized on the plane is the full-cluster sum, of size at most $|\Lambda_k|e^{-\theta A_k}$ under \textup{(FC$_\theta$)} (Theorem~\ref{thm:fullonly}).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Each term of $Y_n$ is $\beta(\sigma(z^kU_p)-\sigma(U_p))$ with $p$ in the twist plane, and $\osc\sigma=s_N$. (b) is Theorem~\ref{thm:towerfull}, Step~2. (c) restates Lemmas~\ref{lem:tower} and~\ref{lem:covering} and Theorem~\ref{thm:fullonly}.
+\end{proof}
+The height count $h(\mathfrak p_T)=2$ of \S7.2 records the codimension of the twist plane, which is the exponent in (a). Theorem~\ref{thm:towerfull} is what carries the resulting cancellation through the blocking with no additive loss. The proofs of this paper use (a)--(c), not the Cohen--Macaulay statements of \S7.2.
+
+\begin{remark}[Second variation of the twist increment, and the scope of \S7.2]\label{rem:twistsecvar}
+\textup{(i)} \emph{Second variation of $Y_n$.} Multiplying $U_p$ by a central $z$ changes none of the $\eta_r$ of Lemma~\ref{lem:secvar}, so for $p\in P_T^*$
+\[
+D^2Y_n[h,h]=-\frac\beta N\sum_{p\in P_T^*}\Re\Big[(z-1)\operatorname{Tr}\big((\dot Y_p+Y_p^2)U_p\big)\Big].
+\]
+The commutator part equals $-\frac\beta N\Re[(z-1)\operatorname{Tr}(\dot Y_p(U_p-w))]$ for every central $w$. It vanishes at the flat configuration and at every central plaquette, and it is bounded by $\frac{\beta}{\sqrt N}|z-1|\,\mathrm{dist}(U_p,Z)\cdot3\sum_r\|\eta_{p,r}\|^2$. At the flat configuration,
+\[
+D^2Y_n(\mathbf 1)[h,h]=-\frac\beta N(1-\Re z)\sum_{p\in P_T^*}\|Y_p\|^2\le0,
+\]
+supported on the $L^2/a^2$ plaquettes of the twist plane, each link entering at most two of them. The twist lowers the curvature only in the plane, and only through the $Y^2$ term. Lemma~\ref{lem:secvar}(b) and the curvature counting of Proposition~\ref{prop:heighttower}(a) together give $|D^2Y_n[h,h]|\le C\beta\|h|_{P_T^*}\|^2$, with no volume term, at every configuration.
+
+\textup{(ii)} \emph{What makes the cancellation exact.} The cancellation of the $L^4/a^4$ terms is exact because the twisted and untwisted actions differ only on $P_T^*$ (Proposition~\ref{prop:heighttower}(a)). This is an elementary fact and does not depend on a Cohen--Macaulay property.
+
+\textup{(iii)} \emph{Corrections to the algebra of \S\ref{sec:heightcodim}.} Regularity of $R$ does not make every $R/\mathfrak p^n$ unmixed. For the prime of the monomial curve $(t^3,t^4,t^5)$ in $k[x,y,z]$, $\mathfrak p^2\ne\mathfrak p^{(2)}$, and $R/\mathfrak p^2$ has the maximal ideal as an embedded prime. Unmixedness of all powers does hold when $\mathfrak p$ is generated by a regular sequence, which is the case for a coordinate plane.
+
+\textup{(iv)} \emph{The Hilbert--Samuel growth.} The length of $R/(\mathfrak m^n+\mathfrak p)$ is a polynomial in $n$ of degree $\dim R/\mathfrak p=4-h(\mathfrak p)$, which also equals $2$ here, but it does not involve the lattice size $L$. The factor $L^2$ in the displayed formula, and its identification with the number of twist plaquettes, has no algebraic meaning. The power $L^2/a^2$ in Proposition~\ref{prop:heighttower}(a) is a count of plaquettes in a plane of codimension $2$, which is all the argument uses.
+
+\textup{(v)} \emph{The ring.} $R=k[x_1^{\pm1},\dots,x_4^{\pm1}]$ is a coordinate ring of an algebraic torus of dimension $4$ and not the ring of functions of the link variables. The ideal $U_p-e^{-i\theta}$ lives in the latter. The remarks of \S7.2 are motivation, consistent with the statement just above that the proofs do not use them.
+\end{remark}
+
+\section{Functional inequalities I: single-block LSI}
+\subsection{The fiber measure}
+The single-block measure lives on the orbit of the central defect, a compact Einstein manifold, and its logarithmic Sobolev inequality \cite{Gro75} is obtained from the curvature criterion of Bakry and \'Emery \cite{BE85,BGL14}.
+\[
+\nu_\ell(df)=Z^{-1}e^{-S_{\mathrm{vort}}(f)}\,d\Haar_{\mathbb{CP}^{N-1}}(f),\qquad\mathbb{CP}^{N-1}=SU(N)/S\big(U(N-1)\times U(1)\big),
+\]
+with $\mathbb{CP}^{N-1}$ Einstein, $\Ric=4g$ for $N=4$. The generator is $L=\Delta-\nabla S_{\mathrm{vort}}\cdot\nabla$.
+
+\begin{theorem}[Single-block inequality on the fibre]\label{thm:lsi}
+Let $\mathbb{CP}^{N-1}=SU(N)/S(U(N-1)\times U(1))$ carry the normal homogeneous metric $g$ induced by $\langle X,Y\rangle=-\Tr XY$, and let $\pi$ be its normalized invariant measure.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\Gamma_2\ge N\Gamma$ for $\pi$, and $N$ is the largest constant for which this holds pointwise. Hence $\Ent_\pi(F^2)\le\frac2N\E_\pi|\nabla F|^2$.
+\item For $\nu=Z^{-1}e^{-S}\pi$ with $S\in C^2$, the inequality $\Gamma_2^\nu\ge\kappa\Gamma^\nu$ holds pointwise if and only if $\Hess S\ge(\kappa-N)g$. If $S$ is not constant, $\Hess S$ has a strictly negative eigenvalue somewhere. Every admissible $\kappa$ is dimensionless.
+\item Let $x_Q$ be the centre site of $Q$, and let the fibre spin $f_Q$ be a gauge-covariant function of the holonomy of a loop based at $x_Q$ whose links are interior to $Q$ and meet no exterior link. Then the conditional law of $f_Q$ under $\mu_{Q,\eta}$, with the $\sigma$-algebra of $\eta$ as conditioning, is $\pi$ for every $\eta$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Bochner's formula gives $\Gamma_2(F)=\|\Hess F\|^2+\Ric(\nabla F,\nabla F)\ge N|\nabla F|^2$, by Lemma~\ref{lem:einstein}. For sharpness, take $F$ linear in normal coordinates at $x$, with $\nabla F(x)=v$, cut off smoothly. Then $\Hess F(x)=0$ and $\Gamma_2(F)(x)=N|v|^2$. The functional inequality is the Bakry--\'Emery criterion. (b) $\Gamma_2^\nu(F)=\|\Hess F\|^2+(\Ric+\Hess S)(\nabla F,\nabla F)$, and the same test functions show necessity. If $\Delta S\ge0$ everywhere, then $\int\Delta S\,d\pi=0$ forces $S$ to be harmonic, hence constant (Lemma~\ref{w:lem:hessneg}). (c) The gauge transformation supported at $x_Q$ fixes $\eta$, the Wilson action and Haar measure, so it preserves $\mu_{Q,\eta}$. It acts on $f_Q$ by $\Ad_g$. The action of $SU(N)$ on $\mathbb{CP}^{N-1}$ is transitive, and for $\varphi\in C(\mathbb{CP}^{N-1})$ invariance, Fubini and right invariance of Haar measure give $\int\varphi\,d\nu=\iint_{SU(N)}\varphi(k\cdot y)\,dk\,d\nu(y)=\int\varphi\,d\pi$.
+\end{proof}
+\begin{remark}[The former curvature identity]\label{rem:fibrewithdrawn}
+Earlier versions asserted $\Gamma_2\ge\kappa_{\mathrm{eff}}\Gamma$ with $\kappa_{\mathrm{eff}}=c_{\mathrm{adj}}\rho_2/2$. That identity is withdrawn, for four reasons. (i) \emph{Average versus pointwise.} For fixed $f$, $\ad_f^*\ad_f$ has eigenvalue $4\pi^2$ on $2(N-1)$ real dimensions and $0$ on the $(N-1)^2$-dimensional centralizer of $f$. The scalar $c_{\mathrm{adj}}$ of Lemma~\ref{lem:schur} appears only after averaging over $f$, whereas a Bakry--\'Emery bound must hold pointwise. (ii) No step relates $\Hess S_{\mathrm{vort}}$ to the Schur average. (iii) $\rho_2$ has dimension mass$^2$, while every admissible $\kappa$ in (b) is dimensionless. (iv) A noise normalization cannot add curvature: for $L_\sigma=\frac{\sigma^2}2L$, $\Gamma^\sigma=\frac{\sigma^2}2\Gamma$ and $\Gamma^\sigma_2=(\frac{\sigma^2}2)^2\Gamma_2$, which is a change of time unit. In the invariant case (c) the exact constant is $N$, independent of $\rho_2$. The anisotropic case, with a base point meeting the exterior, is not covered by Theorem~\ref{thm:lsi}.
+\end{remark}
+The constant $c_{\mathrm{adj}}$ is the following orientation average.
+\begin{lemma}[Schur average]\label{lem:schur}
+Let $h\in\mathfrak{su}(N)$ be diagonal with $h_1-h_j=2\pi i$ for $j\ge2$, so that $e^h$ is central, and $f=\Ad_gh$. Then
+\[
+\int_{SU(N)}\ad_f^*\ad_f\,dg=c_{\mathrm{adj}}\mathbf 1,\qquad c_{\mathrm{adj}}=\frac{8\pi^2(N-1)}{N^2-1}=\frac{8\pi^2}{N+1},
+\]
+and for $N=4$, $c_{\mathrm{adj}}/2=4\pi^2/5=7.896$.
+\end{lemma}
+\begin{proof}
+$-\ad_h^2$ has eigenvalue $4\pi^2$ on the $2(N-1)$ real dimensions spanned by the $E_{1j},E_{j1}$, and $0$ on the centralizer. The average commutes with the adjoint representation, which is absolutely irreducible on $\mathfrak{su}(N)$, hence is a scalar with the same trace \cite{BtD85}.
+\end{proof}
+
+The Einstein normalization used above is the following.
+\begin{lemma}[Einstein normalization]\label{lem:einstein}
+Give $\mathfrak{su}(N)$ the inner product $\langle X,Y\rangle=-\Tr XY$ and $\mathbb{CP}^{N-1}$ the induced normal homogeneous metric $g$. Then $\Ric=N\,g$; in particular $\Ric=4g$ for $N=4$. The curvature operator on $\Lambda^2T\mathbb{CP}^{3}$ has eigenvalue $4$ on the K\"ahler form, $1$ on the eight-dimensional primitive $(1,1)$-forms and $0$ on the six-dimensional real $(2,0)$-sector.
+\end{lemma}
+\begin{proof}
+For a symmetric space $G/K$ with metric induced by a multiple of the Killing form $B$, $\Ric=-\frac12B|_{\mathfrak p}$, which is invariant under rescaling of the metric \cite{Hel78}. For $\mathfrak{su}(N)$, $B(X,Y)=2N\Tr XY$, so $\Ric=N\langle\cdot,\cdot\rangle=Ng$. The curvature operator of a symmetric space is $\langle\mathfrak R(X\wedge Y),Z\wedge W\rangle=\langle[X,Y],[Z,W]\rangle$; its spectrum for $N=4$, and $\Ric=4g$, are computed numerically (\S\ref{w:app:numerics}).
+\end{proof}
+
+
+\begin{remark}[Derivation: the Laplacian ladder on the fibre]\label{rem:ladder}
+With $\langle X,Y\rangle=-\Tr XY$ the Laplacian of $SU(N)$ acts on the representation of highest weight $\lambda$ as the Casimir
+\[
+C_2(\lambda)=|\lambda+\rho|^2-|\rho|^2,\qquad C_2(\mathrm{adj})=2N,\qquad C_2(\varpi_e)=\frac{e(N-e)(N+1)}N,
+\]
+the last being the least value in $N$-ality $e$. The spherical representations of $\mathbb{CP}^{N-1}$ are $k(\varpi_1+\varpi_{N-1})$, so $\Spec(-\Delta_{\mathbb{CP}^{N-1}})=\{2k(k+N-1)\}$ (half of the Fubini--Study values, since $\Ric=Ng$ here against $2Ng$ there), and $\lambda_1=2N=2\Ric$. The curvature criterion gives $N$ against the exact $2N$; this factor is not used. In Lemma~\ref{lem:schur}, $\Tr(-\ad_h^2)=4\pi^2\cdot2(N-1)$ over $\dim=N^2-1$ gives $c_{\mathrm{adj}}=8\pi^2/(N+1)$, and $7.89$ is $4\pi^2/5=7.896$ truncated.
+
+\emph{Observation.} $\Ric+\Hess S_{\mathrm{vort}}$ is the tensor of the gradient-soliton equation $\Ric+\Hess f=\lambda g$ \cite{Per02}; the criterion of Theorem~\ref{thm:lsi} is its inequality form, $\Ric_f\ge N+\inf\Hess S_{\mathrm{vort}}$, so a weight with $\inf\Hess S_{\mathrm{vort}}>-N$ keeps the curvature positive.
+\end{remark}
+
+\input{w_s7_fiber}
+\input{w_s17_groups}
+\input{n_obs}
+\section{Functional inequalities II: volume LSI and tensorization}\label{sec:volLSI}
+\subsection{Coupled measure}
+The blocks are coupled through the tail field of \S3, and the single-block inequality is transferred to the volume by a weak-interaction criterion. That criterion is applied to the following representation, which is a hypothesis.
+\begin{hypothesis}[(CM) Pairwise coupled measure]\label{hyp:CM}
+The coarse block law has the form $\mu_L=\bigotimes_v\nu_\ell\,e^{-W}$ with
+\[
+W=\sum_{v\ne w}J_{vw}\Tr f_vf_w^*,\qquad|J_{vw}|\le Ce^{-c|v-w|/\ell},
+\]
+and its Dobrushin interdependence matrix \cite{Dob68} satisfies $c_{vw}\le C_D|J_{vw}|/\alpha$ whenever the single-block conditional laws satisfy $\mathrm{LSI}(\alpha)$, with $C_D$ independent of $a$, $L$ and the exterior. Status: OPEN. The pairwise form is not derived from the Wilson measure here, and the only derivation of the summability of $J_{vw}$, Remark~\ref{rem:hs}, assumes $\nabla^2W\ge\kappa_0$ on the convex set of Remark~\ref{rem:convexfibre}; outside that set no bound is claimed.
+\end{hypothesis}
+\noindent Under \textup{(CM)}, the summability $\sup_v\sum_wc_{vw}<1$ is the margin condition \textup{(Mg)}. It uses no smallness of $\rho_2$. (An earlier version derived it from ``$\rho_2$ small activity'', which conflicts with the statement that route \textup{(V)} does not use $\rho_2$.)
+
+\begin{theorem}[Volume LSI]\label{thm:vol}
+Assume that every single-block conditional law satisfies $\mathrm{LSI}(\alpha)$ and that $\sup_v\sum_wc_{vw}<1$, with $c_{vw}$ the Dobrushin coefficients of \S9. By Otto--Reznikoff/Marton tensorization \cite{OR07,Mar13}, $\mu_L$ satisfies an LSI with
+\[
+\bar\alpha\ge\alpha\big(1-\sup c\big)>0\qquad\text{uniformly in }L .
+\]
+\end{theorem}
+Theorem~\ref{thm:vol} upgrades the single-block inequality to the volume. There is no $\sqrt{\varphi_a}$ collapse: the choice $1+\varphi_a$ keeps $C_P$ uniform.
+
+\begin{remark}[Derivation: conditional decay inside a block]\label{rem:hs}
+Let $\nu$ be a law $\propto e^{-W}$ on the convex set of Remark~\ref{rem:convexfibre} with $\nabla^2W\ge\kappa_0$ and $\|(\nabla^2W)_{ij}\|\le C_He^{-c_Hd(i,j)}$. By the Helffer--Sj\"ostrand representation $\operatorname{Cov}_\nu(F,G)=\int\langle\nabla F,L_1^{-1}\nabla G\rangle d\nu$, $L_1=-\Delta+\nabla W\cdot\nabla+\nabla^2W\ge\kappa_0$. Conjugating the vector index by $e^{s\varphi}$ changes $L_1$ only through $\nabla^2W$, by at most $C's$ for $s\le c_H/2$ \cite{CT73}; for $s=\min(c_H/2,\kappa_0/(2C'))$,
+\[
+|\operatorname{Cov}_\nu(F,G)|\le\frac2{\kappa_0}\|\nabla F\|_{L^2(\nu)}\|\nabla G\|_{L^2(\nu)}e^{-s\,d(A,B)}
+\]
+for $F,G$ depending on sites in $A,B$. Applied with $G=\partial_{V_b}W$ this gives $|\partial_{V_b}\E_\nu F|\le C\|\nabla F\|_\infty|A|e^{-s\,d(A,b)}$, which is the summability of $J_{vw}$ in the form used for $c_{vw}\le C|J_{vw}|/\alpha$. Outside the convex set no such bound is claimed; that set carries the weight of Remark~\ref{rem:convexfibre}(ii).
+
+\begin{lemma}[Conditioned fine mixing; OPEN]\label{lem:twoblockmix}
+For blocks $Q,Q'$, an exterior configuration $\eta$ on $(Q\cup Q')^c$, and fine-link observables $f$ supported in $Q$ and $g$ supported in $Q'$,
+\[
+|\operatorname{Cov}_{\mu_{Q\cup Q',\eta}}(f,g)|\le C_*\|f\|_\infty\|g\|_\infty\,e^{-c_*d(Q,Q')/\ell},
+\]
+with $c_*,C_*$ independent of $a$, $L$, $\eta$, $Q$, $Q'$. \emph{Status: OPEN.} The one-block form, with $g$ supported in $Q^c$ under $\mu_{Q,\eta}$, is vacuous: $\eta$ fixes $g$, so $\operatorname{Cov}=0$, and it is not used. Two inputs are missing. The first is a uniform spectral gap for the conditioned fine measure, which the Helffer--Sj\"ostrand display above does not supply, since it assumes (H-fine). The second is control of how the conditional mean depends on $\eta$, which enters through the variance decomposition $\operatorname{Cov}_\mu(f,g)=\mathbb E[\operatorname{Cov}_\eta(f,g)]+\operatorname{Cov}(\mathbb E_\eta f,\mathbb E_\eta g)$.
+\end{lemma}
+\end{remark}
+
+\input{w_s12_flow}
+\input{n_fine}
+\section{Functional inequalities III: covariant Poincar\'e and the metric}
+The constant $C_P$ is that of a Poincar\'e inequality on the block, in a gauge supplied by Uhlenbeck's theorem \cite{Uhl82}, over a base of synthetic Ricci curvature bounded below \cite{AGS14,Raj12}.
+\begin{lemma}[Covariant Poincar\'e, Lemma 5]\label{lem:poinc}
+Let $w$ be an $\ad$-valued $0$-form with mean $\bar w=|Q|^{-1}\int_Qw$ and covariant derivative $D_H=d+[H,\cdot]$. On $Q_\ell$ with $\|F_H\|_{L^2}<\varepsilon$ (Uhlenbeck),
+\[
+\|w-\bar w\|^2_{L^2(Q)}\le C_P^2\ell^2\|D_Hw\|^2_{L^2(Q)},
+\]
+with $C_P=C_P(K,D,v_0)$ uniform for the base $(X,d)$ ranging over non-collapsed $RCD(K,4)$ spaces.
+\end{lemma}
+\begin{remark}[The metric regularization]\label{rem:metric}
+The distance $d_a=\inf\int\sqrt{\varphi_a}\,|\dot\gamma|$ with $\varphi_a$ vanishing on tubes (e.g.\ $\varphi_a(0.101)=0$ for $a=0.1$) assigns length $0$ to paths avoiding the tubes: the complement collapses to a point and $d_a$ is only a pseudometric. The repair is the bounded-below weight $1+\varphi_a$, producing a Gromov--Hausdorff limit \cite{BBI01} with flat $g$; in the singular case one requires cone angle $\le2\pi$ along $\Sigma$. The weight $\sqrt{\varphi_a}$ is inadmissible, since it forces $C_P=C_P(L)\to0$. The tensor $\Theta=C_P^2\ell^2$ is scalar and cannot satisfy the second heavenly equation \cite{Ple75} $\Theta_{xx}\Theta_{yy}-\Theta_{xy}^2+\Theta_{xz}+\Theta_{yw}=0$; the Poincar\'e constant therefore needs $H_{\mathrm{block}}$ smallness, not base regularity.
+\end{remark}
+
+\subsection{Uniform isolation constant as a tensorized operator}
+\[
+\hat\alpha_{\mathrm{uniform}}=\bar\alpha=\Delta_{\gamma^\Lambda}^{-1}\otimes A,\qquad A={*F^\#}\dot s_\beta ,
+\]
+where $\Delta_{\gamma^\Lambda}^{-1}=-\operatorname{div}(\gamma^\Lambda\nabla)$ is the block Laplacian at $\ell\asymp\Lambda^{-1}$ with $\gamma^\Lambda$ a smooth cutoff $=1$ on $Q_\ell$ and $=0$ outside $2Q_\ell$; its gap is $1/C_P^2$, which is exactly why $1+\varphi_a$ is required. The single-site operator $A={*F^\#}\dot s_\beta$ is built from: the Hodge $*$ on $\mathbb T^4$; the sharp $\#$; $F=dA+A\wedge A$; the co-differential current ${*F^\#}=D^*F$; and the RG vector field $\dot s_\beta=\beta(g)\partial_g$ with $\beta=1/g^2$.
+
+
+\section{Composite observables: concentration, decay, area law}
+\subsection{Concentration}
+Let $O=\Phi(\{f_v\})$ be a composite observable, e.g.\ the plaquette product $W(C)=\prod_{v\in D}\Tr f_v$ along a closed curve or the local curvature composite $O(x)=\Tr F^2(x)$. Assume $\Phi$ Lipschitz in $\ell^2$: $|\nabla_v\Phi|\le L_v$, $\sum_vL_v^2=\Lip(\Phi)^2$. LSI implies Herbst \cite{Led01}:
+\[
+P_{\mu_L}\big(\Phi-\E\Phi>r\big)\le\exp\Big(-\frac{\bar\alpha r^2}{2\Lip(\Phi)^2}\Big),\qquad\Var(O)\le\bar\alpha^{-1}\Lip^2 .
+\]
+
+\subsection{Isolation of the vacuum}
+The Langevin generator $\mathcal L=-\Delta+\nabla S\cdot\nabla$ on configuration space, which is not the Hamiltonian, has
+\[
+\Spec(\mathcal L)\subset\{0\}\cup[\bar\alpha,\infty).
+\]
+Its gap is a constant of a functional inequality, not an energy. Exponential decay of truncated correlations in Euclidean distance comes from the Dobrushin bound of Lemma~\ref{lem:margin} on the block lattice, at a rate of order $1/\ell$; for $O$ supported in $Q_\ell$ this reads $S_2^O(x)=\langle O(0)O(x)\rangle-\langle O\rangle^2\le Ce^{-m|x|}$ with $m\asymp1/\ell$, and the identification $m^2\asymp\bar\alpha$ is the dimensional bookkeeping of Remark~\ref{rem:units}.
+The passage from decay of correlations to the spectrum of the transfer matrix is the following.
+\begin{lemma}[Decay implies isolation]\label{lem:gap}
+Let $0\le T\le1$ be self-adjoint, $T\Omega=\Omega$, and $\mathcal D$ dense in $\Omega^\perp$. If $\langle\psi,T^n\psi\rangle\le C_\psi e^{-\mu n}$ for all $\psi\in\mathcal D$ and all $n$, then $\Spec(T|_{\Omega^\perp})\subset[0,e^{-\mu}]$.
+\end{lemma}
+\begin{proof}
+For the spectral measure $\mu_\psi$ and $\epsilon>0$, $(e^{-\mu}+\epsilon)^n\mu_\psi((e^{-\mu}+\epsilon,1])\le C_\psi e^{-\mu n}$; let $n\to\infty$. The spectral projection of $(e^{-\mu},1]$ annihilates $\mathcal D$, hence $\Omega^\perp$.
+\end{proof}
+
+\subsection{Area law}
+The area-law regime for closed-product observables at strong coupling is classical \cite{OS78,Sei82}; here it is reached through the vortex density, in the spirit of \cite{tH79,TY85}. $\Lip(W(C))\sim|\partial D|$, but the expectation is governed by the activity $\bar z^{\mathrm{Area}}$; concentration gives
+\[
+\langle W(C)\rangle\sim\exp(-\sigma\,\mathrm{Area}),\qquad\sigma\sim\rho_2(1-\cos2\pi/N),\qquad m_A\sim\sqrt\sigma .
+\]
+Thus the infrared regime is closed, and
+\[
+m_A^2\sim\bar\alpha\sim\rho_2
+\]
+transfers to every composite Lipschitz observable.
+
+The factor $1-\cos(2\pi/N)$ has an exact origin in the flux sectors of the torus.
+\begin{lemma}[Flux decomposition]\label{lem:eflux}
+Let $T$ be the transfer matrix in the time direction, $\Omega_c$ the unitary multiplying by $z=e^{2\pi i/N}$ the links in direction $3$ crossing a plane $x_3=c$, $P_e$ its spectral projections, $Z_e=\Tr(P_eT^{n_0})$, and $z_T$ the twisted-to-untwisted ratio for the twist on the $(0,3)$-plaquettes over that plane at one time. Then $[\Omega_c,T]=0$, $Z_e\ge0$, and
+\[
+1-z_T=\sum_{e\ne0}\Big(1-\cos\frac{2\pi e}N\Big)\frac{Z_e}{Z}.
+\]
+\end{lemma}
+\begin{proof}
+Each plaquette of the transfer kernel contains two links crossing the plane, with opposite orientations, or none; so $\Omega_c$ commutes with $T$, and the twisted slab kernel is $T(U,\Omega_cU')$, giving $Z^{(z)}=\Tr(\Omega_cT^{n_0})=\sum_ez^eZ_e$, which is real. $Z_e=\Tr(T^{n_0/2}P_eT^{n_0/2})\ge0$ and $Z=\sum_eZ_e$; subtract.
+\end{proof}
+This is the decomposition into sectors of electric flux of \cite{tH79}. Since $Z_e/Z$ decays as $e^{-L_0(E_e-E_0)}$, with $E_e$ the lowest energy in the sector of flux $e$, the rate of $1-z_T$ per unit area is the tension of the unit flux, carried with the weight $1-\cos(2\pi/N)$.
+
+
+
+\begin{remark}[Derivation: the twist on characters]\label{rem:chars}
+For $K_t(U)=\sum_\lambda d_\lambda\chi_\lambda(U)e^{-tC_2(\lambda)}$ and central $z$, $\chi_\lambda(zU)=z^{e(\lambda)}\chi_\lambda(U)$, so
+\[
+\frac{K_t(z)}{K_t(1)}=\sum_ez^ew_e,\qquad w_e=\frac{\sum_{e(\lambda)=e}d_\lambda^2e^{-tC_2(\lambda)}}{\sum_\lambda d_\lambda^2e^{-tC_2(\lambda)}},
+\]
+which is Lemma~\ref{lem:eflux} for one plaquette: $1-\Re K_t(z)/K_t(1)=\sum_e(1-\cos\frac{2\pi e}N)w_e$, with $w_e$ governed at large $t$ by $C_2(\varpi_e)$ of Remark~\ref{rem:ladder}. Since $K_t*K_s=K_{t+s}$, the coefficients $a_\lambda(v)=d_\lambda^{-1}\int v\bar\chi_\lambda$ multiply, $a_\lambda(v*v')=a_\lambda(v)a_\lambda(v')$: this is the plaquette-reduced algebra in which the doubling table of \S\ref{sec:effsec} lives.
+
+\emph{Observation.} $j=q^2$ with $q(X)=\det^{1/2}\big(\sinh(\ad X/2)/(\ad X/2)\big)$ the Duflo factor \cite{Duf77}, and the radial Laplacian on class functions is $j^{-1/2}(\Delta_{\mathfrak t}+|\rho|^2)j^{1/2}$. The Gutt star product on $\mathfrak g^*$ \cite{Gut83}, Kontsevich's for linear brackets after the Duflo twist \cite{Kon03}, has its deformation parameter matched here with $t$; only the commutative sector is used.
+\end{remark}
+\input{w_s10_main}
+\input{w_s6_strong}
+\input{n_flux}
+\section{Thermodynamic control and reconstruction}
+\subsection{Uniform gap at finite volume}
+In the thermodynamic limit the free Laplacian gap $(2\pi/L)^2\to0$; choosing $\ell^2\ge N_c/\rho_2$ (where $N_c=N^2-1=15$ for $N=4$) ensures
+\[
+\frac1{C_P^2\ell^2}\le\frac{\rho_2}{C_P^2N_c},\qquad m_A^2\sim\rho_2\min\Big\{\frac1{C_P^2N_c},\frac{\lambda c_{\mathrm{adj}}}2\Big\}-\eta_L>0
+\]
+independently of $L$. The $O(g_k^2)$ current remains $(2\pi/L)^2$-small; the correction is purely subleading.
+
+\subsection{Self-adjointness}
+Using $\|\partial u\|^2=\langle u,L_0u\rangle$ and Young's inequality, for any $\delta>0$,
+\[
+\|\partial u\|\le\sqrt{\tfrac\delta2}\,\|L_0u\|+(2\delta)^{-1/2}\|u\|,
+\]
+so the first-order term satisfies $a(B)=C_B\sqrt{\delta/2}$, and choosing $\delta$ small gives $a(B)=C_B\varepsilon<1$. By Kato--Rellich \cite{Kat66}, $V_B$ is $L_0$-bounded with relative bound $a<1$, and $L_B=L_0+V_B$ is self-adjoint.
+
+\subsection{Tightness and reconstruction}
+At fixed $a$, infinite-volume limit points of $\mu_{a,L}$ exist by compactness of $SU(N)$ and Tychonoff's theorem, without any functional inequality; they are invariant under lattice translations and reflection positive, and under the hypotheses of Proposition~\ref{prop:uniqueA} the limit is unique. Euclidean invariance is a property of the continuum limit only and is supplied by \textup{\hlink{cont:C4}{(C4)}}. Reconstruction \cite{OS73,OS75,GJ87} applied to the continuum Schwinger functions produces the physical Hilbert space $\mathcal H$, the vacuum $\Omega$ ($H\Omega=0$), and $T_\ell=e^{-\ell H}$. Under Proposition~\ref{prop:contgap}, which uses \textup{\hlink{def:OL}{(OL)}}: For any $w\perp\ker D_H^*$,
+\[
+\langle w,T_\ell^*HT_\ell w\rangle\ge m_A\,e^{-2m_A\ell}\|w\|^2,
+\]
+the resolvent $(H-z)^{-1}$ is analytic on $\C\setminus\big([m_A,\infty)\cup\{0\}\big)$, and the two-point function exhibits exponential decay
+\[
+S_2(x-y)=\langle\Omega,\phi(x)\phi(y)\Omega\rangle\sim e^{-m_A|x-y|}.
+\]
+
+\input{n_closure}
+\subsection{Standing hypotheses and the Dobrushin margin}
+Let $C_J$ bound $\sum_w|J_{vw}(\eta)|$ on $E_{\mathrm{osc}}$, $C_D$ the constant in $c_{vw}\le C_D|J_{vw}|/\alpha$ (\S9), $\alpha_1=\frac N2e^{-C_W}$ the constant of Lemma~\ref{lem:HScoarse}, and $c_{\Haar}(\delta)$ as in Proposition~\ref{prop:CA}.
+\begin{definition}[Standing hypotheses]\label{def:standing}
+\textup{(H$_q$)} \emph{Hypothesis H, quantitative.} Hypothesis~\ref{lem:31}$(*)$ holds on $A_z\cap E_{\mathrm{osc}}$ with constant $C_0$, uniformly in $\eta$ and $a$.
+
+\textup{(Eg)} $\sup_Q\mu_L(E_{\mathrm{osc}}(Q)^c)\le\varepsilon<1$ uniformly in $a$ and $L$ (Remark~\ref{rem:firstpillar}). It enters the density chain, not route \textup{(V)}.
+
+\textup{(Mg)} \emph{Dobrushin margin.} $C_DC_J\le\alpha_1/2$.
+
+\textup{(Off)} \emph{Exteriors outside $E_{\mathrm{osc}}$.} For $\eta\notin E_{\mathrm{osc}}(Q)$ the single-block law satisfies $\mathrm{LSI}(\alpha_1')$ with summability constant $C_J'$, and $C_DC_J'\le\alpha_1'/2$.
+
+\textup{(U)} Items 1--3 of \S\ref{sec:uniformity} hold uniformly in $\eta$, $a$ and the RG coefficients, including the extension of block decay to a dense set of local observables (Remark~\ref{rem:units}(ii)).
+\end{definition}
+\begin{lemma}[Dobrushin margin]\label{lem:margin}
+On $E_{\mathrm{osc}}(Q)$, $\nu_{k_c,Q,\eta}$ satisfies $\mathrm{LSI}(\alpha_1)$. Under \textup{(Mg)}, $\sup_v\sum_wc_{vw}\le\frac12$ for exteriors in $E_{\mathrm{osc}}$. Under \textup{(Mg)} and \textup{(Off)},
+\[
+\bar\alpha\ \ge\ \frac12\min(\alpha_1,\alpha_1')>0\qquad\text{uniformly in }L\text{ and }a .
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:HScoarse} with $\Omega=C_W$ (Proposition~\ref{prop:coarseweight}). On $E_{\mathrm{osc}}$, $\sum_wc_{vw}\le C_DC_J/\alpha_1\le\frac12$; off it, the same with the primed constants. Both bounds on $c_{vw}$ use \textup{(CM)} (Hypothesis~\ref{hyp:CM}). Theorem~\ref{thm:vol} gives $\bar\alpha\ge\frac12\min(\alpha_1,\alpha_1')$.
+\end{proof}
+\begin{remark}[What route \textup{(V)} consumes]\label{rem:routeVinputs}
+\textup{(i)} \emph{Quantifier.} Theorem~\ref{thm:vol} requires $\mathrm{LSI}(\alpha)$ and $\sup_v\sum_wc_{vw}<1$ for \emph{every} single-block conditional law, that is, for the Gibbs specification at every exterior. Lemma~\ref{lem:margin} supplies this by the split $\eta\in E_{\mathrm{osc}}$ (Holley--Stroock and \textup{(Mg)}) or $\eta\notin E_{\mathrm{osc}}$ (\textup{(Off)}). No probability bound enters. Route \textup{(V)} therefore consumes, at every exterior:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item[\textup{(V-LSI)}] a uniform $\mathrm{LSI}$ for the single-block law, which \textup{(MF)} would supply through Corollary~\ref{cor:MF} and Lemma~\ref{lem:HScoarse}, but which is not equivalent to it;
+\item[\textup{(V-J)}] the margin $C_D\sum_w|J_{vw}(\eta)|\le\alpha/2$, under \textup{(CM)}.
+\end{itemize}
+\textup{(Eg)} is not among these inputs.
+
+\textup{(ii)} \emph{Probability bounds do not substitute.} $W(\eta,V)$ is jointly continuous (proof of Theorem~\ref{thm:dilute}), so $\eta\mapsto\osc_VW(\eta,\cdot)$ is continuous and $\{\osc_V\Phi_Q>C_0\}$ is open; the Wilson measure has a strictly positive density, so this set, if nonempty, has positive mass under $\mu_L$ and under every conditioning of full support. A bound on its probability, under $\mu_L$ or uniformly over any family of conditioned laws, gives no $\mathrm{LSI}$ at the exteriors in it. For $\nu=\mu_L(\cdot\mid B)$ one has $\nu(E^c_{\mathrm{osc}})\le\mu_L(E^c_{\mathrm{osc}})/\mu_L(B)$, but the specification conditions on an exact exterior, which is singular with respect to $\mu_L$.
+
+\textup{(iii)} \emph{A different route, not written.} A tensorization or mixing theorem that tolerates sparse bad blocks would use probability input. Uniform conditional tightness, $\nu(Q\text{ bad})\le\varepsilon$ under the specification of the other blocks, gives $\mu_L(\text{all }Q\in X\text{ bad})\le\varepsilon^{|X|}$, and $e\Delta\varepsilon<1$ then gives subcritical bad clusters, as in Lemma~\ref{lem:subcrit}. The theorem converting subcritical bad clusters into a uniform gap at the crossover scale, with some a~priori control inside bad blocks, is not in this paper. Neither \textup{(Eg)} nor single-block tightness gives the joint bound.
+
+\textup{(iv)} \emph{Status.} \textup{(V-LSI)}, \textup{(V-J)} and \textup{(CM)} are open along the trajectory.
+
+\textup{(v)} \emph{Route \textup{(V)} has no conditioning loop.} Let $\mathfrak E$ be the set of exteriors of the Gibbs specification of $\mu_L$ on the untwisted periodic torus with sides in $\ell\mathbb N$. The steps of route \textup{(V)} are: Lemma~\ref{lem:HScoarse} and Lemma~\ref{lem:margin}, each a statement for one fixed $\eta\in\mathfrak E$; Theorem~\ref{thm:vol}, applied once, which uses only $\underline\alpha=\inf_{\eta\in\mathfrak E}\alpha(\eta)$ and $\sup_v\sum_wc_{vw}$, where $c_{vw}=\sup\{\|\nu_v^\eta-\nu_v^{\eta'}\|_{\mathrm{TV}}:\eta,\eta'\in\mathfrak E,\ \eta=\eta'\text{ off }w\}$ \cite{Dob68}; the decay of correlations from the same coefficients, extended to local observables by \textup{(U)} uniformly in $\eta$; Lemma~\ref{lem:slab}; and Proposition~\ref{prop:contgap}. Twisted sectors do not enter. Hence:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item[\textup{(a)}] no step conditions $\mu_L$ on an event, rejects configurations, or integrates over $\eta$, so closure of a class of conditioned exterior laws is not a proof obligation for route \textup{(V)};
+\item[\textup{(b)}] for any family $\mathcal C$ of exterior laws containing the point masses $\{\delta_\eta:\eta\in\mathfrak E\}$, the uniform tightness $\sup_{\nu\in\mathcal C}\nu(E_{\mathrm{osc}}^c)\le\varepsilon<1$ is equivalent to $E_{\mathrm{osc}}^c\cap\mathfrak E=\varnothing$, since $\delta_\eta(B)\in\{0,1\}$; route \textup{(V)} evaluates the single-block law at every $\eta\in\mathfrak E$, so its conditioning family is exactly the point masses, and its requirement is the pointwise one, with \textup{(Off)} covering $E_{\mathrm{osc}}^c$;
+\item[\textup{(c)}] restricting $\mathfrak E$ to a smaller class (a sector or boundary-condition class) makes every requirement pointwise on that class.
+\end{itemize}
+So any conditional-tightness requirement in route \textup{(V)} comes from the quantifier over $\mathfrak E$ alone. A probabilistic form of it becomes a genuine hypothesis only on a route that integrates over exteriors, such as the one in (iii).
+\end{remark}
+\noindent A curvature form of \textup{(V-LSI)} is Hypothesis~\ref{sh:hyp:BE}; with it, route \textup{(V)} becomes Theorem~\ref{sh:thm:weak} (CONDITIONAL). The bare-measure version holds only at strong coupling (Theorem~\ref{sh:thm:PW}).
+
+We collect the conclusions of Sections~2--12.
+\begin{theorem}[Main results]\label{thm:main}
+Part \textup{(i)} assumes \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} and the order-of-limits hypothesis \textup{\hlink{def:OL}{(OL)}} (Definition~\ref{def:OL}), through Proposition~\ref{prop:contgap}, together with \emph{either} of two hypothesis sets: the \emph{physical-block route} \textup{(P)}: \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}, \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} and $\sup_k\alpha_m(\Phi_k)\le A<\infty$, through Theorem~\ref{w:thm:PIgap}; or the \emph{block route} \textup{(V)}: \textup{(Mg)}, \textup{(Off)}, \textup{(U)} (Definition~\ref{def:standing}) and \textup{(CM)} (Hypothesis~\ref{hyp:CM}); see Remark~\ref{rem:routeVinputs}. Neither route uses $\rho_2$ or the twist ratios. Part \textup{(ii)} assumes ${\rhoT}>0$ (\S\ref{sec:torusroute}). Part \textup{(iv)} assumes an event $B$ as in Remark~\ref{rem:avgdilute}(i), or Condition~\ref{cond:M}. Part \textup{(iii)} assumes \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} of \S\ref{sec:established} only. Units: $\rho_2$, $\sigma$ and $m_A^2$ have dimension mass$^2$, $m_A$ and $H$ dimension mass (Remark~\ref{rem:units}). Status of every input: \S\ref{sec:map}. For the compact $SU(N)$ model on $\mathbb T^4_{L,a}$ at $\beta>\beta_c$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item \textbf{Spectral isolation.} The Hamiltonian $H$ of the reconstructed continuum theory on $\R^4$ has $\Spec(H)\subset\{0\}\cup[m_A,\infty)$ with $m_A>0$: on route \textup{(P)}, $m_A\ge m_{\mathrm{SM}}/a_*$ with $m_{\mathrm{SM}}$ of Theorem~\ref{w:thm:PIgap}; on route \textup{(V)}, $m_A\ge c_{\mathrm V}/\ell$ with $c_{\mathrm V}>0$ depending only on $\alpha_1,\alpha_1',C_D,C_J,C_J'$ (Lemma~\ref{lem:margin}, Remark~\ref{rem:units}).
+\item \textbf{Area-law regime.} If ${\rhoT}>0$, electric flux has tension at least ${\rhoT}$ uniformly in $a$, every center-charged loop observable decays at rate at least ${\rhoT}L_3$ in Euclidean time, and the Wilson-loop string tension is at least ${\rhoT}$ (Proposition~\ref{prop:torusroute}).
+\item \textbf{Existence of the continuum theory.} In the sense of \S\ref{sec:established}: along a subsequence $a_n\to0$ at fixed volume, followed by $L\to\infty$, the Schwinger functions of local gauge-invariant fields converge at non-coinciding points, and each component of the decomposition \textup{\hlink{cont:C4}{(C4)}} satisfies the Osterwalder--Schrader axioms, including Euclidean invariance and reflection positivity. A continuum probability measure exists on the space of flux sectors (Theorem~\ref{thm:fluxmeasure}). A probability measure on distributional fields is not established here (Remark~\ref{rem:OLaudit}).
+\item \textbf{Positivity of vortex density.} If an event $B$ has $\inf\mu_L(B)\ge p_0$ and $\sup\E[Y^+_{k_c}\mid B]\le\bar C$, then $\rho_2\ge p_0e^{-\bar C}/(2\ell^2)>0$ (Theorem~\ref{thm:avgdilute}). Under Condition~\ref{cond:M}, $\rho_2\ge\rho_{\min}=\bar c/\ell^2$ (Theorem~\ref{thm:dilute}); Condition~\ref{cond:TC} implies Condition~\ref{cond:M}.
+\end{enumerate}
+\end{theorem}
+\begin{remark}[Units, and the two operators called a gap]\label{rem:units}
+\textup{(i)} \emph{Dimensions.} With $\langle W(C)\rangle\sim e^{-\sigma\,\mathrm{Area}(C)}$, $\sigma$ has dimension mass$^2$; $\rho_2$ is a sheet area per unit volume (Definition~\ref{def:rho2}), also mass$^2$, so $\sigma\ge{\rhoT}$ is homogeneous. The physical Hamiltonian $H$ of the reconstructed theory has dimension mass, so isolation reads $\Spec(H)\subset\{0\}\cup[m_A,\infty)$. Earlier versions wrote $[m_A^2,\infty)$ in Theorem~\ref{thm:main}(i), which is inconsistent with Proposition~\ref{prop:contgap}(a); the Källén--Lehmann measure of Remark~\ref{rem:spectral}, a measure in $\mu^2$, is correctly supported in $\{0\}\cup[m_A^2,\infty)$.
+
+\textup{(ii)} \emph{Two operators.} The Langevin generator $\mathcal L=-\Delta+\nabla S\cdot\nabla$ acts on functions of the configuration; its gap $\bar\alpha$ is the Poincaré/log-Sobolev constant of the Gibbs measure for the chosen metric on link space. The Hamiltonian $H$ generates Euclidean time translations of the reconstructed theory. They are different operators, and a bound on one is not a bound on the other. The bridge is decay of truncated correlations over a fixed \emph{physical} time: Lemma~\ref{lem:slab} turns it into $\Spec(H_a)\subset\{0\}\cup[m_A,\infty)$ uniformly in $a$, and Proposition~\ref{prop:contgap} carries that to the continuum under \textup{\hlink{def:OL}{(OL)}}. The decay itself comes from the Dobrushin bound of Lemma~\ref{lem:margin} on the block lattice of spacing $\ell$, at a rate $m\asymp1/\ell$, and must hold for a dense set of local observables, not only block observables; that extension is part of \textup{(U)}. On route \textup{(P)} the same bridge is Theorem~\ref{w:thm:PIgap}, whose clauses (ii)--(iii) of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}} carry block clustering to fine-scale observables. Its rate $m_{\mathrm{SM}}$ is dimensionless, a decay rate per block of the $a_*$-lattice, and its conclusion is $\Spec(H_a)\subset\{0\}\cup[m_{\mathrm{SM}}/a_*,\infty)$ for $H_a=-a^{-1}\log\mathsf T_a$ in the sense of Lemma~\ref{lem:slab}; this is the same spectral quantity as in Theorem~\ref{thm:main}(i), so $m_A\ge m_{\mathrm{SM}}/a_*$ with $m_A$ in units of mass. Theorem~\ref{w:thm:PIgap} gives the gap on the closure of the loop vectors. Gauge-invariant functions on the lattice are generated by Wilson loops, so these are dense at each spacing; that the density survives the limit, as Proposition~\ref{prop:contgap} requires for its dense set, is part of \textup{\hlink{def:OL}{(OL)}}.
+
+\textup{(iii)} \emph{Why the scale must be $\ell$.} A log-Sobolev constant uniform in \emph{lattice} units would give a gap of order $1/(a\beta(a))$ in physical units and hence a trivial limit (Proposition~\ref{w:prop:zenotrivial}). The constant $\alpha_1$ of Lemma~\ref{lem:HScoarse} is dimensionless: it is a log-Sobolev constant per block of side $\ell$, in the metric of $SU(N)^m$. On route \textup{(V)} the Dobrushin decay it produces is a rate per block, hence a physical rate of order $1/\ell$.
+\end{remark}
+\noindent The four-dimensional statement that holds without \textup{(H$_q$)}, \textup{(U)} or \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} is Theorem~D of \S\ref{sec:thmD}. It holds at every $\beta$. It reduces any graft-based proof of part~\textup{(iv)} and of the electric-flux tension to the single estimate \textup{(RHC)}, and shows that no such proof avoids it.
+
+\input{n_cont}
+\input{w_s8_gap}
+\input{n_shadow}
+\section{Effective free-energy asymptotics}\label{sec:effsec}
+For completeness we record the crossover free energy of the flux tube, in the effective-string description \cite{LSW80}. With $\zeta=\xi^2/(1+\xi^2)$, $\xi=R\Lambda$, and the convention $\Lambda=\sqrt\sigma$,
+\[
+\sigma A=\sigma\pi R^2=\pi\xi^2=\pi\frac\zeta{1-\zeta},
+\]
+and in the conventions where the loop coupling is $t=g^2NA=2\sigma A$, the value $\sigma A=2\iff t=4$ corresponds to $\zeta=\frac{2/\pi}{1+2/\pi}\approx0.389$. As the lens closes, $\zeta\to1^-$, write $\varepsilon=1-\zeta\to0^+$:
+\[
+\sqrt{\frac\zeta{1-\zeta}}=\varepsilon^{-1/2}\big(1-\tfrac\varepsilon2+O(\varepsilon^2)\big),\qquad\sqrt{\frac{1-\zeta}\zeta}=\varepsilon^{1/2}\big(1+\tfrac\varepsilon2+O(\varepsilon^2)\big),
+\]
+hence
+\[
+V(\zeta)=\frac\sigma\Lambda\varepsilon^{-1/2}-\frac\sigma{2\Lambda}+\frac{\pi(d-2)\Lambda}{24}\varepsilon^{1/2}+\mu+O(\varepsilon^{3/2}).
+\]
+The area term diverges as $(1-\zeta)^{-1/2}$; the universal perimeter subleading term $\propto\sqrt{1-\zeta}\to0$ vanishes. The $R$-expansion is an expansion in $(1-\zeta)^{1/2}$ around $0$.
+
+The spectral edge of the associated Coulomb-gas free energy
+\[
+F[\rho]=\int\rho\log\rho-\frac1{4\pi^4}\iint\rho(\theta)\rho(\phi)\log\sin^2\frac{\theta-\phi}2+\cdots
+\]
+sits at $\theta_c$, with density $\rho(\theta)=\frac1{2\pi}\big(1+2\sum_{n\ge1}m_n\cos n\theta\big)$; the order parameter is the edge $\theta_c(t)$ (equivalently $\rho(\pi)$), which sticks at $\pi$ for $t\ge4$ --- the transition \cite{GW80,DO81}. The critical free-energy density is $\delta_0=-d/(2\pi)^d$, the sign being negative because the non-isolated phase has lower free energy.
+
+\subsection{The two-dimensional flow}
+In two dimensions the RG tower of Theorem~\ref{thm:exact} is explicit. With heat-kernel plaquette weight $p_{t_0}$ on $SU(N)$ \cite{Mig75,Dri89} and decimation, a block of total time $t$ has coarse variable its boundary holonomy $V$, and
+\[
+Y_t(V)=\log\frac{p_t(V)}{p_t(zV)},\qquad\E[Y_t]=\Ent\big(p_t\,\big|\,p_t(z\,\cdot)\big)=:H(t).
+\]
+For $SU(2)$, $z=-\mathbf 1$:
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$t$ & $H(t)$ & $H(2t)/H(t)$ & $t\,H(t)$\\\midrule
+$0.05$ & $163.3$ & $0.455$ & $8.16$\\
+$0.20$ & $31.99$ & $0.390$ & $6.40$\\
+$0.80$ & $4.018$ & $0.212$ & $3.21$\\
+$1.60$ & $0.8505$ & $0.079$ & $1.36$\\
+$3.20$ & $6.70\times10^{-2}$ & $0.008$ & $0.21$\\\bottomrule
+\end{tabular}
+\end{center}
+The mean effective twist action contracts at every step: by the area factor $\frac12$ per doubling at weak coupling ($tH(t)\to\pi^2$), exponentially at strong coupling, with the crossover at $t\approx1$, where it is $O(1)$.
+
+\input{w_s15_2d}
+\input{n_num}
+\appendix
+\section{Notation and the dependency map}\label{app:apparatus}
+\paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
+\input{n_index}
+\input{n_map}
+\input{n_register}
+\section{Uniformity checklist}\label{sec:uniformity}
+The items that must be uniform in $\eta$, $a$, and the RG coefficients; their status is recorded in \S\ref{sec:map}:
+\begin{enumerate}[itemsep=1pt]
+\setcounter{enumi}{-1}
+\item \emph{Fibre level, proved.} The fibre log-Sobolev constant $2/N$ and the Gram bounds $[\frac1{19},\frac{16}{171}]$ are uniform in $a$ and in the exterior (Proposition~\ref{prop:Hstar}); every local coarse estimate is made on the good branch of Proposition~\ref{w:prop:dichotomy}. The ultraviolet constants $(\epsilon,\kappa,r)$ are the same in the twisted and untwisted sectors for an admissible construction (Theorem~\ref{thm:transfer}).
+\item $E_{\mathrm{osc}}$ of Definition~\ref{def:goodsets} (with \textup{(Eg)} for the density chain only); summability of $J_{vw}$ under \textup{(CM)} uniformly after $k_c$, with the mass-$1/\ell$ Combes--Thomas bound --- never $\sqrt{\rho_2}$.
+\item Openness of $V\mapsto\mathcal U_Q$ uniform in RG coefficients, and $\sup_V|\beta_{k_c}S_{k_c}|\le12\bar\beta$. Under the Wilson-form convention of Definition~\ref{def:goodsets} this is automatic; under a convention with general coefficients $c_i$ it is the hypothesis that the RG image stays in a compact class $\{|c_i|\le C_1\}$.
+\item Uniformity in $L$ of $M(L)=\|B\|_\infty+\|F_B\|_\infty+\|\nabla B\|_\infty$; the Uhlenbeck embedding $W^{1,p}\hookrightarrow L^\infty$ constant must not depend on $L$.
+\item Hypothesis H, i.e.\ Hypothesis~\ref{lem:31} $(*)$: the effective twist cost $Y_{k_c}=-\log\E[e^{-Y_Q}\mid\G_{k_c}]$ has conditional mean $\le C_0$ on an event of probability $\ge p$ (Remark~\ref{rem:Hcorr}); the twisted-minus-untwisted coupling difference satisfies $J^{(z)}_{vw}-J^{(1)}_{vw}=O(e^{-c|v-w|/\ell})\times O(\delta)$ on $A_z\cap E_{\mathrm{osc}}$.
+\item Open inputs of the gap chain (status, not closed): the uniform spectral gap of the conditioned fine measure, with constants independent of $a$, $L$ and $\eta$ (Lemma~\ref{lem:twoblockmix}); the oscillation bound (MF) for $\Phi_Q$ (identity (P-F) holds by definition, Remark~\ref{rem:PQdef}); and the definition of the fibre oscillation $\Delta$ on which the staple bound $\kappa_b(W)\le228\beta_{k_c}$ is to be applied.
+\end{enumerate}
+
+\paragraph{Dependencies (non-circular).}
+\[
+\text{(U)}:\ \text{mass }1/\ell\Rightarrow E_{\mathrm{osc}};\qquad\text{(H}_q\text{)}:\ E_{\mathrm{osc}}\Rightarrow\S3.2\Rightarrow(M)\Rightarrow\rho_2\ge\rho_{\min}=\bar c/\ell^2,
+\]
+\[
+E_{\mathrm{osc}}\overset{\text{Lem.~\ref{lem:HScoarse}}}{\Longrightarrow}\alpha_1>0\overset{\textup{(Mg)},\textup{(Off)},\textup{(CM)},\ \text{Lem.~\ref{lem:margin}}}{\Longrightarrow}\bar\alpha>0\overset{\textup{(U)}}{\Longrightarrow}\text{isolation},
+\]
+which is Theorem~\ref{thm:main}(i) on route (V).
+The single-block LSI does not use $\rho_2$; the $c$-dual switch is used in \S3.2 only as openness of $V\mapsto\mathcal U_Q$, not as a measure pushforward.
+
+\paragraph{Cost in the number of sites.} With $n=(\ell/a)^4$: the closed forms of Remark~\ref{rem:ladder} cost $O(1)$; $c_{\Haar}$ costs $O(q^{N-1})$ by quadrature of $j$ on the Cartan torus; $\|G_B\|$ costs $O(n)$ per Lanczos iteration; the tower over $k_c$ levels costs $\sum_kb^{-4k}n=O(n)$; a sampling test of $(*)$ costs $O(n)$ per sweep.
+\input{n_pgds}
+\section{Numerical methods and certificates}\label{app:numerics}
+\input{w_s11_open}
+\input{n_genesys}
+\input{n_arch}
+\input{n_twoblock}
+\begin{thebibliography}{99}\small
+
+\bibitem{AGS14} L.~Ambrosio, N.~Gigli, G.~Savar\'e, Metric measure spaces with Riemannian Ricci curvature bounded from below, \emph{Duke Math.\ J.} \textbf{163} (2014) 1405--1490.
+
+\bibitem{Amo74} D.~E.~Amos, Computation of modified Bessel functions and their ratios, \emph{Math.\ Comp.} \textbf{28} (1974) 239--251.
+
+\bibitem{Ati70} M.~F.~Atiyah, Resolution of singularities and division of distributions, \emph{Comm.\ Pure Appl.\ Math.} \textbf{23} (1970) 145--150.
+
+\bibitem{vEFS93} A.~C.~D.~van Enter, R.~Fern\'andez and A.~D.~Sokal, Regularity properties and pathologies of position-space renormalization-group transformations: scope and limitations of Gibbsian theory, \emph{J.\ Stat.\ Phys.} \textbf{72} (1993) 879--1167.
+
+\bibitem{DMS84} S.~Demko, W.~F.~Moss and P.~W.~Smith, Decay rates for inverses of band matrices, \emph{Math.\ Comp.} \textbf{43} (1984) 491--499.
+
+\bibitem{FS82} J.~Fr\"ohlich and T.~Spencer, Massless phases and symmetry restoration in abelian gauge theories and spin systems, \emph{Comm.\ Math.\ Phys.} \textbf{83} (1982) 411--454.
+
+\bibitem{Guth80} A.~H.~Guth, Existence proof of a nonconfining phase in four-dimensional $U(1)$ lattice gauge theory, \emph{Phys.\ Rev.\ D} \textbf{21} (1980) 2291--2307.
+
+\bibitem{Bal84a} T.~Ba{\l}aban, Propagators and renormalization transformations for lattice gauge theories. I, \emph{Comm.\ Math.\ Phys.} \textbf{95} (1984) 17--40.
+
+\bibitem{Bal84b} T.~Ba{\l}aban, Propagators and renormalization transformations for lattice gauge theories. II, \emph{Comm.\ Math.\ Phys.} \textbf{96} (1984) 223--250.
+
+\bibitem{Bal85a} T.~Ba{\l}aban, Averaging operations for lattice gauge theories, \emph{Comm.\ Math.\ Phys.} \textbf{98} (1985) 17--51.
+
+\bibitem{Bal85b} T.~Ba{\l}aban, Spaces of regular gauge field configurations on a lattice and gauge fixing conditions, \emph{Comm.\ Math.\ Phys.} \textbf{99} (1985) 75--102.
+
+\bibitem{Bal87} T.~Ba{\l}aban, Renormalization group approach to lattice gauge field theories. I, \emph{Comm.\ Math.\ Phys.} \textbf{109} (1987) 249--301.
+
+\bibitem{Bal88b} T.~Ba{\l}aban, Renormalization group approach to lattice gauge field theories. II, \emph{Comm.\ Math.\ Phys.} \textbf{116} (1988) 1--22.
+
+\bibitem{Bal88c} T.~Ba{\l}aban, Convergent renormalization expansions for lattice gauge theories, \emph{Comm.\ Math.\ Phys.} \textbf{119} (1988) 243--285.
+
+\bibitem{Bal89a} T.~Ba{\l}aban, Large field renormalization. I. The basic step of the $\mathbb R$ operation, \emph{Comm.\ Math.\ Phys.} \textbf{122} (1989) 175--202.
+
+\bibitem{Bal89b} T.~Ba{\l}aban, Large field renormalization. II. Localization, exponentiation, and bounds for the $\mathbb R$ operation, \emph{Comm.\ Math.\ Phys.} \textbf{122} (1989) 355--392.
+
+\bibitem{BBD24} R.~Bauerschmidt, T.~Bodineau, B.~Dagallier, Stochastic dynamics and the Polchinski equation: an introduction, \emph{Probab.\ Surveys} \textbf{21} (2024); arXiv:2307.07619.
+
+\bibitem{BBI01} D.~Burago, Yu.~Burago, S.~Ivanov, \emph{A Course in Metric Geometry}, Amer.\ Math.\ Soc., 2001.
+
+\bibitem{BCO12} L.~Bertini, E.~N.~M.~Cirillo, E.~Olivieri, A combinatorial proof of tree decay of semi-invariants, \href{https://arxiv.org/abs/1110.6034}{arXiv:1110.6034}.
+
+\bibitem{BCO99} L.~Bertini, E.~N.~M.~Cirillo, E.~Olivieri, Renormalization-group transformations under strong mixing conditions: Gibbsianness and convergence of renormalized interactions, \emph{J.\ Stat.\ Phys.} \textbf{97} (1999) 831--915, \href{https://arxiv.org/abs/cond-mat/9905434}{arXiv:cond-mat/9905434}.
+
+\bibitem{BE85} D.~Bakry, M.~\'Emery, Diffusions hypercontractives, in \emph{S\'eminaire de Probabilit\'es XIX}, Lecture Notes in Math.\ \textbf{1123}, Springer, 1985, 177--206.
+
+\bibitem{BFS79} D.~Brydges, J.~Fr\"ohlich, E.~Seiler, On the construction of quantized gauge fields. I. General results, \emph{Ann.\ Physics} \textbf{121} (1979) 227--284.
+
+\bibitem{BGL14} D.~Bakry, I.~Gentil, M.~Ledoux, \emph{Analysis and Geometry of Markov Diffusion Operators}, Grundlehren \textbf{348}, Springer, 2014.
+
+\bibitem{BH93} W.~Bruns, J.~Herzog, \emph{Cohen--Macaulay Rings}, Cambridge University Press, 1993.
+
+\bibitem{Bis09} M.~Biskup, Reflection positivity and phase transitions in lattice spin models, in \emph{Methods of Contemporary Mathematical Statistical Physics}, Lecture Notes in Math.\ 1970, Springer, 2009, 1--86.
+
+\bibitem{BL76} H.~J.~Brascamp, E.~H.~Lieb, On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation, \emph{J.\ Funct.\ Anal.} \textbf{22} (1976) 366--389.
+
+\bibitem{BPST75} A.~A.~Belavin, A.~M.~Polyakov, A.~S.~Schwartz, Yu.~S.~Tyupkin, Pseudoparticle solutions of the Yang--Mills equations, \emph{Phys.\ Lett.\ B} \textbf{59} (1975) 85--87.
+
+\bibitem{BtD85} T.~Br\"ocker, T.~tom~Dieck, \emph{Representations of Compact Lie Groups}, Springer, 1985.
+
+\bibitem{Cha21} S.~Chatterjee, A probabilistic mechanism for quark confinement, \emph{Comm.\ Math.\ Phys.} \textbf{385} (2021) 1007--1039; arXiv:2006.16229.
+
+\bibitem{CNS25} S.~Cao, R.~Nissim, S.~Sheffield, Expanded regimes of area law for lattice Yang--Mills theories, arXiv:2505.16585.
+
+\bibitem{CT73} J.~M.~Combes, L.~Thomas, Asymptotic behaviour of eigenfunctions for multiparticle Schr\"odinger operators, \emph{Comm.\ Math.\ Phys.} \textbf{34} (1973) 251--270.
+
+\bibitem{Dim11} J.~Dimock, The renormalization group according to Ba{\l}aban, I. Small fields, \emph{Rev.\ Math.\ Phys.} \textbf{25} (2013) 1330010; arXiv:1108.1335.
+
+\bibitem{Dim12} J.~Dimock, The renormalization group according to Ba{\l}aban, II. Large fields, \emph{J.\ Math.\ Phys.} \textbf{54} (2013) 092301; arXiv:1212.5562.
+
+\bibitem{Dim13} J.~Dimock, The renormalization group according to Ba{\l}aban, III. Convergence, \emph{Ann.\ Henri Poincar\'e} \textbf{15} (2014) 2133--2175; arXiv:1304.0705.
+
+\bibitem{DO81} B.~Durhuus, P.~Olesen, The spectral density for two-dimensional continuum QCD, \emph{Nucl.\ Phys.\ B} \textbf{184} (1981) 461--475.
+
+\bibitem{Dob68} R.~L.~Dobrushin, The description of a random field by means of conditional probabilities and conditions of its regularity, \emph{Theory Probab.\ Appl.} \textbf{13} (1968) 197--224.
+
+\bibitem{Dri89} B.~K.~Driver, YM$_2$: continuum expectations, lattice convergence, and lassos, \emph{Comm.\ Math.\ Phys.} \textbf{123} (1989) 575--616.
+
+\bibitem{DS87} R.~L.~Dobrushin, S.~B.~Shlosman, Completely analytical interactions: constructive description, \emph{J.\ Stat.\ Phys.} \textbf{46} (1987) 983--1014.
+
+\bibitem{Duf77} M.~Duflo, Op\'erateurs diff\'erentiels bi-invariants sur un groupe de Lie, \emph{Ann.\ Sci.\ \'Ecole Norm.\ Sup.} 10 (1977) 265--288.
+
+\bibitem{Dur80} B.~Durhuus, On the structure of gauge invariant classical observables in lattice gauge theories, \emph{Lett.\ Math.\ Phys.} \textbf{4} (1980) 515--522.
+
+\bibitem{DV80} V.~S.~Dotsenko, S.~N.~Vergeles, Renormalizability of phase factors in non-abelian gauge theory, \emph{Nucl.\ Phys.\ B} \textbf{169} (1980) 527--546.
+
+\bibitem{DV83} M.~D.~Donsker, S.~R.~S.~Varadhan, Asymptotic evaluation of certain Markov process expectations for large time. IV, \emph{Comm.\ Pure Appl.\ Math.} \textbf{36} (1983) 183--212.
+
+\bibitem{Eis95} D.~Eisenbud, \emph{Commutative Algebra with a View Toward Algebraic Geometry}, Springer, 1995.
+
+\bibitem{FILS78} J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb, B.~Simon, Phase transitions and reflection positivity.\ I.\ General theory and long range lattice models, \emph{Commun.\ Math.\ Phys.} \textbf{62} (1978) 1--34.
+
+\bibitem{Geo11} H.-O.~Georgii, \emph{Gibbs Measures and Phase Transitions}, 2nd ed., de Gruyter, 2011.
+
+\bibitem{AB06} C.~D.~Aliprantis and K.~C.~Border, \emph{Infinite Dimensional Analysis: A Hitchhiker's Guide}, 3rd ed., Springer, 2006.
+
+\bibitem{Fel71} W.~Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol.~II, 2nd ed., Wiley, 1971.
+
+\bibitem{GJ87} J.~Glimm, A.~Jaffe, \emph{Quantum Physics: A Functional Integral Point of View}, 2nd ed., Springer, 1987.
+
+\bibitem{GKS89} L.~Gross, C.~King, A.~Sengupta, Two dimensional Yang--Mills theory via stochastic differential equations, \emph{Ann.\ Physics} \textbf{194} (1989) 65--112.
+
+\bibitem{Gro75} L.~Gross, Logarithmic Sobolev inequalities, \emph{Amer.\ J.\ Math.} \textbf{97} (1975) 1061--1083.
+
+\bibitem{Gut80} A.~H.~Guth, Existence proof of a nonconfining phase in four-dimensional U(1) lattice gauge theory, \emph{Phys.\ Rev.\ D} \textbf{21} (1980) 2291--2307.
+
+\bibitem{Gut83} S.~Gutt, An explicit $*$-product on the cotangent bundle of a Lie group, \emph{Lett.\ Math.\ Phys.} 7 (1983) 249--258.
+
+\bibitem{GW73} D.~J.~Gross, F.~Wilczek, Ultraviolet behavior of non-abelian gauge theories, \emph{Phys.\ Rev.\ Lett.} \textbf{30} (1973) 1343--1346.
+
+\bibitem{GW80} D.~J.~Gross, E.~Witten, Possible third-order phase transition in the large-$N$ lattice gauge theory, \emph{Phys.\ Rev.\ D} \textbf{21} (1980) 446--453.
+
+\bibitem{Kul03} C.~K\"ulske, Concentration inequalities for functions of Gibbs fields with application to diffraction and random Gibbs measures, \emph{Commun.\ Math.\ Phys.} \textbf{239} (2003) 29--51.
+
+\bibitem{KS75} J.~Kogut, L.~Susskind, Hamiltonian formulation of Wilson's lattice gauge theories, \emph{Phys.\ Rev.\ D} \textbf{11} (1975) 395--408.
+
+\bibitem{Cre77} M.~Creutz, Gauge fixing, the transfer matrix, and confinement on a lattice, \emph{Phys.\ Rev.\ D} \textbf{15} (1977) 1128--1136.
+
+\bibitem{Hat02} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\bibitem{Hel78} S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces}, Academic Press, 1978.
+
+\bibitem{Hop63} E.~Hopf, An inequality for positive linear integral operators, \emph{J.\ Math.\ Mech.} \textbf{12} (1963) 683--692.
+
+\bibitem{HS87} R.~Holley, D.~Stroock, Logarithmic Sobolev inequalities and stochastic Ising models, \emph{J.\ Stat.\ Phys.} \textbf{46} (1987) 1159--1194.
+
+\bibitem{Ito85}
+K.~R.~Ito, Permanent quark confinement in four-dimensional hierarchical lattice gauge theories of Migdal--Kadanoff type, \emph{Phys.\ Rev.\ Lett.} \textbf{55} (1985) 558--561.
+
+\bibitem{Kan08} T.~Kanazawa, Generalizing the Tomboulis--Yaffe inequality to SU(N) lattice gauge theories and general classical spin systems, arXiv:0808.3442.
+
+\bibitem{Kat66} T.~Kato, \emph{Perturbation Theory for Linear Operators}, Springer, 1966.
+
+\bibitem{KN69} S.~Kobayashi, K.~Nomizu, \emph{Foundations of Differential Geometry}, Vol.~II, Interscience, 1969.
+
+\bibitem{Kon03} M.~Kontsevich, Deformation quantization of Poisson manifolds, \emph{Lett.\ Math.\ Phys.} 66 (2003) 157--216.
+
+\bibitem{KM98} D.~Y.~Kleinbock, G.~A.~Margulis, Flows on homogeneous spaces and Diophantine approximation on manifolds, \emph{Ann.\ of Math.} \textbf{148} (1998) 339--360.
+
+\bibitem{KP86} R.~Koteck\'y, D.~Preiss, Cluster expansion for abstract polymer models, \emph{Comm.\ Math.\ Phys.} \textbf{103} (1986) 491--498.
+
+\bibitem{Led01} M.~Ledoux, \emph{The Concentration of Measure Phenomenon}, Amer.\ Math.\ Soc., 2001.
+
+\bibitem{Lev03} T.~L\'evy, Yang--Mills measure on compact surfaces, \emph{Mem.\ Amer.\ Math.\ Soc.} \textbf{166} (2003), no.~790.
+
+\bibitem{LSW80} M.~L\"uscher, K.~Symanzik, P.~Weisz, Anomalies of the free loop wave equation in the WKB approximation, \emph{Nucl.\ Phys.\ B} \textbf{173} (1980) 365--396.
+
+\bibitem{Lus10} M.~L\"uscher, Properties and uses of the Wilson flow in lattice QCD, \emph{JHEP} \textbf{08} (2010) 071.
+
+\bibitem{Lus77} M.~L\"uscher, Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories, \emph{Comm.\ Math.\ Phys.} \textbf{54} (1977) 283--292.
+
+\bibitem{LW11} M.~L\"uscher, P.~Weisz, Perturbative analysis of the gradient flow in non-abelian gauge theories, \emph{JHEP} \textbf{02} (2011) 051.
+
+\bibitem{LY86} P.~Li, S.-T.~Yau, On the parabolic kernel of the Schr\"odinger operator, \emph{Acta Math.} \textbf{156} (1986) 153--201.
+
+\bibitem{Mar13} K.~Marton, An inequality for relative entropy and logarithmic Sobolev inequalities in Euclidean spaces, \emph{J.\ Funct.\ Anal.} \textbf{264} (2013) 34--61.
+
+\bibitem{Mig75} A.~A.~Migdal, Recursion equations in gauge field theories, \emph{Sov.\ Phys.\ JETP} \textbf{42} (1975) 413--418.
+
+\bibitem{MMS79} R.~Marra, S.~Miracle-Sol\'e, On the statistical mechanics of the gauge invariant Ising model, \emph{Comm.\ Math.\ Phys.} \textbf{67} (1979) 233--240.
+
+\bibitem{MP79} G.~Mack, V.~B.~Petkova, Comparison of lattice gauge theories with gauge groups $Z_2$ and $SU(2)$, \emph{Ann.\ Phys.} \textbf{123} (1979) 442--467.
+
+\bibitem{MuellerWeissler82} C.~E.~Mueller and F.~B.~Weissler, Hypercontractivity for the heat semigroup for ultraspherical polynomials and on the $n$-sphere, \emph{J.\ Funct.\ Anal.} \textbf{48} (1982) 252--283.
+
+\bibitem{OAI26} OpenAI, Lean sources for a construction of the continuum limit of four-dimensional Wilson lattice gauge theory, submitted October 28, 2026; repository \texttt{yang-mills-group/OpenAI-YM-20261028}.
+
+\bibitem{Oli88} E.~Olivieri, On a cluster expansion for lattice spin systems: a finite size condition for the convergence, \emph{J.\ Stat.\ Phys.} \textbf{50} (1988) 1179--1200, \href{https://doi.org/10.1007/BF01019160}{doi:10.1007/BF01019160}.
+
+\bibitem{OP90} E.~Olivieri, P.~Picco, Cluster expansion for $d$-dimensional lattice systems and finite-volume factorization properties, \emph{J.\ Stat.\ Phys.} \textbf{59} (1990) 221--256, \href{https://doi.org/10.1007/BF01015569}{doi:10.1007/BF01015569}.
+
+\bibitem{OR07} F.~Otto, M.~G.~Reznikoff, A new criterion for the logarithmic Sobolev inequality and two applications, \emph{J.\ Funct.\ Anal.} \textbf{243} (2007) 121--157.
+
+\bibitem{OS73} K.~Osterwalder, R.~Schrader, Axioms for Euclidean Green's functions, \emph{Comm.\ Math.\ Phys.} \textbf{31} (1973) 83--112.
+
+\bibitem{OS75} K.~Osterwalder, R.~Schrader, Axioms for Euclidean Green's functions.\ II, \emph{Comm.\ Math.\ Phys.} \textbf{42} (1975) 281--305.
+
+\bibitem{OS78} K.~Osterwalder, E.~Seiler, Gauge field theories on a lattice, \emph{Ann.\ Phys.} \textbf{110} (1978) 440--471.
+
+\bibitem{Per02} G.~Perelman, The entropy formula for the Ricci flow and its geometric applications, arXiv:math/0211159 (2002).
+
+\bibitem{Ple75} J.~F.~Pleba\'nski, Some solutions of complex Einstein equations, \emph{J.\ Math.\ Phys.} \textbf{16} (1975) 2395--2402.
+
+\bibitem{Pol73} H.~D.~Politzer, Reliable perturbative results for strong interactions?, \emph{Phys.\ Rev.\ Lett.} \textbf{30} (1973) 1346--1349.
+
+\bibitem{Pol80} A.~M.~Polyakov, Gauge fields as rings of glue, \emph{Nucl.\ Phys.\ B} \textbf{164} (1980) 171--188.
+
+\bibitem{Raj12} T.~Rajala, Local Poincar\'e inequalities from stable curvature conditions on metric spaces, \emph{Calc.\ Var.\ Partial Differential Equations} \textbf{44} (2012) 477--494.
+
+\bibitem{Rot64} G.-C.~Rota, On the foundations of combinatorial theory I. Theory of M\"obius functions, \emph{Z.\ Wahrscheinlichkeitstheorie verw.\ Gebiete} \textbf{2} (1964) 340--368.
+
+\bibitem{Rothaus81} O.~S.~Rothaus, Diffusion on compact Riemannian manifolds and logarithmic Sobolev inequalities, \emph{J.\ Funct.\ Anal.} \textbf{42} (1981) 102--109.
+
+\bibitem{RvH14} P.~Rebeschini, R.~van Handel, Comparison theorems for Gibbs measures, \emph{J.\ Stat.\ Phys.} \textbf{157} (2014) 234--281, \href{https://doi.org/10.1007/s10955-014-1087-7}{doi:10.1007/s10955-014-1087-7}; \href{https://arxiv.org/abs/1308.4117}{arXiv:1308.4117}.
+
+\bibitem{Sei82} E.~Seiler, \emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics}, Lecture Notes in Physics \textbf{159}, Springer, 1982.
+
+\bibitem{SZ92} D.~Stroock, B.~Zegarli\'nski, The logarithmic Sobolev inequality for discrete spin systems on a lattice, \emph{Comm.\ Math.\ Phys.} \textbf{149} (1992) 175--193.
+
+\bibitem{SZZ23} H.~Shen, R.~Zhu, X.~Zhu, A stochastic analysis approach to lattice Yang--Mills at strong coupling, \emph{Comm.\ Math.\ Phys.} \textbf{400} (2023) 805--851.
+
+\bibitem{Tep98} M.~Teper, Glueball masses and other physical properties of $SU(N)$ gauge theories in $D=3+1$: a review of lattice results for theorists, arXiv:hep-th/9812187.
+
+\bibitem{tH76} G.~'t~Hooft, Computation of the quantum effects due to a four-dimensional pseudoparticle, \emph{Phys.\ Rev.\ D} \textbf{14} (1976) 3432--3450.
+
+\bibitem{tH79} G.~'t~Hooft, A property of electric and magnetic flux in non-abelian gauge theories, \emph{Nucl.\ Phys.\ B} \textbf{153} (1979) 141--160.
+
+\bibitem{tH81} G.~'t~Hooft, Some twisted self-dual solutions for the Yang--Mills equations on a hypertorus, \emph{Comm.\ Math.\ Phys.} \textbf{81} (1981) 267--275.
+
+\bibitem{TY85} E.~T.~Tomboulis, L.~G.~Yaffe, Finite temperature SU(2) lattice gauge theory, \emph{Comm.\ Math.\ Phys.} \textbf{100} (1985) 313--341.
+
+\bibitem{Uhl82} K.~K.~Uhlenbeck, Connections with $L^p$ bounds on curvature, \emph{Comm.\ Math.\ Phys.} \textbf{83} (1982) 31--42.
+
+\bibitem{vdBM94} J.~van den Berg, C.~Maes, Disagreement percolation in the study of Markov fields, \emph{Ann.\ Probab.} \textbf{22} (1994) 749--763.
+
+\bibitem{Wil74} K.~G.~Wilson, Confinement of quarks, \emph{Phys.\ Rev.\ D} \textbf{10} (1974) 2445--2459.
+
+\bibitem{Wit91} E.~Witten, On quantum gauge theories in two dimensions, \emph{Comm.\ Math.\ Phys.} \textbf{141} (1991) 153--209.
+
+\bibitem{YMG26} Yang--Mills group (M.~R.~Douglas, A.~Jaffe, R.~Nissim, F.~Rajasekaran, et al.), Validation of the OpenAI Yang--Mills construction, release of November 10, 2026; repository \texttt{yang-mills-group/YM}, \texttt{docs/assessment-1.pdf}.
+
+\bibitem{Zeg92} B.~Zegarli\'nski, Dobrushin uniqueness theorem and logarithmic Sobolev inequalities, \emph{J.\ Funct.\ Anal.} \textbf{105} (1992) 77--111.
+
+\bibitem{AT20} A.~Athenodorou and M.~Teper, The glueball spectrum of $SU(3)$ gauge theory in $3+1$ dimensions, arXiv:2007.06422 [hep-lat] (2020).
+
+\bibitem{BN95} D.~Bar-Natan, On the Vassiliev knot invariants, \emph{Topology} \textbf{34} (1995) 423--472.
+
+\bibitem{Kon93} M.~Kontsevich, Vassiliev's knot invariants, \emph{Adv.\ Soviet Math.} \textbf{16} (1993) 137--150.
+
+\bibitem{PW81} G.~Parisi, Y.-S.~Wu, Perturbation theory without gauge fixing, \emph{Sci.\ Sinica} \textbf{24} (1981) 483--496.
+
+\bibitem{UY08} M.~{\"U}nsal, L.~G.~Yaffe, Center-stabilized Yang--Mills theory: confinement and large $N$ volume independence, \emph{Phys.\ Rev.\ D} \textbf{78} (2008) 065035.
+
+\bibitem{Zwa81} D.~Zwanziger, Covariant quantization of gauge fields without Gribov ambiguity, \emph{Nucl.\ Phys.\ B} \textbf{192} (1981) 259--269.
+\end{thebibliography}
+\input{forkF1_appendix}
+
+\end{document}

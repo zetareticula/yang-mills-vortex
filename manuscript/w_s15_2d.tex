@@ -1,0 +1,261 @@
+\subsection{An exactly solvable two-dimensional instance of the modified reduction}\label{w:sec:2d}
+This section closes the reduction in two dimensions. Every hypothesis used by Theorem~A and by the finite-size route of \S\ref{w:sec:FS} is proved there, uniformly in the lattice spacing, for the Wilson action along its trajectory. Two features of two dimensions make this possible, and neither is available in four.
+\begin{itemize}[leftmargin=*]
+\item Block decimation is exact.
+\item The coarse theory at a physical scale $\ell$ is automatically at strong coupling once $g^2\ell^2$ is large.
+\end{itemize}
+The section therefore tests the logic and the infrared half of the argument. It does not test the four-dimensional ultraviolet problem or the crossover (Remark~\ref{w:rem:2dwhat}).
+
+\subsubsection{Model and trajectory}
+Let $\Lambda$ be a two-dimensional torus with spacing $a$, and let $w_\beta(U)=e^{-\beta\sigma(U)}/z_\beta$ be the normalized Wilson plaquette weight, a class function with $\int w_\beta\,d\Haar=1$. In two dimensions $g^2$ has dimension mass$^2$, and the trajectory is
+\[
+\beta(a)=\frac{N}{g^2a^2}
+\]
+for a fixed physical coupling $g>0$. We use the bi-invariant metric of \S\ref{w:sec:setting}, the Laplacian $\Delta$ with $-\Delta\chi_R=C_2(R)\chi_R$, and the heat kernel $p_t=\sum_Rd_Re^{-tC_2(R)/2}\chi_R$ of $\partial_t=\frac12\Delta$, with $p_0=\delta_{\mathbf 1}$. Write $n_G=N^2-1$. Fix a physical block length $\ell$ and put $n=\ell/a$, assumed to be an integer, and $X=g^2\ell^2$. Then $n^2=X\beta/N$.
+
+\subsubsection{Exact decimation}
+\begin{lemma}[Disks]\label{w:lem:disk}
+Let $D$ be an $n\times n$ square of plaquettes. Integrating the links of $D$ that do not lie on $\partial D$ against Haar measure gives
+\[
+\int\prod_{p\in D}w(U_p)\prod_{\ell\ \mathrm{interior}}dU_\ell=w^{*n^2}(U_{\partial D})
+\]
+for every integrable class function $w$, where $U_{\partial D}$ is the holonomy of $\partial D$.
+\end{lemma}
+\begin{proof}
+Add the plaquettes in row-major order. The $k$-th plaquette meets the region $D_{k-1}$ already built in a path $\gamma$ of one or two links, which lies on $\partial D_{k-1}$ and becomes interior. Both the weight of $D_{k-1}$ (by induction a class function of its boundary holonomy) and $w(U_{p_k})$ depend on the links of $\gamma$ only through their product $g_\gamma$. That product is Haar distributed when its links are. With $U_{\partial D_{k-1}}\sim\varepsilon g_\gamma$ and $U_{p_k}\sim g_\gamma^{-1}\delta$ up to conjugation, $\int f(\varepsilon g)h(g^{-1}\delta)\,dg=(f*h)(\varepsilon\delta)$, and $\varepsilon\delta$ is the boundary holonomy of $D_k$.
+\end{proof}
+
+\begin{proposition}[Exact block theory]\label{w:prop:2dblock}
+Tile $\Lambda$ by $n\times n$ blocks. For a coarse edge $e$, let $V_e$ be the ordered product of the $n$ fine links along it. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item the law of $(V_e)$ is the lattice gauge theory on the coarse torus with plaquette weight $w_\ell:=w_\beta^{*n^2}$;
+\item conditionally on all fine links on block edges, the interiors of distinct blocks are independent.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The interior link sets of distinct blocks are disjoint, and each plaquette lies in one block, which gives (ii). By Lemma~\ref{w:lem:disk}, integrating the interiors leaves $\prod_{\square}w_\ell(U_{\partial\square})$, and $U_{\partial\square}$ is the product of the four $V_e^{\pm1}$. The change of variables $(U_1,\dots,U_n)\mapsto(U_1,\dots,U_{n-1},U_1\cdots U_n)$ along each edge preserves Haar measure, which gives (i).
+\end{proof}
+In the language of \S\ref{w:sec:FS}, the block interaction at scale $\ell$ is the single-plaquette interaction $-\log w_\ell$, of range $1$ for every $a$, and it is bounded uniformly in $a$ once $u_\ell<1$ (Proposition~\ref{w:prop:2dsmall}). Its convergence as $a\to0$ is Theorem~\ref{w:thm:2dconv} below. By (ii) and the Markov property, the conditional means of observables inside a block are functions of that block's edges. So the quasi-locality clause \hlink{w:hyp:Ustar}{(U$_*$)}(iii) holds with range zero.
+
+\subsubsection{Uniform smallness of the coarse activity}
+\begin{lemma}[Heat-kernel minorant]\label{w:lem:minorant}
+There are $\kappa\in(0,1]$ and $c_0\in(0,\frac12]$, depending only on $N$, such that $w_\beta\ge c_0\,p_{\kappa/\beta}$ for all $\beta\ge1$.
+\end{lemma}
+\begin{proof}
+By \eqref{w:eq:sigma}, $\sigma\le d^2/(2N)$. With eigenangles $|\theta_j|\le\pi$ and $1-\cos\theta\ge2\theta^2/\pi^2$, also $\sigma\ge2d^2/(\pi^2N)$. The Haar volume of a ball satisfies $c_Nr^{n_G}\le\Haar(B_r)\le C_Nr^{n_G}$: the lower bound is the Bishop--Gromov bound of Lemma~\ref{w:lem:plaqenergy}, and the upper bound is volume comparison for nonnegative Ricci curvature. Together these give $z_\beta\le C'_N\beta^{-n_G/2}$, hence $w_\beta(U)\ge\beta^{n_G/2}e^{-\beta d^2/(2N)}/C'_N$. The Li--Yau bound for manifolds of nonnegative Ricci curvature \cite{LY86}, combined with the volume bound, gives $p_s(U)\le C''_Ns^{-n_G/2}e^{-d^2/(5s)}$ for $0<s\le1$. Take $s=\kappa/\beta$ with $\kappa=\min(1,2N/5)$, so that $\beta d^2/(5\kappa)\ge\beta d^2/(2N)$. Then $w_\beta/p_s\ge\kappa^{n_G/2}/(C'_NC''_N)$; take $c_0$ the minimum of this and $\frac12$.
+\end{proof}
+
+\begin{proposition}[Uniform activity bound]\label{w:prop:2dsmall}
+There are $C_1,X_1$ depending only on $N$ such that, for $X=g^2\ell^2\ge X_1$ and every $\beta\ge1$,
+\[
+u_\ell:=\|w_\ell-1\|_\infty\le u(X):=\eta\Big(\frac{c_0\kappa X}{2N}\Big)+C_1e^{-c_0X/(18N)},\qquad \eta(t)=\sum_{R\ne1}d_R^2e^{-tC_2(R)/2}.
+\]
+In particular, $u_\ell\to0$ as $g\ell\to\infty$, uniformly in $a\le a_*:=g^{-1}\sqrt N$.
+\end{proposition}
+\begin{proof}
+Write $s=\kappa/\beta$ and $w_\beta=c_0p_s+(1-c_0)\nu$. By Lemma~\ref{w:lem:minorant}, $\nu$ is a probability density and a class function. Class functions commute under convolution, so
+\[
+w_\ell-1=\sum_{k=0}^{n^2}\binom{n^2}{k}c_0^k(1-c_0)^{n^2-k}\big(p_{ks}*\nu^{*(n^2-k)}-1\big).
+\]
+Convolution with a probability measure does not increase $\|\cdot-1\|_\infty$, and $\|p_t-1\|_\infty\le\eta(t)$ decreases in $t$. Put $t_0=c_0\kappa X/(2N)$, so that $ks\ge t_0$ exactly when $k\ge c_0n^2/2$. The terms with $ks\ge t_0$ contribute at most $\eta(t_0)$.
+
+Each remaining term is at most $C_1\beta^{n_G/2}$, because $\|p_s\|_\infty\le C''_Ns^{-n_G/2}$ and $\|\nu\|_\infty\le\|w_\beta\|_\infty/(1-c_0)\le2/z_\beta\le C\beta^{n_G/2}$. Their total binomial weight is the probability that a $\mathrm{Bin}(n^2,c_0)$ variable is below half its mean $\mu=c_0n^2=c_0X\beta/N$. By Chernoff's bound this is at most $e^{-\mu/18}$ once $\mu\ge6$.
+
+Finally, $\sup_{\beta\ge1}\beta^{n_G/2}e^{-\lambda\beta}=e^{-\lambda}$ for $\lambda=c_0X/(18N)\ge n_G/2$.
+\end{proof}
+For the heat-kernel action $w_\beta=p_{N/\beta}$, Proposition~\ref{w:prop:2dblock} gives $w_\ell=p_{X}$ exactly, for every $a$. The coarse theory then does not depend on $a$ at all, and $u_\ell=\eta(X)$. For the Wilson action, $w_\ell\to p_X$ as $a\to0$ is the classical heat-kernel limit; it is not needed here.
+
+\subsubsection{The block interaction converges}
+We now prove the convergence clause of \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)} in two dimensions: the block variables have a Gibbs description, and their interaction converges in the required norm. Fix $X=g^2\ell^2$, put $n=\ell/a$, so that $\beta=Nn^2/X$, and write $w^{(n)}_\ell=w_\beta^{*n^2}$.
+
+\begin{lemma}[Laplace limit of the character coefficients]\label{w:lem:laplace}
+For every irreducible $R$, $\beta\,(1-a_R(\beta))\to\frac N2C_R$ as $\beta\to\infty$, where $a_R(\beta)=d_R^{-1}\int\chi_R\,w_\beta\,d\Haar$ is real and $C_R\ge0$ is the Casimir eigenvalue, $\Delta\chi_R=-C_R\chi_R$.
+\end{lemma}
+\begin{proof}
+$w_\beta(U)=w_\beta(U^{-1})$, so $a_R$ is real. Put $f=1-\Re\chi_R/d_R\ge0$, so that $1-a_R=\int f\,w_\beta$. Away from the identity, if $d(U,\mathbf 1)\ge\delta$ then $\sigma\ge2\delta^2/(\pi^2N)$ and $z_\beta\ge c\beta^{-n_G/2}$, as in Lemma~\ref{w:lem:minorant}, so the region contributes $O(\beta^{1+n_G/2}e^{-2\beta\delta^2/(\pi^2N)})\to0$ to $\beta\int fw_\beta$. Near the identity write $U=e^H$ with $|H|<\delta$. For antihermitian $H$, $\Re\Tr H^3=0$ and $\Re\Tr\rho_R(H)^3=0$, while $\Tr\rho_R(H)=0$ because $\mathfrak{su}(N)$ is perfect. Hence
+\[
+\sigma(e^H)=\frac{|H|^2}{2N}+O(|H|^4),\qquad f(e^H)=q_R(H)+O(|H|^4),\qquad q_R(H)=-\frac{\Tr\rho_R(H)^2}{2d_R}.
+\]
+Haar measure has a smooth density $J(H)$ with $J(0)>0$ in these coordinates. Substituting $H=h/\sqrt\beta$ and using dominated convergence, $\beta\int fw_\beta\to\mathbb E\,q_R(G)$, where $G$ is Gaussian on $\mathfrak{su}(N)$ with covariance $N$ times the identity in an orthonormal basis $(E_i)$. Since $\sum_i\rho_R(E_i)^2=-C_R\mathbf 1$, $\mathbb E\,q_R(G)=-\frac N{2d_R}\sum_i\Tr\rho_R(E_i)^2=\frac N2C_R$.
+\end{proof}
+
+\begin{theorem}[Convergence of the effective interaction in two dimensions]\label{w:thm:2dconv}
+For $X\ge X_1$, $w^{(n)}_\ell\to p_X$ uniformly on $SU(N)$ as $n\to\infty$, uniformly for $X$ in compact subsets of $[X_1,\infty)$. Consequently the block interactions $\Phi^{(n)}=-\log w^{(n)}_\ell$ converge to $\Phi^{(\infty)}=-\log p_X$ in every norm $\|\cdot\|_\kappa$, and \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)} holds in two dimensions with $a_*=\ell$, including its convergence clause.
+\end{theorem}
+\begin{proof}
+\emph{Coefficients.} $a_R(w^{(n)}_\ell)=a_R(\beta)^{n^2}=\exp\big(n^2\log a_R(\beta)\big)$. By Lemma~\ref{w:lem:laplace}, $\log a_R(\beta)=-\frac{NC_R}{2\beta}+o(\beta^{-1})$, and $n^2=X\beta/N$, so $a_R(w^{(n)}_\ell)\to e^{-XC_R/2}=a_R(p_X)$ for every $R$.
+
+\emph{Equicontinuity.} By Lemma~\ref{w:lem:minorant}, $w_\beta=c_0p_s+(1-c_0)\nu$ with $s=\kappa/\beta$, and expanding the convolution power gives $w^{(n)}_\ell=S_1+S_2$. Here $S_1$ collects the terms with at least $c_0n^2/2$ heat-kernel factors. Each is $p_{ks}*\nu'$ with $ks\ge t_0=c_0\kappa X/(2N)$ and $\nu'$ a probability measure, so $\|\nabla S_1\|_\infty\le\|\nabla p_{t_0}\|_\infty$ uniformly in $n$. Indeed $p_{ks}=p_{t_0}*p_{ks-t_0}$, and for a bi-invariant metric $|\nabla f|$ is invariant under translations, so convolving with a probability measure does not increase $\|\nabla f\|_\infty$. $S_2$ is the rest. As in the proof of Proposition~\ref{w:prop:2dsmall}, $\|S_2\|_\infty\le C\beta^{n_G/2}e^{-c_0n^2/8}=C\beta^{n_G/2}e^{-c_0X\beta/(8N)}\to0$.
+
+\emph{Uniform convergence.} $(S_1)_n$ is uniformly bounded and equicontinuous, so every subsequence has a uniformly convergent subsequence, by Arzel\`a--Ascoli. Its limit has the character coefficients of $p_X$, by the first step and $S_2\to0$, so it equals $p_X$. Hence $S_1\to p_X$ and $w^{(n)}_\ell\to p_X$ uniformly. Uniformity in $X$ on compact sets follows because all constants are monotone in $X$.
+
+\emph{The norm.} By Proposition~\ref{w:prop:2dsmall}, $w^{(n)}_\ell$ and $p_X$ take values in $[1-u(X),1+u(X)]\subset[\frac12,\frac32]$, so $|\log w-\log p|\le2|w-p|$. A single-plaquette interaction has $\|\Phi\|_\kappa=c_\kappa\sup|\Phi_\square|$, with $c_\kappa$ depending only on $\kappa$ and the plaquette geometry.
+\end{proof}
+
+\subsubsection{Closure}
+\begin{theorem}[The modified reduction closes in two dimensions]\label{w:thm:2dclose}
+Let $b>0$, and suppose $g^2\ell^2$ is so large that $u(g^2\ell^2)\le e^{-4(2+b)}/32$. Then, uniformly in $a\le a_*$ and in the volume, for the coarse theory at scale $\ell$ with coarse links as blocks:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item it satisfies \hlink{w:def:ES}{(ES)} with $\kappa_s=2+b$, $r=\frac1{32}$, $a_0=1$, and hence \hlink{w:def:TG}{(TG)} and \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)}, with Wilson-loop sources under the weighted budget $|J|e^{(2+b)|C|}\le\frac1{32}$;
+\item its activities satisfy the central covariance \hlink{w:hyp:P2}{(P2)};
+\item it lies in the Dobrushin region: $\alpha_m\le9u(g^2\ell^2)e^m$ for every $m\ge0$, so it satisfies the finite-size condition $\varepsilon_K<\varepsilon_0(2,K)$ for all large $K$, uniformly in $a$ and over boundary conditions;
+\item coarse Wilson loops cluster exponentially. For every coarse loop $C$ enclosing $A\le|\Lambda|/2$ coarse plaquettes, every representation $R$ of nonzero $N$-ality, and $W_R=\chi_R/d_R$,
+\[
+|\langle W_R(C)\rangle|\le32\,e^{(2+b)|C|-2bA}.
+\]
+For families of loops with $|C|=o(A)$, the string tension in physical units is therefore at least $2b/\ell^2$, uniformly in $a$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The proof of Proposition~\ref{w:prop:TGstrong} applies to any plaquette weight with $|w-1|\le u$. In two dimensions each link lies in two plaquettes, so its condition reads $2ue^{4(2+b)}+2r\le\frac18$, which holds. \hlink{w:def:TG}{(TG)} then follows from Theorem~\ref{w:thm:TGES}(i), and \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} from \hlink{w:def:ES}{(ES)}.
+
+(b) Activities are integrals over the links of their support $Y$ of products of $w_\ell(U_p)-1$ and $e^{J_iF_i}-1$. A substitution $U\mapsto z^mU$ with $\delta m=0$ on the plaquettes of the cluster leaves those $U_p$ unchanged, multiplies each loop source by its central phase, and preserves Haar measure.
+
+(c) Let $\Phi_\square=-\log w_\ell(U_\square)$. Since $1-u\le w_\ell\le1+u$ with $u\le\frac14$, $\delta(\Phi_\square)\le\log\frac{1+u}{1-u}\le3u$. A coarse plaquette involves $4$ links and has diameter $1$, and each link lies in $2$ plaquettes, so $\alpha_m\le\frac12\cdot2\cdot3\cdot3u\,e^m=9ue^m$. Theorem~\ref{w:thm:dobFS} applies.
+
+(d) Clustering is Corollary~\ref{w:cor:P1w}. For the area law, repeat the proof of Theorem~A(c) on the coarse torus. A cluster whose plaquettes miss a coarse plaquette inside $C$ and one outside is killed by (b), using the two-dimensional case of Lemma~\ref{w:lem:dualpath}: the dual path may cross the cluster. A surviving cluster therefore contains at least $A$ plaquettes, hence at least $2A$ links, since each link lies in at most two plaquettes. Every contributing cluster contains a fixed link of $C$. Cauchy's estimate with radius $\frac1{32}e^{-(2+b)|C|}$, together with $\sum_{Y\ni\ell}\sup|\Phi(Y)|e^{b|Y|}\le1$, gives the stated estimate.
+\end{proof}
+How large can $b$ be? For $t\ge1$, $\eta(t)\le\eta(1)e^{-(t-1)C_f/2}$, since the fundamental Casimir $C_f$ is the smallest nonzero one. So $u(X)\le e^{-4(2+b)}/32$ holds as soon as both $\frac{c_0\kappa C_f}{4N}X-\frac{C_f}2$ and $\frac{c_0}{18N}X$ exceed $4(2+b)+\log(64\max(\eta(1),C_1))$. Hence one may take
+\[
+b=c_NX-C_N,\qquad c_N=\frac{c_0}{4N}\min\Big(\frac{\kappa C_f}4,\frac1{18}\Big),
+\]
+with $C_N$ depending only on $N$. The string tension bound $2b/\ell^2\ge2c_Ng^2-2C_N/\ell^2$ is then of order $g^2$ for large $g\ell$, as it must be, since the exact continuum string tension in the representation $R$ is $g^2C_2(R)/2$. The constant $c_N$ is not sharp.
+
+\begin{corollary}[The crossover condition holds in two dimensions]\label{w:cor:2ddob}
+Fix $m>0$. If $g^2\ell^2\ge X_2(N,m)$, where $X_2$ is defined by $9u(X_2)e^m=\frac12$, then for every $a\le a_*$ the exact block interaction at scale $\ell$ satisfies $\alpha_m\le\frac12$. Hence the two-dimensional analogues of \hlink{w:hyp:CRK}{(C$_{R,K}$)} and of the hypothesis of Theorem~\ref{w:thm:dobgap} hold along the whole trajectory, with no limit $a\to0$ taken.
+\end{corollary}
+\begin{proof}
+Part~(c) of Theorem~\ref{w:thm:2dclose} and Proposition~\ref{w:prop:2dsmall}; $u$ is decreasing in $X$ for $X\ge X_1$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig_2d_crossover.pdf}
+\caption{The two-dimensional crossover, computed exactly for $SU(2)$. The block weight at scale $\ell=na$ is $w=\sum_jd_ja_j(\beta)^{n^2}\chi_j$ with $a_j=I_{2j+1}(\beta)/I_1(\beta)$, and $\alpha_0=3\log(\max w/\min w)$. (a) $\alpha_0$ against $X=g^2\ell^2$ along the trajectory $\beta=2n^2/X$, for $n=1,2,4$ and for the heat-kernel limit; in the heat-kernel limit it falls below $1$, the Dobrushin threshold, at $X\approx4.25$, and below $\frac12$ at $X\approx5.16$. The latter is the exact value of the threshold that Corollary~\ref{w:cor:2ddob} bounds conservatively, for $m=0$. (b) $\alpha_0$ along exact decimation from three bare couplings: the bare value is $6\beta$, and the depth at which the threshold is crossed grows like $\frac12\log_2\beta$. Extrema of $w$ are taken at $\theta=0,\pi$, evaluated in high-precision decimal arithmetic where double precision cancels; on all well-conditioned cases a $2000$-point grid confirms that the extrema lie there.}\label{w:fig:2dcross}
+\end{figure}
+
+At the fine scale the opposite holds. The bare Wilson action has $\alpha_m\ge\frac12\cdot2\cdot3\cdot\delta(\beta\sigma)$ with $\delta(\beta\sigma)\ge\beta$, which tends to infinity along the trajectory. Exact decimation therefore carries the system from far outside the Dobrushin region at the lattice scale into it at the physical scale. This is the two-dimensional instance of the crossover.
+
+\begin{proposition}[Entry depth in two dimensions]\label{w:prop:entrydepth}
+Let $d=2$, heat-kernel action, and $X'=g^2(L^ka)^2$ the physical area of the block at depth $k$. Then
+\[
+\alpha_0\big(\Phi^{(k)}\big)\ \ge\ 3\log\big(1+\vartheta_0(X')\big).
+\]
+Hence $\alpha_0(\Phi^{(k)})\le\frac12$ forces $X'\ge X_{\min}$, $\vartheta_0(X_{\min})=e^{1/6}-1$, i.e.
+\[
+k\ \ge\ \log_L\frac{\ell_{\min}}a,\qquad\ell_{\min}=\frac{\sqrt{X_{\min}}}g;\qquad X_{\min}=4.14\ (SU(2)),\ 3.46\ (SU(3)).
+\]
+\end{proposition}
+\begin{proof}
+$\Phi^{(k)}_\square=-\log p_{X'}$ (Proposition~\ref{w:prop:2dblock}). $\alpha_0=3\log\frac{\max p}{\min p}$ (proof of Theorem~\ref{w:thm:2dclose}(c)). $\int p\,d\Haar=1$ gives $\min p\le1$; $|\chi_R|\le d_R$ and positive coefficients give $\max p=p(\mathbf 1)=1+\vartheta_0(X')$. $\vartheta_0$ decreases from $+\infty$ to $0$.
+\end{proof}
+Proposition~\ref{w:prop:entrydepth} gives a \emph{necessary} physical scale for entry, not an entry theorem; sufficiency in $d=2$ is Corollary~\ref{w:cor:2ddob}.
+
+\begin{remark}[Scale counting]\label{w:rem:scalecount}
+Let $x_k=\alpha_m(\Phi^{(k)})$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item \emph{Entry is at a physical scale.} By Proposition~\ref{w:prop:entrydepth}, in $d=2$ entry needs $k\ge\log_L(\ell_{\min}/a)$; any admissible flow needs $\asymp\log(1/a)$ steps from the bare scale.
+\item \emph{The depth $K_0$ of Theorem~\ref{w:thm:hybrid} is counted from $a_*$}, a physical scale, not from $a$. The $\log_L(a_*/a)$ steps from $a$ to $a_*$ are the ultraviolet hypothesis \hlink{w:hyp:Ustar}{(U$_*$)}. ``Bounded depth'' therefore means $a_\diamond/a_*=L^{K_0}$ bounded, which is compatible with (i).
+\item \emph{Geometric versus additive.} A uniform $x_{k+1}\le\rho x_k+C$, $\rho<1$, from the bare scale enters after $O(\log x_0)$ steps. In $d=2$, $x_0\asymp\beta\asymp a^{-2}$, so this is $O(\log\frac1a)$, consistent with (i); heat-kernel asymptotics suggest $x_k\asymp1/X'\propto L^{-2k}$ at small $X'$ (not used). In $d=4$, $x_0\asymp\beta\asymp\log\frac1a$, so it would enter after $O(\log\log\frac1a)$ steps, at a scale $\to0$ in physical units: by (i) this is expected to be false. The four-dimensional form is additive, $x_{k+1}\le x_k-c$ while $x_k>\frac12$.
+\item \emph{The decrement is not free.} Entry by $a_*$ needs $(x_0-\frac12)/c\le\log_L(a_*/a)$. With $x_0=18\beta$ (Wilson, $d=4$) and $\beta\sim\frac{11N^2}{12\pi^2}\ln\frac1{a\Lambda}$, this needs $c\gtrsim\frac{33N^2}{2\pi^2}\ln L$: the one-loop decrement. In the perturbative regime the decrement is asymptotic freedom, part of \hlink{w:hyp:Ustar}{(U$_*$)}.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Monotonicity]\label{w:rem:monotone}
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item $d=2$: $a_R(w^{*k})=a_R(w)^k$, $|a_R(w)|<1$ for $R\ne1$; every coefficient decreases to $0$. In $d=4$ no such semigroup exists.
+\item Any monotone quantity driving the flow into $\mathcal D_m$ must see non-abelian structure: compact $U(1)$ in $d=4$ has a Coulomb phase \cite{Gut80,FS82}, so its block theory never enters $\mathcal D_m$ (Lemma~\ref{w:lem:dobcov}).
+\item Candidate: $\tau(n)=-\log z^{\mathrm{per}}_Q$. Maxwell: $\tau(n)=\beta\alpha^2/2$ (Proposition~\ref{w:prop:maxwell}). $SU(N)$, strong coupling: $\tau(n)\le2n^2e^{-\sigma n^2}$ (Theorem~\ref{w:thm:unifnQ}).
+\item If $x_{k+1}\le\psi(x_k)$ for $x_k=\alpha_m(\Phi^{(k)})$: entry once suffices (Lemma~\ref{w:lem:dobcov}); entry occurs at a physical scale (Proposition~\ref{w:prop:entrydepth}, Remark~\ref{w:rem:scalecount}); since $x_0\asymp\log(1/a)$ in $d=4$, this needs $\psi(x)\le x-c$, not $\psi(x)<x$.
+\end{enumerate}
+Hence the hybrid form, Theorem~\ref{w:thm:hybrid}.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig_order_params.pdf}
+\caption{(a) The exact two-dimensional $SU(2)$ string tension in physical units, $\sigma_{\mathrm{phys}}/g^2=-\log a_{1/2}(\beta)\cdot\beta/2$, converging to the continuum value $C_f/2=3/4$ as $g^2a^2\to0$. (b) The twist free energy $\tau(n)$: constant in the Maxwell theory (Proposition~\ref{w:prop:maxwell}), and bounded by $2n^2e^{-\sigma(\beta)n^2}$ for $SU(N)$ at strong coupling (Theorem~\ref{w:thm:unifnQ}), shown for three values of $\beta\le\beta_0$. Both panels are exact formulas, not fits.}\label{w:fig:orderparams}
+\end{figure}
+
+\begin{remark}[Scope of the two-dimensional closure]\label{w:rem:2dwhat}
+Tested: the logic end to end; all hypotheses are simultaneously satisfiable in a gauge theory with a continuum limit. Fine loops inside blocks (Proposition~\ref{w:prop:2dblock}(ii)) are not written out.
+\end{remark}
+
+\subsubsection{The continuum limit on the plane: non-trivial Schwinger functions, trivial Hilbert space}\label{w:sec:2dlimit}
+This subsection completes the two-dimensional chain from the lattice to the continuum, on the infinite plane, along the trajectory $\beta=N/(g^2a^2)$. It shows exactly which kind of non-triviality two dimensions can model. The loop Schwinger functions converge to non-trivial limits; the Osterwalder--Schrader Hilbert space is one-dimensional, at every $a$ and in the limit. The continuum loop functionals are those of the two-dimensional continuum gauge measure \cite{Dri89,GKS89,Lev03,Wit91}; what is added is the comparison with the fixed-coupling limit of Corollary~\ref{w:cor:flatstrong}(e) and the statement about the Hilbert space.
+
+\paragraph{Setting.} $w$ is the Wilson weight $w_\beta$ or the heat-kernel weight $p_{g^2a^2}$. For a rectangle $\Lambda$ of plaquettes, $\mu_\Lambda$ is the lattice gauge measure on $\Lambda$ with free boundary: $\prod_{p\subset\Lambda}w(U_p)$ times Haar measure on every link of $\Lambda$, boundary links included. Fix $a_0>0$, put $a=a_02^{-j}$, and call a \emph{physical rectangle} a rectangle with corners in $a_0\Z^2$; it is a lattice rectangle at every $j$, with $k=A/a^2$ plaquettes if its area is $A$.
+
+\begin{lemma}[Free boundary on the plane]\label{w:lem:2dfree}
+\textup{(a)} If $F$ is gauge invariant and depends only on links of a rectangle $\Lambda'\subset\Lambda$, then $\mu_\Lambda(F)=\mu_{\Lambda'}(F)$. Hence the measures $\mu_\Lambda$ define a state $\mu_a$ on gauge-invariant local functions on $a\Z^2$.
+\textup{(b)} In the comb gauge of $\Lambda$ (all vertical links and the bottom row of horizontal links set to $\mathbf 1$), the plaquette variables are independent, each with density $w$.
+\end{lemma}
+\begin{proof}
+(a) Peel $\Lambda$ down to $\Lambda'$ one row or column at a time. A plaquette of the top row has a top link that lies in no other plaquette; integrating that link replaces $w(U_p)$ by $\int w=1$. The vertical links of that row then lie in no plaquette and integrate to $1$. Columns are removed the same way.
+(b) The comb is a spanning tree, so for gauge-invariant integrands the tree links may be set to $\mathbf 1$, as in the proof of Lemma~\ref{w:lem:treegauge}. The remaining links are the horizontal links $h_{i,y}$ at heights $y\ge1$, one per plaquette, and the plaquette at column $i$, row $y$ is $U_p(i,y)=h_{i,y}h_{i,y+1}^{-1}$, with $h_{i,0}=\mathbf 1$. In each column the map $(h_{i,1},h_{i,2},\dots)\mapsto(U_p(i,0),U_p(i,1),\dots)$ is triangular with Haar-preserving steps.
+\end{proof}
+
+\begin{theorem}[Two-dimensional continuum limit along the trajectory]\label{w:thm:2dlimit}
+Let $d=2$, $G=SU(N)$, $\beta=N/(g^2a^2)$, and $a=a_02^{-j}\to0$. For physical rectangles and irreducible $R\ne1$, with $C_R$ the Casimir and $W_C$ the holonomy of $\partial C$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Law of one loop.} Under $\mu_a$, $W_C$ has law $w^{*k}$, $k=A/a^2$; it is $p_{g^2A}$ exactly for the heat-kernel action, and converges weakly to $p_{g^2A}$ for the Wilson action. Hence
+\[
+\Big\langle\frac{\chi_R(W_C)}{d_R}\Big\rangle_a\ \longrightarrow\ e^{-\sigma_RA},\qquad \sigma_R=\frac{g^2C_R}2 .
+\]
+\item \emph{Nested loops.} If $C_2\subset C_1$ share their bottom side, with areas $A_2<A_1$, then for every $a$
+\[
+\Cov_a\big(\chi_R(W_{C_1}),\overline{\chi_R(W_{C_2})}\big)=a_R(w)^{(A_1-A_2)/a^2}\Var_a\chi_R(W_{C_2}),
+\]
+and as $a\to0$ this converges to $e^{-\sigma_R(A_1-A_2)}\,V_R(g^2A_2)$, where
+\[
+V_R(t)=\Var_{p_t}\chi_R=\sum_\mu N^\mu_{R\bar R}\,d_\mu e^{-tC_\mu/2}-d_R^2e^{-tC_R}>0\qquad(t>0),
+\]
+$N^\mu_{R\bar R}$ being the multiplicity of $\mu$ in $R\otimes\bar R$.
+\item \emph{Non-triviality of the Schwinger functions.} The limits in (i)--(ii) lie strictly between those of the two trivial theories: the fixed-coupling limit ($\beta$ fixed, $a\to0$), in which $\langle\chi_R(W_C)\rangle\to0$ and the covariance in (ii) $\to0$, so that holonomies of positive-area loops become Haar distributed and independent; and the free limit $g\to0$, in which $W_C\to\mathbf 1$ and all variances vanish. They depend on the rectangles only through their areas.
+\item \emph{Reflection positivity, and a trivial Hilbert space.} For every $a$, if $F$ and $F'$ are gauge-invariant local functions of the links in $y\ge0$ and in $y\le0$ respectively, then $\mu_a(FF')=\mu_a(F)\mu_a(F')$. Hence, for the reflection $\theta$ in a lattice line, $\langle\theta\bar F\,F\rangle_a=|\langle F\rangle_a|^2\ge0$, and the Osterwalder--Schrader Hilbert space is $\C\Omega$: every $F$ reconstructs to $\langle F\rangle\Omega$. The same holds in every limit.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Take $\Lambda\supset C$ with its comb spine below $C$, and write $C=[i_0,i_1]\times[j_0,j_1]$, $h_i=h_{i,j_0}$, $Y_i=U_p(i,j_0)\cdots U_p(i,j_1-1)$. From $U_p(i,y)=h_{i,y}h_{i,y+1}^{-1}$ one gets $h_{i,j_1}^{-1}=h_i^{-1}Y_i$, and, with $P_i=h_{i_0}\cdots h_i$ and $P_{i_0-1}=\mathbf 1$,
+\[
+W_C=h_{i_0}\cdots h_{i_1-1}\,h_{i_1-1,j_1}^{-1}\cdots h_{i_0,j_1}^{-1}=\prod_{i=i_1-1}^{i_0}P_{i-1}Y_iP_{i-1}^{-1}.
+\]
+By Lemma~\ref{w:lem:2dfree}(b), the $Y_i$ are independent with laws $w^{*(j_1-j_0)}$, invariant under conjugation, and independent of the $P_i$, which are functions of plaquettes below $C$. So $W_C$ has law $w^{*k}$. For the Wilson action $a_R(w^{*k})=a_R(\beta)^k$ with $k=g^2A\beta/N$, and Lemma~\ref{w:lem:laplace} gives $a_R(\beta)^k\to e^{-g^2AC_R/2}=a_R(p_{g^2A})$. Conjugation-invariant probability measures on $SU(N)$ are determined by their character coefficients, and the group is compact, so the convergence is weak.
+(ii) With $C_2=[i_0,i_1]\times[j_0,j_2]$, $Y^{(1)}_i=Y^{(2)}_iZ_i$, where $Z_i$ is the product of the plaquettes of column $i$ in rows $j_2,\dots,j_1-1$. The $Z_i$ are independent of everything else in $W_{C_1},W_{C_2}$ and conjugation invariant, so by Schur $\mathbb E_Z\rho_R(AZB)=a_R(Z)\rho_R(AB)$. Integrating the $Z_i$ one at a time turns $\rho_R(W_{C_1})$ into $a_R(w)^{(A_1-A_2)/a^2}\rho_R(W_{C_2})$. Take traces, multiply by $\overline{\chi_R(W_{C_2})}$, and subtract the product of means, which factor the same way. $\mathbb E|\chi_R|^2=\mathbb E\chi_{R\otimes\bar R}=\sum_\mu N^\mu_{R\bar R}d_\mu a_\mu$, and the limits follow from (i). $V_R(t)>0$ because $p_t$ has a positive density and $\chi_R$ is not constant.
+(iii) At fixed $\beta$, $|a_R(\beta)|<1$ for $R\ne1$, so $a_R(\beta)^{A/a^2}\to0$, and the covariance in (ii) is at most $d_R^2|a_R(\beta)|^{(A_1-A_2)/a^2}\to0$. At $g=0$ the law $p_{g^2A}$ is the point mass at $\mathbf 1$. For $0<g^2A<\infty$, $0<e^{-\sigma_RA}<1$ and $V_R>0$.
+(iv) In a rectangle symmetric about $y=0$ use the tree consisting of the horizontal links on $y=0$ and all vertical links. The remaining links above and below $y=0$ are disjoint sets, each plaquette involves only one of them, and the gauge-fixed $F$ and $F'$ depend only on the upper and lower ones respectively. So the gauge-fixed measure is a product and $\mu(FF')=\mu(F)\mu(F')$; $\theta\bar F$ is a function of links in $y\le0$. In the reconstruction, $\|F-\langle F\rangle\Omega\|^2=\langle\theta(\bar F-\overline{\langle F\rangle})(F-\langle F\rangle)\rangle=0$. Factorization is preserved under limits.
+\end{proof}
+
+\begin{remark}[Finite spatial circle: the only states are flux loops]\label{w:rem:2dcyl}
+With a spatial circle of length $L_s=n_sa$, the gauge-invariant states at fixed time are class functions of the spatial holonomy. One time step is an annulus of $n_s$ plaquettes, and integrating it as in Lemma~\ref{w:lem:disk} gives a transfer matrix that acts on class functions by convolution with $w^{*n_s}$. Its eigenfunctions are the characters, with eigenvalues $a_R(w)^{n_s}$, so
+\[
+E_R-E_0=-\frac{n_s}a\log a_R(w)\ \longrightarrow\ \sigma_RL_s,
+\]
+exactly $\sigma_RL_s$ for the heat-kernel action. The gap $\sigma_fL_s$ is the energy of one unit of electric flux around the circle. It is positive and finite for each $L_s$, and it tends to infinity as $L_s\to\infty$, in agreement with Theorem~\ref{w:thm:2dlimit}(iv). The two-dimensional theory has an area law and no particles.
+\end{remark}
+
+\begin{remark}[What the two-dimensional limit models]\label{w:rem:2dlimitscope}
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt]
+\item \emph{Modelled.} A continuum limit taken along the coupling trajectory, with Schwinger functions of loops that are non-trivial in the precise sense of Theorem~\ref{w:thm:2dlimit}(iii), an exact area law with $\sigma_R=g^2C_R/2$, and reflection positivity. The fixed-coupling limit of Corollary~\ref{w:cor:flatstrong}(e) and the free limit are both excluded.
+\item \emph{Not modelled.} In two dimensions the Osterwalder--Schrader Hilbert space on the plane is $\C\Omega$, so a spectral gap above the vacuum is vacuous there, and the only finite-energy states on a circle are flux loops with energy $\sigma L_s$. The four-dimensional problem asks for a non-trivial Hilbert space with a gap $\Delta$ independent of the volume, carried by particles. Non-triviality of Schwinger functions is necessary for this, not sufficient. No two-dimensional computation can test it.
+\item \emph{Four dimensions.} The analogue of (ii) would be a positive lower bound, uniform in $a$ along $\beta(a)\to\infty$, on a connected correlation of flowed loops at positive physical separation. Its proof in two dimensions rests on exact independence of plaquettes, which has no four-dimensional counterpart.
+\end{enumerate}
+A numerical evaluation (\S\ref{w:app:numerics}) gives (i)--(iii) exactly for $SU(2)$, $g=1$, $A_2=1$, $A_1=2$ (Table~\ref{w:tab:2dlimit}).
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lcccccc|c@{}}
+\toprule
+$\beta$ & $2$ & $8$ & $32$ & $128$ & $512$ & $2048$ & continuum\\
+\midrule
+$\langle W_{C_2}\rangle$ & $0.4331$ & $0.4505$ & $0.4668$ & $0.4710$ & $0.4720$ & $0.4723$ & $0.4724$\\
+Cov.~(ii) & $0.2819$ & $0.2490$ & $0.2437$ & $0.2428$ & $0.2426$ & $0.2426$ & $0.2426$\\
+\midrule
+$\beta=2$; $k_2$ & $1$ & $4$ & $16$ & $64$ & $256$ & & limit\\
+\midrule
+$\langle W_{C_2}\rangle$ & $0.43$ & $3.5\times10^{-2}$ & $1.5\times10^{-6}$ & $5.5\times10^{-24}$ & $9\times10^{-94}$ & & $0$\\
+Cov.~(ii) & $0.28$ & $3.5\times10^{-2}$ & $1.5\times10^{-6}$ & $5.5\times10^{-24}$ & $9\times10^{-94}$ & & $0$\\
+\bottomrule
+\end{tabular}
+\caption{Theorem~\ref{w:thm:2dlimit} for $SU(2)$, Wilson action, $g=1$; upper rows along the trajectory, lower rows at fixed $\beta=2$ with $k_2=A_2/a^2$ plaquettes. Along the trajectory both quantities converge to the non-trivial continuum values $e^{-3/4}$ and $e^{-3/4}(1+3e^{-2}-4e^{-3/2})$; at fixed coupling both collapse to $0$.}\label{w:tab:2dlimit}
+\end{table}
+\end{remark}

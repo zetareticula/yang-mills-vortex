@@ -1,0 +1,60 @@
+\section*{Numbers: what is proved, what is projected, what is measured}\addcontentsline{toc}{section}{Numbers: what is proved, what is projected, what is measured}\label{nu:sec}
+Three tiers, kept apart. Tier~1 is proved and in lattice units. Tier~2 is deduced from the axioms of \hyperref[core:sec]{``The standing axioms and the two theorems''} and is in physical units. Tier~3 is cited Monte Carlo data, used only to show where Tier~2 must land.
+
+\subsection*{Tier 1: proved bounds at strong coupling}\label{nu:sec:proved}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}}
+\hline
+Quantity (lattice units) & Bound & Range and source\\
+\hline
+string tension & $\ge\log\frac1{40e^2u}\ge4.7$ & $\beta\le3\times10^{-5}$, Theorem~\ref{w:thm:area}\\
+transfer-matrix gap & $\ge m(\beta)=\frac12\log\frac1{18\beta}$ & $\beta<\frac1{18}$, Corollary~\ref{w:cor:flatstrong}\\
+electric-flux cost per unit $n_3$, $\rhoT$ & $\ge\sigma(\beta)$ & $\beta\le\beta_0$, Corollary~\ref{w:cor:fluxstrong}\\
+twist memory $1-z_T$ & $\le2n_1n_2e^{-\sigma(\beta)n_0n_3}$ & $\beta\le2\times10^{-6}$, Theorem~\ref{thm:final0}(a)\\
+\hline
+\end{tabular}
+\end{center}
+\noindent These hold at fixed $\beta$, off the continuum trajectory, where $\beta(a)\to\infty$. They are not physical masses.
+
+\subsection*{Tier 2: the dimensionless window}\label{nu:sec:window}
+Under \hyperref[core:S]{$(\mathfrak S)$} there is one physical scale, so the scheme-independent content of the theory is in dimensionless ratios.
+
+\begin{proposition}[Window for the gap in units of the string tension]\label{nu:prop:window}
+Under \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$} and \hyperref[core:S]{$(\mathfrak S)$}, uniformly in $a\le a_*$,
+\[
+\frac{m_*\,\ell}{\sqrt{C_{\mathrm{wl}}}}\ \le\ \frac{m_A}{\sqrt{\sigma_\pm}}\ \le\ \frac{C_{\mathrm{nt}}}{\ell\sqrt{\rho_*}},\qquad \frac{\rho_*\ell^2}{C_{\mathrm{wl}}}\ \le\ \frac{\rhoT}{\sigma_\pm}\ \le\ 1 .
+\]
+\end{proposition}
+\begin{proof}
+Theorem~\ref{core:thmII}(iii) gives $m_*\le m_A\le C_{\mathrm{nt}}/\ell$ and $\rho_*\le\rhoT\le\sigma_-\le\sigma_+\le C_{\mathrm{wl}}/\ell^2$. Divide.
+\end{proof}
+
+\begin{proposition}[Projection through the crossover]\label{nu:prop:project}
+Let $a_K=L^Ka$ be a coarse spacing, and suppose the block specification of the coarse variables at depth $K$ satisfies $\alpha_m\le\alpha<1$ in coarse units, uniformly in $a\le a_*$ and in the boundary condition. Then for observables measurable with respect to the coarse variables,
+\[
+|\Cov(F,G)|\le\|F\|_\infty\|G\|_\infty\frac{|\operatorname{supp}F|}{1-\alpha}\,e^{-(m/a_K)\,d(F,G)},
+\]
+with $d$ in physical units, so the physical clustering rate is $m/a_K$. If the coarse interaction obeys the single-plaquette count of Proposition~\ref{w:prop:FSstrong} with an effective coupling $\beta_K<\frac1{18}$, one may take $m=\frac12\log\frac1{18\beta_K}$ and $\alpha=\sqrt{18\beta_K}$, so
+\[
+m_*\ \ge\ \frac{1}{2a_K}\log\frac1{18\beta_K}\qquad\text{on the coarse algebra.}
+\]
+\end{proposition}
+\begin{proof}
+Lemma~\ref{w:lem:dobcov} in coarse units, with coarse distance $d_K=d/a_K$. The second statement is the optimization of $18\beta_Ke^m<1$ in $m$, as in Corollary~\ref{w:cor:flatstrong}.
+\end{proof}
+\noindent \emph{Status.} The implication is proved. Its hypothesis, a Dobrushin coefficient below $1$ at a coarse depth uniformly in $a$, is the crossover input \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}/\textup{\hlink{w:hyp:flat}{(Flat$_\diamond$)}}, open on the trajectory; at $\beta\le3\times10^{-6}$ it holds uniformly in depth (Proposition~\ref{w:prop:decimgibbs}). Passing from the coarse algebra to all box observables needs the fibre term of Theorem~\ref{w:thm:4dchain}. The geometric constants of the $19$-path map, $\frac1{19}\le D_bD_b^*\le\frac{16}{171}$ (Proposition~\ref{w:prop:gram}), enter $\alpha$ and the constants; they are not masses. A certified number requires $\beta_K$ and $a_K\Lambda$ along the trajectory, which is the open crossover.
+
+\subsection*{Tier 3: calibration}\label{nu:sec:calib}
+For $SU(3)$ with the Wilson action, the continuum extrapolation of \cite{AT20} gives $m_{0^{++}}/\sqrt\sigma=3.405(21)$ from the leading $O(a^2\sigma)$ fit and $3.391(23)$ with an added $O(a^4\sigma^2)$ term, with $\sqrt\sigma=485(6)$ MeV set through $r_0$. In pure gauge theory $m_{0^{++}}$ is the gap $m_A$. These are numerical estimates with statistical and systematic errors, not bounds, and nothing in the paper uses them. They locate the target: if the axioms hold for $SU(3)$, the window of Proposition~\ref{nu:prop:window} contains $3.4$, and a certified value of $m_*\ell/\sqrt{C_{\mathrm{wl}}}$ above, say, $3$ would be a quantitative confirmation.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.4\textwidth}}
+\hline
+Tier & Status & What it gives\\
+\hline
+1, strong coupling & proved & lattice-unit bounds at fixed $\beta$\\
+2, window and projection & proved given $(\mathfrak T),(\mathfrak G),(\mathfrak S)$; projection given (D$_\diamond$) & ranges for $m_A/\sqrt\sigma$ and $\rhoT/\sigma$; $m_*$ from $\beta_K$\\
+3, Monte Carlo & cited & $m_{0^{++}}/\sqrt\sigma\approx3.4$ for $SU(3)$\\
+\hline
+\end{tabular}
+\end{center}

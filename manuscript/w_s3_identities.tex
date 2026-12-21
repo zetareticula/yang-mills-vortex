@@ -1,0 +1,206 @@
+\subsection{Center-twist observables: exact identities}\label{w:sec:identities}
+
+The identities of this section carry information between twist ratios, boundary data, the transfer matrix, electric flux and the coupling, with no loss. Every later argument passes through them.
+
+\subsubsection{Twist classes and boundary voltages}
+\begin{lemma}[Only the class matters]\label{w:lem:class}
+If $c\in C^1(\Lambda;\Z_N)$, then $Z^{\omega+\delta c}=Z^\omega$. For an embedded block, the same holds when $c$ is supported on links of $Q$. In particular, if $\omega$ is supported on plaquettes with all links in $Q$ and $\delta\omega=0$ there, then $z^\omega_Q(\eta)=1$, since $H^2(Q,\partial Q;\Z_N)=0$.
+\end{lemma}
+\begin{proof}
+Substitute $U_l\mapsto z^{-c(l)}U_l$. Haar measure is invariant under multiplication by central elements, and $U_p\mapsto z^{-(\delta c)(p)}U_p$ because $z$ is central. The last statement is Lefschetz duality \cite[Thm.~3.43]{Hat02}.
+\end{proof}
+
+\begin{corollary}[No area term in twist free energies]\label{w:cor:noarea}
+For a $2$-chain $D$ of the dual lattice with $\Z_N$ coefficients, let $\omega_D\in C^2(\Lambda;\Z_N)$ be its Poincaré dual, which is $1$ on the plaquettes pierced by $D$, and put $F(D)=-\log(Z^{\omega_D}/Z^0)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item If $D-D'=\partial V$ for a dual $3$-chain $V$, then $F(D)=F(D')$. In particular $F(D)$ depends only on $\partial D$ when $D$ ranges over the dual surfaces with a given boundary in a fixed homology class rel boundary.
+\item Suppose that $F(D)=\sigma|D|+B(\partial D)$ for every dual surface $D$ in such a family, with $\sigma$ independent of $D$ and $B$ a function of the boundary alone. If the family contains two surfaces with the same boundary and different areas, then $\sigma=0$.
+\end{enumerate}
+The same holds at every step of the block-spin tower, since blocking leaves the twist ratios unchanged (Theorem~\ref{thm:exact}).
+\end{corollary}
+\begin{proof}
+(i) Let $c\in C^1(\Lambda;\Z_N)$ be the Poincaré dual of $V$, which is supported on the links dual to the $3$-cells of $V$. Under Poincaré duality the coboundary of cochains corresponds to the boundary of dual chains, so $\delta c=\omega_{\partial V}=\omega_D-\omega_{D'}$, with orientations fixed by the duality. Lemma~\ref{w:lem:class} gives $Z^{\omega_D}=Z^{\omega_{D'}+\delta c}=Z^{\omega_{D'}}$.
+(ii) By (i), $\sigma|D|=\sigma|D'|$ with $|D|\ne|D'|$.
+\end{proof}
+\begin{remark}[What a coboundary twist changes, and what it does not]\label{w:rem:cobtwist}
+Let $t'=t+\delta\omega$ with $\omega\in C^1(\Lambda;\Z_N)$, and write $E_t$ for the expectation with twisted action $S_t$. The central substitution of Lemma~\ref{w:lem:class} gives $E_{t'}[f]=E_t[f(z^{-\omega}\,\cdot\,)]$ for every bounded $f$. Hence:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item Partition functions, centre-neutral observables, and the moduli of all Wilson loops agree: $\langle W_C\rangle_{t'}=z^{-k\,\omega(C)}\langle W_C\rangle_t$ for a loop of $N$-ality $k$. Real parts of charged observables do change. For a single plaquette with $(\delta\omega)(p)=d\not\equiv0$, $E_{t'}[\operatorname{tr}U_p]=z^{-d}E_t[\operatorname{tr}U_p]$, so a positive real value $r$ becomes one with real part $r\cos(2\pi d/N)$.
+\item The condition is that $t'-t$ be a coboundary, which is a condition on $H^2$, not on $\pi_1$. For example $S^2\times S^2$ is simply connected and has $H^2\ne0$. On a free cube $H^2=0$; with fixed boundary links the relevant group is $H^2(\Lambda,\partial\Lambda;\Z_N)$, as in Lemma~\ref{w:lem:class}; on $\mathbb T^4$ it is $H^2(\mathbb T^4;\Z_N)\cong\Z_N^6$.
+\item A closed twist supported in a ball is a coboundary on the free cube and on $\mathbb T^4$, since $H^2_c$ of a ball vanishes. Such a local defect changes neither $Z$ nor any centre-neutral expectation, and its mixed response with any flux class vanishes identically: $\log Z(\lambda+h)=\log Z(h)$. Local double points of closed vortex sheets are therefore invisible. A nontrivial local effect needs an open sheet, whose boundary line is a Wilson-type object with its own renormalization.
+\item If plaquette traces are constrained, $\operatorname{tr}U_p\in K_p$ for closed sets $K_p\subset\C$, the same substitution gives $Z(t+\delta\omega,K)=Z(t,z^{\delta\omega}K)$, with $(z^{r}K)_p=z^{r(p)}K_p$. A coboundary twist therefore acts only through the constraint frame, and it acts trivially when every $K_p$ is centre-invariant. For a single plaquette with $\sigma=1-\operatorname{Re}\operatorname{tr}U/N$, the cost $-\log[Z(r,K)/Z(0,K)]$ tends to $\beta(1-\cos2\pi r/N)$ as $K_p$ shrinks to $\{N\}$. This is the cost of one vortex plaquette, not a tension.
+\item \emph{The smallest exact twist, with the primal--dual dictionary.} In $d=4$, a primal $k$-cell is dual to a $(4-k)$-cell, and a primal $k$-cochain corresponds to a dual $(4-k)$-chain, with $\delta$ corresponding to $\partial$ up to sign. So $\delta h=0$ if and only if $h^\vee$ is a dual cycle, and $h=\delta\omega$ if and only if $h^\vee=\pm\partial\omega^\vee$. The smallest exact twist is $h=\delta\mathbf 1_l$ for one link $l$: $h(p)=[p:l]\in\{\pm1\}$ on the six plaquettes containing $l$, and $0$ elsewhere. Its dual is the boundary of the dual $3$-cell of $l$. It is \emph{not} the cochain carried by the six faces of a primal $3$-cube $T$. That cochain is never closed: a $3$-cube $T'\ne T$ sharing one face with $T$ shares no other face, so $\delta h(T')=\pm1$. By (i), the twist $\delta\mathbf 1_l$ is undone by $U_l\mapsto z^{-1}U_l$.
+\item \emph{Representatives versus sectors.} Three changes must be kept apart: a change of representative $t\mapsto t+\delta\omega$, a change of class in $H^2$, and a change of constrained configuration space as in (iv). Centre-neutral observables in the unconstrained ensemble detect only the second. In particular, a local resolution of a crossing that changes only the representative of an exact twist is invisible to every centre-neutral observable. Charged observables see it only through the phase in (i), and constrained ensembles only through the choice of the sets $K_p$.
+\end{enumerate}
+The only class-sensitive twisted loop ratios live on volumes with $H^2\ne0$, such as $\mathbb T^4$. Whether $\log|\langle W_C\rangle_h/\langle W_C\rangle_0|$ there has an area dependence is the periodic form of the open charged estimate.
+\end{remark}
+
+\begin{theorem}[Boundary-voltage identity]\label{w:thm:voltage}
+Let $\partial_eQ$ be the set of exterior links lying in plaquettes of $\mathcal S_Q$, and let $c\in C^1(Q\cup\partial_eQ;\Z_N)$ satisfy $\delta c=\omega$ on $\mathcal S_Q$. Write $c=c^{\mathrm{int}}+c^\partial$. Then
+\[
+Z^\omega_Q(\eta)=Z^0_Q(z^{c^\partial}\eta),\qquad z^\omega_Q(\eta)=\frac{Z^0_Q(z^{c^\partial}\eta)}{Z^0_Q(\eta)}.
+\]
+For a twist sheet ending on $\partial Q$ one may take $c$ to be the indicator of the links crossing a Seifert hypersurface of the boundary curve of the sheet: the twist becomes a $\Z_N$-voltage on the boundary links, that is, an 't~Hooft loop on $\partial Q$.
+\end{theorem}
+\begin{proof}
+For $p\in\mathcal S_Q$, $\sigma(z^{\omega(p)}U_p(U,\eta))=\sigma(U_p(z^{c^{\mathrm{int}}}U,z^{c^\partial}\eta))$; change variables $U\mapsto z^{-c^{\mathrm{int}}}U$.
+\end{proof}
+
+\begin{corollary}[Linking]\label{w:cor:linking}
+Under $U_l\mapsto z^{c(l)}U_l$ a fundamental Wilson loop $W(C)=\frac1N\Tr\prod_{l\in C}U_l$ is multiplied by $z^{\langle c,C\rangle}$, and adjoint loops are invariant. If $\delta c$ is a closed sheet, $\langle c,C\rangle$ is its linking number with $C$ modulo $N$.
+\end{corollary}
+
+\begin{proposition}[Twist flux and the $\mathbb{CP}^{N-1}$ charge]\label{w:prop:cpflux}
+Let $N\ge2$, $H=S(U(1)\times U(N-1))\cong U(N-1)$, and $Z\cong\Z_N$ the center of $SU(N)$, which lies in $H$. Then $\mathbb{CP}^{N-1}=SU(N)/H=PSU(N)/(H/Z)$, and:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $\pi_2(\mathbb{CP}^{N-1})\cong\pi_1(H)\cong\Z$;
+\item there is an exact sequence
+\[
+0\longrightarrow\pi_2(\mathbb{CP}^{N-1})\xrightarrow{\ \partial'\ }\pi_1(H/Z)\xrightarrow{\ \iota_*\ }\pi_1(PSU(N))\cong\Z_N\longrightarrow0,
+\]
+and the image of $\partial'$ is the image of $\pi_1(H)$ under the covering $H\to H/Z$;
+\item for a $PSU(N)$-bundle $P$ over $S^2$ with 't~Hooft flux $w\in\Z_N$, the reductions of $P$ to $H/Z$ \textup{(}each section of $P\times_{PSU(N)}\mathbb{CP}^{N-1}$ determines one\textup{)} have classes $m\in\pi_1(H/Z)$ with $\iota_*m=w$; these form one coset of $\pi_2(\mathbb{CP}^{N-1})$.
+\end{enumerate}
+In particular, $\pi_2(\mathbb{CP}^{N-1})$ is exactly the group of reduced charges of flux zero: a nonzero 't~Hooft flux is never an element of $\pi_2(\mathbb{CP}^{N-1})$, and is the image of the reduced charge modulo that subgroup.
+\end{proposition}
+\begin{proof}
+(i) The fibration $H\to SU(N)\to\mathbb{CP}^{N-1}$ and $\pi_2(SU(N))=\pi_1(SU(N))=0$ give $\pi_2(\mathbb{CP}^{N-1})\cong\pi_1(H)$, and $\pi_1(U(N-1))\cong\Z$ through the determinant.
+(ii) The fibration $H/Z\to PSU(N)\to\mathbb{CP}^{N-1}$ gives $\pi_2(PSU(N))\to\pi_2(\mathbb{CP}^{N-1})\to\pi_1(H/Z)\to\pi_1(PSU(N))\to\pi_1(\mathbb{CP}^{N-1})$, with $\pi_2(PSU(N))=\pi_2(SU(N))=0$ and $\pi_1(\mathbb{CP}^{N-1})=0$; and $\pi_1(PSU(N))\cong Z$ because $SU(N)$ is its simply connected cover. The quotient maps form a morphism of fibrations over the identity of $\mathbb{CP}^{N-1}$, so $\partial'=q_*\circ\partial$ with $\partial$ the isomorphism of (i) and $q:H\to H/Z$.
+(iii) Principal bundles over $S^2$ with connected structure group $K$ are classified by $\pi_1(K)$ through clutching, and a reduction of $P$ to $H/Z$ is an $H/Z$-bundle whose extension to $PSU(N)$ is isomorphic to $P$, that is, a class $m$ with $\iota_*m=w$. By (ii) these form a coset of $\ker\iota_*=\partial'\pi_2(\mathbb{CP}^{N-1})$.
+\end{proof}
+
+For $N=2$: $H=U(1)$, $H/Z\cong U(1)$, the covering is $z\mapsto z^2$, $\pi_2(\mathbb{CP}^1)=\pi_2(S^2)$ is the subgroup $2\Z\subset\pi_1(H/Z)\cong\Z$, and the flux is the reduced charge modulo $2$.
+
+\begin{remark}[What the twist is not]\label{w:rem:notpi2}
+Proposition~\ref{w:prop:cpflux} concerns bundles over a sphere linking the twist, together with a reduction to $H$ supplied by an additional field, such as an adjoint field with eigenvalue multiplicities $(1,N-1)$ in an abelian projection. The pure gauge theory has no such field, so the reduced charge is not defined there, while the flux $w$ is. On the lattice there are no topological sectors at all: the configuration space $SU(N)^{\text{links}}$ is connected and the action is bounded, so a twist is a change of the action on the plaquettes of the sheet (Theorem~\ref{w:thm:voltage}), not a disconnected component. A classification of sectors also says nothing about their weights, which is the content of the twist-ratio problem. A proposed contour invariant $\Omega=\oint\Tr(H\wedge D_AH)$ for an adjoint $0$-form $H$ vanishes identically: $\Tr(H[A,H])=0$ by cyclicity and $\Tr(H\,dH)=\frac12d\Tr(H^2)$ is exact.
+\end{remark}
+
+\subsubsection{Transfer matrix and electric flux}
+Let $T$ be the transfer matrix of the Wilson action on $L^2$ of spatial link configurations of a time slice; it is self-adjoint with $0\le T\le1$ after normalization \cite{OS78,Lus77}, its kernel is continuous on a compact space, so $T^m$ is trace class for $m\ge2$, and $Z^0=\Tr T^{n_0}$. Let $\omega$ multiply each spatial link $U_3(x)$ with $x_3=c$ by $z$, and $(\Omega\psi)(U)=\psi(\omega U)$.
+
+\begin{lemma}[Twist ratios are traces]\label{w:lem:trace}
+\textup{(a)} $\Omega$ is unitary, $\Omega^N=1$, $\Omega$ commutes with gauge transformations, and $[\Omega,T]=0$.
+\textup{(b)} $Z^{\omega_T}=\Tr(\Omega\,T^{n_0})$, and $0<z_T\le1$.
+\end{lemma}
+\begin{proof}
+(a) Unitarity and $\Omega^N=1$ follow from central invariance of Haar measure and $z^N=1$; gauge covariance holds because $z$ is central. In the kernel $T(U,U')$ the plaquettes containing a link $U_3(x)$ or $U_3'(x)$ with $x_3=c$ are spatial $(i,3)$-plaquettes, which contain $U_3(x)$ and $U_3(x+\hat\imath)^{-1}$, and temporal $(0,3)$-plaquettes, which contain $U_3(x)$ and $U_3'(x)^{-1}$; each acquires $zz^{-1}=1$. Hence $T(\omega U,\omega U')=T(U,U')$, and with Haar invariance $\Omega T=T\Omega$.
+(b) In the slab $[t,t+1]$ the link $U_3'(x)$, $x_3=c$, enters only the temporal $(0,3)$-plaquette based at $(t,x)$, which lies in $\operatorname{supp}\omega_T$, so the twisted slab kernel is $T(U,\omega U')$ and $Z^{\omega_T}=\Tr(\Omega T^{n_0})$, up to the orientation convention, which replaces $\Omega$ by $\Omega^{-1}$. The twisted Boltzmann weight is strictly positive, so $Z^{\omega_T}>0$, and hence $z_T>0$. Writing $T^{n_0}=\sum_i\lambda_i^{n_0}|e_i\rangle\langle e_i|$ with $\lambda_i\ge0$, $|\Tr(\Omega T^{n_0})|\le\sum_i\lambda_i^{n_0}=Z^0$.
+\end{proof}
+
+\begin{lemma}[Electric-flux decomposition]\label{w:lem:eflux}
+Let $P_e$, $e\in\Z_N$, be the spectral projections with $\Omega=\sum_ez^eP_e$, and $Z_e=\Tr(P_eT^{n_0})$. Then $Z_e\ge0$, $Z^0=\sum_eZ_e$, and
+\[
+1-z_T=\sum_{e\ne0}\Big(1-\cos\frac{2\pi e}N\Big)\frac{Z_e}{Z^0},\qquad c_N\,\frac{Z^0-Z_0}{Z^0}\le1-z_T\le2\,\frac{Z^0-Z_0}{Z^0},
+\]
+with $c_N=1-\cos(2\pi/N)$. If $1-z_T\le Ce^{-\sigma'L_0L_3}$ for all $L_0$ at fixed $L_1,L_2,L_3$, then $E_e-E_0\ge\sigma'L_3$ for every $e\ne0$, where $E_e=-a^{-1}\log\|P_eT\|$ and $E_0=-a^{-1}\log\|T\|$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{w:lem:trace}(a) the $P_e$ commute with $T\ge0$, so $Z_e=\Tr(T^{n_0/2}P_eT^{n_0/2})\ge0$, and $\sum_eP_e=1$. By Lemma~\ref{w:lem:trace}(b), $Z^{\omega_T}=\sum_ez^eZ_e$, which is real since the twisted integrand is real; hence $Z^{\omega_T}=\sum_e\cos(2\pi e/N)Z_e$, and subtracting from $Z^0$ gives the identity. The two-sided bound follows from $c_N\le1-\cos(2\pi e/N)\le2$ for $e\ne0$. For the last statement, $P_eT\ge0$ is compact, so $\|P_eT\|$ is an eigenvalue and $Z_e\ge\|P_eT\|^{n_0}=e^{-L_0E_e}$; also $Z^0\le\|T\|^{n_0-2}\Tr T^2$. Hence $Z_e/Z^0\ge e^{-L_0(E_e-E_0)}\|T\|^2/\Tr T^2$, and combining with the lower bound gives $e^{-L_0(E_e-E_0)}\le C'e^{-\sigma'L_0L_3}$ for all $L_0$.
+\end{proof}
+
+The last statement is 't~Hooft's criterion \cite{tH79}: electric flux wrapping the $3$-direction has energy growing linearly in its length. Thus the Tomboulis--Yaffe rate \emph{is} the electric-flux tension. It is not implied by a spectral gap: a gap gives decay $e^{-mL_0}$, not $e^{-\sigma'L_0L_3}$, and a gapped theory can screen flux.
+
+\begin{mainH}
+Let $d=4$, $G=SU(N)$ with $N\ge2$, and take the Wilson action. Fix physical extents $\ell_0,\dots,\ell_3>0$ and any sequence $a_k\to0$ with $n_\mu=\ell_\mu/a_k\in\mathbb N$, together with \emph{arbitrary} couplings $\beta_k>0$; no trajectory is assumed. For $\mathbf k\in\Z_N^3$ let $Z^{(\mathbf k)}$ be the partition function with twist $k_\mu$ in the temporal planes $(0,\mu)$, $\mu=1,2,3$, and $z^{(\mathbf k)}_a=Z^{(\mathbf k)}/Z^0$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \emph{Flux quantization at every spacing.} There is a probability measure $p_a$ on $\Z_N^3$, the electric-flux distribution, with
+\[
+z^{(\mathbf k)}_a=\sum_{\mathbf e\in\Z_N^3}p_a(\mathbf e)\,e^{2\pi i\,\mathbf e\cdot\mathbf k/N},\qquad
+1-\Re z^{(\mathbf k)}_a=\sum_{\mathbf e}\Big(1-\cos\tfrac{2\pi\,\mathbf e\cdot\mathbf k}N\Big)p_a(\mathbf e).
+\]
+In particular $\mathbf k\mapsto z^{(\mathbf k)}_a$ is positive definite on $\Z_N^3$, $z^{(\mathbf 0)}_a=1$ and $|z^{(\mathbf k)}_a|\le1$.
+\item \emph{Existence of the limit.} Every subsequence has a further subsequence along which $p_{a_k}\to p$ and $z^{(\mathbf k)}_{a_k}\to z^{(\mathbf k)}$ for all $\mathbf k$. Every such limit has the form of (a): $z=\widehat p$ for a probability measure $p$ on $\Z_N^3$. Electric flux is therefore quantized in $\Z_N^3$ in every continuum limit of the twist ratios, whatever the couplings.
+\item \emph{Characterization of flux suppression.} For a limit point, $z^{(\mathbf k)}=1$ for all $\mathbf k$ if and only if $p=\delta_{\mathbf 0}$, and
+\[
+\frac1{N^3}\sum_{\mathbf k\in\Z_N^3}\big(1-\Re z^{(\mathbf k)}\big)=1-p(\mathbf 0),\qquad 1-p(\mathbf 0)\ \le\ \max_{\mathbf k}\big(1-\Re z^{(\mathbf k)}\big)\ \le\ 2\big(1-p(\mathbf 0)\big).
+\]
+\item \emph{Fixed strong coupling.} If $\beta_k=\beta\le\beta_0(N)$ for all $k$, where $\beta_0(N)$ is any coupling at which the Tomboulis--Yaffe bound of Theorem~\ref{w:thm:TY} holds with $\sigma>0$ in lattice units, then the limit exists along the whole sequence and $p=\delta_{\mathbf 0}$.
+\end{enumerate}
+\end{mainH}
+\begin{proof}
+(a) Let $\Omega_\mu$ be the operator of Lemma~\ref{w:lem:trace} for the slice $x_\mu=c$, $\mu=1,2,3$. It multiplies the links $U_\mu(x)$ with $x_\mu=c$ by the central element $z=e^{2\pi i/N}$. The three operators act on disjoint sets of links by central multiplication, so they commute. By Lemma~\ref{w:lem:trace}(a) each is unitary of order $N$ and commutes with $T\ge0$. Let $P_{\mathbf e}$ be their joint spectral projections, so that $\Omega_1^{k_1}\Omega_2^{k_2}\Omega_3^{k_3}=\sum_{\mathbf e}z^{\mathbf e\cdot\mathbf k}P_{\mathbf e}$ and $\sum_{\mathbf e}P_{\mathbf e}=1$. The twist supports in different planes are disjoint, so the argument of Lemma~\ref{w:lem:trace}(b), applied in each direction, gives $Z^{(\mathbf k)}=\Tr(\Omega_1^{k_1}\Omega_2^{k_2}\Omega_3^{k_3}T^{n_0})=\sum_{\mathbf e}z^{\mathbf e\cdot\mathbf k}Z_{\mathbf e}$, with $Z_{\mathbf e}=\Tr(T^{n_0/2}P_{\mathbf e}T^{n_0/2})\ge0$ and $\sum_{\mathbf e}Z_{\mathbf e}=Z^0$. Put $p_a(\mathbf e)=Z_{\mathbf e}/Z^0$. The real-part identity follows by taking real parts, and positive definiteness is Bochner's theorem on the finite group $\Z_N^3$.
+(b) The probability measures on the finite set $\Z_N^3$ form a compact simplex, and $p\mapsto\widehat p$ is continuous. Choose a convergent subsequence of $p_{a_k}$.
+(c) Average the real-part identity over $\mathbf k\in\Z_N^3$. For $\mathbf e\ne\mathbf 0$ the character $\mathbf k\mapsto e^{2\pi i\mathbf e\cdot\mathbf k/N}$ is non-trivial, so its average vanishes, and the average of $1-\cos(2\pi\mathbf e\cdot\mathbf k/N)$ is $1$. This gives the identity, and the lower bound follows since a maximum dominates an average. The upper bound uses $1-\cos\le2$. Finally, $z\equiv1$ forces $p(\mathbf 0)=1$, and conversely.
+(d) At fixed $\beta$, Theorem~\ref{w:thm:TY}, applied with the directions relabelled, gives $0\le1-z^{(\mathbf k)}_a\le2n_\nu n_\rho e^{-\sigma n_0n_\mu}$ for a twist in the plane $(0,\mu)$ alone, with $\{\mu,\nu,\rho\}=\{1,2,3\}$. Here $n_\nu n_\rho e^{-\sigma n_0n_\mu}=\frac{\ell_\nu\ell_\rho}{a_k^2}e^{-\sigma\ell_0\ell_\mu/a_k^2}\to0$. By (a) with $\mathbf k=\hat\mu$, $1-z^{(\hat\mu)}_a\ge c_N\,p_a(\{e_\mu\ne0\})$, with $c_N=1-\cos(2\pi/N)$. Hence $p_{a_k}(\{\mathbf e\ne\mathbf 0\})\le\sum_\mu p_{a_k}(\{e_\mu\ne0\})\to0$, so $p_{a_k}\to\delta_{\mathbf 0}$ along the whole sequence. So $z^{(\mathbf k)}_{a_k}\to1$, and $p_{a_k}\to\delta_{\mathbf 0}$ by (c).
+\end{proof}
+\noindent Theorem~H requires no hypothesis and holds along every sequence of couplings. It does not identify the limit $p$, which may depend on the subsequence. Nor does it decide whether $p=\delta_{\mathbf 0}$ on a nontrivial limit. In case (d), the correlation length stays finite in lattice units, so the physical masses diverge as $a_k\to0$ and the limit is trivial. Along the asymptotically free trajectory, $p=\delta_{\mathbf 0}$ with a rate in the physical area is the content of \textup{(TF)} and of Theorem~D(c), and it remains conditional.
+
+
+
+\subsubsection{The coupling track}
+\begin{proposition}[Twist free energy as an integral]\label{w:prop:track}
+For $k\in\Z_N$ let $S_k=\sum_p\sigma(z^{k\omega_T(p)}U_p)$ and $\langle\cdot\rangle_{k,\beta}$ the expectation with weight $e^{-\beta S_k}$. Then
+\[
+-\log z^{[k]}(\beta)=\int_0^\beta\Big(\langle S_k\rangle_{k,t}-\langle S_0\rangle_{0,t}\Big)\,dt.
+\]
+\end{proposition}
+\begin{proof}
+$\frac{d}{dt}\log Z^{[k]}(t)=-\langle S_k\rangle_{k,t}$, and $Z^{[k]}(0)=1$ for every $k$.
+\end{proof}
+The integrand is the excess action of the twisted sector; by Lemma~\ref{w:lem:trace} the integral is nonnegative for the 't~Hooft twist. The identity joins the strong-coupling end, where Theorem~\ref{w:thm:TY} controls the integrand, to the continuum end.
+
+\subsubsection{Free energies, not energies}
+\begin{lemma}[Exact reduction]\label{w:lem:reduction}
+Let $R$ map interior configurations of a block to a compact space $X$ with normalized measure $\lambda$, and let the pushforwards of $e^{-S^s_Q(\cdot,\eta)}\prod dU_l$, $s\in\{\omega,0\}$, have densities $\rho^s_\eta$ with respect to $\lambda$. Put $W^s_\eta=-\log\rho^s_\eta$, $D_\eta=W^\omega_\eta-W^0_\eta$ and $\bar\mu=\rho^0\lambda/\int\rho^0$. Then $z^\omega_Q(\eta)=\int e^{-D_\eta}d\bar\mu$, and for every Borel $A\subset X$,
+\[
+z^\omega_Q(\eta)\ \ge\ \lambda(A)\exp\Big(-\big[\sup_AW^0_\eta-\inf_XW^0_\eta\big]-\sup_AD_\eta\Big).
+\]
+\end{lemma}
+\begin{proof}
+$z=\int\rho^\omega/\int\rho^0=\int e^{-D}\rho^0/\int\rho^0$. Restrict to $A$ and use \[\bar\mu(A)\ge\lambda(A)\,e^{-\sup_AW^0}/e^{-\inf W^0}.\]
+\end{proof}
+
+\begin{example}\label{w:ex:counter}
+A bound on $W^0$ restricted to $A$ does not suffice. On $X=[0,1]$ with Lebesgue measure and $A=[0,\frac12]$, let $W^0=D=0$ on $A$ and $W^0=-M$, $D=K$ on $A^c$. Then $\bar\mu(A)=1/(1+e^M)$ and $z=\bar\mu(A)+\bar\mu(A^c)e^{-K}\to0$ as $M,K\to\infty$, although $W^0$ and $D$ vanish on $A$.
+\end{example}
+The estimate that suffices by itself is the free-energy bound
+\begin{equation}\label{w:eq:Estar}
+\textstyle\sup_{V\in X}\big[W^\omega_\eta(V)-W^0_\eta(V)\big]\le C_*.\tag{E$^*$}
+\end{equation}
+
+\begin{remark}[What does and does not flow]\label{w:rem:noflow}
+If the renormalization-group map integrates fluctuations exactly, then $Z_k=Z$ and $Z^\omega_k=Z^\omega$ at every scale, so $-\log z$ is independent of the scale. What changes with the scale is the split $-\log z=-\log\int e^{-\Delta H_k}d\bar\mu_k$ into integrated modes and the coarse \emph{function} $\Delta H_k=H^\omega_k-H^0_k$. The classical action $\sim a^{-2}\log(1/a)$ of a thin twist sheet is the action of a representative, not a free energy. Constants subtracted from $Y$ rescale $z$ and are not available as counterterms. The bulk free-energy densities of the two sectors agree trivially, since the twist alters $O(L_1L_2)$ plaquettes.
+\end{remark}
+
+\subsubsection{Open lines and the Wilson-state threshold}
+Let $\gamma$ be a lattice path from $x$ to $y$ with orientation signs $s_\ell=\pm1$ relative to the reference orientation of each link, let $W_\gamma=\frac1N\Tr\prod_{\ell\in\gamma}U_\ell^{s_\ell}$ (ordered along $\gamma$), let $d(\gamma)=\sum_{\ell\in\gamma}s_\ell=\sum_\mu(y-x)_\mu$, and let $\eta_\gamma=\delta\mathbf 1_\gamma$ be the seam twist, the $\mathbb Z_N$ 2-cochain that the substitution below produces. Write $\langle\cdot\rangle_\eta$ for the expectation with weight $e^{-S_\eta}$, normalized by $Z_\eta$.
+
+\begin{proposition}[Open-line identity]\label{w:prop:openline}
+\textup{(a)} $\langle W_\gamma\rangle_0=z^{d(\gamma)}\,\langle W_\gamma\rangle_{\eta_\gamma}$.
+\textup{(b)} $\langle W_\gamma\rangle_0=0$ unless $d(\gamma)\equiv0\pmod N$.
+\end{proposition}
+\begin{proof}
+Substitute $U_\ell\mapsto z^{m_\ell}U_\ell$ with $m=\mathbf 1_\gamma$ and signs $s_\ell$. Haar measure is invariant under multiplication by the central element $z^{m_\ell}$. Each plaquette holonomy transforms as $U_p\mapsto z^{(\delta m)_p}U_p$, so $S_0(z^mU)=S_{\eta_\gamma}(U)$ and $Z_0=Z_{\eta_\gamma}$. The open line transforms as $W_\gamma\mapsto z^{\sum_\ell s_\ell m_\ell}W_\gamma=z^{d(\gamma)}W_\gamma$. This gives (a). For (b), take $m\equiv1$ on all links. Then $(\delta m)_p=\sum_{\ell\in\partial p}\sigma_{p,\ell}=0$ on every plaquette, so $S_0$ is invariant, and the same substitution gives $\langle W_\gamma\rangle_0=z^{d(\gamma)}\langle W_\gamma\rangle_0$.
+\end{proof}
+The identity relates two ensembles, not two partition functions. It is the open-line analogue of the closed-loop statement in Lemma~\ref{w:lem:trace}, and it is exact.
+
+\begin{proposition}[Spectral representation of a Wilson state]\label{w:prop:wstate}
+Let $H\ge0$ be self-adjoint on a Hilbert space $\mathcal H$ with $V_H:=\inf\operatorname{spec}H$, let $\psi$ be a unit vector with spectral measure $\mu_\psi$, and let $W(T)=\langle\psi,e^{-TH}\psi\rangle$. Put $V_\psi:=\inf\operatorname{supp}\mu_\psi$. Then:
+\textup{(i)} $W(T)=\int e^{-TE}\mu_\psi(dE)$, and $\mu_\psi$ is a probability measure;
+\textup{(ii)} $W(T)\le e^{-TV_\psi}$ for all $T\ge0$;
+\textup{(iii)} $V_\psi=\lim_{T\to\infty}\big(-T^{-1}\log W(T)\big)$, even when the infimum is not attained;
+\textup{(iv)} $V_\psi\ge V_H$, with equality if and only if $\|P_{[V_H,V_H+\varepsilon)}\psi\|>0$ for every $\varepsilon>0$;
+\textup{(v)} $V_\psi>V_H$ is possible: for $H=\operatorname{diag}(E_1,E_2)$ with $E_1<E_2$ and $\psi=e_2$, one has $V_\psi=E_2>E_1=V_H$.
+\end{proposition}
+\begin{proof}
+(i) is the spectral theorem, and $\mu_\psi(\mathbb R)=\|\psi\|^2=1$. (ii) follows from $\operatorname{supp}\mu_\psi\subset[V_\psi,\infty)$. For (iii), let $V=V_\psi$ and $\varepsilon>0$, and put $m_\varepsilon=\mu_\psi([V,V+\varepsilon))>0$ by definition of the infimum of the support. Then $m_\varepsilon e^{-T(V+\varepsilon)}\le W(T)\le e^{-TV}$, which gives the limit. (iv): $\operatorname{supp}\mu_\psi\subset\operatorname{spec}H$ gives $V_\psi\ge V_H$. Also $\mu_\psi([a,b))=\|P_{[a,b)}\psi\|^2$, so $\mu_\psi([V_H,V_H+\varepsilon))>0$ for all $\varepsilon$ exactly when $V_\psi=V_H$. (v) is immediate from (i).
+\end{proof}
+
+\noindent\textbf{Application to static sources (CONDITIONAL).} Take the periodic lattice $\Lambda=\mathbb Z_{L_s}^3\times\mathbb Z_{L_t}$, let $H_R$ be the Hamiltonian on the Gauss-law space with fundamental and antifundamental charges at $x$ and $x+R$, with $V_a(R)=\inf\operatorname{spec}H_R-E_0$. Let $\psi_R=A_R\Omega$, where $A_R$ is the spatial Wilson segment with $1/N$ endpoint normalization. Then, as $L_t\to\infty$,
+\[
+W_a(R,T)=\langle\psi_R,e^{-TH_R}\psi_R\rangle\,e^{TE_0}
+\]
+whenever $\|\psi_R\|=1$. Two inputs are not established here: the normalization $\|\psi_R\|=1$ (it is the $1/N$ convention, checked only schematically) and the control of the complementary time channel at finite $L_t$, which contributes a positive term $e^{-(L_t-T)\Delta}$. Under both, Proposition~\ref{w:prop:wstate} applies with $V_\psi(R):=V_{\psi_R}$, and gives $W_a(R,T)\le e^{-TV_\psi(R)}$, $V_\psi(R)\ge V_a(R)$, and $V_\psi(R)=\lim_{T\to\infty}(-T^{-1}\log W_a(R,T))$.
+
+\begin{proposition}[Equivalence to the rectangular area law (CONDITIONAL)]\label{w:prop:wstatearea}
+Under the two inputs above, the bound $-\log W_a(R,T)\ge\sigma RT-C(R+T)$ for all $T$ holds if and only if $V_\psi(R)\ge\sigma R-C$. The forward direction is immediate from $T\to\infty$ and the exact decay rate. The converse uses $W_a\le e^{-TV_\psi}$ and the exact decay rate. Hence the candidate is equivalent, up to constants, to the rectangular area law. It is a reformulation of the area law and not a shortcut to it.
+\end{proposition}
+
+\begin{remark}[Open items for the Wilson-state threshold]\label{w:rem:wstateOpen}
+The following are OPEN. (1) A lower bound $V_\psi(R)\ge\sigma R-C$ with $\sigma>0$ uniform in $a$ (equivalent to the area law by Proposition~\ref{w:prop:wstatearea}). (2) A sector-restricted gap for $H_R$ in the symmetry sector containing $\psi_R$. A symmetry can remove the ground state from the support of $\psi_R$, but it cannot remove the flux-tube tower, which in the confining regime populates both parity sectors with energies $V(R)+O(1/R)$. A sector-restricted threshold is therefore $V(R)$ up to sublinear corrections, and proving it grows linearly is again the area-law statement. I have not shown that $\psi_R$ lies in an excluded sector for $SU(N)$. (3) A uniform lower bound $E_e(L)-E_0(L)\ge\tau L$ for $e\ne0$ in the flux sectors of Lemma~\ref{w:lem:eflux}. (4) A spanning-cost bound $F(\Sigma)\ge\sigma|\Sigma|-C(\partial\Sigma)$, where $F(\Sigma)=-\log(Z_{\eta_\Sigma}/Z_0)$ and $\partial\Sigma$ is the boundary of the surface. The integrand of Proposition~\ref{w:prop:track} is the local excess, which is not a lower bound on $F$. A single-plaquette twist costs $\approx\beta(1-\cos(2\pi k/N))$ at large $\beta$, which overstates the free-energy cost because it ignores relaxation of neighbouring links. Proposition~\ref{w:prop:openline} is exact and does not bound $F$.
+\end{remark}
+
+\begin{remark}[Two elementary facts behind the spanning-cost question]\label{w:rem:spreadNonab}
+\textup{(i)} \emph{Spread flux (PROVED).} Flux $\alpha$ spread over a transverse width $n$ has classical cost per plaquette $n(1-\cos(\alpha/n))\le\alpha^2/(2n)$, which tends to $0$ as $n\to\infty$. So a classical-action lower bound proportional to the area cannot hold for all such configurations. Any area law must come from the measure (entropy and fluctuations), not from the classical action alone.
+\textup{(ii)} \emph{Non-Abelian link integrals (PROVED, standard Peter--Weyl and Weyl integration).} For $\mathbb Z_N$, the link integral of a monomial in $U$ and $\bar U$ is $1$ if its $N$-ality $\kappa\equiv0\pmod N$ and $0$ otherwise. For $SU(N)$ the same integral is the multiplicity of the trivial representation in the corresponding tensor product, which can vanish even when $\kappa\equiv0$. So $N$-ality counting is not a substitute for the Haar calculus, and any estimate that uses only $N$-ality proves too much.
+\end{remark}

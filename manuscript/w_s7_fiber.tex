@@ -1,0 +1,54 @@
+\subsection{Functional inequalities and the fiber}\label{w:sec:fiber}
+
+A natural program reduces each block to a spin on the fiber \[\mathbb{CP}^{N-1}=SU(N)/S(U(N-1)\times U(1))\] and seeks a gap from curvature on that fiber. This section records what survives: the geometry is correct, but a gauge-covariant reduction carries no information, and curvature is a local property of the measure, not a density of vortices.
+
+\subsubsection{Geometry}
+\begin{lemma}[Ricci curvature]\label{w:lem:ricci}
+For the metric $\langle X,Y\rangle=-\Tr XY$, $\mathrm{Ric}_{SU(N)}=\frac N2\langle\cdot,\cdot\rangle$. For the Fubini--Study metric of holomorphic sectional curvature $4$, $\mathrm{Ric}_{\mathbb{CP}^{N-1}}=2N\,g_{FS}$.
+\end{lemma}
+\begin{proof}
+For a bi-invariant metric, $R(X,Y)Z=-\frac14[[X,Y],Z]$, so \[\mathrm{Ric}(X,X)=\tfrac14\textstyle\sum_i|[X,E_i]|^2=-\tfrac14B(X,X),\] and the Killing form of $\mathfrak{su}(N)$ is $B(X,Y)=2N\Tr XY$. On $\mathbb{CP}^n$, the planes $(X,JX)$ and $(X,e_k)$ have sectional curvatures $4$ and $1$, so $\mathrm{Ric}(X,X)=4+(2n-2)=2(n+1)$ \cite{KN69}.
+\end{proof}
+
+The Schur average is Lemma~\ref{lem:schur}: $\int_{SU(N)}\operatorname{ad}_f^*\operatorname{ad}_f\,dg=c_{\mathrm{adj}}\mathbf 1$ with $c_{\mathrm{adj}}=8\pi^2/(N+1)$.
+For $N=4$, $c_{\mathrm{adj}}/2=4\pi^2/5\approx7.896$, the value relevant to the fiber $\mathbb{CP}^3$.
+
+\begin{lemma}[Frustration count, spanning case]\label{w:lem:frustration}
+With the notation of Lemma~\ref{lem:frust}, $K=\{X\in\mathfrak{su}(N):Xv_i\in\C v_i\ \forall i\}$, and $\dim K\ge(N-\dim\operatorname{span}\{v_i\})^2$. If the $v_i$ span $\C^N$ and the graph with $i\sim j$ whenever $\langle v_i,v_j\rangle\ne0$ is connected, then $K=\{0\}$.
+\end{lemma}
+\begin{proof}
+The lower bound is Lemma~\ref{lem:frust}. Eigenvectors of an anti-Hermitian operator for distinct eigenvalues are orthogonal, so connectivity forces a common eigenvalue, spanning gives $X=\lambda\mathbf 1$, and tracelessness gives $X=0$.
+\end{proof}
+So frustration needs at least $N$ directions; two directions never frustrate for $N\ge3$, so the count $(N-2)^2$ for two directions is a lower bound on $\dim K$, not an obstruction.
+
+\input{n_graft}
+\subsubsection{No equivariant reduction}
+\begin{proposition}[No equivariant fiber map]\label{w:prop:noequiv}
+Let $D\subset SU(N)$ be conjugation invariant. A map $f:D\to\mathbb{CP}^{N-1}$ with $f(gUg^{-1})=\operatorname{Ad}_gf(U)$ exists if and only if every $U\in D$ has an eigenvalue of multiplicity one. In particular none is defined at a central element; for $N=2,3$ the central elements are the only exceptions, while for $N\ge4$ there are others, such as $\operatorname{diag}(\alpha,\alpha,\bar\alpha,\bar\alpha)$ with $\alpha\notin\R$.
+\end{proposition}
+\begin{proof}
+If $g$ centralizes $U$, then $\operatorname{Ad}_gf(U)=f(U)$, so $f(U)$ is a line fixed by the centralizer. The centralizer contains the elements acting by distinct scalars on distinct eigenspaces, and $SU(E_i)$ on each eigenspace $E_i$, which fixes no line when $\dim E_i\ge2$; so $f(U)$ is a one-dimensional eigenspace. Conversely, choosing such an eigenvector in each conjugacy class defines $f$. For $N=3$ an element all of whose eigenvalues have multiplicity at least two has a single eigenvalue and is central.
+\end{proof}
+
+\begin{proposition}[Gauge covariance trivializes fiber models]\label{w:prop:trivial}
+A function on $(\mathbb{CP}^{N-1})^{\Lambda}$ invariant under $(f_v)\mapsto(\operatorname{Ad}_{g_v}f_v)$ for all families $(g_v)$ is constant. If spins $f_Q$ are drawn independently given the gauge field from a gauge-covariant kernel of block holonomies based at distinct sites, their joint law under the lattice measure is the product of invariant volumes.
+\end{proposition}
+\begin{proof}
+$\prod_vSU(N)$ acts transitively on $(\mathbb{CP}^{N-1})^\Lambda$. For the second statement, gauge transformations at the distinct base points act independently on the holonomies and leave the lattice measure invariant, so the law of $(f_Q)$ is invariant under independent rotations, hence the invariant product measure.
+\end{proof}
+
+
+
+
+
+\begin{lemma}[Effective actions are never convex]\label{w:lem:hessneg}
+Let $M$ be a compact connected Riemannian manifold without boundary and $S\in C^2(M)$ non-constant. Then $\mathrm{Hess}\,S$ has a strictly negative eigenvalue at some point. Consequently, if $\mathrm{Ric}_M\le K$ and $-\lambda_S<0$ is the infimum over $M$ of the lowest eigenvalue of $\mathrm{Hess}\,S$, the Bakry--\'Emery tensor of $e^{-\beta S}d\mathrm{vol}$ has a nonpositive eigenvalue somewhere as soon as $\beta\ge K/\lambda_S$.
+\end{lemma}
+\begin{proof}
+$\int_M\Delta S\,d\mathrm{vol}=0$. If $\Delta S\ge0$ everywhere then $\Delta S\equiv0$, and a harmonic function on a compact connected manifold is constant. So $\Delta S=\Tr\mathrm{Hess}\,S<0$ at some point. The second statement follows from $\mathrm{Ric}+\beta\,\mathrm{Hess}\,S\le K-\beta\lambda_S$ in the corresponding direction at a point where the infimum is attained.
+\end{proof}
+The lemma applies to $M=SU(N)^{\text{links}}$ and to every smooth non-constant effective action, at every scale, with no information about its form: the curvature criterion can hold only below a threshold in the coupling, as in Proposition~\ref{w:prop:curv}, and at the crossover, where $\beta_{k}=O(1)$, whether it holds depends on constants that are not controlled. Passing to the orbit space does not change this: by O'Neill's formula the quotient by the gauge group can only increase sectional curvature, by a term independent of $\beta$, while the Hessian term is proportional to $\beta$.
+
+\begin{remark}[Base geometry]
+On a flat cube of side $\ell$ the first nonzero Neumann eigenvalue is $\pi^2/\ell^2$, so the scalar Poincar\'e constant is $1/\pi$ explicitly and covariant versions under small curvature are perturbations of it \cite{Uhl82}. No synthetic-curvature theory of the base is needed, and a constant Poincar\'e scale $\Theta=C_P^2\ell^2$ satisfies the second heavenly equation trivially.
+\end{remark}

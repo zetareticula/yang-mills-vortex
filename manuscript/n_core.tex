@@ -1,0 +1,84 @@
+\section*{The standing axioms and the two theorems}\addcontentsline{toc}{section}{The standing axioms and the two theorems}\label{core:sec}
+Throughout, $N\ge2$, distances and masses are in physical units, $\ell>0$ is a fixed physical length, and $a\le a_*$ runs along the trajectory. For a spatial torus $L=(L_1,L_2,L_3)$ and time extent $L_0$, $z_T$ is the twist ratio of a 't~Hooft twist through a $(0,3)$-face, and
+\[
+{\rhoT}(a;L)=\liminf_{L_0\to\infty}\frac{-\log(1-z_T)}{L_0L_3}=\min_{e\ne0}\frac{E_e-E_0}{L_3}
+\]
+(Definition~\ref{w:def:rho2}, Theorem~\ref{w:thm:rho2}). Every result of the paper is either proved outright (Theorem~\ref{core:thmI}), or derived from four statements, or is a route to one of them (Proposition~\ref{core:prop:routes}).
+
+\begin{hypothesis}[$(\mathfrak T)$ The boundary twist is forgotten at a uniform rate]\label{core:T}
+There is $\rho_*>0$ with ${\rhoT}(a;L)\ge\rho_*$ for every $a\le a_*$ and every spatial torus.
+\end{hypothesis}
+\begin{hypothesis}[$(\mathfrak G)$ Correlations cluster at a uniform rate]\label{core:G}
+There is $m_*>0$ such that for every $a\le a_*$, on every spatial torus in the time-infinite state, $|\Cov(F,G)|\le C_{F,G}(a)\,e^{-m_*d_\infty(F,G)}$ for all box-supported $F,G\in\cA$.
+\end{hypothesis}
+\begin{hypothesis}[$(\mathfrak R)$ Order of limits]\label{core:R}
+\textup{\hlink{def:OL}{(OL)}} of Definition~\ref{def:OL} holds, with the continuum construction \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} as cited.
+\end{hypothesis}
+\begin{hypothesis}[$(\mathfrak S)$ One scale]\label{core:S}
+\hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)} hold.
+\end{hypothesis}
+\noindent\emph{Status.} $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ are open on the trajectory and hold in lattice units at every $\beta\le2\times10^{-6}$ (Proposition~\ref{core:prop:routes}(f)). $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$ are open. $\hyperref[core:T]{(\mathfrak T)}$ is the reading of confinement as loss of memory of a boundary twist (\hyperref[vx:sec:four]{``Four appearances of confinement to measurement''}, item (iii)); $\hyperref[core:G]{(\mathfrak G)}$ is Hypothesis~\ref{mg:hyp:MVMG}. Neither is shown to imply the other (Remark~\ref{mg:rem:mvmg}(iii)).
+
+\begin{theorem}[The unconditional core]\label{core:thmI}
+For every $N\ge2$, every $\beta$ and every $a$:
+\[
+z_{k+1}=z_k,\qquad z(k)=\sum_{e\in\Z_N^3}\nu(e)\,\omega^{e\cdot k},\qquad \bigl(1-\cos\tfrac{2\pi}N\bigr)\mathcal N_k\le1-z(k)\le2\mathcal N_k ,
+\]
+with $\nu$ a probability law and $\mathcal N_k=\nu\{e\cdot k\ne0\}$; subsequential reflection-positive limits of the flowed loop functionals exist; and the statements (a)--(e) of Theorem~\ref{thm:final0} hold, in particular $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ in lattice units for $\beta\le2\times10^{-6}$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:exact}(i), Theorem~\ref{thm:fluxmeasure}, Lemma~\ref{lem:twistfe}(a), Proposition~\ref{w:prop:limits}(a), Theorem~\ref{thm:final0}. For the last clause, Theorem~\ref{thm:final0}(a) gives \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} with $\ell=a$, and Proposition~\ref{core:prop:routes}(a),(b) apply.
+\end{proof}
+
+\begin{theorem}[The abstract from four axioms]\label{core:thmII}
+\textup{(i)} Under $\hyperref[core:T]{(\mathfrak T)}$: ${\rhoT}\ge\rho_*$, and on every torus, for every $\varepsilon>0$ and all large $L_0$,
+\[
+1-z_T\le e^{-(\rho_*-\varepsilon)L_0L_3},\qquad z_T\ge\tfrac12\ \text{ once }(\rho_*-\varepsilon)L_0L_3\ge\log2 .
+\]
+\textup{(ii)} Under $\hyperref[core:G]{(\mathfrak G)}$: $\Spec(H_a)\subset\{0\}\cup[m_*,\infty)$ for every $a$; the same holds in every limit of Proposition~\ref{w:prop:limits}(a); and under $\hyperref[core:G]{(\mathfrak G)}+\hyperref[core:R]{(\mathfrak R)}$, the Hamiltonian $H$ of the reconstructed theory on $\R^4$ has $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ and $\ker H=\C\Omega$.
+
+\textup{(iii)} Under $\hyperref[core:T]{(\mathfrak T)}$: $E_e-E_0\ge\rho_*L_3$ for $e\ne0$, every centre-charged loop observable decays at rate at least $\rho_*L_3$, and the string tension satisfies $\sigma\ge\rho_*$. Under $\hyperref[core:T]{(\mathfrak T)}+\hyperref[core:G]{(\mathfrak G)}+\hyperref[core:S]{(\mathfrak S)}$, uniformly in $a$,
+\[
+m_*\le m_A\le\frac{C_{\mathrm{nt}}}\ell,\qquad \rho_*\le{\rhoT}\le\sigma_-\le\sigma_+\le\frac{C_{\mathrm{wl}}}{\ell^2},\qquad m_A^2\asymp{\rhoT},\quad\sigma\asymp c_N{\rhoT},\quad m_A\asymp\sqrt\sigma ,
+\]
+with $c_N=1-\cos\frac{2\pi}N$ and constants depending only on $(\rho_*,m_*,C_{\mathrm{nt}},C_{\mathrm{wl}},\ell,N)$.
+
+\textup{(iv)} Unconditionally, in the sense of Theorem~\ref{thm:main}(iii): the continuum Schwinger functions exist along subsequences and satisfy the Osterwalder--Schrader axioms, and a continuum probability measure exists on the flux sectors.
+\end{theorem}
+\begin{proof}
+(i) ${\rhoT}\ge\rho_*$ is $\hyperref[core:T]{(\mathfrak T)}$; by the definition of $\liminf$, $-\log(1-z_T)\ge(\rho_*-\varepsilon)L_0L_3$ for $L_0$ large, and $1-z_T\le\frac12$ gives $z_T\ge\frac12$.
+
+(ii) At each $a$, Theorem~\ref{w:thm:gapclus} turns $\hyperref[core:G]{(\mathfrak G)}$ into $\|T_t|_{\Omega^\perp}\|\le e^{-m_*t}$; Proposition~\ref{w:prop:limits}(b) carries the rate to every limit; with $\hyperref[core:R]{(\mathfrak R)}$, Proposition~\ref{prop:contgap}(a),(b) gives the statement on $\R^4$.
+
+(iii) Theorem~\ref{w:thm:fluxloop} and Proposition~\ref{prop:torusroute}(iii) with ${\rhoT}\ge\rho_*$. For the two-sided bounds, the proof of Proposition~\ref{prop:conditional-o7} uses \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} only through $m_A\ge b/2\ell$ and ${\rhoT}\ge b/\ell^2$; replace these by $m_A\ge m_*$, from (ii), and ${\rhoT}\ge\rho_*$, from $\hyperref[core:T]{(\mathfrak T)}$. The upper bounds are those of \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)}, and ${\rhoT}\le\sigma_-$ is Proposition~\ref{prop:torusroute}(iii). Dividing gives
+\[
+\frac{m_*^2\ell^2}{C_{\mathrm{wl}}}\le\frac{m_A^2}{{\rhoT}}\le\frac{C_{\mathrm{nt}}^2}{\rho_*\ell^2},\qquad\frac{\rho_*\ell^2}{C_{\mathrm{wl}}}\le\frac{{\rhoT}}{\sigma_\pm}\le1,
+\]
+and $0<c_N\le2$.
+
+(iv) Theorem~\ref{thm:main}(iii) and Theorem~\ref{thm:fluxmeasure}.
+\end{proof}
+
+\begin{proposition}[Routes to the axioms]\label{core:prop:routes}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$ $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=b/2\ell$.
+\item \textup{\hlink{w:hyp:P1}{(P1$'$)}} $+$ \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$ $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ with $\rho_*=b/\ell^2$.
+\item \textup{(P1$'_{\mathrm{cov}}$)} $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$.
+\item Route \textup{(P)}: \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}, \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} and $\sup_k\alpha_m(\Phi_k)<\infty$ $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=m_{\mathrm{SM}}/a_*$.
+\item Route \textup{(V)}: \textup{(Mg)}, \textup{(Off)}, \textup{(U)} of Definition~\ref{def:standing} and \textup{(CM)} (Hypothesis~\ref{hyp:CM}) $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=c_{\mathrm V}/\ell$.
+\item For $\beta\le2\times10^{-6}$: \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} hold with $\ell=a$, hence $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ in lattice units.
+\item Condition~\ref{cond:M}, Condition~\ref{cond:TC} and the averaged event of Theorem~\ref{thm:avgdilute} concern the block density $\rho_2^{\mathrm{dens}}$ of Definition~\ref{def:rho2}, not ${\rhoT}$; they are an alternative to $\hyperref[core:T]{(\mathfrak T)}$ for clause (i) of the abstract, not a requirement. In the fixed-exterior form the twisted sheet ends on $\partial Q$, and under the hole-filling and holed-twist estimates of Theorem~\ref{thm:edge} its pinned edge drives $z_Q(\eta)\to0$, so that form of Condition~\ref{cond:M} would fail (Remark~\ref{rem:edge}(iv)). The usable versions are closed twists on periodic blocks or tori, or a twist ratio renormalized by the edge tension of Definition~\ref{def:edgetension}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Theorem~\ref{thm:final}(i)(a). (b) Theorem~\ref{thm:final}(i)(d). (c) Theorem~\ref{mk:thm:closed}(ii), then (a) and (b). (d) Theorem~\ref{w:thm:PIgap} gives the transfer-matrix bound uniformly in $a$, and Theorem~\ref{w:thm:gapclus}, (i)$\Rightarrow$(ii), gives clustering with $C_{F,G}=\|F\|_\infty\|G\|_\infty$. (e) Lemma~\ref{lem:margin} and Theorem~\ref{thm:main}(i), then Theorem~\ref{w:thm:gapclus}. (f) Theorem~\ref{thm:final0}(a), then (a), (b). (g) Theorems~\ref{thm:dilute} and~\ref{thm:avgdilute}.
+\end{proof}
+
+\noindent\emph{Reading.} Everything after this section is one of three things: a proof inside Theorem~\ref{core:thmI}; a route to $\hyperref[core:T]{(\mathfrak T)}$ or $\hyperref[core:G]{(\mathfrak G)}$, of which \hlink{w:hyp:P1}{(P1$'$)} is the shortest and the rest feed routes (P) and (V); or a location of where a route stops (\hyperref[mg:sec:obstacle]{``The obstacle on the polymer route, located''}, Remark~\ref{mk:rem:rho2P1}). The final obligations \textup{(O1)}--\textup{(O7)} of the Roadmap are the open parts of these routes, together with $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$; nontriviality \textup{(O6)} follows from a version of \hlink{hyp:NT}{(NT$_\ell$)} uniform in $t\ge\ell$ for an observable of the flowed algebra (Remark~\ref{rem:O7reading}(iii)).
+
+\noindent\emph{Where the routes stop.} The two axioms are the whole remaining problem, and each route to them ends at an identified estimate.
+\begin{itemize}[itemsep=1pt]
+\item $\hyperref[core:T]{(\mathfrak T)}$. On the free-boundary route, \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} reduce to one estimate (TD$^{\mathrm{free}}_\ell$); the uniform tree-amplitude bound of Hypothesis~\ref{sc:hyp:UTA} implies it for source families of bounded support (Corollary~\ref{sc:cor:P1}); it contains a plate area law at scale $\ell$ (Remark~\ref{w:rem:TD1}). A lower bound on ${\rhoT}$ must use how the twist acts on the theory: block data cannot supply it (Theorem~\ref{thm:nogo}), and neither can data of the gauge-fixed field such as the Faddeev--Popov spectrum (Theorem~\ref{prop:nofpbridge}, Corollary~\ref{cor:nofpdata}).
+\item $\hyperref[core:G]{(\mathfrak G)}$. Theorem~\ref{ct:thm:dyn} gives it from coarse block decorrelation (Hypothesis~\ref{ct:hyp:V2}) and fibre clustering (Hypothesis~\ref{ct:hyp:V3}). Compactness and pointwise contraction give a uniform margin on finitely many boxes (Lemma~\ref{ct:lem:compact}), not on one box. On the stencil route, uniform frame separation fails on the good set (Theorem~\ref{fr:thm:collapse}). Unlike $\hyperref[core:T]{(\mathfrak T)}$, this axiom is not excluded from inputs computed from the periodic $U$-field, such as the Faddeev--Popov floor (Remark~\ref{rem:negmoments}(iii)); no bridge from such inputs to Hypotheses~\ref{ct:hyp:V2} and~\ref{ct:hyp:V3} is established.
+\item The continuum read-out, gluing and intrinsic criterion (Theorems~\ref{ct:thm:readout}, \ref{ct:thm:gluing}, \ref{ct:thm:intrinsic}) turn either axiom, once established uniformly in $a$ and in the volume, into the corresponding statement on $\R^4$.
+\end{itemize}

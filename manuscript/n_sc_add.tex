@@ -1,0 +1,124 @@
+\paragraph{A self-contained animal count, the threshold $u_\sharp$, and cluster-ratio stability.}\label{sa:par}
+The constants of Remark~\ref{w:rem:areaU} rest on a count of connected plaquette sets. The remark gives the self-contained count $80^{n-1}$ and quotes the standard $(eD)^{n-1}$ without proof. The lemma below proves the latter. Everything in this paragraph is \emph{proved} at strong coupling, with the single cited input named in each proof. None of it has continuum content.
+
+\begin{lemma}[Lattice animals through a plaquette]\label{sa:lem:animals}
+Let $G$ be a graph of maximum degree at most $D$ and $v$ a vertex. The number $a_n(v)$ of connected vertex sets of size $n$ containing $v$ satisfies
+\[
+a_n(v)\ \le\ \frac1n\binom{Dn}{n-1}\ \le\ (eD)^{n-1}.
+\]
+In the plaquette graph of a four-dimensional torus, with plaquettes adjacent when they share a link, $D\le 20$. So at most $(20e)^{n-1}$ connected sets of $n$ plaquettes contain a fixed plaquette.
+\end{lemma}
+\begin{proof}
+\emph{Degree.} A plaquette has $4$ links, and each link lies in $2(d-1)=6$ plaquettes. So a plaquette shares a link with at most $4\cdot5=20$ others.
+
+\emph{Injection into a $D$-ary tree.} Fix for every vertex $w$ an ordering $1,\dots,\deg w\le D$ of its neighbours. Let $T_D$ be the infinite rooted tree in which every vertex has $D$ children labelled $1,\dots,D$. For a connected $S\ni v$ let $T(S)$ be its breadth-first spanning tree from $v$, built with the fixed orderings. Send $v$ to the root. If $w'$ is a child of $w$ in $T(S)$ and $w'$ is the $j$-th neighbour of $w$, send $w'$ to the $j$-th child of the image of $w$. The image $\tau(S)$ is a subtree of $T_D$ with $n$ vertices containing the root. Following labels from the root recovers every vertex of $S$, so $S\mapsto\tau(S)$ is injective.
+
+\emph{Counting subtrees.} A finite subtree of $T_D$ containing the root is fixed by choosing a subset of the $D$ children of the root and, recursively, a subtree at each chosen child. Its generating function $F(x)=\sum_n t_nx^n$ therefore satisfies $F=x(1+F)^D$. Lagrange inversion gives $t_n=\frac1n[s^{n-1}](1+s)^{Dn}=\frac1n\binom{Dn}{n-1}$.
+
+\emph{Estimate.} $t_1=1$ and $t_2=D$. For $n\ge3$, $\binom{Dn}{n-1}\le(Dn)^{n-1}/(n-1)!$ and $(n-1)!\ge((n-1)/e)^{n-1}$, so
+\[
+t_n\ \le\ \frac1n\Big(\frac{eDn}{n-1}\Big)^{n-1}=(eD)^{n-1}\,\frac1n\Big(1+\frac1{n-1}\Big)^{n-1}\ \le\ (eD)^{n-1}\,\frac en\ \le\ (eD)^{n-1}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[Check by enumeration]\label{sa:rem:enum}
+On the $5^4$ torus the plaquette graph has $3750$ vertices, all of degree $20$. Direct enumeration of connected plaquette sets through a fixed plaquette, by growing sets one neighbour at a time, gives $a_2=20$, $a_3=458$, $a_4=11132$. The bounds of Lemma~\ref{sa:lem:animals} read $\frac1n\binom{20n}{n-1}=20,\ 590,\ 20540$ and $(20e)^{n-1}\approx54,\ 2956,\ 160684$. The counts agree with the lemma and are not close to saturating it. This is a \emph{computed} sanity check of the statement. The script is \texttt{numerics/plaquette\_animals.py}. It is not part of the proof.
+\end{remark}
+
+\begin{corollary}[Strong-coupling area law at the threshold $u_\sharp$]\label{sa:cor:usharp}
+Put
+\[
+u_\sharp:=\frac{e^{-1/24}}{576+20e}\approx1.52164\times10^{-3},
+\]
+and let $u\le u_\sharp$. For every closed loop $C$ on a four-dimensional torus with all sides at least $3$ and every representation $R$ of $N$-ality $k$,
+\[
+|\langle W_R(C)\rangle|\ \le\ e^{0.361|C|}\,(40e^2u)^{s_N(k[C])}.
+\]
+In particular, for a loop in a coordinate $(\mu,\nu)$-plane with $[C]=\partial\mathbf 1_D$, $|D|=A$ and $k\not\equiv0$, one has $|\langle W_R(C)\rangle|\le e^{0.361|C|}(40e^2u)^{\min(A,\,n_\mu n_\nu-A)}$. The string tension in that plane is at least $\log\frac1{40e^2u_\sharp}=0.79908\ldots\ge0.799$.
+\end{corollary}
+\begin{proof}
+\emph{Cluster expansion.} By Lemma~\ref{sa:lem:animals}, the polymers incompatible with a polymer $\gamma$ satisfy
+\[
+\sum_{\delta\not\perp\gamma}|w(\delta)|e^{a_0|\delta|}\ \le\ 24|\gamma|\sum_{n\ge1}(20e)^{n-1}y^n=24|\gamma|\,\frac{y}{1-20e\,y},\qquad y=ue^{a_0},
+\]
+by the argument of Lemma~\ref{w:lem:KP}. At $a_0=\frac1{24}$ the Koteck\'y--Preiss condition $24y/(1-20ey)\le a_0$ reads $(576+20e)\,y\le1$, that is $u\le u_\sharp$. The rooted conclusion of \cite{KP86}, $\sum_{X\ni p}|\Phi(X)|\le a_0$, then gives, as in the proof of Theorem~\ref{w:thm:area}, $|\log(Z_K/Z)|\le a_0|P_K|\le6a_0(4|Y|+|C|)=|Y|+|C|/4$.
+
+\emph{Filling.} By the proof of Theorem~\ref{w:thm:areaU}, $w_C(Y)\ne0$ forces a $\mathbb Z_N$-filling of $k[C]$ supported in $Y$, so $|Y|\ge s:=s_N(k[C])$. Moreover $|w_C(Y)|\le u^{|Y|}$, using only $|W_R|\le1$.
+
+\emph{Anchored tail.} Put $x=eu$, $t=1/(40e)$ and $y'=t/x=(40e^2u)^{-1}\ge1$, which holds since $u_\sharp<(40e^2)^{-1}$. Every component of $Y$ meets one of the at most $|P_C|\le6|C|$ plaquettes containing a link of $C$. By Lemma~\ref{sa:lem:animals}, the anchored connected sets have generating function at most $|P_C|\,t/(1-20et)$ at $t$, and $20et=\frac12$. So
+\[
+\sum_{|Y|\ge s}x^{|Y|}\ \le\ y'^{-s}\sum_{Y\text{ anchored}}t^{|Y|}\ \le\ (40e^2u)^{s}\exp\Big(\frac{6|C|}{20e}\Big).
+\]
+Hence $|\langle W_R(C)\rangle|\le e^{|C|/4}\sum_{|Y|\ge s}(eu)^{|Y|}\le e^{(0.25+0.1104)|C|}(40e^2u)^s\le e^{0.361|C|}(40e^2u)^s$. The plane statements are those of Theorem~\ref{w:thm:areaU}, and $-\log(40e^2u_\sharp)=0.79908\ldots$
+\end{proof}
+
+\begin{remark}[The three sets of strong-coupling constants]\label{sa:rem:three}
+All three are \emph{proved}. They differ only in the connected-set count and in the choice of the tail parameter.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}c@{}}
+\toprule
+statement & range & bound & tension $\ge$\\
+\midrule
+Theorem~\ref{w:thm:area} & $u\le3\times10^{-5}$ & $e^{4.41|C|}(40e^2u)^{A'}$ & $4.7$\\
+Remark~\ref{w:rem:areaU}(i), count $80^{n-1}$ & $u\le u_*\approx1.46218\times10^{-3}$ & $e^{0.325|C|}(160e\,u)^{A'}$ & $0.45265$\\
+Corollary~\ref{sa:cor:usharp} & $u\le u_\sharp\approx1.52164\times10^{-3}$ & $e^{0.361|C|}(40e^2u)^{s_N}$ & $0.799$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tension bounds are evaluated at the end of each range. At fixed $u$ the bound $-\log(40e^2u)$ exceeds $-\log(160eu)$ by $\log(4/e)\approx0.386$. The constants $u_*$, $u_\sharp$, $0.45265$ and $0.79908$ were recomputed from the closed forms. The first and the last have the same base $40e^2u$; the last extends the range by a factor of about $50$. None of them has continuum content: $u\le1.6\times10^{-3}$ is a strong-coupling window and the crossover is a separate problem.
+\end{remark}
+
+\begin{proposition}[Normalized cluster-ratio stability]\label{sa:prop:ratio}
+Let $Q$ be a finite set of plaquettes. Let $w,w'$ be weights on the polymers in $Q$, which are link-connected subsets of $Q$, two polymers being compatible when they share no link as in Lemma~\ref{w:lem:KP}. Suppose $|w(\gamma)|,|w'(\gamma)|\le u^{|\gamma|}$ with $2u\le u_*:=e^{-1/24}/656\approx1.462\times10^{-3}$. Let $D\subseteq Q$ satisfy $w(\gamma)=w'(\gamma)$ for every polymer $\gamma$ with $\gamma\cap D=\emptyset$. For $P\subseteq Q$ put $R^w(P)=Z^w_{Q\setminus P}/Z^w_Q$, where $Z^w_A$ is the polymer partition function over polymers contained in $A$. Let $d$ be graph distance in the plaquette adjacency graph and $q=2u/u_*\le1$. Then
+\[
+\big|\log R^w(P)-\log R^{w'}(P)\big|\ \le\ \frac q{288}\sum_{x\in P}\sum_{z\in D}q^{\,d(x,z)}.
+\]
+\end{proposition}
+\begin{proof}
+Let $\varphi(\mathcal C)$ be the Ursell function of a cluster $\mathcal C$, an ordered tuple of polymers whose incompatibility graph is connected. The cluster expansion $\log Z^w_A=\sum_{\mathcal C\subseteq\Gamma(A)}\frac{\varphi(\mathcal C)}{n!}\prod_{\gamma\in\mathcal C}w(\gamma)$ converges absolutely by step (d) below. It is linear in the weights. With $\Delta_{\mathcal C}:=\prod_{\gamma\in\mathcal C}w(\gamma)-\prod_{\gamma\in\mathcal C}w'(\gamma)$,
+\[
+\log R^w(P)-\log R^{w'}(P)=\sum_{\mathcal C\subseteq\Gamma(Q\setminus P)}\frac{\varphi(\mathcal C)}{n!}\Delta_{\mathcal C}-\sum_{\mathcal C\subseteq\Gamma(Q)}\frac{\varphi(\mathcal C)}{n!}\Delta_{\mathcal C}=-\sum_{\mathcal C\subseteq\Gamma(Q),\ \mathcal C\not\subseteq\Gamma(Q\setminus P)}\frac{\varphi(\mathcal C)}{n!}\Delta_{\mathcal C}.
+\]
+(a) \emph{Cancellation.} Clusters that avoid $P$ cancel exactly. If no polymer of $\mathcal C$ meets $D$, then $\Delta_{\mathcal C}=0$ by hypothesis. So only clusters with a polymer meeting $P$ and a polymer meeting $D$ contribute.
+
+(b) \emph{Connectivity.} The incompatibility graph of such a cluster is connected, and incompatible polymers share a plaquette. So the support $S(\mathcal C)=\bigcup_{\gamma\in\mathcal C}\gamma$ is connected in the adjacency graph. It contains some $x\in P$ and some $z\in D$, and $|S(\mathcal C)|\ge d(x,z)+1$.
+
+(c) \emph{Size of the difference.} Telescoping gives $\Delta_{\mathcal C}=\sum_{i:\gamma_i\cap D\ne\emptyset}(w(\gamma_i)-w'(\gamma_i))\prod_{j<i}w'(\gamma_j)\prod_{j>i}w(\gamma_j)$. With $|w(\gamma_i)-w'(\gamma_i)|\le2u^{|\gamma_i|}$ and $n\le\sum_j|\gamma_j|\le\sum_j2^{|\gamma_j|}$ one gets $|\Delta_{\mathcal C}|\le2n\prod_ju^{|\gamma_j|}\le2\prod_j(2u)^{|\gamma_j|}$.
+
+(d) \emph{Rooted sum.} Let $K(x,z)=\sum_{\mathcal C:\,x,z\in S(\mathcal C)}\frac{|\varphi(\mathcal C)|}{n!}\prod_{\gamma\in\mathcal C}(2u)^{|\gamma|}$. Put $\theta=u_*/2u\ge1$ and $\lambda=2u\theta=u_*$. For such $\mathcal C$ the total size $\sum_j|\gamma_j|$ is at least $d+1$, where $d=d(x,z)$, so $\mathbf 1[\,\cdot\ge d+1]\le\theta^{\sum_j|\gamma_j|-d-1}$ and
+\[
+K(x,z)\ \le\ \theta^{-(d+1)}\sum_{\mathcal C:\,x\in S(\mathcal C)}\frac{|\varphi(\mathcal C)|}{n!}\prod_{\gamma\in\mathcal C}\lambda^{|\gamma|}.
+\]
+At activity $\lambda=u_*$ the Koteck\'y--Preiss condition holds with $a(\gamma)=|\gamma|/24$. A polymer $\delta$ incompatible with $\gamma$ contains one of the at most $24|\gamma|$ plaquettes that share a link with $\gamma$, and at most $80^{s-1}$ polymers of size $s$ pass through a given plaquette (Remark~\ref{w:rem:areaU}(i)). So
+\[
+\sum_{\delta\not\perp\gamma}\lambda^{|\delta|}e^{a(\delta)}\ \le\ 24|\gamma|\sum_{s\ge1}80^{s-1}\big(\lambda e^{1/24}\big)^s=\frac{24|\gamma|}{576}=a(\gamma),
+\]
+since $\lambda e^{1/24}=1/656$ and $\sum_{s\ge1}80^{s-1}/656^s=1/576$. The Koteck\'y--Preiss tree bound \cite{KP86}, in its rooted form, then gives $\sum_{\mathcal C\ni\gamma}\frac{|\varphi(\mathcal C)|}{n!}\prod_{\gamma'\in\mathcal C}\lambda^{|\gamma'|}\le\lambda^{|\gamma|}e^{a(\gamma)}$. This rooted bound and the tree-graph bound for the Ursell function behind it are the \emph{cited} external inputs. Summing over the polymers $\gamma\ni x$ of size $s$, at most $80^{s-1}$ of them, gives $\sum_{s\ge1}80^{s-1}(\lambda e^{1/24})^s=\frac1{576}$. Hence, with $\theta^{-(d+1)}=q^{d(x,z)+1}$ and $q=2u/u_*=\theta^{-1}$,
+\[
+K(x,z)\ \le\ \frac q{576}\,q^{\,d(x,z)}.
+\]
+(e) \emph{Conclusion.} Every surviving cluster is counted in some $K(x,z)$ with $x\in P$, $z\in D$. By (a)--(c) the difference is at most $2\sum_{x\in P}\sum_{z\in D}K(x,z)\le\frac q{288}\sum_{x\in P}\sum_{z\in D}q^{d(x,z)}$.
+\end{proof}
+
+\begin{remark}[Scope of Proposition~\ref{sa:prop:ratio}]\label{sa:rem:ratioscope}
+\textup{(i)} \emph{Where the locality comes from.} The cancellation in (a) is exact. The ratio is local because surviving clusters must connect $P$ to $D$, not because $P$ is small. The bound is not zero when $P\cap D\ne\emptyset$: for $P=D=\{p\}$ the one-polymer cluster contributes $-(w(\{p\})-w'(\{p\}))$, and the remaining terms come from clusters of at least two polymers.
+
+\textup{(ii)} \emph{Hypotheses.} The only geometric hypothesis is $w=w'$ off $D$. Verifying it for a construction that changes weights near a set of plaquettes is a separate matter and is not part of the proposition. The exponential rate $\log(1/q)$ depends on the strong-coupling margin through $q=2u/u_*$ and is positive exactly when $2u<u_*$.
+
+\textup{(iii)} \emph{Observables.} For an observable $O$ represented as in Theorem~\ref{w:thm:areaU} with anchor set $A$, the proof of Theorem~\ref{w:thm:area} gives, with an absolute constant $C_0$,
+\[
+\big|\langle O\rangle_w-\langle O\rangle_{w'}\big|\ \le\ \sum_Y\big|w_O^{w}(Y)-w_O^{w'}(Y)\big|\,R^{w}(P(Y))+C_0\,e^{|A|/24}(1+|A|)\sum_{z\in D}q^{d(A,z)},
+\]
+since $d(A,x)\le|Y|$ for $x\in P(Y)$. The first term vanishes when the coefficients $w_O(Y)$ do not depend on the weights, as for Wilson loops. The sum $\sum_zq^{d(A,z)}$ is summable in $z$, so the bound is uniform in the volume.
+
+\textup{(iv)} \emph{Status.} The estimate is proved at strong coupling from the cited rooted Koteck\'y--Preiss bound. It is not an input to \hlink{w:hyp:P1}{(P1$'$)} along the trajectory, where $\beta\to\infty$ and $u=e^\beta-1$ is far outside $2u\le u_*$.
+\end{remark}
+
+\begin{remark}[Spanning-cost form of Theorem~\ref{w:thm:areaU}]\label{sa:rem:span}
+The proof of Theorem~\ref{w:thm:areaU} uses two properties of an observable $O$ with $|O|\le1$: \textup{(i)} $Z\langle O\rangle=\sum_Yw_O(Y)Z_{Q\setminus P(Y)}$ with $|w_O(Y)|\le u^{|Y|}$, where $w_O(Y)=0$ unless $Y$ is anchored at a set $A$ of plaquettes; and \textup{(ii)} $w_O(Y)=0$ unless $Y$ contains a $\mathbb Z_N$-filling of the charge $c_O$. Under these, the proof gives, for $u\le u_\sharp$,
+\[
+|\langle O\rangle|\ \le\ \exp\Big(\big(\tfrac1{24}+\tfrac1{20e}\big)|A|\Big)\,(40e^2u)^{s(c_O)},
+\]
+with $s(c_O)$ the least size of such a filling. For a single loop $|A|\le6|C|$, which recovers Corollary~\ref{sa:cor:usharp}. For several loops, condition \textup{(ii)} applies to the total charge, so a loop and its inverse have no suppression. Shared fillings obey $|\operatorname{supp}(S_1+S_2)|=|S_1|+|S_2|-|\operatorname{supp}S_1\cap\operatorname{supp}S_2|-|Z_0|$, with $Z_0$ the shared plaquettes where the coefficients cancel. Condition \textup{(i)} is verified for closed loops. For networks and open lines it is \emph{not verified here}, and the open-line case needs a relative boundary condition.
+\end{remark}

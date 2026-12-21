@@ -1,0 +1,4 @@
+{'beta': 2.3, 'L': 8, 'b': 1, 'd': 1, 'seed': 31, 'nape': 2, 'raw_sv': [0.1201, 0.0544, 0.0493], 'raw_mean': 0.0746, 'raw_null': 0.0477, 'smeared_sv': [0.1407, 0.0619, 0.0534], 'smeared_mean': 0.0853, 'smeared_null': 0.0506, 'minutes': 1.9}
+{'beta': 2.3, 'L': 8, 'b': 1, 'd': 1, 'seed': 32, 'nape': 2, 'raw_sv': [0.2093, 0.0482, 0.0087], 'raw_mean': 0.0887, 'raw_null': 0.056, 'smeared_sv': [0.2777, 0.0504, 0.0079], 'smeared_mean': 0.112, 'smeared_null': 0.0503, 'minutes': 2.0}
+{'beta': 2.3, 'L': 8, 'b': 1, 'd': 1, 'seed': 33, 'nape': 2, 'raw_sv': [0.1208, 0.0483, 0.0112], 'raw_mean': 0.0601, 'raw_null': 0.0449, 'smeared_sv': [0.1654, 0.0413, 0.0166], 'smeared_mean': 0.0744, 'smeared_null': 0.0434, 'minutes': 2.0}
+{'beta': 2.3, 'L': 8, 'b': 1, 'd': 1, 'seed': 34, 'nape': 2, 'raw_sv': [0.1657, 0.1181, 0.0631], 'raw_mean': 0.1156, 'raw_null': 0.0471, 'smeared_sv': [0.2203, 0.1843, 0.0724], 'smeared_mean': 0.159, 'smeared_null': 0.0461, 'minutes': 2.0}
