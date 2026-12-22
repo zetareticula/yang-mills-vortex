@@ -168,7 +168,7 @@ and $0<c_N\le2$.
 
 \noindent\emph{Where the routes stop.} The two axioms are the whole remaining problem, and each route to them ends at an identified estimate.
 \begin{itemize}[itemsep=1pt]
-\item $\hyperref[core:T]{(\mathfrak T)}$. On the free-boundary route, \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} reduce to one estimate (TD$^{\mathrm{free}}_\ell$); the uniform tree-amplitude bound of Hypothesis~\ref{sc:hyp:UTA} implies it for source families of bounded support (Corollary~\ref{sc:cor:P1}); it contains a plate area law at scale $\ell$ (Remark~\ref{w:rem:TD1}). A lower bound on ${\rhoT}$ must use how the twist acts on the theory: block data cannot supply it (Theorem~\ref{thm:nogo}), and neither can data of the gauge-fixed field such as the Faddeev--Popov spectrum (Theorem~\ref{prop:nofpbridge}, Corollary~\ref{cor:nofpdata}).
+\item $\hyperref[core:T]{(\mathfrak T)}$. On the free-boundary route the open input is one source-exempt estimate (TD$^{\mathrm{free}}_\ell$), weaker than \hlink{w:hyp:P1}{(P1$'$)}, which gives \hlink{w:hyp:P2}{(P2)} and, in its declared-hull form, (a)--(d) of Theorem~A with changed prefactors (Theorem~\ref{rt:thm:Aex}); the uniform tree-amplitude bound of Hypothesis~\ref{sc:hyp:UTA} implies it for source families of bounded support (Corollary~\ref{sc:cor:P1}); it contains a plate area law at scale $\ell$ (Remark~\ref{w:rem:TD1}). A lower bound on ${\rhoT}$ must use how the twist acts on the theory: block data cannot supply it (Theorem~\ref{thm:nogo}), and neither can data of the gauge-fixed field such as the Faddeev--Popov spectrum (Theorem~\ref{prop:nofpbridge}, Corollary~\ref{cor:nofpdata}).
 \item $\hyperref[core:G]{(\mathfrak G)}$. Theorem~\ref{ct:thm:dyn} gives it from coarse block decorrelation (Hypothesis~\ref{ct:hyp:V2}) and fibre clustering (Hypothesis~\ref{ct:hyp:V3}). Compactness and pointwise contraction give a uniform margin on finitely many boxes (Lemma~\ref{ct:lem:compact}), not on one box. On the stencil route, uniform frame separation fails on the good set (Theorem~\ref{fr:thm:collapse}). Unlike $\hyperref[core:T]{(\mathfrak T)}$, this axiom is not excluded from inputs computed from the periodic $U$-field, such as the Faddeev--Popov floor (Remark~\ref{rem:negmoments}(iii)); no bridge from such inputs to Hypotheses~\ref{ct:hyp:V2} and~\ref{ct:hyp:V3} is established.
 \item The continuum read-out, gluing and intrinsic criterion (Theorems~\ref{ct:thm:readout}, \ref{ct:thm:gluing}, \ref{ct:thm:intrinsic}) turn either axiom, once established uniformly in $a$ and in the volume, into the corresponding statement on $\R^4$.
 \end{itemize}
@@ -383,18 +383,18 @@ For the free-boundary M\"obius activities
 Theorem~\textup{\texttt{w:thm:freeMob}\textup{(iv)}} establishes central covariance (P2) for $\Phi_{\mathrm{fr}}$. The remaining free-boundary input has two parts:
 \begin{itemize}
   \item \textbf{(NV)} non-vanishing of $Z_Y(J)$ for $|J|\le r$, so that $\log Z_Y(J)$ is analytic on the source domain. This is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i);
-  \item \textbf{(DD)} the bound of (P1$'$) for $\Delta\Phi_{\mathrm{fr}}(X;J)$ with at most two sources at scale $\ell$. This is a spanning-disc decay statement for $\Phi_{\mathrm{fr}}$, and by Remark~\textup{\texttt{w:rem:freeMob}(ii)} it is equivalent in content to the area law.
+  \item \textbf{(DD)} the source-exempt bound \eqref{eq:TDSD} for $\Delta\Phi_{\mathrm{fr}}(X;J)$, with at most two sources of connected support at scale $\ell$. This is a spanning-disc decay statement for $\Phi_{\mathrm{fr}}$, and it contains an area law (Theorem~\ref{rt:thm:circ}).
 \end{itemize}
-(NV) and (DD) together are \textup{(TD$^{\mathrm{free}}_\ell$)}, and by Remark~\textup{\texttt{w:rem:freeMob}(i)} they give (P1$'$)+(P2) directly, since $\Phi_{\mathrm{fr}}$ represents the measure itself. (DD) is the (P1$'$) bound for this family, so the route reduces (P1$'$) to one estimate and does not prove it.
+(NV) and (DD) together are \textup{(TD$^{\mathrm{free}}_\ell$)}, and $\Phi_{\mathrm{fr}}$ represents the measure itself. They do not give (P1$'$): the (P1$'$) bound for this family, with constants independent of the source, is false (Theorem~\ref{gr:thm:nogo}). They give (P2) and the source-exempt form of (P1$'$), and, in the declared-hull version, conclusions (a)--(d) of Theorem~A with changed prefactors (Theorem~\ref{rt:thm:Aex}).
 
 \begin{theorem}[Conditional closure of (P1$'$)]
 \label{thm:conditional-p1prime-enriched}
 Let $\beta(a)\to\infty$ as $a\to0^+$ in four-dimensional $\mathrm{SU}(N)$ lattice gauge theory.
 \begin{enumerate}
   \item \textbf{Crossover route.} Assume \textup{(O2)} (via \textup{(P$_0$)}, \textup{(WS$_0$)}--\textup{(WS$_{K-1}$)} on a fixed-$K$ window, and (F)), together with \textup{(R3)}, \textup{(G)}, \textup{(X1)}, \textup{(X3)} and \textup{(O3)}. Then \textup{(P1$'$)} and \textup{(P2)} hold at scale $\ell_+$, and Theorem~\textup{\texttt{thm:final}} gives the gap in every nontrivial limit. Excluding the trivial limit needs \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
-  \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P1$'$) and (P2) hold at scale $\ell$ (Remark~\textup{\texttt{w:rem:freeMob}(i)}). Since (DD) contains the (P1$'$) bound, this is a reduction, not an independent proof.
+  \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P2) and the source-exempt bound \eqref{eq:TDSD} hold at scale $\ell$ (Theorem~\ref{thm:td-free-conditional-closure}). This is weaker than (P1$'$), which this route does not give; it suffices for the conclusions of Theorem~A in the form of Theorem~\ref{rt:thm:Aex}, under the declared-hull version. Since (DD) is that bound, this is a reduction, not an independent proof.
 \end{enumerate}
-Unconditional closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}, or else (DD).
+Unconditional closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}; or else, for the conclusions of Theorem~A without (P1$'$), of (DD).
 \end{theorem}
 
 \begin{proposition}[Sub-obligation split of \textup{(TD$^{\mathrm{free}}_\ell$)}]
@@ -402,25 +402,31 @@ Unconditional closure remains open. It requires nonperturbative verification of 
 \textup{(TD$^{\mathrm{free}}_\ell$)} holds if and only if both of the following hold:
 \begin{enumerate}
   \item \textbf{Zero-freeness \textup{(TD-ZF)}} \textup{(}$=$\textup{(NV))}: every $Z_Y(J)$, including $Z_Y(0)$, is non-vanishing for all sources satisfying the budget of \textup{(P1$'$)}, so that $\Phi_{\mathrm{fr}}(X;J)$ and $\Delta\Phi_{\mathrm{fr}}(X;J)$ are defined without branch ambiguity;
-  \item \textbf{Spanning-disc decay \textup{(TD-SD)}} \textup{(}$=$\textup{(DD))}: $\Delta\Phi_{\mathrm{fr}}(X;J)$, for families of at most two sources, satisfies the \textup{(P1$'$)} bound \textup{(}Remark~\textup{\texttt{w:rem:freeMob}(ii)}\textup{)}.
+  \item \textbf{Spanning-disc decay \textup{(TD-SD)}} \textup{(}$=$\textup{(DD))}: $\Delta\Phi_{\mathrm{fr}}(X;J)$, for families of at most two sources, is source-exempt summable: there are $a_0,b,r>0$ and $K\ge1$, independent of $a\le a_*$ on the trajectory, of the torus and of the sources, such that for every family $S$ of at most two sources with connected supports,
+\begin{equation}\label{eq:TDSD}
+  \sup_{J}\ \sum_{X}\bigl|\Delta\Phi_{\mathrm{fr}}(X;J)\bigr|\,e^{b|X\setminus N_S|}\ \le\ a_0\,K^{|N_S|},
+\end{equation}
+  the supremum over sources satisfying the budget of \textup{(P1$'$)}, with $N_S$ the set of blocks met by the supports.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 This is the definition of \textup{(TD$^{\mathrm{free}}_\ell$)} in Remark~\textup{\texttt{w:rem:freeMob}(i)}, split into its two clauses. Non-vanishing makes each $\log Z_Y(J)$ well defined on the source domain, and the subtraction at $J=0$ isolates $\Delta\Phi_{\mathrm{fr}}(X;J)$.
 \end{proof}
 
+\noindent For the reason behind the weight $e^{b|X\setminus N_S|}$ and the constant $a_0K^{|N_S|}$, see Remark~\ref{rem:TDSDform}.
+
 \begin{theorem}[Conditional reduction via \textup{(TD$^{\mathrm{free}}_\ell$)}]
 \label{thm:td-free-conditional-closure}
 Assume \textup{(TD-ZF)} and \textup{(TD-SD)}. Then:
 \begin{enumerate}
   \item \textup{(P2)} holds for $\Phi_{\mathrm{fr}}$, by Theorem~\textup{\texttt{w:thm:freeMob}(iv)}; and
-  \item \textup{(P1$'$)} holds for $\Phi_{\mathrm{fr}}$ at scale $\ell$, by \textup{(TD-SD)}, so the pair \textup{(P1$'$)+(P2)} holds without a separate proof of \textup{(P2)} for non-covariant exit expansions.
+  \item for families of at most two sources with connected supports, $\Phi:=\Delta\Phi_{\mathrm{fr}}$ and $E_\Lambda:=\log Z(0)$ satisfy \textup{(P1$'$)} with its anchored bound replaced by \eqref{eq:TDSD}. No separate proof of \textup{(P2)} for non-covariant exit expansions is needed.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Item 1 is Theorem~\textup{\texttt{w:thm:freeMob}(iv)}. Item 2 is \textup{(TD-SD)}, which is well posed by \textup{(TD-ZF)}.
+Item 1 is Theorem~\textup{\texttt{w:thm:freeMob}(iv)}. Item 2: exactness, connectedness and locality are Theorem~\textup{\texttt{w:thm:freeMob}(i)--(iii)}, analyticity is \textup{(TD-ZF)}, and the bound is \textup{(TD-SD)}, which is well posed by \textup{(TD-ZF)}.
 \end{proof}
-\noindent\emph{Status.} \textup{(TD-ZF)} is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i). \textup{(TD-SD)} is open along $\beta(a)\to\infty$. \textup{(TD-SD)} contains the \textup{(P1$'$)} bound, so this theorem is a reduction, not a proof of \textup{(P1$'$)}. The crossover route of Theorem~\ref{thm:conditional-p1prime-enriched} is an alternative sufficient condition; the two routes are not shown to be equivalent.
+\noindent\emph{Status.} \textup{(TD-ZF)} is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i). \textup{(TD-SD)} is open along $\beta(a)\to\infty$. The theorem is a reduction, and its conclusion is weaker than \textup{(P1$'$)}: the constant grows with $|N_S|$, the blocks of $N_S$ carry no weight, and sources of disconnected support are excluded (they violate the connectedness clause, Proposition~\ref{gr:prop:disconnected}; declared hulls treat them, \S\ref{rt:sec:hull}). Theorem~\ref{rt:thm:Aex} lists what survives of Theorem~A. The crossover route of Theorem~\ref{thm:conditional-p1prime-enriched} is an alternative sufficient condition; the two routes are not shown to be equivalent.
 
 \begin{proposition}[Disc-support reduction of \textup{(TD-SD)}]
 \label{prop:disc-support}
@@ -430,9 +436,9 @@ Let $C=\partial D$ be a planar loop, $R$ a representation with $k(R)\not\equiv0\
 \]
 \begin{enumerate}
 \item \emph{Support rule \textup{(proved, using \textup{(TD-ZF)}, which holds for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i))}.} If $X$ is open for $C$, then $P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)=0$.
-\item \emph{Reduced bound \textup{(open)}.} \textup{(TD-SD)} for the charged part is equivalent to
+\item \emph{Reduced bound \textup{(open)}.} \textup{(TD-SD)} for the charged part of this family is equivalent to
 \[
-  \sup_{|J|\le r}\sum_{\substack{X\ni v\\ X\text{ closes a disc}}}\bigl|P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)\bigr|\,e^{b|X|}\le a_0 .
+  \sup_{|J|\le r}\sum_{X\text{ closes a disc}}\bigl|P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)\bigr|\,e^{b|X\setminus N_S|}\le a_0K^{|N_S|} .
 \]
 \end{enumerate}
 \end{proposition}
@@ -689,7 +695,7 @@ By Theorem~\ref{w:thm:wJ}(iii) only connected $X$ contribute. Write $X_S=X\cap N
 \]
 \end{proof}
 
-\noindent\emph{On the prefactor and the weight.} The bound carries $(1+e\Delta)^{|N_S|}$, exponential in the number of blocks met by the sources. With the weight $e^{b|X|}$ of \hlink{w:hyp:P1}{(P1$'$)} in place of $e^{b|X\setminus N_S|}$, the same proof gives $(1+e\Delta e^b)^{|N_S|}$. For sources of bounded support this is a constant, which suffices for clustering. For long Wilson loops it is the perimeter prefactor flagged as open in Remark~\ref{w:rem:mobiusP1}; this theorem does not remove it.
+\noindent\emph{On the prefactor and the weight.} The bound carries $(1+e\Delta)^{|N_S|}$, exponential in the number of blocks met by the sources. With the weight $e^{b|X|}$ of \hlink{w:hyp:P1}{(P1$'$)} in place of $e^{b|X\setminus N_S|}$, the same proof gives $(1+e\Delta e^b)^{|N_S|}$. For sources of bounded support this is a constant, which suffices for clustering. For long Wilson loops it is a perimeter prefactor. With the weight $e^{b|X|}$ some such growth is unavoidable for $\Delta\Phi_{\mathrm{fr}}$ (Theorem~\ref{gr:thm:nogo}); with the weight $e^{b|X\setminus N_S|}$ it is the factor $K^{|N_S|}$ allowed in \eqref{eq:TDSD}.
 
 \noindent\emph{Status.} Theorem~\ref{w:thm:wJ}(i)--(iii) are proved. Theorem~\ref{w:thm:wJsum} is proved given \textup{(B-neu)}. \textup{(B-neu)}, \textup{(B-ch)} and the routes of Remark~\ref{w:rem:wJroutes} are open. Nothing here proves \textup{(TD-SD)} or \hlink{w:hyp:P1}{(P1$'$)}: the logarithmic M\"obius activity $\Delta\Phi_{\mathrm{fr}}$ is bounded directly, every nonzero activity is anchored at the sources, and the whole open content is \textup{(B-neu)}.
 
@@ -833,7 +839,7 @@ The detail follows.
 \item \emph{Area law; $\sigma\sim\rho_2(1-\cos2\pi/N)$; $m_A\sim\sqrt\sigma$.}
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item Proved: \hlink{w:hyp:P1}{(P1$'$)}$+$\hlink{w:hyp:P2}{(P2)} $\Rightarrow$ $\sigma\ge b/\ell^2$ (Theorem~\ref{thm:final}(i)(c)), and ${\rhoT}>0\Rightarrow\sigma\ge{\rhoT}$ (Theorem~\ref{thm:main}(ii)). A minimum viable model with the single axiom \textup{(MVM)}, uniform forgetting of the boundary twist, gives confinement with no use of \textup{\hlink{w:hyp:P1}{(P1$'$)}} or \textup{\hlink{w:hyp:P2}{(P2)}} (Theorem~\ref{vx:thm:mvm}).
-\item On the free-boundary route, the anchored bound (TD-SD) to which \hlink{w:hyp:P1}{(P1$'$)} is reduced already implies the area law for each charged loop (Theorem~\ref{rt:thm:circ}). So (TD-SD) is itself a confinement input, not a step towards it.
+\item On the free-boundary route, the source-exempt bound (TD-SD), which replaces the bound of \hlink{w:hyp:P1}{(P1$'$)} (false there, Theorem~\ref{gr:thm:nogo}), already implies an area law with perimeter-exponential prefactor for each charged loop (Theorem~\ref{rt:thm:circ}). So (TD-SD) is itself a confinement input, not a step towards it.
 \item The factor $(1-\cos2\pi/N)$ has an exact counterpart: it is the weight of the unit-flux sectors in $1-z_T$ (Lemma~\ref{lem:twistfe}(a) and the discussion after Corollary~\ref{w:cor:rho2}). The relations $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$ are proved conditionally on \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)} (Proposition~\ref{prop:conditional-o7}). They replace the concentration heuristic around Lemma~\ref{lem:gap}. This is \textup{(O7)}.
 \item Missing: \textup{(O3)}, \textup{(O4)} and \textup{(O7)}.
 \end{itemize}
@@ -852,7 +858,7 @@ The detail follows.
 \end{itemize}
 \end{enumerate}
 
-\paragraph{A$'$. Two programmes.} The rows A2 and A3 can be pursued separately. The gap (A2) has conditional routes through block-level mixing or mixed-source activities that avoid \hlink{w:hyp:P1}{(P1$'$)} and the area law (\S\ref{rt:sec}). The area law (A3) on the free-boundary route needs (TD-SD), which contains it (Theorem~\ref{rt:thm:circ}). The route to the gap through \hlink{w:hyp:P1}{(P1$'$)}, obtained on the free-boundary route, therefore passes through confinement; nothing here shows that the gap requires it. Both programmes remain open along the trajectory.
+\paragraph{A$'$. Two programmes.} The rows A2 and A3 can be pursued separately. The gap (A2) has conditional routes through block-level mixing or mixed-source activities that avoid \hlink{w:hyp:P1}{(P1$'$)} and the area law (\S\ref{rt:sec}). The area law (A3) on the free-boundary route needs (TD-SD), which contains it (Theorem~\ref{rt:thm:circ}). The gap obtained on the free-boundary route (Theorem~\ref{rt:thm:Aex}) therefore passes through confinement; nothing here shows that the gap requires it. Both programmes remain open along the trajectory.
 
 \paragraph{B. The final obligations.}
 \begin{enumerate}[label=\textup{(O\arabic*)},leftmargin=2.6em,itemsep=3pt]
@@ -2410,7 +2416,7 @@ This outline sorts the results by status and gives one reference for each. Notat
 \paragraph{Gap programme and confinement programme.} The conditional results split into two programmes, set out in \S\ref{rt:sec}. Neither is closed.
 \begin{itemize}[itemsep=1pt,leftmargin=*]
 \item \emph{Gap.} Route \textup{(P)} of II.1, the hybrid conditional-covariance route (Theorem~\ref{w:thm:hybrid}, Remark~\ref{w:rem:hybridroute}) and the mixed-activity route (Proposition~\ref{w:prop:MAgap}) give the gap without \textup{\hlink{w:hyp:P1}{(P1$'$)}} and without an area law. Their inputs are block-level mixing along the trajectory, or a mixed-source activity bound; none is established there.
-\item \emph{Confinement.} \textup{\hlink{w:hyp:P1}{(P1$'$)}} with \textup{\hlink{w:hyp:P2}{(P2)}} (Theorem~A), or the slab inputs of II.3. On the free-boundary route the anchored bound (TD-SD) that would establish \textup{\hlink{w:hyp:P1}{(P1$'$)}} already contains the area law (Theorem~\ref{rt:thm:circ}). So route \textup{(Q)} to the gap, with \textup{\hlink{w:hyp:P1}{(P1$'$)}} obtained on the free-boundary route, passes through confinement (Corollary~\ref{rt:cor:import}); this does not show that the gap requires confinement.
+\item \emph{Confinement.} \textup{\hlink{w:hyp:P1}{(P1$'$)}} with \textup{\hlink{w:hyp:P2}{(P2)}} (Theorem~A), or the slab inputs of II.3. On the free-boundary route the bound of \textup{\hlink{w:hyp:P1}{(P1$'$)}} is false (Theorem~\ref{gr:thm:nogo}); its source-exempt replacement (TD-SD$_{\mathrm c}$) gives the conclusions (a)--(d) of Theorem~A with changed prefactors (Theorem~\ref{rt:thm:Aex}) and already contains the area law (Theorem~\ref{rt:thm:circ}). So the gap obtained on the free-boundary route passes through confinement (Corollary~\ref{rt:cor:import}); this does not show that the gap requires confinement.
 \end{itemize}
 The gap does not imply tension (Theorem~\ref{thm:nogo}), so progress on the first programme does not settle the second.
 
@@ -2832,7 +2838,7 @@ Write $\textup{[G]}$ for: there is $m>0$, independent of $a$, with $\Spec(H_a)\s
 \begin{proof}
 (i): the cited results. (ii)(a): a link lies in $2(d-1)=6$ plaquettes, each containing $3$ other links, and $\delta(\beta\sigma)=\beta\osc\sigma$, so $\alpha_0=\tfrac12\cdot6\cdot3\cdot\beta\osc\sigma$; $\osc\sigma=1-\min\Re\Tr U/N=2$ for even $N$. The limit follows from Proposition~\ref{w:prop:finefail} and $C_{bb'}\le1$. (ii)(b): a bound valid for every measure is valid along the trajectory of \textup{\hlink{cont:C1}{(C1)}} with $\ell\propto a$, where \textup{\hlink{w:hyp:P1}{(P1$'$)}} fails. (ii)(c): Lemma~\ref{w:lem:hessneg}.
 \end{proof}
-\noindent\emph{Status of \textup{\hlink{w:hyp:P1}{(P1$'$)}} (not part of the theorem).} \S\ref{sc:sec} reduces \textup{\hlink{w:hyp:P1}{(P1$'$)}} link by link. Closed: zero-freeness for $\sum_i|J_i|<\log2$; Möbius inversion, selection by total charge chain and regional consistency; \textup{\hlink{w:hyp:P2}{(P2)}} for $\Phi_{\rm fr}$ (Theorem~\ref{w:thm:freeMob}(iv)); the reduction to (TD$^{\rm free}_\ell$); an exact spanning-tree representation of the source-subtracted activities for an assigned-link variant of the free-boundary family, on the source-augmented graph (Theorem~\ref{sc:thm:tree}), which yields \textup{\hlink{w:hyp:P1}{(P1$'$)}} only for source families of bounded support (Theorem~\ref{sc:thm:sum}); and the counting, insertion and cumulant bounds. One link is \emph{OPEN}: the uniform tree-amplitude bound of Hypothesis~\ref{sc:hyp:UTA}. By (ii)(b) above and Proposition~\ref{sc:prop:nogo}, it cannot follow from properties shared by all compact lattice gauge theories. No entry of this ledger changes status: \textup{\hlink{w:hyp:P1}{(P1$'$)}} remains an open input, and (i)(c) remains conditional on it.
+\noindent\emph{Status of \textup{\hlink{w:hyp:P1}{(P1$'$)}} (not part of the theorem).} \S\ref{sc:sec} reduces \textup{\hlink{w:hyp:P1}{(P1$'$)}} link by link. Closed: zero-freeness for $\sum_i|J_i|<\log2$; Möbius inversion, selection by total charge chain and regional consistency; \textup{\hlink{w:hyp:P2}{(P2)}} for $\Phi_{\rm fr}$ (Theorem~\ref{w:thm:freeMob}(iv)); the reduction of a source-exempt form of \textup{\hlink{w:hyp:P1}{(P1$'$)}} to (TD$^{\rm free}_\ell$) (Theorem~\ref{thm:td-free-conditional-closure}); an exact spanning-tree representation of the source-subtracted activities for an assigned-link variant of the free-boundary family, on the source-augmented graph (Theorem~\ref{sc:thm:tree}), which yields \textup{\hlink{w:hyp:P1}{(P1$'$)}} only for source families of bounded support (Theorem~\ref{sc:thm:sum}); and the counting, insertion and cumulant bounds. One link is \emph{OPEN}: the uniform tree-amplitude bound of Hypothesis~\ref{sc:hyp:UTA}. By (ii)(b) above and Proposition~\ref{sc:prop:nogo}, it cannot follow from properties shared by all compact lattice gauge theories. No entry of this ledger changes status: \textup{\hlink{w:hyp:P1}{(P1$'$)}} remains an open input, and (i)(c) remains conditional on it.
 
 \begin{definition}[Mayer functional]\label{def:Mayer}
 For an interaction $\Phi=(\Phi_X)$ and $\kappa>0$ put
@@ -5306,7 +5312,7 @@ The Mayer construction of Proposition~\ref{w:prop:haarexists}(i) does \emph{not}
 \hlink{w:hyp:P1}{(P1$'$)} implies \textup{(P1$'_\flat$)} with $2a_0$. Condition \textup{(S)} accepts the covering source polymer of (iii), since $X_C\setminus B_S(X_C)=\varnothing$. The proofs of Theorem~A go through with these constants:
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item clustering: $|\Cov(F,G)|\le4r^{-2}a_0n_Fe^{2b}e^{-b\,d(F,G)/\ell}$, since a connected set joining the two supports has at least $d/\ell-2$ blocks meeting neither;
-\item with \hlink{w:hyp:P2}{(P2)}: $|\langle W_R(C)\rangle|\le r^{-1}a_0n_Ce^{b\,n_C}e^{-bA'/\ell^2}$, since covering sets have $|X\setminus B_S|\ge A'/\ell^2-n_C$. The area exponent is unchanged, and only the perimeter prefactor changes; \emph{Open flag.} The display above states $|\langle W_R(C)\rangle|\le r^{-1}a_0n_Ce^{b\,n_C}e^{-bA'/\ell^2}$, whose prefactor $e^{b\,n_C}$ is exponential in the perimeter $n_C$. The display of Theorem~\ref{w:thm:A}(c) instead has prefactor $r^{-1}(c|C|/\ell+1)a_0$, linear in $|C|$; the two are not the same bound. The factor $e^{b\,n_C}$ cannot be absorbed into $e^{-bA'/\ell^2}$ for large $n_C$ at fixed $A'$. Whether the covering sum removes $e^{b\,n_C}$ is \emph{OPEN}; see the covering-sum lemma after Theorem~\ref{w:thm:A}(c). This remark does not change Theorem~A(c).
+\item with \hlink{w:hyp:P2}{(P2)}: $|\langle W_R(C)\rangle|\le r^{-1}a_0n_Ce^{b\,n_C}e^{-bA'/\ell^2}$, since covering sets have $|X\setminus B_S|\ge A'/\ell^2-n_C$. The area exponent is unchanged, and only the perimeter prefactor changes; \emph{On the prefactor.} The display above states $|\langle W_R(C)\rangle|\le r^{-1}a_0n_Ce^{b\,n_C}e^{-bA'/\ell^2}$, whose prefactor $e^{b\,n_C}$ is exponential in the perimeter $n_C$. The display of Theorem~\ref{w:thm:A}(c) instead has prefactor $r^{-1}(c|C|/\ell+1)a_0$, linear in $|C|$; the two are not the same bound. The factor $e^{b\,n_C}$ cannot be absorbed into $e^{-bA'/\ell^2}$ for large $n_C$ at fixed $A'$. The covering sum after Theorem~\ref{w:thm:A}(c) gives the linear prefactor under the bound of \hlink{w:hyp:P1}{(P1$'$)}, with $a_0$ uniform in $C$. For $\Delta\Phi_{\mathrm{fr}}$ that bound is false (Theorem~\ref{gr:thm:nogo}), so on the free-boundary route the prefactor is exponential in $n_C$ (Theorem~\ref{rt:thm:circ}). This concerns the route; it is not a lower bound on $|\langle W_R(C)\rangle|$, and it does not change Theorem~A(c).
 \item likewise for the electric flux, with prefactor $e^{2bn_\psi}$, independent of $t$.
 \end{itemize}
 Whether the strong-coupling expansion satisfies \textup{(S)} for long-loop families is not checked here.
@@ -5335,7 +5341,7 @@ and $\Phi_{\mathrm{fr}}(X;J)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log Z_Y(J)
 \end{proof}
 
 \begin{remark}[What the free-boundary representation reduces \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} to]\label{w:rem:freeMob}
-\textup{(i)} \emph{One estimate.} \hlink{w:hyp:P2}{(P2)} holds for $\Phi_{\mathrm{fr}}$ unconditionally, and Theorem~\ref{w:thm:LOCtoP2} is not needed. So \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} follow from a single estimate, \textup{(TD$^{\mathrm{free}}_\ell$)}: the bound of \hlink{w:hyp:P1}{(P1$'$)} for the source-subtracted activities $\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0)$, for families of at most two sources, together with non-vanishing of the $Z_Y$ on $D_r$. The non-vanishing is proved for $r<\tfrac12\log2$ and sources with $\|F_i\|_\infty\le1$ by Theorem~\ref{w:thm:wJ}(i), at every $\beta$, $a$ and volume; the open content of \textup{(TD$^{\mathrm{free}}_\ell$)} is the bound on the source-subtracted activities. The subtraction is the role of $E_\Lambda=\sum_X\Phi_{\mathrm{fr}}(X;0)$ in \hlink{w:hyp:P1}{(P1$'$)}, and it cannot be omitted, since the unsubtracted norm is unbounded as $a\to0$ (Lemma~\ref{w:lem:unsub}). The source-exempt variant of Remark~\ref{w:rem:mobiusP1}(iv) may be used instead. At strong coupling, $\log Z_Y$ is the free-boundary cluster expansion, and $\Phi_{\mathrm{fr}}$ assigns each cluster to its minimal block cover.
+\textup{(i)} \emph{One estimate.} \hlink{w:hyp:P2}{(P2)} holds for $\Phi_{\mathrm{fr}}$ unconditionally, and Theorem~\ref{w:thm:LOCtoP2} is not needed. The rest is a single estimate, \textup{(TD$^{\mathrm{free}}_\ell$)}: the source-exempt bound \eqref{eq:TDSD} for the source-subtracted activities $\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0)$, for families of at most two sources of connected support, together with non-vanishing of the $Z_Y$ on $D_r$. The non-vanishing is proved for $r<\tfrac12\log2$ and sources with $\|F_i\|_\infty\le1$ by Theorem~\ref{w:thm:wJ}(i), at every $\beta$, $a$ and volume; the open content of \textup{(TD$^{\mathrm{free}}_\ell$)} is the bound on the source-subtracted activities. The estimate does not give \hlink{w:hyp:P1}{(P1$'$)} itself, whose bound is false for these activities (Theorem~\ref{gr:thm:nogo}); it gives a source-exempt form (Theorem~\ref{thm:td-free-conditional-closure}), and in the declared-hull version it gives (a)--(d) of Theorem~A with changed prefactors (Theorem~\ref{rt:thm:Aex}). The subtraction is the role of $E_\Lambda=\sum_X\Phi_{\mathrm{fr}}(X;0)$ in \hlink{w:hyp:P1}{(P1$'$)}, and it cannot be omitted, since the unsubtracted norm is unbounded as $a\to0$ (Lemma~\ref{w:lem:unsub}). The source-exempt variant of Remark~\ref{w:rem:mobiusP1}(iv) may be used instead. At strong coupling, $\log Z_Y$ is the free-boundary cluster expansion, and $\Phi_{\mathrm{fr}}$ assigns each cluster to its minimal block cover.
 
 \textup{(ii)} \emph{Annulus vanishing.} Let $Y$ be a set of blocks whose region contains $C=\partial D$, and whose projection misses one fine face inside $D$ and one outside $D$. Then the free-boundary expectation $\langle W_R(C)\rangle_{R(Y)}^{\mathrm{free}}$ vanishes whenever $k(R)\not\equiv0$; the converse is not claimed. The proof is (iv) applied to the cochain of Lemma~\ref{w:lem:centralcancel}. So the free-boundary loop switches on only once the region closes a spanning disc. \textup{(TD$^{\mathrm{free}}_\ell$)} asks that this switch-on be exponentially small in the number of blocks needed to close it. That is confinement, so the estimate is not cheaper than Theorem~A. Correspondingly, it is expected to fail in a deconfined phase with a gap, such as $\Z_N$ gauge theory at weak coupling in $d=4$, through the topology of the region.
 
@@ -5380,7 +5386,7 @@ Take one source $F=W_R(C)$ in Theorem~\ref{w:thm:freeMob}, with $R$ of $N$-ality
 |\langle W_R(C)\rangle|\le a_1\,n_C\,e^{-\kappa s(c)},
 \]
 with $n_C$ the number of blocks meeting $C$, and $|\langle W\rangle^{\mathrm{fr}}_X|\le a_1e^{-\kappa|X|}$ for every connected minimal spanning $X$.
-\item \emph{Comparison.} \textup{(TD$^{\mathrm{free}}_\ell$)} with constants $a_0,b,r$ implies \textup{(TD$^1_b$)} with $a_1=a_0/r$.
+\item \emph{Comparison.} \textup{(TD$^{\mathrm{free}}_\ell$)} with constants $a_0,K,b,r$ implies the bound of \textup{(TD$^1_b$)} for each loop $C$, with the loop-dependent constant $a_1(C)=r^{-1}a_0(Ke^b)^{n_C}$. It is not shown to imply \textup{(TD$^1_b$)} with $a_1$ uniform in $C$. For each $C$, (d) holds with $a_1(C)$ in place of $a_1$, and without the factor $n_C$.
 \item \emph{Coarsening.} Let $\Phi_a$ be the activities of Theorem~\ref{w:thm:freeMob} built with blocks of side $a$, that is, with fine cells. For a set $X$ of fine cells let $\operatorname{cov}(X)$ be the set of $\ell$-blocks containing a cell of $X$. Then $\Phi_{\mathrm{fr}}(\bar Y;J)=\sum_{\operatorname{cov}(X)=\bar Y}\Phi_a(X;J)$ exactly.
 \end{enumerate}
 \end{proposition}
@@ -5393,7 +5399,7 @@ with $n_C$ the number of blocks meeting $C$, and $|\langle W\rangle^{\mathrm{fr}
 
 (d) By (a) and (b), only connected spanning $X$ contribute, and each contains a block meeting $C$, since the links of $C$ lie in closed blocks of $X$. So $\sum_X|\varphi_1(X)|\le\sum_{v\cap C\ne\varnothing}\sum_{X\ni v}|\varphi_1(X)|e^{\kappa|X|}e^{-\kappa s(c)}\le a_1n_Ce^{-\kappa s(c)}$. For minimal spanning $X$, use (c) and the single term $X$ of the sum at any $v\in X$.
 
-(e) Cauchy's estimate on the disc $|J|\le r$; the subtracted constant has zero derivative.
+(e) Cauchy's formula in integral form on $|J|=r$ and Fubini, applied to \eqref{eq:TDSD}, give $\sum_X|\varphi_1(X)|e^{b|X\setminus N_C|}\le r^{-1}a_0K^{n_C}$; the subtracted constant has zero derivative. Use $|X|\le|X\setminus N_C|+n_C$. The sum is over all $X$, so no sum over blocks meeting $C$ is needed.
 
 (f) The closed region of the cells of $\bar Y$ is $R(\bar Y)$, and a link or plaquette lies in it exactly when it lies in one closed cell of it (proof of Theorem~\ref{w:thm:freeMob}(ii)). So $\log Z_{\bar Y}=\sum_{X\subseteq\mathrm{cells}(\bar Y)}\Phi_a(X)=\sum_{W\subseteq\bar Y}\sum_{\operatorname{cov}(X)=W}\Phi_a(X)$, and M\"obius inversion over $\bar Y$ gives the claim.
 \end{proof}
@@ -5401,7 +5407,7 @@ with $n_C$ the number of blocks meeting $C$, and $|\langle W\rangle^{\mathrm{fr}
 \begin{remark}[Scope of Proposition~\ref{w:prop:TD1}]\label{w:rem:TD1}
 \textup{(i)} \emph{What is weaker.} \textup{(TD$^1_\kappa$)} asks only for the $J$-derivative at $J=0$, only on spanning sets, and with no analytic domain. It is a statement about the function $Y\mapsto\langle W\rangle^{\mathrm{fr}}_Y$ on unions of $\ell$-blocks, and no fine activity enters it. It suffices for the Wilson-loop bound of Theorem~\ref{thm:final}(i)(c), whose proof uses only $\partial_J\Phi(X;0)$. It is not claimed to be necessary. The analytic domain is used for the two-source statements, namely clustering, the gap and the flux.
 
-\textup{(ii)} \emph{No route around confinement.} By (c)--(e), \textup{(TD$^1_\kappa$)}, and so \textup{(TD$^{\mathrm{free}}_\ell$)}, contains the free-boundary plate area law: $|\langle W\rangle^{\mathrm{fr}}_X|\le a_1e^{-\kappa|X|}$ on every connected minimal spanning $X$, uniformly in $a$. This is the quantitative form of Remark~\ref{w:rem:freeMob}(ii). A reduction of either estimate that does not itself contain a plate area law at scale $\ell$ therefore cannot succeed. At $\beta=0$, $\langle W\rangle^{\mathrm{fr}}_Y=0$ for simple loops, because each link is integrated once against a nontrivial irreducible character, so $\varphi_1\equiv0$.
+\textup{(ii)} \emph{No route around confinement.} By (c)--(e), \textup{(TD$^1_\kappa$)}, and so \textup{(TD$^{\mathrm{free}}_\ell$)}, contains the free-boundary plate area law: $|\langle W\rangle^{\mathrm{fr}}_X|\le a_1e^{-\kappa|X|}$ on every connected minimal spanning $X$, uniformly in $a$, with $a_1$ replaced by $a_1(C)$ of (e), exponential in the perimeter, in the case of \textup{(TD$^{\mathrm{free}}_\ell$)}. Theorem~\ref{gr:thm:nogo} does not bear on \textup{(TD$^1_\kappa$)}, since its covering polymer has $\varphi_1(X_C)=0$. This is the quantitative form of Remark~\ref{w:rem:freeMob}(ii). A reduction of either estimate that does not itself contain a plate area law at scale $\ell$ therefore cannot succeed. At $\beta=0$, $\langle W\rangle^{\mathrm{fr}}_Y=0$ for simple loops, because each link is integrated once against a nontrivial irreducible character, so $\varphi_1\equiv0$.
 
 \textup{(iii)} \emph{Excess-support shape.} Let $s_X$ be the least size of a connected spanning subset of $X$, and $\nu$ a growth constant for connected block sets, $\#\{X\ni v\text{ connected},|X|=n\}\le\nu^n$, with $\nu\le e\Delta$ and $\Delta=80$ for closed-cube adjacency in $d=4$. If $|\varphi_1(X)|\le a\,e^{-b's_X}\varepsilon^{|X|-s_X}$ and $\theta=e^\kappa\max(\varepsilon,e^{-b'})$ satisfies $\nu\theta<1$, then \textup{(TD$^1_\kappa$)} holds with $a_1=a\,\nu\theta/(1-\nu\theta)$, since each term is at most $a\theta^{|X|}$. The diagonal part $e^{-b's_X}$ is the plate law of (ii). The off-diagonal part asks for a per-block smallness $\varepsilon$ for blocks beyond a spanning set. The same count applies verbatim to any family of activities, in particular to $\sup_{D_r}|\Phi^{\mathrm{ch}}(X)|$ of (v) with $s_*$ in place of $s$: writing $\varepsilon=e^{-\mu}$, the charged norm at rate $\kappa$ is finite when $\mu>\kappa+\log\nu$ and $b'>\kappa+\log\nu$. Both conditions are needed for this counting argument; they are sufficient thresholds, not necessary ones, since a sharper count or cancellations in the signed M\"obius sum could need less. A pointwise bound $|\varphi_1(X)|\le a\,e^{-b's_X}$ alone does not suffice, because the connected sets containing a fixed spanning core grow like $\nu^{|X|}$. And spanning sets of size $s$ carry entropy $\nu^s$ themselves, which a rate $b'\ge\kappa$ does not beat.
 
@@ -5418,7 +5424,7 @@ In physical units, (b) gives $s(c)\ge A'/\ell^2$ for planar loops by projection,
 \]
 The density $\rho_x$ depends only on links of $L(Y)$ in the closed block $x$, so locality is built in. By the argument of (b), only the component of $\tilde\rho_x$ of charge $-c$ under $Z^1(K_Y)$ contributes. The response is therefore a flux-type quantity: how strongly block $x$ modulates centre-charged functions on its interface. Higher differences are iterated covariances, and $\varphi_1(X)$ is the mixed difference over $X$ minus a spanning core only when $\mathcal S$ has a least element, see (vi). For the constrained $19$-path measure the same formula needs the restricted measures to be consistent marginals, which is not verified. A tree bound $|D_E\langle W\rangle^{\mathrm{fr}}|\le C^{|E|}\cdot(\text{plate factor})$ with no $|E|!$ would give the shape of (iii). It is a complete-analyticity statement of the kind of Remark~\ref{w:rem:freeMob}(iii), and it does not follow from first-order mixing.
 
-\textup{(v)} \emph{The charged part at all orders.} Put $\Phi^{\mathrm{ch}}(X;J)=\Phi_{\mathrm{fr}}(X;J)-N^{-1}\sum_{s\in\Z_N}\Phi_{\mathrm{fr}}(X;z^sJ)=\sum_{j\not\equiv0}J^j\Phi_j(X)$. The polydisc is invariant under the phases, so $|\Phi^{\mathrm{ch}}|\le2\sup_{D_r}|\Phi_{\mathrm{fr}}(X;\cdot)-\Phi_{\mathrm{fr}}(X;0)|$. The coefficient $\Phi_j$ is a M\"obius transform of $j$-th cumulants of $W$, which acquire the phase $z^{j\langle m,c\rangle}$; by (b), $\Phi_j(X)=0$ unless $jc\in B_1(K_X)$. Under \textup{(TD$^{\mathrm{free}}_\ell$)} this gives $|\Phi^{\mathrm{ch}}(X)|\le2a_0e^{-b|X|}$, vanishing unless $|X|\ge s_*(c):=\min_{j\not\equiv0}s(jc)$. If $\gcd(j,N)=1$ then $s(jc)=s(c)$, so $s_*=s$ for prime $N$. For composite $N$, $s_*(c)$ can be smaller: $jc$ may bound in $K_X$ when $c$ does not, for instance for a loop that winds twice around a hole of $K_X$ with $N=4$, $j=2$. The linear response of (d) involves only $s(c)$.
+\textup{(v)} \emph{The charged part at all orders.} Put $\Phi^{\mathrm{ch}}(X;J)=\Phi_{\mathrm{fr}}(X;J)-N^{-1}\sum_{s\in\Z_N}\Phi_{\mathrm{fr}}(X;z^sJ)=\sum_{j\not\equiv0}J^j\Phi_j(X)$. The polydisc is invariant under the phases, so $|\Phi^{\mathrm{ch}}|\le2\sup_{D_r}|\Phi_{\mathrm{fr}}(X;\cdot)-\Phi_{\mathrm{fr}}(X;0)|$. The coefficient $\Phi_j$ is a M\"obius transform of $j$-th cumulants of $W$, which acquire the phase $z^{j\langle m,c\rangle}$; by (b), $\Phi_j(X)=0$ unless $jc\in B_1(K_X)$. Under \textup{(TD$^{\mathrm{free}}_\ell$)} this gives $|\Phi^{\mathrm{ch}}(X)|\le2a_0(Ke^b)^{n_C}e^{-b|X|}$, vanishing unless $|X|\ge s_*(c):=\min_{j\not\equiv0}s(jc)$. If $\gcd(j,N)=1$ then $s(jc)=s(c)$, so $s_*=s$ for prime $N$. For composite $N$, $s_*(c)$ can be smaller: $jc$ may bound in $K_X$ when $c$ does not, for instance for a loop that winds twice around a hole of $K_X$ with $N=4$, $j=2$. The linear response of (d) involves only $s(c)$.
 
 \textup{(vi)} \emph{Rooting.} If $\mathcal S$ has a least element $R_0$, for example when $C$ avoids the block faces, then for $X\supseteq R_0$ and $D_xf(Y)=f(Y\cup x)-f(Y)$,
 \[
@@ -5505,7 +5511,7 @@ L0 & Free-boundary partition functions $Z_Y(J;\eta)$; activities $\Phi_{\rm fr}$
 L1 & Zero-freeness for $\sum_i|J_i|<\log2$, uniformly in $a,\Lambda,\eta$ and along every interpolation used below & PROVED & Lem.~\ref{sc:lem:zf}\\
 L2 & Möbius inversion; source derivatives as cumulants; selection by total charge chain; regional consistency & PROVED & Lem.~\ref{sc:lem:cum}, Prop.~\ref{dr:prop:sel}, \ref{dr:prop:regional}\\
 L3 & \hlink{w:hyp:P2}{(P2)} for $\Phi_{\rm fr}$ & PROVED & Thm~\ref{w:thm:freeMob}(iv)\\
-L4 & \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} reduce to (TD$^{\rm free}_\ell$) with nonvanishing & PROVED & Rem.~\ref{w:rem:freeMob}(i)\\
+L4 & source-exempt form of \hlink{w:hyp:P1}{(P1$'$)}, and \hlink{w:hyp:P2}{(P2)}, reduce to (TD$^{\rm free}_\ell$) with nonvanishing & PROVED & Thm~\ref{thm:td-free-conditional-closure}\\
 L5 & Exact tree representation on the source-augmented graph $\mathcal G_J$; adjacency degree; subtree counts & PROVED & Thm~\ref{sc:thm:tree}, Lem.~\ref{sc:lem:deg}, \ref{sc:lem:subtree}, \ref{sc:lem:subtreeJ}\\
 L6 & Insertion algebra: star derivatives, set-partition formula, two-star expansion & PROVED & Lem.~\ref{sc:lem:star}, \ref{sc:lem:twostar}\\
 L7 & Cumulant and fluctuation bounds; mixed response; conditional-mixing theorem; prefactor absorption & PROVED & Prop.~\ref{sc:prop:mixed}, Thm~\ref{sc:thm:cm}, Lem.~\ref{sc:lem:absorb}\\
@@ -5716,7 +5722,7 @@ The proofs of Remark~\ref{w:rem:freeMob}(i) and Theorem~A use only exactness, co
 \end{hypothesis}
 
 \begin{corollary}[Conditional reduction]\label{sc:cor:P1}
-Under Hypotheses~\ref{sc:hyp:UTA} and~\ref{sc:hyp:adm}, and for each $n_0$, the activities $\widetilde\Phi$ satisfy the free-boundary estimate (TD$^{\rm free}_\ell$) with a constant $a_0(n_0)$ for source families meeting at most $n_0$ blocks each, and \hlink{w:hyp:P2}{(P2)}. Hence \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} hold for $\widetilde\Phi$ on that class, and the conclusions of Corollary~\ref{w:cor:P1gap} follow for observables in it. The unrestricted \hlink{w:hyp:P1}{(P1$'$)}, with $a_0$ uniform over all of $\cA$, does not follow.
+Under Hypotheses~\ref{sc:hyp:UTA} and~\ref{sc:hyp:adm}, and for each $n_0$, the activities $\widetilde\Phi$ satisfy the anchored bound of \hlink{w:hyp:P1}{(P1$'$)}, with weight $e^{b|X|}$ and a constant $a_0(n_0)$, for source families meeting at most $n_0$ blocks each, and \hlink{w:hyp:P2}{(P2)}. Hence \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} hold for $\widetilde\Phi$ on that class, and the conclusions of Corollary~\ref{w:cor:P1gap} follow for observables in it. The unrestricted \hlink{w:hyp:P1}{(P1$'$)}, with $a_0$ uniform over all of $\cA$, does not follow.
 \end{corollary}
 \begin{proof}
 Theorem~\ref{sc:thm:sum} gives the weighted anchored bound on each such class, and Theorem~\ref{sc:thm:tree} gives covariance term by term. Hypothesis~\ref{sc:hyp:adm} transfers the manuscript's reduction.
@@ -12592,15 +12598,15 @@ Enlargement of Remark~\ref{fa:rem:coverconseq} for this family & not needed (pro
 
 \section{Conditional routes to the mass gap, and their relation to confinement}\label{rt:sec}
 
-This section collects the conditional routes from the lattice theory to the mass gap of Theorem~\ref{w:thm:gapclus}, and records which of them pass through confinement. Every route here is conditional. None of the hypotheses introduced below is proved along the trajectory $\beta(a)\to\infty$, and nothing here changes the status of \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)} or the claims of the abstract. Three things are new: a declared-hull variant of \hlink{w:hyp:P1}{(P1$'$)} (\S\ref{rt:sec:hull}); the observation that the anchored bound on the free-boundary activities already contains the area law (\S\ref{rt:sec:circ}); and two gap routes that use neither \hlink{w:hyp:P1}{(P1$'$)} nor an area law (\S\ref{rt:sec:MA}, \S\ref{rt:sec:hybrid}).
+This section collects the conditional routes from the lattice theory to the mass gap of Theorem~\ref{w:thm:gapclus}, and records which of them pass through confinement. Every route here is conditional. None of the hypotheses introduced below is proved along the trajectory $\beta(a)\to\infty$, and nothing here changes the status of \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)} or the claims of the abstract. Four things are new: a declared-hull variant of \hlink{w:hyp:P1}{(P1$'$)} (\S\ref{rt:sec:hull}); the observation that the source-exempt bound on the free-boundary activities gives all of Theorem~A up to prefactors, and already contains the area law (\S\ref{rt:sec:circ}); the proof that the bound of \hlink{w:hyp:P1}{(P1$'$)} itself is false for those activities (\S\ref{gr:sec}); and two gap routes that use neither \hlink{w:hyp:P1}{(P1$'$)} nor an area law (\S\ref{rt:sec:MA}, \S\ref{rt:sec:hybrid}).
 
 \subsection{Overview}\label{rt:sec:overview}
 
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.14\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}\toprule
 Route & Input & Output & Passes through confinement? & Main open issue\\\midrule
-Theorem~A(b) & \hlink{w:hyp:P1}{(P1$'$)}; on the free-boundary route (TD-SD) & gap; with (P2) also area law & on the free-boundary route, yes (Theorem~\ref{rt:thm:circ}) & (TD-SD) on the trajectory\\
-Declared hulls & (TD-SD$_{\mathrm c}$) (Definition~\ref{w:def:TDSDc}) & gap, area law & yes (Corollary~\ref{rt:cor:import}) & (TD-SD$_{\mathrm c}$)\\
+Theorem~A(b) & \hlink{w:hyp:P1}{(P1$'$)} & gap; with (P2) also area law & not known for a general representation & \hlink{w:hyp:P1}{(P1$'$)}; not obtainable from $\Delta\Phi_{\mathrm{fr}}$ (Theorem~\ref{gr:thm:nogo})\\
+Free boundary, declared hulls & (TD-SD$_{\mathrm c}$) (Definition~\ref{w:def:TDSDc}) & gap, area law, flux (Theorem~\ref{rt:thm:Aex}) & yes (Corollary~\ref{rt:cor:import}) & (TD-SD$_{\mathrm c}$) on the trajectory\\
 Mixed activities & \textup{(MA)} (Hypothesis~\ref{w:hyp:MA}), or \textup{(MUTA)} (Hypothesis~\ref{w:hyp:MUTA}) & gap & no single-source input & uniform mixed-source cumulant control at all orders\\
 Hybrid conditional covariance & (U$_*$) at $a_\diamond$ with $\sup_k\alpha_m(\Phi^\diamond_k)\le A$, plus a Dobrushin margin or (PI$_*$) (Theorem~\ref{w:thm:hybrid}) & gap on the loop vectors & no & uniform block-level mixing along the trajectory\\\bottomrule
 \end{tabular}
@@ -12658,14 +12664,20 @@ Let $(F_1,H_1),(F_2,H_2)$ be source data. Then:
 \noindent\emph{Two source domains.} Homogeneity is required only for the covariance statement, Proposition~\ref{w:prop:freeMobH}(iv) and the (P2) part of Corollary~\ref{w:cor:P1c}. \textup{(P1$'_{\mathrm c}$)} itself, Proposition~\ref{w:prop:freeMobH}(i)--(iii), zero-freeness, and the clustering of Remark~\ref{w:rem:P1cA}(a) are stated for all source data, homogeneous or not. So clustering for a nonhomogeneous $F=\sum_qF_q$ is covered directly, with no decomposition into homogeneous components.
 
 \begin{definition}[(TD-SD$_{\mathrm c}$)]\label{w:def:TDSDc}
-$\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)=\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)-\Phi^{\mathrm h}_{\mathrm{fr}}(X;0)$, for families of at most two source data, satisfies the anchored bound of \textup{(P1$'_{\mathrm c}$)}, uniformly in $a\le a_*$ on the trajectory. Status: OPEN.
+Let $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)=\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)-\Phi^{\mathrm h}_{\mathrm{fr}}(X;0)$. There are $a_0,b>0$, $0<r<\tfrac12\log2$ and $K\ge1$, independent of $a\le a_*$ on the trajectory, of the torus and of the source data, such that for every family $S$ of at most two source data,
+\begin{equation}\label{rt:eq:TDSDc}
+\sup_J\ \sum_X\big|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)\big|\,e^{b|X\setminus N_S|}\ \le\ a_0K^{|N_S|},\qquad N_S=\{v:\ R(v)\cap(H_1\cup H_2)\ne\varnothing\},
+\end{equation}
+the supremum over sources satisfying the budget of \textup{(P1$'_{\mathrm c}$)}. For sources with connected dependency sets and $H_i=D(F_i)$ this is \eqref{eq:TDSD}, so \textup{(TD-SD$_{\mathrm c}$)} contains \textup{(TD-SD)}. Status: OPEN.
 \end{definition}
 
+\noindent The form with weight $e^{b|X|}$ and a constant independent of the source data, used up to release r14, is false (Theorem~\ref{gr:thm:nogo}). Remark~\ref{rem:TDSDform}(ii) applies verbatim to \eqref{rt:eq:TDSDc}.
+
 \begin{corollary}[Conditional closure for declared hulls]\label{w:cor:P1c}
-Zero-freeness holds for $Z^{\mathrm h}_Y$ under the budget of \textup{(P1$'_{\mathrm c}$)} whenever $r<\tfrac12\log2$. If \textup{(TD-SD$_{\mathrm c}$)} holds, then $\Phi:=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$, $E_\Lambda:=\log Z(0)$ satisfy \textup{(P1$'_{\mathrm c}$)}, and, for homogeneous source data, \hlink{w:hyp:P2}{(P2)}.
+Zero-freeness holds for $Z^{\mathrm h}_Y$ under the budget of \textup{(P1$'_{\mathrm c}$)} whenever $r<\tfrac12\log2$. If \textup{(TD-SD$_{\mathrm c}$)} holds, then $\Phi:=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$, $E_\Lambda:=\log Z(0)$ satisfy \textup{(P1$'_{\mathrm c}$)} with its anchored bound replaced by \eqref{rt:eq:TDSDc}, and, for homogeneous source data, \hlink{w:hyp:P2}{(P2)}.
 \end{corollary}
 \begin{proof}
-Zero-freeness: each $H_i$ meets a block, so the budget gives $|J_i|\,\|F_i\|_\infty\le r$ and $\|\sum_iJ_iF_i\|_\infty\le2r$; the proof of Theorem~\ref{w:thm:wJ}(i) applies verbatim to $w^{\mathrm h}_J(Y)=Z^{\mathrm h}_Y(J)/Z^{\mathrm h}_Y(0)$, the sum running over $i$ with $H_i\subseteq L(Y)$. Hence each $\log Z^{\mathrm h}_Y$ is analytic in $J$. The representation, connectedness and locality are Proposition~\ref{w:prop:freeMobH}(i)--(iii); $E_\Lambda$ does not depend on $J$. The anchored bound is \textup{(TD-SD$_{\mathrm c}$)}. (P2) is Proposition~\ref{w:prop:freeMobH}(iv).
+Zero-freeness: each $H_i$ meets a block, so the budget gives $|J_i|\,\|F_i\|_\infty\le r$ and $\|\sum_iJ_iF_i\|_\infty\le2r$; the proof of Theorem~\ref{w:thm:wJ}(i) applies verbatim to $w^{\mathrm h}_J(Y)=Z^{\mathrm h}_Y(J)/Z^{\mathrm h}_Y(0)$, the sum running over $i$ with $H_i\subseteq L(Y)$. Hence each $\log Z^{\mathrm h}_Y$ is analytic in $J$. The representation, connectedness and locality are Proposition~\ref{w:prop:freeMobH}(i)--(iii); $E_\Lambda$ does not depend on $J$. The bound is \textup{(TD-SD$_{\mathrm c}$)}. (P2) is Proposition~\ref{w:prop:freeMobH}(iv).
 \end{proof}
 
 \begin{remark}[Theorem~A under \textup{(P1$'_{\mathrm c}$)}]\label{w:rem:P1cA}
@@ -12683,47 +12695,253 @@ with $n_{H_F}$ the number of blocks meeting $H_F$ and $d(H_F,H_G)$ the distance 
 \end{enumerate}
 \end{remark}
 
-\subsection{What the anchored bound already contains}\label{rt:sec:circ}
+\subsection{What the source-exempt bound gives, and what it contains}\label{rt:sec:circ}
 
-On the free-boundary route, \hlink{w:hyp:P1}{(P1$'$)} is reduced to the anchored bound (TD-SD) (Theorem~\ref{thm:td-free-conditional-closure}). The next theorem shows that (TD-SD), applied to a single charged loop, is already an area law. So any proof of (TD-SD), or of (TD-SD$_{\mathrm c}$), proves confinement at scale $\ell$; a covariance or cumulant estimate without area-type decay cannot establish it.
+On the free-boundary route the open estimate is \textup{(TD-SD)}, or \textup{(TD-SD$_{\mathrm c}$)}. This section shows that applied to a single charged loop it is already an area law, so any proof of it proves confinement at scale $\ell$, and a covariance or cumulant estimate without area-type decay cannot establish it. It then lists what the estimate gives in place of Theorem~A.
 
-\begin{theorem}[The anchored bound contains the area law]\label{rt:thm:circ}
-Let $C=\partial D$ be a planar loop of area $A$, $R$ a representation with $k(R)\not\equiv0\pmod N$, and $0<r<\tfrac12\log2$. Suppose that, for the single-source family $J\,W_R(C)$,
+\begin{theorem}[The source-exempt bound contains the area law]\label{rt:thm:circ}
+Let $C=\partial D$ be a planar loop of area $A$, $n_C$ the number of blocks meeting $C$, $N_C$ the set of these blocks, $R$ a representation with $k(R)\not\equiv0\pmod N$, and $0<r<\tfrac12\log2$. Suppose that, for the single-source family $J\,W_R(C)$ and some $a_0(C)<\infty$,
 \[
-\sup_{|J|\le r}\ \sum_{X\ni v}e^{b|X|}\,|\Delta\Phi_{\mathrm{fr}}(X;J)|\le a_0\qquad\text{for every block }v.
+\sup_{|J|\le r}\ \sum_{X}|\Delta\Phi_{\mathrm{fr}}(X;J)|\,e^{b|X\setminus N_C|}\le a_0(C).
 \]
 Then
 \[
-|\langle W_R(C)\rangle|\le r^{-1}\Big(\frac{c\,|C|}{\ell}+1\Big)a_0\,e^{-(b/\ell^2)A'},\qquad A'=\min(A,L_\mu L_\nu-A),
+|\langle W_R(C)\rangle|\le r^{-1}a_0(C)\,e^{b\,n_C}\,e^{-(b/\ell^2)A'},\qquad A'=\min(A,L_\mu L_\nu-A).
 \]
-with $c$ the constant of Theorem~A(c). In particular \textup{(TD-SD)}, and \textup{(TD-SD$_{\mathrm c}$)} for the datum $(W_R(C),D(W_R(C)))$, imply this bound. No separate use of \hlink{w:hyp:P2}{(P2)} is made.
+In particular \textup{(TD-SD)}, and \textup{(TD-SD$_{\mathrm c}$)} for the datum $(W_R(C),D(W_R(C)))$, imply
+\begin{equation}\label{rt:eq:area}
+|\langle W_R(C)\rangle|\le r^{-1}a_0\,(Ke^b)^{n_C}\,e^{-(b/\ell^2)A'} ,
+\end{equation}
+uniformly in $a$, the torus, $C$ and $R$: string tension at least $b/\ell^2$ along loops with $n_C=o(A'/\ell^2)$. No separate use of \hlink{w:hyp:P2}{(P2)} is made.
 \end{theorem}
 \begin{proof}
 \emph{Exactness and analyticity.} By Theorem~\ref{w:thm:wJ}(i) no $Z_Y$ vanishes for $|J|\le r$, so each $\log Z_Y$ is analytic there, and by Theorem~\ref{w:thm:freeMob}(i) $\langle W_R(C)\rangle=\partial_J\log Z|_{J=0}=\sum_X\partial_J\Delta\Phi_{\mathrm{fr}}(X;0)$, a finite sum on each torus.
 
-\emph{Support.} Let $\omega=e^{2\pi ik(R)/N}$, of order $N'>1$. For $g$ analytic near $0$, $\partial_J(P_{\mathrm{ch}}g)(0)=\partial_Jg(0)\big(1-\frac1{N'}\sum_{j<N'}\omega^j\big)=\partial_Jg(0)$, since $\sum_{j<N'}\omega^j=0$. By Proposition~\ref{prop:disc-support}(1), $P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;\cdot)=0$ unless $X$ closes a disc. So only disc-closing $X$ contribute. Such an $X$ has $C\subseteq L(X)$, so it contains one of the at most $c|C|/\ell+1$ blocks meeting $C$, and the projection of $R(X)$ covers every fine face inside $D$ or every one outside, so $|X|\ge A'/\ell^2$.
+\emph{Support.} Let $\omega=e^{2\pi ik(R)/N}$, of order $N'>1$. For $g$ analytic near $0$, $\partial_J(P_{\mathrm{ch}}g)(0)=\partial_Jg(0)\big(1-\frac1{N'}\sum_{j<N'}\omega^j\big)=\partial_Jg(0)$, since $\sum_{j<N'}\omega^j=0$. By Proposition~\ref{prop:disc-support}(1), $P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;\cdot)=0$ unless $X$ closes a disc. So only disc-closing $X$ contribute. The projection of $R(X)$ then covers every fine face inside $D$ or every one outside, so $|X|\ge A'/\ell^2$ and $|X\setminus N_C|\ge A'/\ell^2-n_C$.
 
-\emph{Grouping and Cauchy.} Assign each contributing $X$ to one block $v$ meeting $C$ that it contains. For each $v$, Cauchy's formula in integral form on $|J|=r$ and Fubini give
+\emph{Cauchy.} Cauchy's formula in integral form on $|J|=r$ and Fubini give
 \[
-\sum_{X\ni v,\ |X|\ge A'/\ell^2}|\partial_J\Delta\Phi_{\mathrm{fr}}(X;0)|\le r^{-1}e^{-(b/\ell^2)A'}\sup_{|J|\le r}\sum_{X\ni v}e^{b|X|}|\Delta\Phi_{\mathrm{fr}}(X;J)|\le r^{-1}a_0e^{-(b/\ell^2)A'}.
+\sum_X|\partial_J\Delta\Phi_{\mathrm{fr}}(X;0)|\,e^{b|X\setminus N_C|}\le r^{-1}\sup_{|J|\le r}\sum_X|\Delta\Phi_{\mathrm{fr}}(X;J)|\,e^{b|X\setminus N_C|}\le r^{-1}a_0(C),
 \]
-Sum over the blocks $v$. For the last sentence: (TD-SD) contains the displayed hypothesis, and for a single loop with $H=D(W_R(C))$ the hull construction gives $\Phi^{\mathrm h}_{\mathrm{fr}}=\Phi_{\mathrm{fr}}$.
+and every nonzero term on the left has weight at least $e^{(b/\ell^2)A'-b\,n_C}$. For the last statement take $a_0(C)=a_0K^{n_C}$; for a single loop with $H=D(W_R(C))$ the hull construction gives $\Phi^{\mathrm h}_{\mathrm{fr}}=\Phi_{\mathrm{fr}}$.
 \end{proof}
 
 \noindent The max-modulus form of Cauchy's estimate, $|\partial_J\Delta\Phi(X;0)|\le r^{-1}\sup_J|\Delta\Phi(X;J)|$ for each $X$, does not justify the sum over $X$, since $\sup_J\sum_X$ does not control $\sum_X\sup_J$. The integral form does. For two sources the polydisc must satisfy the weighted budget, which gives radius $r/2$ for each when both sources meet a common block.
 
-\begin{corollary}[Gap routes through the anchored bound import confinement]\label{rt:cor:import}
-On the free-boundary route, Theorem~A(b) is obtained from \textup{(TD-SD)}, and its declared-hull form (Remark~\ref{w:rem:P1cA}(b)) from \textup{(TD-SD$_{\mathrm c}$)}. Each of these hypotheses implies the area law of Theorem~\ref{rt:thm:circ} for every planar loop of nonzero $N$-ality. So the gap obtained through either hypothesis rests on an input that contains confinement at scale $\ell$.
-\end{corollary}
+\begin{theorem}[Theorem~A on the free-boundary route]\label{rt:thm:Aex}
+Assume \textup{(TD-SD$_{\mathrm c}$)} with constants $a_0,K,b,r$. Then, uniformly in $a\le a_*$ on the trajectory:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
+\item \emph{clustering:} for source data $(F,H_F)$, $(G,H_G)$, with $n$ the number of blocks meeting $H_F\cup H_G$ and $d(H_F,H_G)$ the $\infty$-distance of the hulls,
+\[
+|\Cov(F,G)|\le4r^{-2}a_0\,K^{n}e^{2b}\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(H_F,H_G)/\ell};
+\]
+\item \emph{gap:} for every infinite-volume limit state as in Theorem~A(b), $\|T_t|_{\Omega^\perp}\|\le e^{-bt/\ell}$ for all $t$;
+\item \emph{area law:} \eqref{rt:eq:area};
+\item \emph{electric flux:} $E_e-E_0\ge(b/\ell^2)L_3$ for $e\ne0$, hence $\rho_2\ge b/\ell^2$;
+\item \emph{limits:} \textup{(b)} passes to every subsequential limit by Proposition~\ref{w:prop:limits}\textup{(b)}; \textup{(a)} and \textup{(c)} pass as in Theorem~A(e), for bare dyadic loop observables of fixed physical support, with hulls of fixed physical size.
+\end{enumerate}
+The rates are at least those of Theorem~A. Only prefactors are worse: they are exponential in the number of blocks met by the hulls.
+\end{theorem}
 \begin{proof}
-Theorem~\ref{rt:thm:circ}, applied to each loop.
+(a) By the entry rule, $\partial_{J_F}\partial_{J_G}\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;0)=0$ unless $H_F,H_G\subseteq L(X)$, and $X$ is connected (Proposition~\ref{w:prop:freeMobH}(ii)). Take a path in $X$ of successively intersecting closed blocks from one meeting $H_F$ to one meeting $H_G$, and in it a last block meeting $H_F$ before the first later one meeting $H_G$. If $k$ blocks lie strictly between them, these meet neither hull, and $d(H_F,H_G)\le(k+2)\ell$. If instead one block meets both hulls, $d(H_F,H_G)\le\ell$. So $|X\setminus N_S|\ge d(H_F,H_G)/\ell-2$ in all cases. The polydisc $|J_F|\le r/(2\|F\|_\infty)$, $|J_G|\le r/(2\|G\|_\infty)$ satisfies the budget, and Cauchy's formula in integral form with \eqref{rt:eq:TDSDc} gives the bound.
+(b) Take $H_F$, $H_G$ to be all links of $\mathrm{Box}(F)$, $\mathrm{Box}(G)$. Then $d(H_F,H_G)=d_\infty(F,G)$, and $n$ is bounded over all translates of $F$ and $G$. The bound (a) holds on every torus with these constants, so it passes to the infinite-volume state and is Theorem~\ref{w:thm:gapclus}(ii) with $m=b/\ell$.
+(c) is Theorem~\ref{rt:thm:circ}.
+(d) Fix the spatial torus. Let $\psi\in\cA$ be a product of loops in the slice $x_0=0$, of charge $e$; take as hulls of $\bar\psi(0)$, $\psi(t)$ all links of the slices $x_0=0$, $x_0=t$, which are connected. Both data are homogeneous. The proof of Theorem~A(d), with Proposition~\ref{w:prop:freeMobH}(iv) for (P2), shows that every contributing $X$ has $|X|\ge L_3(t-a)/\ell^2$ for $t\le L_0/2$. The number $n$ of blocks meeting the two hulls is at most $4L_1L_2L_3/\ell^3$. So
+\[
+|\langle\bar\psi(0)\psi(t)\rangle|\le4r^{-2}\|\psi\|_\infty^2\,a_0(Ke^b)^{n}\,e^{-(b/\ell^2)L_3(t-a)},
+\]
+with $n$ independent of $t$ and $L_0$. Such $\psi$ span a dense subspace after multiplication by $\Omega_0$ (proof of Theorem~\ref{w:thm:fluxloop}). For a positive operator $T$, $\langle\sum_{i\le k}\psi_i,T^n\sum_{i\le k}\psi_i\rangle\le k\sum_i\langle\psi_i,T^n\psi_i\rangle$, so the decay holds on the span, and Lemma~\ref{w:lem:gap} gives $E_e-E_0\ge(b/\ell^2)L_3$. Then use Theorem~\ref{w:thm:rho2}.
+(e) $a_0,K,b,r$ do not depend on $a$, and block counts of sets of fixed physical size are bounded.
 \end{proof}
 
-\noindent\emph{What this does not show.} Corollary~\ref{rt:cor:import} concerns these routes. It does not show that the mass gap requires confinement: the gap argument of Theorem~\ref{w:thm:gapclus}(ii) consumes only mixed covariances decaying in distance, and the routes of \S\ref{rt:sec:MA} and \S\ref{rt:sec:hybrid} ask for no single-source bound.
+\begin{corollary}[The gap route through the source-exempt bound imports confinement]\label{rt:cor:import}
+\textup{(TD-SD$_{\mathrm c}$)} gives the gap by Theorem~\ref{rt:thm:Aex}(b), and it implies the area law \eqref{rt:eq:area} for every planar loop of nonzero $N$-ality. \textup{(TD-SD)} implies the same area law. So the gap obtained through this hypothesis rests on an input that contains confinement at scale $\ell$.
+\end{corollary}
+\begin{proof}
+Theorems~\ref{rt:thm:circ} and~\ref{rt:thm:Aex}.
+\end{proof}
 
-\begin{remark}[Two charged sources: the tube-support conjecture]\label{rt:rem:tube}
-For two charged loops one expects the mixed activity $\partial_{J_1}\partial_{J_2}\Delta\Phi_{\mathrm{fr}}$ to be supported on sets $X$ that close a surface cobounding $C_1\cup(\pm C_2)$, of area roughly distance times perimeter. Proposition~\ref{prop:disc-support} is stated for one source only and does not give this. Status: OPEN conjecture. It is not used anywhere.
+\noindent\emph{What this does not show.} Corollary~\ref{rt:cor:import} concerns this route. It does not show that the mass gap requires confinement: the gap argument of Theorem~\ref{w:thm:gapclus}(ii) consumes only mixed covariances decaying in distance, and the routes of \S\ref{rt:sec:MA} and \S\ref{rt:sec:hybrid} ask for no single-source bound.
+
+\begin{remark}[Two charged sources: the former tube-support conjecture]\label{rt:rem:tube}
+Up to release r14 this remark conjectured that the mixed activity of two charged loops is supported on sets $X$ closing a surface that cobounds $C_1\cup(\pm C_2)$, of area roughly distance times perimeter. The support statement is now proved in homological form (Proposition~\ref{gr:prop:support}). The size statement is false in general (Remark~\ref{gr:rem:tube}).
 \end{remark}
+
+\subsection{Support rules, and why the bound of \textup{(P1$'$)} fails for $\Delta\Phi_{\mathrm{fr}}$}\label{gr:sec}
+
+Throughout, $\Phi_{\mathrm{fr}}$, $Z_Y$, $L(Y)$, $P(Y)$, $R(Y)$ are as in Theorem~\ref{w:thm:freeMob}, $w_J(Y)$ and $\Delta\Phi_{\mathrm{fr}}$ as in Theorem~\ref{w:thm:wJ}, $0<r<\tfrac12\log2$, and $\ell\ge2$ in lattice units. For a source $F$ write $X\supseteq F$ for $\operatorname{supp}F\subseteq L(X)$.
+
+\begin{lemma}[Minimal covers]\label{gr:lem:mincover}
+Let $F_1,\dots,F_n$ be sources and let $X$ be minimal among the sets of blocks with $X\supseteq F_i$ for every $i$. Then the fully mixed coefficient is the joint cumulant in the free-boundary measure on $L(X)$:
+\[
+\partial_{J_1}\cdots\partial_{J_n}\Delta\Phi_{\mathrm{fr}}(X;0)=\kappa^{\mathrm{fr}}_X(F_1,\dots,F_n).
+\]
+If $X$ is minimal for each $F_i$ separately (for instance $n=1$, or all $F_i$ with the same support), then $\Delta\Phi_{\mathrm{fr}}(X;J)=\log w_J(X)$ exactly.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{w:thm:wJ}(ii), $\Delta\Phi_{\mathrm{fr}}(X;J)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log w_J(Y)$. For $Y\subsetneq X$, minimality gives some $i$ with $Y\not\supseteq F_i$, so $w_J(Y)$ does not depend on $J_i$ and $\partial_{J_1}\cdots\partial_{J_n}\log w_J(Y)=0$. The term $Y=X$ gives the cumulant. In the second case every $Y\subsetneq X$ contains no source, so $w_J(Y)=1$.
+\end{proof}
+
+\paragraph{1. The selection rule for several sources.}
+
+\begin{proposition}[Homological support rule]\label{gr:prop:support}
+Let $C_1,\dots,C_n$ be closed loops, $R_i$ representations of $N$-ality $k_i$, and $F_i=W_{R_i}(C_i)$. Let $K_X$ be the complex with the sites, the links $L(X)$ and the plaquettes $P(X)$ of $R(X)$. For $\alpha\in\mathbb N^n$ put $c_\alpha=\sum_i\alpha_ik_i\,[C_i]$, a $\Z_N$-valued $1$-cycle.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $\partial_J^\alpha\Delta\Phi_{\mathrm{fr}}(X;0)=0$ unless every $C_i$ with $\alpha_i>0$ lies in $L(X)$ and $c_\alpha=\partial S$ for some $S\in C_2(K_X;\Z_N)$.
+\item In particular the mixed activity $\partial_{J_1}\partial_{J_2}\Delta\Phi_{\mathrm{fr}}(X;0)$ of two loops vanishes unless $k_1C_1+k_2C_2$ bounds modulo $N$ inside $R(X)$.
+\item Let $C_2=C_1+d\,e_\rho$ be a translate of a planar loop $C_1=\partial D$ in a direction $\rho$ transverse to its plane, with the same orientation. If $k_1+k_2\not\equiv0\pmod N$, the mixed activity vanishes unless $X$ closes a disc in the sense of Proposition~\ref{prop:disc-support}, so $|X|\ge A'/\ell^2$. If $k_1+k_2\equiv0$, no such restriction follows from \textup{(i)}: the annulus $\{C_1+te_\rho\}_{0\le t\le d}$ is an admissible carrier of $S$, not necessarily a minimal one.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) If $C_i\not\subseteq L(X)$ and $\alpha_i>0$, no $Z_Y$, $Y\subseteq X$, depends on $J_i$. Otherwise let $m$ be a $\Z_N$-cochain with $\delta m=0$ on $P(X)$. Theorem~\ref{w:thm:freeMob}(iv) gives $\Phi_{\mathrm{fr}}(X;z^{q(m)}J)=\Phi_{\mathrm{fr}}(X;J)$ with $q_i(m)=k_i\langle m,C_i\rangle$, and differentiating at $0$ gives $(z^{\langle m,c_\alpha\rangle}-1)\,\partial^\alpha_J\Phi_{\mathrm{fr}}(X;0)=0$. So a nonzero coefficient forces $\langle m,c_\alpha\rangle=0$ for every $1$-cocycle $m$ of $K_X$ (every cocycle of $K_X$ extends to a cochain on $\Lambda$). This value depends only on classes, through the pairing
+\[
+H^1(K_X;\Z_N)\times H_1(K_X;\Z_N)\longrightarrow\Z_N .
+\]
+The ring $\Z_N$ is injective as a module over itself, for every $N$, prime or not. Hence $H^1(K_X;\Z_N)=\operatorname{Hom}(H_1(K_X;\Z_N),\Z_N)$, and homomorphisms into $\Z_N$ separate the points of a finite $\Z_N$-module. Hence $[c_\alpha]=0$ in $H_1(K_X;\Z_N)$.
+(ii) is (i) with $\alpha=(1,1)$.
+(iii) Suppose $X$ is open for $C_1$ with $C_1,C_2\subseteq L(X)$. The cochain $m$ of Lemma~\ref{w:lem:dualpath} is built from a dual path in the projection to the plane of $C_1$, so $\langle m,C\rangle$ depends only on the projection of $C$. The two loops have the same projection, so $\langle m,C_2\rangle=\langle m,C_1\rangle=1$ and $\langle m,c_{(1,1)}\rangle=k_1+k_2\not\equiv0$. The size bound is Lemma~\ref{w:lem:centralcancel}(ii).
+\end{proof}
+
+\begin{remark}[Status of the tube-support conjecture]\label{gr:rem:tube}
+The support statement holds in homological form. The size statement ``area roughly distance times perimeter'' is false in general: by (iii), for same-orientation translates with $k_1+k_2\not\equiv0$ (for instance two fundamental loops, $N\ge3$) the mixed activity lives on disc-closing sets. It is the right scale only when $k_1+k_2\equiv0$, i.e.\ for $W_R(C_1)$ against $\overline{W_R(C_2)}$, and then only as the size of one admissible carrier. Like Proposition~\ref{prop:disc-support}(1), this is a selection rule and gives no bound on the size of an activity.
+\end{remark}
+
+\paragraph{2. Block count of a carrier.}
+
+\begin{lemma}[Coarse retraction]\label{gr:lem:retract}
+All chains are cubical chains of the fine lattice $\Z^d$, or of a torus with sides multiples of $\ell$, with any coefficients. For integers $u\le v$, $[u,v]$ denotes the $1$-chain $\sum_{t=u}^{v-1}[t,t+1]$, which is $0$ if $u=v$. A \emph{coarse plaquette} is the sum of the $\ell^2$ fine plaquettes of a $2$-face of a block. Let $f(x)=\ell\lfloor x/\ell\rfloor$ on $\Z$, let $f_\#$ be the induced chain map in one dimension, and let $\rho=f_\#^{\otimes d}$. There is $H$, raising degree by one, such that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
+\item $\partial H+H\partial=1-\rho$;
+\item for every closed block $B$, $\rho$ and $H$ map chains in $R(B)$ to chains in $R(B)$;
+\item $\rho$ of a $2$-chain is a combination of coarse plaquettes;
+\item for a straight segment $\gamma$ of $\lambda$ links, $H\gamma$ is supported on at most $(d-1)(\ell-1)(\lambda+\ell)$ fine plaquettes, that is $3(\ell-1)(\lambda+\ell)$ in $d=4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{One dimension.} Put $f_\#[x]=[f(x)]$ and $f_\#[x,x+1]=[f(x),f(x+1)]$. The second is $0$ unless $\ell\mid x+1$, and then it is the coarse link $[x+1-\ell,x+1]$, a sum of $\ell$ fine links. Put $h[x]=[f(x),x]$, a sum of at most $\ell-1$ fine links, and $h[x,x+1]=0$. Then $\partial h[x]=[x]-f_\#[x]$, and as sums of fine links
+\[
+h\partial[x,x+1]=[f(x+1),x+1]-[f(x),x]=[x,x+1]-[f(x),f(x+1)]=[x,x+1]-f_\#[x,x+1].
+\]
+So $\partial h+h\partial=1-f_\#$. A cell in $[j\ell,(j+1)\ell]$ is mapped by $f_\#$ and $h$ into the same interval.
+
+\emph{Dimension $d$.} Put $H=\sum_{j=1}^dH_j$, where on a product cell $e_1\otimes\dots\otimes e_d$
+\[
+H_j(e_1\otimes\dots\otimes e_d)=(-1)^{\deg e_1+\dots+\deg e_{j-1}}\,f_\#e_1\otimes\dots\otimes f_\#e_{j-1}\otimes he_j\otimes e_{j+1}\otimes\dots\otimes e_d .
+\]
+Then $\partial H_j+H_j\partial=f_\#^{\otimes(j-1)}\otimes(1-f_\#)\otimes1^{\otimes(d-j)}$, and the sum over $j$ telescopes to (a). Parts (b) and (c) hold factor by factor.
+
+\emph{Count.} Let $\gamma$ run in direction $\mu$ from $x_\mu$ to $x_\mu+\lambda$, with the other coordinates $x_i$ fixed. The term $j=\mu$ vanishes, since $h$ vanishes on links.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $j<\mu$: direction $\mu$ is unchanged. $H_j\gamma$ is, up to sign, the strip $[f(x_j),x_j]\times[x_\mu,x_\mu+\lambda]$, with at most $(\ell-1)\lambda$ fine plaquettes.
+\item $j>\mu$: direction $\mu$ has been retracted. $H_j\gamma$ is, up to sign, the strip $[f(x_\mu),f(x_\mu+\lambda)]\times[f(x_j),x_j]$. Its length satisfies $f(x_\mu+\lambda)-f(x_\mu)\le\lambda+\ell-1$, so it has at most $(\ell-1)(\lambda+\ell-1)$ fine plaquettes.
+\end{itemize}
+There are $d-1$ terms with $j\ne\mu$, which gives (d).
+\end{proof}
+
+\begin{corollary}\label{gr:cor:blockcount}
+In the setting of Proposition~\ref{gr:prop:support}, let the $C_i$ be unions of $s_i$ straight segments and let $\operatorname{Fill}_N(c)$ be the least number of plaquettes in the support of a $\Z_N$-chain on $\Lambda$ with boundary $c$. If $\partial_J^\alpha\Delta\Phi_{\mathrm{fr}}(X;0)\ne0$ then, in $d=4$,
+\[
+24\,\ell^2\,|X|\ \ge\ \operatorname{Fill}_N(c_\alpha)-3\ell\sum_{i:\alpha_i>0}\big(|C_i|+s_i\ell\big).
+\]
+\end{corollary}
+\begin{proof}
+With $S$ from Proposition~\ref{gr:prop:support}(i), $c_\alpha=\partial\big(\rho S+Hc_\alpha\big)$. By Lemma~\ref{gr:lem:retract}(b),(c), $\rho S$ is supported on coarse plaquettes of blocks of $X$. A block has $24$ two-dimensional faces, so there are at most $24|X|$ of them, each of $\ell^2$ fine plaquettes. By (d) with $d=4$, $Hc_\alpha$ has at most $3\ell\sum_i(|C_i|+s_i\ell)$ plaquettes.
+\end{proof}
+\noindent This is not an area lower bound: no lower bound on $\operatorname{Fill}_N$ is proved here; for the pair in Proposition~\ref{gr:prop:support}(iii) with $k_1+k_2\equiv0$ one has only $\operatorname{Fill}_N\le\min\{|C_1|d,\,2A\}$.
+
+\paragraph{3. The connected-support clause is necessary.}
+
+\begin{proposition}[Disconnected supports break connectedness of $\Phi_{\mathrm{fr}}$]\label{gr:prop:disconnected}
+Let $G=SU(2)$, $C_1,C_2$ two simple loops (no link repeated), and $X_1,X_2$ sets of blocks with disjoint closed regions, $X_i$ the unique minimal cover of $C_i$. For the single source $F=W_F(C_1)W_F(C_2)\in\cA$ and $X=X_1\sqcup X_2$,
+\[
+\partial_J^2\Delta\Phi_{\mathrm{fr}}(X;0)=\E^{\mathrm{fr}}_{X_1}[W_F(C_1)^2]\,\E^{\mathrm{fr}}_{X_2}[W_F(C_2)^2]-\big(\E^{\mathrm{fr}}_{X_1}[W_F(C_1)]\,\E^{\mathrm{fr}}_{X_2}[W_F(C_2)]\big)^2>0
+\]
+at every $\beta<\infty$, although $X$ is not connected, at any distance between $X_1$ and $X_2$. So Theorem~\ref{w:thm:freeMob}(ii) and Theorem~\ref{w:thm:wJ}(iii) fail for sources of disconnected support, and $\Delta\Phi_{\mathrm{fr}}$ does not satisfy the connectedness clause of \hlink{w:hyp:P1}{(P1$'$)} over all of $\cA$.
+\end{proposition}
+\begin{proof}
+$X$ is the minimal cover of $\operatorname{supp}F$, so Lemma~\ref{gr:lem:mincover} gives $\Delta\Phi_{\mathrm{fr}}(X;J)=\log\E^{\mathrm{fr}}_X e^{JF}$, and the free-boundary measure on $L(X)$ is the product of those on $L(X_1)$, $L(X_2)$. The second cumulant is $\Var(F)$ with $F=W_1W_2$ a product of independent real variables; it is positive because neither $W_i$ is almost surely constant at finite $\beta$ (the law of $U_{C_i}$ has a positive density with respect to Haar measure after conditioning on all links but one).
+\end{proof}
+\noindent\emph{Consequence.} This is why \textup{(TD-SD)} is stated for sources of connected support, and why general sources need the declared hulls of \S\ref{rt:sec:hull}, which are connected by definition. This does not disprove the abstract \hlink{w:hyp:P1}{(P1$'$)} over $\cA$: another representation could have connected activities.
+
+\paragraph{4. The bound of \textup{(P1$'$)} is false for $\Delta\Phi_{\mathrm{fr}}$ at every $\beta$.}
+
+\begin{lemma}[Reflection positivity on a symmetric region]\label{gr:lem:RP}
+Let $\theta$ be the reflection in a hyperplane $\Pi=\{x_\mu=j\ell\}$ of sites, $Y$ a set of blocks with $\theta Y=Y$ whose region does not meet the second fixed hyperplane of $\theta$ on the torus, and $C$ a loop in $L(Y)$ with $\theta C=C$ (as a set) that meets $\Pi$ in exactly two sites. Then for every irreducible $R'$ and every $\beta\ge0$,
+\[
+\E^{\mathrm{fr}}_Y\big[\chi_{R'}(U_C)\big]\ge0,\qquad\text{hence}\qquad \E^{\mathrm{fr}}_Y\big[|W_R(C)|^2\big]\ge d_R^{-2}\ \text{ for every }R .
+\]
+If moreover the trivial representation occurs in $R^{\otimes n}$, then $\E^{\mathrm{fr}}_Y[W_R(C)^n]\ge d_R^{-n}$.
+\end{lemma}
+\begin{proof}
+Write the action on $P(Y)$ as $S_>+\theta S_>+S_\Pi$, with $S_\Pi$ the plaquettes in $\Pi$ and $S_>$ those with a link in $\{x_\mu>j\ell\}$. For $F$ depending on links in $\{x_\mu\ge j\ell\}$, integrating first over the links off $\Pi$ gives $\E^{\mathrm{fr}}_Y[F\,\overline{\theta F}]=Z_Y^{-1}\int\prod_{l\subset\Pi}dU_l\,e^{-S_\Pi}\,\big|\int\prod_{l>}dU_l\,e^{-S_>}F\big|^2\ge0$. Let $x,y$ be the two sites of $C\cap\Pi$ and $P_+$ the transporter from $x$ to $y$ along the part of $C$ in $\{x_\mu\ge j\ell\}$. The other part is the reflection, traversed backwards, so $U_C=P_+\,(\theta P_+)^{-1}$ and, by unitarity, $\chi_{R'}(U_C)=\sum_{a,b}D^{R'}_{ab}(P_+)\,\overline{D^{R'}_{ab}(\theta P_+)}$, a sum of terms $F\,\overline{\theta F}$. Finally $|\chi_R|^2=1+\sum_{R'\ne1}n_{R'}\chi_{R'}$ and $\chi_R^n=n_1+\sum_{R'\ne1}n'_{R'}\chi_{R'}$ with nonnegative integer multiplicities and $n_1\ge1$ in the stated case.
+\end{proof}
+
+\begin{theorem}[Covering polymers: a lower bound on $a_0$]\label{gr:thm:nogo}
+Let $N\ge2$ and $k(R)\not\equiv0\pmod N$. Let $C=\partial D$ be a rectangle in a $(\mu,\nu)$-plane with $D=\{|x_\mu|\le s,\ y_0\le x_\nu\le y_0+t\}$, $2s\ge3\ell$ and $t\ge3\ell$, none of whose links lies in the boundary of a block. Let the torus satisfy $t<L_\nu$ and
+\begin{equation}\label{gr:eq:room}
+L_\mu\ \ge\ 2s+2\ell .
+\end{equation}
+The torus has sides $L_\lambda\in\ell\Z$, and the blocks are the cubes with corners in $\ell\Z^4$. So the reflection $\theta:x_\mu\mapsto-x_\mu$ preserves the block lattice, and its fixed hyperplanes are $\Pi=\{x_\mu=0\}$, a union of block faces, and $\Pi'=\{x_\mu=L_\mu/2\}$. Let $X_C$ be the set of blocks containing a link of $C$. Condition \eqref{gr:eq:room} ensures
+\begin{equation}\label{gr:eq:avoid}
+R(X_C)\cap\Pi'=\varnothing .
+\end{equation}
+Then, at every $\beta\in[0,\infty)$ and on every such torus:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $X_C$ is the unique minimal cover of $C$, $|X_C|\ge|C|/(4\ell)$, $X_C$ is open for $C$, and for the two sources $J_1W_R(C)+J_2\overline{W_R(C)}$,
+\[
+\partial_{J_1}\partial_{J_2}\Delta\Phi_{\mathrm{fr}}(X_C;0)=\E^{\mathrm{fr}}_{X_C}|W_R(C)|^2\ \ge\ d_R^{-2}.
+\]
+\item If $\sup_J\sum_{X\ni v}|\Delta\Phi_{\mathrm{fr}}(X;J)|e^{b|X|}\le a_0$ for this pair and every block $v$, the supremum over the budget of \hlink{w:hyp:P1}{(P1$'$)} with radius $r$, then
+\[
+a_0\ \ge\ \frac{r^2}{4d_R^2}\,e^{b|X_C|}\ \ge\ \frac{r^2}{4d_R^2}\,e^{b|C|/(4\ell)} .
+\]
+\item For the single source $J\,W_F(C)$ of the fundamental representation, $\partial_J^N\Delta\Phi_{\mathrm{fr}}(X_C;0)=\E^{\mathrm{fr}}_{X_C}[W_F(C)^N]\ge N^{-N}$, so the same bound for this one source forces $a_0\ge\dfrac{r^N}{N!\,N^N}\,e^{b|X_C|}$.
+\item \emph{One real source suffices.} For $F=\operatorname{Re}W_R(C)$ and real $J=r$, $\Delta\Phi_{\mathrm{fr}}(X_C;r)\ge\log\big(1+\tfrac{r^2e^{-r}}{4d_R^2}\big)$. So the same bound, asked only for real sources, forces
+\[
+a_0\ \ge\ \log\Big(1+\frac{r^2e^{-r}}{4d_R^2}\Big)\,e^{b|X_C|} .
+\]
+\end{enumerate}
+Consequently the bound of \hlink{w:hyp:P1}{(P1$'$)} for $\Delta\Phi_{\mathrm{fr}}$, and that of \textup{(P1$'_{\mathrm c}$)} for $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with hulls $H_i=C$, with $a_0$ independent of the loop, are false at every $\beta<\infty$, every $a$ and every $b>0$, as soon as the family of tori is unbounded, as it is in \hlink{w:hyp:P1}{(P1$'$)}.
+\end{theorem}
+\begin{proof}
+(i) A link whose coordinates transverse to its direction are not multiples of $\ell$ lies in exactly one closed block, so $C\subseteq L(Y)$ if and only if $Y\supseteq X_C$. A block meets the plane of $C$ in a square of side $\ell$, which contains at most $4\ell$ links of $\partial D$. Since $\ell\nmid s$, the outermost blocks of $X_C$ in direction $\mu$ end at $|x_\mu|=\ell\lceil s/\ell\rceil<s+\ell\le L_\mu/2$, by \eqref{gr:eq:room}. This is \eqref{gr:eq:avoid}, and the projection of $R(X_C)$ misses the faces next to $\Pi'$, which lie outside $D$. Since both sides are at least $3\ell$, it also misses a face inside $D$. By Lemma~\ref{gr:lem:mincover} the mixed coefficient is $\E|W|^2-|\E W|^2$ in the free-boundary measure on $L(X_C)$, and $\E W=0$ by Remark~\ref{w:rem:freeMob}(ii). The block lattice and $C$ are invariant under $\theta$, hence so is $X_C$, and $C$ meets $\{x_\mu=0\}$ in two sites, so Lemma~\ref{gr:lem:RP} applies.
+(ii) Both sources meet the same blocks, so the polydisc $|J_1|,|J_2|\le r/2$ lies in the budget. Cauchy's estimate for the single function $\Delta\Phi_{\mathrm{fr}}(X_C;\cdot)$ and the anchored bound at a block $v\in X_C$ give $d_R^{-2}\le(r/2)^{-2}a_0e^{-b|X_C|}$.
+(iii) By the support rule the moments $\E[W_F^n]$, $n<N$, vanish on the open set $X_C$, so the $N$-th cumulant is the $N$-th moment; the trivial representation occurs in $F^{\otimes N}$; Cauchy on $|J|\le r$.
+(iv) $F\in\cA$ is real with $\|F\|_\infty\le1$, and $X_C$ is its minimal cover, so $\Delta\Phi_{\mathrm{fr}}(X_C;r)=\log\E e^{rF}$ by Lemma~\ref{gr:lem:mincover}, with $\E$ the free-boundary expectation on $L(X_C)$. By (i) $\E F=0$. Taylor's formula gives $e^x\ge1+x+\frac12x^2e^{-r}$ for $|x|\le r$, so $\E e^{rF}\ge1+\frac12r^2e^{-r}\E F^2$. Finally $\E F^2=\frac12\E|W_R|^2+\frac12\operatorname{Re}\E W_R^2\ge\frac1{2d_R^2}$: the first term by (i), and $\E W_R^2\ge0$ because $\chi_R^2$ is a sum of irreducible characters, each with nonnegative expectation by Lemma~\ref{gr:lem:RP}. No analyticity is used.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{gr:thm:nogo}]\label{gr:rem:nogo}
+The theorem limits one activity norm for one representation. It says nothing against clustering or confinement.
+
+\noindent\emph{Ruled out}, at every $\beta<\infty$ and every $a$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt]
+\item for $\Delta\Phi_{\mathrm{fr}}$, the bound of \hlink{w:hyp:P1}{(P1$'$)} with weight $e^{b|X|}$ and constant independent of the source, which was \textup{(TD-SD)} up to release r14;
+\item the same bound for $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with hulls $H=C$ of growing perimeter;
+\item the same bound with a loop-independent constant for the single-source family $J\,W_F(C)$, which was the form in which Theorem~\ref{rt:thm:circ} was applied;
+\item by (iv), the real-source version of (a). So $\Delta\Phi_{\mathrm{fr}}$ cannot serve as the activities of \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} with a source-independent constant either.
+\end{enumerate}
+\emph{Not ruled out:}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt,resume]
+\item the abstract \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)}, which only ask that some representation exist: by Remark~\ref{w:rem:mobiusP1}(ii) the same $\log Z$ can be placed on a single block;
+\item the source-exempt bound \eqref{eq:TDSD}: $X_C\subseteq N_S$ carries weight $1$, and all polymers inside $N_S$ together satisfy it (Remark~\ref{rem:TDSDform}(ii)). The price is a prefactor exponential in the perimeter in \eqref{rt:eq:area}; the linear prefactor of Theorem~A(c) is not available on this route;
+\item a bound with weight $e^{b|X|}$ and a loop-dependent constant $a_0(C)$ of at least the size in (ii);
+\item other polymer representations, such as the assigned-link family of \S\ref{sc:sec} on sources of bounded support;
+\item the linear-response bound \textup{(TD$^1_\kappa$)} of Proposition~\ref{w:prop:TD1}, since $\partial_J\Delta\Phi_{\mathrm{fr}}(X_C;0)=0$;
+\item the gap routes that do not use \hlink{w:hyp:P1}{(P1$'$)}: \textup{(MA)}, whose constants may depend on $F$ and $G$, and the hybrid route of \S\ref{rt:sec:hybrid}.
+\end{enumerate}
+Nothing here bounds an activity from above. \textup{(TD-SD)}, \textup{(B-neu)}, \textup{(B-ch)} and \hlink{w:hyp:P1}{(P1$'$)} remain open.
+\end{remark}
+
+\begin{remark}[Why the weight is source-exempt and the constant is $a_0K^{|N_S|}$]\label{rem:TDSDform}
+\textup{(i)} \emph{The earlier form is false.} Up to release r14, \textup{(TD-SD)} asked for $\sup_J\sum_{X\ni v}|\Delta\Phi_{\mathrm{fr}}(X;J)|e^{b|X|}\le a_0$ with $a_0$ independent of the sources. By Theorem~\ref{gr:thm:nogo} this fails at every $\beta<\infty$ and every $a$: the polymer covering a long loop has activity bounded below.
+\textup{(ii)} \emph{That obstruction is absent from \eqref{eq:TDSD}.} For $r<\tfrac12\log2$, Theorem~\ref{w:thm:wJ}(i) gives $|\log w_J(Y)|\le c_r:=-\log(2-e^{2r})$. So $|\Delta\Phi_{\mathrm{fr}}(X;J)|\le2^{|X|}c_r$, and
+\[
+\sum_{X\subseteq N_S}|\Delta\Phi_{\mathrm{fr}}(X;J)|\,e^{b|X\setminus N_S|}\le c_r\,3^{|N_S|},
+\]
+at every $\beta$, $a$ and volume. The source-only polymers satisfy the bound; its open content is in the $X\not\subseteq N_S$.
+\textup{(iii)} \emph{It is the bound the block estimates would deliver.} Suppose \textup{(B-neu)} and \textup{(B-ch)} hold with $\theta<1$ as in Theorem~\ref{w:thm:wJsum}. The counting there applies verbatim to the charged part. Every contributing $X$ contains a block of $N_S$, so summing over those blocks gives \eqref{eq:TDSD} at scale $\ell'$ with $a_0=2C_0(1-\theta)^{-1}$ and $K=2(1+e\Delta)$, using $n\le2^n$.
+\end{remark}
+
 
 \subsection{The mixed-activity route}\label{rt:sec:MA}
 
@@ -12744,7 +12962,7 @@ There are $m>0$, uniform in $a\le a_*$, and constants $C(F,G)<\infty$, uniform i
 \[
 \sum_{X\ni v}e^{m\operatorname{diam}_\infty R(X)}\,|M_{F,G}(X)|\le C(F,G).
 \]
-The constants $C(F,G)$ may depend on $F$, $G$ and $a$. \textup{(MA)} carries no bound on single-source activities. Status: OPEN.
+The constants $C(F,G)$ may depend on $F$, $G$ and $a$, but can be chosen the same for all translates of $F$ and of $G$. \textup{(MA)} carries no bound on single-source activities. Status: OPEN.
 \end{hypothesis}
 
 \begin{proposition}[\textup{(MA)} implies the gap]\label{w:prop:MAgap}
@@ -12760,14 +12978,14 @@ the sums over the blocks $v$ meeting $\operatorname{supp}F$. The constants are u
 \end{proof}
 
 \begin{proposition}[\textup{(TD-SD$_{\mathrm c}$)} implies \textup{(MA)}]\label{w:prop:TDSDMA}
-Assume \textup{(TD-SD$_{\mathrm c}$)} with constants $a_0,b,r$, and take hulls $H_F=\mathrm{Box}(F)$, $H_G=\mathrm{Box}(G)$. Let $\rho=r/2$ if some block meets both hulls, and $\rho=r$ otherwise. Then \textup{(MA)} holds for $\Psi=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with any $m\le b/\ell$ and $C(F,G)=\rho^{-2}a_0$.
+Assume \textup{(TD-SD$_{\mathrm c}$)} with constants $a_0,K,b,r$, and take hulls $H_F=\mathrm{Box}(F)$, $H_G=\mathrm{Box}(G)$. Let $n$ be the number of blocks meeting $H_F\cup H_G$, and let $\rho=r/2$ if some block meets both hulls, $\rho=r$ otherwise. Then \textup{(MA)} holds for $\Psi=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with any $m\le b/\ell$ and $C(F,G)=\rho^{-2}a_0(Ke^b)^{n}$.
 \end{proposition}
 \begin{proof}
-\textup{(R1)}--\textup{(R2)} are Corollary~\ref{w:cor:P1c} and Proposition~\ref{w:prop:freeMobH}(ii). For \textup{(R3)}: by the entry rule, $\partial_{J_F}\partial_{J_G}\log Z^{\mathrm h}_Y$ vanishes at $0$ unless both hulls lie in $L(Y)$, so $M_{F,G}(X)\ne0$ forces both hulls into $L(X)$. The polydisc $\{|J_F|\le\rho,\ |J_G|\le\rho\}$ satisfies the weighted budget: if a block meets both hulls, $|J_F|+|J_G|\le r$; otherwise each block sees at most one source. Cauchy's formula in integral form gives $|M_{F,G}(X)|\le\rho^{-2}\int|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;z)|\,d\mu(z)$, with $\mu$ the normalized measure on the torus $|z_F|=|z_G|=\rho$. Weight by $e^{b|X|}$, sum over $X\ni v$, and exchange sum and integral:
+\textup{(R1)}--\textup{(R2)} are Corollary~\ref{w:cor:P1c} and Proposition~\ref{w:prop:freeMobH}(ii); $\Psi$ represents $\log Z(J)-\log Z(0)$, which has the same mixed derivative. For \textup{(R3)}: by the entry rule, $\partial_{J_F}\partial_{J_G}\log Z^{\mathrm h}_Y$ vanishes at $0$ unless both hulls lie in $L(Y)$, so $M_{F,G}(X)\ne0$ forces both hulls into $L(X)$. The polydisc $\{|J_F|\le\rho,\ |J_G|\le\rho\}$ satisfies the weighted budget: if a block meets both hulls, $|J_F|+|J_G|\le r$; otherwise each block sees at most one source. Cauchy's formula in integral form gives $|M_{F,G}(X)|\le\rho^{-2}\int|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;z)|\,d\mu(z)$, with $\mu$ the normalized measure on the torus $|z_F|=|z_G|=\rho$. Since $|X|\le|X\setminus N_S|+n$, exchanging sum and integral gives
 \[
-\sum_{X\ni v}e^{b|X|}|M_{F,G}(X)|\le\rho^{-2}\sup_z\sum_{X\ni v}e^{b|X|}|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;z)|\le\rho^{-2}a_0.
+\sum_{X}e^{b|X|}|M_{F,G}(X)|\le e^{bn}\rho^{-2}\sup_z\sum_{X}e^{b|X\setminus N_S|}|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;z)|\le\rho^{-2}a_0(Ke^b)^{n}.
 \]
-A connected set of $|X|$ blocks of side $\ell$ has $\operatorname{diam}_\infty R(X)\le\ell|X|$, so $e^{m\operatorname{diam}_\infty R(X)}\le e^{b|X|}$ for $m\le b/\ell$.
+A connected set of $|X|$ blocks of side $\ell$ has $\operatorname{diam}_\infty R(X)\le\ell|X|$, so $e^{m\operatorname{diam}_\infty R(X)}\le e^{b|X|}$ for $m\le b/\ell$. The number $n$ is bounded over all translates of $F$ and $G$.
 \end{proof}
 
 \noindent By Theorem~\ref{rt:thm:circ}, \textup{(TD-SD$_{\mathrm c}$)} also implies the single-loop area law. \textup{(MA)} contains no single-source term, and the converse \textup{(MA)} $\Rightarrow$ \textup{(TD-SD$_{\mathrm c}$)} is not claimed.
@@ -12822,11 +13040,13 @@ Theorem~\ref{w:thm:hybrid} gives a conditional spectral gap from the following i
 \begin{tabular}{@{}>{\raggedright}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}\toprule
 Statement & Status\\\midrule
 Proposition~\ref{w:prop:freeMobH}; zero-freeness in Corollary~\ref{w:cor:P1c} & PROVED\\
-Theorem~\ref{rt:thm:circ}, Corollary~\ref{rt:cor:import} & PROVED (conditional implications)\\
+Theorems~\ref{rt:thm:circ}, \ref{rt:thm:Aex}, Corollary~\ref{rt:cor:import} & PROVED (conditional implications)\\
+Propositions~\ref{gr:prop:support}, \ref{gr:prop:disconnected}, Corollary~\ref{gr:cor:blockcount}, Theorem~\ref{gr:thm:nogo} & PROVED, at every $\beta<\infty$\\
+The bound of \hlink{w:hyp:P1}{(P1$'$)}, with constants independent of the source, for $\Delta\Phi_{\mathrm{fr}}$ & FALSE at every $\beta<\infty$ (Theorem~\ref{gr:thm:nogo})\\
 Propositions~\ref{w:prop:MAgap}, \ref{w:prop:TDSDMA}; Corollary~\ref{w:cor:MUTAMA} & PROVED, conditional on (MA), (TD-SD$_{\mathrm c}$), (MUTA) respectively\\
 Theorem~\ref{sc:thm:tree} on $\mathcal G_J$; Lemmas~\ref{sc:lem:subtreeJ}, \ref{w:lem:diamJ} & PROVED (forest formula and Cayley's count cited)\\
 Theorem~\ref{w:thm:hybrid} & PROVED, conditional on its clauses (a), (b)\\
-(P1$'_{\mathrm c}$), (TD-SD$_{\mathrm c}$), (MA), (MUTA), Remark~\ref{rt:rem:tube} & OPEN\\
+(P1$'_{\mathrm c}$), (TD-SD$_{\mathrm c}$), (MA), (MUTA) & OPEN\\
 (U$_*$) and clause (b) of Theorem~\ref{w:thm:hybrid} along the trajectory & OPEN\\\bottomrule
 \end{tabular}
 \end{center}
@@ -12836,7 +13056,8 @@ Theorem~\ref{w:thm:hybrid} & PROVED, conditional on its clauses (a), (b)\\
 \item Clause (i) of \hlink{w:hyp:Ustar}{(U$_*$)} does not imply mixing of the coarse marginal (Remark~\ref{w:rem:hybridroute}(ii)).
 \item ``The gap route through (TD-SD) or (TD-SD$_{\mathrm c}$) imports confinement'' (Corollary~\ref{rt:cor:import}) is not ``the mass gap requires confinement'', which is not established.
 \item (MA) and (MUTA) are not shown to imply an area law, and (MA) is not known to imply (TD-SD$_{\mathrm c}$).
-\item (P1$'_{\mathrm c}$) is not known to imply \hlink{w:hyp:P1}{(P1$'$)}.
+\item (P1$'_{\mathrm c}$) is not known to imply \hlink{w:hyp:P1}{(P1$'$)}. (TD-SD) and (TD-SD$_{\mathrm c}$) are not known to imply either.
+\item ``The bound of \hlink{w:hyp:P1}{(P1$'$)} is false for $\Delta\Phi_{\mathrm{fr}}$'' is not ``\hlink{w:hyp:P1}{(P1$'$)} is false'', nor ``clustering or confinement fails'': it limits one norm for one representation (Remark~\ref{gr:rem:nogo}).
 \item The tree reduction of \S\ref{sc:sec} gives \hlink{w:hyp:P1}{(P1$'$)} only for source families of bounded support (Theorem~\ref{sc:thm:sum}).
 \end{itemize}
 
@@ -13726,7 +13947,7 @@ Let $\langle\cdot\rangle$ be a state on $\cA$ obtained from the Wilson measure a
 For $m>0$ the following are equivalent:
 \begin{enumerate}[(i)]
 \item $\|T_t|_{\Omega^\perp}\|\le e^{-mt}$ for all $t$;
-\item $|\Cov(F,G)|\le C_{F,G}\,e^{-m\,d_\infty(F,G)}$ for all $F,G\in\cA$ supported in boxes, for some constants $C_{F,G}$.
+\item $|\Cov(F,G)|\le C_{F,G}\,e^{-m\,d_\infty(F,G)}$ for all $F,G\in\cA$ supported in boxes, for some constants $C_{F,G}$ that can be chosen the same for all translates of $F$ and of $G$.
 \end{enumerate}
 Moreover (i) implies (ii) with $C_{F,G}=\|F\|_\infty\|G\|_\infty$.
 \end{theorem}
@@ -13940,7 +14161,7 @@ This is the area law with string tension at least $b/\ell^2$, for every represen
 \[
 \sum_{X\ni v,\ |X|\ge A'/\ell^2}|\partial_J\Phi(X;0)|\le r^{-1}e^{-(b/\ell^2)A'}\sup_{|J|\le r}\sum_{X\ni v}e^{b|X|}|\Phi(X;J)|\le r^{-1}a_0\,e^{-(b/\ell^2)A'}.
 \]
-Summing over $v$ gives the display, with $c$ and $b$ independent of $C$. No factor $e^{b\,n_C}$ arises: that factor belongs to the weight $e^{b|X\setminus B_S|}$ of Remark~\ref{w:rem:mobiusP1}, not to \hlink{w:hyp:P1}{(P1$'$)}. \emph{Caveat (long loops).} The constant $a_0$ enters uniformly in $C$ only because \hlink{w:hyp:P1}{(P1$'$)} asks for $a_0$ uniform over all of $\cA$. For long loops that uniformity is part of the hypothesis and is not known in any regime: at strong coupling \hlink{w:hyp:P1}{(P1$'$)} is proved only for source families of bounded support (Theorem~\ref{thm:final0}(a), Remark~\ref{w:rem:mobiusP1}(iii)), and the tree reduction of \S\ref{sc:sec} gives a constant growing with the number of blocks met by the source (Theorem~\ref{sc:thm:sum}). For each fixed loop the statement is unaffected.
+Summing over $v$ gives the display, with $c$ and $b$ independent of $C$. No factor $e^{b\,n_C}$ arises: that factor belongs to the weight $e^{b|X\setminus B_S|}$ of Remark~\ref{w:rem:mobiusP1}, not to \hlink{w:hyp:P1}{(P1$'$)}. \emph{Caveat (long loops).} The constant $a_0$ enters uniformly in $C$ only because \hlink{w:hyp:P1}{(P1$'$)} asks for $a_0$ uniform over all of $\cA$. For long loops that uniformity is part of the hypothesis and is not known in any regime: at strong coupling \hlink{w:hyp:P1}{(P1$'$)} is proved only for source families of bounded support (Theorem~\ref{thm:final0}(a), Remark~\ref{w:rem:mobiusP1}(iii)), and the tree reduction of \S\ref{sc:sec} gives a constant growing with the number of blocks met by the source (Theorem~\ref{sc:thm:sum}). For the free-boundary activities the uniformity is false at every coupling (Theorem~\ref{gr:thm:nogo}), so on that route the display is replaced by the bound of Theorem~\ref{rt:thm:circ}, with prefactor exponential in $n_C$. For each fixed loop the statement is unaffected.
 
 \emph{(d) Electric flux.} Let $\psi\in\cA$ be supported in the slice $x_0=0$ with charge $e\ne0$ in direction $3$, and $t\le L_0/2$. By the global center symmetry of Lemma~\ref{w:lem:trace}(a), $\langle\psi\rangle=0$, so $\langle\bar\psi(0)\psi(t)\rangle$ is the mixed second derivative of $\log Z(J)$ and is a sum over $X$ meeting both slices. For $c\in\{0,\dots,n_3-1\}$ and $0<\tau_1<t\le\tau_2<L_0$, a dual path in the $(0,3)$-torus from the face $(\tau_1,c)$ to the face $(\tau_2,c)$ in the time direction gives, by Lemma~\ref{w:lem:dualpath}, $m=\mathrm{pr}^*\bar m$ with $\delta m$ supported over those two faces. It multiplies $\psi(t)$ by $z^e$, since the path crosses the circle $\{x_0=t\}$ once, and leaves $\psi(0)$ unchanged. If the projection of $R(X)$ misses both faces, the contribution of $X$ vanishes by Lemma~\ref{w:lem:centralcancel}(i). A surviving $X$ must therefore, for every $c$, cover all faces $(\tau,c)$ with $0<\tau<t$ or all with $t\le\tau<L_0$, so $|X|\ge L_3(t-a)/\ell^2$. Cauchy's estimate gives $|\langle\bar\psi(0)\psi(t)\rangle|\le C_\psi e^{-(b/\ell^2)L_3t}$ uniformly in $L_0$, and Theorem~\ref{w:thm:fluxloop} gives $E_e-E_0\ge(b/\ell^2)L_3$; by Theorem~\ref{w:thm:rho2}, $\rho_2\ge b/\ell^2$. \qed
 
@@ -16856,7 +17077,8 @@ First-moment route, Lemmas~\ref{lem:Wgauge}, \ref{lem:forceloss}; Prop.~\ref{pro
 Averaged dilute gas, Thm~\ref{thm:avgdilute} & two-sided bound on $\E P(\sigma_Q\ne1\mid\eta_Q)$; $\rho_2\ge p_0e^{-\bar C}/(2\ell^2)$ for one event $B$ & H2 & [P], no hypothesis\\
 \textup{(U)}, Def.~\ref{def:standing} & items 1--3 of \S\ref{sec:uniformity} uniform & H1 & [H]\\
 \hlink{w:hyp:P1}{(P1$'$)}, Hyp.~\ref{w:hyp:P1} & convergent polymer estimate at $\ell$ & H1 & [H]; $\Rightarrow$ clustering, gap (\S\ref{w:sec:rg})\\
-(P1$'_{\mathrm c}$), (TD-SD$_{\mathrm c}$), Hyp.~\ref{w:hyp:P1c}, Def.~\ref{w:def:TDSDc} & declared-hull variant of (P1$'$) and its anchored bound & H1 & [H]; (TD-SD$_{\mathrm c}$) $\Rightarrow$ gap and area law, Cor.~\ref{rt:cor:import}; contains confinement, Thm~\ref{rt:thm:circ}\\
+(P1$'_{\mathrm c}$), (TD-SD$_{\mathrm c}$), Hyp.~\ref{w:hyp:P1c}, Def.~\ref{w:def:TDSDc} & declared-hull variant of (P1$'$); source-exempt bound on the free-boundary activities & H1 & [H]; (TD-SD$_{\mathrm c}$) $\Rightarrow$ gap, area law, flux, Thm~\ref{rt:thm:Aex}; contains confinement, Thm~\ref{rt:thm:circ}\\
+Bound of (P1$'$) for $\Delta\Phi_{\mathrm{fr}}$, Thm~\ref{gr:thm:nogo} & false at every $\beta<\infty$: covering polymers of long loops & H1 & [P] obstruction; the abstract (P1$'$) is not refuted\\
 (MA), (MUTA), Hyps.~\ref{w:hyp:MA}, \ref{w:hyp:MUTA} & anchored mixed activities; mixed tree amplitudes & H1 & [H]; (MA) $\Rightarrow$ gap, Prop.~\ref{w:prop:MAgap}; (MUTA) $\Rightarrow$ (MA), Cor.~\ref{w:cor:MUTAMA}; no single-source input\\
 Hybrid route, Thm~\ref{w:thm:hybrid} & (U$_*$) at $a_\diamond$, $\sup_k\alpha_m\le A$, Dobrushin margin or (PI$_*$) & H3 & [P] implication to the gap; inputs [H] on the trajectory; uses neither (P1$'$) nor an area law, Rem.~\ref{w:rem:hybridroute}\\
 \hlink{w:hyp:Ustar}{(U$_*$)}, Hyp.~\ref{w:hyp:Ustar} & ultraviolet input at $a_*$ & H3 & [P] $d=4$, $\beta\le3\times10^{-6}$, Thms~\ref{w:thm:Ustrong}, \ref{w:thm:SCclosure}; [H] on the trajectory: needs multiscale ultraviolet stability (finite volume: \cite{Bal87,Bal88b,Bal89a,Bal89b}) plus volume uniformity and clauses (i)--(iii), Rem.~\ref{w:rem:Ustarstructure}\\

@@ -11,7 +11,7 @@ L0 & Free-boundary partition functions $Z_Y(J;\eta)$; activities $\Phi_{\rm fr}$
 L1 & Zero-freeness for $\sum_i|J_i|<\log2$, uniformly in $a,\Lambda,\eta$ and along every interpolation used below & PROVED & Lem.~\ref{sc:lem:zf}\\
 L2 & Möbius inversion; source derivatives as cumulants; selection by total charge chain; regional consistency & PROVED & Lem.~\ref{sc:lem:cum}, Prop.~\ref{dr:prop:sel}, \ref{dr:prop:regional}\\
 L3 & \hlink{w:hyp:P2}{(P2)} for $\Phi_{\rm fr}$ & PROVED & Thm~\ref{w:thm:freeMob}(iv)\\
-L4 & \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} reduce to (TD$^{\rm free}_\ell$) with nonvanishing & PROVED & Rem.~\ref{w:rem:freeMob}(i)\\
+L4 & source-exempt form of \hlink{w:hyp:P1}{(P1$'$)}, and \hlink{w:hyp:P2}{(P2)}, reduce to (TD$^{\rm free}_\ell$) with nonvanishing & PROVED & Thm~\ref{thm:td-free-conditional-closure}\\
 L5 & Exact tree representation on the source-augmented graph $\mathcal G_J$; adjacency degree; subtree counts & PROVED & Thm~\ref{sc:thm:tree}, Lem.~\ref{sc:lem:deg}, \ref{sc:lem:subtree}, \ref{sc:lem:subtreeJ}\\
 L6 & Insertion algebra: star derivatives, set-partition formula, two-star expansion & PROVED & Lem.~\ref{sc:lem:star}, \ref{sc:lem:twostar}\\
 L7 & Cumulant and fluctuation bounds; mixed response; conditional-mixing theorem; prefactor absorption & PROVED & Prop.~\ref{sc:prop:mixed}, Thm~\ref{sc:thm:cm}, Lem.~\ref{sc:lem:absorb}\\
@@ -222,7 +222,7 @@ The proofs of Remark~\ref{w:rem:freeMob}(i) and Theorem~A use only exactness, co
 \end{hypothesis}
 
 \begin{corollary}[Conditional reduction]\label{sc:cor:P1}
-Under Hypotheses~\ref{sc:hyp:UTA} and~\ref{sc:hyp:adm}, and for each $n_0$, the activities $\widetilde\Phi$ satisfy the free-boundary estimate (TD$^{\rm free}_\ell$) with a constant $a_0(n_0)$ for source families meeting at most $n_0$ blocks each, and \hlink{w:hyp:P2}{(P2)}. Hence \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} hold for $\widetilde\Phi$ on that class, and the conclusions of Corollary~\ref{w:cor:P1gap} follow for observables in it. The unrestricted \hlink{w:hyp:P1}{(P1$'$)}, with $a_0$ uniform over all of $\cA$, does not follow.
+Under Hypotheses~\ref{sc:hyp:UTA} and~\ref{sc:hyp:adm}, and for each $n_0$, the activities $\widetilde\Phi$ satisfy the anchored bound of \hlink{w:hyp:P1}{(P1$'$)}, with weight $e^{b|X|}$ and a constant $a_0(n_0)$, for source families meeting at most $n_0$ blocks each, and \hlink{w:hyp:P2}{(P2)}. Hence \hlink{w:hyp:P1}{(P1$'$)}+\hlink{w:hyp:P2}{(P2)} hold for $\widetilde\Phi$ on that class, and the conclusions of Corollary~\ref{w:cor:P1gap} follow for observables in it. The unrestricted \hlink{w:hyp:P1}{(P1$'$)}, with $a_0$ uniform over all of $\cA$, does not follow.
 \end{corollary}
 \begin{proof}
 Theorem~\ref{sc:thm:sum} gives the weighted anchored bound on each such class, and Theorem~\ref{sc:thm:tree} gives covariance term by term. Hypothesis~\ref{sc:hyp:adm} transfers the manuscript's reduction.

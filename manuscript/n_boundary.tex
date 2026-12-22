@@ -1,0 +1,174 @@
+\subsection{Support rules, and why the bound of \textup{(P1$'$)} fails for $\Delta\Phi_{\mathrm{fr}}$}\label{gr:sec}
+
+Throughout, $\Phi_{\mathrm{fr}}$, $Z_Y$, $L(Y)$, $P(Y)$, $R(Y)$ are as in Theorem~\ref{w:thm:freeMob}, $w_J(Y)$ and $\Delta\Phi_{\mathrm{fr}}$ as in Theorem~\ref{w:thm:wJ}, $0<r<\tfrac12\log2$, and $\ell\ge2$ in lattice units. For a source $F$ write $X\supseteq F$ for $\operatorname{supp}F\subseteq L(X)$.
+
+\begin{lemma}[Minimal covers]\label{gr:lem:mincover}
+Let $F_1,\dots,F_n$ be sources and let $X$ be minimal among the sets of blocks with $X\supseteq F_i$ for every $i$. Then the fully mixed coefficient is the joint cumulant in the free-boundary measure on $L(X)$:
+\[
+\partial_{J_1}\cdots\partial_{J_n}\Delta\Phi_{\mathrm{fr}}(X;0)=\kappa^{\mathrm{fr}}_X(F_1,\dots,F_n).
+\]
+If $X$ is minimal for each $F_i$ separately (for instance $n=1$, or all $F_i$ with the same support), then $\Delta\Phi_{\mathrm{fr}}(X;J)=\log w_J(X)$ exactly.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{w:thm:wJ}(ii), $\Delta\Phi_{\mathrm{fr}}(X;J)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\log w_J(Y)$. For $Y\subsetneq X$, minimality gives some $i$ with $Y\not\supseteq F_i$, so $w_J(Y)$ does not depend on $J_i$ and $\partial_{J_1}\cdots\partial_{J_n}\log w_J(Y)=0$. The term $Y=X$ gives the cumulant. In the second case every $Y\subsetneq X$ contains no source, so $w_J(Y)=1$.
+\end{proof}
+
+\paragraph{1. The selection rule for several sources.}
+
+\begin{proposition}[Homological support rule]\label{gr:prop:support}
+Let $C_1,\dots,C_n$ be closed loops, $R_i$ representations of $N$-ality $k_i$, and $F_i=W_{R_i}(C_i)$. Let $K_X$ be the complex with the sites, the links $L(X)$ and the plaquettes $P(X)$ of $R(X)$. For $\alpha\in\mathbb N^n$ put $c_\alpha=\sum_i\alpha_ik_i\,[C_i]$, a $\Z_N$-valued $1$-cycle.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $\partial_J^\alpha\Delta\Phi_{\mathrm{fr}}(X;0)=0$ unless every $C_i$ with $\alpha_i>0$ lies in $L(X)$ and $c_\alpha=\partial S$ for some $S\in C_2(K_X;\Z_N)$.
+\item In particular the mixed activity $\partial_{J_1}\partial_{J_2}\Delta\Phi_{\mathrm{fr}}(X;0)$ of two loops vanishes unless $k_1C_1+k_2C_2$ bounds modulo $N$ inside $R(X)$.
+\item Let $C_2=C_1+d\,e_\rho$ be a translate of a planar loop $C_1=\partial D$ in a direction $\rho$ transverse to its plane, with the same orientation. If $k_1+k_2\not\equiv0\pmod N$, the mixed activity vanishes unless $X$ closes a disc in the sense of Proposition~\ref{prop:disc-support}, so $|X|\ge A'/\ell^2$. If $k_1+k_2\equiv0$, no such restriction follows from \textup{(i)}: the annulus $\{C_1+te_\rho\}_{0\le t\le d}$ is an admissible carrier of $S$, not necessarily a minimal one.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) If $C_i\not\subseteq L(X)$ and $\alpha_i>0$, no $Z_Y$, $Y\subseteq X$, depends on $J_i$. Otherwise let $m$ be a $\Z_N$-cochain with $\delta m=0$ on $P(X)$. Theorem~\ref{w:thm:freeMob}(iv) gives $\Phi_{\mathrm{fr}}(X;z^{q(m)}J)=\Phi_{\mathrm{fr}}(X;J)$ with $q_i(m)=k_i\langle m,C_i\rangle$, and differentiating at $0$ gives $(z^{\langle m,c_\alpha\rangle}-1)\,\partial^\alpha_J\Phi_{\mathrm{fr}}(X;0)=0$. So a nonzero coefficient forces $\langle m,c_\alpha\rangle=0$ for every $1$-cocycle $m$ of $K_X$ (every cocycle of $K_X$ extends to a cochain on $\Lambda$). This value depends only on classes, through the pairing
+\[
+H^1(K_X;\Z_N)\times H_1(K_X;\Z_N)\longrightarrow\Z_N .
+\]
+The ring $\Z_N$ is injective as a module over itself, for every $N$, prime or not. Hence $H^1(K_X;\Z_N)=\operatorname{Hom}(H_1(K_X;\Z_N),\Z_N)$, and homomorphisms into $\Z_N$ separate the points of a finite $\Z_N$-module. Hence $[c_\alpha]=0$ in $H_1(K_X;\Z_N)$.
+(ii) is (i) with $\alpha=(1,1)$.
+(iii) Suppose $X$ is open for $C_1$ with $C_1,C_2\subseteq L(X)$. The cochain $m$ of Lemma~\ref{w:lem:dualpath} is built from a dual path in the projection to the plane of $C_1$, so $\langle m,C\rangle$ depends only on the projection of $C$. The two loops have the same projection, so $\langle m,C_2\rangle=\langle m,C_1\rangle=1$ and $\langle m,c_{(1,1)}\rangle=k_1+k_2\not\equiv0$. The size bound is Lemma~\ref{w:lem:centralcancel}(ii).
+\end{proof}
+
+\begin{remark}[Status of the tube-support conjecture]\label{gr:rem:tube}
+The support statement holds in homological form. The size statement ``area roughly distance times perimeter'' is false in general: by (iii), for same-orientation translates with $k_1+k_2\not\equiv0$ (for instance two fundamental loops, $N\ge3$) the mixed activity lives on disc-closing sets. It is the right scale only when $k_1+k_2\equiv0$, i.e.\ for $W_R(C_1)$ against $\overline{W_R(C_2)}$, and then only as the size of one admissible carrier. Like Proposition~\ref{prop:disc-support}(1), this is a selection rule and gives no bound on the size of an activity.
+\end{remark}
+
+\paragraph{2. Block count of a carrier.}
+
+\begin{lemma}[Coarse retraction]\label{gr:lem:retract}
+All chains are cubical chains of the fine lattice $\Z^d$, or of a torus with sides multiples of $\ell$, with any coefficients. For integers $u\le v$, $[u,v]$ denotes the $1$-chain $\sum_{t=u}^{v-1}[t,t+1]$, which is $0$ if $u=v$. A \emph{coarse plaquette} is the sum of the $\ell^2$ fine plaquettes of a $2$-face of a block. Let $f(x)=\ell\lfloor x/\ell\rfloor$ on $\Z$, let $f_\#$ be the induced chain map in one dimension, and let $\rho=f_\#^{\otimes d}$. There is $H$, raising degree by one, such that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
+\item $\partial H+H\partial=1-\rho$;
+\item for every closed block $B$, $\rho$ and $H$ map chains in $R(B)$ to chains in $R(B)$;
+\item $\rho$ of a $2$-chain is a combination of coarse plaquettes;
+\item for a straight segment $\gamma$ of $\lambda$ links, $H\gamma$ is supported on at most $(d-1)(\ell-1)(\lambda+\ell)$ fine plaquettes, that is $3(\ell-1)(\lambda+\ell)$ in $d=4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{One dimension.} Put $f_\#[x]=[f(x)]$ and $f_\#[x,x+1]=[f(x),f(x+1)]$. The second is $0$ unless $\ell\mid x+1$, and then it is the coarse link $[x+1-\ell,x+1]$, a sum of $\ell$ fine links. Put $h[x]=[f(x),x]$, a sum of at most $\ell-1$ fine links, and $h[x,x+1]=0$. Then $\partial h[x]=[x]-f_\#[x]$, and as sums of fine links
+\[
+h\partial[x,x+1]=[f(x+1),x+1]-[f(x),x]=[x,x+1]-[f(x),f(x+1)]=[x,x+1]-f_\#[x,x+1].
+\]
+So $\partial h+h\partial=1-f_\#$. A cell in $[j\ell,(j+1)\ell]$ is mapped by $f_\#$ and $h$ into the same interval.
+
+\emph{Dimension $d$.} Put $H=\sum_{j=1}^dH_j$, where on a product cell $e_1\otimes\dots\otimes e_d$
+\[
+H_j(e_1\otimes\dots\otimes e_d)=(-1)^{\deg e_1+\dots+\deg e_{j-1}}\,f_\#e_1\otimes\dots\otimes f_\#e_{j-1}\otimes he_j\otimes e_{j+1}\otimes\dots\otimes e_d .
+\]
+Then $\partial H_j+H_j\partial=f_\#^{\otimes(j-1)}\otimes(1-f_\#)\otimes1^{\otimes(d-j)}$, and the sum over $j$ telescopes to (a). Parts (b) and (c) hold factor by factor.
+
+\emph{Count.} Let $\gamma$ run in direction $\mu$ from $x_\mu$ to $x_\mu+\lambda$, with the other coordinates $x_i$ fixed. The term $j=\mu$ vanishes, since $h$ vanishes on links.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $j<\mu$: direction $\mu$ is unchanged. $H_j\gamma$ is, up to sign, the strip $[f(x_j),x_j]\times[x_\mu,x_\mu+\lambda]$, with at most $(\ell-1)\lambda$ fine plaquettes.
+\item $j>\mu$: direction $\mu$ has been retracted. $H_j\gamma$ is, up to sign, the strip $[f(x_\mu),f(x_\mu+\lambda)]\times[f(x_j),x_j]$. Its length satisfies $f(x_\mu+\lambda)-f(x_\mu)\le\lambda+\ell-1$, so it has at most $(\ell-1)(\lambda+\ell-1)$ fine plaquettes.
+\end{itemize}
+There are $d-1$ terms with $j\ne\mu$, which gives (d).
+\end{proof}
+
+\begin{corollary}\label{gr:cor:blockcount}
+In the setting of Proposition~\ref{gr:prop:support}, let the $C_i$ be unions of $s_i$ straight segments and let $\operatorname{Fill}_N(c)$ be the least number of plaquettes in the support of a $\Z_N$-chain on $\Lambda$ with boundary $c$. If $\partial_J^\alpha\Delta\Phi_{\mathrm{fr}}(X;0)\ne0$ then, in $d=4$,
+\[
+24\,\ell^2\,|X|\ \ge\ \operatorname{Fill}_N(c_\alpha)-3\ell\sum_{i:\alpha_i>0}\big(|C_i|+s_i\ell\big).
+\]
+\end{corollary}
+\begin{proof}
+With $S$ from Proposition~\ref{gr:prop:support}(i), $c_\alpha=\partial\big(\rho S+Hc_\alpha\big)$. By Lemma~\ref{gr:lem:retract}(b),(c), $\rho S$ is supported on coarse plaquettes of blocks of $X$. A block has $24$ two-dimensional faces, so there are at most $24|X|$ of them, each of $\ell^2$ fine plaquettes. By (d) with $d=4$, $Hc_\alpha$ has at most $3\ell\sum_i(|C_i|+s_i\ell)$ plaquettes.
+\end{proof}
+\noindent This is not an area lower bound: no lower bound on $\operatorname{Fill}_N$ is proved here; for the pair in Proposition~\ref{gr:prop:support}(iii) with $k_1+k_2\equiv0$ one has only $\operatorname{Fill}_N\le\min\{|C_1|d,\,2A\}$.
+
+\paragraph{3. The connected-support clause is necessary.}
+
+\begin{proposition}[Disconnected supports break connectedness of $\Phi_{\mathrm{fr}}$]\label{gr:prop:disconnected}
+Let $G=SU(2)$, $C_1,C_2$ two simple loops (no link repeated), and $X_1,X_2$ sets of blocks with disjoint closed regions, $X_i$ the unique minimal cover of $C_i$. For the single source $F=W_F(C_1)W_F(C_2)\in\cA$ and $X=X_1\sqcup X_2$,
+\[
+\partial_J^2\Delta\Phi_{\mathrm{fr}}(X;0)=\E^{\mathrm{fr}}_{X_1}[W_F(C_1)^2]\,\E^{\mathrm{fr}}_{X_2}[W_F(C_2)^2]-\big(\E^{\mathrm{fr}}_{X_1}[W_F(C_1)]\,\E^{\mathrm{fr}}_{X_2}[W_F(C_2)]\big)^2>0
+\]
+at every $\beta<\infty$, although $X$ is not connected, at any distance between $X_1$ and $X_2$. So Theorem~\ref{w:thm:freeMob}(ii) and Theorem~\ref{w:thm:wJ}(iii) fail for sources of disconnected support, and $\Delta\Phi_{\mathrm{fr}}$ does not satisfy the connectedness clause of \hlink{w:hyp:P1}{(P1$'$)} over all of $\cA$.
+\end{proposition}
+\begin{proof}
+$X$ is the minimal cover of $\operatorname{supp}F$, so Lemma~\ref{gr:lem:mincover} gives $\Delta\Phi_{\mathrm{fr}}(X;J)=\log\E^{\mathrm{fr}}_X e^{JF}$, and the free-boundary measure on $L(X)$ is the product of those on $L(X_1)$, $L(X_2)$. The second cumulant is $\Var(F)$ with $F=W_1W_2$ a product of independent real variables; it is positive because neither $W_i$ is almost surely constant at finite $\beta$ (the law of $U_{C_i}$ has a positive density with respect to Haar measure after conditioning on all links but one).
+\end{proof}
+\noindent\emph{Consequence.} This is why \textup{(TD-SD)} is stated for sources of connected support, and why general sources need the declared hulls of \S\ref{rt:sec:hull}, which are connected by definition. This does not disprove the abstract \hlink{w:hyp:P1}{(P1$'$)} over $\cA$: another representation could have connected activities.
+
+\paragraph{4. The bound of \textup{(P1$'$)} is false for $\Delta\Phi_{\mathrm{fr}}$ at every $\beta$.}
+
+\begin{lemma}[Reflection positivity on a symmetric region]\label{gr:lem:RP}
+Let $\theta$ be the reflection in a hyperplane $\Pi=\{x_\mu=j\ell\}$ of sites, $Y$ a set of blocks with $\theta Y=Y$ whose region does not meet the second fixed hyperplane of $\theta$ on the torus, and $C$ a loop in $L(Y)$ with $\theta C=C$ (as a set) that meets $\Pi$ in exactly two sites. Then for every irreducible $R'$ and every $\beta\ge0$,
+\[
+\E^{\mathrm{fr}}_Y\big[\chi_{R'}(U_C)\big]\ge0,\qquad\text{hence}\qquad \E^{\mathrm{fr}}_Y\big[|W_R(C)|^2\big]\ge d_R^{-2}\ \text{ for every }R .
+\]
+If moreover the trivial representation occurs in $R^{\otimes n}$, then $\E^{\mathrm{fr}}_Y[W_R(C)^n]\ge d_R^{-n}$.
+\end{lemma}
+\begin{proof}
+Write the action on $P(Y)$ as $S_>+\theta S_>+S_\Pi$, with $S_\Pi$ the plaquettes in $\Pi$ and $S_>$ those with a link in $\{x_\mu>j\ell\}$. For $F$ depending on links in $\{x_\mu\ge j\ell\}$, integrating first over the links off $\Pi$ gives $\E^{\mathrm{fr}}_Y[F\,\overline{\theta F}]=Z_Y^{-1}\int\prod_{l\subset\Pi}dU_l\,e^{-S_\Pi}\,\big|\int\prod_{l>}dU_l\,e^{-S_>}F\big|^2\ge0$. Let $x,y$ be the two sites of $C\cap\Pi$ and $P_+$ the transporter from $x$ to $y$ along the part of $C$ in $\{x_\mu\ge j\ell\}$. The other part is the reflection, traversed backwards, so $U_C=P_+\,(\theta P_+)^{-1}$ and, by unitarity, $\chi_{R'}(U_C)=\sum_{a,b}D^{R'}_{ab}(P_+)\,\overline{D^{R'}_{ab}(\theta P_+)}$, a sum of terms $F\,\overline{\theta F}$. Finally $|\chi_R|^2=1+\sum_{R'\ne1}n_{R'}\chi_{R'}$ and $\chi_R^n=n_1+\sum_{R'\ne1}n'_{R'}\chi_{R'}$ with nonnegative integer multiplicities and $n_1\ge1$ in the stated case.
+\end{proof}
+
+\begin{theorem}[Covering polymers: a lower bound on $a_0$]\label{gr:thm:nogo}
+Let $N\ge2$ and $k(R)\not\equiv0\pmod N$. Let $C=\partial D$ be a rectangle in a $(\mu,\nu)$-plane with $D=\{|x_\mu|\le s,\ y_0\le x_\nu\le y_0+t\}$, $2s\ge3\ell$ and $t\ge3\ell$, none of whose links lies in the boundary of a block. Let the torus satisfy $t<L_\nu$ and
+\begin{equation}\label{gr:eq:room}
+L_\mu\ \ge\ 2s+2\ell .
+\end{equation}
+The torus has sides $L_\lambda\in\ell\Z$, and the blocks are the cubes with corners in $\ell\Z^4$. So the reflection $\theta:x_\mu\mapsto-x_\mu$ preserves the block lattice, and its fixed hyperplanes are $\Pi=\{x_\mu=0\}$, a union of block faces, and $\Pi'=\{x_\mu=L_\mu/2\}$. Let $X_C$ be the set of blocks containing a link of $C$. Condition \eqref{gr:eq:room} ensures
+\begin{equation}\label{gr:eq:avoid}
+R(X_C)\cap\Pi'=\varnothing .
+\end{equation}
+Then, at every $\beta\in[0,\infty)$ and on every such torus:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $X_C$ is the unique minimal cover of $C$, $|X_C|\ge|C|/(4\ell)$, $X_C$ is open for $C$, and for the two sources $J_1W_R(C)+J_2\overline{W_R(C)}$,
+\[
+\partial_{J_1}\partial_{J_2}\Delta\Phi_{\mathrm{fr}}(X_C;0)=\E^{\mathrm{fr}}_{X_C}|W_R(C)|^2\ \ge\ d_R^{-2}.
+\]
+\item If $\sup_J\sum_{X\ni v}|\Delta\Phi_{\mathrm{fr}}(X;J)|e^{b|X|}\le a_0$ for this pair and every block $v$, the supremum over the budget of \hlink{w:hyp:P1}{(P1$'$)} with radius $r$, then
+\[
+a_0\ \ge\ \frac{r^2}{4d_R^2}\,e^{b|X_C|}\ \ge\ \frac{r^2}{4d_R^2}\,e^{b|C|/(4\ell)} .
+\]
+\item For the single source $J\,W_F(C)$ of the fundamental representation, $\partial_J^N\Delta\Phi_{\mathrm{fr}}(X_C;0)=\E^{\mathrm{fr}}_{X_C}[W_F(C)^N]\ge N^{-N}$, so the same bound for this one source forces $a_0\ge\dfrac{r^N}{N!\,N^N}\,e^{b|X_C|}$.
+\item \emph{One real source suffices.} For $F=\operatorname{Re}W_R(C)$ and real $J=r$, $\Delta\Phi_{\mathrm{fr}}(X_C;r)\ge\log\big(1+\tfrac{r^2e^{-r}}{4d_R^2}\big)$. So the same bound, asked only for real sources, forces
+\[
+a_0\ \ge\ \log\Big(1+\frac{r^2e^{-r}}{4d_R^2}\Big)\,e^{b|X_C|} .
+\]
+\end{enumerate}
+Consequently the bound of \hlink{w:hyp:P1}{(P1$'$)} for $\Delta\Phi_{\mathrm{fr}}$, and that of \textup{(P1$'_{\mathrm c}$)} for $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with hulls $H_i=C$, with $a_0$ independent of the loop, are false at every $\beta<\infty$, every $a$ and every $b>0$, as soon as the family of tori is unbounded, as it is in \hlink{w:hyp:P1}{(P1$'$)}.
+\end{theorem}
+\begin{proof}
+(i) A link whose coordinates transverse to its direction are not multiples of $\ell$ lies in exactly one closed block, so $C\subseteq L(Y)$ if and only if $Y\supseteq X_C$. A block meets the plane of $C$ in a square of side $\ell$, which contains at most $4\ell$ links of $\partial D$. Since $\ell\nmid s$, the outermost blocks of $X_C$ in direction $\mu$ end at $|x_\mu|=\ell\lceil s/\ell\rceil<s+\ell\le L_\mu/2$, by \eqref{gr:eq:room}. This is \eqref{gr:eq:avoid}, and the projection of $R(X_C)$ misses the faces next to $\Pi'$, which lie outside $D$. Since both sides are at least $3\ell$, it also misses a face inside $D$. By Lemma~\ref{gr:lem:mincover} the mixed coefficient is $\E|W|^2-|\E W|^2$ in the free-boundary measure on $L(X_C)$, and $\E W=0$ by Remark~\ref{w:rem:freeMob}(ii). The block lattice and $C$ are invariant under $\theta$, hence so is $X_C$, and $C$ meets $\{x_\mu=0\}$ in two sites, so Lemma~\ref{gr:lem:RP} applies.
+(ii) Both sources meet the same blocks, so the polydisc $|J_1|,|J_2|\le r/2$ lies in the budget. Cauchy's estimate for the single function $\Delta\Phi_{\mathrm{fr}}(X_C;\cdot)$ and the anchored bound at a block $v\in X_C$ give $d_R^{-2}\le(r/2)^{-2}a_0e^{-b|X_C|}$.
+(iii) By the support rule the moments $\E[W_F^n]$, $n<N$, vanish on the open set $X_C$, so the $N$-th cumulant is the $N$-th moment; the trivial representation occurs in $F^{\otimes N}$; Cauchy on $|J|\le r$.
+(iv) $F\in\cA$ is real with $\|F\|_\infty\le1$, and $X_C$ is its minimal cover, so $\Delta\Phi_{\mathrm{fr}}(X_C;r)=\log\E e^{rF}$ by Lemma~\ref{gr:lem:mincover}, with $\E$ the free-boundary expectation on $L(X_C)$. By (i) $\E F=0$. Taylor's formula gives $e^x\ge1+x+\frac12x^2e^{-r}$ for $|x|\le r$, so $\E e^{rF}\ge1+\frac12r^2e^{-r}\E F^2$. Finally $\E F^2=\frac12\E|W_R|^2+\frac12\operatorname{Re}\E W_R^2\ge\frac1{2d_R^2}$: the first term by (i), and $\E W_R^2\ge0$ because $\chi_R^2$ is a sum of irreducible characters, each with nonnegative expectation by Lemma~\ref{gr:lem:RP}. No analyticity is used.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{gr:thm:nogo}]\label{gr:rem:nogo}
+The theorem limits one activity norm for one representation. It says nothing against clustering or confinement.
+
+\noindent\emph{Ruled out}, at every $\beta<\infty$ and every $a$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt]
+\item for $\Delta\Phi_{\mathrm{fr}}$, the bound of \hlink{w:hyp:P1}{(P1$'$)} with weight $e^{b|X|}$ and constant independent of the source, which was \textup{(TD-SD)} up to release r14;
+\item the same bound for $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with hulls $H=C$ of growing perimeter;
+\item the same bound with a loop-independent constant for the single-source family $J\,W_F(C)$, which was the form in which Theorem~\ref{rt:thm:circ} was applied;
+\item by (iv), the real-source version of (a). So $\Delta\Phi_{\mathrm{fr}}$ cannot serve as the activities of \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} with a source-independent constant either.
+\end{enumerate}
+\emph{Not ruled out:}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt,resume]
+\item the abstract \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)}, which only ask that some representation exist: by Remark~\ref{w:rem:mobiusP1}(ii) the same $\log Z$ can be placed on a single block;
+\item the source-exempt bound \eqref{eq:TDSD}: $X_C\subseteq N_S$ carries weight $1$, and all polymers inside $N_S$ together satisfy it (Remark~\ref{rem:TDSDform}(ii)). The price is a prefactor exponential in the perimeter in \eqref{rt:eq:area}; the linear prefactor of Theorem~A(c) is not available on this route;
+\item a bound with weight $e^{b|X|}$ and a loop-dependent constant $a_0(C)$ of at least the size in (ii);
+\item other polymer representations, such as the assigned-link family of \S\ref{sc:sec} on sources of bounded support;
+\item the linear-response bound \textup{(TD$^1_\kappa$)} of Proposition~\ref{w:prop:TD1}, since $\partial_J\Delta\Phi_{\mathrm{fr}}(X_C;0)=0$;
+\item the gap routes that do not use \hlink{w:hyp:P1}{(P1$'$)}: \textup{(MA)}, whose constants may depend on $F$ and $G$, and the hybrid route of \S\ref{rt:sec:hybrid}.
+\end{enumerate}
+Nothing here bounds an activity from above. \textup{(TD-SD)}, \textup{(B-neu)}, \textup{(B-ch)} and \hlink{w:hyp:P1}{(P1$'$)} remain open.
+\end{remark}
+
+\begin{remark}[Why the weight is source-exempt and the constant is $a_0K^{|N_S|}$]\label{rem:TDSDform}
+\textup{(i)} \emph{The earlier form is false.} Up to release r14, \textup{(TD-SD)} asked for $\sup_J\sum_{X\ni v}|\Delta\Phi_{\mathrm{fr}}(X;J)|e^{b|X|}\le a_0$ with $a_0$ independent of the sources. By Theorem~\ref{gr:thm:nogo} this fails at every $\beta<\infty$ and every $a$: the polymer covering a long loop has activity bounded below.
+\textup{(ii)} \emph{That obstruction is absent from \eqref{eq:TDSD}.} For $r<\tfrac12\log2$, Theorem~\ref{w:thm:wJ}(i) gives $|\log w_J(Y)|\le c_r:=-\log(2-e^{2r})$. So $|\Delta\Phi_{\mathrm{fr}}(X;J)|\le2^{|X|}c_r$, and
+\[
+\sum_{X\subseteq N_S}|\Delta\Phi_{\mathrm{fr}}(X;J)|\,e^{b|X\setminus N_S|}\le c_r\,3^{|N_S|},
+\]
+at every $\beta$, $a$ and volume. The source-only polymers satisfy the bound; its open content is in the $X\not\subseteq N_S$.
+\textup{(iii)} \emph{It is the bound the block estimates would deliver.} Suppose \textup{(B-neu)} and \textup{(B-ch)} hold with $\theta<1$ as in Theorem~\ref{w:thm:wJsum}. The counting there applies verbatim to the charged part. Every contributing $X$ contains a block of $N_S$, so summing over those blocks gives \eqref{eq:TDSD} at scale $\ell'$ with $a_0=2C_0(1-\theta)^{-1}$ and $K=2(1+e\Delta)$, using $n\le2^n$.
+\end{remark}

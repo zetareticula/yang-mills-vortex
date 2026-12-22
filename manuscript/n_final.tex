@@ -208,18 +208,18 @@ For the free-boundary M\"obius activities
 Theorem~\textup{\texttt{w:thm:freeMob}\textup{(iv)}} establishes central covariance (P2) for $\Phi_{\mathrm{fr}}$. The remaining free-boundary input has two parts:
 \begin{itemize}
   \item \textbf{(NV)} non-vanishing of $Z_Y(J)$ for $|J|\le r$, so that $\log Z_Y(J)$ is analytic on the source domain. This is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i);
-  \item \textbf{(DD)} the bound of (P1$'$) for $\Delta\Phi_{\mathrm{fr}}(X;J)$ with at most two sources at scale $\ell$. This is a spanning-disc decay statement for $\Phi_{\mathrm{fr}}$, and by Remark~\textup{\texttt{w:rem:freeMob}(ii)} it is equivalent in content to the area law.
+  \item \textbf{(DD)} the source-exempt bound \eqref{eq:TDSD} for $\Delta\Phi_{\mathrm{fr}}(X;J)$, with at most two sources of connected support at scale $\ell$. This is a spanning-disc decay statement for $\Phi_{\mathrm{fr}}$, and it contains an area law (Theorem~\ref{rt:thm:circ}).
 \end{itemize}
-(NV) and (DD) together are \textup{(TD$^{\mathrm{free}}_\ell$)}, and by Remark~\textup{\texttt{w:rem:freeMob}(i)} they give (P1$'$)+(P2) directly, since $\Phi_{\mathrm{fr}}$ represents the measure itself. (DD) is the (P1$'$) bound for this family, so the route reduces (P1$'$) to one estimate and does not prove it.
+(NV) and (DD) together are \textup{(TD$^{\mathrm{free}}_\ell$)}, and $\Phi_{\mathrm{fr}}$ represents the measure itself. They do not give (P1$'$): the (P1$'$) bound for this family, with constants independent of the source, is false (Theorem~\ref{gr:thm:nogo}). They give (P2) and the source-exempt form of (P1$'$), and, in the declared-hull version, conclusions (a)--(d) of Theorem~A with changed prefactors (Theorem~\ref{rt:thm:Aex}).
 
 \begin{theorem}[Conditional closure of (P1$'$)]
 \label{thm:conditional-p1prime-enriched}
 Let $\beta(a)\to\infty$ as $a\to0^+$ in four-dimensional $\mathrm{SU}(N)$ lattice gauge theory.
 \begin{enumerate}
   \item \textbf{Crossover route.} Assume \textup{(O2)} (via \textup{(P$_0$)}, \textup{(WS$_0$)}--\textup{(WS$_{K-1}$)} on a fixed-$K$ window, and (F)), together with \textup{(R3)}, \textup{(G)}, \textup{(X1)}, \textup{(X3)} and \textup{(O3)}. Then \textup{(P1$'$)} and \textup{(P2)} hold at scale $\ell_+$, and Theorem~\textup{\texttt{thm:final}} gives the gap in every nontrivial limit. Excluding the trivial limit needs \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
-  \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P1$'$) and (P2) hold at scale $\ell$ (Remark~\textup{\texttt{w:rem:freeMob}(i)}). Since (DD) contains the (P1$'$) bound, this is a reduction, not an independent proof.
+  \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P2) and the source-exempt bound \eqref{eq:TDSD} hold at scale $\ell$ (Theorem~\ref{thm:td-free-conditional-closure}). This is weaker than (P1$'$), which this route does not give; it suffices for the conclusions of Theorem~A in the form of Theorem~\ref{rt:thm:Aex}, under the declared-hull version. Since (DD) is that bound, this is a reduction, not an independent proof.
 \end{enumerate}
-Unconditional closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}, or else (DD).
+Unconditional closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}; or else, for the conclusions of Theorem~A without (P1$'$), of (DD).
 \end{theorem}
 
 \begin{proposition}[Sub-obligation split of \textup{(TD$^{\mathrm{free}}_\ell$)}]
@@ -227,25 +227,31 @@ Unconditional closure remains open. It requires nonperturbative verification of 
 \textup{(TD$^{\mathrm{free}}_\ell$)} holds if and only if both of the following hold:
 \begin{enumerate}
   \item \textbf{Zero-freeness \textup{(TD-ZF)}} \textup{(}$=$\textup{(NV))}: every $Z_Y(J)$, including $Z_Y(0)$, is non-vanishing for all sources satisfying the budget of \textup{(P1$'$)}, so that $\Phi_{\mathrm{fr}}(X;J)$ and $\Delta\Phi_{\mathrm{fr}}(X;J)$ are defined without branch ambiguity;
-  \item \textbf{Spanning-disc decay \textup{(TD-SD)}} \textup{(}$=$\textup{(DD))}: $\Delta\Phi_{\mathrm{fr}}(X;J)$, for families of at most two sources, satisfies the \textup{(P1$'$)} bound \textup{(}Remark~\textup{\texttt{w:rem:freeMob}(ii)}\textup{)}.
+  \item \textbf{Spanning-disc decay \textup{(TD-SD)}} \textup{(}$=$\textup{(DD))}: $\Delta\Phi_{\mathrm{fr}}(X;J)$, for families of at most two sources, is source-exempt summable: there are $a_0,b,r>0$ and $K\ge1$, independent of $a\le a_*$ on the trajectory, of the torus and of the sources, such that for every family $S$ of at most two sources with connected supports,
+\begin{equation}\label{eq:TDSD}
+  \sup_{J}\ \sum_{X}\bigl|\Delta\Phi_{\mathrm{fr}}(X;J)\bigr|\,e^{b|X\setminus N_S|}\ \le\ a_0\,K^{|N_S|},
+\end{equation}
+  the supremum over sources satisfying the budget of \textup{(P1$'$)}, with $N_S$ the set of blocks met by the supports.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 This is the definition of \textup{(TD$^{\mathrm{free}}_\ell$)} in Remark~\textup{\texttt{w:rem:freeMob}(i)}, split into its two clauses. Non-vanishing makes each $\log Z_Y(J)$ well defined on the source domain, and the subtraction at $J=0$ isolates $\Delta\Phi_{\mathrm{fr}}(X;J)$.
 \end{proof}
 
+\noindent For the reason behind the weight $e^{b|X\setminus N_S|}$ and the constant $a_0K^{|N_S|}$, see Remark~\ref{rem:TDSDform}.
+
 \begin{theorem}[Conditional reduction via \textup{(TD$^{\mathrm{free}}_\ell$)}]
 \label{thm:td-free-conditional-closure}
 Assume \textup{(TD-ZF)} and \textup{(TD-SD)}. Then:
 \begin{enumerate}
   \item \textup{(P2)} holds for $\Phi_{\mathrm{fr}}$, by Theorem~\textup{\texttt{w:thm:freeMob}(iv)}; and
-  \item \textup{(P1$'$)} holds for $\Phi_{\mathrm{fr}}$ at scale $\ell$, by \textup{(TD-SD)}, so the pair \textup{(P1$'$)+(P2)} holds without a separate proof of \textup{(P2)} for non-covariant exit expansions.
+  \item for families of at most two sources with connected supports, $\Phi:=\Delta\Phi_{\mathrm{fr}}$ and $E_\Lambda:=\log Z(0)$ satisfy \textup{(P1$'$)} with its anchored bound replaced by \eqref{eq:TDSD}. No separate proof of \textup{(P2)} for non-covariant exit expansions is needed.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Item 1 is Theorem~\textup{\texttt{w:thm:freeMob}(iv)}. Item 2 is \textup{(TD-SD)}, which is well posed by \textup{(TD-ZF)}.
+Item 1 is Theorem~\textup{\texttt{w:thm:freeMob}(iv)}. Item 2: exactness, connectedness and locality are Theorem~\textup{\texttt{w:thm:freeMob}(i)--(iii)}, analyticity is \textup{(TD-ZF)}, and the bound is \textup{(TD-SD)}, which is well posed by \textup{(TD-ZF)}.
 \end{proof}
-\noindent\emph{Status.} \textup{(TD-ZF)} is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i). \textup{(TD-SD)} is open along $\beta(a)\to\infty$. \textup{(TD-SD)} contains the \textup{(P1$'$)} bound, so this theorem is a reduction, not a proof of \textup{(P1$'$)}. The crossover route of Theorem~\ref{thm:conditional-p1prime-enriched} is an alternative sufficient condition; the two routes are not shown to be equivalent.
+\noindent\emph{Status.} \textup{(TD-ZF)} is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i). \textup{(TD-SD)} is open along $\beta(a)\to\infty$. The theorem is a reduction, and its conclusion is weaker than \textup{(P1$'$)}: the constant grows with $|N_S|$, the blocks of $N_S$ carry no weight, and sources of disconnected support are excluded (they violate the connectedness clause, Proposition~\ref{gr:prop:disconnected}; declared hulls treat them, \S\ref{rt:sec:hull}). Theorem~\ref{rt:thm:Aex} lists what survives of Theorem~A. The crossover route of Theorem~\ref{thm:conditional-p1prime-enriched} is an alternative sufficient condition; the two routes are not shown to be equivalent.
 
 \begin{proposition}[Disc-support reduction of \textup{(TD-SD)}]
 \label{prop:disc-support}
@@ -255,9 +261,9 @@ Let $C=\partial D$ be a planar loop, $R$ a representation with $k(R)\not\equiv0\
 \]
 \begin{enumerate}
 \item \emph{Support rule \textup{(proved, using \textup{(TD-ZF)}, which holds for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i))}.} If $X$ is open for $C$, then $P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)=0$.
-\item \emph{Reduced bound \textup{(open)}.} \textup{(TD-SD)} for the charged part is equivalent to
+\item \emph{Reduced bound \textup{(open)}.} \textup{(TD-SD)} for the charged part of this family is equivalent to
 \[
-  \sup_{|J|\le r}\sum_{\substack{X\ni v\\ X\text{ closes a disc}}}\bigl|P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)\bigr|\,e^{b|X|}\le a_0 .
+  \sup_{|J|\le r}\sum_{X\text{ closes a disc}}\bigl|P_{\mathrm{ch}}\Delta\Phi_{\mathrm{fr}}(X;J)\bigr|\,e^{b|X\setminus N_S|}\le a_0K^{|N_S|} .
 \]
 \end{enumerate}
 \end{proposition}
@@ -514,7 +520,7 @@ By Theorem~\ref{w:thm:wJ}(iii) only connected $X$ contribute. Write $X_S=X\cap N
 \]
 \end{proof}
 
-\noindent\emph{On the prefactor and the weight.} The bound carries $(1+e\Delta)^{|N_S|}$, exponential in the number of blocks met by the sources. With the weight $e^{b|X|}$ of \hlink{w:hyp:P1}{(P1$'$)} in place of $e^{b|X\setminus N_S|}$, the same proof gives $(1+e\Delta e^b)^{|N_S|}$. For sources of bounded support this is a constant, which suffices for clustering. For long Wilson loops it is the perimeter prefactor flagged as open in Remark~\ref{w:rem:mobiusP1}; this theorem does not remove it.
+\noindent\emph{On the prefactor and the weight.} The bound carries $(1+e\Delta)^{|N_S|}$, exponential in the number of blocks met by the sources. With the weight $e^{b|X|}$ of \hlink{w:hyp:P1}{(P1$'$)} in place of $e^{b|X\setminus N_S|}$, the same proof gives $(1+e\Delta e^b)^{|N_S|}$. For sources of bounded support this is a constant, which suffices for clustering. For long Wilson loops it is a perimeter prefactor. With the weight $e^{b|X|}$ some such growth is unavoidable for $\Delta\Phi_{\mathrm{fr}}$ (Theorem~\ref{gr:thm:nogo}); with the weight $e^{b|X\setminus N_S|}$ it is the factor $K^{|N_S|}$ allowed in \eqref{eq:TDSD}.
 
 \noindent\emph{Status.} Theorem~\ref{w:thm:wJ}(i)--(iii) are proved. Theorem~\ref{w:thm:wJsum} is proved given \textup{(B-neu)}. \textup{(B-neu)}, \textup{(B-ch)} and the routes of Remark~\ref{w:rem:wJroutes} are open. Nothing here proves \textup{(TD-SD)} or \hlink{w:hyp:P1}{(P1$'$)}: the logarithmic M\"obius activity $\Delta\Phi_{\mathrm{fr}}$ is bounded directly, every nonzero activity is anchored at the sources, and the whole open content is \textup{(B-neu)}.
 
