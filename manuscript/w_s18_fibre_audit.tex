@@ -113,7 +113,7 @@ The argument uses $\operatorname{Var}_\mu f\le(\sup d\mu/d\nu)\operatorname{Var}
 \begin{remark}[Exact statement of \hlink{w:hyp:P2}{(P2)} and its norm]\label{fa:rem:P2}\emph{(cited)}
 The following is the source text, with the quantifiers made explicit.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \textbf{\hlink{w:hyp:P1}{(P1$'$)}} (\texttt{w\_s9\_rg.tex}, lines 9--20). For $a\le a_*$ on the trajectory, every periodic $\Lambda$ with sides multiples of $\ell$, and every family of at most two $F_1,F_2\in\mathcal A$ with complex sources satisfying $\sum_{i:\,\mathrm{supp}F_i\cap R(v)\ne\varnothing}|J_i|\,\|F_i\|_\infty\le r$ for every block $v$: $\log Z(J)=E_\Lambda+\sum_X\Phi(X;J)$, where $X$ runs over connected sets of blocks of $\Lambda_\ell$, $E_\Lambda$ does not depend on $J$, $\Phi(X;\cdot)$ is analytic and depends only on the links of $R(X)$ and on the $J_i$ with $\mathrm{supp}F_i\cap R(X)\ne\varnothing$, and $\sup_J\sum_{X\ni v}|\Phi(X;J)|e^{b|X|}\le a_0$, the supremum over sources satisfying the budget. The constants $a_0,b,r$ are independent of $a$ and of the torus.
+\item \textbf{\hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)}} (Definition~\ref{w:def:P1unif}; it was \hlink{w:hyp:P1}{(P1$'$)} when this audit was made). For $a\le a_*$ on the trajectory, every periodic $\Lambda$ with sides multiples of $\ell$, and every family of at most two $F_1,F_2\in\mathcal A$ with complex sources satisfying $\sum_{i:\,\mathrm{supp}F_i\cap R(v)\ne\varnothing}|J_i|\,\|F_i\|_\infty\le r$ for every block $v$: $\log Z(J)=E_\Lambda+\sum_X\Phi(X;J)$, where $X$ runs over connected sets of blocks of $\Lambda_\ell$, $E_\Lambda$ does not depend on $J$, $\Phi(X;\cdot)$ is analytic and depends only on the links of $R(X)$ and on the $J_i$ with $\mathrm{supp}F_i\cap R(X)\ne\varnothing$, and $\sup_J\sum_{X\ni v}|\Phi(X;J)|e^{b|X|}\le a_0$, the supremum over sources satisfying the budget. The constants $a_0,b,r$ are independent of $a$ and of the torus.
 \item \textbf{\hlink{w:hyp:P2}{(P2)}} (\texttt{w\_s9\_rg.tex}, lines 240--245). For every $X$ and every $m\in C^1(\Lambda;\mathbb Z_N)$ with $\delta m=0$ on all plaquettes of $R(X)$,
 \[
 \Phi\big(X;(z^{q_i(m)}J_i)_i\big)=\Phi(X;J),\qquad q_i(m)=\text{phase exponent of }F_i\text{ under }U\mapsto z^mU .
@@ -128,7 +128,7 @@ The following is the source text, with the quantifiers made explicit.
 Source status: the names $N_{\ell,a,\Lambda}$ and $\mathrm{ChargedActivity}$ do not occur in the source. The statement of Theorem~\ref{w:thm:A} is reconstructed from its proof. The convention for ``plaquettes of $R(X)$'' is not stated in the hypothesis itself; Remark~\ref{fa:rem:convention} fixes it from the proofs that use it. \hlink{w:hyp:P2}{(P2)} is exact for the bare Wilson action; at physical scale $\ell$ it is an open hypothesis.
 \end{remark}
 
-\begin{proposition}[Charged spanning estimate]\label{fa:prop:spanning}\emph{(conditional on \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} at scale $\ell$)}
+\begin{proposition}[Charged spanning estimate]\label{fa:prop:spanning}\emph{(conditional on \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} and \hlink{w:hyp:P2}{(P2)} at scale $\ell$)}
 Let $C=\partial D$ be a planar loop of area $A$ in a $(\mu,\nu)$-plane of the torus, with $A'=\min(A,L_\mu L_\nu-A)$, and let $R$ be a representation of $N$-ality $k\not\equiv0\pmod N$. Then
 \[
 \big|\langle W_R(C)\rangle\big|\le r^{-1}\big(c|C|/\ell+1\big)\,a_0\,e^{-(b/\ell^2)A'},
@@ -136,14 +136,15 @@ Let $C=\partial D$ be a planar loop of area $A$ in a $(\mu,\nu)$-plane of the to
 where $c$ bounds the number of blocks of side $\ell$ meeting a unit-length piece of $C$.
 \end{proposition}
 \begin{proof}
-\emph{Step 1 (one-point function).} Since $Z(J)=\int e^{-S+JW_R(C)}$, \hlink{w:hyp:P1}{(P1$'$)} gives
+\emph{Step 1 (one-point function).} Since $Z(J)=\int e^{-S+JW_R(C)}$, \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} gives
 \[
 \langle W_R(C)\rangle=\partial_J\log Z(J)\big|_{J=0}=\sum_X\partial_J\Phi(X;0).
 \] Here $\Phi(X;\cdot)$ depends on $J$ only if $R(X)$ meets $\mathrm{supp}\,W_R(C)$, so only such $X$ contribute.
 \emph{Step 2 (centre substitution).} Let $\gamma$ be any dual path from a fine face $f$ inside $D$ to a fine face $g$ outside $D$, with $\bar m$ and $m=\mathrm{pr}^*\bar m$ as in Lemma~\ref{w:lem:dualpath}. Then $\delta m$ is supported on plaquettes projecting onto $f$ or $g$, and $\langle m,C\rangle=1$. If the projection of $R(X)$ misses $f$ and $g$, then $\delta m=0$ on $R(X)$. Differentiating the identity of \hlink{w:hyp:P2}{(P2)} once at $J=0$ (Lemma~\ref{w:lem:centralcancel}(i)) gives $(z^k-1)\partial_J\Phi(X;0)=0$, so $\partial_J\Phi(X;0)=0$, since $z^k\neq1$.
 \emph{Step 3 (support).} Step 2 applies to every pair $(f,g)$ with $f$ inside and $g$ outside $D$. So if the projection of $R(X)$ missed one inside face and one outside face, $X$ would be killed. Hence every $X$ with $\partial_J\Phi(X;0)\ne0$ projects onto every fine face inside $D$, or onto every face outside $D$. Each block of side $\ell$ projects onto area $\ell^2$, so $|X|\ge A'/\ell^2$.
-\emph{Step 4 (summability).} Cauchy's estimate on the disc of radius $r$ gives $|\partial_J\Phi(X;0)|\le r^{-1}\sup_{|J|=r}|\Phi(X;J)|$. By \hlink{w:hyp:P1}{(P1$'$)}, $\sum_{X\ni v}|\partial_J\Phi(X;0)|e^{b|X|}\le r^{-1}a_0$ for each block $v$. Summing over the at most $c|C|/\ell+1$ blocks meeting $C$, and using $e^{b|X|}\ge e^{bA'/\ell^2}$ on surviving $X$, gives the bound.
+\emph{Step 4 (summability).} Cauchy's formula in integral form on $|J|=r$, Fubini and the bound of \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} give $\sum_{X\ni v}|\partial_J\Phi(X;0)|e^{b|X|}\le r^{-1}a_0$ for each block $v$. Summing over the at most $c|C|/\ell+1$ blocks meeting $C$, and using $e^{b|X|}\ge e^{bA'/\ell^2}$ on surviving $X$, gives the bound.
 \end{proof}
+\noindent Under \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} the same steps give Theorem~A(c), with the same area rate and prefactor $r^{-1}a_0(K^2e^b)^{n_C}$.
 
 \begin{remark}[What the estimate controls]\label{fa:rem:controls}\emph{(proved)}
 The argument controls: (i) each individual $\partial_J\Phi(X;0)$, which vanishes identically for non-spanning $X$; (ii) sums over families $\{X\ni v\}$, through the norm in \hlink{w:hyp:P1}{(P1$'$)}; (iii) the one-point function $\langle W_R(C)\rangle$. The exponential rate comes only from the norm summed over families. Individual terms carry no exponential decay in $A'$ on their own. Covariances are controlled by the same mechanism through the mixed derivative $\partial_{J_F}\partial_{J_G}\log Z$; this gives the flux bound of \texttt{w\_s10\_main.tex} (line 222) with $|\mathsf X|\ge L_3(t-a)/\ell^2$.

@@ -35,15 +35,15 @@ We therefore reconstruct from smeared loops. For a time slice, let $V^{(s)}$ be 
 Proposition~\ref{w:prop:limits} is the full extent of the unconditional continuum statement in this paper: it gives subsequential, reflection-positive limits of bounded functionals, with a uniform gap whenever the lattice theories have one. It does not construct a quantum field theory. It does not show that the limit is nontrivial: the gap holds on $\Omega^\perp$, which could be small. A lower bound on flowed loops, or non-Gaussian connected correlations, is needed. Spatial flow also breaks the symmetry between time and space; a four-dimensional flow restores it but spoils the exact support of positive-time observables, which reflection positivity needs. Reconciling the two is part of the ultraviolet problem below.
 
 \begin{corollary}[Mass gap and confinement modulo one physical-scale estimate]\label{w:cor:P1gap}
-Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at a physical block scale $\ell$, with rate $b>0$ and constants independent of $a\le a_*$ and the volume. Let $\langle\cdot\rangle$ be any limit as in Proposition~\ref{w:prop:limits}(a), and $\mathscr H^\tau$ its Osterwalder--Schrader reconstruction from $\cA^\tau_+$. Then:
+Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at a physical block scale $\ell$, for the same activities, with constants $a_0,b,r,K$ independent of $a\le a_*$, the volume and the sources. Let $\langle\cdot\rangle$ be any limit as in Proposition~\ref{w:prop:limits}(a), and $\mathscr H^\tau$ its Osterwalder--Schrader reconstruction from $\cA^\tau_+$. Then:
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
-\item \emph{Gap.} $\|T_t|_{\Omega^\perp}\|\le e^{-bt/(2\ell)}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector in $\mathscr H^\tau$.
-\item \emph{Confinement.} For every representation of nonzero $N$-ality and every planar dyadic loop bounding area $A$, the limiting Wilson loop satisfies $|\langle W_R(C)\rangle|\le r^{-1}(c|C|/\ell+1)a_0e^{-(b/\ell^2)A}$, so the string tension is at least $b/\ell^2$.
+\item \emph{Gap.} $\|T_t|_{\Omega^\perp}\|\le e^{-bt/\ell}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector in $\mathscr H^\tau$.
+\item \emph{Confinement.} For every representation of nonzero $N$-ality and every planar dyadic loop bounding area $A$, the limiting Wilson loop satisfies $|\langle W_R(C)\rangle|\le r^{-1}a_0(K^2e^b)^{\bar n_C}e^{-(b/\ell^2)A}$, with $\bar n_C=\limsup_{a\to0}n_C$ and $n_C$ the number of blocks meeting $C$, so the string tension is at least $b/\ell^2$.
 \item \emph{Electric flux.} At every spacing on the trajectory, $E_e-E_0\ge(b/\ell^2)L_3$ for $e\ne0$, so ${\rhoT}\ge b/\ell^2$ uniformly in $a$.
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-Theorem~\ref{w:thm:A}(a)--(b) give the lattice gap $b/(2\ell)$ uniformly in $a$ and the volume. Proposition~\ref{w:prop:limits}(b) passes it to $\mathscr H^\tau$, which gives (i). Theorem~\ref{w:thm:A}(c) holds uniformly in $a$ for bare dyadic loops, whose expectations converge along the subsequence of Proposition~\ref{w:prop:limits}(a); this gives (ii). (iii) is Theorem~\ref{w:thm:A}(d).
+Theorem~\ref{w:thm:A}(a)--(b) give the lattice gap $b/\ell$ uniformly in $a$ and the volume. Proposition~\ref{w:prop:limits}(b) passes it to $\mathscr H^\tau$, which gives (i). Theorem~\ref{w:thm:A}(c) holds uniformly in $a$ for bare dyadic loops, whose expectations converge along the subsequence of Proposition~\ref{w:prop:limits}(a); this gives (ii). (iii) is Theorem~\ref{w:thm:A}(d).
 \end{proof}
 \noindent What the corollary does not give.
 \begin{itemize}[itemsep=0pt]
@@ -416,25 +416,24 @@ By invariance, $\|\tau_xF-F\|_S\le2\|F-F^s\|_S+\|\tau_xF^s-F^s\|_S\le2Cs^q+Cs^{-
 \end{remark}
 
 \begin{lemma}[The clustering bound on bounded gauge-invariant observables]\label{w:lem:srcclosure}
-Let $\bar\cA$ be the set of bounded measurable gauge-invariant functions of finitely many links whose support lies in a time slab of bounded thickness. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$ with constants $(a_0,b,r)$. Then, on every periodic lattice of Theorem~\ref{thm:final}, uniformly in $a\le a_*$ and in the volume,
+Let $\bar\cA$ be the set of bounded measurable gauge-invariant functions of finitely many links whose support lies in a time slab of bounded thickness. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$ with constants $(a_0,b,r,K)$. For $F,G\in\bar\cA$ let $H_F\supseteq\operatorname{supp}F$ and $H_G\supseteq\operatorname{supp}G$ be connected link sets meeting $n$ blocks in all. Then, on every periodic lattice of Theorem~\ref{thm:final}, uniformly in $a\le a_*$ and in the volume,
 \[
-|\Cov(F,G)|\le 4r^{-2}n_Fa_0\,e^{-b\,d(F,G)/(2\ell)}\qquad\text{for }F,G\in\bar\cA,\ \|F\|_\infty,\|G\|_\infty\le1,
-\]
-with $n_F$ and $d(F,G)$ as in Theorem~\ref{thm:final}(i)(a). In particular this holds for every block generator $f\big((V_b)_{b\in X}\big)$, with $X$ a finite set of coarse bonds and $f$ bounded, measurable and invariant under coarse gauge transformations.
+|\Cov(F,G)|\le4r^{-2}a_0K^{3n}e^{2b}\,e^{-b\,d(H_F,H_G)/\ell}\qquad\text{if }\|F\|_\infty,\|G\|_\infty\le1.
+\] In particular this holds for every block generator $f\big((V_b)_{b\in X}\big)$, with $X$ a finite set of coarse bonds and $f$ bounded, measurable and invariant under coarse gauge transformations.
 \end{lemma}
 \begin{proof}
 Fix the lattice, and let $E_F=\operatorname{supp}F$. The law $\mu_{E_F}$ of the links in $E_F$ is invariant under the compact group $G_F$ of gauge transformations at the endpoints of these links. Continuous functions are dense in $L^1(\mu_{E_F})$. Composing with the radial retraction onto the disc of radius $\|F\|_\infty$ does not increase the distance to $F$. Averaging over $G_F$ does not increase it either, because $F$ and $\mu_{E_F}$ are invariant. So there are continuous gauge-invariant $F_k$ on $SU(N)^{E_F}$ with $\|F_k\|_\infty\le\|F\|_\infty$ and $\|F_k-F\|_{L^1}\to0$. By \cite{Dur80} and Stone--Weierstrass, as in the proof of Proposition~\ref{w:prop:limits}, each $F_k$ is a uniform limit of polynomials in Wilson loops supported in $E_F$. These lie in $\cA$, have support in $E_F$, and can be taken of norm at most $\|F\|_\infty+\varepsilon$. Treat $G$ in the same way. For bounded $P,Q$,
 \[
 |\Cov(F,G)-\Cov(P,Q)|\le2\|F-P\|_{L^1}\|G\|_\infty+2\|P\|_\infty\|G-Q\|_{L^1}.
 \]
-Theorem~\ref{thm:final}(i)(a), applied to $P/(1+\varepsilon)$ and $Q/(1+\varepsilon)$, bounds $|\Cov(P,Q)|$ by $(1+\varepsilon)^2$ times the claimed right side, since $\operatorname{supp}P\subset E_F$ and $\operatorname{supp}Q\subset E_G$; this bound does not depend on the approximants. Let the approximation errors and $\varepsilon$ tend to $0$. For block generators: a fine gauge transformation $g$ acts on $A_b$ by $A_b\mapsto g_xA_bg_y^{-1}$, with $x,y$ the coarse endpoints of $b$, and $\Pi(g_xAg_y^{-1})=g_x\Pi(A)g_y^{-1}$. So $f\circ Q$ is gauge-invariant. It is defined off $\{\det A_b=0\}$, a proper algebraic set and hence Haar-null, and the Wilson measure is absolutely continuous with respect to Haar measure.
+Theorem~\ref{thm:final}(i)(a), applied to $P/(1+\varepsilon)$ and $Q/(1+\varepsilon)$, bounds $|\Cov(P,Q)|$ by $(1+\varepsilon)^2$ times the claimed right side, with the hulls $H_F$, $H_G$, since $\operatorname{supp}P\subset E_F$ and $\operatorname{supp}Q\subset E_G$; this bound does not depend on the approximants. Let the approximation errors and $\varepsilon$ tend to $0$. For block generators: a fine gauge transformation $g$ acts on $A_b$ by $A_b\mapsto g_xA_bg_y^{-1}$, with $x,y$ the coarse endpoints of $b$, and $\Pi(g_xAg_y^{-1})=g_x\Pi(A)g_y^{-1}$. So $f\circ Q$ is gauge-invariant. It is defined off $\{\det A_b=0\}$, a proper algebraic set and hence Haar-null, and the Wilson measure is absolutely continuous with respect to Haar measure.
 \end{proof}
 
 \begin{lemma}[Smeared bounded generators]\label{w:lem:smeared}
 Let $O\in\bar\cA$ (Lemma~\ref{w:lem:srcclosure}) with $\|O\|_\infty\le1$ and support in a box of physical side $s$ containing $0$, and let $O_x=\tau_xO$ for $x\in a_j\Z^4$. For bounded, compactly supported $g$ on $\R^4$, put $F_j(g)=a_j^4\sum_{x\in a_j\Z^4}g(x)\,O_x$, and let $\omega_j$ be translation-invariant states at spacing $a_j$; in (ii), the periodic states of Theorem~\ref{thm:final}.
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
 \item \emph{Unconditional.} $|F_j(g)-F_j(g')|\le\|g-g'\|_\infty\,|B+B_{a_*}|$ whenever $g,g'$ vanish off a bounded set $B$. Hence the Schwinger functions $\omega_j(F_j(g_1)\cdots F_j(g_n))$ have convergent subsequences for all $g_i\in C_c(\R^4)$. Every limit is invariant under all translations, and satisfies \textup{(T)} on the algebra generated by the $F(g)$.
-\item \emph{Under \textup{\hlink{w:hyp:P1}{(P1$'$)}}.} Let $\varphi(t)=\min\big\{2,\ 4r^{-2}n_sa_0\,e^{-b(t-s)_+/(2\ell)}\big\}$, with $n_s$ the largest number of blocks met by a box of side $s$, and $K=\int_{\R^4}\varphi\big((|w|_\infty-a_*)_+\big)\,dw<\infty$. Then, uniformly in $j$ and in $g$,
+\item \emph{Under \textup{\hlink{w:hyp:P1}{(P1$'$)}}.} Let $\varphi(t)=\min\big\{2,\ 4r^{-2}a_0K_{\mathrm{ex}}^{6n_s}e^{2b}\,e^{-b(t-s)_+/\ell}\big\}$, with $n_s$ the largest number of blocks met by a box of side $s$, $K_{\mathrm{ex}}$ the constant $K$ of \hlink{w:hyp:P1}{(P1$'$)}, and $K=\int_{\R^4}\varphi\big((|w|_\infty-a_*)_+\big)\,dw<\infty$. Then, uniformly in $j$ and in $g$,
 \[
 \Var_{\omega_j}\big(F_j(g)\big)\le K\,a_j^4\sum_x|g(x)|^2 ,
 \]
@@ -443,7 +442,7 @@ and for $g\in C^1_c$ and $\gamma\in a_j\Z^4$, $\|\tau_\gamma F_j(g)-F_j(g)\|_{L^
 \end{lemma}
 \begin{proof}
 (i) $|O_x|\le1$, and $a_j^4\#\{x\in a_j\Z^4\cap B\}\le|B+B_{a_*}|$. Bounded and equicontinuous families on a separable space give a diagonal subsequence, as in the proof of Theorem~\ref{w:thm:condrecon}(i). For $\gamma\in a_j\Z^4$, $\tau_\gamma F_j(g)=F_j(g(\cdot-\gamma))$ exactly, so the limits are invariant under $\Gamma'=\bigcup_ja_j\Z^4$, which is dense; continuity in $g$ extends the invariance to $\R^4$. The bound $\|F(g(\cdot-\gamma))-F(g)\|\le\|g(\cdot-\gamma)-g\|_\infty|B+B_{a_*}|\to0$ is a modulus in the sense of Lemma~\ref{w:lem:transmod}. The proof of that lemma applies verbatim to the positive functional the limit defines on the $*$-algebra generated by the symbols $F(g)$, since $F_j(g)$ is linear in $g$; this gives \textup{(T)}.
-(ii) $\bar O_x\in\bar\cA$, and the supports of $O_x,O_y$ are at distance at least $(|x-y|_\infty-s)_+$. Lemma~\ref{w:lem:srcclosure}, together with $|\Cov|\le2$, gives $|\Cov(\bar O_x,O_y)|\le\varphi(|x-y|_\infty)$. With $|g(x)g(y)|\le\frac12(|g(x)|^2+|g(y)|^2)$,
+(ii) $\bar O_x\in\bar\cA$, and the supports of $O_x,O_y$ are at distance at least $(|x-y|_\infty-s)_+$. Lemma~\ref{w:lem:srcclosure}, with the boxes as hulls, so that $n\le2n_s$, together with $|\Cov|\le2$, gives $|\Cov(\bar O_x,O_y)|\le\varphi(|x-y|_\infty)$. With $|g(x)g(y)|\le\frac12(|g(x)|^2+|g(y)|^2)$,
 \[
 \Var\big(F_j(g)\big)\le a_j^8\sum_{x,y}|g(x)||g(y)|\varphi(|x-y|_\infty)\le\Big(a_j^4\sum_x|g(x)|^2\Big)\sup_xa_j^4\sum_y\varphi(|x-y|_\infty).
 \]

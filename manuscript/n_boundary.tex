@@ -1,4 +1,4 @@
-\subsection{Support rules, and why the bound of \textup{(P1$'$)} fails for $\Delta\Phi_{\mathrm{fr}}$}\label{gr:sec}
+\subsection{Support rules, and why the uniform-constant form of \textup{(P1$'$)} fails for $\Delta\Phi_{\mathrm{fr}}$}\label{gr:sec}
 
 Throughout, $\Phi_{\mathrm{fr}}$, $Z_Y$, $L(Y)$, $P(Y)$, $R(Y)$ are as in Theorem~\ref{w:thm:freeMob}, $w_J(Y)$ and $\Delta\Phi_{\mathrm{fr}}$ as in Theorem~\ref{w:thm:wJ}, $0<r<\tfrac12\log2$, and $\ell\ge2$ in lattice units. For a source $F$ write $X\supseteq F$ for $\operatorname{supp}F\subseteq L(X)$.
 
@@ -87,14 +87,14 @@ Let $G=SU(2)$, $C_1,C_2$ two simple loops (no link repeated), and $X_1,X_2$ sets
 \[
 \partial_J^2\Delta\Phi_{\mathrm{fr}}(X;0)=\E^{\mathrm{fr}}_{X_1}[W_F(C_1)^2]\,\E^{\mathrm{fr}}_{X_2}[W_F(C_2)^2]-\big(\E^{\mathrm{fr}}_{X_1}[W_F(C_1)]\,\E^{\mathrm{fr}}_{X_2}[W_F(C_2)]\big)^2>0
 \]
-at every $\beta<\infty$, although $X$ is not connected, at any distance between $X_1$ and $X_2$. So Theorem~\ref{w:thm:freeMob}(ii) and Theorem~\ref{w:thm:wJ}(iii) fail for sources of disconnected support, and $\Delta\Phi_{\mathrm{fr}}$ does not satisfy the connectedness clause of \hlink{w:hyp:P1}{(P1$'$)} over all of $\cA$.
+at every $\beta<\infty$, although $X$ is not connected, at any distance between $X_1$ and $X_2$. So Theorem~\ref{w:thm:freeMob}(ii) and Theorem~\ref{w:thm:wJ}(iii) fail for sources of disconnected support, and $\Delta\Phi_{\mathrm{fr}}$ does not satisfy the connectedness clause of \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} over all of $\cA$.
 \end{proposition}
 \begin{proof}
 $X$ is the minimal cover of $\operatorname{supp}F$, so Lemma~\ref{gr:lem:mincover} gives $\Delta\Phi_{\mathrm{fr}}(X;J)=\log\E^{\mathrm{fr}}_X e^{JF}$, and the free-boundary measure on $L(X)$ is the product of those on $L(X_1)$, $L(X_2)$. The second cumulant is $\Var(F)$ with $F=W_1W_2$ a product of independent real variables; it is positive because neither $W_i$ is almost surely constant at finite $\beta$ (the law of $U_{C_i}$ has a positive density with respect to Haar measure after conditioning on all links but one).
 \end{proof}
-\noindent\emph{Consequence.} This is why \textup{(TD-SD)} is stated for sources of connected support, and why general sources need the declared hulls of \S\ref{rt:sec:hull}, which are connected by definition. This does not disprove the abstract \hlink{w:hyp:P1}{(P1$'$)} over $\cA$: another representation could have connected activities.
+\noindent\emph{Consequence.} This is why \textup{(TD-SD)} is stated for sources of connected support, and why general sources need the declared hulls of \S\ref{rt:sec:hull}, which are connected by definition. This does not bear on \hlink{w:hyp:P1}{(P1$'$)}, whose sources carry connected hulls, and it does not disprove the abstract \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} over $\cA$: another representation could have connected activities.
 
-\paragraph{4. The bound of \textup{(P1$'$)} is false for $\Delta\Phi_{\mathrm{fr}}$ at every $\beta$.}
+\paragraph{4. The uniform-constant form is false for $\Delta\Phi_{\mathrm{fr}}$ at every $\beta$.}
 
 \begin{lemma}[Reflection positivity on a symmetric region]\label{gr:lem:RP}
 Let $\theta$ be the reflection in a hyperplane $\Pi=\{x_\mu=j\ell\}$ of sites, $Y$ a set of blocks with $\theta Y=Y$ whose region does not meet the second fixed hyperplane of $\theta$ on the torus, and $C$ a loop in $L(Y)$ with $\theta C=C$ (as a set) that meets $\Pi$ in exactly two sites. Then for every irreducible $R'$ and every $\beta\ge0$,
@@ -122,7 +122,7 @@ Then, at every $\beta\in[0,\infty)$ and on every such torus:
 \[
 \partial_{J_1}\partial_{J_2}\Delta\Phi_{\mathrm{fr}}(X_C;0)=\E^{\mathrm{fr}}_{X_C}|W_R(C)|^2\ \ge\ d_R^{-2}.
 \]
-\item If $\sup_J\sum_{X\ni v}|\Delta\Phi_{\mathrm{fr}}(X;J)|e^{b|X|}\le a_0$ for this pair and every block $v$, the supremum over the budget of \hlink{w:hyp:P1}{(P1$'$)} with radius $r$, then
+\item If $\sup_J\sum_{X\ni v}|\Delta\Phi_{\mathrm{fr}}(X;J)|e^{b|X|}\le a_0$ for this pair and every block $v$, the supremum over the budget of \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} with radius $r$, then
 \[
 a_0\ \ge\ \frac{r^2}{4d_R^2}\,e^{b|X_C|}\ \ge\ \frac{r^2}{4d_R^2}\,e^{b|C|/(4\ell)} .
 \]
@@ -132,7 +132,7 @@ a_0\ \ge\ \frac{r^2}{4d_R^2}\,e^{b|X_C|}\ \ge\ \frac{r^2}{4d_R^2}\,e^{b|C|/(4\el
 a_0\ \ge\ \log\Big(1+\frac{r^2e^{-r}}{4d_R^2}\Big)\,e^{b|X_C|} .
 \]
 \end{enumerate}
-Consequently the bound of \hlink{w:hyp:P1}{(P1$'$)} for $\Delta\Phi_{\mathrm{fr}}$, and that of \textup{(P1$'_{\mathrm c}$)} for $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with hulls $H_i=C$, with $a_0$ independent of the loop, are false at every $\beta<\infty$, every $a$ and every $b>0$, as soon as the family of tori is unbounded, as it is in \hlink{w:hyp:P1}{(P1$'$)}.
+Consequently the bound of \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} is false for $\Delta\Phi_{\mathrm{fr}}$, and for $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with hulls $H_i=C$, at every $\beta<\infty$, every $a$ and every $b>0$, as soon as the family of tori is unbounded, as it is in \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)}.
 \end{theorem}
 \begin{proof}
 (i) A link whose coordinates transverse to its direction are not multiples of $\ell$ lies in exactly one closed block, so $C\subseteq L(Y)$ if and only if $Y\supseteq X_C$. A block meets the plane of $C$ in a square of side $\ell$, which contains at most $4\ell$ links of $\partial D$. Since $\ell\nmid s$, the outermost blocks of $X_C$ in direction $\mu$ end at $|x_\mu|=\ell\lceil s/\ell\rceil<s+\ell\le L_\mu/2$, by \eqref{gr:eq:room}. This is \eqref{gr:eq:avoid}, and the projection of $R(X_C)$ misses the faces next to $\Pi'$, which lie outside $D$. Since both sides are at least $3\ell$, it also misses a face inside $D$. By Lemma~\ref{gr:lem:mincover} the mixed coefficient is $\E|W|^2-|\E W|^2$ in the free-boundary measure on $L(X_C)$, and $\E W=0$ by Remark~\ref{w:rem:freeMob}(ii). The block lattice and $C$ are invariant under $\theta$, hence so is $X_C$, and $C$ meets $\{x_\mu=0\}$ in two sites, so Lemma~\ref{gr:lem:RP} applies.
@@ -146,15 +146,15 @@ The theorem limits one activity norm for one representation. It says nothing aga
 
 \noindent\emph{Ruled out}, at every $\beta<\infty$ and every $a$:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt]
-\item for $\Delta\Phi_{\mathrm{fr}}$, the bound of \hlink{w:hyp:P1}{(P1$'$)} with weight $e^{b|X|}$ and constant independent of the source, which was \textup{(TD-SD)} up to release r14;
+\item for $\Delta\Phi_{\mathrm{fr}}$, the bound of \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)}, which was \textup{(TD-SD)} up to release r14;
 \item the same bound for $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ with hulls $H=C$ of growing perimeter;
 \item the same bound with a loop-independent constant for the single-source family $J\,W_F(C)$, which was the form in which Theorem~\ref{rt:thm:circ} was applied;
-\item by (iv), the real-source version of (a). So $\Delta\Phi_{\mathrm{fr}}$ cannot serve as the activities of \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} with a source-independent constant either.
+\item by (iv), the real-source version of (a). So restricting to real sources does not rescue the uniform constant for $\Delta\Phi_{\mathrm{fr}}$.
 \end{enumerate}
 \emph{Not ruled out:}
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt,resume]
-\item the abstract \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)}, which only ask that some representation exist: by Remark~\ref{w:rem:mobiusP1}(ii) the same $\log Z$ can be placed on a single block;
-\item the source-exempt bound \eqref{eq:TDSD}: $X_C\subseteq N_S$ carries weight $1$, and all polymers inside $N_S$ together satisfy it (Remark~\ref{rem:TDSDform}(ii)). The price is a prefactor exponential in the perimeter in \eqref{rt:eq:area}; the linear prefactor of Theorem~A(c) is not available on this route;
+\item \hlink{w:hyp:P1}{(P1$'$)} and the equivalent \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} (Theorem~\ref{w:thm:P1clus}), and the abstract \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)}, which only asks that some representation exist: by Remark~\ref{w:rem:mobiusP1}(ii) the same $\log Z$ can be placed on a single block;
+\item the source-exempt bound \eqref{eq:TDSD}: $X_C\subseteq N_S$ carries weight $1$, and all polymers inside $N_S$ together satisfy it (Remark~\ref{rem:TDSDform}(ii)). The price is a prefactor exponential in the perimeter in \eqref{rt:eq:area}; the linear prefactor available under \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} (\S\ref{w:sec:main}) is not available on this route;
 \item a bound with weight $e^{b|X|}$ and a loop-dependent constant $a_0(C)$ of at least the size in (ii);
 \item other polymer representations, such as the assigned-link family of \S\ref{sc:sec} on sources of bounded support;
 \item the linear-response bound \textup{(TD$^1_\kappa$)} of Proposition~\ref{w:prop:TD1}, since $\partial_J\Delta\Phi_{\mathrm{fr}}(X_C;0)=0$;
@@ -163,12 +163,12 @@ The theorem limits one activity norm for one representation. It says nothing aga
 Nothing here bounds an activity from above. \textup{(TD-SD)}, \textup{(B-neu)}, \textup{(B-ch)} and \hlink{w:hyp:P1}{(P1$'$)} remain open.
 \end{remark}
 
-\begin{remark}[Why the weight is source-exempt and the constant is $a_0K^{|N_S|}$]\label{rem:TDSDform}
+\begin{remark}[Why the constant is $a_0K^{|N_S|}$]\label{rem:TDSDform}
 \textup{(i)} \emph{The earlier form is false.} Up to release r14, \textup{(TD-SD)} asked for $\sup_J\sum_{X\ni v}|\Delta\Phi_{\mathrm{fr}}(X;J)|e^{b|X|}\le a_0$ with $a_0$ independent of the sources. By Theorem~\ref{gr:thm:nogo} this fails at every $\beta<\infty$ and every $a$: the polymer covering a long loop has activity bounded below.
 \textup{(ii)} \emph{That obstruction is absent from \eqref{eq:TDSD}.} For $r<\tfrac12\log2$, Theorem~\ref{w:thm:wJ}(i) gives $|\log w_J(Y)|\le c_r:=-\log(2-e^{2r})$. So $|\Delta\Phi_{\mathrm{fr}}(X;J)|\le2^{|X|}c_r$, and
 \[
 \sum_{X\subseteq N_S}|\Delta\Phi_{\mathrm{fr}}(X;J)|\,e^{b|X\setminus N_S|}\le c_r\,3^{|N_S|},
 \]
-at every $\beta$, $a$ and volume. The source-only polymers satisfy the bound; its open content is in the $X\not\subseteq N_S$.
-\textup{(iii)} \emph{It is the bound the block estimates would deliver.} Suppose \textup{(B-neu)} and \textup{(B-ch)} hold with $\theta<1$ as in Theorem~\ref{w:thm:wJsum}. The counting there applies verbatim to the charged part. Every contributing $X$ contains a block of $N_S$, so summing over those blocks gives \eqref{eq:TDSD} at scale $\ell'$ with $a_0=2C_0(1-\theta)^{-1}$ and $K=2(1+e\Delta)$, using $n\le2^n$.
+at every $\beta$, $a$ and volume. The source-only polymers satisfy the bound; its open content is in the $X\not\subseteq N_S$. The exemption itself is a convenience: since $|X|\le|X\setminus N_S|+|N_S|$, \eqref{eq:TDSD} is equivalent to the full-weight bound with constant $a_0(Ke^b)^{|N_S|}$. What removes the obstruction is that the constant may grow with $|N_S|$.
+\textup{(iii)} \emph{It is the bound the block estimates would deliver.} Suppose \textup{(B-neu)} and \textup{(B-ch)} hold with $\theta<1$ as in Theorem~\ref{w:thm:wJsum}. The counting there applies verbatim to the charged part, on the larger budget with $K=1$. Every contributing $X$ contains a block of $N_S$, so summing over those blocks gives \eqref{eq:TDSD} at scale $\ell'$ with $a_0=2C_0(1-\theta)^{-1}$ and $K=2(1+e\Delta)$, using $n\le2^n$.
 \end{remark}

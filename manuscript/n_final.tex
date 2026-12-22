@@ -6,7 +6,7 @@
 \begin{finthm}[What holds without hypotheses]\label{thm:final0}
 For every $N\ge2$, the following hold.
 \begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
-\item \emph{Strong coupling.} For $\beta\le\beta_0=2\times10^{-6}$ (the range of Proposition~\ref{w:prop:TGstrong} with $b=\tfrac1{10}$), \textup{\hlink{w:hyp:P1}{(P1$'$)}}, for source families of bounded support (Remark~\ref{w:rem:mobiusP1}(iii)), and \textup{\hlink{w:hyp:P2}{(P2)}} hold on the original lattice with $\ell=a$. In addition, $0\le1-z_T\le2n_1n_2e^{-\sigma(\beta)n_0n_3}$, and every nonzero electric-flux sector costs at least $\sigma(\beta)n_3$ in lattice units. For $\beta\le3\times10^{-5}$ the Wilson loop has string tension at least $4.7$ in lattice units (Theorem~\ref{w:thm:area}); its proof uses only the plaquette polymer gas of Lemma~\ref{w:lem:KP}, with constant $40e^2u<1$, and not the sourced bound of Proposition~\ref{w:prop:TGstrong}.
+\item \emph{Strong coupling.} For $\beta\le\beta_0=2\times10^{-6}$ (the range of Proposition~\ref{w:prop:TGstrong} with $b=\tfrac1{10}$), \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} hold for one representation on the original lattice with $\ell=a$, for all source data (Theorem~\ref{w:thm:P1strongall}). In addition, $0\le1-z_T\le2n_1n_2e^{-\sigma(\beta)n_0n_3}$, and every nonzero electric-flux sector costs at least $\sigma(\beta)n_3$ in lattice units. For $\beta\le3\times10^{-5}$ the Wilson loop has string tension at least $4.7$ in lattice units (Theorem~\ref{w:thm:area}); its proof uses only the plaquette polymer gas of Lemma~\ref{w:lem:KP}, with constant $40e^2u<1$, and not the sourced bound of Proposition~\ref{w:prop:TGstrong}.
 \item \emph{Invariants, at every $\beta$ and $a$.} Twist partition functions depend only on the cohomology class of the twist (Lemma~\ref{w:lem:class}). The twist ratio is unchanged by blocking and is a reverse martingale along the tower (Theorem~\ref{thm:exact}). Block averaging intertwines closed central substitutions (Lemma~\ref{w:lem:covstep}). The twist ratios are the Fourier transform of a probability law on $\Z_N^3$ (Theorem~\ref{thm:fluxmeasure}). The $19$-path map satisfies $\frac1{19}\le D_bD_b^*\le\frac{16}{171}$ (Proposition~\ref{w:prop:gram}), and the fibre log-Sobolev constant is $2/N$ (Theorem~\ref{thm:lsi}).
 \item \emph{Continuum limits.} For every $\tau>0$ there are subsequential, reflection-positive limits of the flowed-loop functionals. They are invariant under dyadic translations and the cubic group. Every such limit falls in exactly one of three classes: trivial, gapless, or gapped (Proposition~\ref{w:prop:limits}(a), Corollary~\ref{w:cor:classify}).
 \item \emph{Spectral transfer.} Decay on a dense set implies isolation (Lemma~\ref{w:lem:gap}). Compression to a subspace containing the vacuum, and powers, do not decrease isolation (Lemma~\ref{lem:compress}). A uniform integrated-correlation bound is equivalent to isolation (Lemma~\ref{lem:suscgap}).
@@ -38,10 +38,10 @@ The open dependencies of the Roadmap organize around five inputs: \textup{(J1)} 
 \end{remark}
 
 \begin{corollary}[\textup{(P1$'$)} at strong coupling]\label{cor:P1strong}
-For every $N\ge2$ and every $\beta\le2\times10^{-6}$, the estimate of \textup{\hlink{w:hyp:P1}{(P1$'$)}} holds on the lattice with $\ell=a$, for source families of bounded support (Remark~\ref{w:rem:mobiusP1}(iii)).
+For every $N\ge2$ and every $\beta\le2\times10^{-6}$, \textup{\hlink{w:hyp:P1}{(P1$'$)}} holds on the lattice with $\ell=a$, for all source data. For source families of bounded support the bound of \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)} holds as well (Remark~\ref{w:rem:mobiusP1}(iii)).
 \end{corollary}
 \begin{proof}
-This is Theorem~\ref{thm:final0}(a).
+This is Theorem~\ref{w:thm:P1strongall}.
 \end{proof}
 \noindent\emph{Scope.} The statement is at fixed $\beta$ and fixed $a$. It is not \textup{\hlink{w:hyp:P1}{(P1$'$)}} along the trajectory, which requires $\ell$ physical and $a\to0$ (Lemma~\ref{lem:fixed-scale-steps}).
 
@@ -210,28 +210,28 @@ Theorem~\textup{\texttt{w:thm:freeMob}\textup{(iv)}} establishes central covaria
   \item \textbf{(NV)} non-vanishing of $Z_Y(J)$ for $|J|\le r$, so that $\log Z_Y(J)$ is analytic on the source domain. This is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i);
   \item \textbf{(DD)} the source-exempt bound \eqref{eq:TDSD} for $\Delta\Phi_{\mathrm{fr}}(X;J)$, with at most two sources of connected support at scale $\ell$. This is a spanning-disc decay statement for $\Phi_{\mathrm{fr}}$, and it contains an area law (Theorem~\ref{rt:thm:circ}).
 \end{itemize}
-(NV) and (DD) together are \textup{(TD$^{\mathrm{free}}_\ell$)}, and $\Phi_{\mathrm{fr}}$ represents the measure itself. They do not give (P1$'$): the (P1$'$) bound for this family, with constants independent of the source, is false (Theorem~\ref{gr:thm:nogo}). They give (P2) and the source-exempt form of (P1$'$), and, in the declared-hull version, conclusions (a)--(d) of Theorem~A with changed prefactors (Theorem~\ref{rt:thm:Aex}).
+(NV) and (DD) together are \textup{(TD$^{\mathrm{free}}_\ell$)}, and $\Phi_{\mathrm{fr}}$ represents the measure itself. In the declared-hull version they give (P1$'$) and (P2) for one family (Corollary~\ref{w:cor:P1c}), and so Theorem~A; for connected supports see Theorem~\ref{thm:td-free-conditional-closure}. The uniform-constant form \textup{(P1$'_{\mathrm{unif}}$)} is false for this family (Theorem~\ref{gr:thm:nogo}).
 
 \begin{theorem}[Conditional closure of (P1$'$)]
 \label{thm:conditional-p1prime-enriched}
 Let $\beta(a)\to\infty$ as $a\to0^+$ in four-dimensional $\mathrm{SU}(N)$ lattice gauge theory.
 \begin{enumerate}
   \item \textbf{Crossover route.} Assume \textup{(O2)} (via \textup{(P$_0$)}, \textup{(WS$_0$)}--\textup{(WS$_{K-1}$)} on a fixed-$K$ window, and (F)), together with \textup{(R3)}, \textup{(G)}, \textup{(X1)}, \textup{(X3)} and \textup{(O3)}. Then \textup{(P1$'$)} and \textup{(P2)} hold at scale $\ell_+$, and Theorem~\textup{\texttt{thm:final}} gives the gap in every nontrivial limit. Excluding the trivial limit needs \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
-  \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P2) and the source-exempt bound \eqref{eq:TDSD} hold at scale $\ell$ (Theorem~\ref{thm:td-free-conditional-closure}). This is weaker than (P1$'$), which this route does not give; it suffices for the conclusions of Theorem~A in the form of Theorem~\ref{rt:thm:Aex}, under the declared-hull version. Since (DD) is that bound, this is a reduction, not an independent proof.
+  \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P1$'$) and (P2) hold at scale $\ell$ for source data with $H_i=\operatorname{supp}F_i$ connected (Theorem~\ref{thm:td-free-conditional-closure}); under the declared-hull version \textup{(TD-SD$_{\mathrm c}$)} they hold for all source data (Corollary~\ref{w:cor:P1c}), and Theorem~A follows. Since (DD) is the bound of (P1$'$) for this family, this is a reduction, not an independent proof.
 \end{enumerate}
-Unconditional closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}; or else, for the conclusions of Theorem~A without (P1$'$), of (DD).
+Unconditional closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}, or else (DD) in its declared-hull version.
 \end{theorem}
 
 \begin{proposition}[Sub-obligation split of \textup{(TD$^{\mathrm{free}}_\ell$)}]
 \label{prop:td-free-subobligations}
 \textup{(TD$^{\mathrm{free}}_\ell$)} holds if and only if both of the following hold:
 \begin{enumerate}
-  \item \textbf{Zero-freeness \textup{(TD-ZF)}} \textup{(}$=$\textup{(NV))}: every $Z_Y(J)$, including $Z_Y(0)$, is non-vanishing for all sources satisfying the budget of \textup{(P1$'$)}, so that $\Phi_{\mathrm{fr}}(X;J)$ and $\Delta\Phi_{\mathrm{fr}}(X;J)$ are defined without branch ambiguity;
+  \item \textbf{Zero-freeness \textup{(TD-ZF)}} \textup{(}$=$\textup{(NV))}: every $Z_Y(J)$, including $Z_Y(0)$, is non-vanishing for all sources in the budget of \textup{(TD-SD)}, so that $\Phi_{\mathrm{fr}}(X;J)$ and $\Delta\Phi_{\mathrm{fr}}(X;J)$ are defined without branch ambiguity;
   \item \textbf{Spanning-disc decay \textup{(TD-SD)}} \textup{(}$=$\textup{(DD))}: $\Delta\Phi_{\mathrm{fr}}(X;J)$, for families of at most two sources, is source-exempt summable: there are $a_0,b,r>0$ and $K\ge1$, independent of $a\le a_*$ on the trajectory, of the torus and of the sources, such that for every family $S$ of at most two sources with connected supports,
 \begin{equation}\label{eq:TDSD}
   \sup_{J}\ \sum_{X}\bigl|\Delta\Phi_{\mathrm{fr}}(X;J)\bigr|\,e^{b|X\setminus N_S|}\ \le\ a_0\,K^{|N_S|},
 \end{equation}
-  the supremum over sources satisfying the budget of \textup{(P1$'$)}, with $N_S$ the set of blocks met by the supports.
+  the supremum over the budget \eqref{w:eq:budget} with $H_i=\operatorname{supp}F_i$, and $N_S$ the set of blocks met by the supports.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -245,13 +245,13 @@ This is the definition of \textup{(TD$^{\mathrm{free}}_\ell$)} in Remark~\textup
 Assume \textup{(TD-ZF)} and \textup{(TD-SD)}. Then:
 \begin{enumerate}
   \item \textup{(P2)} holds for $\Phi_{\mathrm{fr}}$, by Theorem~\textup{\texttt{w:thm:freeMob}(iv)}; and
-  \item for families of at most two sources with connected supports, $\Phi:=\Delta\Phi_{\mathrm{fr}}$ and $E_\Lambda:=\log Z(0)$ satisfy \textup{(P1$'$)} with its anchored bound replaced by \eqref{eq:TDSD}. No separate proof of \textup{(P2)} for non-covariant exit expansions is needed.
+  \item $\Phi:=\Delta\Phi_{\mathrm{fr}}$ satisfies \textup{(P1$'$)}, with the same constants, for source data with connected supports and $H_i=\operatorname{supp}F_i$. No separate proof of \textup{(P2)} for non-covariant exit expansions is needed.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 Item 1 is Theorem~\textup{\texttt{w:thm:freeMob}(iv)}. Item 2: exactness, connectedness and locality are Theorem~\textup{\texttt{w:thm:freeMob}(i)--(iii)}, analyticity is \textup{(TD-ZF)}, and the bound is \textup{(TD-SD)}, which is well posed by \textup{(TD-ZF)}.
 \end{proof}
-\noindent\emph{Status.} \textup{(TD-ZF)} is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i). \textup{(TD-SD)} is open along $\beta(a)\to\infty$. The theorem is a reduction, and its conclusion is weaker than \textup{(P1$'$)}: the constant grows with $|N_S|$, the blocks of $N_S$ carry no weight, and sources of disconnected support are excluded (they violate the connectedness clause, Proposition~\ref{gr:prop:disconnected}; declared hulls treat them, \S\ref{rt:sec:hull}). Theorem~\ref{rt:thm:Aex} lists what survives of Theorem~A. The crossover route of Theorem~\ref{thm:conditional-p1prime-enriched} is an alternative sufficient condition; the two routes are not shown to be equivalent.
+\noindent\emph{Status.} \textup{(TD-ZF)} is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i). \textup{(TD-SD)} is open along $\beta(a)\to\infty$. The theorem is a reduction: \textup{(TD-SD)} is the bound of \textup{(P1$'$)} for this family. Sources of disconnected support are excluded, since they violate the connectedness clause (Proposition~\ref{gr:prop:disconnected}); declared hulls treat them (Corollary~\ref{w:cor:P1c}). The crossover route of Theorem~\ref{thm:conditional-p1prime-enriched} is an alternative sufficient condition; the two routes are not shown to be equivalent.
 
 \begin{proposition}[Disc-support reduction of \textup{(TD-SD)}]
 \label{prop:disc-support}
@@ -489,7 +489,7 @@ With $P_{\mathrm{ch}}$ as in Remark~\ref{w:rem:freeMob}\textup{(v)}, $P_{\mathrm
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
 \item If the bound of Lemma~\ref{w:lem:OPsource} holds at every $z^sJ$, then $\sum_{\mathcal C\ni Q_0}|(1-P_{\mathrm{ch}})\Delta\varphi_\tau(\mathcal C;J)|\,e^{b|\mathcal C|}\le6e^b\,K^d\,C_*^\ast$.
 \item For $N=2$, $z=-1$ and $z^sJ$ is real, so \textup{(i)} holds under the hypotheses of Lemma~\ref{w:lem:OPsource}.
-\item For $N\ge3$, $z^sJ$ is complex for real $J\ne0$, and Lemma~\ref{w:lem:OPsource} does not supply the hypothesis of \textup{(i)}. The missing input is \textup{(P-OP)} for complex sources in the polydisc $D_r$, which is the upgrade from \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} to \hlink{w:hyp:P1}{(P1$'$)} recorded in Corollary~\ref{w:cor:P1R}\textup{(c)}. Provenance item (iv) does not supply it.
+\item For $N\ge3$, $z^sJ$ is complex for real $J\ne0$, and Lemma~\ref{w:lem:OPsource} does not supply the hypothesis of \textup{(i)}. The missing input is \textup{(P-OP)} for complex sources in the polydisc $D_r$, needed because the bound is wanted for this prescribed family of activities; for \hlink{w:hyp:P1}{(P1$'$)} as such, real sources suffice (Theorem~\ref{w:thm:P1clus}). Provenance item (iv) does not supply it.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -542,52 +542,52 @@ The obligations \textup{(O1)}--\textup{(O7)} group into three thematic blocks. T
 \end{remark}
 
 \begin{finthm}[Mass gap, area law and confinement in four dimensions]\label{thm:final}
-Let $N\ge2$ and $\ell>0$. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, with constants $a_0,b,r>0$ independent of $a\le a_*$ and of the torus. Then \textup{(i)(a)}, \textup{(i)(b)} and \textup{(ii)(a)} hold. If \textup{\hlink{w:hyp:P2}{(P2)}} holds as well, then \textup{(i)(c)}, \textup{(i)(d)} and \textup{(ii)(b)} hold too.
+Let $N\ge2$ and $\ell>0$. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, with constants $a_0,b,r>0$ and $K\ge1$ independent of $a\le a_*$, of the torus and of the sources. Then \textup{(i)(a)}, \textup{(i)(b)} and \textup{(ii)(a)} hold. If \textup{\hlink{w:hyp:P2}{(P2)}} holds for the same activities, then \textup{(i)(c)}, \textup{(i)(d)} and \textup{(ii)(b)} hold too.
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
 \item \emph{Lattice, uniformly in $a\le a_*$ and in the volume.}
 \begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
-\item $|\Cov(F,G)|\le 4r^{-2}n_Fa_0\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(F,G)/(2\ell)}$ for $F,G\in\cA$.
-\item $\Spec(H_a)\subset\{0\}\cup[\,b/(2\ell),\infty)$.
+\item $|\Cov(F,G)|\le4r^{-2}a_0K^{3n}e^{2b}\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(H_F,H_G)/\ell}$ for source data $(F,H_F)$, $(G,H_G)$, with $n$ the number of blocks meeting $H_F\cup H_G$.
+\item $\Spec(H_a)\subset\{0\}\cup[\,b/\ell,\infty)$.
 \item For every representation $R$ of nonzero $N$-ality and every planar loop $C=\partial D$ of area $A$,
 \[
-|\langle W_R(C)\rangle|\le r^{-1}\big(c\,|C|/\ell+1\big)\,a_0\,e^{-(b/\ell^2)A'},\qquad A'=\min(A,L_\mu L_\nu-A),
+|\langle W_R(C)\rangle|\le r^{-1}a_0\,(K^2e^b)^{n_C}\,e^{-(b/\ell^2)A'},\qquad A'=\min(A,L_\mu L_\nu-A),
 \]
-so the string tension is at least $b/\ell^2$.
+with $n_C$ the number of blocks meeting $C$, so the string tension is at least $b/\ell^2$.
 \item $E_e-E_0\ge(b/\ell^2)L_3$ for every electric flux $e\ne0$, hence ${\rhoT}\ge b/\ell^2$.
 \end{enumerate}
 \item \emph{Continuum.} Let $\langle\cdot\rangle$ be any limit of Theorem~\ref{thm:final0}(c) and $\mathscr H^\tau$ its Osterwalder--Schrader reconstruction from $\cA^\tau_+$.
 \begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
-\item $\|T_t|_{\Omega^\perp}\|\le e^{-bt/(2\ell)}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector. Hence the limit is either trivial, $\mathscr H^\tau=\C\Omega$, or has $\Spec(H)\subset\{0\}\cup[\,b/(2\ell),\infty)$.
-\item For every representation of nonzero $N$-ality and every planar dyadic loop of area $A$, $|\langle W_R(C)\rangle|\le r^{-1}(c|C|/\ell+1)a_0e^{-(b/\ell^2)A}$.
+\item $\|T_t|_{\Omega^\perp}\|\le e^{-bt/\ell}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector. Hence the limit is either trivial, $\mathscr H^\tau=\C\Omega$, or has $\Spec(H)\subset\{0\}\cup[\,b/\ell,\infty)$.
+\item For every representation of nonzero $N$-ality and every planar dyadic loop of area $A$, $|\langle W_R(C)\rangle|\le r^{-1}a_0(K^2e^b)^{\bar n_C}e^{-(b/\ell^2)A}$, with $\bar n_C=\limsup_{a\to0}n_C<\infty$.
 \end{enumerate}
 \end{enumerate}
 \end{finthm}
 \begin{proof}
-(i) is Theorem~A. Its proof runs as follows. The polymer representation of \textup{\hlink{w:hyp:P1}{(P1$'$)}} with two real sources, and inclusion--exclusion, give (a); this step does not use \textup{\hlink{w:hyp:P2}{(P2)}}. Reflection positivity and Lemma~\ref{w:lem:gap} turn (a) into (b) (Theorem~\ref{w:thm:gapclus}). Central cancellation, Lemma~\ref{w:lem:centralcancel}, which uses only \textup{\hlink{w:hyp:P2}{(P2)}}, removes every cluster that does not cover the spanning surface, and this gives (c) and (d) (Theorem~\ref{w:thm:rho2}). (ii) is Proposition~\ref{w:prop:limits}(b) and Corollary~\ref{w:cor:P1gap}. The dichotomy in (ii)(a) is Corollary~\ref{w:cor:classify}, with the gapless class excluded by (a). Of the six statements, only (i)(c), (i)(d) and (ii)(b) pass through Lemma~\ref{w:lem:centralcancel}, so only they use \textup{\hlink{w:hyp:P2}{(P2)}}.
+(i) is Theorem~A. Its proof runs as follows. The polymer representation of \textup{\hlink{w:hyp:P1}{(P1$'$)}} with two sources and Cauchy's formula give (a); this step does not use \textup{\hlink{w:hyp:P2}{(P2)}}. Reflection positivity and Lemma~\ref{w:lem:gap} turn (a) into (b) (Theorem~\ref{w:thm:gapclus}). Central cancellation, Lemma~\ref{w:lem:centralcancel}, which uses only \textup{\hlink{w:hyp:P2}{(P2)}}, removes every cluster that does not cover the spanning surface, and this gives (c) and (d) (Theorem~\ref{w:thm:rho2}). (ii) is Proposition~\ref{w:prop:limits}(b) and Corollary~\ref{w:cor:P1gap}. The dichotomy in (ii)(a) is Corollary~\ref{w:cor:classify}, with the gapless class excluded by (a). Of the six statements, only (i)(c), (i)(d) and (ii)(b) pass through Lemma~\ref{w:lem:centralcancel}, so only they use \textup{\hlink{w:hyp:P2}{(P2)}}.
 \end{proof}
 
-\noindent\textbf{Split.} Theorem~\ref{thm:final} is the conjunction of Theorems~II-A and II-B below. Theorem~II-A uses \hlink{w:hyp:P1}{(P1$'$)} alone; Theorem~II-B adds \hlink{w:hyp:P2}{(P2)}. The two conclusions are independent: a mass gap does not give an area law, and the area law is not used to prove the gap.
+\noindent\textbf{Split.} Theorem~\ref{thm:final} is the conjunction of Theorems~II-A and II-B below. Theorem~II-A uses \hlink{w:hyp:P1}{(P1$'$)} alone, which is uniform clustering (Theorem~\ref{w:thm:P1clus}), so it is the passage from clustering to the gap; Theorem~II-B adds \hlink{w:hyp:P2}{(P2)} for the same activities. The two conclusions are independent: a mass gap does not give an area law, and the area law is not used to prove the gap.
 
 \newtheorem*{finA}{Theorem II-A (Mass gap and spectral isolation)}
 \newtheorem*{finB}{Theorem II-B (Area law and electric-flux tension)}
 
 \begin{finA}\label{thm:finalA}
-Let $N\ge2$ and $\ell>0$. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, with constants $a_0,b,r>0$ independent of $a\le a_*$ and of the torus. No use of \textup{\hlink{w:hyp:P2}{(P2)}} is made. Then:
+Let $N\ge2$ and $\ell>0$. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, with constants $a_0,b,r>0$ and $K\ge1$ independent of $a\le a_*$, of the torus and of the sources. No use of \textup{\hlink{w:hyp:P2}{(P2)}} is made. Then:
 \begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
-\item for all $F,G\in\cA$, $|\Cov(F,G)|\le 4r^{-2}n_Fa_0\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(F,G)/(2\ell)}$, uniformly in $a\le a_*$ and in the volume;
-\item $\Spec(H_a)\subset\{0\}\cup[\,b/(2\ell),\infty)$ for the reflection-positive transfer Hamiltonian;
-\item every subsequential reflection-positive continuum limit $\langle\cdot\rangle$ of Theorem~\ref{thm:final0}(c) satisfies $\|T_t|_{\Omega^\perp}\|\le e^{-bt/(2\ell)}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector. Here $T_t$ is the semigroup on $\mathscr H^\tau$ and $H$ its generator. The limit is either trivial, $\mathscr H^\tau=\C\Omega$, or has $\Spec(H)\subset\{0\}\cup[\,b/(2\ell),\infty)$.
+\item for all source data $(F,H_F)$, $(G,H_G)$, with $n$ the number of blocks meeting $H_F\cup H_G$, $|\Cov(F,G)|\le4r^{-2}a_0K^{3n}e^{2b}\,\|F\|_\infty\|G\|_\infty\,e^{-b\,d(H_F,H_G)/\ell}$, uniformly in $a\le a_*$ and in the volume;
+\item $\Spec(H_a)\subset\{0\}\cup[\,b/\ell,\infty)$ for the reflection-positive transfer Hamiltonian;
+\item every subsequential reflection-positive continuum limit $\langle\cdot\rangle$ of Theorem~\ref{thm:final0}(c) satisfies $\|T_t|_{\Omega^\perp}\|\le e^{-bt/\ell}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector. Here $T_t$ is the semigroup on $\mathscr H^\tau$ and $H$ its generator. The limit is either trivial, $\mathscr H^\tau=\C\Omega$, or has $\Spec(H)\subset\{0\}\cup[\,b/\ell,\infty)$.
 \end{enumerate}
 The conclusion permits the trivial representation $\mathscr H^\tau=\C\Omega$. Nontriviality of the continuum limit is not asserted here; it is an open item in the roadmap. Conditional: this theorem is conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, which is open at physical scale (see the status paragraph after Theorem~III); it is unconditional at strong coupling by Theorem~\ref{thm:final0}(a).
 \end{finA}
 
 \begin{finB}\label{thm:finalB}
-Let $N\ge2$, $\ell>0$, and assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$ with the constants of Theorem~II-A. Then:
+Let $N\ge2$, $\ell>0$, and assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}}, for the same activities, at scale $\ell$ with the constants of Theorem~II-A. Then:
 \begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
 \item for every representation $R$ of nonzero $N$-ality and every planar loop $C=\partial D$ of area $A$,
-$|\langle W_R(C)\rangle|\le r^{-1}\big(c\,|C|/\ell+1\big)\,a_0\,e^{-(b/\ell^2)A'}$ with $A'=\min(A,L_\mu L_\nu-A)$, so the string tension is at least $b/\ell^2$;
+$|\langle W_R(C)\rangle|\le r^{-1}a_0\,(K^2e^b)^{n_C}\,e^{-(b/\ell^2)A'}$ with $A'=\min(A,L_\mu L_\nu-A)$ and $n_C$ the number of blocks meeting $C$, so the string tension is at least $b/\ell^2$;
 \item $E_e-E_0\ge(b/\ell^2)L_3$ for every nonzero electric-flux sector $e$, hence ${\rhoT}\ge b/\ell^2$;
-\item for every representation of nonzero $N$-ality and every planar dyadic loop of area $A$ in the continuum limit, $|\langle W_R(C)\rangle|\le r^{-1}(c|C|/\ell+1)a_0e^{-(b/\ell^2)A'}$ with $A'=\min(A,L_\mu L_\nu-A)$ as in (a).
+\item for every representation of nonzero $N$-ality and every planar dyadic loop of area $A$ in the continuum limit, $|\langle W_R(C)\rangle|\le r^{-1}a_0(K^2e^b)^{\bar n_C}e^{-(b/\ell^2)A'}$ with $A'$ as in (a) and $\bar n_C=\limsup_{a\to0}n_C$.
 \end{enumerate}
 By the proof of Theorem~\ref{thm:final}, \hlink{w:hyp:P2}{(P2)} enters only through Lemma~\ref{w:lem:centralcancel}, and so only in (a), (b) and (c) above. Conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$; unconditional only at strong coupling.
 \end{finB}
@@ -600,7 +600,7 @@ Every named condition of the paper other than \textup{\hlink{w:hyp:P1}{(P1$'$)}}
 \item \emph{Reduced to other conditions.} \hlink{cond:M}{(M)} and \hlink{cond:TC}{(TC)} follow from Condition~\ref{cond:S} and (H2) (Theorem~\ref{thm:closeH2}). Under the lower bound $Y_{k_c}\ge-C'$, (H2) is equivalent to \hlink{cond:M}{(M)} (Theorem~\ref{thm:equiv}), so for \hlink{cond:M}{(M)} this is a reformulation rather than a reduction; clause~3 of Condition~\ref{cond:S} enters only the upper bound in \hlink{cond:TC}{(TC)}. \hlink{w:hyp:CRK}{(C$_{R,K}$)} follows from \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} and $\alpha_m(\Phi_\infty)<1$ (Corollary~\ref{w:cor:CRKdob}); \hlink{hyp:Ddiamond}{(D$_\diamond$)} follows from \hlink{uv:P0}{(P$_0$)}, the window steps and (F) (Proposition~\ref{prop:WS}); \hlink{sumrule:P1}{(P1)} and (FG) follow from flatness at the crossover (Corollary~\ref{cor:flatP1FG}).
 \item \emph{Not used by Theorem~\ref{thm:final}.} All remaining conditions, among them \hlink{hyp:Ddiamond}{(D$_\diamond$)}, \hlink{def:OL}{(OL)}, the slab inputs and \hlink{def:axiomC}{(I1)}--\hlink{def:axiomC}{(I9)}, together with every condition in (a)--(c).
 \end{enumerate}
-Status of the inputs. \textup{\hlink{w:hyp:P2}{(P2)}}, the central covariance of Hypothesis~\ref{w:hyp:P2}, is exact for the bare Wilson action and is \emph{closed} for every covariant representation (Fork~F1 appendix, F1.AC, Theorem~7.19(i)), in particular for the free-boundary activity $\Phi_{\mathrm{fr}}$ (Theorem~\ref{w:thm:freeMob}(iv)); it is not claimed for representations that are not covariant. \textup{\hlink{w:hyp:P1}{(P1$'$)}}, the uniform summability input of Corollary~\ref{w:cor:P1gap}, holds at strong coupling for bounded-support families with $\ell=a$ (Theorem~\ref{thm:final0}(a)), and fails along the trajectory when $\ell\propto a$ with $b$ uniform (Theorem~\ref{thm:final0}(e)). \textbf{Status: OPEN} at one physical scale $\ell$; it is not proved: no uniform mixing bound for the constrained fibre measure, uniform in $\eta$, is established. Consequently Theorems~II-A and~II-B are conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, and are unconditional only at strong coupling. Neither is proved along the trajectory, and the covariance step alone does not establish them. For the free-boundary family $\Phi_{\mathrm{fr}}$ the open residual is \textup{(TD$^{\mathrm{free}}_\ell$)} (Remark~\ref{w:rem:freeMob}(i)), the \textup{\hlink{w:hyp:P1}{(P1$'$)}} bound for the source-subtracted activities $\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0)$. It contains the free-boundary plate area law (Remark~\ref{w:rem:TD1}(ii)). It is a different statement from the norm bound (O1) of Remark~7.15 in the Fork~F1 appendix, which concerns the bond family $\Phi^0_\sharp$. The two are separate open statements for separate families, and neither is proved.
+Status of the inputs. \textup{\hlink{w:hyp:P2}{(P2)}}, the central covariance of Hypothesis~\ref{w:hyp:P2}, is exact for the bare Wilson action and is \emph{closed} for every covariant representation (Fork~F1 appendix, F1.AC, Theorem~7.19(i)), in particular for the free-boundary activity $\Phi_{\mathrm{fr}}$ (Theorem~\ref{w:thm:freeMob}(iv)); it is not claimed for representations that are not covariant. \textup{\hlink{w:hyp:P1}{(P1$'$)}}, the summability input of Corollary~\ref{w:cor:P1gap}, equivalent to uniform clustering (Theorem~\ref{w:thm:P1clus}), holds at strong coupling with $\ell=a$ (Theorem~\ref{w:thm:P1strongall}), and fails along the trajectory when $\ell\propto a$ with $b$ uniform (Theorem~\ref{thm:final0}(e)). \textbf{Status: OPEN} at one physical scale $\ell$; it is not proved: no uniform mixing bound for the constrained fibre measure, uniform in $\eta$, is established. Consequently Theorems~II-A and~II-B are conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, and are unconditional only at strong coupling. Neither is proved along the trajectory, and the covariance step alone does not establish them. For the free-boundary family $\Phi_{\mathrm{fr}}$ the open residual is \textup{(TD$^{\mathrm{free}}_\ell$)} (Remark~\ref{w:rem:freeMob}(i)), the \textup{\hlink{w:hyp:P1}{(P1$'$)}} bound for the source-subtracted activities $\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0)$. It contains the free-boundary plate area law (Remark~\ref{w:rem:TD1}(ii)). It is a different statement from the norm bound (O1) of Remark~7.15 in the Fork~F1 appendix, which concerns the bond family $\Phi^0_\sharp$. The two are separate open statements for separate families, and neither is proved.
 \end{finthm}
 \begin{proof}
 Items (a)--(c) are the cited results. Item (d) is a listing of conditions that the proof of Theorem~\ref{thm:final} does not use: that proof cites only \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}}, reflection positivity and results listed in Theorem~\ref{thm:final0}.
@@ -612,9 +612,9 @@ Items (a)--(c) are the cited results. Item (d) is a listing of conditions that t
 \textup{(iii)} By (ii), the cumulant activities of Theorem~\ref{w:thm:tails}, which are connected expectations in the full block measure, do not inherit \textup{\hlink{w:hyp:P2}{(P2)}} from the covariance of that measure. Closing \textup{\hlink{w:hyp:P2}{(P2)}} along the trajectory therefore needs a representation whose activities are local functionals, not merely small ones.
 \end{finrem}
 
-\paragraph{The route from the cutoff to the continuum.} \emph{Bare scale, $\ell=a$.} \textup{\hlink{w:hyp:P2}{(P2)}} is exact for the Wilson action. \textup{\hlink{w:hyp:P1}{(P1$'$)}} holds at strong coupling for bounded-support families, by Theorem~\ref{thm:final0}(a), and fails along the trajectory, by Theorem~\ref{thm:final0}(e).
+\paragraph{The route from the cutoff to the continuum.} \emph{Bare scale, $\ell=a$.} \textup{\hlink{w:hyp:P2}{(P2)}} is exact for the Wilson action. \textup{\hlink{w:hyp:P1}{(P1$'$)}} holds at strong coupling, by Theorem~\ref{thm:final0}(a), and fails along the trajectory, by Theorem~\ref{thm:final0}(e).
 \emph{Ultraviolet segment, $a\to a_*$.} Block averaging preserves the central covariance exactly (Lemma~\ref{w:lem:covstep}), and the twist ratio exactly (Theorem~\ref{thm:exact}). Below a fixed physical scale the coupling is bounded by its renormalization condition (Lemma~\ref{lem:runcoup}).
-\emph{Crossover, $a_*\to\ell$.} The single hypothesis is \textup{\hlink{w:hyp:P1}{(P1$'$)}} at the physical scale $\ell$. Finite-size criteria reduce it to finitely many block estimates (Theorems~\ref{w:thm:FSred}, \ref{w:thm:dobFS}, and \S\ref{sec:windowstep}).
+\emph{Crossover, $a_*\to\ell$.} The single hypothesis is \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, or \textup{\hlink{w:hyp:P1}{(P1$'$)}} for the gap alone, at the physical scale $\ell$. Finite-size criteria reduce it to finitely many block estimates (Theorems~\ref{w:thm:FSred}, \ref{w:thm:dobFS}, and \S\ref{sec:windowstep}).
 \emph{Physical scale.} Theorem~\ref{thm:final}(i).
 \emph{Continuum.} Theorem~\ref{thm:final}(ii). Isolation is certified once, at $\ell$, and is not propagated from the cutoff (Remark~\ref{rem:compress}(iii)).
 

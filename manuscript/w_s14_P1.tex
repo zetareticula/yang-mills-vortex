@@ -131,9 +131,9 @@ This is Lemma~\ref{w:lem:FSstab} with $\delta\le rmn_K'$.
 \end{proof}
 
 \begin{definition}[(P1$'_{\mathbb R}$) Real-source polymer estimate]\label{w:def:P1R}
-As \hlink{w:hyp:P1}{(P1$'$)}, with three changes: the sources $J_i$ are real; the activities $\Phi(X;J)$ are required to exist and satisfy the bound only for real $J$ in the budget, with no analyticity; and they may depend on the sources $J_i$ whose supports meet $R(X)$, as in \hlink{w:hyp:P1}{(P1$'$)}.
+As \hlink{w:hyp:P1}{(P1$'$)}, with the $F_i$ and the sources $J_i$ real, and the activities $\Phi(X;J)$ required to exist and satisfy the bound only for real $J$ in the budget, with no analyticity.
 \end{definition}
-\hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} is what a real criterion delivers; it is not known to imply \hlink{w:hyp:P1}{(P1$'$)}, and the argument given here does not establish that implication: Cauchy's estimate needs complex sources; the area law needs local, centrally covariant activities.
+\hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} is what a real criterion delivers. It is equivalent to \hlink{w:hyp:P1}{(P1$'$)} (Theorem~\ref{w:thm:P1clus}). It does not give analytic bounds on a prescribed family of activities, nor \hlink{w:hyp:P2}{(P2)}: the area law needs local, centrally covariant activities.
 
 \begin{theorem}[Finite-size reduction to \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)}; uses Postulate~\ref{w:ext:OP}]\label{w:thm:FSred}
 Assume \hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}, clauses (ii)--(iii) of \hlink{w:hyp:Ustar}{(U$_*$)}, and the finite-size criterion in the form stated. Suppose that for some $K\ge K_0$:
@@ -148,10 +148,10 @@ By Lemma~\ref{w:lem:FSstab} and (b), every $\Phi_k$ satisfies \[\varepsilon_K(\P
 \end{proof}
 The theorem converts uniformity in $a$, an infinite family of conditions, into convergence of the effective interaction plus finitely many finite-volume inequalities.
 
-\begin{corollary}[What \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} gives, and how to upgrade it; uses Postulate~\ref{w:ext:OP}]\label{w:cor:P1R}
+\begin{corollary}[What \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} gives; uses Postulate~\ref{w:ext:OP}]\label{w:cor:P1R}
 \textup{(a)} Under the hypotheses of Theorem~\ref{w:thm:FSred}, block observables $F,G$ with $\|F\|,\|G\|\le1$ and connected block supports of size at most $s$ satisfy $|\Cov(F,G)|\le C_se^{-(b/3)d(S(F),S(G))}$, uniformly in $a\le a_*$ and the volume; hence Theorem~A(a)--(b) hold, with gap $b/(3Ka_*)$.
 \textup{(b)} If in addition the measures of $\Phi_k$ satisfy \hlink{w:def:TG}{(TG)} with constants independent of $k$, then \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} holds, and Theorem~A(a)--(b) hold at rate $b/(2\ell)$.
-\textup{(c)} Neither (a) nor (b) gives \hlink{w:hyp:P1}{(P1$'$)} itself, and neither gives Theorem~A(c)--(d).
+\textup{(c)} Neither (a) nor (b) gives \hlink{w:hyp:P2}{(P2)} for the activities, and neither gives Theorem~A(c)--(d).
 \end{corollary}
 \begin{proof}
 (a) The proof of Theorem~\ref{w:thm:gapAR} uses only an expansion with two real sources of the form in \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)}, together with Lemma~\ref{w:lem:interp} and Theorem~\ref{w:thm:gapclus}; it applies verbatim. (b) Apply Theorem~\ref{w:thm:tails} with $\Psi=\Phi_k$, no tail terms, and $g_\alpha=J_iF_i$ with complex $J_i$; the resulting expansion is \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)}, and Corollary~\ref{w:cor:P1w} applies. (c) \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} and \hlink{w:def:P1R}{(P1$'_{\mathbb R}$)} allow activities to depend on sources through supports rather than on the links of $R(X)$ alone, and say nothing about central substitutions, which the proof of Theorem~A(c)--(d) needs.
@@ -388,14 +388,14 @@ It remains Input A.
 \end{remark}
 
 \begin{definition}[(P1$'_{\mathrm w}$)]\label{w:def:P1w}
-As \hlink{w:hyp:P1}{(P1$'$)}, with two changes. The activities are required to depend on the sources only through the $J_i$ with $S(F_i)\subset X$, not on the links of $R(X)$ alone. The source budget is $\sup_v\sum_{i:\,S(F_i)\ni v}|J_i|e^{\kappa_s|S(F_i)|}\le r$ for some $\kappa_s$.
+As \hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)}, with two changes. The activities are required to depend on the sources only through the $J_i$ with $S(F_i)\subset X$, not on the links of $R(X)$ alone. The source budget is $\sup_v\sum_{i:\,S(F_i)\ni v}|J_i|e^{\kappa_s|S(F_i)|}\le r$ for some $\kappa_s$.
 \end{definition}
 
 \begin{corollary}\label{w:cor:P1w}
-\hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} at scale $\ell$ implies Theorem~A(a), clustering at rate $b/(2\ell)$, and Theorem~A(b), the gap, with constants depending on the block sizes of the observables. The proofs of Theorem~A(c) and (d) use \hlink{w:hyp:P2}{(P2)}, and are not available from \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} alone.
+\hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} at scale $\ell$ implies Theorem~A(a), clustering at rate $b/(2\ell)$, and Theorem~A(b), the gap, with constants depending on the block sizes of the observables. The proofs of Theorem~A(c) and (d) use \hlink{w:hyp:P2}{(P2)}, and are not available from \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} alone. If $|S(F)|\le c_S\,n$ for the block sets $S(F)$ of source data whose hulls meet $n$ blocks, \hlink{w:def:P1w}{(P1$'_{\mathrm w}$)} implies \hlink{w:hyp:P1}{(P1$'$)}.
 \end{corollary}
 \begin{proof}
-The proof of Theorem~A(a) uses only that a cluster contributing to $\partial_{J_F}\partial_{J_G}\log Z$ contains the supports of both $F$ and $G$, together with Cauchy's estimate on a polydisc of radius $re^{-\kappa_s|S(F)|}$. Theorem~A(b) follows from (a).
+The proof of Theorem~A(a) uses only that a cluster contributing to $\partial_{J_F}\partial_{J_G}\log Z$ contains the supports of both $F$ and $G$, together with Cauchy's estimate on a polydisc of radius $re^{-\kappa_s|S(F)|}$. Theorem~A(b) follows from (a). For the last statement take $K\ge2e^{\kappa_sc_S}$ in \eqref{w:eq:budget} and subtract the value at $J=0$; the activities that remain contain one of at most $n$ blocks, so their weighted sum is at most $2a_0n\le a_0K^n$ after increasing $K$.
 \end{proof}
 The activities of Theorem~\ref{w:thm:tails} are cumulants under $\mu_\Psi$: local in the sources, not functions of the links of $R(Y)$. \hlink{w:hyp:P2}{(P2)} is not inherited: clustering and gap, not area law.
 
@@ -518,7 +518,7 @@ In such a package, uniform crossover control and polymer stability are restateme
 Take links as blocks, and fix $b>0$. If $96\,u\,e^{4(2+b)}\le1$, where $u$ is the plaquette activity of Lemma~\ref{w:lem:KP}, then the Wilson action satisfies \hlink{w:def:ES}{(ES)} with $\kappa=2+b$, $r=\frac1{32}$, $a_0=1$, uniformly in the volume. Hence it satisfies \hlink{w:def:TG}{(TG)} by Theorem~\ref{w:thm:TGES}(i).
 \end{proposition}
 \begin{proof}
-Write $e^{-S+\sum g_\alpha}=\prod_p(1+\rho_p)\prod_\alpha(1+h_\alpha)$ with $\rho_p=e^{-\beta\sigma_p}-1$, $|\rho_p|\le u$, and $h_\alpha=e^{g_\alpha}-1$, $\|h_\alpha\|\le2\|g_\alpha\|$. Expand the product. A polymer is a set of plaquettes and sources whose link supports form a connected set $Y(\gamma)$. Its activity $w(\gamma)=\int\prod\rho_p\prod h_\alpha\,d\Haar(U_{Y(\gamma)})$ satisfies $|w(\gamma)|\le u^{\#p}\prod2\|g_\alpha\|$. Polymers with disjoint link supports factorize under the product Haar measure, so $Z$ is a hard-core polymer gas. A connected family of hyperedges contains a spanning tree of its intersection graph, and the summation in the proof of Theorem~\ref{w:thm:tails} gives $\sum_{\gamma:\,Y(\gamma)\ni\ell}|w(\gamma)|e^{(1+b)|Y(\gamma)|}\le\sum_n(4\lambda)^n$ with
+Up to a constant factor, $e^{-S+\sum g_\alpha}=\prod_p(1+\rho_p)\prod_\alpha(1+h_\alpha)$ with $\rho_p=e^{\beta(1-\sigma_p)}-1$, $|\rho_p|\le u=e^\beta-1$, and $h_\alpha=e^{g_\alpha}-1$, $\|h_\alpha\|\le2\|g_\alpha\|$. Expand the product. A polymer is a set of plaquettes and sources whose link supports form a connected set $Y(\gamma)$. Its activity $w(\gamma)=\int\prod\rho_p\prod h_\alpha\,d\Haar(U_{Y(\gamma)})$ satisfies $|w(\gamma)|\le u^{\#p}\prod2\|g_\alpha\|$. Polymers with disjoint link supports factorize under the product Haar measure, so $Z$ is a hard-core polymer gas. A connected family of hyperedges contains a spanning tree of its intersection graph, and the summation in the proof of Theorem~\ref{w:thm:tails} gives $\sum_{\gamma:\,Y(\gamma)\ni\ell}|w(\gamma)|e^{(1+b)|Y(\gamma)|}\le\sum_n(4\lambda)^n$ with
 \[
 \lambda=\sup_\ell\Big(\sum_{p\ni\ell}ue^{4(2+b)}+\sum_{\alpha:\,S_\alpha\ni\ell}2\|g_\alpha\|e^{(2+b)|S_\alpha|}\Big)\le6ue^{4(2+b)}+2r\le\frac18 .
 \]
