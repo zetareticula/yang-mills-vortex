@@ -786,6 +786,58 @@ With $k_c=\min\{k:g_k\ge g_*\}$ and $a_*=L^{k_c}a$, there are $0<c\le C$ indepen
 
 \noindent\emph{\textup{(Rem)} does not give \textup{(Scale)}.} Telescoping \textup{(Rem)} from $k=0$, where $u_0=2b_0\log(1/a\Lambda)$, determines $k_*\log L$ only up to an error $\rho k_*/(2b_0)$, which grows like $\log(1/a\Lambda)$: the bound allows $\Lambda aL^{k_*}$ anywhere between $(a\Lambda)^{c}$ and $(a\Lambda)^{-c}$ with $c$ proportional to $\rho/(b_0\log L)$. A uniform scale needs the two-loop term and a summable error, for instance $R_k=-2b_1g_k^2\log L+R_k'$ with $\sum_k|R_k'|$ bounded uniformly in $a$. That is a stronger form of \textup{(O1)}.
 
+\paragraph{Which errors may accumulate.}
+Two elementary statements say what the one-step estimates must provide. Both are proved implications; their hypotheses are open for the actual blocking map.
+
+\begin{lemma}[Irrelevant part: bounded errors suffice]\label{uv:lem:irr}
+Let $\Phi_k=S_k-\beta_kS^{\mathrm{Wilson}}$ as in Definition~\ref{uv:def:projection}, let $\Phi_{\mathrm{ref}}$ be fixed, and let $\|\cdot\|$ be a norm on interactions. Suppose there are $q<1$ and $\eta<\infty$, independent of $a$, the volume and $k<K(a)$, with
+\begin{equation}\label{uv:eq:RG2}
+\|\Phi_{k+1}-\Phi_{\mathrm{ref}}\|\le q\,\|\Phi_k-\Phi_{\mathrm{ref}}\|+\eta\qquad(0\le k<K(a)).
+\end{equation}
+Then $\|\Phi_k-\Phi_{\mathrm{ref}}\|\le q^k\|\Phi_{\mathrm{ref}}\|+\frac{\eta}{1-q}$ for $0\le k\le K(a)$, uniformly in $a$ and the volume.
+\end{lemma}
+\begin{proof}
+Iteration gives $q^k\|\Phi_0-\Phi_{\mathrm{ref}}\|+\eta\sum_{j<k}q^j$. The bare action is the Wilson action, so $\Phi_0=0$.
+\end{proof}
+\noindent The bound is for $\Phi_k$ and not for $S_k$, whose norm at $k=0$ is of order $\beta(a)\to\infty$.
+
+For the coupling nothing contracts. Write the step of \textup{(Rem)} with its two-loop term, $b_1=\frac{34N^2}{3(16\pi^2)^2}$, and compare with the two-loop reference $\bar u_k$:
+\begin{equation}\label{uv:eq:twoloop}
+u_{k+1}=u_k-2b_0\log L-\frac{2b_1\log L}{u_k}+r_k,\qquad
+\bar u_{k+1}=\bar u_k-2b_0\log L-\frac{2b_1\log L}{\bar u_k}.
+\end{equation}
+The first equation defines $r_k$. Consider the condition
+\begin{equation}\label{uv:eq:MRem}
+\sup_a\ \max_{0\le k\le K(a)}\Big|\sum_{j<k}r_j\Big|\le R_*<\infty .\tag{M-Rem$'$}
+\end{equation}
+
+\begin{proposition}[Marginal part: bounded partial sums suffice]\label{uv:prop:marg}
+Fix $u_*\ge g_1^{-2}$, $u_*>0$, and let $K(a)$ be such that $u_k,\bar u_k\ge u_*$ for all $k<K(a)$. Assume \textup{(Rem)}, put $\delta=2b_0\log L-\rho>0$, and assume \textup{(M-Rem$'$)}. Then $d_k=u_k-\bar u_k$ satisfies
+\[
+\max_{0\le k\le K(a)}|d_k|\le e^{C_*}\big(|d_0|+R_*\big),\qquad C_*=2b_1\log L\,\Big(\frac1{u_*^2}+\frac1{\delta u_*}\Big),
+\]
+uniformly in $a$ and the volume.
+\end{proposition}
+\begin{proof}
+Subtracting, $d_{k+1}=(1+\alpha_k)d_k+r_k$ with $\alpha_k=\frac{2b_1\log L}{u_k\bar u_k}\ge0$. By \textup{(Rem)} $u_k$ decreases by at least $\delta$ per step, and $\bar u_k$ by at least $2b_0\log L\ge\delta$. Hence $u_k,\bar u_k\ge u_*+(K(a)-1-k)\delta$ for $k<K(a)$, and
+\[
+\sum_{k<K(a)}\alpha_k\le2b_1\log L\sum_{i\ge0}\frac1{(u_*+i\delta)^2}\le C_* .
+\]
+Put $P_j=\prod_{j\le i<k}(1+\alpha_i)$ and $s_j=\sum_{i<j}r_i$. Then $d_k=P_0d_0+\sum_{j<k}P_{j+1}(s_{j+1}-s_j)$, and since $s_0=0$, $P_k=1$, summation by parts gives
+\[
+d_k=P_0d_0+s_k+\sum_{j=1}^{k-1}(P_j-P_{j+1})s_j .
+\]
+The $P_j$ decrease in $j$, so the last sum is at most $R_*(P_1-1)$ in absolute value, and $|d_k|\le P_0|d_0|+R_*P_1\le e^{C_*}(|d_0|+R_*)$.
+\end{proof}
+
+\begin{remark}[What the hypotheses of the paper give]\label{uv:rem:partial}
+\textup{(i)} \emph{\textup{(Rem)} with control of the endpoint only, as in \textup{(Scale)}, does not give \textup{(M-Rem$'$)}.} At the level of the recursion \eqref{uv:eq:twoloop}, let $K$ be even, let $\bar u_k$ be the reference with $\bar u_{K-1}\ge u_*$, and for small $\rho'>0$ put $d_k=\rho'\min(k,K-k)$, $u_k=\bar u_k+d_k$, $r_k=d_{k+1}-(1+\alpha_k)d_k$. Then $d_K=0$. Since $u_k\bar u_k\ge(u_*+(K-1-k)\,2b_0\log L)^2$ and $d_k\le\rho'(K-k)$, one has $|r_k|\le C\rho'$ with $C$ independent of $K$. But $\sum_{j<K/2}r_j=d_{K/2}-\sum_{j<K/2}\alpha_jd_j\ge\frac{\rho'K}2-C\rho'$, which is unbounded. This is a sequence, not a flow of the actual blocking map.
+\textup{(ii)} \emph{Absolute summability is not needed.} The errors $r_k=(-1)^k\rho'$ satisfy \textup{(M-Rem$'$)}, while $\sum|r_k|=\rho'K$.
+\textup{(iii)} \emph{Sources of $r_k$, with expected sizes, none proved.} Beyond two loops: $O(u_k^{-2})$, summable. Discretization of the bare action: geometric in $k$, summable. A change of scheme $u'=u+c+O(u^{-1})$: a telescoping sum, bounded. Large fields: $O(e^{-cu_k})$, summable if the estimate holds.
+\textup{(iv)} \emph{Large fields.} A bound on the conditional probability of a bad block, uniform over all coarse configurations, is false: a rough coarse field forces bad blocks below it, and badness propagates across block interfaces (Proposition~\ref{pz:prop:bianchi}). The bound must be restricted to good coarse fields or stated for the joint probability of a set of bad blocks. Its contribution to $\|\Phi_k\|$ must be estimated separately.
+\textup{(v)} \emph{Status.} Lemma~\ref{uv:lem:irr} and Proposition~\ref{uv:prop:marg} are PROVED implications. For the actual blocking map, \eqref{uv:eq:RG2}, \textup{(Rem)}, \textup{(M-Rem$'$)} and the large-field bounds are OPEN. Both statements stop at $u_*$: they say nothing about the crossover beyond $g_1$, the gap, or confinement.
+\end{remark}
+
 \begin{hypothesis}[\textup{(Entry)}, nonperturbative entry into the window]\label{uv:hyp:entry}
 With $k_1$ as in Lemma~\ref{uv:lem:stepcount}, $k_c-k_1\le K_1$ with $K_1$ independent of $a$ (no stalling and no transition between $g_1$ and $g_*$), and the effective interaction at $a_*$ satisfies \textup{\hlink{uv:P0}{(P$_0$)}} uniformly in $a$. Status: OPEN. By Remark~\ref{uv:rem:windowcount}(iv), its proof must use non-abelian structure beyond the sign of $b_0$.
 \end{hypothesis}

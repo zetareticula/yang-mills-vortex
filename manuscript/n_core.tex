@@ -1,3 +1,15 @@
+\section*{Summary of the conditional results}\addcontentsline{toc}{section}{Summary of the conditional results}\label{sum:cond}
+The mass gap and confinement of the abstract are proved at strong coupling, in lattice units (Theorems~\ref{core:thmI} and~\ref{w:thm:area}). The abstract also names structures proved along the way: frame collapse (Theorem~\ref{fr:thm:collapse}), the ghost quark (Corollary~\ref{sh:cor:ghost}), the shadow (Theorem~\ref{thm:nogo}), the frustum (Lemma~\ref{w:lem:frustum}), the bucket form (Lemma~\ref{w:lem:mixed}), gluing, given its stated bounds (Theorem~\ref{ct:thm:gluing}), the fiber inequality (Theorem~\ref{thm:lsi}), the lattice logarithmic Sobolev inequality (Theorem~\ref{sh:thm:PW}), and Perelman's entropy (Lemma~\ref{sh:lem:perelman}). The tree of knowledge and the Kontsevich integral are interpretive (Remarks~\ref{sh:rem:images} and~\ref{sh:rem:kontsevich}); no result depends on them. The single estimate is \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}; it gives the gap and the area law for the flowed-loop limits (Theorem~\ref{rt:thm:Aex}). Whether those limits are nontrivial is open.
+
+The results below are \emph{conditional}. The hypotheses in (i)--(iii) are open along the continuum trajectory, and (iv) uses an external construction.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item If the torus twist rate ${\rhoT}$ is bounded below uniformly, twisted-to-untwisted ratios are bounded below on large tori. The block vortex density, a different quantity, is bounded below under separate dilute-gas hypotheses.
+\item Uniform clustering, equivalently the polymer estimate \textup{\hlink{w:hyp:P1}{(P1$'$)}}, isolates the vacuum uniformly in the spacing. With an order-of-limits hypothesis, isolation passes to the reconstructed theory on $\R^4$.
+\item Uniform positivity of ${\rhoT}$ gives an area law with string tension $\sigma\ge{\rhoT}$. With (ii) and further one-scale hypotheses, $m_A^2\asymp{\rhoT}$, $\sigma\asymp(1-\cos\frac{2\pi}N){\rhoT}$ and $m_A\asymp\sqrt\sigma$.
+\item For local fields, the continuum theory is not constructed here. We use the external construction of OpenAI \cite{OAI26}, assessed by the Yang--Mills group \cite{YMG26}, which gives subsequential limits.
+\end{enumerate}
+Neither a mass gap nor confinement in the continuum limit is proved. They are reduced to the open estimates collected in the \hyperref[sec:roadmap]{Roadmap}.
+
 \section*{The standing axioms and the two theorems}\addcontentsline{toc}{section}{The standing axioms and the two theorems}\label{core:sec}
 Throughout, $N\ge2$, distances and masses are in physical units, $\ell>0$ is a fixed physical length, and $a\le a_*$ runs along the trajectory. For a spatial torus $L=(L_1,L_2,L_3)$ and time extent $L_0$, $z_T$ is the twist ratio of a 't~Hooft twist through a $(0,3)$-face, and
 \[
@@ -30,7 +42,7 @@ with $\nu$ a probability law and $\mathcal N_k=\nu\{e\cdot k\ne0\}$; subsequenti
 Theorem~\ref{thm:exact}(i), Theorem~\ref{thm:fluxmeasure}, Lemma~\ref{lem:twistfe}(a), Proposition~\ref{w:prop:limits}(a), Theorem~\ref{thm:final0}. For the last clause, Theorem~\ref{thm:final0}(a) gives \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} with $\ell=a$, and Proposition~\ref{core:prop:routes}(a),(b) apply.
 \end{proof}
 
-\begin{theorem}[The abstract from four axioms]\label{core:thmII}
+\begin{theorem}[Conditional conclusions from the four axioms]\label{core:thmII}
 \textup{(i)} Under $\hyperref[core:T]{(\mathfrak T)}$: ${\rhoT}\ge\rho_*$, and on every torus, for every $\varepsilon>0$ and all large $L_0$,
 \[
 1-z_T\le e^{-(\rho_*-\varepsilon)L_0L_3},\qquad z_T\ge\tfrac12\ \text{ once }(\rho_*-\varepsilon)L_0L_3\ge\log2 .
@@ -43,7 +55,7 @@ m_*\le m_A\le\frac{C_{\mathrm{nt}}}\ell,\qquad \rho_*\le{\rhoT}\le\sigma_-\le\si
 \]
 with $c_N=1-\cos\frac{2\pi}N$ and constants depending only on $(\rho_*,m_*,C_{\mathrm{nt}},C_{\mathrm{wl}},\ell,N)$.
 
-\textup{(iv)} Unconditionally, in the sense of Theorem~\ref{thm:main}(iii): the continuum Schwinger functions exist along subsequences and satisfy the Osterwalder--Schrader axioms, and a continuum probability measure exists on the flux sectors.
+\textup{(iv)} From the cited inputs \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} of \cite{OAI26,YMG26}, which are not proved in this paper, and without $\hyperref[core:T]{(\mathfrak T)}$--$\hyperref[core:S]{(\mathfrak S)}$, in the sense of Theorem~\ref{thm:main}(iii): the continuum Schwinger functions of local fields exist along subsequences, and each component satisfies the Osterwalder--Schrader axioms. Independently of these inputs, a subsequential limit of the probability measures on the flux sectors exists (Theorem~\ref{thm:fluxmeasure}).
 \end{theorem}
 \begin{proof}
 (i) ${\rhoT}\ge\rho_*$ is $\hyperref[core:T]{(\mathfrak T)}$; by the definition of $\liminf$, $-\log(1-z_T)\ge(\rho_*-\varepsilon)L_0L_3$ for $L_0$ large, and $1-z_T\le\frac12$ gives $z_T\ge\frac12$.
@@ -67,7 +79,7 @@ and $0<c_N\le2$.
 \item Route \textup{(P)}: \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}, \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} and $\sup_k\alpha_m(\Phi_k)<\infty$ $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=m_{\mathrm{SM}}/a_*$.
 \item Route \textup{(V)}: \textup{(Mg)}, \textup{(Off)}, \textup{(U)} of Definition~\ref{def:standing} and \textup{(CM)} (Hypothesis~\ref{hyp:CM}) $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=c_{\mathrm V}/\ell$.
 \item For $\beta\le2\times10^{-6}$: \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} hold with $\ell=a$, hence $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ in lattice units.
-\item Condition~\ref{cond:M}, Condition~\ref{cond:TC} and the averaged event of Theorem~\ref{thm:avgdilute} concern the block density $\rho_2^{\mathrm{dens}}$ of Definition~\ref{def:rho2}, not ${\rhoT}$; they are an alternative to $\hyperref[core:T]{(\mathfrak T)}$ for clause (i) of the abstract, not a requirement. In the fixed-exterior form the twisted sheet ends on $\partial Q$, and under the hole-filling and holed-twist estimates of Theorem~\ref{thm:edge} its pinned edge drives $z_Q(\eta)\to0$, so that form of Condition~\ref{cond:M} would fail (Remark~\ref{rem:edge}(iv)). The usable versions are closed twists on periodic blocks or tori, or a twist ratio renormalized by the edge tension of Definition~\ref{def:edgetension}.
+\item Condition~\ref{cond:M}, Condition~\ref{cond:TC} and the averaged event of Theorem~\ref{thm:avgdilute} concern the block density $\rho_2^{\mathrm{dens}}$ of Definition~\ref{def:rho2}, not ${\rhoT}$; they give the separate statement on the block density in clause (i) of the \hyperref[sum:cond]{summary}. They are not required for $\hyperref[core:T]{(\mathfrak T)}$, and they do not imply it. In the fixed-exterior form the twisted sheet ends on $\partial Q$, and under the hole-filling and holed-twist estimates of Theorem~\ref{thm:edge} its pinned edge drives $z_Q(\eta)\to0$, so that form of Condition~\ref{cond:M} would fail (Remark~\ref{rem:edge}(iv)). The usable versions are closed twists on periodic blocks or tori, or a twist ratio renormalized by the edge tension of Definition~\ref{def:edgetension}.
 \item \emph{The one-estimate route.} \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} at scale $\ell$ $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ with $\rho_*=b/\ell^2$ and $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=b/\ell$, with no other hypothesis.
 \end{enumerate}
 \end{proposition}
@@ -82,7 +94,7 @@ Among the open inputs of the paper, one estimate carries both axioms: \hyperref[
 \]
 at one physical scale $\ell$, uniformly in $a\le a_*$, the volume and the sources. Here $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ is the explicit M\"obius transform of free-boundary partition functions, $N_S$ is the set of blocks the sources meet, and nothing is left to choose except the constants.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \emph{What it gives.} $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ (Theorem~\ref{rt:thm:Aex}): with $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$, clauses (i)--(iii) of the abstract by Theorem~\ref{core:thmII}.
+\item \emph{What it gives.} $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ (Theorem~\ref{rt:thm:Aex}): with $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$, clauses (i)--(iii) of the \hyperref[sum:cond]{summary} by Theorem~\ref{core:thmII}.
 \item \emph{Why it, and not \hlink{w:hyp:P1}{(P1$'$)}.} \hlink{w:hyp:P1}{(P1$'$)} alone is uniform clustering (Theorem~\ref{w:thm:P1clus}): it is $\hyperref[core:G]{(\mathfrak G)}$ in a form with explicit constants, and says nothing about $\hyperref[core:T]{(\mathfrak T)}$. \textup{(TD-SD$_{\mathrm c}$)} is \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} for one family, with exactness, connectedness, analyticity and central covariance already proved (Corollary~\ref{w:cor:P1c}). Only the bound is open.
 \item \emph{What is known.} It holds for $\ell=a$ and $\beta\le10^{-21}$ (Theorem~\ref{rt:thm:TDSDstrong}). The part of the sum with $X\subseteq N_S$ satisfies it at every $\beta$ (Remark~\ref{rem:TDSDform}(ii)). The same bound with a constant independent of the sources is false at every $\beta<\infty$ (Theorem~\ref{gr:thm:nogo}).
 \item \emph{What it is not.} It is sufficient, and not known to be necessary, for either axiom. It is not a step short of confinement: it contains an area law (Theorem~\ref{rt:thm:circ}). The gap alone may be cheaper, and routes (d), (e) and those of \S\ref{rt:sec:MA}, \S\ref{rt:sec:hybrid} do not use it. No method is known that proves it along the trajectory.

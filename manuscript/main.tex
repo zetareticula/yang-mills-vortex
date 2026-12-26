@@ -11,7 +11,7 @@
 \usepackage[shortlabels]{enumitem}
 \usepackage{xcolor}
 \definecolor{linkblue}{RGB}{0,85,210}\definecolor{citegreen}{RGB}{0,140,60}\definecolor{urlpurple}{RGB}{110,0,140}
-\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlpurple,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pagebackref=true,linktoc=all,hypertexnames=false,pdfauthor={Karl Whitford-Pollard},pdftitle={Spectral Isolation, Area-Law Decay, and the Continuum Limit of a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions},pdfkeywords={lattice gauge theory; center symmetry; spectral isolation; area law; continuum limit}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlpurple,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pagebackref=true,linktoc=all,hypertexnames=false,pdfauthor={Karl Whitford-Pollard},pdftitle={Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions: Conditional Theorems and Subsequential Continuum Limits},pdfkeywords={lattice gauge theory; center symmetry; spectral isolation; area law; continuum limit}]{hyperref}
 \renewcommand*{\backref}[1]{}
 \renewcommand*{\backrefalt}[4]{\ifcase#1\or{\small\ [cited p.~#2]}\else{\small\ [cited pp.~#2]}\fi}
 \usepackage{bookmark}
@@ -58,9 +58,9 @@
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
-\title{\textbf{Spectral Isolation, Area-Law Decay, and the Continuum Limit\\ of a Class of Compact Non-Abelian Lattice Field Theories\\ in Four Dimensions}}
+\title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions:\\[4pt] \large Conditional Theorems and Subsequential Continuum Limits}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026\thanks{Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r17, December 26, 2026\thanks{Release r17 changes the title and the abstract, separates unconditional, conditional and cited results, and adds Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -69,7 +69,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a self-contained synthesis of a program establishing, for a compact non-abelian lattice field theory with center $\Z_N$ in four dimensions: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory, with gauge group $SU(N)$ and center $\Z_N$, in four dimensions. At strong coupling we prove both, in lattice units and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops with an explicit lower bound on the string tension. At every coupling, the twist ratio is an exact invariant of the renormalization group and the Fourier transform of a probability law on flux sectors, and (iv) flowed Wilson loops have subsequential reflection-positive continuum limits. The road from strong coupling to the continuum is mapped route by route. Several routes fail, and we prove why: for $SU(2)$ the frames of the path average collapse; the ghost quark leaves every gauge-field expectation unchanged; and no local observable tells the theory from a shadow with zero flux tension. From these failures come the main structures of the paper: the frustum, an explicit dependency region for every blocked link; the bucket form of the mixed oscillation; the tree of knowledge, which sorts good exteriors from bad; and a gluing theorem, which carries ultraviolet and infrared bounds, once established, to the spectrum of the continuum theory. The functional inequalities rest on Ricci curvature. The fiber $\mathbb{CP}^{N-1}$ is an Einstein manifold, which fixes its logarithmic Sobolev constant; at strong coupling the full lattice measure, twisted or not, satisfies a logarithmic Sobolev inequality in every volume; Perelman's entropy and the Kontsevich integral place the Gaussian inequality and the center phases in this geometry. In the continuum limit the mass gap and confinement remain open, and the program brings them down to one explicit estimate at one physical scale.
 \end{abstract}
 \phantomsection\label{nav:toc}\tableofcontents
 \begin{center}\fbox{\begin{minipage}{0.92\textwidth}\small
@@ -77,7 +77,7 @@ We present a self-contained synthesis of a program establishing, for a compact n
 \smallskip
 
 \begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
-Start here & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$}, \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
+Start here & \hyperref[sum:cond]{Summary of the conditional results}; \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$}, \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
 Headline open estimate & \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}: one bound that gives both the gap and the area law; \hyperref[core:headline]{statement and status}\\
 What is proved & Theorem~\ref{thm:final0}; strong coupling, Theorem~\ref{w:thm:TY}\\
 Confinement & \hyperref[vx:sec:mvm]{Thin vortices and twist memory}, Theorem~\ref{vx:thm:mvm}; \hyperref[sec:torusroute]{the torus route}\\
@@ -86,6 +86,8 @@ Key symbols & $\rhoT$ (Definition~\ref{w:def:rho2}); $\rho_2^{\mathrm{dens}}$ (D
 Numbers & \hyperref[nu:sec]{Numbers: proved, projected, measured}; window, Proposition~\ref{nu:prop:window}\\
 Continuum & \hyperref[ct:sec]{The pivot to the continuum}: read-out, Theorem~\ref{ct:thm:readout}; gluing, Theorem~\ref{ct:thm:gluing}; classification, Theorem~\ref{ct:thm:classify}; dynamical isolation, Theorem~\ref{ct:thm:dyn}\\
 Frames & \hyperref[fr:sec]{Frame geometry of the 19-path average}: XNOR spread identity, Theorem~\ref{fr:thm:spread}; frame collapse, Theorem~\ref{fr:thm:collapse}\\
+Weak coupling & \hyperref[bk:sec]{The 19-path blocking step at weak coupling}: fibre inequality, Theorem~\ref{pf:thm:main}; relative coercivity, Theorem~\ref{rc2:thm:main}; no volume-uniform margin, Theorem~\ref{cq:thm:soft}\\
+Persistence & \hyperref[tj:sec]{Trajectories, persistence of the gap, and localization}: the ladder of gap statements, \S\ref{ps:sec}\\
 Open obligations & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref[sec:map]{dependency map}; \hyperref[sec:uniformity]{uniformity checklist}\\
 \end{tabular}
 \end{minipage}}\end{center}
@@ -110,7 +112,7 @@ Open obligations & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref[sec:ma
 \end{enumerate}
 Steps (1)--(3), and the existence and classification of limits in (5), are proved. Step (4), the elimination in (5), and the inputs collected in \S\ref{sec:axiomC} are conditional, as stated where each is used.
 
-\noindent The Yang--Mills and mass-gap statements are the destination of the programme. The Roadmap (\hyperref[sec:roadmap]{``Roadmap: from the abstract to theorems''}) maps each assertion of the abstract either to the theorem that proves it or to a numbered final obligation \textup{(O1)}--\textup{(O7)}. An assertion is claimed only to the extent that its row there is closed.
+\noindent The Yang--Mills and mass-gap statements are the destination of the programme. The Roadmap (\hyperref[sec:roadmap]{``Roadmap: from the summary to theorems''}) lists, for each conditional conclusion of the \hyperref[sum:cond]{summary}, the theorem that proves the implication and the final obligations \textup{(O1)}--\textup{(O7)} still open.
 
 \section*{The main argument in brief}\addcontentsline{toc}{section}{The main argument in brief}
 This outline sorts the results by status and gives one reference for each. Notation, the full dependency map and the uniformity checklist are collected in the appendices (\S\S\ref{w:sec:index}, \ref{sec:map}, \ref{sec:uniformity}).
@@ -134,7 +136,7 @@ This outline sorts the results by status and gives one reference for each. Notat
 \item \emph{Relative-holonomy sandwich.} The twist free energy lies between the two endpoint mean action increments, corrected by the relative entropies of the relative-holonomy laws (Theorem~\ref{thm:reductionC}), at every coupling. Its minoration needs those entropies to exceed the twisted mean deficit, with no graft events or pointwise costs.
 \item \emph{Boundary influence through the window.} \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} at the block scale and \textup{(BL)} follow from the box form of the window data, $K$ fibre-mixing bounds \textup{(FM$_k$)}, and quasi-locality \textup{(Q$_*$)} at the weak-coupling entry scale $a_*$ (Theorem~\ref{thm:reductionB}). So \textup{\hlink{def:OL}{(OL)}} for renormalized fields reduces to finitely many block-variable estimates plus one ultraviolet composite-operator statement.
 \item \emph{Shortest route: one estimate.} \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, a bound on the free-boundary activities at one physical scale, gives the gap, the area law and electric-flux tension at every spacing, and in every subsequential continuum limit of the flowed loops (Theorem~\ref{rt:thm:Aex}, Corollary~\ref{w:cor:P1gap}). It supplies \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} for one family. Any other representation satisfying both does the same; \textup{\hlink{w:hyp:P1}{(P1$'$)}} alone gives only the gap. None of \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}}, the slab inputs, the twisted sector or \textup{\hlink{def:OL}{(OL)}} is needed. The caveats are stated after the corollary.
-\item \emph{Gap chain (status).} On route \textup{(Q)}, the gap is reached through \textup{\hlink{w:hyp:P1}{(P1$'$)}} alone, which is uniform clustering (Theorem~\ref{w:thm:P1clus}) and would follow from uniform decay of fine-link covariances (Lemma~\ref{lem:twoblockmix}). That decay is the open node. It needs a uniform spectral gap for the conditioned fine measure, with constants independent of $a$, $L$ and the exterior, because the Poincar\'e inequality alone bounds a covariance by gradients with no distance in it. Two further steps are missing: the coarse measure must equal the pushforward of the fine one (identity (P-F)), and the conditional mean must depend on the exterior with controlled decay. The Hessian route is excluded at bare coupling, where its constant changes sign, and the Dobrushin route is not available at $\beta_{k_c}=O(1)$. Each link is stated above with its hypotheses. Each has a falsifier: a fixed exterior at which the fine block fails to mix, or a thin-loop covering that cannot be uniform with one constant.
+\item \emph{Gap chain (status).} On route \textup{(Q)}, the gap is reached through \textup{\hlink{w:hyp:P1}{(P1$'$)}} alone, which is uniform clustering \textup{(UC)} (Theorem~\ref{w:thm:P1clus}), so these are one open estimate and not two. It would follow from uniform decay of fine-link covariances (Lemma~\ref{lem:twoblockmix}). That decay is the open node. It needs a uniform spectral gap for the conditioned fine measure, with constants independent of $a$, $L$ and the exterior, because the Poincar\'e inequality alone bounds a covariance by gradients with no distance in it. Two further steps are missing: the coarse measure must equal the pushforward of the fine one (identity (P-F)), and the conditional mean must depend on the exterior with controlled decay. The Hessian route is excluded at bare coupling, where its constant changes sign, and the Dobrushin route is not available at $\beta_{k_c}=O(1)$. Each link is stated above with its hypotheses. Each has a falsifier: a fixed exterior at which the fine block fails to mix, or a thin-loop covering that cannot be uniform with one constant.
 \end{enumerate}
 
 \paragraph{Gap programme and confinement programme.} The conditional results split into two programmes, set out in \S\ref{rt:sec}. Neither is closed.
@@ -148,14 +150,14 @@ The gap does not imply tension (Theorem~\ref{thm:nogo}), so progress on the firs
 
 \paragraph{III. Imported.} The continuum construction \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} is cited, not proved here (Remark~\ref{rem:citedCI}).
 
-\paragraph{IV. What is open.} After Proposition~\ref{core:prop:routes}, the open statements are $\hyperref[core:T]{(\mathfrak T)}$, $\hyperref[core:G]{(\mathfrak G)}$, $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$ on the trajectory; Theorem~\ref{core:thmII} derives the abstract from them. The one-estimate route replaces the first two by \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, which is the headline open problem of the paper (\hyperref[core:headline]{statement and status}). The list below records what the other routes still need. The inputs \textup{\hlink{def:axiomC}{(I1)}}--\textup{\hlink{def:axiomC}{(I9)}} are listed in Definition~\ref{def:axiomC}. After the reductions above, four independent kinds of statement remain:
+\paragraph{IV. What is open.} After Proposition~\ref{core:prop:routes}, the open statements are $\hyperref[core:T]{(\mathfrak T)}$, $\hyperref[core:G]{(\mathfrak G)}$, $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$ on the trajectory; Theorem~\ref{core:thmII} derives the conditional conclusions (i)--(iii) of the \hyperref[sum:cond]{summary} from them. The one-estimate route replaces the first two by \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, which is the headline open problem of the paper (\hyperref[core:headline]{statement and status}). The list below records what the other routes still need. The inputs \textup{\hlink{def:axiomC}{(I1)}}--\textup{\hlink{def:axiomC}{(I9)}} are listed in Definition~\ref{def:axiomC}. After the reductions above, four independent kinds of statement remain:
 \begin{itemize}[itemsep=0pt]
 \item ultraviolet control at $a_*$ in both sectors;
 \item the crossover input at $\ell_\diamond$, of which \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} is the weakest form;
 \item a tension input;
 \item non-triviality \textup{\hlink{def:axiomC}{(I8)}}.
 \end{itemize}
-The renormalized quasi-locality \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} is a candidate to join the first. The conditional statements of the abstract are to be read with these inputs.
+The renormalized quasi-locality \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} is a candidate to join the first. The statements of the \hyperref[sum:cond]{summary} are to be read with these inputs.
 
 \paragraph{Theorem architecture.} Appendix~\ref{app:arch} arranges the results as eight statements $\mathsf T_A$--$\mathsf T_H$, with the proved and open part of each and their dependencies.
 
@@ -1186,15 +1188,15 @@ For the spectral measure $\mu_\psi$ and $\epsilon>0$, $(e^{-\mu}+\epsilon)^n\mu_
 \end{proof}
 
 \subsection{Area law}
-The area-law regime for closed-product observables at strong coupling is classical \cite{OS78,Sei82}; here it is reached through the vortex density, in the spirit of \cite{tH79,TY85}. $\Lip(W(C))\sim|\partial D|$, but the expectation is governed by the activity $\bar z^{\mathrm{Area}}$; concentration gives
+The area-law regime for closed-product observables at strong coupling is classical \cite{OS78,Sei82}; at strong coupling it is proved here in Theorem~\ref{w:thm:area}. Along the continuum trajectory it is conditional (Theorem~\ref{core:thmII}(iii), Proposition~\ref{prop:conditional-o7}). The following heuristic, in the spirit of \cite{tH79,TY85}, explains the expected scaling relations; it is not a proof and is not used in one. $\Lip(W(C))\sim|\partial D|$, but the expectation would be governed by the activity $\bar z^{\mathrm{Area}}$; concentration then suggests
 \[
 \langle W(C)\rangle\sim\exp(-\sigma\,\mathrm{Area}),\qquad\sigma\sim\rho_2(1-\cos2\pi/N),\qquad m_A\sim\sqrt\sigma .
 \]
-Thus the infrared regime is closed, and
+and
 \[
-m_A^2\sim\bar\alpha\sim\rho_2
+m_A^2\sim\bar\alpha\sim\rho_2 .
 \]
-transfers to every composite Lipschitz observable.
+The two-sided relations are proved only under the hypotheses of Proposition~\ref{prop:conditional-o7}.
 
 The factor $1-\cos(2\pi/N)$ has an exact origin in the flux sectors of the torus.
 \begin{lemma}[Flux decomposition]\label{lem:eflux}
@@ -1295,7 +1297,7 @@ So any conditional-tightness requirement in route \textup{(V)} comes from the qu
 \noindent A curvature form of \textup{(V-LSI)} is Hypothesis~\ref{sh:hyp:BE}; with it, route \textup{(V)} becomes Theorem~\ref{sh:thm:weak} (CONDITIONAL). The bare-measure version holds only at strong coupling (Theorem~\ref{sh:thm:PW}).
 
 We collect the conclusions of Sections~2--12.
-\begin{theorem}[Main results]\label{thm:main}
+\begin{theorem}[Main results, under the stated hypotheses]\label{thm:main}
 Part \textup{(i)} assumes \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} and the order-of-limits hypothesis \textup{\hlink{def:OL}{(OL)}} (Definition~\ref{def:OL}), through Proposition~\ref{prop:contgap}, together with \emph{either} of two hypothesis sets: the \emph{physical-block route} \textup{(P)}: \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}, \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} and $\sup_k\alpha_m(\Phi_k)\le A<\infty$, through Theorem~\ref{w:thm:PIgap}; or the \emph{block route} \textup{(V)}: \textup{(Mg)}, \textup{(Off)}, \textup{(U)} (Definition~\ref{def:standing}) and \textup{(CM)} (Hypothesis~\ref{hyp:CM}); see Remark~\ref{rem:routeVinputs}. Neither route uses $\rho_2$ or the twist ratios. Part \textup{(ii)} assumes ${\rhoT}>0$ (\S\ref{sec:torusroute}). Part \textup{(iv)} assumes an event $B$ as in Remark~\ref{rem:avgdilute}(i), or Condition~\ref{cond:M}. Part \textup{(iii)} assumes \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} of \S\ref{sec:established} only. Units: $\rho_2$, $\sigma$ and $m_A^2$ have dimension mass$^2$, $m_A$ and $H$ dimension mass (Remark~\ref{rem:units}). Status of every input: \S\ref{sec:map}. For the compact $SU(N)$ model on $\mathbb T^4_{L,a}$ at $\beta>\beta_c$:
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
 \item \textbf{Spectral isolation.} The Hamiltonian $H$ of the reconstructed continuum theory on $\R^4$ has $\Spec(H)\subset\{0\}\cup[m_A,\infty)$ with $m_A>0$: on route \textup{(P)}, $m_A\ge m_{\mathrm{SM}}/a_*$ with $m_{\mathrm{SM}}$ of Theorem~\ref{w:thm:PIgap}; on route \textup{(V)}, $m_A\ge c_{\mathrm V}/\ell$ with $c_{\mathrm V}>0$ depending only on $\alpha_1,\alpha_1',C_D,C_J,C_J'$ (Lemma~\ref{lem:margin}, Remark~\ref{rem:units}).
@@ -1357,6 +1359,8 @@ The mean effective twist action contracts at every step: by the area factor $\fr
 
 \input{w_s15_2d}
 \input{n_num}
+\input{n_blockstep}
+\input{n_traj}
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
@@ -1592,6 +1596,12 @@ K.~R.~Ito, Permanent quark confinement in four-dimensional hierarchical lattice 
 \bibitem{Sei82} E.~Seiler, \emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics}, Lecture Notes in Physics \textbf{159}, Springer, 1982.
 
 \bibitem{SZ92} D.~Stroock, B.~Zegarli\'nski, The logarithmic Sobolev inequality for discrete spin systems on a lattice, \emph{Comm.\ Math.\ Phys.} \textbf{149} (1992) 175--193.
+
+\bibitem{Rin23} T.~Rindlisbacher et al., Bulk-preventing actions for $SU(N)$ gauge theories, arXiv:2306.14319 (2023).
+
+\bibitem{Cre04} M.~Creutz, Positivity and topology in lattice gauge theory, \emph{Phys.\ Rev.\ D} \textbf{70} (2004) 091501, arXiv:hep-lat/0409017.
+
+\bibitem{Bal85v} T.~Ba{\l}aban, The variational problem and background fields in renormalization group method for lattice gauge theories, \emph{Comm.\ Math.\ Phys.} \textbf{102} (1985) 277--309.
 
 \bibitem{SZZ23} H.~Shen, R.~Zhu, X.~Zhu, A stochastic analysis approach to lattice Yang--Mills at strong coupling, \emph{Comm.\ Math.\ Phys.} \textbf{400} (2023) 805--851.
 

@@ -1,25 +1,25 @@
-\section*{Roadmap: from the abstract to theorems}\addcontentsline{toc}{section}{Roadmap: from the abstract to theorems}\label{sec:roadmap}
-The abstract states the destination of the programme: a four-dimensional continuum Yang--Mills theory with an isolated vacuum and an area law. This section maps each assertion of the abstract either to the result that proves it or to a numbered final obligation \textup{(O1)}--\textup{(O7)}. An assertion is claimed exactly to the extent that its row is closed. ``Along the trajectory'' means for $\beta=\beta(a)$ as in \textup{\hlink{cont:C1}{(C1)}}, uniformly in $a\le a_*$ and in the volume.
+\section*{Roadmap: from the summary to theorems}\addcontentsline{toc}{section}{Roadmap: from the summary to theorems}\label{sec:roadmap}
+The destination of the programme is a four-dimensional continuum Yang--Mills theory with an isolated vacuum and an area law. The abstract states what is proved, and the \hyperref[sum:cond]{summary} states what follows under which hypotheses. This section takes the conditional conclusions (i)--(iv) of the summary in turn. It gives the result that proves each implication, and the numbered final obligations \textup{(O1)}--\textup{(O7)} that would have to be discharged to make it unconditional along the trajectory. None of (i)--(iii) is claimed unconditionally there. ``Along the trajectory'' means for $\beta=\beta(a)$ as in \textup{\hlink{cont:C1}{(C1)}}, uniformly in $a\le a_*$ and in the volume.
 
-\paragraph{The abstract in four lines.} With the axioms of \hyperref[core:sec]{``The standing axioms and the two theorems''}:
+\paragraph{The conditional conclusions in four lines.} With the axioms of \hyperref[core:sec]{``The standing axioms and the two theorems''}:
 \begin{center}
 \begin{tabular}{p{0.3\textwidth}p{0.17\textwidth}p{0.12\textwidth}p{0.3\textwidth}}
 \hline
-Claim & Theorem & Axioms & Routes\\
+Conclusion & Theorem & Hypotheses & Routes\\
 \hline
-(i) positivity of $\rho_2$ & \ref{core:thmII}(i) & $\hyperref[core:T]{(\mathfrak T)}$ & \ref{core:prop:routes}(h); (b),(c),(f); (g) for $\rho_2^{\mathrm{dens}}$\\
+(i) lower bound on ${\rhoT}$ and on twist ratios & \ref{core:thmII}(i) & $\hyperref[core:T]{(\mathfrak T)}$ & \ref{core:prop:routes}(h); (b),(c),(f); (g) for $\rho_2^{\mathrm{dens}}$\\
 (ii) isolation on $\R^4$ & \ref{core:thmII}(ii) & $\hyperref[core:G]{(\mathfrak G)}$, $\hyperref[core:R]{(\mathfrak R)}$ & \ref{core:prop:routes}(h); (a),(c)--(f)\\
 (iii) area law, scaling & \ref{core:thmII}(iii) & $\hyperref[core:T]{(\mathfrak T)}$; $\hyperref[core:S]{(\mathfrak S)}$ for $\asymp$ & as for (i) and (ii)\\
-(iv) continuum theory & \ref{core:thmII}(iv) & none & cited (C1)--(C5)\\
+(iv) subsequential continuum theory & \ref{core:thmII}(iv) & cited (C1)--(C5) & external: \cite{OAI26,YMG26}\\
 \hline
 \end{tabular}
 \end{center}
 
 \paragraph{The headline estimate.} Route (h) is \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, one bound at one physical scale that gives $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ together (\hyperref[core:headline]{statement and status}). In terms of the obligations below, proving it would discharge \textup{(O1)}--\textup{(O4)} \emph{as inputs to A1--A3}, leaving \textup{(O5)}--\textup{(O7)}. The obligations \textup{(O1)}--\textup{(O3)} describe how one would try to prove it, or the gap alone, by a multiscale expansion; they are not extra hypotheses of route (h). The detail follows.
 
-\paragraph{A. The assertions of the abstract.}
+\paragraph{A. The conclusions, and what is missing for each.}
 \begin{enumerate}[label=\textup{A\arabic*.},leftmargin=2.2em,itemsep=3pt]
-\item \emph{Positivity of $\rho_2$; uniform lower bound on twisted/untwisted ratios at the physical scale.}
+\item \emph{Positivity of ${\rhoT}$ and a uniform lower bound on twisted/untwisted ratios at the physical scale. The block density $\rho_2^{\mathrm{dens}}$ of Definition~\ref{def:rho2} is a different quantity (Corollary~\ref{sh:cor:nobridge}).}
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item Proved: ${\rhoT}$ equals the electric gap (Theorem~\ref{w:thm:rho2}); the twist ratio is a blocking invariant (Theorem~\ref{thm:exact}); the dilute-gas criteria (Theorem~\ref{thm:main}(iv)); strong coupling (Theorem~\ref{thm:final0}(a)).
 \item Hypotheses: \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} at a physical scale $\ell$ (Theorem~\ref{rt:thm:Aex}), or any family satisfying \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} (Theorem~\ref{thm:final}(i)(d)), or Condition~\ref{cond:M}. How ${\rhoT}$ and \textup{\hlink{w:hyp:P1}{(P1$'$)}} are connected, and where the connection stops: Remark~\ref{mk:rem:rho2P1}.
@@ -28,7 +28,7 @@ Claim & Theorem & Axioms & Routes\\
 \end{itemize}
 \item \emph{Isolation of the vacuum in the continuum theory on $\R^4$.}
 \begin{itemize}[leftmargin=*,itemsep=0pt]
-\item Proved: \hlink{w:hyp:P1}{(P1$'$)} $\Rightarrow$ $\Spec(H)\subset\{0\}\cup[b/\ell,\infty)$ for every limit (Theorem~\ref{thm:final}(ii)(a)). \hlink{w:hyp:P1}{(P1$'$)} is equivalent to uniform exponential clustering (Theorem~\ref{w:thm:P1clus}), so what is missing for A2 on this route is clustering itself. A minimum viable model with the single clustering axiom \textup{(MVM-G)} gives the gap in every limit without \textup{\hlink{w:hyp:P1}{(P1$'$)}} or \textup{\hlink{w:hyp:P2}{(P2)}}, and the obstacle on the polymer route is located in \hyperref[mg:sec:obstacle]{``The obstacle on the polymer route, located''} (Theorem~\ref{mg:thm:mvmg}).
+\item Proved: \hlink{w:hyp:P1}{(P1$'$)} $\Rightarrow$ $\Spec(H)\subset\{0\}\cup[b/\ell,\infty)$ for every limit (Theorem~\ref{thm:final}(ii)(a)). \hlink{w:hyp:P1}{(P1$'$)} is equivalent to uniform exponential clustering (Theorem~\ref{w:thm:P1clus}), so what is missing for A2 on this route is clustering itself. The two are one open item, listed here as \textup{(UC)}. A minimum viable model with the single clustering axiom \textup{(MVM-G)} gives the gap in every limit without \textup{\hlink{w:hyp:P1}{(P1$'$)}} or \textup{\hlink{w:hyp:P2}{(P2)}}, and the obstacle on the polymer route is located in \hyperref[mg:sec:obstacle]{``The obstacle on the polymer route, located''} (Theorem~\ref{mg:thm:mvmg}).
 \item Conditional routes that use neither \hlink{w:hyp:P1}{(P1$'$)} nor an area law: the hybrid conditional-covariance route (Theorem~\ref{w:thm:hybrid}, Remark~\ref{w:rem:hybridroute}) and the mixed-activity route (Proposition~\ref{w:prop:MAgap}); see \S\ref{rt:sec}. Their inputs are open along the trajectory.
 \item Along the trajectory: not proved.
 \item Missing: \textup{(O3)}, and \textup{(O6)} for nontriviality.
@@ -41,9 +41,10 @@ Claim & Theorem & Axioms & Routes\\
 \item The factor $(1-\cos2\pi/N)$ has an exact counterpart: it is the weight of the unit-flux sectors in $1-z_T$ (Lemma~\ref{lem:twistfe}(a) and the discussion after Corollary~\ref{w:cor:rho2}). The relations $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$ are proved conditionally on \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)} (Proposition~\ref{prop:conditional-o7}). They replace the concentration heuristic around Lemma~\ref{lem:gap}. This is \textup{(O7)}.
 \item Missing: \textup{(O3)}, \textup{(O4)} and \textup{(O7)}.
 \end{itemize}
-\item \emph{Existence of the continuum measure via uniform functional inequalities.}
+\item \emph{Continuum limits: what is proved here, and what is cited.}
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item Proved: subsequential reflection-positive limits of flowed-loop functionals, with dyadic and cubic symmetry, classified into three classes (Proposition~\ref{w:prop:limits}, Corollary~\ref{w:cor:classify}); compatible block states (Theorem~\ref{w:thm:blockstate}); the fibre log-Sobolev constant $2/N$ (Theorem~\ref{thm:lsi}).
+\item Cited, not proved here: the subsequential continuum theory for local fields, \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} of \cite{OAI26,YMG26}.
 \item Conditional: reconstruction on $\R^4$ (Theorem~\ref{w:thm:OSR4}), given (T), (E4), (Clus) and (NT).
 \item Not established: a measure on distributional fields (Theorem~\ref{thm:main}(iii)).
 \item Missing: \textup{(O5)} and \textup{(O6)}.

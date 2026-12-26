@@ -24,8 +24,12 @@ where $X$ runs over connected sets of blocks of $\Lambda_\ell$, and $\Phi(X;J)$ 
 \begin{equation}\label{w:eq:P1ex}
 \sup_J\ \sum_X|\Phi(X;J)|\,e^{b|X\setminus N_S|}\ \le\ a_0\,K^{n},
 \end{equation}
-the supremum running over the budget \eqref{w:eq:budget}. The constants do not depend on $a$, $\Lambda$ or $S$. Status: OPEN along the trajectory.
+the supremum running over the budget \eqref{w:eq:budget}. The constants do not depend on $a$, $\Lambda$ or $S$. Status: OPEN along the trajectory; equivalent to uniform clustering, and not counted as a separate open problem.
 \end{hypothesis}
+\noindent\emph{Bookkeeping.} By Theorem~\ref{w:thm:P1clus} this hypothesis is equivalent to the clustering bound \textup{(UC)} stated there. The open estimate is \textup{(UC)} along the trajectory, and \hlink{w:hyp:P1}{(P1$'$)} is its polymer form. The list of open problems contains it once. Neither form is proved along the trajectory, and the equivalence does not make either of them easier.
+
+\noindent\emph{What it implies.} If \hlink{w:hyp:P1}{(P1$'$)} holds along the trajectory at a physical scale $\ell$, then every nontrivial subsequential continuum limit has a mass gap: $\Spec(H)\subset\{0\}\cup[b/\ell,\infty)$ (Theorem~\ref{thm:final}(ii)(a)). This implication is proved; its hypothesis is open. The trivial limit $\mathscr H^\tau=\C\Omega$ is not excluded, so nontriviality is a separate input.
+
 \noindent Blocks met by the sources carry no weight, and the constant may grow exponentially in their number, but not faster. Since $|X|\le|X\setminus N_S|+n$, \eqref{w:eq:P1ex} is equivalent, after replacing $K$ by $Ke^b$, to the same bound with weight $e^{b|X|}$. What matters is the growth of the constant with $n$, not the exemption. The following stronger form was \textup{(P1$'$)} up to release r15.
 
 \begin{definition}[(P1$'_{\mathrm{unif}}$) The uniform-constant form]\label{w:def:P1unif}
@@ -308,11 +312,12 @@ The lemma bounds the size of $G_{12}$. With the constant $a_0K^{|N_S|}$ of \hlin
 
 
 \begin{hypothesis}[(P2) Central covariance]\label{w:hyp:P2}
-For every $X$ and every $m\in C^1(\Lambda;\Z_N)$ with $\delta m=0$ on all plaquettes of $R(X)$,
+Let every $F_i\in\cA$ be homogeneous (Definition~\ref{w:def:hull}), $F_i(z^mU)=z^{q_i(m)}F_i(U)$ for all $m\in C^1(\Lambda;\Z_N)$. For every $X$ and every $m$ with $\delta m=0$ on all plaquettes of $R(X)$,
 \[
-\Phi\big(X;(z^{q_i(m)}J_i)_i\big)=\Phi(X;J),\qquad q_i(m)=\text{the phase exponent of }F_i\text{ under }U\mapsto z^mU.
+\Phi\big(X;(z^{q_i(m)}J_i)_i\big)=\Phi(X;J).
 \]
 \end{hypothesis}
+\noindent\emph{How to read \textup{(P2)}.} (a) It does not say that $q_i(m)=0$. For a Wilson loop $q_i(m)=k_i\langle m,C_i\rangle$. This vanishes on coboundaries $m=\delta\alpha$, because $\partial C_i=0$. It need not vanish on a cocycle of $R(X)$ when $C_i$ is not a boundary mod $N$ in $R(X)$, and that is the case in which \textup{(P2)} has content. (b) The left side is $\Phi(X;\cdot)$ at different sources, and the equality is not a consequence of $z^{q_i(m)}=1$. It is a hypothesis for a general representation, and it is proved for the free-boundary activities (Theorem~\ref{w:thm:freeMob}(iv), Proposition~\ref{w:prop:freeMobH}(iv)) by the substitution $U\mapsto z^mU$ under the integral. (c) The integrand is covariant: a central substitution of the field equals a change of the sources, $e^{J_iF_i(z^mU)}=e^{(z^{q_i(m)}J_i)F_i(U)}$. After integration over the field only the sources carry a charge, so there is no factor on the right. Equivalently, $(z^{\sum_i\alpha_iq_i(m)}-1)\,\partial_J^\alpha\Phi(X;0)=0$ for every $\alpha$: a coefficient of nonzero total charge vanishes, and one of zero total charge is unrestricted. (d) Disorder and 't~Hooft operators are not in $\cA$ and are not covered.
 \begin{mainA}\label{w:thm:A}
 Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$ with constants $a_0,b,r,K$. Uniformly in $a\le a_*$ on the trajectory, and for (a), (c), (d) uniformly in the torus, each item holds under the hypotheses stated in it: (a) and (b) under \textup{\hlink{w:hyp:P1}{(P1$'$)}} alone; (c) and (d) if \textup{\hlink{w:hyp:P2}{(P2)}} holds for the same activities; (e) passes (a)--(c) to limits as stated there.
 \textup{(a)} \emph{clustering:} for source data $(F,H_F)$, $(G,H_G)$, with $n$ the number of blocks meeting $H_F\cup H_G$,

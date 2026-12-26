@@ -1,0 +1,1131 @@
+\section{The 19-path blocking step at weak coupling}\label{bk:sec}
+\noindent\emph{Status.} The results of this section date from 21--25 December 2026. The proofs were checked by the author. No independent expert has verified them, and PROVED is to be read with this in mind. Steps marked computer-assisted rest on programs in \texttt{anc/weak\_coupling/}, which have not been reproduced independently. All estimates concern large $\beta$ and hold for $U(1)$ as well. They give no mass gap and no confinement. Several constants are extremely large or are not computed.
+
+\noindent\emph{Contents.} Sections~\ref{bk:lf}--\ref{bk:sb}: large fields and lifting. Section~\ref{cq:sec:soft}: why the coarse Hessian has no volume-uniform margin. Sections~\ref{fb:sec}--\ref{rc2:sec}: the conditional law on a fibre, ending in the relative coercivity of the small-field effective action (Theorem~\ref{rc2:thm:main}). The large-field estimates have not been combined with these small-field results. Steps beyond the first are controlled only at fixed depth, with constants that deteriorate.
+
+\subsection{A weighted energy estimate on the fibre}\label{bk:lf}
+Proposition~\ref{w:prop:fibrecons}(iii) is not uniform in the volume. A local estimate on the fibre is obtained by comparing with a configuration that agrees with the sample outside a finite region and with the cell-constant embedding $F_V$ inside. The coarse field fixes the gauge cell by cell, so no global gauge fixing of a shell, and neither \textup{(EXT)} nor \textup{(G$_\eta$)}, is needed.
+
+\emph{Setting.} $L=3$, $2\le N\le12$, on a torus $\Lambda$ of any size, with $Q$ the $19$-path map and $\mu_V=\mu_\beta(\cdot\mid Q=V)$. A plaquette is \emph{based} in the cell containing its lowest corner. For $\theta>0$ let $B_\theta(c)$ be the event that $\sigma(U_p)>\theta$ for some $p$ based in $c$. Distances between cells are $\ell^\infty$ in coarse units. For a finite set $X$ of cells let $C_R$ be the cells within distance $R$ of $X$. All norms are Hilbert--Schmidt. They are invariant under left and right multiplication by unitaries, so for unitaries
+\begin{equation}\label{lf:eq:prod}
+|a_1\cdots a_n-b_1\cdots b_n|\le\sum_i|a_i-b_i|,\qquad |AuB-Au'B|=|u-u'| .
+\end{equation}
+On the set $\det A_b\in(-\infty,0]$, where $\Pi$ is not defined or not smooth, put $Q_b=\mathbf 1$. The next lemma shows that this convention plays no role.
+
+\begin{lemma}[Haar measure on the fibre]\label{lf:lem:fibre}
+Let $\mathfrak T$ be a set of coarse bonds, and fix all links except the $19$ designated interior links of each $b\in\mathfrak T$. For $k\in SU(N)^{\mathfrak T}$ let $\tau_k$ move the designated links so that $g_{b,r}\mapsto g_{b,r}k_b$ for every $r$, $b\in\mathfrak T$. Let $G_{\mathfrak T}=\{\det A_b\notin(-\infty,0]\ \forall b\in\mathfrak T\}$. Then, for every value of the fixed links:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $\tau$ is an action by Haar-preserving maps, $G_{\mathfrak T}$ is $\tau$-invariant and has full Haar measure, and $Q_b(\tau_kU)=Q_b(U)k_b$ on $G_{\mathfrak T}$;
+\item the law $\lambda_V$ of $\tau_{Q(U)^{-1}V}U$, with the designated links Haar distributed, is a version of the conditional law of Haar measure given $Q_b=V_b$, $b\in\mathfrak T$;
+\item for \emph{every} $V$, $\lambda_V$ is a probability measure with $\lambda_V(G_{\mathfrak T}\cap\{Q_b=V_b\ \forall b\in\mathfrak T\})=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By Lemma~\ref{w:lem:private} the designated link $u$ of $(b,r)$ lies on $\gamma_{b,r}$ and on no other path. So $g_{b,r}=AuB$ with $A,B$ fixed, and $\tau_k$ is $u\mapsto uBk_bB^{-1}$, which preserves Haar measure and is an action. It is not transitive on the $19$ links of $b$, and this is not needed; what is used is that it moves $Q_b$ by right translation. Indeed $A_b\mapsto A_bk_b$, so $\det A_b$ is unchanged and $G_{\mathfrak T}$ is invariant, and Lemma~\ref{w:lem:polar}(i) gives the equivariance. \emph{Full measure:} the $g_{b,r}$ are independent and Haar (Lemma~\ref{w:lem:iidHaar}), and $D=\det A_b$ is real-analytic on the connected manifold $SU(N)^{19}$. For $N=2$, $A_b$ is a nonnegative multiple of an element of $SU(2)$, so $D\ge0$, and $\{D=0\}$ is null because $D\not\equiv0$. For $N\ge3$ the exceptional set lies in $\{\operatorname{Im}D=0\}$, which is null once $\operatorname{Im}D\not\equiv0$. Take $g_{b,r}=\mathbf 1$ for $r\ne0$ and $g_{b,0}=\operatorname{diag}(e^{it},e^{it},e^{-2it},1,\dots,1)$. With $\phi(t)=\arg(18+e^{it})=\frac t{19}+ct^3+O(t^5)$, $c<0$, the argument of $D$ is $2\phi(t)-\phi(2t)=-6ct^3+O(t^5)\ne0$ for small $t>0$.
+
+(ii) All integrals may be restricted to $G_{\mathfrak T}$. Averaging over $k$ and substituting $k=Q(U)^{-1}k'$,
+\[
+\int F(U)\varphi(Q(U))\,dU=\int\!dU\!\int\!dk\,F(\tau_kU)\varphi(Q(U)k)=\int\!dk'\,\varphi(k')\int\!dU\,F(\tau_{Q(U)^{-1}k'}U).
+\]
+(iii) For $U\in G_{\mathfrak T}$, $\tau_{Q(U)^{-1}V}U\in G_{\mathfrak T}$ by invariance, and its $Q$ is $V$ by equivariance.
+\end{proof}
+\noindent So the conditional law has no Jacobian factor to be bounded, including near the singular set of $\Pi$.
+
+\emph{Regions.} Let $\mathcal N_R$ consist of the links with an endpoint in $C_R$, together with the designated links of every bond $b$ one of whose paths contains such a link. A designated link lies on one path, so $\mathcal N_R$ is \emph{saturated}: if a path of $b$ contains a link of $\mathcal N_R$, then all designated links of $b$ are in $\mathcal N_R$. Let $\mathfrak T_R$ be the set of these $b$. The vertices of the paths of one bond lie in cells at mutual distance at most $2$, so the links of $\mathcal N_R$ have their endpoints in $C_{R+2}$. Let $P(\mathcal N_R)$ be the plaquettes with a link in $\mathcal N_R$, and $\mathrm P(C)$ the plaquettes with a vertex in $C$. Then $\mathrm P(C_R)\subseteq P(\mathcal N_R)$.
+
+\begin{lemma}[Competitor on the fibre]\label{lf:lem:comp}
+Let $Q(U)=V$ with $A_b(U)\in\mathcal D$ for all $b$, and $R\ge3$. There is $v$ with $Q(v)=V$, $v=U$ outside $\mathcal N_R$, $g_{b,r}(v)=V_b$ for all $b\in\mathfrak T_R$ and all $r$, and
+\[
+\sum_{p\in P(\mathcal N_R)}\sigma(v_p)\ \le\ C_1\Big(\sum_{p\in\mathrm P(C_{R+8})\setminus\mathrm P(C_{R-3})}\sigma(U_p)\ +\sum_{P}\sigma(V_P)\Big),
+\]
+where $P$ runs over the coarse plaquettes with a corner (a cell) in $C_{R+8}$. No smallness of $U$ or $V$ is assumed.
+\end{lemma}
+\begin{proof}
+Let $h\in\mathcal G_0$ be the cell-axial gauge of $U$ (Theorem~\ref{w:thm:NLBP}) and $U'=h\cdot U$. Let $v'=U'$ outside $\mathcal N_R$. On $\mathcal N_R$ put $v'=F_V$, except on designated links. Each path of $b\in\mathfrak T_R$ contains exactly one designated link and no designated link of another path. Choose its value so that $g_{b,r}(v')=V_b$. Put $v=h^{-1}\cdot v'$.
+
+\emph{Fibre.} Outside $\mathcal N_R$, $v=U$. For $b\in\mathfrak T_R$ all $19$ holonomies equal $V_b$, so $Q_b(v')=V_b$. For $b\notin\mathfrak T_R$ the paths avoid $\mathcal N_R$, and $Q_b(v')=Q_b(U')=V_b$. Since $h=\mathbf 1$ at coarse sites, $Q(v)=V$ and $g_{b,r}(v)=V_b$ on $\mathfrak T_R$.
+
+\emph{Links.} Put $\Delta_e=|v'_e-(F_V)_e|$. If $e\notin\mathcal N_R$, Theorem~\ref{w:thm:NLBP}(i),(ii) give $\Delta_e\le\sum_pm_e(p)|U_p-\mathbf 1|$ with $\sum_pm_e(p)\le8\sqrt N\cdot22.74$. The $p$ with $m_e(p)>0$ have their vertices within distance $2$ of the cells of $e$, and these cells are not in $C_R$, so $p\notin\mathrm P(C_{R-3})$. If $e\in\mathcal N_R$ is not designated, $\Delta_e=0$. If $e$ is the designated link of $(b,r)$, write the holonomy as $AuB$ with $u$ the value at $e$. The path has at most $2+3+2=7$ links, so at most six others, and none of these is designated. By \eqref{lf:eq:prod},
+\[
+\Delta_e=\big|\,g_{b,r}(v'\text{ with }(F_V)_e\text{ at }e)-V_b\,\big|\le\sum_{e'\ne e}\Delta_{e'}+|g_{b,r}(F_V)-V_b| .
+\]
+\emph{Path comparison.} A cell is $x_c+\{0,1,2\}^4$, so a transverse step $+\hat\nu$ from a coarse site is intra-cell and a step $-\hat\nu$ is crossing. Let $n_-\in\{0,1,2\}$ be the number of negative steps of $r$. In $F_V$ the path $(b,r)$ has the holonomy of the coarse path that makes the $n_-$ negative steps, then one step along $\hat\mu$, then returns. If $n_-=0$ this is $V_b$. If $n_-=1$, with step $-\hat\nu$, the holonomy is $wV_{b'}w'$, where $wV_{b'}w'V_b^{-1}$ is the holonomy of the boundary of one coarse plaquette $P$, so its distance to $V_b$ is $|V_P-\mathbf 1|$. If $n_-=2$, replace the innermost three factors by one bond and then use the previous case: the distance is at most $|V_P-\mathbf 1|+|V_{P'}-\mathbf 1|$. So the last term is at most a sum of at most two $|V_P-\mathbf 1|$, with $P$ having a corner within distance $2$ of the cells of $b$.
+
+\emph{Plaquettes.} A fine plaquette of $F_V$ is $\mathbf 1$ or $V_P$ for one $P$. So $|v'_p-\mathbf 1|\le|V_{P(p)}-\mathbf 1|+\sum_{e\in p}\Delta_e$. All links and plaquettes entering for $p\in P(\mathcal N_R)$ have a vertex in $C_{R+8}$.
+
+\emph{Multiplicities.} Let $z_q$ stand for the numbers $|U_q-\mathbf 1|$ ($q$ a fine plaquette of the layer) and $|V_q-\mathbf 1|$ ($q$ a coarse plaquette), and let $w=8\sqrt N\cdot22.74$. The link bounds give $\Delta_e\le\sum_qk_e(q)z_q$ with $\sum_qk_e(q)\le6w+2$. Hence $|v'_p-\mathbf 1|\le\sum_qK(p,q)z_q$ with $K\ge0$ and
+\[
+\sum_qK(p,q)\le T_N:=1+4(6w+2)=24w+9 .
+\]
+If $K(p,q)>0$, then $q$ has a corner within cell distance $6$ of the base cell of $p$: at most $1$ from $p$ to a link $e$, at most $2$ along a path, at most $2$ for the support of $m_{e'}$ or for $P$, and $1$ for the corner. A cell is the base cell of $81\cdot6=486$ plaquettes, so for each $q$ at most $486\cdot13^4$ plaquettes $p$ have $K(p,q)>0$, and each such $K(p,q)\le T_N$. By Cauchy--Schwarz,
+\[
+\sum_p|v'_p-\mathbf 1|^2\le T_N\sum_{p,q}K(p,q)z_q^2\le486\cdot13^4\,T_N^2\sum_qz_q^2 .
+\]
+Divide by $2N$, and use $\sigma(v_p)=\sigma(v'_p)$. This proves the lemma with
+\begin{equation}\label{lf:eq:C1}
+C_1(N)=486\cdot13^4\,\big(24\cdot8\sqrt N\cdot22.74+9\big)^2,
+\end{equation}
+which depends on $N$ only, not on $R$, $X$, $U$, $V$ or the torus.
+\end{proof}
+
+\emph{Weights.} Put $\kappa=\frac1{16C_1}$, $\lambda=1+\kappa$, $M_j=(24j+25)^4$. For a finite set $X$ of cells let $E_X(U)=\sum_{p\in\mathrm P(X)}\sigma(U_p)$, and define the \emph{weighted coarse energy}
+\[
+\mathcal V^{\mathrm w}(X)=\sum_P\lambda^{-j_X(P)}\,\sigma(V_P),\qquad j_X(P)=\min\{j\ge0:\ P\text{ has a corner in }C_{12(j+1)}\},
+\]
+the sum over all coarse plaquettes. The weight decays exponentially in the distance from $X$. For $\theta\in(0,1]$ put
+\[
+\delta_j^2=\frac{N\theta}{1.6\times10^7M_j},\qquad s_j(\theta)=648\,M_j\Big(d_G\log\frac1{\delta_j}+\log\frac1{\kappa_N}\Big),\qquad S(\theta)=\sup_{j\ge0}\lambda^{-j}s_j(\theta).
+\]
+Since $M_j$ is polynomial in $j$, $S(\theta)\le C_2(1+\log\frac1\theta)$ and $C_3:=24\sum_{j\ge0}\lambda^{-j}M_j<\infty$, with $C_2,C_3$ depending on $N$ only.
+
+\begin{theorem}[Weighted energy estimate at the bare step]\label{lf:thm:main}
+Let $\theta\in(0,1]$ and $\beta\theta\ge8S(\theta)$. Then for every torus, every finite set $X$ of cells, almost every $V$ and every $h\ge\theta|X|$,
+\begin{equation}\label{lf:eq:main}
+\mu_\beta\big(E_X\ge h\ \big|\ Q=V\big)\ \le\ \exp\Big(-\beta\big(\tfrac14h-2C_1\mathcal V^{\mathrm w}(X)\big)\Big).
+\end{equation}
+Reflection positivity is not used, and nothing is assumed on $V$, on the fine field, or on the shape of $X$.
+\end{theorem}
+\begin{proof}
+Write $a_j(U)=E_{C_{12j}}(U)$, so $a_0=E_X$. On $\{a_0\ge h\}$ let $T$ be the least $j\ge0$ with $a_{j+1}\le\lambda a_j$. It is finite, since the $a_j$ are bounded on a finite torus. By minimality
+\begin{equation}\label{lf:eq:growth}
+a_j\ge\lambda^ja_0\ge\lambda^jh\qquad\text{on }\mathcal A_j:=\{a_0\ge h,\ T=j\}.
+\end{equation}
+
+\emph{Step 1: conditioning.} Fix $j$, put $R=12j+4$, $\mathcal N=\mathcal N_R$, and condition on $V$ and on the links $\xi$ outside $\mathcal N$. For $b\notin\mathfrak T_R$, $Q_b$ depends on $\xi$ only. By Lemma~\ref{lf:lem:fibre}, applied with $\mathfrak T=\mathfrak T_R$ and with the remaining links of $\mathcal N$ Haar distributed, the conditional law is $Z^{-1}e^{-\beta E}\,d\lambda_V$, with $E(U)=\sum_{p\in P(\mathcal N)}\sigma(U_p)$, $\lambda_V$ a probability measure on the fibre, and $Z=\int e^{-\beta E}d\lambda_V$.
+
+\emph{Step 2: null sets.} Let $G$ be the event that $\det A_b\notin(-\infty,0]$ for every coarse bond $b$. For $b\in\mathfrak T_R$ the condition holds $\lambda_V$-almost surely, for every $\xi$ and $V$, by Lemma~\ref{lf:lem:fibre}(iii). For $b\notin\mathfrak T_R$ it is a condition on $\xi$ alone, and it holds almost surely under $\mu_\beta$, which is absolutely continuous with respect to Haar measure. So for almost every $(\xi,V)$,
+\begin{equation}\label{lf:eq:null}
+\int_{\mathcal A_j}e^{-\beta E}\,d\lambda_V=\int_{\mathcal A_j\cap G\cap\{Q=V\}}e^{-\beta E}\,d\lambda_V .
+\end{equation}
+
+\emph{Step 3: energy.} Let $m$ be the infimum of $E$ over the configurations in $\mathcal A_j\cap G\cap\{Q=V\}$ with exterior $\xi$. If there are none, the conditional probability of $\mathcal A_j$ is $0$. Otherwise the numerator is at most $e^{-\beta m}$, and $m\ge\lambda^jh>0$ by \eqref{lf:eq:growth}, since $E\ge a_j$. Pick such a $U^0$ with $E(U^0)\le2m$, and let $v$ be its competitor from Lemma~\ref{lf:lem:comp}. Here $\mathrm P(C_{R+8})=\mathrm P(C_{12(j+1)})$ and $\mathrm P(C_{R-3})\supseteq\mathrm P(C_{12j})$, so the layer sum is at most $a_{j+1}(U^0)-a_j(U^0)\le\kappa a_j(U^0)\le2\kappa m$, and
+\[
+E(v)\le2C_1\kappa m+C_1\mathcal V_j=\tfrac18m+C_1\mathcal V_j,\qquad\mathcal V_j:=\sum_{P:\,j_X(P)\le j}\sigma(V_P)\le\lambda^j\,\mathcal V^{\mathrm w}(X).
+\]
+
+\emph{Step 4: entropy.} We have $|\mathcal N|\le8\cdot81\,M_j|X|=648\,M_j|X|$ and $|P(\mathcal N)|\le1944\,M_j|X|$. Write $\delta=\delta_j$, and let $U$ satisfy $|U_e-v_e|\le\delta$ on $\mathcal N$. For $b\in\mathfrak T_R$ a path has at most $7$ links and $g_{b,r}(v)=V_b$, so \eqref{lf:eq:prod} gives $|g_{b,r}(U)-V_b|\le7\delta$, hence $|A_b(U)-V_b|\le7\delta\le\frac1{4N}$; the last inequality follows from $\delta^2\le N/(1.6\times10^7\cdot25^4)$ and $N\le12$. On this ball, which is convex, $s_{\min}\ge\frac34$, so by Lemma~\ref{w:lem:polar}(ii),(iii) $|Q_b(U)-V_b|\le\frac43\cdot7\delta\le10\delta$. With $k_b=Q_b(U)^{-1}V_b$, $\tau_k$ moves the designated link $u$ of $(b,r)$ by $|uBk_bB^{-1}-u|=|k_b-\mathbf 1|=|V_b-Q_b(U)|\le10\delta$. So
+\[
+\lambda_V\big\{U:|U_e-v_e|\le11\delta\ \forall e\in\mathcal N\big\}\ \ge\ (\kappa_N\delta^{d_G})^{|\mathcal N|}\ \ge\ e^{-s_j|X|}.
+\]
+On this set $|U_p-\mathbf 1|\le|v_p-\mathbf 1|+44\delta$, so $\sigma(U_p)\le2\sigma(v_p)+1936\,\delta^2/N$, and, since $1936\cdot1944=3\,763\,584\le\frac14\cdot1.6\times10^7$,
+\[
+E(U)\le2E(v)+\tfrac{1936\cdot1944}N\,\delta^2M_j|X|\le\tfrac14m+2C_1\mathcal V_j+\tfrac14\theta|X| .
+\]
+
+\emph{Step 5: ratio.} Since $\theta|X|\le h\le\lambda^jh\le m$, the conditional probability of $\mathcal A_j$ is at most
+\[
+\exp\big(-\tfrac12\beta m+2C_1\beta\mathcal V_j+s_j|X|\big)\le\exp\Big(-\lambda^j\beta\big(\tfrac12h-2C_1\mathcal V^{\mathrm w}(X)\big)+\lambda^jS(\theta)|X|\Big),
+\]
+and $S(\theta)|X|\le\frac18\beta\theta|X|\le\frac18\beta h$.
+
+\emph{Step 6: sum over the layers.} Put $x=\frac18\beta h$ and $y=\beta(\frac14h-2C_1\mathcal V^{\mathrm w}(X))$. If $y\le0$ there is nothing to prove. If $y>0$, averaging over $\xi$ and summing,
+\[
+\mu_\beta(E_X\ge h\mid Q=V)\le\sum_{j\ge0}e^{-\lambda^j(x+y)}\le e^{-y}\sum_{j\ge0}e^{-(1+\kappa j)x}\le e^{-y}\,e^{-x}\Big(1+\frac{16C_1}x\Big)\le e^{-y} .
+\]
+The last step uses $x\ge S(\theta)\ge s_0(\theta)\ge10^9$ and $C_1(N)\le10^{16}$ for $N\le12$.
+\end{proof}
+
+\noindent\emph{Why nothing is lost.} The cheap layer may be far from $X$, and the region inside it is then large. But by \eqref{lf:eq:growth} it is reached only if the energy has grown by the factor $\lambda^j$, which dominates the volume $M_j$. A union bound over all layers up to a fixed $J$ ignores this and loses a factor $J^4\sim(\log\frac1\theta)^4$ in the entropy and in the admissible coarse field.
+
+\begin{corollary}[Fine energy controlled by coarse energy, with a decaying kernel]\label{lf:cor:energy}
+Under the hypotheses of Theorem~\ref{lf:thm:main}, for almost every $V$,
+\begin{align*}
+\E_\beta\big[e^{\beta E_X/8}\,\big|\,Q=V\big]&\le2\exp\big(\tfrac18\beta\theta|X|+2C_1\beta\mathcal V^{\mathrm w}(X)\big),\\
+\E_\beta\big[E_X\,\big|\,Q=V\big]&\le2\theta|X|+\sum_PK(X,P)\,\sigma(V_P),
+\end{align*}
+with $K(X,P)=16\,C_1\lambda^{-j_X(P)}$. For $\beta\ge\beta_0(N)$ one may take $\theta=\theta_\beta:=C_4\,\beta^{-1}\log\beta$, with $C_4,\beta_0$ depending on $N$ only.
+\end{corollary}
+\begin{proof}
+Put $h_0=\theta|X|+16C_1\mathcal V^{\mathrm w}(X)$. By \eqref{lf:eq:main},
+\[
+\E[e^{\beta E_X/8}\mid V]\le e^{\beta h_0/8}+\int_{h_0}^\infty\tfrac\beta8e^{\beta h/8}\,e^{-\beta h/4+2C_1\beta\mathcal V^{\mathrm w}}dh=e^{\beta h_0/8}+e^{-\beta h_0/8+2C_1\beta\mathcal V^{\mathrm w}}\le2e^{\beta h_0/8}.
+\]
+Jensen's inequality gives $\E[E_X\mid V]\le h_0+\frac8\beta\log2$, and $\beta\theta\ge8S(\theta)$ makes the last term at most $\theta|X|$. Finally $\beta\theta_\beta=C_4\log\beta\ge8C_2(1+\log\frac1{\theta_\beta})$ for $C_4=16C_2$ and $\beta$ large.
+\end{proof}
+
+\begin{corollary}[Large fields over a good coarse field]\label{lf:cor:log}
+Let $\beta\theta\ge8S(\theta)$. If $\mathcal V^{\mathrm w}(X)\le\frac{\theta|X|}{16C_1}$, in particular if $\sigma(V_P)\le\frac{\theta}{16C_1C_3}$ for every $P$, then
+\[
+\mu_\beta\Big(\bigcap_{c\in X}B_\theta(c)\ \Big|\ Q=V\Big)\le e^{-\beta\theta|X|/8}.
+\]
+So the threshold for a good coarse field is a fixed multiple, depending on $N$ only, of the threshold for a bad fine cell. With $\theta=A\beta^{-1}\log\beta$ the bound is $\beta^{-A|X|/8}$, for every $A\ge C_4$ and $\beta\ge\beta_0(A,N)$.
+\end{corollary}
+\begin{proof}
+On the event $E_X\ge\theta|X|$, because a plaquette is based in one cell. Each cell is a corner of $24$ coarse plaquettes and $|C_{12(j+1)}|\le M_j|X|$, so $\sum_P\lambda^{-j_X(P)}\le C_3|X|$. Use \eqref{lf:eq:main} with $h=\theta|X|$.
+\end{proof}
+
+\begin{corollary}[Chart events]\label{lf:cor:LF}
+Let $\mathsf{LF}_\rho(c)$ and $\eta(\rho)\le1$ be as in Corollary~\ref{w:cor:LFbare}, and let $\theta=\eta(\rho)/2401^2$ satisfy $\beta\theta\ge8S(\theta)$. Then, with $X'$ the set of cells within distance $3$ of $X$,
+\[
+\mu_\beta\Big(\bigcap_{c\in X}\mathsf{LF}_\rho(c)\ \Big|\ Q=V\Big)\le\exp\Big(-\frac{\beta\,\eta(\rho)}{9604}|X|+2C_1\beta\,\mathcal V^{\mathrm w}(X')\Big).
+\]
+\end{corollary}
+\begin{proof}
+$\mathsf{LF}_\rho(c)$ forces $\sigma(U_p)>\eta(\rho)$ for some $p$ based within distance $3$ of $c$, and one $p$ serves at most $7^4=2401$ cells $c$. So $E_{X'}\ge h:=\eta(\rho)|X|/2401\ge\theta|X'|$. Use \eqref{lf:eq:main} for $X'$.
+\end{proof}
+
+\begin{remark}[Scope]\label{lf:rem:scope}
+\textup{(i)} \emph{What is new.} Corollary~\ref{w:cor:LFbare} bounds the joint probability of large fields by reflection positivity. The results above bound the conditional law given the coarse field, uniformly in the volume and without reflection positivity. They supersede the last sentences of Proposition~\ref{w:prop:fibrecons}, and for the bare step they answer Remark~\ref{pz:rem:ext}(iii).
+\textup{(ii)} \emph{A condition on $V$ is needed for smallness.} By Theorem~\ref{w:thm:NLBP}(iv) a large $\sigma(V_P)$ forces bad cells below it. There is no contradiction with Proposition~\ref{pz:prop:bianchi}: the conditioning is on $V$, not on the realized values of neighbouring blocks.
+\textup{(iii)} \emph{Constants.} All constants depend on $N$ only and are explicit but crude: $C_1\approx5\times10^{14}$ for $N=2$. The result is asymptotic in $\beta$ and has no numerical use as it stands.
+\textup{(iv)} \emph{Later steps.} Iterating Corollary~\ref{lf:cor:energy} needs two things that are not proved. First, the same estimate for the law of $V$, which is not a Wilson measure. Second, control of the \emph{product} of the kernels. A bound $\sup_k\sup_X\sum_PK_k(X,P)e^{\alpha d(X,P)}<\infty$ is not enough: if $e_k\le Ke_{k+1}+r$ with a constant $K>1$, the bound after $n$ steps grows like $K^n$, and $n\to\infty$ as $a\to0$. What must stay bounded is the constant for the composite of $n$ steps, not a product of one-step norms: with the exact minimizer the linearized one-step constant is already $3.48$, while the composite is bounded uniformly in $n$ (Theorem~\ref{ue:thm:main}, for small coarse fields).
+\textup{(v)} \emph{Not addressed.} The effective interaction, \hyperref[uv:hyp:Rem]{\textup{(Rem)}}, the model with both $V$ and the environment $W$ frozen, the crossover, the gap and confinement. The argument does not use that $G$ is non-abelian.
+\end{remark}
+
+\subsection{The constrained minimizer}\label{bk:mn}
+Notation is that of the weighted energy estimate. Fix $V$, a region $\mathcal N=\mathcal N_R$ and the links $\xi$ outside it. Let $\mathcal F$ be the set of configurations with exterior $\xi$, $Q=V$, and $\det A_b\notin(-\infty,0]$ for all $b$. Put $E(W)=\sum_{p\in P(\mathcal N)}\sigma(W_p)$ and $E_*(V,\xi)=\inf_{\mathcal F}E$.
+
+\begin{proposition}[Laplace bounds with the true minimum]\label{mn:prop:laplace}
+Let $Z(V,\xi)=\int e^{-\beta E}d\lambda_V$. Then $-\beta^{-1}\log Z\ge E_*$. Suppose there are $W\in\mathcal F$ with $E(W)$ arbitrarily close to $E_*$ and $\sigma(W_p)\le\sigma_0:=\frac1{2N(48N)^2}$ on the plaquettes of the ladders between the $19$ paths of each $b\in\mathfrak T_R$. Then for $0<\eta\le1$ and $0<\delta\le\frac1{56N}$,
+\[
+-\frac1\beta\log Z\ \le\ (1+\eta)E_*+\Big(1+\frac1\eta\Big)\frac{968\,\delta^2}N|P(\mathcal N)|+\frac{|\mathcal N|}\beta\Big(d_G\log\frac1\delta+\log\frac1{\kappa_N}\Big).
+\]
+With $\delta=\beta^{-1/2}$ the error is $O_{N,\eta}(\beta^{-1}\log\beta)$ per link.
+\end{proposition}
+\begin{proof}
+The first bound holds because $\lambda_V$ is a probability measure carried by $\mathcal F$. For the second, let $W$ be as assumed. The loop $\gamma_{b,r}\gamma_{b,0}^{-1}$ is spanned by at most $6$ plaquettes, so $|g_{b,r}(W)-g_{b,0}(W)|\le6\sqrt{2N\sigma_0}=\frac1{8N}$. If $|U_e-W_e|\le\delta$ on $\mathcal N$, then $A_b(U)$ lies in the ball of radius $\frac1{8N}+7\delta\le\frac1{4N}$ about the unitary $g_{b,0}(W)$, where $s_{\min}\ge\frac34$. So $|Q_b(U)-V_b|\le\frac43\cdot7\delta\le10\delta$, and $\tau_{Q(U)^{-1}V}$ moves designated links by at most $10\delta$. Hence $\lambda_V\{|U_e-W_e|\le11\delta\ \forall e\in\mathcal N\}\ge(\kappa_N\delta^{d_G})^{|\mathcal N|}$. On this set $|U_p-\mathbf 1|\le|W_p-\mathbf 1|+44\delta$. Use $(x+y)^2\le(1+\eta)x^2+(1+\frac1\eta)y^2$ and divide by $2N$.
+\end{proof}
+
+\begin{remark}\label{mn:rem:easy}
+No minimizer has to be attained, unique, or chosen measurably. The bounds are stated for each $(V,\xi)$, they contain only the number $E_*$, and near-minimizers suffice. A bound on the constrained Hessian is not needed either. The hypothesis on $\sigma(W_p)$ is what remains; where it fails, the competitor of Lemma~\ref{lf:lem:comp} is used. Minimality alone gives $E_*\le E(v)$, so the same constant $C_1$ and no better one.
+\end{remark}
+
+\emph{Linearized blocking.} Let $D$ be the linearization of the $19$-path map at the trivial field, acting on real link fields $A$ on the fine lattice (one colour component), and $\mathcal K(A)=\sum_p|(dA)_p|^2$, on each lattice with its own plaquettes. For $n\ge1$ let
+\[
+\mathcal S_n(B)=\min\{\mathcal K(A):\ D^nA=B\},
+\]
+where $D^n$ is the $n$-fold blocking, $L=3$, $d=4$.
+
+\begin{proposition}[Uniform bound over all depths]\label{mn:prop:uniform}
+There is $C_{\mathrm{cl}}<\infty$, independent of $n$ and of the torus, with $\mathcal S_n(B)\le C_{\mathrm{cl}}\,\mathcal K(B)$ for every $n$ and $B$. One can take $C_{\mathrm{cl}}=6200$.
+\end{proposition}
+\begin{proof}
+Let $D(k)$ be the $4\times4$ symbol of $D$. Gauge covariance, $D\nabla=\nabla_{\mathrm c}$ with $\nabla_{\mathrm c}\lambda$ the coarse gradient of $\lambda$ restricted to coarse sites, shows that $\mathcal S_n$ is gauge invariant. For coarse momentum $p\ne0$ let $\mathsf T$ be an isometry onto the complement of the coarse pure gauge direction. By duality $\mathcal S_n$ is the form $(\mathsf T^*G_n(p)\mathsf T)^{-1}$, where
+\[
+G_n(p)=3^{-4}\sum_mD(k_m)G_{n-1}(k_m)D(k_m)^*,\qquad k_m=\tfrac{p+2\pi m}3,\qquad G_0(k)=\hat k^{-2}\mathbf 1 ;
+\]
+the longitudinal part of $G_0$ is mapped to coarse pure gauge fields, which $\mathsf T$ removes. All terms are nonnegative. Keep only $m=0$ at each level, with $p\in[-\pi,\pi]^4$. Since $\hat k^2\le|k|^2$,
+\[
+G_n(p)\ \ge\ 81^{-n}\,\frac{9^n}{|p|^2}\prod_{j=1}^ns_{\min}(D(p/3^j))^2\ =\ \frac1{|p|^2}\prod_{j=1}^n\Big(\tfrac13s_{\min}(D(p/3^j))\Big)^2 .
+\]
+On transverse fields $\mathcal K$ has symbol $\hat p^2\ge\frac4{\pi^2}|p|^2$. So $C_{\mathrm{cl}}\le\frac{\pi^2}4\prod_{j\ge1}(\frac13s_{\min})^{-2}$, and it remains to bound the product. We have $D(0)=3\cdot\mathbf 1$, and the first-order term of $D$ is $i$ times a real symmetric matrix, which cannot decrease $s_{\min}$. With $\|\sum_t|w_t||o_t|_1^2\|\le50.1$ for the second moments of the stencil,
+\[
+\tfrac13s_{\min}(D(k))\ge1-8.35\,|k|_\infty^2 .
+\]
+This gives a convergent product over $j\ge4$, at least $0.985$. For $j=1,2,3$, that is $|k|_\infty\le\frac\pi3,\frac\pi9,\frac\pi{27}$, a subdivision into boxes with the Lipschitz bound $18.25$ for $D$ gives $\frac13s_{\min}\ge0.03,\,0.75,\,0.9$ (\texttt{cert.py}). For $p=0$ both sides vanish.
+\end{proof}
+\noindent The three bounds for $j\le3$ are computer-assisted, in floating-point arithmetic without interval control of rounding.
+
+\begin{remark}[What this says about the later steps]\label{mn:rem:steps}
+\textup{(i)} \emph{Numerical values.} On a momentum grid $\sup_B\mathcal S_n/\mathcal K$ is $3.48$ for $n=1$ and $5.43$ for $n=2$; at $p=(\pi,\pi,\pi,\pi)$ the largest eigenvalue is $2.97$, $5.22$, $6.13$ for $n=1,2,3$. For $p\to0$ all eigenvalues tend to $1$.
+\textup{(ii)} \emph{The one-step norm is not close to $1$.} So a bound by the product of one-step norms grows like $3.48^n$ and is useless, although the composite is bounded. A condition that each step have norm $1$ plus a summable error cannot be met in this norm. The quantity to control is the minimum over the fibre of the \emph{composite} map, that is, the effective action measured against the Wilson action of the block field, as in Ba{\l}aban's method \cite{Bal87,Bal88b}.
+\textup{(iii)} \emph{Limits.} The proposition is linear, classical and group-blind: it holds for $U(1)$. It does not control the nonlinear terms, the fluctuation integral, large fields at later steps, or the running of the coupling.
+\end{remark}
+
+\subsection{Uniform nonlinear lifting}\label{bk:ue}
+We prove that a coarse field with small plaquettes lifts through any number $n$ of blocking steps to a fine field of comparable energy, with constants independent of $n$. The blocking map is the $19$-path map $Q$, $L=3$, $d=4$, on tori with sides divisible by $3^n$, and $Q^{(n)}$ is its $n$-fold composition. Lattice $j$ is the one obtained after $j$ blocking steps. Constants depend on $N$ only, and $|\cdot|$ is the Hilbert--Schmidt norm.
+
+\begin{theorem}[Uniform lifting]\label{ue:thm:main}
+There are $\varepsilon_0,C_0>0$, depending on $N$ only, such that for every $n\ge1$, every such torus, and every coarse field $V$ with $|V_P-\mathbf 1|\le\varepsilon_0$ for all $P$, there is a fine field $U$ with
+\[
+Q^{(n)}(U)=V,\qquad \sum_p\sigma(U_p)\le C_0\sum_P\sigma(V_P).
+\]
+All averages $A_b$ that occur in computing $Q^{(n)}(U)$ are close to unitary matrices, so the singular set of the polar map is never met. If $u(x)=\sum_Pe^{-c\,d(x,P)}|V_P-\mathbf 1|$, then $|U_p-\mathbf 1|\le C\,9^{-n}u(x)$ for $p$ below the coarse site $x$.
+\end{theorem}
+\noindent Nothing is assumed on the holonomies of $V$ around the torus. The proof combines an explicit gauge covariant refinement $S$, for which $Q^{(n)}\circ S^n$ is a uniformly analytic local map, with a contraction on the lattice $n-1$.
+
+\emph{1. Linear refinement.} For a link field $B$ on a lattice let $(R_0B)_{(z,\mu)}=\frac13\sum_xh(z-3x)B_{(x,\mu)}$ on the next finer lattice, where the sum is over $x$ with $x_\mu=\lfloor z_\mu/3\rfloor$ and $h(t)=\prod_{\nu\ne\mu}(1-\frac{|t_\nu|}3)_+$. For site functions let $\mathsf I$ be multilinear interpolation, and for plaquette functions let $R_0^{(2)}$ be $\frac19$ times the interpolation in the two transverse directions. Then
+\begin{equation}\label{ue:eq:R0}
+R_0\nabla=\nabla\mathsf I,\qquad dR_0=R_0^{(2)}d,\qquad\|R_0\|_\infty=\tfrac13,\qquad\|R_0^{(2)}\|_\infty=\tfrac19,\qquad(\mathsf I\lambda)(3x)=\lambda(x).
+\end{equation}
+Let $D$ be the linearization of $Q$. A transverse excursion of length $|r|_1$ costs $2|r|_1$ links, so $\|D\|_\infty=3+2\cdot\frac{30}{19}=\frac{117}{19}<6.16$. The three fine links of a straight coarse bond carry $R_0B$ with sum $B_b$, and the shifted path $r$ differs from the straight one by $3|r|_1$ fine plaquettes. So
+\begin{equation}\label{ue:eq:DR}
+\|(DR_0-1)B\|_\infty\le\tfrac{30}{19}\cdot3\cdot\tfrac19\,\|dB\|_\infty\le0.53\,\|dB\|_\infty .
+\end{equation}
+
+\emph{2. Covariant refinement.} Let $c(z)$ be the coarse site of the cell of $z$, let $F_B$ be the cell-constant embedding, and let $\mu_z(B)=\sum_xh_0(z-3x)B(c(z)\to x)$, with $h_0$ the interpolation weights and $B(c\to x)$ the sum of $B$ along a fixed path. For sites $x,y$ let $W_{xy}$ be the product of $W$ along the path from $x$ to $y$ that takes the coordinate directions in increasing order; the paths in $\mu_z$ are of this kind. By \eqref{ue:eq:R0} the map $B\mapsto R_0B-\nabla\mu(B)-F_B$ vanishes on gradients. At a fine link $e=(z,\mu)$ with $c=c(z)$ it involves only the $32$ links $l=(s,s+\hat\nu)$ of the unit cube at $c$, so $B$ may be replaced there by its axial form $B^{\mathrm{ax}}_l=B(c\to s)+B_l-B(c\to s+\hat\nu)$. Hence there are rational numbers $\tau_{e,l}$, periodic in $e$, with
+\begin{equation}\label{ue:eq:T}
+(R_0B-\nabla\mu(B)-F_B)_e=\sum_{l}\tau_{e,l}\,B^{\mathrm{ax}}_l .
+\end{equation}
+For a link field $W$ with $|W_P-\mathbf 1|\le\frac18$ let $W^{\mathrm{ax}}_l=W_{cs}W_lW_{c,s+\hat\nu}^{-1}$, a closed path based at $c$ that bounds at most $3$ plaquettes, so that $|W^{\mathrm{ax}}_l-\mathbf 1|\le\frac38$, and put
+\[
+S(W)_e=\exp\Big(\sum_l\tau_{e,l}\,\log W^{\mathrm{ax}}_l\Big)\,(F_W)_e,\qquad e=(z,\mu).
+\]
+For a coarse gauge transformation $g$ and its cell-constant extension $\bar g$, $S(W^g)=S(W)^{\bar g}$. Indeed the exponent transforms by $\mathrm{Ad}(g(c))$. If $W=e^B$ on a patch with $|B|$ small, then $\log W^{\mathrm{ax}}_l=B^{\mathrm{ax}}_l+O(|B|^2)$, and by \eqref{ue:eq:T} the Baker--Campbell--Hausdorff formula gives, in the gauge $e^{-\mu_z(B)}$,
+\begin{equation}\label{ue:eq:S}
+S(e^B)\ \simeq\ e^{R_0B+q(B)},\qquad|q(B)|\le C|B|^2,
+\end{equation}
+with $q$ analytic and local. This gauge transformation is trivial at the coarse sites, since $h_0(3x-3x')=\delta_{xx'}$. Under further refinements it is extended cell by cell and stays trivial there.
+
+\begin{lemma}[Curvature]\label{ue:lem:curv}
+If all plaquettes of $W$ within a fixed distance of $x$ satisfy $|W_P-\mathbf 1|\le\kappa\le\kappa_0$, then $|S^m(W)_p-\mathbf 1|\le C9^{-m}\kappa$ for $p$ below $x$, for every $m$.
+\end{lemma}
+\begin{proof}
+In an axial gauge on the patch, $W=e^B$ with $|B|\le C\kappa$ and $dB=\log W_P+O(\kappa^2)$. By \eqref{ue:eq:S} and \eqref{ue:eq:R0} the refined plaquettes are $\exp(R_0^{(2)}dB+O(\kappa^2))$ up to conjugation. So $\kappa_{i+1}\le\frac19\kappa_i+C\kappa_i^2$. For $\kappa_0$ small, $\kappa_i\le C9^{-i}\kappa$. The patches needed at step $i$ have size $O(3^{-i})$ in the units of $W$, so their total extent is bounded.
+\end{proof}
+
+\emph{Complex fields.} For links in $SL(N,\mathbb C)$ near $\mathbf 1$ let $g_{b,r}$ be the path holonomies, $A_b=\frac1{19}\sum_rg_{b,r}$, $\tilde A_b=\frac1{19}\sum_rg_{b,r}^{-1}$, and
+\begin{equation}\label{ue:eq:QC}
+Q_b=X_b\,(\det X_b)^{-1/N},\qquad X_b=A_b(\tilde A_bA_b)^{-1/2},
+\end{equation}
+with the principal branches, given near $\mathbf 1$ by convergent power series. This is holomorphic in the links, with values in $SL(N,\mathbb C)$. For links in $SU(N)$, $\tilde A_b=A_b^*$, so $X_b$ is the unitary polar factor and \eqref{ue:eq:QC} is $\Pi(A_b)$ of Lemma~\ref{w:lem:polar}. Under $g_{b,r}\mapsto hg_{b,r}k$ with $h,k\in SL(N,\mathbb C)$ we have $\tilde A_bA_b\mapsto k^{-1}\tilde A_bA_bk$, hence $Q_b\mapsto hQ_bk$. The formula for $S$ contains only products, inverses, $\log$ and $\exp$, so it is holomorphic and covariant in the same way. \emph{Branches.} A path has at most $7$ links. So there is $\epsilon>0$, depending on $N$ only, such that for links $e^{A}$ with $|A|\le\epsilon$, complex $A$ included,
+\begin{equation}\label{ue:eq:branch}
+\|\tilde A_bA_b-\mathbf 1\|\le\tfrac12,\qquad|\det X_b-1|\le\tfrac12,\qquad|Q_b-\mathbf 1|\le\tfrac12 .
+\end{equation}
+Then the spectrum of $\tilde A_bA_b$ lies in the disc of radius $\frac12$ about $1$, away from $0$ and from the cut $(-\infty,0]$, and all roots and logarithms are principal.
+
+\begin{lemma}[Uniform analyticity]\label{ue:lem:analytic}
+There are $\epsilon_1,C$, independent of $m$, such that in suitable gauges, trivial at the sites of the lattice of $W$, $Q^{(m)}(S^m(e^B))=e^{\Phi_m(B)}$ for $|B|\le\epsilon_1$ on a patch of fixed size, complex $B$ included. The map $\Phi_m$ is analytic and local, with $|\Phi_m(B)|\le C|B|$, and its linear part is $M_m=D^mR_0^m$. So $\Phi_m(B)=M_mB+\rho_m(B)$, $|\rho_m(B)-\rho_m(B')|\le C(|B|+|B'|)|B-B'|$.
+\end{lemma}
+\begin{proof}
+Let $B_0=B$ and $B_{i+1}=R_0B_i+q(B_i)$, so that $S^i(e^B)\simeq e^{B_i}$. From $\|R_0\|_\infty=\frac13$, $|B_i|\le2\cdot3^{-i}|B|$ for $\epsilon_1$ small. From $dB_{i+1}=R_0^{(2)}dB_i+dq(B_i)$ and $|q(B_i)|\le C9^{-i}|B|^2$, $|dB_i|\le C(i+1)9^{-i}|B|$. Now block. With $\epsilon$ as in \eqref{ue:eq:branch}, $Q(e^A)=e^{DA+q'(A)}$ for $|A|\le\epsilon$, with $q'$ holomorphic and $|q'(A)|\le C_1|A|^2$. Put $A_m=B_m$, $A_i=DA_{i+1}+q'(A_{i+1})$, and $\psi_i=A_i-B_i$. Then $\psi_m=0$ and
+\[
+\psi_i=D\psi_{i+1}+(DR_0-1)B_i+Dq(B_i)+q'(B_{i+1}+\psi_{i+1}).
+\]
+By \eqref{ue:eq:DR}, the bounds on $B_i,dB_i$, and $|q'(B_{i+1}+\psi_{i+1})|\le2C_1|B_{i+1}|^2+2C_1|\psi_{i+1}|^2$,
+\[
+|\psi_i|\le6.16\,|\psi_{i+1}|+C_2\,8^{-i}|B|+2C_1|\psi_{i+1}|^2 ,
+\]
+where $C_28^{-i}|B|$ bounds the sum of the terms $0.53\,|dB_i|$, $6.16\,|q(B_i)|$ and $2C_1|B_{i+1}|^2$, each of which is $O((i+1)9^{-i}|B|)$. \emph{Claim:} $|\psi_i|\le K8^{-i}|B|$ and $|A_i|\le(2+K)|B|\le\epsilon$, so that \eqref{ue:eq:branch} holds at every intermediate blocking step, with $K=10\,C_2$, if $\epsilon_1\le\epsilon/(2+K)$ and $2C_1K\epsilon_1\le8$. It holds for $i=m$. If it holds for $i+1$, the step from $i+1$ to $i$ is defined, and
+\[
+|\psi_i|\le8^{-i}|B|\Big(\tfrac{6.16}8K+C_2+\tfrac{2C_1K^2|B|}{64}\Big)\le8^{-i}|B|\,(0.77+0.1+0.125)K\le K8^{-i}|B| ,
+\]
+and $|A_i|\le|B_i|+|\psi_i|\le(2+K)|B|$. In the refinement steps the plaquettes are $1+O(|dB_i|+|B_i|^2)$, so $\epsilon_1$ is also taken small enough for the logarithms in $S$.
+The constants do not depend on $m$. At $i=0$, $|\Phi_m(B)-B|\le K|B|$. The gauge transformations are trivial at the coarse sites, and $Q$ is covariant. So $\Phi_m$ is holomorphic and bounded by $(1+K)|B|$ for $|B|\le\epsilon_1$, uniformly in $m$, and it is $\mathfrak{su}(N)$-valued for $\mathfrak{su}(N)$-valued $B$. Its linear part is $D^mR_0^m$, and the last statement, for $|B|,|B'|\le\epsilon_1/2$, is Cauchy's estimate for the second derivative.
+\end{proof}
+
+\emph{3. One level of freedom.} $M_m$ itself is not usable: numerically its symbol is singular, or nearly so, at some momenta. Take instead fields $W$ on the lattice $n-1$ and the map $Q\circ Q^{(n-1)}\circ S^{n-1}$, whose linear part is $N_n=DM_{n-1}$, from lattice $n-1$ to lattice $n$.
+\begin{lemma}[Uniform surjectivity]\label{ue:lem:surj}
+$N_nN_n^*\ge0.0149$ for all $n\ge1$, on every torus. So $\mathsf R_n=N_n^*(N_nN_n^*)^{-1}$ satisfies $N_n\mathsf R_n=1$, and its kernel is bounded by $Ce^{-c\,d}$, uniformly in $n$.
+\end{lemma}
+\begin{proof}
+The symbol of $N_nN_n^*$ is the trigonometric polynomial $P_n(p)=\frac1{81}\sum_mA(k_m)A(k_m)^*$, $A=DM_{n-1}$, $k_m=\frac{p+2\pi m}3$, with values in the $4\times4$ matrices and range at most $2$. The kernels of $M_m$ and $P_n$ have rational entries and are computed exactly, in integer arithmetic (\texttt{exact\_coeffs.py}), for $n\le13$. For these $n$, $P_n\ge0.015$ on $|p|_\infty\le\frac{13}4$ is certified by subdivision into boxes with dyadic centres $c$ and half-widths $h$. For $|p-c|_\infty\le h$, $P_n(p)$ is bounded below by its first-order Taylor polynomial at $c$ minus $\frac12\Lambda h^2$, where $\Lambda$ is an upper bound for $\|\sum_y|\hat P_n(y)||y|_1^2\|$ computed exactly. The least eigenvalue of an affine matrix function is concave, so the $16$ vertices suffice. The program \texttt{certiv.cpp} does all of this in interval arithmetic with outward rounding: the inputs are double-precision enclosures of the exact coefficients and of $\cos c_l,\sin c_l$ (from a $200$-bit interval computation), and positive definiteness is tested by an interval $LDL^*$ factorization, whose success proves it for every matrix in the enclosure. A second program, \texttt{certr.c}, uses ordinary rounding with an a priori error bound and gives the same subdivision.
+
+For $n>13$ let $\Delta_m=M_{m+1}-M_m$, so $\Delta_{m+j}=D^j\Delta_mR_0^j$. Since $D\nabla=\nabla_{\mathrm c}$ on interpolated functions, $\Delta_m$ vanishes on gradients. It has range at most $2$, so $B$ may be put in an axial gauge at the centre of the range, where a link has a value of size at most $9\|dB\|_\infty$: it bounds, with the axis, at most $3$ plaquettes for each of the at most three directions. So $|\Delta_mB|\le9\|\Delta_m\|_\infty\|dB\|_\infty$. With $dR_0^j=(R_0^{(2)})^jd$, $\|d\|_\infty\le4$ and $9\cdot4=36$,
+\[
+\|\Delta_{m+j}\|_\infty\le36\,\Big(\frac{6.16}9\Big)^j\|\Delta_m\|_\infty .
+\]
+The range of $M_m$ stays at most $2$ for all $m$: if $|y|_\infty\le2$, then the fine links met have coordinates in $[-3,4]$, and refinement returns to $[-1,2]$. The exact value $\|\Delta_{12}\|_\infty<3.4\times10^{-10}$ gives $\sum_{m\ge12}\|\Delta_m\|_\infty<2.7\times10^{-8}$. For a kernel of range $2$ the column sums are at most $4\cdot5^4=2500$ times the largest row sum, so by Schur's test its $\ell^2$ norm is at most $50$ times its $\ell^\infty$ norm, and $\|D\|_2^2\le\frac{117}{19}\cdot\frac{31}{19}$. So $N_n$ differs from $N_{13}$ by at most $5\times10^{-6}$ in $\ell^2$ norm, and $N_nN_n^*\ge(\sqrt{0.015}-5\times10^{-6})^2\ge0.0149$. Finite range, uniformly bounded coefficients and the lower bound give the exponential decay of $(N_nN_n^*)^{-1}$ by the Combes--Thomas argument.
+\end{proof}
+
+\emph{4. The covariant right inverse.} Work on the universal cover $\Z^4$ with $V$ periodic, and let $f=\sup_P|V_P-\mathbf 1|\le\varepsilon_0$. For sites $x,y$ of the coarse lattice let $V_{xy}$ be as above, so that $V_{xy}\mapsto g(x)V_{xy}g(y)^{-1}$ under gauge transformations. Distances are $|x-y|=\sum_i|x_i-y_i|$, and $d(e,b)=|x_e-x_b|$, and so on. A link $e$ of the lattice $n-1$ is assigned to the coarse site $x_e$ of the cell of its endpoint, and a coarse bond $b$ to its endpoint $x_b$. Functions $w$ of the links $e$, and $h$ of the bonds $b$, take values in $\mathfrak{su}(N)$, and
+\[
+(N^Vw)_b=\sum_eN_n(b,e)\,\mathrm{Ad}(V_{x_bx_e})w_e,\qquad(\mathsf R^Vh)_e=\sum_{b'}\mathsf R_n(e,b')\,\mathrm{Ad}(V_{x_ex_{b'}})h_{b'} .
+\]
+Let $|\mathsf R_n(e,b)|\le C_{\mathsf R}e^{-c\,d(e,b)}$, $0<c'\le c/4$, and $u_x=\sum_Pe^{-c'd(x,P)}|V_P-\mathbf 1|$. If $V$ is not flat, then $u_x>0$ for all $x$, and we use the norms $\|h\|_u=\sup_b|h_b|/u_{x_b}$, $\|w\|_u=\sup_e|w_e|/u_{x_e}$.
+\begin{lemma}\label{ue:lem:cov}
+There is $C$, independent of $n$, $V$ and the torus, such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item $|V_{xy}V_{yz}-V_{xz}|\le f\,|y-z|\,(|x-y|+|y-z|)$;
+\item $N^V\mathsf R^V=1+\mathcal E$ with $\|\mathcal E(b,b')\|\le Cf\,e^{-c\,d(b,b')/2}$;
+\item $\|\mathsf R^Vh\|_u\le C\|h\|_u$, $\|\mathcal Eh\|_u\le Cf\|h\|_u$, and $\|N^Vw\|_u\le C\|w\|_u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) First let $z=y\pm\hat\nu$, and let $\ell$ be the link variable from $y$ to $z$. Write $V_{xy}=ABC$, where $C$ is the part of the path in the directions $i>\nu$ and $B$ the part in direction $\nu$. Let $C'$ be $C$ translated by $\pm\hat\nu$, and $\ell'$ the link variable from the initial point of $C$ to that of $C'$. Then $V_{xz}=AB\ell'C'$, where a backtracking in $B\ell'$ cancels. The paths $C\ell$ and $\ell'C'$ bound a ladder of $|C|\le|x-y|$ plaquettes. Exchanging one rung at a time,
+\[
+C\ell-\ell'C'=\sum_{k=1}^{|C|}C_1\cdots C_{k-1}\,(C_k\ell_k-\ell_{k-1}C'_k)\,C'_{k+1}\cdots C'_{|C|},\qquad\ell_0=\ell',\ \ell_{|C|}=\ell .
+\]
+Each bracket is a unitary matrix times $V_P^{\pm1}-\mathbf 1$ for a plaquette $P$ (up to cyclic order), and the other factors are unitary. So $|C\ell-\ell'C'|\le f|C|$ and $|V_{xy}\ell-V_{xz}|\le f\,|x-y|$. No commutativity is used. In general let $y=y_0,\dots,y_k=z$, $k=|y-z|$, be the sites of the path of $V_{yz}$. Moving its links one after the other gives
+\[
+|V_{xy}V_{yz}-V_{xz}|\le f\sum_{j=0}^{k-1}|x-y_j|\le f\,k\,(|x-y|+k).
+\]
+
+(ii) By definition $(N^V\mathsf R^Vh)_b=\sum_{b'}\sum_eN_n(b,e)\mathsf R_n(e,b')\,\mathrm{Ad}(V_{x_bx_e}V_{x_ex_{b'}})h_{b'}$, with absolute convergence. Since $N_n\mathsf R_n=1$ and $V_{xx}=\mathbf 1$, $\sum_{b'}(N_n\mathsf R_n)(b,b')\,\mathrm{Ad}(V_{x_bx_{b'}})h_{b'}=h_b$. So $N^V\mathsf R^V=1+\mathcal E$ with
+\begin{equation}\label{ue:eq:E}
+\mathcal E(b,b')=\sum_eN_n(b,e)\,\mathsf R_n(e,b')\,\big[\mathrm{Ad}(V_{x_bx_e}V_{x_ex_{b'}})-\mathrm{Ad}(V_{x_bx_{b'}})\big].
+\end{equation}
+$\|\mathrm{Ad}(g)-\mathrm{Ad}(g')\|\le2|g-g'|$, so by (i) with $(x,y,z)=(x_b,x_e,x_{b'})$ the bracket is at most $2f\,|x_e-x_{b'}|\,(|x_b-x_e|+|x_e-x_{b'}|)$. $N_n(b,e)=0$ unless $|x_b-x_e|\le r_0$, with $r_0$ independent of $n$, and $\sum_e|N_n(b,e)|\le C$. Hence $\|\mathcal E(b,b')\|\le C'f\,(1+d(b,b'))^2e^{-c\,d(b,b')}\le C''f\,e^{-c\,d(b,b')/2}$.
+
+(iii) By the triangle inequality, $u_x\le e^{c'|x-y|}u_y$. So
+\[
+|(\mathsf R^Vh)_e|\le\sum_{b'}C_{\mathsf R}e^{-c\,d(e,b')}\,\|h\|_u\,u_{x_{b'}}\le C_{\mathsf R}\,\|h\|_u\,u_{x_e}\sum_{b'}e^{-(c-c')d(e,b')}\le C\|h\|_u\,u_{x_e},
+\]
+since at most $4$ bonds have a given endpoint. For $\mathcal E$ the same computation uses the rate $\frac c2-c'\ge\frac c4$. For $N^V$, $|(N^Vw)_b|\le\sum_e|N_n(b,e)|\,e^{c'r_0}\,\|w\|_u\,u_{x_b}$.
+\end{proof}
+\begin{lemma}[Flat fields]\label{ue:lem:flat}
+If $V$ is flat, then $U=S^{n-1}(F_V)$ is flat, $Q^{(n)}(U)=V$, and $U$ has the holonomies of $V$.
+\end{lemma}
+\begin{proof}
+On the cover, $V=\mathbf 1^g$ for some $g$, not periodic in general. Then $F_V=\mathbf 1^{\bar g}$, and since $S(\mathbf 1)=\mathbf 1$, covariance gives $S^{n-1}(F_V)=\mathbf 1^{\bar g}$ with the repeated cell-constant extension $\bar g$, which equals $g$ at the coarse sites. Since $Q(\mathbf 1)=\mathbf 1$, $Q^{(n)}(U)=\mathbf 1^g=V$. All constructions commute with the deck transformations, so this holds on the torus.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ue:thm:main}]
+If $V$ is flat, use Lemma~\ref{ue:lem:flat}. Otherwise use the setting of Lemma~\ref{ue:lem:cov}, and let $f_b=\max|V_P-\mathbf 1|$ over $P$ in a fixed neighbourhood of $b$, so that $f_b\le Cu_{x_b}$ and $u\le Cf$. On the lattice $n-1$ look for $W=F_V\cdot e^w$ with
+\[
+K(w)_b:=\log\big(V_b^{-1}\,[Q\circ Q^{(n-1)}\circ S^{n-1}(W)]_b\big)=0 .
+\]
+$K(w)_b$ depends on $V,w$ near $b$ and transforms by the adjoint action at $x_b$. Fix $b$, and use on its patch the gauge in which $V_{x_bx}=\mathbf 1$ for all $x$. There $|\log V|\le Cf_b$ and $|\log F_V|\le Cf_b$, and, near $b$, $\mathrm{Ad}(V_{x_bx_e})=1$. By Lemma~\ref{ue:lem:analytic}, with one more blocking step,
+\begin{equation}\label{ue:eq:K}
+K(w)=K(0)+N^Vw+\rho(w),\qquad|K(0)_b|\le Cf_b,\qquad|\rho(w)_b-\rho(w')_b|\le C(f+|w|+|w'|)\,|w-w'|,
+\end{equation}
+where the norms on the right are suprema over the patch, and $\rho(0)=0$. Put $w=\mathsf R^Vh$. By Lemma~\ref{ue:lem:cov}(ii) the equation $K(w)=0$ is
+\[
+h=\mathcal G(h):=-K(0)-\mathcal Eh-\rho(\mathsf R^Vh).
+\]
+On the ball $\|h\|_u\le\varrho$ we have $|w|\le C\varrho u\le C\varrho f$. By \eqref{ue:eq:K}, Lemma~\ref{ue:lem:cov}(iii) and $u_x\le Cu_y$ on a patch,
+\[
+\|\mathcal G(0)\|_u\le C_3,\qquad\|\mathcal G(h)-\mathcal G(h')\|_u\le C_4f(1+\varrho)\,\|h-h'\|_u .
+\]
+With $\varrho=2C_3$ and $C_4\varepsilon_0(1+2C_3)\le\frac12$, $\mathcal G$ is a contraction of this ball, uniformly in $n$ and the torus. The space of $h$ with $\|h\|_u<\infty$ is complete. So there is a unique fixed point, and it gives $w$ with $|w|\le Cu$.
+
+\emph{Domain.} For $h$ in the ball, $W=e^B$ in the gauge used for \eqref{ue:eq:K}, with $|B|\le C(1+\varrho)\varepsilon_0$. We take $\varepsilon_0$ so small that this is at most $\frac12\epsilon_1$, that \eqref{ue:eq:branch} also holds for the last blocking step, and that $|V_b^{-1}[\,\cdot\,]_b-\mathbf 1|\le\frac12$. So $\log$ in the definition of $K$ is the principal one on the whole ball.
+
+\emph{Periodicity.} Let $a$ be a period of $V$ and $(T_ah)_b=h_{b-a}$. The kernels $N_n,\mathsf R_n$, the paths, $S$ and $Q$ commute with translations of the coarse lattice, and $u_{x-a}=u_x$. So $\mathcal G(T_ah)=T_a\mathcal G(h)$ and $\|T_ah\|_u=\|h\|_u$. If $h$ is the fixed point, $T_ah$ is a fixed point in the same ball, and $T_ah=h$. So $W$ is defined on the torus. The holonomies of $V$ play no role.
+
+Put $U=S^{n-1}(W)$. Then $Q^{(n)}(U)=V$, and by Lemma~\ref{ue:lem:analytic} the links of every field met in the blocking, at every intermediate step, are $e^{A}$ with $|A|\le\epsilon$ in local gauges, so all averages $A_b$ satisfy \eqref{ue:eq:branch}. The plaquettes of $F_V$ are $\mathbf 1$ or conjugate to some $V_P$, so $|W_P-\mathbf 1|\le Cu$. Lemma~\ref{ue:lem:curv} with $m=n-1$ gives $|U_p-\mathbf 1|\le C9^{-n}u(x)$. There are at most $C81^n$ fine plaquettes below $x$, so
+\[
+\sum_p\sigma(U_p)\le C\sum_xu(x)^2\le C\sum_P|V_P-\mathbf 1|^2=C_0\sum_P\sigma(V_P),
+\]
+by Young's inequality for the exponentially decaying kernel.
+\end{proof}
+
+\begin{corollary}\label{ue:cor:min}
+Under the hypothesis of Theorem~\ref{ue:thm:main}, $\min\{\sum_p\sigma(U_p):Q^{(n)}(U)=V\}\le C_0\sum_P\sigma(V_P)$, uniformly in $n$, where the infimum is meant if the minimum is not attained.
+\end{corollary}
+
+\begin{remark}[Scope]\label{ue:rem:scope}
+\textup{(i)} \emph{Relation to earlier work.} Ba{\l}aban proved existence of a minimum of the action at fixed block averages, unique up to gauge transformations, on a space of regular fields \cite{Bal85v}, for his own averaging operation. The statement here is for the $19$-path polar map and concerns only the size of the energy; it has not been compared with his estimates in detail.
+\textup{(ii)} \emph{Computer assistance.} Lemma~\ref{ue:lem:surj} uses exact integer arithmetic for the coefficients and interval arithmetic for the subdivision. It relies on the correctness of the programs, the compiler and the directed rounding of the processor, and it has not been reproduced by anyone else. The rest of the proof is by hand. The constants $\varepsilon_0,C_0$ are not computed.
+\textup{(ii$'$)} \emph{Numerical tests} (not part of the proof), for $SU(2)$ on a coarse $2^4$ torus. Near the trivial flat field the contraction converges to $Q^{(n)}(U)=V$ for $n=1,2,3$, with ratio of fine to coarse energy $10.9$, $11.0$, $11.1$ at $\max|V_P-\mathbf 1|=0.06$ and $10.9$, $11.2$, $11.3$ at $0.31$. Around a flat field with commuting holonomies and links at distance up to $1.7$ from $\mathbf 1$, it converges for $n=1,2$, with ratios $10.8$, $10.6$. For a noncommuting background on $\Z^4$ in a random gauge, the kernel \eqref{ue:eq:E} was computed for $n=1,3$ at sampled pairs of bonds; the bounds of Lemma~\ref{ue:lem:cov}(i),(ii) hold there and the kernel decays exponentially.
+\textup{(iii)} \emph{What it is not.} It is a classical, small-field statement. It holds with the same proof for $U(1)$. It gives an upper bound for the leading (tree) term of the $n$-step effective action by the Wilson action of the block field. It does not control the fluctuation integral over $n$ scales, whose entropy is not uniform in $n$ without the renormalization of $\beta$, nor large fields at intermediate steps, \hyperref[uv:hyp:Rem]{\textup{(Rem)}}, the crossover, the gap or confinement.
+\end{remark}
+
+\subsection{Any fixed number of blocking steps}\label{bk:sb}
+After one step the law of the block field is not a Wilson measure. We isolate what the proof of Theorem~\ref{lf:thm:main} uses, and show that this property is preserved by blocking. Constants are not uniform in the number of steps. Notation is that of the weighted energy estimate; $2\le N\le12$, $L=3$.
+
+For a set $\mathcal Y$ of links let $P(\mathcal Y)$ be the plaquettes with a link in $\mathcal Y$, $E_{\mathcal Y}(U)=\sum_{p\in P(\mathcal Y)}\sigma(U_p)$, and let $d(p,\mathcal Y)$ be the least $\ell^\infty$ distance, in lattice units, between a vertex of $p$ and an endpoint of a link of $\mathcal Y$.
+
+\begin{definition}[Local comparison]\label{sb:def:LC}
+Let $b>0$, $K\ge1$, $0<\alpha\le1$, $\tau\ge0$. A probability measure $\nu=e^{-H}dU$ on the link fields of a torus, with $dU$ the product Haar measure and $H$ bounded and measurable, is in $\mathfrak M(b,K,\alpha,\tau)$ if for every finite set $\mathcal Y$ of links and \emph{all} $U,U'$ with $U=U'$ off $\mathcal Y$,
+\begin{equation}\label{sb:eq:LC}
+H(U)-H(U')\ \ge\ b\Big[\tfrac1KE_{\mathcal Y}(U)-K\,E_{\mathcal Y}(U')-K\!\!\sum_{p\notin P(\mathcal Y)}\!e^{-\alpha d(p,\mathcal Y)}\sigma(U_p)\Big]-\tau|\mathcal Y| .
+\end{equation}
+\end{definition}
+\noindent The bound on $|H|$ may depend on the torus and is never used quantitatively. The Wilson measure is in $\mathfrak M(\beta,1,\alpha,0)$ for every $\alpha$. The condition concerns differences of $H$ only, so no separate control of conditional partition functions is needed. The two energies have different constants, $1/K$ and $K$; see Remark~\ref{sb:rem:form}.
+
+For $V$ on the next lattice let $Z(V)=\int e^{-H}d\lambda_V$, with $\lambda_V$ the law of Lemma~\ref{lf:lem:fibre} for $\mathfrak T$ the set of \emph{all} coarse bonds, and $\nu_V=Z(V)^{-1}e^{-H}\lambda_V$. This is a version of $\nu(\cdot\mid Q=V)$, defined for every $V$. Under $\lambda_V$ the links that are not designated are independent and Haar distributed. Given them, the designated links of different bonds are independent, and those of $b$ depend on $V_b$ only. \emph{Regular set.} Let $G$ be the event that $\det A_b\notin(-\infty,0]$ for all $b$. Since $\mathcal D=\{A\in GL_N(\mathbb C):\det A\notin(-\infty,0)\}$ (Lemma~\ref{w:lem:polar}) and $\det A\ne0$ on $GL_N$, $G$ is \emph{exactly} the event that $A_b\in\mathcal D$ for all $b$, which is the hypothesis of Theorem~\ref{w:thm:NLBP} and Lemma~\ref{lf:lem:comp}. By Lemma~\ref{lf:lem:fibre}(iii) it has $\lambda_V$-measure one for every $V$.
+
+\emph{Distances.} All distances are $\ell^\infty$ distances on the torus. Between sites of the lattice of $U$ they are in units of that lattice; only $d(p,\mathcal Y)$ in \eqref{sb:eq:LC} is of this kind. Between cells they are in units of the block lattice; $C_R$, $d(c,X)$, $\rho(c,P)$, $j_X$ and $D(P)$ are of this kind. Cells are the sites of the block lattice, so for the block field, $D(P)=d(P,\mathcal Y)$ is the distance of \eqref{sb:eq:LC} in its own units. The two are compared in one direction only:
+\begin{equation}\tag{37a}\label{sb:eq:dist}
+\text{sites in cells at distance }m\ge1\text{ have distance at least }3(m-1)+1\ge m .
+\end{equation}
+
+\emph{Exterior law.} The following holds for a saturated region $\mathcal N=\mathcal N_R$ and the links $\xi$ outside it:
+\begin{equation}\label{sb:eq:prod}
+\lambda_V(\cdot\mid\xi)=\lambda_{V,\xi}\ \text{ of Lemma~\ref{lf:lem:fibre} with }\mathfrak T=\mathfrak T_R,\qquad\text{the law of }\xi\text{ depends on }V_b,\ b\notin\mathfrak T_R,\ \text{only}.
+\end{equation}
+This is Lemma~\ref{sb:lem:ext}. (The facts on $\mathcal N_R$, $\mathfrak T_R$ used here and the counts $|\mathcal N_R|\le648|C_{R+2}|$, $|P(\mathcal N_R)|\le1944|C_{R+2}|$ were also checked by enumeration for small $X$ and $R=0,1$, \texttt{geometry\_check.py}.)
+
+\begingroup
+\let\sbold\thetheorem\renewcommand{\thetheorem}{\sbold a}\renewcommand{\theHtheorem}{sb.a}\addtocounter{theorem}{-1}
+\begin{lemma}[Exterior law]\label{sb:lem:ext}
+Let $X$ be a finite set of cells, $R\ge0$, $\mathcal N=\mathcal N_R$, $\mathfrak T=\mathfrak T_R$, and let $\xi$ be the restriction of the field to the links outside $\mathcal N$. For every $V$, under $\lambda_V$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
+\item the law $\rho$ of $\xi$ depends only on $(V_b)_{b\notin\mathfrak T}$;
+\item for $\rho$-almost every $\xi$ the conditional law of the links in $\mathcal N$ given $\xi$ is $\lambda_{V,\xi}$, the law of Lemma~\ref{lf:lem:fibre} for $\mathfrak T=\mathfrak T_R$ with the non-designated links of $\mathcal N$ Haar distributed. It depends only on $\xi$ and $(V_b)_{b\in\mathfrak T}$.
+\end{enumerate}
+In particular, if $V'_b=V_b$ for all $b\notin\mathfrak T$, then $\xi$ has the same law under $\lambda_V$ and $\lambda_{V'}$.
+\end{lemma}
+\begin{proof}
+Split the links into four classes: designated links $D_1$ of the bonds in $\mathfrak T$ and $D_2$ of the other bonds, and non-designated links $E_1$ in $\mathcal N$ and $E_2$ outside $\mathcal N$. By saturation $D_1\subseteq\mathcal N$. If a designated link of $b$ is in $\mathcal N$, it lies on a path of $b$, so $b\in\mathfrak T$; hence $D_2$ is outside $\mathcal N$. So $\mathcal N=D_1\cup E_1$ and $\xi=(D_2,E_2)$.
+
+By construction, $\lambda_V$ is the law of the following field. Draw all links independently from Haar measure; call this the \emph{raw} field $\bar U$. Keep the non-designated links. Replace the designated link $u$ of $(b,r)$, where $g_{b,r}=AuB$, by $uB\,(Q_b(\bar U)^{-1}V_b)\,B^{-1}$. A path contains no designated link except its own (Lemma~\ref{w:lem:private}). So $B$ involves non-designated links of the path of $b$ only, and $Q_b(\bar U)$ involves links of the paths of $b$ only. Hence the new designated links of $b$ are a function $f_b$ of the raw designated links of $b$, the non-designated links on the paths of $b$, and $V_b$.
+
+If $b\notin\mathfrak T$, no path of $b$ contains a link of $\mathcal N$. So all arguments of $f_b$ are in $D_2\cup E_2$, and $D_2$ is a function of the raw links in $D_2\cup E_2$ and of $(V_b)_{b\notin\mathfrak T}$. This proves (a). If $b\in\mathfrak T$, the arguments of $f_b$ are raw links in $D_1$ and links in $E_1\cup E_2$. The raw links in $D_1$ and the links in $E_1$ are independent of $(D_2,E_2)$ and Haar distributed. So, given $\xi$, $E_1$ is Haar and $D_1$ is obtained from it, from $E_2$, and from raw Haar links by the maps $f_b$, $b\in\mathfrak T$. That is $\lambda_{V,\xi}$, and (b) follows. Bonds with paths crossing the boundary of $\mathcal N$ are in $\mathfrak T$, and are covered.
+\end{proof}
+\renewcommand{\thetheorem}{\sbold b}\renewcommand{\theHtheorem}{sb.b}\addtocounter{theorem}{-1}
+\begin{lemma}[Local form of Theorem~\ref{w:thm:NLBP}(iv)]\label{sb:lem:gain}
+Let $Q(U)=V$ with $A_b(U)\in\mathcal D$ for all $b$. For each coarse plaquette $P$ there are numbers $n_P(p)\ge0$, translation covariant, independent of $U$, $V$ and the torus, with
+\begin{equation}\tag{38a}\label{sb:eq:pp}
+|V_P-\mathbf 1|\le\sum_pn_P(p)\,|U_p-\mathbf 1| ,
+\end{equation}
+and $n_P(p)=0$ unless every vertex of $p$ lies in a cell at distance at most $1$ from a corner of $P$. Put $A_P=\sum_pn_P(p)$ and $C^{\mathrm{loc}}_N=\max_p\sum_PA_Pn_P(p)$, the sum over \emph{all} coarse plaquettes. Then for \emph{every} set $\mathcal P$ of coarse plaquettes
+\begin{equation}\tag{38b}\label{sb:eq:loc}
+\sum_{P\in\mathcal P}\sigma(V_P)\le C^{\mathrm{loc}}_N\sum_{p\in\operatorname{supp}\mathcal P}\sigma(U_p),\qquad\operatorname{supp}\mathcal P=\{p:n_P(p)>0\text{ for some }P\in\mathcal P\}.
+\end{equation}
+The constant is $C^{\mathrm{loc}}_2=8.21\times10^3$, $C^{\mathrm{loc}}_3=1.22\times10^4$, and $C^{\mathrm{loc}}_N\le4.8\times10^4$ for $N\le12$. We write $C'_N$ for it below.
+\end{lemma}
+\begin{proof}
+Let $U'$ be $U$ in the cell-axial gauge. Let $e_b$ be the crossing link on the axis of the bond $b=(x,\mu)$. The two links before it are tree links, so $U'_{e_b}$ is the holonomy of the central path of $b$. Let $\partial P$ be the $3\times3$ square of the central paths of the four bonds $b_1,\dots,b_4$ of $P$. By \eqref{lf:eq:prod},
+\[
+|V_P-\mathbf 1|\le\sum_{i=1}^4|V_{b_i}-U'_{e_{b_i}}|+|\operatorname{hol}_{U'}(\partial P)-\mathbf 1| .
+\]
+\emph{Bonds.} Part (ii) of the theorem, for the link $e_b$, is $|V_b-U'_{e_b}|\le8\sqrt N\,\delta_{e_b}$ with $\delta_{e_b}=\frac1{19}\sum_r|\operatorname{hol}(\ell_{b,r})-\mathbf 1|$, where $\ell_{b,r}$ is the central path of $b$ followed by $\gamma_{b,r}^{-1}$. No smallness of $\delta_{e_b}$ is needed.
+
+\emph{Stokes.} Let $\ell$ be a closed loop from $x$ with vertices $v_0,\dots,v_k$. For a vertex $v$ let $p_v$ be the path from $x$ to $v$ with the directions in increasing order. The holonomy of $\ell$ is the product of those of $p_{v_i}e_ip_{v_{i+1}}^{-1}$. If $e_i$ is a step in direction $\nu$, this is the boundary of a ladder of $\sum_{j>\nu}|v_{i,j}-x_j|$ squares, and its holonomy is an ordered product of conjugates of the $U_p^{\pm1}$ of these squares. So $|\operatorname{hol}(\ell)-\mathbf 1|\le\sum_pn_\ell(p)|U_p-\mathbf 1|$, with $n_\ell(p)$ the number of ladder squares equal to $p$. Hence \eqref{sb:eq:pp} holds with
+\[
+n_P(p)=8\sqrt N\sum_{i=1}^4\frac1{19}\sum_rn_{\ell_{b_i,r}}(p)+n_{\partial P}(p).
+\]
+\emph{Support.} All vertices of the ladders lie in the coordinate box spanned by $x$ and the vertices of $\ell$. For $\ell_{b,r}$ this is contained in $x+[-1,1]$ in the transverse directions and $x+[0,3]$ in the direction of $b$. So the cells are at distance at most $1$ from the cell of $x$, which is a corner of $P$. The square $\partial P$ lies in the cells of the four corners.
+
+\emph{Multiplicity.} By Cauchy--Schwarz, $|V_P-\mathbf 1|^2\le A_P\sum_pn_P(p)|U_p-\mathbf 1|^2$. Sum over $P\in\mathcal P$. A plaquette $p$ receives the coefficient $\sum_{P\in\mathcal P}A_Pn_P(p)$, which is zero if $p\notin\operatorname{supp}\mathcal P$. Since all terms are nonnegative, it is at most the sum over all $P$, hence at most $C^{\mathrm{loc}}_N$. Divide by $2N$. This is why the constant for a subset is not larger than the global one. The numbers are found by enumeration, with exact rational counts (\texttt{local\_gain.py}): $\sum_pn_{\partial P}(p)=9$, and $\frac1{19}\sum_{r,p}n_{\ell_{b,r}}(p)=\frac{90}{19}$ for each bond, so $A_P=8\sqrt N\cdot\frac{360}{19}+9$. The program also checks that the signed boundary of each chain is its loop. (The values in Theorem~\ref{w:thm:NLBP} for $N=2,3$ are about four times larger, because there the loops of all four bonds are contracted to one corner of $P$.)
+\end{proof}
+\endgroup
+
+\begin{lemma}[Competitor with a changed block field]\label{sb:lem:comp}
+Let $Q(U)=V$ with $A_b(U)\in\mathcal D$ for all $b$, $R\ge3$, and let $V'=V$ except on a set of coarse bonds that have both endpoints in $X$. There is $v$ with $v=U$ off $\mathcal N_R$, $Q(v)=V'$, $g_{b,r}(v)=V'_b$ for $b\in\mathfrak T_R$, and the bound of Lemma~\ref{lf:lem:comp} with $\sigma(V'_P)$ in place of $\sigma(V_P)$ and the same $C_1$. If $\delta^2\le\frac{N}{1.6\times10^7\cdot25^4}$, then
+\[
+\lambda_{V',\xi}\{U':|U'_e-v_e|\le11\delta\ \forall e\in\mathcal N_R\}\ge(\kappa_N\delta^{d_G})^{|\mathcal N_R|},
+\]
+and on this set $E_{\mathcal N_R}(U')\le2E_{\mathcal N_R}(v)+\frac{1936}N\delta^2|P(\mathcal N_R)|$.
+\end{lemma}
+\begin{proof}
+Use $F_{V'}$ and $V'_b$ on $\mathcal N_R$ in the construction of Lemma~\ref{lf:lem:comp}. A crossing link assigned to a bond with $V'_b\ne V_b$ has an endpoint in $X$, hence is in $\mathcal N_R$. So $F_{V'}=F_V$ off $\mathcal N_R$, and there the link bounds of Theorem~\ref{w:thm:NLBP}, which refer to $V$, are unchanged. In $\mathcal N_R$ only $V'$ occurs. For $b\notin\mathfrak T_R$, $V'_b=V_b$, because every bond with an endpoint in $X$ is in $\mathfrak T_R$.
+
+\emph{Ball.} The exterior $\xi$ is fixed throughout. Let $\bar U$ be a \emph{raw} field: it equals $\xi$ off $\mathcal N_R$, and its links in $\mathcal N_R$ are independent and Haar distributed. The \emph{fibre} field $U'$ is $\bar U$ with the designated links of the bonds $b\in\mathfrak T_R$ moved by $\tau_k$, $k_b=Q_b(\bar U)^{-1}V'_b$. By definition $U'$ has the law $\lambda_{V',\xi}$, and $U'=\bar U=\xi$ off $\mathcal N_R$, because $\tau_k$ moves only links of $\mathcal N_R$. Let $\mathcal B$ be the event $|\bar U_e-v_e|\le\delta$ for all $e\in\mathcal N_R$. Its raw probability is at least $(\kappa_N\delta^{d_G})^{|\mathcal N_R|}$. On $\mathcal B$, let $b\in\mathfrak T_R$. The paths of $b$ have at most $7$ links; those off $\mathcal N_R$ are the same in $\bar U$ and $v$, the others differ by at most $\delta$. So $|g_{b,r}(\bar U)-V'_b|\le7\delta$ and $|A_b(\bar U)-V'_b|\le7\delta\le\frac1{4N}$. By Lemma~\ref{w:lem:polar}, with $s_{\min}\ge\frac34$ on the segment, $|Q_b(\bar U)-V'_b|\le\frac43\cdot7\delta\le10\delta$. So $\tau_k$ moves each designated link by $|k_b-\mathbf 1|\le10\delta$, and $|U'_e-v_e|\le11\delta$ on $\mathcal N_R$. Hence the event on the fibre field in the statement contains the event $\mathcal B$ on the raw field.
+
+\emph{Energy.} Links in the ball are within $11\delta$ of those of $v$, so $|U'_p-\mathbf 1|\le|v_p-\mathbf 1|+44\delta$, and $(x+y)^2\le2x^2+2y^2$ divided by $2N$ gives $\sigma(U'_p)\le2\sigma(v_p)+\frac{1936}N\delta^2$.
+\end{proof}
+
+\begin{theorem}[Weighted energy for the class $\mathfrak M$]\label{sb:thm:energy}
+Let $\nu\in\mathfrak M(b,K,\alpha,\tau)$. Put $\kappa=\frac{\alpha}{64K^2C_1}$, $\lambda=1+\kappa$, define $M_j$, $j_X$ and $\mathcal V^{\mathrm w}$ with this $\lambda$, and for $\theta\in(0,1]$ let $\delta_j^2=\frac{N\theta}{1.6\times10^7K^2M_j}$ and
+\[
+S(\theta)=\max\Big\{\log\frac2\kappa,\ \sup_{j\ge0}\lambda^{-j}\,648\,M_j\Big(d_G\log\frac1{\delta_j}+\log\frac1{\kappa_N}+\tau\Big)\Big\}\ \le\ C\,(1+\tau+\log\tfrac1\theta),
+\]
+with $C$ depending on $N,K,\alpha$. If $b\theta\ge8K\,S(\theta)$, then for every torus, every finite set $X$ of cells, \emph{every} $V$ and every $h\ge\theta|X|$,
+\[
+\nu_V(E_X\ge h)\le\exp\Big(-b\Big(\frac h{4K}-2KC_1\mathcal V^{\mathrm w}(X)\Big)\Big),\qquad \int E_X\,d\nu_V\le2\theta|X|+16K^2C_1\,\mathcal V^{\mathrm w}(X).
+\]
+\end{theorem}
+\begin{proof}
+The new point is that $H$ sees the field at all distances, so stopping at a layer that is cheap by itself is not enough. We stop with a weighted energy.
+
+\emph{Stopping.} For a plaquette $p$ let $l_j(p)=\min\{k\ge0:p\in\mathrm P(C_{12(j+k)})\}$ and
+\[
+a_j=E_{C_{12j}},\qquad b_j=\sum_pe^{-\alpha l_j(p)}\sigma(U_p)=a_j+t_j,\qquad t_j=\sum_{l_j(p)\ge1}e^{-\alpha l_j(p)}\sigma(U_p).
+\]
+Since $l_{j+1}=\max(l_j-1,0)$, $b_{j+1}-b_j=(e^\alpha-1)t_j\ge\alpha t_j$. Let $T$ be the least $j$ with $b_{j+1}\le\lambda b_j$. It is finite: on a finite torus $C_{12j}$ is the whole torus for $j$ large, so $b_j$ is eventually constant and the condition holds; if $b_0=0$ and all $b_j=0$, then $T=0$. On $\mathcal A_j=\{E_X\ge h,\ T=j\}$,
+\begin{equation}\label{sb:eq:stop}
+b_j\ge\lambda^jb_0\ge\lambda^jh,\qquad t_j\le\tfrac\kappa\alpha\,b_j,\qquad a_j\ge(1-\tfrac\kappa\alpha)\,b_j .
+\end{equation}
+So the energy of the next layer is at most $e^\alpha t_j\le3t_j$, and all further layers are controlled with weights. Let $R=12j+4$, $\mathcal N=\mathcal N_R$. Its links have endpoints in $C_{12j+6}$. If $p\notin P(\mathcal N)$, then $l_j(p)\ge1$ and $d(p,\mathcal N)\ge l_j(p)-1$: for $l_j(p)=k\ge2$ the vertices of $p$ are in cells at distance more than $12(k-1)-6$ from $C_{12j+6}$, and $12(k-1)-5\ge k-1$; use \eqref{sb:eq:dist}. Hence
+\begin{equation}\label{sb:eq:tail}
+\sum_{p\notin P(\mathcal N)}e^{-\alpha d(p,\mathcal N)}\sigma(U_p)\le e^\alpha t_j\le3t_j .
+\end{equation}
+
+\emph{Comparison.} Let $X\ne\emptyset$, so that $h\ge\theta|X|>0$. We use one fixed version of the conditional laws. The kernel $\xi\mapsto\lambda_{V,\xi}$ is explicit and defined for \emph{every} $\xi$, and by \eqref{sb:eq:prod} and Fubini's theorem $Z(V,\xi)^{-1}e^{-H}\lambda_{V,\xi}$ is a version of the law under $\nu_V$ given $\xi$. Fix $\xi$ such that $\det A_b\notin(-\infty,0]$ for all $b\notin\mathfrak T_R$, a condition on $\xi$ alone. This excludes a null set of $\xi$. For each remaining $\xi$, $\lambda_{V,\xi}(G\cap\{Q=V\})=1$ by Lemma~\ref{lf:lem:fibre}(iii). The bound below holds for each such $\xi$ and does not depend on $\xi$, so it can be integrated; in particular no measurability of $m$ or of the choice of $U^0$ in $\xi$ is needed. Let $m$ be the infimum of $b_j$ over $\mathcal A_j\cap G\cap\{Q=V\}$ with exterior $\xi$; if the set is empty there is nothing to do. By \eqref{sb:eq:stop} every element of this set has $b_j\ge\lambda^jh$, so $m\ge\lambda^jh\ge\theta|X|>0$. Since $2m>m$, there is $U^0$ in this set with $b_j(U^0)\le2m$. Take its competitor $v$ (Lemma~\ref{lf:lem:comp}), and $\mathcal V_j\le\lambda^j\mathcal V^{\mathrm w}(X)$ as before. The layer in Lemma~\ref{lf:lem:comp} is contained in $\mathrm P(C_{12(j+1)})\setminus\mathrm P(C_{12j})$, so $E_{\mathcal N}(v)\le C_1(6\frac\kappa\alpha m+\mathcal V_j)$, and for $U'$ in the ball of Lemma~\ref{sb:lem:comp} with $\delta=\delta_j$,
+\[
+E_{\mathcal N}(U')\le12C_1\tfrac\kappa\alpha m+2C_1\mathcal V_j+\tfrac1{4K^2}\theta|X| .
+\]
+Let $U$ be any element of $\mathcal A_j\cap G\cap\{Q=V\}$ with exterior $\xi$. It agrees with $U'$ off $\mathcal N$, and $E_{\mathcal N}(U)\ge a_j(U)$. By \eqref{sb:eq:LC}, \eqref{sb:eq:stop}, \eqref{sb:eq:tail} and $b_j(U)\ge m$,
+\begin{align*}
+H(U)-H(U')&\ge b\Big[\Big(\frac{1-\kappa/\alpha}K-\frac{3K\kappa}\alpha-\frac{12KC_1\kappa}\alpha-\frac1{4K}\Big)m-2KC_1\mathcal V_j\Big]-\tau|\mathcal N|\\
+&\ge b\Big[\frac m{2K}-2KC_1\mathcal V_j\Big]-\tau|\mathcal N| .
+\end{align*}
+Indeed $12KC_1\kappa/\alpha=\frac{3}{16K}$, and the terms $\kappa/(\alpha K)$ and $3K\kappa/\alpha$ are at most $\frac1{16C_1K}$ together.
+
+\emph{Ratio and sum.} The conditional probability of $\mathcal A_j$ is at most $\sup e^{-H(U)}/\int e^{-H}d\lambda_{V,\xi}$, the supremum over the $U$ just considered. The denominator is at least $(\kappa_N\delta_j^{d_G})^{|\mathcal N|}\inf e^{-H(U')}$, and $|\mathcal N|\le648M_j|X|$. So this probability is at most
+\[
+\exp\Big(-\lambda^j\Big[b\Big(\frac h{2K}-2KC_1\mathcal V^{\mathrm w}(X)\Big)-S(\theta)|X|\Big]\Big)\le e^{-\lambda^j(x+y)},\quad x=\frac{bh}{8K},\quad y=b\Big(\frac h{4K}-2KC_1\mathcal V^{\mathrm w}(X)\Big),
+\]
+because $S(\theta)|X|\le\frac{b\theta|X|}{8K}\le x$. (If the bracket is negative, then $y<0$.) If $y\le0$ there is nothing to prove. If $y>0$, then $\sum_je^{-\lambda^j(x+y)}\le e^{-y}e^{-x}(1+\frac1{\kappa x})\le e^{-y}$, since $x\ge S(\theta)\ge\log\frac2\kappa\ge1$.
+
+\emph{Expectation.} With $h_0=\theta|X|+16K^2C_1\mathcal V^{\mathrm w}(X)$, integration of the tail gives $\int e^{bE_X/(8K)}d\nu_V\le2e^{bh_0/(8K)}$, as in Corollary~\ref{lf:cor:energy}. Use Jensen's inequality and $\frac{8K}b\log2\le\theta|X|$.
+\end{proof}
+
+\begin{theorem}[Blocking preserves the class]\label{sb:thm:push}
+Let $\nu\in\mathfrak M(b,K,\alpha,\tau)$ on a torus with sides divisible by $3$. There are $\hat K,\hat\alpha,C,b_0$, depending on $N,K,\alpha$ only, such that if $b\ge b_0(1+\tau)$, then
+\[
+Q_\#\nu\in\mathfrak M(b,\hat K,\hat\alpha,\hat\tau),\qquad\hat\tau=C\,(1+\tau+\log b).
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lf:lem:fibre}(ii), $Q_\#\nu=Z(V)\,dV$. So $\hat H=-\log Z$, which is bounded, and it is defined for every $V$. Let $V=V'$ off a set $\mathcal Y$ of coarse bonds, $X$ the set of endpoints of $\mathcal Y$, so $|X|\le2|\mathcal Y|$. Let $R=12J+4$, $J\ge1$ to be chosen depending on $N,K,\alpha$ only, and $\mathcal N=\mathcal N_R$. Constants $C_J$ may depend on $J$.
+
+\emph{Step 1: an exact ratio.} All bonds of $\mathcal Y$ are in $\mathfrak T_R$. By \eqref{sb:eq:prod}, $\xi$ has the same law $\rho$ under $\lambda_V$ and $\lambda_{V'}$. With $Z(V,\xi)=\int e^{-H}d\lambda_{V,\xi}$, and since $\xi$ has the law $\rho(d\xi)Z(V,\xi)/Z(V)$ under $\nu_V$,
+\begin{equation}\label{sb:eq:ratio}
+\frac{Z(V')}{Z(V)}=\int\rho(d\xi)\,\frac{Z(V',\xi)}{Z(V)}=\int\nu_V(dU)\,\frac{Z(V',\xi)}{Z(V,\xi)} .
+\end{equation}
+
+\emph{Step 2: every sample gives a competitor.} Let $U\in G$, $Q(U)=V$, with exterior $\xi$, and let $v$ be the competitor of Lemma~\ref{sb:lem:comp} with block field $V'$. For $U'$ in the ball around $v$, \eqref{sb:eq:LC} gives $H(U')\le H(U)-\Psi(U)$, where, with $\delta^2=\frac{N\theta}{1.6\times10^7K^2M_J}$,
+\begin{align*}
+\Psi(U)=b\Big[&\tfrac1KE_{\mathcal N}(U)-2KC_1\!\!\sum_{p\in\mathrm P(C_{R+8})\setminus\mathrm P(C_{R-3})}\!\!\sigma(U_p)-2KC_1\!\!\sum_{P\text{ with a corner in }C_{R+8}}\!\!\sigma(V'_P)\\
+&-K\sum_{p\notin P(\mathcal N)}e^{-\alpha d(p,\mathcal N)}\sigma(U_p)-\theta|X|\Big]-\tau|\mathcal N| .
+\end{align*}
+So $Z(V',\xi)\ge e^{-s}e^{-H(U)+\Psi(U)}$ for \emph{each} such $U$, with $s=648M_J|X|(d_G\log\frac1\delta+\log\frac1{\kappa_N})$. Here $\xi$ is again outside the null set on which some $\det A_b\in(-\infty,0]$, $b\notin\mathfrak T_R$, and $\Psi$ is an explicit bounded Borel function. No measurable choice of $v$ is needed, since $v$ does not occur in the bound. Averaging over $U$ with respect to $\lambda_{V,\xi}$ gives $Z(V',\xi)\ge e^{-s}Z(V,\xi)\int e^{\Psi}d\nu_{V,\xi}$. By \eqref{sb:eq:ratio} and Jensen's inequality
+\begin{equation}\label{sb:eq:psi}
+\hat H(V)-\hat H(V')=\log\frac{Z(V')}{Z(V)}\ \ge\ \int\Psi\,d\nu_V-s .
+\end{equation}
+
+\emph{Step 3: the gain.} If $P\in P(\mathcal Y)$, one of its bonds has both endpoints in $X$, so its corners are in $C_1$. By Lemma~\ref{sb:lem:gain}, $\operatorname{supp}P(\mathcal Y)\subseteq\mathrm P(C_2)$. A plaquette with a vertex in $C_R$ has a link with an endpoint in $C_R$, so $\mathrm P(C_2)\subseteq\mathrm P(C_R)\subseteq P(\mathcal N)$. Hence \eqref{sb:eq:loc} with $\mathcal P=P(\mathcal Y)$ gives, for \emph{every} $U\in G$ with $Q(U)=V$,
+\begin{equation}\label{sb:eq:gain}
+E_{\mathcal Y}(V)\le C'_N\,E_{\mathcal N}(U).
+\end{equation}
+
+\emph{Step 4: the costs.} Choose $\theta$ with $b\theta=8KS(\theta)$, where $S$ is that of Theorem~\ref{sb:thm:energy}; then $\theta\le1$ for $b\ge b_0(1+\tau)$, and $b\theta\le C(1+\tau+\log b)$. Distances below are between cells, except $d(p,\mathcal N)$. For a coarse plaquette $P$ and a cell $c$ let $\rho(c,P)$ be the least distance from $c$ to a corner of $P$, and $D(P)=d(P,\mathcal Y)$, the least distance from $X$ to a corner of $P$. Then $D(P)\le d(c,X)+\rho(c,P)$ for every $c$. We use three elementary facts, valid on every torus, since distances and numbers of cells on a torus are at most those on $\Z^4$:
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=*,itemsep=1pt]
+\item $j_{\{c\}}(P)$ is the least $j\ge0$ with $12(j+1)\ge\rho(c,P)$. So $\lambda^{-j_{\{c\}}(P)}\le\lambda^{1-\rho(c,P)/12}$, and the same holds for a set $Y$ of cells with $\rho(Y,P)=\min_{c\in Y}\rho(c,P)$.
+\item For given $P$ and $r\ge0$ there are at most $4\cdot8(2r+1)^3$ cells with $\rho(c,P)=r$. For $r=0$ they are the $4$ corners. For $r\ge1$ each corner has at most $(2r+1)^4-(2r-1)^4\le8(2r+1)^3$ cells at distance $r$.
+\item There are at most $(2k+1)^4|X|$ cells with $d(c,X)=k$.
+\end{enumerate}
+Put $\hat\alpha=\frac1{24}\log\lambda$. Then $\lambda^{-r/12}=e^{-2\hat\alpha r}$, and $2\hat\alpha\le\alpha$ because $\log\lambda\le\kappa\le\alpha$. Let $\Sigma=16K^2C_1$ be the constant of Theorem~\ref{sb:thm:energy}.
+
+(a) \emph{Layer.} Its plaquettes have a vertex in $Y=C_{R+8}\setminus C_{R-3}$, and $|Y|\le M_J|X|$. By Theorem~\ref{sb:thm:energy} its mean energy is at most $2\theta M_J|X|+\Sigma\sum_P\lambda^{-j_Y(P)}\sigma(V_P)$. If $P\in P(\mathcal Y)$, the corners are in $C_1$ and $Y$ is outside $C_{12J+1}$, so $\rho(Y,P)\ge12J+1$ and $j_Y(P)\ge J$. If $P\notin P(\mathcal Y)$, then $\rho(Y,P)\ge D(P)-(R+8)$, and by (F1) $\lambda^{-j_Y(P)}\le\lambda e^{2\hat\alpha(R+8)}e^{-2\hat\alpha D(P)}$.
+
+(b) \emph{Exterior.} If $p\notin P(\mathcal N)$, let $c$ be the cell of a vertex of $p$ nearest to $X$. Then $c\notin C_R$, and $d(p,\mathcal N)\ge(d(c,X)-R-2)_+$, because the links of $\mathcal N$ have endpoints in $C_{R+2}$: use \eqref{sb:eq:dist} with $m=d(c,X)-R-2$ if this is positive. By Theorem~\ref{sb:thm:energy} for $\{c\}$ the mean of the exterior sum is at most
+\[
+\sum_{c\notin C_R}e^{-\alpha(d(c,X)-R-2)_+}\Big(2\theta+\Sigma\sum_P\lambda^{-j_{\{c\}}(P)}\sigma(V_P)\Big).
+\]
+By (F3) the first part is at most $2\theta A_J|X|$, $A_J=\sum_{k>R}(2k+1)^4e^{-\alpha(k-R-2)_+}$. If $P\in P(\mathcal Y)$ and $c\notin C_R$, then $\rho(c,P)\ge R$. By (F1) and (F2) the coefficient of $\sigma(V_P)$ is at most
+\begin{equation}\label{sb:eq:epsJ}
+\Sigma\,\epsilon_J,\qquad\epsilon_J=\sum_{r\ge12J+4}32(2r+1)^3\lambda^{1-r/12},\qquad\epsilon_J\to0\quad(J\to\infty).
+\end{equation}
+If $P\notin P(\mathcal Y)$, use $e^{-\alpha(k-R-2)_+}\le e^{2\hat\alpha(R+2)}e^{-2\hat\alpha k}$ and (F1), and then $2\hat\alpha(k+\rho)\ge\hat\alpha D(P)+\hat\alpha\rho$. The coefficient is at most
+\[
+\Sigma\,\lambda\,e^{2\hat\alpha(R+2)}\,B\,e^{-\hat\alpha D(P)},\qquad B=\sum_{r\ge0}32(2r+1)^3e^{-\hat\alpha r}.
+\]
+
+(c) \emph{New block field.} In the third term of $\Psi$, $V'_P=V_P$ unless $P\in P(\mathcal Y)$, and $D(P)\le R+8$. So that sum is at most $E_{\mathcal Y}(V')+e^{\hat\alpha(R+8)}\sum_{P\notin P(\mathcal Y)}e^{-\hat\alpha D(P)}\sigma(V_P)$.
+
+\emph{Step 5: conclusion.} The coefficient of $E_{\mathcal Y}(V)$ in the costs is at most $2KC_1\Sigma\lambda^{-J}+K\Sigma\epsilon_J$. Let $J$ be the least integer $\ge1$ for which this is at most $\frac1{2KC'_N}$. It depends on $N,K,\alpha$ only. With
+\[
+C_J=2KC_1\Sigma\lambda e^{2\hat\alpha(R+8)}+K\Sigma\lambda e^{2\hat\alpha(R+2)}B+2KC_1e^{\hat\alpha(R+8)},\qquad
+\hat K=\max\{2KC'_N,\ 2KC_1,\ C_J\},
+\]
+\eqref{sb:eq:psi} and \eqref{sb:eq:gain} give
+\[
+\hat H(V)-\hat H(V')\ge b\Big[\frac{E_{\mathcal Y}(V)}{\hat K}-\hat KE_{\mathcal Y}(V')-\hat K\!\!\sum_{P\notin P(\mathcal Y)}\!\!e^{-\hat\alpha D(P)}\sigma(V_P)\Big]-\mathcal R ,
+\]
+\[
+\mathcal R=b\theta|X|\,(4KC_1M_J+2KA_J+1)+648M_J|X|\Big(\tau+d_G\log\frac1\delta+\log\frac1{\kappa_N}\Big).
+\]
+Since $|X|\le2|\mathcal Y|$, $b\theta\le C(1+\tau+\log b)$ and $\log\frac1\delta\le C(1+\log b)$, $\mathcal R\le\hat\tau|\mathcal Y|$ with $\hat\tau=C(1+\tau+\log b)$. No constant depends on the torus.
+\end{proof}
+
+\begin{corollary}[Every fixed depth]\label{sb:cor:depth}
+For every $n\ge0$ there are $K_n,\alpha_n,C_n,\beta_n$, depending on $n$ and $N$ only, such that for $\beta\ge\beta_n$ and every torus with sides divisible by $3^{n+1}$ the law $\mu_n=Q^{(n)}_\#\mu_\beta$ is in $\mathfrak M(\beta,K_n,\alpha_n,C_n\log\beta)$. So Theorem~\ref{sb:thm:energy} applies to the $(n+1)$-st blocking step: with $\theta=C'_n\beta^{-1}\log\beta$, for every $V$, $X$ and $h\ge\theta|X|$,
+\[
+\mu_n(E_X\ge h\mid Q=V)\le\exp\Big(-\beta\Big(\frac h{4K_n}-2K_nC_1\mathcal V^{\mathrm w}(X)\Big)\Big).
+\]
+In particular, over a coarse field with $\sigma(V_P)\le c_n\theta$ for all $P$, the probability that all cells of $X$ are bad at level $\theta$ is at most $e^{-\beta\theta|X|/(8K_n)}$.
+\end{corollary}
+\begin{proof}
+Induction with Theorem~\ref{sb:thm:push}, from $\mu_\beta\in\mathfrak M(\beta,1,1,0)$. If $\tau_n\le C_n\log\beta$, then $\tau_{n+1}\le C(1+C_n\log\beta+\log\beta)$, and $\beta\ge b_0(1+\tau_n)$ for $\beta$ large. The last statement is proved as Corollary~\ref{lf:cor:log}.
+\end{proof}
+
+\begin{remark}[On the form of the condition]\label{sb:rem:form}
+\textup{(i)} \emph{What is not needed.} The proof uses no quasilocality of conditional probabilities, no interaction potential, no bound on normalizations, and no gauge invariance of $H$. The fibre has no Jacobian factor, by Lemma~\ref{lf:lem:fibre}.
+\textup{(ii)} \emph{Why two constants.} With the same constant in front of $E_{\mathcal Y}(U)$ and $E_{\mathcal Y}(U')$ and an error that depends on the exterior only, \eqref{sb:eq:LC} would force the quadratic part of $H$ to be proportional to the Wilson form on fields supported in $\mathcal Y$. For the linearized once-blocked action this fails: on the eight links at a site the ratio of the two forms runs from $1.2$ to $2.4$ (numerical, one colour component, coarse torus $5^4$). In the same linearized model \eqref{sb:eq:LC} was tested with $\alpha=0.5$ and $\tau=0$ on four sets $\mathcal Y$, up to $216$ links, and holds with $K\approx3$ (\texttt{lc\_test.py}).
+\end{remark}
+
+\begin{remark}[Scope]\label{sb:rem:scope}
+\textup{(i)} \emph{Not uniform in $n$.} The proof gives $K_{n+1}\ge2K_nC'_N$, in fact $K_{n+1}\ge32K_n^3C_1^2$, and an $\alpha_{n+1}$ of order $\alpha_n/(K_n^2C_1)$, so the constants deteriorate faster than exponentially in $n$. On the continuum trajectory the number of steps tends to infinity with $\beta$, and the corollary says nothing there. The coupling in \eqref{sb:eq:LC} is the bare $\beta$; its running is not seen.
+\textup{(ii)} \emph{What uniformity would need.} In the linearized theory the composite constant is bounded (Proposition~\ref{mn:prop:uniform}), and for small fields the classical energy is, too (Theorem~\ref{ue:thm:main}, if confirmed). An argument uniform in $n$ has to compare $\mu_n$ with $\mu_\beta$ directly instead of step by step, with the entropy term $\tau$ replaced by a renormalized one. This is open.
+\textup{(iii)} \emph{Not addressed.} \hyperref[uv:hyp:Rem]{\textup{(Rem)}}, the effective interaction, the crossover, the gap, confinement and \textup{(P1$'$)}. The argument does not use that $G$ is non-abelian.
+\end{remark}
+
+\subsection{The transverse Schur complement has a soft mode}\label{cq:sec:soft}
+Take the quadratic Wilson action $\frac12\|dA\|^2$ in one colour component, in units of $\beta$, and the linearized $19$-path map $D$ with $L=3$, from a fine torus of side $3L_c$ to a coarse torus of side $L_c$. The exact Schur complement is $\langle B,K_{\mathrm{eff}}B\rangle=\min\{\|dA\|^2:DA=B\}$.
+
+\begin{proposition}[No volume-uniform coercivity at Gaussian order]\label{cq:prop:soft}
+Let $P=2\pi/L_c$ and let $\lambda_\perp(L_c)$ be the least eigenvalue of $K_{\mathrm{eff}}$ on coarse fields orthogonal to coarse gauge orbits and to constants. For $L_c\ge3$,
+\[
+0<\lambda_\perp(L_c)\ \le\ \frac{36\sin^2(P/6)}{\big((9+10\cos(P/3))/19\big)^2}\ \le\ 1.31\,P^2 .
+\]
+So $\lambda_\perp(L_c)\to0$ as $L_c\to\infty$: no $\kappa_*>0$ is uniform in the volume.
+\end{proposition}
+\begin{proof}
+\emph{Upper bound.} Let $p=P/3$ and $A_2(x)=e^{ipx_1}$, $A_\mu=0$ for $\mu\ne2$. Only plaquettes in the $(1,2)$-plane contribute, and $\|dA\|^2=4\sin^2(p/2)\,(3L_c)^4$. Of the $19$ paths of a coarse bond in direction $2$, nine have offset $0$ in direction $1$ and five each have offset $\pm1$. The transverse segments of these paths carry nothing, because each offset has component $0$ in direction $2$. So $(DA)_2(X)=c\,e^{iPX_1}$ with $c=\frac3{19}(9+10\cos p)$. For a bond in another direction only links in direction $2$ matter; they occur as an outgoing and a returning transverse segment, at positions that differ by $3$ in the direction of the bond, for offsets $+1$ and $-1$ in direction $2$ with equal multiplicity. At fixed offsets in the other directions, their contributions for the two signs of the offset cancel, because $A_2$ does not depend on $x_2$. So $(DA)_\mu=0$ for $\mu\ne2$. Hence $DA$ is orthogonal to gradients and constants, $\|DA\|^2=c^2L_c^4$, and $\lambda_\perp\le81\cdot4\sin^2(p/2)/c^2$, which is the first bound. For $L_c\ge3$, $p\le2\pi/9$, so $c\ge3\times0.876$, and $36\sin^2(p/2)\le9p^2=P^2$. \emph{Positivity.} If $K_{\mathrm{eff}}B=0$, then $B=DA$ with $dA=0$, so $A$ is a gradient plus a constant, and so is $B$.
+\end{proof}
+
+\noindent\emph{Numerical values} (\texttt{softmode.py}; $\lambda_\perp$ over all momenta for $L_c=2,3$, along an axis for larger $L_c$):
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+$L_c$ & 2 & 3 & 4 & 8 & 16 & 32 & 64\\
+\hline
+$\lambda_\perp$ & 7.883 & 4.740 & 2.643 & 0.630 & 0.155 & 0.0386 & 0.0096\\
+$\lambda_\perp/P^2$ & 0.799 & 1.081 & 1.071 & 1.022 & 1.006 & 1.001 & 1.000\\
+\end{tabular}
+\end{center}
+The value $7.88\,\beta$ of Remark~\ref{w:rem:gcc}(vii) is the case $L_c=2$.
+
+\begin{remark}[What can be uniform]\label{cq:rem:relative}
+\textup{(a)} \emph{Relative coercivity.} With $K_c$ the coarse Wilson form $\|dB\|^2$, $K_{\mathrm{eff}}\ge0.74\,K_c$ on the momentum grids $L_c=2,3,4,6$ (NUMERICAL). For $L_c=2$ the constant is $0.7409$ also with the real-space code, and it is attained at momentum $(\pi,\pi,\pi,\pi)$. The candidate for a uniform statement is therefore $D_H^2U\succeq c\,\beta_k\,d^*d-(\text{errors})$, not $\kappa_*I$.
+\textup{(b)} \emph{Fibre.} On the same grids the least positive eigenvalue of the fibre form is at least $1$ (NUMERICAL). So a volume-uniform conditional inequality for the fibre at fixed coarse field is not excluded at this order.
+\textup{(c)} \emph{No mass from this source.} The form in (a) is that of free Maxwell fields, which are massless. Relative coercivity is a stability estimate. It gives no clustering of the coarse field, and clustering of the coarse field at the matching scale has to come from another input.
+\textup{(d)} \emph{Scope.} Proposition~\ref{cq:prop:soft} concerns the Gaussian theory. It does not prove that the full $D_H^2U$ fails to be uniformly positive at $\beta_k=O(1)$. It shows that such positivity cannot be obtained as a perturbation of the Gaussian margin uniformly in the volume.
+\end{remark}
+
+\begin{theorem}[Quasi-local gauge-invariant actions are soft at $V=1$]\label{cq:thm:soft}
+Let $U_L=\sum_X\Phi_X$ be a function on $SU(N)^{\mathrm{links}}$ of the coarse torus of side $L\ge3$ in dimension $d\ge2$. Suppose each $\Phi_X$ is $C^2$, gauge invariant, and depends only on the links with both endpoints in the set of sites $X$. Let $q_X$ be the operator norm of $D^2\Phi_X(1)$, $\operatorname{diam}$ the $\ell^\infty$ diameter on the torus, and
+\[
+M_2=\sup_b\sum_{X\ni b}\operatorname{diam}(X)^2\,q_X .
+\]
+Then the least eigenvalue of $D^2U_L(1)$ on fields orthogonal to the gauge directions at $1$ and to the constants satisfies
+\[
+\lambda_\perp\big(D^2U_L(1)\big)\ \le\ 2M_2\Big(\frac{2\pi}L\Big)^2 .
+\]
+If $M_2$ is bounded uniformly in $L$, then $\inf_L\lambda_\perp(D^2U_L(1))\le0$.
+\end{theorem}
+\begin{proof}
+\emph{The first derivative vanishes.} $\Phi_X$ is invariant under global conjugation, which fixes $V=1$ and acts on each link component of the tangent space by the adjoint representation. So $d\Phi_X(1)$ is a sum of $\mathrm{Ad}$-invariant linear functionals on $\mathfrak{su}(N)$, and these are zero. By gauge invariance $d\Phi_X=0$ on the whole gauge orbit of $1$. In particular $D^2\Phi_X(1)$ and $D^2U_L(1)$ do not depend on the choice of chart.
+
+\emph{Gauge directions are null.} Differentiating $d\Phi_X=0$ along the orbit gives $D^2\Phi_X(1)[d\omega,W]=0$ for every $\omega$ and $W$. Let $\operatorname{diam}(X)<L/3$. Then $X$ lies in a contractible box. For fixed $h\in\mathfrak{su}(N)$, the field equal to $h$ on all links in direction $2$ and $0$ on the others is, on this box, $d\omega$ with $\omega(x)=x_2h$, up to sign. So it is null for $D^2\Phi_X(1)$.
+
+\emph{Trial field.} Let $P=2\pi/L$ and let $B$ be $\cos(Px_1)h$ on links in direction $2$ and $0$ on the others, $|h|=1$. It is orthogonal to the constants and to every $d\omega$, and $\|B\|^2=\frac12L^d$. If $\operatorname{diam}(X)<L/3$, subtract from $B$ the null field with the value of $B$ at one site of $X$. The difference is at most $P\operatorname{diam}(X)$ on each link of $X$, so
+\[
+D^2\Phi_X(1)[B,B]\ \le\ q_X\,P^2\operatorname{diam}(X)^2\,\#\{b\in X\text{ in direction }2\}.
+\]
+If $\operatorname{diam}(X)\ge L/3$, the same bound holds without subtraction, because $|B|\le1$ and $P^2\operatorname{diam}(X)^2\ge4\pi^2/9>1$. Sum over $X$ and exchange the sums: $D^2U_L(1)[B,B]\le P^2M_2L^d$. Divide by $\|B\|^2$.
+\end{proof}
+
+\begin{remark}[Consequence for the Schur-complement lemma]\label{cq:rem:conseq}
+\textup{(a)} The theorem holds at every coupling and includes all geometric and Jacobian terms, because it concerns the exact effective action. $V=1$ is a good field. So a bound
+\[
+\inf_{a,k,L,V}\lambda_{\min}\big(h_{a,k,V}-M_{a,k,V}^*\mathcal C_{a,k,V}M_{a,k,V}-\mathcal R_{a,k,V}\big)>0
+\]
+by a lower bound for $D^2U_{a,k}$ on transverse directions is incompatible with $M_2<\infty$ uniformly in $L$ at even one pair $(a,k)$. This is the $C^2$ form of the quasi-locality in \hlink{w:hyp:Ustar}{(U$_*$)}(i). The plan needs both, so this lemma cannot be its first step.
+\textup{(b)} \emph{Weak side.} A target compatible with the theorem is relative: $D^2U_{a,k}(V)\succeq c\,\beta_k\,d_V^*d_V-\mathcal E_{a,k,V}$ for small $V$, with $c$ and the bound on $\mathcal E$ uniform. It is a stability estimate, and free Maxwell fields satisfy it.
+\textup{(c)} \emph{Exit side.} Uniform positivity can come from the curvature of the group: the tensor $\Ric+D^2U$, with $\Ric=\frac N2g$, may be bounded below uniformly in the volume although $D^2U(1)$ is soft. For the bare action this holds for $\beta<N^2/48$ (Corollary~\ref{w:cor:curvwilson}). At the exit scale the corresponding bound for the effective action, for every $V$, is OPEN. Hypothesis~\ref{sh:hyp:BE} is a block version of it.
+\textup{(d)} Between (b) and (c) lies the crossover. Neither estimate implies the other.
+\end{remark}
+
+\subsection{The Gaussian fibre lemma at $V=1$}\label{fb:sec}
+\paragraph{Setting.} $L=3$, $d=4$. The fine torus has side $3L_c$, the coarse torus side $L_c\ge1$, both periodic. In one colour component let $D$ be the linearized $19$-path map at $U=1$: $(DA)_b=\frac1{19}\sum_rA(\gamma_{b,r})$. The linearized fibre over $V=1$ is $\ker D$. Its gauge directions are $\mathcal G_0=\{d\omega:\ \omega=0\text{ on coarse sites}\}$: since $D(d\omega)_b=\omega(x+3\hat\mu)-\omega(x)$, $D\,d\omega=0$ exactly when $\omega$ is constant on the coarse sites, and constants do not change $d\omega$. If $A\in\ker D$ and $dA=0$, then $A\in\mathcal G_0$: $A=d\omega+h$ with $h$ constant, and summing $DA=0$ along a coarse cycle gives $h=0$.
+
+\begin{theorem}[Gaussian fibre stiffness; computer-assisted]\label{fb:thm:F1}
+For every $L_c\ge1$ and every $A\in\ker D$ with $A\perp\mathcal G_0$,
+\begin{equation}\label{fb:eq:F1}
+\|dA\|^2\ \ge\ \tfrac12\,\|A\|^2 .
+\end{equation}
+For even $L_c$ no constant larger than $1$ is possible.
+\end{theorem}
+\noindent\emph{Normalization.} For $\mathfrak{su}(N)$-valued $H$ with $|X|^2=-\Tr X^2$, the second derivative of the Wilson action $\beta\sum_p\sigma(U_p)$ at $U=1$ is $\frac\beta N\|dH\|^2$. The first derivative vanishes there, so the Hessian on the fibre has no curvature term, and \eqref{fb:eq:F1} reads
+\[
+D^2_H\Big(\beta\sum_p\sigma\Big)[H,H]\ \ge\ \frac\beta{2N}\,\|H\|^2\qquad(H\in\ker D,\ H\perp\mathcal G_0),
+\]
+uniformly in the volume. In the units $\frac\beta N$ the constant is $c_{\mathrm{fib}}=\frac12$ (proved), and $1$ is the optimal value found numerically.
+
+\begin{proof}
+\emph{1. Modes.} Decompose in coarse momentum $P\in(2\pi/L_c)\Z^4$, $|P_\mu|\le\pi$. The fine momenta are $p_k=(P+2\pi k)/3$, $k\in\{-1,0,1\}^4$. Put $(d_k)_\mu=e^{ip_{k,\mu}}-1$, $n_k=|d_k|^2=\sum_\mu4\sin^2(p_{k,\mu}/2)$. If $k_\mu\ne0$, then $|p_{k,\mu}|\in[\pi/3,\pi]$, so
+\begin{equation}\label{fb:eq:nk}
+n_k\ge1\qquad(k\ne0).
+\end{equation}
+Let $C_k$ be the $4\times4$ symbol of $D$ on mode $k$, without the common normalization. Gauge covariance of $D$ gives $C_kd_k=g$ for every $k$, with $g_\mu=e^{iP_\mu}-1$.
+
+\emph{2. Coulomb decomposition.} Write $A_k=A_k^T+d_k\psi_k$ with $A_k^T\perp d_k$ when $p_k\ne0$, and $A_0^T=A_0$, $\psi_0=0$ when $P=0$, $k=0$. Then $E:=\|dA\|^2=\sum_kn_k|A_k^T|^2$, and with $\eta=\sum_k\psi_k$, which is the value of $\psi$ on the coarse sites, the constraint is
+\begin{equation}\label{fb:eq:constraint}
+\sum_kC_kA_k^T+g\,\eta=0 .
+\end{equation}
+Adding elements of $\mathcal G_0$ changes $\psi$ without changing $\eta$. $A\perp\mathcal G_0$ means that $\|A\|$ is least among these. For $P\ne0$ let $S=\sum_k1/n_k$. Minimizing $\sum_kn_k|\psi_k|^2$ at fixed $\eta$ gives
+\begin{equation}\label{fb:eq:norm}
+\|A\|^2=\sum_k|A_k^T|^2+\frac{|\eta|^2}{S}.
+\end{equation}
+For $P=0$ one has $g=0$, and the last term is absent.
+
+\emph{3. Two sufficient inequalities.} With $\Pi_k$ the projection orthogonal to $d_k$, $C_k\Pi_kC_k^*=C_kC_k^*-gg^*/n_k$. Put
+\[
+W'=\sum_{k\ne0}\Big(\frac{C_kC_k^*}{n_k}-\frac{gg^*}{n_k^2}\Big),\qquad W=W'+\frac{C_0C_0^*}{n_0}-\frac{gg^*}{n_0^2}.
+\]
+Then \eqref{fb:eq:F1} holds at $P$ if one of the following does.
+
+\textup{(A)} $C_0C_0^*-W'>0$. Let $a=A_0^T+d_0\eta$ (and $a=A_0$ if $P=0$). By \eqref{fb:eq:constraint}, $C_0a=-u$ with $u=\sum_{k\ne0}C_kA_k^T$, and Cauchy--Schwarz gives $uu^*\preceq E'W'$ with $E'=\sum_{k\ne0}n_k|A_k^T|^2\le E$. Since $W'\succeq0$, (A) makes $C_0$ invertible, and $|a|^2=u^*(C_0C_0^*)^{-1}u\le E'$. Also $|a|^2=|A_0^T|^2+n_0|\eta|^2\ge|A_0^T|^2+|\eta|^2/S$, because $S\ge1/n_0$. By \eqref{fb:eq:norm} and \eqref{fb:eq:nk}, $\|A\|^2\le|a|^2+\sum_{k\ne0}|A_k^T|^2\le2E'$.
+
+\textup{(B)} $P\ne0$, $n_0>\frac12$, and $|g|^2S\big(2-\max(1,1/n_0)\big)\mathbf 1-W>0$. By \eqref{fb:eq:constraint}, $|g|^2|\eta|^2\le\|W\|E$. By \eqref{fb:eq:nk}, $\sum_k|A_k^T|^2\le\max(1,1/n_0)E$. Insert both in \eqref{fb:eq:norm}: $\|A\|^2\le2E$.
+
+\emph{4. Certificate.} With links and bonds at their midpoints the symbols are real. Up to $k$-dependent phases of the links, $C_k=\operatorname{diag}\big(e^{iP_\mu/2}(-1)^{k_\mu}\big)R(p_k)$, where for $\mu\ne\nu$
+\begin{align*}
+19R_{\mu\mu}(p)&=(1+2\cos p_\mu)\Big(1+2\sum_{\rho\ne\mu}\cos p_\rho+4\sum_{\substack{\rho<\kappa\\\rho,\kappa\ne\mu}}\cos p_\rho\cos p_\kappa\Big),\\
+19R_{\mu\nu}(p)&=4\sin\frac{p_\nu}2\,\sin\frac{3p_\mu}2\Big(1+\sum_{\rho\ne\mu,\nu}t_{\nu\rho}\Big),\qquad t_{\nu\rho}=2\text{ if }\rho>\nu,\quad t_{\nu\rho}=2\cos p_\rho\text{ if }\rho<\nu .
+\end{align*}
+Changing the sign of one $P_\mu$ conjugates (A) and (B) by a diagonal sign matrix, so $P\in[0,\pi]^4$ suffices. Permutations of the axes are not a symmetry, because the order of the transverse steps is fixed, and none is used. The program \texttt{fibre\_cert.cpp} covers $[0,\pi]^4$ by boxes and proves (A) or (B) on each one, with interval arithmetic for the matrices and their gradients, a mean-value enclosure, and a Cholesky test: $141{,}008$ tests, $132{,}451$ final boxes. Every $L_c\ge1$ is covered at once, including the smallest volumes and $P=0$.
+
+\emph{5. The upper bound.} For even $L_c$ let $A_2(x)=\sin(\pi x_1/3)$ and $A_\mu=0$ otherwise. It vanishes for $x_1\in3\Z$, and the contributions of offsets $+1$ and $-1$ in direction $1$ cancel, so $DA=0$; for bonds in other directions the legs with offsets $\pm1$ in direction $2$ cancel. $A$ is divergence free, so $A\perp\mathcal G_0$, and $\|dA\|^2=4\sin^2(\pi/6)\|A\|^2=\|A\|^2$.
+\end{proof}
+
+\noindent\emph{Checks.} The matrices of the certificate agree with those built directly from the $19$ paths to $6\times10^{-13}$ at $200$ random momenta. Run with a constant $0.6$ in place of $\frac12$, the program fails, as it should: the two sufficient inequalities give about $0.563$ at best. NUMERICAL: the least eigenvalue of the full $324$-dimensional problem over all momenta is $2.3207$, $1.0000$, $1.2809$, $1.0000$ for $L_c=1,2,3,4$, and it is at least $1$ at $300$ random momenta.
+
+\begin{remark}[Scope]\label{fb:rem:scope}
+\textup{(a)} The theorem concerns the quadratic part of the Wilson action at $U=1$, one blocking step, $L=3$. The certificate uses floating-point interval arithmetic with explicit rounding allowances, and it relies on the accuracy of the library sine and cosine. It has not been reproduced independently.
+\textup{(b)} The logarithm of the coarea Jacobian is not included. Its second derivative does not grow with $\beta$, so it is a lower-order term as $\beta\to\infty$, but a bound uniform in the volume on the fibre directions has to be stated.
+\textup{(c)} The sharp constant $1$ for all $L_c$ is OPEN.
+\textup{(d)} The theorem is compatible with the soft mode of Proposition~\ref{cq:prop:soft}: fluctuations at fixed coarse field are stiff, and the coarse field itself is not. It holds for free Maxwell fields and contains no information on the mass gap.
+\textup{(e)} The conditional Poincar\'e inequality for the nonlinear fibre is OPEN. The bound at one point does not control large fields or several fibre components.
+\end{remark}
+
+\subsection{The coarea Jacobian of the full $19$-path map}\label{jc:sec}
+\paragraph{Setting.} $L=3$, $d=4$, coarse side $L_c\ge2$, $n_G=N^2-1$, $|X|^2=-\Tr X^2$. Let $\Phi(U)=(V_b)_b$, $V_b=\Pi(A_b)$, be the map of all coarse bonds at once, $T(U)=D\Phi(U)$, $G=TT^*$, $J=(\det G)^{1/2}$. The conditional law on the fibre $\Phi^{-1}(V)$ is $Z^{-1}e^{-S}J^{-1}d\sigma$, so its potential relative to the induced volume is $\mathcal W=S+\log J$. For $0<s_0\le1$ put $\Omega_{s_0}=\{U:\ s_{\min}(A_b)\ge s_0\text{ for every }b,\ \Phi\text{ smooth at }U\}$. This set is gauge invariant. No gauge fixing is needed for what follows, because $T$ is onto.
+
+\begin{theorem}[Volume-uniform control of $\log J$]\label{jc:thm:J}
+There are constants $C_1,C_J$ depending only on $N$ and $s_0$ such that for every $L_c$ and every $U\in\Omega_{s_0}$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $G\succeq\frac1{19}$, and $-\frac{n_G}2\log19\le\frac{\log J}{\#\{\text{coarse bonds}\}}\le\frac{n_G}2\log\frac{221}{361\,s_0^2}$;
+\item $|D\log J(U)[H]|\le C_1|H|$ for $H$ supported on one link;
+\item $\big|\frac{d^2}{dt^2}\log J(Ue^{tH})\big|_{t=0}\big|\le C_J\|H\|^2$ for every $H=(H_\ell)$, where $(Ue^{tH})_\ell=U_\ell e^{tH_\ell}$.
+\end{enumerate}
+For $s_0=\frac34$ one may take $C_1=2.7\times10^{3}$, $C_J=5\times10^{6}$ for $N=2$ and $C_1=7.1\times10^{3}$, $C_J=1.4\times10^{7}$ for $N=3$.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound on $G$.} The middle link of each of the $19$ lines of a bond belongs to no other path of any bond (Lemma~\ref{w:lem:private}). Restricting $T$ to these links gives a block-diagonal operator with blocks $\widetilde D_b$, so $G\succeq\bigoplus_b\widetilde D_b\widetilde D_b^*\succeq\frac1{19}$, as in Propositions~\ref{w:prop:globalgram} and~\ref{w:prop:globalrank}. The upper bound in (i) follows from Hadamard--Fischer, $\det G\le\prod_b\det G_{bb}$, and $G_{bb}\preceq\frac{221}{361s_0^2}$ (Proposition~\ref{w:prop:globalgram}, whose proof uses only $s_{\min}(A_b)\ge s_0$).
+
+\emph{One bond.} Let $H$ be fixed and $K$ a second direction, and consider $U_\ell e^{tH_\ell}e^{sK_\ell}$. A path $r$ of $b$ visits at most $7$ links, each once (this uses $L_c\ge2$: for $L_c=1$ the outgoing and returning legs coincide). Put $h_b=\max_r\sum_{\ell\in r}|H_\ell|$ and $k_b=\frac1{19}\sum_\ell|m|_b(\ell)|K_\ell|$, $|m|_b(\ell)$ being the number of paths of $b$ through $\ell$. All link matrices are unitary, so for $j\le2$
+\[
+\|A_b\|\le1,\quad\|\partial_t^jA_b\|\le h_b^j,\quad|\partial_s\partial_t^jA_b|\le h_b^jk_b\qquad(s=0).
+\]
+Let $W_b=A_bF(M)$ be the unitary polar factor, $M=A_b^*A_b\succeq s_0^2$, $F(M)=M^{-1/2}=\frac1\pi\int_0^\infty\lambda^{-1/2}(\lambda+M)^{-1}d\lambda$. The resolvent formula gives $\|D^nF(M)[E_1,\dots,E_n]\|\le|f^{(n)}(s_0^2)|\prod\|E_i\|$ with $f(x)=x^{-1/2}$. A mixed derivative of $M$ of order $n$ is at most $2^n$ in the units above. With $f_1=\frac12s_0^{-3}$, $f_2=\frac34s_0^{-5}$, $f_3=\frac{15}8s_0^{-7}$, the chain and product rules bound the mixed derivatives of $F(M)$ and of $W_b$ of orders $1,2,3$ by
+\[
+\varphi_0=s_0^{-1},\ \varphi_1=2f_1,\ \varphi_2=4(f_1+f_2),\ \varphi_3=8(f_1+3f_2+f_3),\qquad v_n=\sum_j\tbinom nj\varphi_j .
+\]
+One factor contains $K$ and is measured in the Hilbert--Schmidt norm, the others in the operator norm. The row $T_b$ is $K\mapsto P_0(\partial_sW_b\,W_b^*)$, with $P_0$ the projection on $\mathfrak{su}(N)$; the determinant factor in $\Pi$ only adds a multiple of $\mathbf 1$. Hence $|(\partial_tT_b)K|\le B_1h_bk_b$ and $|(\partial_t^2T_b)K|\le B_2h_b^2k_b$, $B_1=v_2+v_1^2$, $B_2=v_3+3v_1v_2$. Summing over an orthonormal basis of the $K$'s and using $\sum_\ell|m|_b(\ell)^2=221$,
+\begin{equation}\label{jc:eq:tau}
+\|\partial_t^jT_b\|_{\mathrm{HS}}\le\tau_jh_b^j,\qquad\tau_j=B_j\sqrt{\tfrac{221}{361}\,n_G}\qquad(j=1,2).
+\end{equation}
+
+\emph{Sum over bonds.} Write $T',T''$ for $\partial_tT,\partial_t^2T$ and $X=T^*G^{-1}$, so $\|X\|\le\sqrt{19}$. From $\log J=\frac12\Tr\log G$,
+\[
+(\log J)'=\Tr(XT'),\qquad
+(\log J)''=\Tr(XT'')+\Tr(G^{-1}T'T'^*)-\tfrac12\Tr\big((G^{-1/2}G'G^{-1/2})^2\big).
+\]
+The column block $X_b$ of $X$ has $\|X_b\|_{\mathrm{HS}}\le\sqrt{19n_G}$, so $|\Tr(XT')|\le\sqrt{19n_G}\,\tau_1\sum_bh_b$ and $|\Tr(XT'')|\le\sqrt{19n_G}\,\tau_2\sum_bh_b^2$. The second term of $(\log J)''$ lies in $[0,19\tau_1^2\sum_bh_b^2]$. Since $T^*G^{-1/2}$ is an isometry, $\|G^{-1/2}G'G^{-1/2}\|_{\mathrm{HS}}\le2\sqrt{19}\,\|T'\|_{\mathrm{HS}}$, and the third lies in $[-38\tau_1^2\sum_bh_b^2,0]$. A link belongs to paths of at most $7$ bonds (enumeration), so $\sum_bh_b\le7|H|$ for one link, and $h_b^2\le7\max_r\sum_{\ell\in r}|H_\ell|^2$ gives $\sum_bh_b^2\le49\|H\|^2$. So
+\[
+C_1=7\sqrt{19n_G}\,\tau_1,\qquad C_J=49\big(\sqrt{19n_G}\,\tau_2+38\tau_1^2\big).\qedhere
+\]
+\end{proof}
+
+\begin{remark}[Why not a bound through the target dimension]\label{jc:rem:m}
+From operator norms of $\Phi$ and its derivatives alone one gets $|D^2\log J|\le C\,m$ with $m=n_G\,\#\{\text{bonds}\}$, which grows with the volume. The proof above replaces $m$ by a sum over bonds of the local size of $H$. Two quantities remain extensive and cannot be bounded uniformly: $\log J$ itself, and the $\ell^2$ norm of the full gradient. So $J$ may not be removed from the conditional law by a bounded-perturbation (Holley--Stroock) argument; it has to be kept in $\mathcal W$ through \textup{(ii)} and \textup{(iii)}.
+\end{remark}
+
+\begin{corollary}[Fibre stiffness at $U=1$ with the Jacobian]\label{jc:cor:W}
+On the fibre through $U=1$, for $H\in\ker T(1)$ orthogonal to $\mathcal G_0$, the intrinsic Hessian of $\mathcal W=S+\log J$ at $1$ satisfies
+\[
+\Hess\mathcal W(1)[H,H]\ \ge\ \Big(\frac\beta{2N}-C_J\Big)\|H\|^2,
+\]
+uniformly in the volume, with $C_J=C_J(N,1)$, which is at most $5.5\times10^5$ for $N=2$ and $1.5\times10^6$ for $N=3$. It is positive for $\beta>2NC_J$.
+\end{corollary}
+\begin{proof}
+The gradients of $S$ and $\log J$ vanish at $1$: both functions are invariant under global conjugation, and $\mathfrak{su}(N)$ has no nonzero $\mathrm{Ad}$-invariant linear functional. So the intrinsic Hessian on the fibre is the restriction of the ambient one, without a second-fundamental-form term. Use Theorem~\ref{fb:thm:F1} and Theorem~\ref{jc:thm:J}(iii) at $U=1$, where $s_{\min}(A_b)=1$.
+\end{proof}
+
+\noindent\emph{NUMERICAL.} The constants are far from sharp. For $SU(2)$ the exact second derivative of $\log J$ at $U=1$, computed for $L_c=1,2,3$ on all links and all momenta, has spectrum in $[0,1.39]$, $[0,4.20]$, $[0,4.81]$ (rounding $10^{-6}$). It is nonnegative, so there the Jacobian does not reduce the fibre stiffness at all. The formula used agrees with a direct finite difference of $\log J$. For random $SU(2)$ and $SU(3)$ fields with $s_{\min}(A_b)$ between $0.6$ and $1$ on the torus $L_c=1$, the least eigenvalue of $G$ is between $0.158$ and $0.258$, above $\frac1{19}=0.053$, and all sampled second derivatives lie in $[0,0.3]$. Nonnegativity of $D^2\log J(1)$ is not proved.
+
+\begin{remark}[Status and next step]\label{jc:rem:next}
+Theorem~\ref{jc:thm:J} is a local statement on $\Omega_{s_0}$. It says nothing where some $s_{\min}(A_b)$ is small, nor about the number of components of a fibre. For $U\ne1$ the intrinsic Hessian on the fibre contains the extra term $\langle\nabla\mathcal W,\mathrm{II}[H,H]\rangle$, which involves $\nabla S$ and is not small by itself: it has to be compared with $\beta/2N$ link by link. That comparison is the content of the local coercivity statement, which is OPEN, as is \textup{(F2)}.
+\end{remark}
+
+\subsection{A local conditional fibre inequality}\label{lf2:sec}
+\paragraph{Two obstacles.} Let $\mathcal F_V=\Phi^{-1}(V)$ and $\mathcal W=S+\log J$. A criterion $\Ric_{\mathcal F}+\nabla^2_{\mathcal F}\mathcal W\succeq\lambda$ that takes its positivity from $\nabla^2S\succeq\lambda_{\mathrm{act}}$ on \emph{all} tangent vectors fails for two reasons.
+\textup{(a)} The gauge transformations that are trivial at the coarse sites act on $\mathcal F_V$ and preserve $S$. At $U=1$ their directions $d\omega\in\mathcal G_0$ satisfy $\nabla^2S[d\omega,d\omega]=0$, so no $\lambda_{\mathrm{act}}>0$ exists.
+\textup{(b)} The region $\{|U_\ell-1|\le\varepsilon\ \forall\ell\}$ need not have convex boundary inside $\mathcal F_V$: in a direction $H$ with $H_\ell=0$, the curvature of $\mathcal F_V$ can make $|\log U_\ell|^2$ concave.
+Both are removed below, the first by a gauge that costs no determinant, the second by an exponentially weighted region.
+
+\begin{lemma}[Block tree gauge]\label{lf2:lem:tree}
+In each centred block $X+\{-1,0,1\}^4$, $X$ a coarse site, let $\mathfrak t$ be the tree that joins $X$ to $X+r$ by moving in directions $1,2,3,4$ in this order. It has $80$ links per block.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item Setting $U_\ell=1$ on $\mathfrak t$ is a gauge fixing by transformations trivial at the coarse sites. The remaining links carry the law $Z^{-1}e^{-S}\prod dU_\ell$, with no further determinant, and $\Phi$ is unchanged.
+\item No middle link of a line of the $19$-path map lies in $\mathfrak t$. So the restriction $\widetilde\Phi$ of $\Phi$ to $\widetilde{\mathcal X}=\{U:\ U|_{\mathfrak t}=1\}\cong SU(N)^{244L_c^4}$ still satisfies $\widetilde G=D\widetilde\Phi D\widetilde\Phi^*\succeq\frac1{19}$, and Theorem~\ref{jc:thm:J} holds for $\widetilde J=(\det\widetilde G)^{1/2}$ with the same constants.
+\item If $H$ vanishes on $\mathfrak t$ and $DH=0$, then $\|dH\|^2\ge\tilde c\,\|H\|^2$ with $\tilde c=\frac1{2738}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Each tree has one root, and the root is a coarse site. The gauge transformation that trivializes the tree is unique, and Haar measure is invariant. (ii) The middle link of a line leads from $X+r+\hat\mu$ to $X+r+2\hat\mu$, with $r_\mu=0$ and $r\in\{-1,0,1\}^4$. It joins two different blocks, and the tree links stay inside one block. The lower bound on $G$ in Theorem~\ref{jc:thm:J} used only the middle links. The other estimates there are upper bounds on rows, which do not increase when links are removed. (iii) Write $H=A+d\omega$ with $A\perp\mathcal G_0$, $d\omega\in\mathcal G_0$. Then $DA=0$ and $\|dH\|^2=\|dA\|^2\ge\frac12\|A\|^2$ by Theorem~\ref{fb:thm:F1}. On the tree $d\omega=-A$, so $\omega(X+r)$ is a signed sum of $A$ along the tree path of length $|r|_1$. By Cauchy--Schwarz $\|\omega\|^2\le\|A\|^2\max_\ell\sum_{r\text{ above }\ell}|r|_1=81\|A\|^2$, the maximum being attained at the first link in direction $1$. Since $\|d\omega\|^2\le16\|\omega\|^2$, $\|H\|\le37\|A\|$, and $2\cdot37^2=2738$.
+\end{proof}
+
+\noindent Put $\widetilde{\mathcal F}_V=\widetilde\Phi^{-1}(V)$ and $\widetilde{\mathcal W}=S+\log\widetilde J$. The law on $\widetilde{\mathcal F}_V$ is $\widetilde\mu_V\propto e^{-\widetilde{\mathcal W}}d\sigma$. For links near $1$ write $U_\ell=e^{X_\ell}$. For $m>0$ and $\varepsilon>0$ let
+\[
+g_\ell(U)=\sum_{\ell'}e^{-m|\ell-\ell'|}|X_{\ell'}|^2,\qquad
+\mathcal R_\varepsilon(V)=\{U\in\widetilde{\mathcal F}_V:\ |X_\ell|\text{ small, }g_\ell(U)<\varepsilon^2\text{ for every }\ell\}.
+\]
+On $\mathcal R_\varepsilon(V)$ every $|X_\ell|<\varepsilon$, and $\sup_\ell|X_\ell|\le c_m\varepsilon$ implies $g_\ell<\varepsilon^2$.
+
+\noindent Theorem~\ref{pf:thm:main} below removes the condition that $V$ is near $1$ and has a shorter proof. The first version is kept for reference.
+
+\begin{theorem}[Local conditional fibre inequality]\label{lf2:thm:main}
+There are $m,\varepsilon_0,c_*>0$ and $\beta_0<\infty$ depending only on $N$ such that the following holds for every $L_c\ge2$, $\varepsilon\le\varepsilon_0$, $\beta\ge\beta_0$ and every $V$ with $\sup_b|V_b-1|\le c_*\varepsilon$. The set $\mathcal R_\varepsilon(V)$ is nonempty and connected, and the law $\widetilde\mu_V^\varepsilon=\widetilde\mu_V(\,\cdot\,|\,\mathcal R_\varepsilon(V))$ satisfies
+\begin{equation}\label{lf2:eq:P}
+\Var_{\widetilde\mu_V^\varepsilon}(f)\ \le\ \frac{5476\,N}{\beta}\int|\nabla_{\widetilde{\mathcal F}_V}f|^2\,d\widetilde\mu_V^\varepsilon .
+\end{equation}
+The constant does not depend on the volume or on $V$.
+\end{theorem}
+\begin{proof}
+$C$ denotes constants that depend only on $N$. All estimates are on $\{\sup_\ell|X_\ell|\le\varepsilon\}$, where the $A_b$ are close to $1$.
+
+\emph{1. Locality.} $T=D\widetilde\Phi$ and $\operatorname{Hess}\widetilde\Phi$ have finite range and bounded entries. $\widetilde G$ has finite range and $\frac1{19}\preceq\widetilde G\preceq C$, so $\widetilde G^{-1}$ has entries bounded by $Ce^{-m_0|b-b'|}$, $m_0=m_0(N)>0$ \cite{DMS84}. The same holds for $T^+=T^*\widetilde G^{-1}$. In particular $T^+$ is bounded on $\ell^\infty$. Take $m=m_0/2$. For $H$ tangent to the fibre the second fundamental form is $\mathrm{II}(H,H)=-T^+\operatorname{Hess}\widetilde\Phi(H,H)$, hence
+\begin{equation}\label{lf2:eq:II}
+|\mathrm{II}(H,H)_\ell|\le C\sum_{\ell'}e^{-m_0|\ell-\ell'|}|H_{\ell'}|^2,\qquad
+\nabla^2_{\widetilde{\mathcal F}}f[H,H]=\nabla^2f[H,H]+\langle\nabla f,\mathrm{II}(H,H)\rangle .
+\end{equation}
+
+\emph{2. Action.} At $U=1$, $\nabla^2S=\frac\beta N\|dH\|^2$. $\nabla^2S$ is local and smooth, so at $U$ it differs from this by at most $C\beta\varepsilon\|H\|^2$. If $T(U)H=0$, then $H_1=T(1)^+T(1)H=T(1)^+(T(1)-T(U))H$ has $\|H_1\|\le C\varepsilon\|H\|$, and $H-H_1\in\ker T(1)$. By Lemma~\ref{lf2:lem:tree}(iii), $\nabla^2S[H,H]\ge\beta(\tilde c/N-C\varepsilon)\|H\|^2$. Also $|\nabla_\ell S|\le C\beta\varepsilon$, and \eqref{lf2:eq:II} gives $|\langle\nabla S,\mathrm{II}(H,H)\rangle|\le C\beta\varepsilon\|H\|^2$.
+
+\emph{3. Jacobian.} By Theorem~\ref{jc:thm:J}(ii),(iii) and \eqref{lf2:eq:II}, $|\nabla^2_{\widetilde{\mathcal F}}\log\widetilde J[H,H]|\le C\|H\|^2$.
+
+\emph{4. Ricci curvature.} The sectional curvatures of $\widetilde{\mathcal X}$ are nonnegative. By the Gauss equation, with an orthonormal basis $(e_i)$ of the tangent space of the fibre,
+\[
+\Ric_{\widetilde{\mathcal F}}[H,H]\ \ge\ \Big\langle\mathrm{II}(H,H),\sum_i\mathrm{II}(e_i,e_i)\Big\rangle-\sum_i|\mathrm{II}(H,e_i)|^2 .
+\]
+Each $\operatorname{Hess}\widetilde\Phi_b$ acts on a bounded number of links, so $|\sum_i\operatorname{Hess}\widetilde\Phi_b(e_i,e_i)|\le C$, and each component of $\sum_i\mathrm{II}(e_i,e_i)$ is at most $C$. With \eqref{lf2:eq:II} the first term is at least $-C\|H\|^2$. The second is at most $\|T^+\|^2\sum_b\sum_i|\operatorname{Hess}\widetilde\Phi_b(H,e_i)|^2\le C\|H\|^2$. So $\Ric_{\widetilde{\mathcal F}}\ge-C$.
+
+\emph{5. Sum.} $\Ric_{\widetilde{\mathcal F}}+\nabla^2_{\widetilde{\mathcal F}}\widetilde{\mathcal W}\succeq\beta(\tilde c/N-C\varepsilon)-C\ge\frac{\beta\tilde c}{2N}=\frac\beta{5476N}$ for $\varepsilon\le\varepsilon_0$, $\beta\ge\beta_0$.
+
+\emph{6. Convexity.} In $\widetilde{\mathcal X}$, $\nabla^2|X_{\ell'}|^2[H,H]\ge(2-C\varepsilon)|H_{\ell'}|^2$. By \eqref{lf2:eq:II} and $\sum_{\ell'}e^{-m|\ell-\ell'|}e^{-m_0|\ell'-\ell''|}\le Ce^{-m|\ell-\ell''|}$,
+\[
+\nabla^2_{\widetilde{\mathcal F}}g_\ell[H,H]\ \ge\ (2-C\varepsilon)\sum_{\ell'}e^{-m|\ell-\ell'|}|H_{\ell'}|^2>0 .
+\]
+For $p\ge1$ let $\mathcal R^p=\{\sum_\ell g_\ell^p<\varepsilon^{2p}\}\subset\mathcal R_\varepsilon(V)$. The function $\sum_\ell g_\ell^p$ is strictly convex along the fibre, so where $\varepsilon^{2p}$ is a regular value the boundary of $\mathcal R^p$ is smooth and convex.
+
+\emph{7. Connectedness.} Since $T(1)^+$ is bounded on $\ell^\infty$, the implicit function theorem in $\ell^\infty$ writes the part of $\widetilde{\mathcal F}_V$ near $1$ as a graph $X=y+z(y)$, $y\in\ker T(1)$, $z\in\operatorname{ran}T(1)^*$, $|y|_\infty<\rho_0(N)$, with $|z(0)|_\infty\le C\sup_b|V_b-1|$, $Dz=O(|y|_\infty+|z|_\infty)$ and $D^2z=O(1)$, the kernels decaying like $e^{-m_0|\cdot|}$. The computation of step 6 shows that $y\mapsto g_\ell(y+z(y))$ is strictly convex on this ball. So $\mathcal R_\varepsilon(V)$ and $\mathcal R^p$ correspond to convex sets of $y$. For $c_*$ small they contain $y=0$ (for $\mathcal R^p$, once $p$ is large). A strictly convex function has no critical point other than its minimum, so $\varepsilon^{2p}$ is a regular value.
+
+\emph{8. Conclusion.} On the connected domain $\mathcal R^p$ with convex boundary the bound of step 5 gives the Poincar\'e inequality with constant $5476N/\beta$ (weighted Bochner--Reilly formula with Neumann conditions, \cite{BGL14}). As $p\to\infty$ the sets $\mathcal R^p$ exhaust $\mathcal R_\varepsilon(V)$, and the inequality passes to the limit for bounded $C^1$ functions with bounded gradient.
+\end{proof}
+
+\begin{corollary}[Gauge-invariant functions]\label{lf2:cor:gauge}
+Let $f$ be a $C^1$ function on $\mathcal F_V$, invariant under gauge transformations trivial at the coarse sites. Then \eqref{lf2:eq:P} holds for its restriction to $\widetilde{\mathcal F}_V$ with $|\nabla_{\mathcal F_V}f|^2$ on the right, because $\widetilde{\mathcal F}_V\subset\mathcal F_V$ and the restricted gradient is not larger.
+\end{corollary}
+
+\begin{remark}[What this does and does not give]\label{lf2:rem:scope}
+\textup{(a)} The theorem concerns the law \emph{conditioned on} $\mathcal R_\varepsilon(V)$. At fixed $\beta$ the largest link fluctuation grows with the volume, so for fixed $\varepsilon$ the probability of $\mathcal R_\varepsilon(V)$ is expected to tend to $0$ as $L_c\to\infty$. The theorem is an input for a small-field/large-field expansion, not the conditional inequality for the full fibre, which is OPEN.
+\textup{(b)} It covers one step of the bare Wilson action, and $V$ near $1$ up to a coarse gauge transformation. Good fields with small plaquettes but large holonomies are not covered.
+\textup{(c)} $\varepsilon_0$, $\beta_0$ and $c_*$ are not computed. NUMERICAL: the best constant in Lemma~\ref{lf2:lem:tree}(iii) is about $0.028$ in place of $1/2738$.
+\textup{(d)} The proof applies equally to a flat gauge group. It contains no information on a mass gap.
+\end{remark}
+
+\begin{remark}[The pseudoinverse form of the coarse Hessian]\label{lf2:rem:pinv}
+For $\phi:\R^n\to\R^m$ of full rank, $X\sim e^{-V}$, $q$ the density of $\phi(X)$, $J^+=D\phi^+$ and $\mathsf S=\operatorname{div}J^+-(J^+)^{\mathsf T}\nabla V$,
+\[
+\nabla\log q=\E[\mathsf S\,|\,\phi=y],\qquad
+\nabla^2\log q=\operatorname{Cov}(\mathsf S\,|\,\phi=y)+\E[D\mathsf S\,J^+\,|\,\phi=y].
+\]
+This is Lemma~\ref{w:lem:hesstransport} with the horizontal lift $J^+$, for the effective action $-\log q$. It is a statement about the coarse marginal $q$, not about the coarea Jacobian. Two changes are needed here. On $SU(N)$ the coordinate fields do not commute, and second derivatives are taken along geodesics. For the law restricted to $\mathcal R_\varepsilon(V)$ the region moves with $V$, so differentiating in $V$ produces boundary terms, unless a smooth cutoff is used. With these changes, Theorem~\ref{lf2:thm:main} bounds the covariance term: $\operatorname{Cov}(\mathsf S)[u,u]\le\frac{5476N}\beta\,\E|\nabla_{\widetilde{\mathcal F}}\langle\mathsf S,u\rangle|^2$. By Theorem~\ref{cq:thm:soft} the outcome can only be a bound relative to the coarse Wilson form.
+\end{remark}
+
+\subsection{Fibre coercivity under a plaquette condition}\label{pf:sec}
+Smallness is measured by plaquettes, $\varepsilon_p=\|1-U_p\|$ (operator norm). The coarse links need not be near $1$: a field with small plaquettes can have any holonomies. For $H=(H_\ell)$ let $(d_UH)_p$ be the covariant curl, the first derivative of $U_p(t)U_p^{-1}$ along $U_\ell e^{tH_\ell}$.
+
+\begin{lemma}[An exact reference point on every fibre]\label{pf:lem:ref}
+Let $L=3$ and let $V$ be any coarse field. Let $U^0(V)$ be $1$ on every link inside a centred block $X+\{-1,0,1\}^4$ and $V_{X,\mu}$ on each of the $27$ links from the block of $X$ to the block of $X+3\hat\mu$. Then every path satisfies $g_{b,r}(U^0)=V_b$. So $A_b=V_b$, $\Phi(U^0)=V$ exactly, and $U^0$ is in the block tree gauge of Lemma~\ref{lf2:lem:tree}. Each fine plaquette of $U^0$ is $1$ or a coarse plaquette of $V$ up to orientation and starting point; each coarse plaquette occurs $9$ times, so $\sum_p\sigma(U^0_p)=9\sum_P\sigma(V_P)$.
+\end{lemma}
+\begin{proof}
+All offsets $r$ lie in $\{-1,0,1\}^4$, so the outgoing leg and the first link of the line stay in the block of $X$, the middle link crosses to the block of $X+3\hat\mu$, and the rest stays there. A plaquette crosses no face, one face twice in opposite directions, or the four faces around a coarse plaquette. The last case occurs once for each of the $9$ positions in the transverse plane.
+\end{proof}
+
+
+\begin{lemma}[The bonds decouple in the block tree gauge]\label{pf:lem:decouple}
+In the block tree gauge all legs of all paths are tree links. So
+\[
+\widetilde\Phi_b=\Pi\Big(\frac1{19}\sum_ra_{b,r}\,m_{b,r}\,c_{b,r}\Big),
+\]
+with $a,m,c$ the first, middle and last link of the line with offset $r$. The links that are not on the tree are different for different $(b,r)$. A bond in direction $1,2,3,4$ has $55,51,39,19$ of them. Consequently:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\widetilde\Phi_b$ depends only on the set $E_b$ of free links of $b$. $\widetilde G$ is block diagonal, $\log\widetilde J=\sum_b\log\widetilde J_b$, and
+$\widetilde{\mathcal F}_V=\prod_b\widetilde{\mathcal F}_{V_b}\times SU(N)^{E'}$, with $E'$ the free links that lie on no path.
+\item For every $V$ the map $\tau_V$: $a_{b,r}\mapsto V_ba_{b,r}V_b^{-1}$, $m_{b,r}\mapsto V_bm_{b,r}$ on the links of $E_b$, $U_\ell\mapsto V_{b(\ell)}U_\ell$ on the links of $E'$ that cross a face, and the identity on the others, is an isometry of $\widetilde{\mathcal X}$ with $\widetilde\Phi\circ\tau_V=V\cdot\widetilde\Phi$ and $\tau_V(1)=U^0(V)$. It maps $\widetilde{\mathcal F}_1$ isometrically onto $\widetilde{\mathcal F}_V$ and preserves $\widetilde J$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The outgoing leg of the path with offset $r$, $r_\mu=0$, goes from $X$ to $X+r$ in increasing order of directions. That is the tree path to $X+r$. The returning leg is the tree path of the next block, reversed. The line of offset $r$ consists of the links $(X+r+j\hat\mu,\mu)$, $j=0,1,2$, and $X,\mu,r,j$ can be read off from the link. $(X+r,\mu)$ lies on the tree if and only if $r_\nu=0$ for all $\nu>\mu$, and the same holds for the last link. This gives the numbers $57-2,\,57-6,\,57-18,\,57-38$. (i) follows. (ii) $V_baV_b^{-1}\cdot V_bm\cdot c=V_b\,amc$, tree links stay $1$, and $\Pi(V_bA)=V_b\Pi(A)$. Conjugations and left translations are isometries for the bi-invariant metric, and distinct links are moved separately.
+\end{proof}
+\noindent So the fibre, its metric, $\widetilde J$, the right inverse and the second fundamental form are the same for all $V$, whatever the size of $V_b-1$. The holonomies can enter only through the action. The local coordinates are relative to $U^0(V)$: for $U=\tau_V(e^X)$ each free link is $U^0_\ell\,e^{X_\ell}$, up to a conjugation of $X_\ell$.
+
+\begin{lemma}[One bond]\label{pf:lem:bond}
+For $\varepsilon>0$ let $\mathcal S^\varepsilon_\mu$ be the set of $w=(e^{X_\ell})_{\ell\in E_b}$, $b$ in direction $\mu$, with $\widetilde\Phi_b(w)=1$ and $\sum_\ell|X_\ell|^2<\varepsilon^2$. There are $\varepsilon_2,C$ depending only on $N$ such that for $\varepsilon\le\varepsilon_2$: $\mathcal S^\varepsilon_\mu$ is a connected manifold, $w\mapsto\sum_\ell|X_\ell|^2$ is strictly convex on it, its Ricci curvature is at least $-C$, and $\mathrm{II}$, $\nabla\log\widetilde J_b$ and $\nabla^2\log\widetilde J_b$ are at most $C$.
+\end{lemma}
+\begin{proof}
+This is a statement about a fixed smooth map of compact manifolds near the point $1$, where $D\widetilde\Phi_bD\widetilde\Phi_b^*\succeq\frac1{19}$. So the bounds hold on a neighbourhood. In $SU(N)^{E_b}$ the Hessian of $\sum|X_\ell|^2$ is at least $2-C\varepsilon$, and its gradient, of size at most $2\varepsilon$, pairs with $\mathrm{II}$ to at most $C\varepsilon$. By the implicit function theorem the fibre near $1$ is a graph $X=y+z(y)$ over $\ker D\widetilde\Phi_b(1)$ with $z=O(|y|^2)$. In the coordinate $y$ the function is again strictly convex, so its sublevel sets are convex and $\mathcal S^\varepsilon_\mu$ is connected.
+\end{proof}
+\noindent From the proof of Theorem~\ref{jc:thm:J}, with $h_b^2\le3\sum_{\ell\in E_b}|H_\ell|^2$, disjoint $E_b$ and at most $55$ links per bond, one may take for $s_{\min}(A_b)\ge\frac34$
+\[
+|\nabla^2\log\widetilde J[H,H]|\le\widetilde C_J\|H\|^2,\qquad\widetilde C_J=8.0\times10^4\ (N=2),\quad2.2\times10^5\ (N=3).
+\]
+
+\begin{lemma}[Action]\label{pf:lem:action}
+If $\varepsilon_p\le\varepsilon\le1$ for every $p$, then
+\[
+\frac{d^2}{dt^2}S(Ue^{tH})\Big|_{0}\ \ge\ \frac\beta N\Big[\Big(1-\frac{\varepsilon^2}2\Big)\|d_UH\|^2-18\,\varepsilon\,\|H\|^2\Big],\qquad
+|\nabla_\ell S|\le\frac{6\beta\varepsilon}{\sqrt N}.
+\]
+\end{lemma}
+\begin{proof}
+Let $h_1,\dots,h_4$ be the transported link variations of $p$ in order and $Y=\sum h_i=(d_UH)_p$. Then $\frac{d^2}{dt^2}U_p=(Y^2+\sum_{i<j}[h_i,h_j])U_p$. Since $U_p$ is unitary, its Hermitian part is at least $1-\varepsilon_p^2/2$, so $-\Re\Tr(Y^2U_p)\ge(1-\varepsilon_p^2/2)|Y|^2$. The commutators are traceless, so their term equals $\Re\Tr(\sum_{i<j}[h_i,h_j](U_p-1))$, of size at most $\varepsilon_p\sum_{i<j}2|h_i||h_j|\le3\varepsilon_p\sum_i|h_i|^2$. A link lies in $6$ plaquettes. The gradient is $\frac\beta N$ times a sum of $6$ transported traceless anti-Hermitian parts of $U_p$, each of Hilbert--Schmidt norm at most $\sqrt N\varepsilon$.
+\end{proof}
+
+\begin{proposition}[Covariant fibre stiffness]\label{pf:prop:stiff}
+Let $c_3=(2.1\times10^7)^{-1}$ and $\varepsilon_1=4.8\times10^{-10}$. For every $N$, $L_c\ge2$ and every $U$ in the block tree gauge with $\sup_p\varepsilon_p\le\varepsilon_1$: if $H$ vanishes on the tree and $D\Phi(U)H=0$, then $\|d_UH\|^2\ge c_3\|H\|^2$.
+\end{proposition}
+\begin{proof}
+\emph{1. All fields at $U=1$.} Let $P$ be the restriction to sites that are not coarse, and $\mathcal Q_1(H)=\|dH\|^2+\|DH\|^2+\|Pd^*H\|^2$. Decompose $H=d\omega+B+A$ with $d\omega\in\mathcal G_0$ the orthogonal projection of $H$, $B=D^*(DD^*)^{-1}DH$, and $A$ the rest. Then $DA=0$ and $A,B\perp\mathcal G_0$. For $\omega=0$ on coarse sites the tree gives $\|\omega\|^2\le81\|d\omega\|^2$, so $\|d\omega\|^2=\langle\omega,Pd^*H\rangle$ yields $\|d\omega\|\le9\|Pd^*H\|$. Also $\|B\|\le\sqrt{19}\|DH\|$, and by Theorem~\ref{fb:thm:F1} $\|A\|\le\sqrt2(\|dH\|+4\|B\|)$. Since $81+2+19(1+4\sqrt2)^2\le925$, $\mathcal Q_1(H)\ge\frac1{925}\|H\|^2$ on every torus, and so also for finitely supported fields on $\Z^4$.
+
+\emph{2. Cutoffs.} Let $\mathcal Q_U$ be the covariant form, with $d_U$, $T_U=D\Phi(U)$ and $Pd_U^*$. Lift $U$ and $H$ periodically to $\Z^4$; norms are per period. For $\rho=3100$ let $\chi_j(x)=\prod_\mu\cos\frac{\pi(x_\mu-\rho j_\mu)}{2\rho}$ on the cube $|x_\mu-\rho j_\mu|\le\rho$ and $0$ elsewhere, $j\in\Z^4$. Then $\sum_j\chi_j^2=1$. The map $x\mapsto(\chi_j(x))_j\in\ell^2$ has speed at most $\frac\pi{2\rho}$ in the Euclidean norm, so $\sum_j|\chi_j(x)-\chi_j(y)|^2\le\frac{\pi^2}{4\rho^2}|x-y|^2$. For an operator $B$ with entries $B_{ij}$ let $|B|$ be the matrix of the norms $\|B_{ij}\|$. If $B$ connects only points at distance at most $s$, then $\sum_j\|[B,\chi_j]H\|^2\le\frac{\pi^2s^2}{4\rho^2}\|\,|B|\,\|^2\|H\|^2$. The paths of a bond differ by boundedly many plaquettes, so $s_{\min}(A_b)\ge\frac34$. The Schur test gives $\|\,|d_U|\,\|^2\le24$ ($s^2\le2$), $\|\,|T_U|\,\|^2\le\frac{31\cdot117}{361}\cdot\frac{16}9\le17.9$ ($s^2\le11$), $\|\,|Pd_U^*|\,\|^2\le16$ ($s=1$). So
+\[
+\sum_j\mathcal Q_U(\chi_jH)\le2\mathcal Q_U(H)+\frac{1290}{\rho^2}\|H\|^2 .
+\]
+
+\emph{3. Local comparison with $U=1$.} The support of $\chi_j$ and all links needed in $\mathcal Q_U(\chi_jH)$ lie in a cube of side less than $6210$. In an axial gauge on it each link is a product of fewer than $3\cdot6210$ conjugated plaquettes and inverses, so $\|U_\ell-1\|\le\delta:=18630\,\varepsilon_1\le8.95\times10^{-6}$. On the cube $d_U-d$ and $P(d_U^*-d^*)$ are bounded by $6\sqrt{24}\,\delta$ and $8\delta$. By the bound $|(\partial_tT_b)K|\le B_1h_bk_b$ of Theorem~\ref{jc:thm:J}, with $B_1\le37.2$, $T_U-D$ is bounded by $1300\,\delta$. So $\mathcal Q_1(\chi_jH)\le2\mathcal Q_U(\chi_jH)+2(1301\,\delta)^2\|\chi_jH\|^2$. (If the comparison is made in this gauge, $\mathcal Q_U$ does not change, since $d_U$, $T_U$ and $Pd_U^*$ are gauge covariant.) Sum over $j$ and use steps 1 and 2:
+\[
+\tfrac1{925}\|H\|^2\le4\mathcal Q_U(H)+\Big(\tfrac{2580}{\rho^2}+2(1301\,\delta)^2\Big)\|H\|^2\le4\mathcal Q_U(H)+\tfrac2{3690}\|H\|^2 ,
+\]
+hence $\mathcal Q_U(H)\ge\frac1{7500}\|H\|^2$.
+
+\emph{4. Tree gauge.} Let $H$ be as in the statement. Write $H=A+d_U\omega$, with $d_U\omega$ the orthogonal projection on the covariant gradients of functions that vanish on the coarse sites, the vertical gauge space at $U$. $\Phi$ is invariant under these gauge transformations, so $T_UA=0$, and $Pd_U^*A=0$. By step 3, $\|A\|^2\le7500\|d_UA\|^2$. Since $d_Ud_U\omega$ is the curvature acting on $\omega$, $\|d_UA\|\le\|d_UH\|+5\varepsilon_1\|\omega\|$. On the tree $d_U\omega=-A$, and parallel transport is isometric, so the argument of Lemma~\ref{lf2:lem:tree}(iii) gives $\|\omega\|\le9\|A\|$ and $\|H\|\le37\|A\|$. So $\|A\|^2\le1.01\cdot7500\,\|d_UH\|^2$, and $37^2\cdot7575<2.1\times10^7$.
+\end{proof}
+
+\begin{lemma}[Flat coarse fields]\label{pf:lem:flat}
+Let $V$ be flat, with any holonomies. For $A\in\ker D\Phi(U^0(V))$ orthogonal to the vertical gauge space at $U^0(V)$, $\|d_{U^0}A\|^2\ge\frac12\|A\|^2$, as at $V=1$.
+\end{lemma}
+\begin{proof}
+The holonomies commute, so after a gauge transformation $U^0(V)$ is diagonal and constant along coarse translations. On the root component $E_{ij}$ of $A$ it acts as a phase per link, which shifts the coarse momenta $P$ by a constant. The proof of Theorem~\ref{fb:thm:F1} covers every real $P$.
+\end{proof}
+
+\noindent For $U=\tau_V(e^X)$ put $g_b=\sum_{\ell\in E_b}|X_\ell|^2$ and
+\[
+\mathcal R_\varepsilon(V)=\{U\in\widetilde{\mathcal F}_V:\ g_b<\varepsilon^2\ \forall b,\ |X_\ell|<\varepsilon\ \forall\ell\in E'\}=\tau_V\Big(\prod_b\mathcal S_{\mu(b)}^\varepsilon\times\prod_{\ell\in E'}\{|X_\ell|<\varepsilon\}\Big).
+\]
+
+\begin{theorem}[Fibre inequality under a plaquette condition]\label{pf:thm:main}
+There are $\varepsilon_0>0$ and $\beta_0<\infty$ depending only on $N$ such that for all $L_c\ge2$, $\varepsilon\le\varepsilon_0$, $\beta\ge\beta_0$ and every coarse field $V$ with $\sup_P\|V_P-1\|\le\varepsilon$, the set $\mathcal R_\varepsilon(V)$ is nonempty and connected, and
+\begin{equation}\label{pf:eq:P}
+\Var_{\widetilde\mu_V(\cdot|\mathcal R_\varepsilon(V))}(f)\ \le\ \frac{2N}{c_3\,\beta}\int|\nabla_{\widetilde{\mathcal F}_V}f|^2\,d\widetilde\mu_V(\cdot|\mathcal R_\varepsilon(V)).
+\end{equation}
+There is no condition on the holonomies of $V$ or on the size of $V_b-1$.
+\end{theorem}
+\begin{proof}
+$C$ depends only on $N$.
+\emph{1. Region.} By Lemmas~\ref{pf:lem:decouple} and~\ref{pf:lem:bond} it is, up to the isometry $\tau_V$, a product of connected sets, and it contains $U^0(V)$. On it each free link differs from $U^0$ by at most $\varepsilon$, so by Lemma~\ref{pf:lem:ref} all fine plaquettes satisfy $\varepsilon_p\le5\varepsilon$.
+\emph{2. Geometry.} The Ricci curvature of the product is at least $-C$, because each factor has this bound. $\mathrm{II}(H,H)$ is the sum over $b$ of terms in $E_b$ of size at most $C\sum_{\ell\in E_b}|H_\ell|^2$.
+\emph{3. Jacobian.} $\log\widetilde J=\sum_b\log\widetilde J_b$, so $|\nabla^2_{\widetilde{\mathcal F}}\log\widetilde J[H,H]|\le C\|H\|^2$ by Lemma~\ref{pf:lem:bond}.
+\emph{4. Action.} For $H$ tangent to $\widetilde{\mathcal F}_V$ at $U$, $H$ vanishes on the tree and $D\Phi(U)H=0$. If $5\varepsilon\le\varepsilon_1$, Lemma~\ref{pf:lem:action} and Proposition~\ref{pf:prop:stiff} give $\nabla^2S[H,H]\ge\frac\beta N(c_3-C\varepsilon)\|H\|^2$, and $|\nabla_\ell S|\le C\beta\varepsilon$ gives $|\langle\nabla S,\mathrm{II}(H,H)\rangle|\le C\beta\varepsilon\|H\|^2$.
+\emph{5. Sum.} With $\widetilde{\mathcal W}=S+\log\widetilde J$, $\Ric+\nabla^2_{\widetilde{\mathcal F}}\widetilde{\mathcal W}\succeq\frac\beta N(c_3-C\varepsilon)-C\ge\frac{c_3\beta}{2N}$ for $\varepsilon\le\varepsilon_0$, $\beta\ge\beta_0$.
+\emph{6. Boundary.} For $p\ge1$ let $\mathcal R^p=\{\sum_b(g_b/\varepsilon^2)^p+\sum_{\ell\in E'}(|X_\ell|^2/\varepsilon^2)^p<1\}\subset\mathcal R_\varepsilon(V)$. Each $g_b$ is strictly convex on its factor and each $|X_\ell|^2$ on a small ball, so $\mathcal R^p$ is a connected sublevel set of a strictly convex function whose only critical point is $U^0(V)$. Its boundary is smooth and convex. The weighted Bochner--Reilly formula with Neumann conditions \cite{BGL14} gives \eqref{pf:eq:P} on $\mathcal R^p$. The sets $\mathcal R^p$ exhaust $\mathcal R_\varepsilon(V)$ as $p\to\infty$, and the inequality passes to the limit for bounded $C^1$ functions with bounded gradient.
+\end{proof}
+
+\begin{lemma}[The region is the plaquette region, up to constants]\label{pf:lem:region}
+There is $C_N$ such that for $\varepsilon\le\varepsilon_0/C_N$ and $U$ in the block tree gauge with $\Phi(U)=V$:
+$\sup_p\|U_p-1\|\le\varepsilon$ implies $\sup_P\|V_P-1\|\le C_N\varepsilon$ and $U\in\mathcal R_{C_N\varepsilon}(V)$; conversely $U\in\mathcal R_\varepsilon(V)$ and $\sup_P\|V_P-1\|\le\varepsilon$ imply $\sup_p\|U_p-1\|\le C_N\varepsilon$.
+\end{lemma}
+\begin{proof}
+Inside a block each link closes with tree links a loop of bounded area, so it is $C\varepsilon$-close to $1$. Two parallel links across the same face differ by a product of boundedly many plaquettes and inner links, so they are $C\varepsilon$-close to each other. Hence so are the $19$ paths of $b$, and $V_b=\Pi(A_b)$ is $C\varepsilon$-close to each of them and to all $27$ crossing links. This gives $|X_\ell|\le C\varepsilon$ and the bound on $V_P$. The converse is Lemma~\ref{pf:lem:ref} and $|X_\ell|<\varepsilon$.
+\end{proof}
+
+\begin{remark}[On the pointwise formulation]\label{pf:rem:form}
+The Gauss formula $\operatorname{Hess}_{\mathcal F}\mathcal W=D^2\mathcal W+\langle\nabla\mathcal W,\mathrm{II}\rangle$ gives a criterion of the form $\beta(\frac1{2N}-C_{\mathrm{tot}}\varepsilon)-C_0>0$, with three provisos.
+\textup{(a)} It cannot hold for all tangent vectors of $\mathcal F_V$: gauge directions trivial at the coarse sites are tangent and flat for the action. The orthogonality in the hypothesis must be to the gauge directions \emph{at $U$}, and $H\in\ker D\Phi(U)$, not $\ker D\Phi(1)$. Here this is done by the tree gauge.
+\textup{(b)} The norms that pair uniformly in the volume are $\ell^\infty$ for $\nabla\mathcal W$ and $\ell^1$ for $\mathrm{II}(H,H)$: $\sum_\ell|\mathrm{II}(H,H)_\ell|\le C\|H\|^2$. The $\ell^2$ norm of $\nabla\mathcal W$ grows with the volume.
+\textup{(c)} Positivity of $\operatorname{Hess}_{\mathcal F}\mathcal W$ alone does not give a Poincar\'e inequality. The Ricci curvature of the fibre and the convexity of the region enter as well.
+\end{remark}
+
+\begin{remark}[Size of the constants]\label{pf:rem:size}
+The proof needs $\frac{c_3\beta}{2N}\ge\widetilde C_J$, so $\beta_0$ is at least $6.7\times10^{12}$ for $N=2$ and $2.7\times10^{13}$ for $N=3$; the Ricci and second-fundamental-form terms, which are not computed, can only increase it. This is far from the crossover. The constants are crude. NUMERICAL: on the torus $L_c=2$ the reduced stiffness at $V=1$ and at a flat $V$ with large holonomies is $0.0284$ in both cases, against $c_3\approx4.8\times10^{-8}$.
+\end{remark}
+
+\begin{remark}[$\beta$-scaling and the choice of metric]\label{pf:rem:scaling}
+Write $S=\beta\hat S$. In the fixed metric $g$, suppose $\nabla^2_{\widetilde{\mathcal F}}\hat S\succeq c_0\,g$, $\Ric\succeq-\kappa\,g$ and $\nabla^2_{\widetilde{\mathcal F}}\log\widetilde J\succeq-C_J\,g$ with $c_0,\kappa,C_J$ independent of $\beta$. Then $\Ric+\nabla^2_{\widetilde{\mathcal F}}\widetilde{\mathcal W}\succeq(\beta c_0-\kappa-C_J)\,g$. The sign of $\nabla^2\log\widetilde J$ is not needed, and the condition is $\beta>(\kappa+C_J)/c_0$. Replacing $g$ by $g'=\lambda g$ with a constant $\lambda>0$, which may depend on $\beta$, changes nothing. As bilinear forms $\Ric$ and $\nabla^2\widetilde{\mathcal W}$ do not change, because the Levi-Civita connection is the same. So a lower bound $\rho\,g$ reads $(\rho/\lambda)\,g'$, while $|\nabla_{g'}f|_{g'}^2=\lambda^{-1}|\nabla_gf|_g^2$, and
+\[
+\frac{\lambda}{\rho}\int|\nabla_{g'}f|^2_{g'}\,d\mu=\frac1\rho\int|\nabla_gf|_g^2\,d\mu .
+\]
+If only the fine metric is rescaled, $\widetilde J$ and the fibre volume change by constant factors, which cancel in the normalized law. With $\lambda=\beta$ the constant is of order $1$ in $g'$ and of order $\beta^{-1}$ in $g$; it is the same inequality. A metric that depends on $U$, or an anisotropic one that depends on $\beta$, is a different choice, and then the estimates have to be redone.
+\end{remark}
+
+\begin{remark}[Scope]\label{pf:rem:scope}
+The theorem concerns one step of the bare action and the law \emph{conditioned on} small fields, whose probability is expected to vanish as the volume grows at fixed $\beta$. The full inequality is OPEN. By Lemma~\ref{pf:lem:decouple} the global geometry of the whole fibre, in particular the number of its components, reduces to one bond: $\{(a,m,c):\Pi(\frac1{19}\sum_rm'_r)=1\}$, $m'_r=a_rm_rc_r$. Only the action couples different bonds. The argument is the same for $U(1)$ and contains no information on a gap.
+\end{remark}
+
+\subsection{The blocking step as a coarse field with independent noise}\label{nz:sec}
+\begin{proposition}[Decoupled form of one blocking step]\label{nz:prop:noise}
+Let $\nu$ be the measure $\widetilde J^{-1}d\sigma$ on $\widetilde{\mathcal F}_1$, in the block tree gauge. It is a probability measure, and a product over bonds and over the links of $E'$. For every bounded measurable gauge-invariant $F$,
+\begin{equation}\label{nz:eq:dis}
+\int F\,d\Haar=\int dV\int F(\tau_V(w))\,d\nu(w),
+\end{equation}
+with $dV$ the product Haar measure on the coarse links. So under Haar measure $V=\Phi(U)$ and $w=\tau_V^{-1}(U)$ are independent, and the effective action after one step is
+\begin{equation}\label{nz:eq:S1}
+S_1(V)=-\log\int e^{-S(\tau_V(w))}\,d\nu(w).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lf2:lem:tree}(i) the left side is the integral over the free links. The coarea formula for $\widetilde\Phi$, valid off a null set as in Proposition~\ref{w:prop:globalrank}, gives $\int dV\int_{\widetilde{\mathcal F}_V}F\,\widetilde J^{-1}d\sigma$. By Lemma~\ref{pf:lem:decouple}(ii) $\tau_V$ maps $\widetilde{\mathcal F}_1$ isometrically onto $\widetilde{\mathcal F}_V$ and preserves $\widetilde J$, so the inner integral is $\int F\circ\tau_V\,d\nu$. $F=1$ gives $\nu(\widetilde{\mathcal F}_1)=1$. The product form is Lemma~\ref{pf:lem:decouple}(i).
+\end{proof}
+
+\begin{corollary}[Hessian of the effective action without geometric terms]\label{nz:cor:hess}
+Let $V_b(t)=e^{tu_b}V_b$ with $u_b\in\mathfrak{su}(N)$, and $s_t(w)=S(\tau_{V(t)}(w))$. Let $\langle\cdot\rangle_V$ be the law on $w$ proportional to $e^{-s_0}\nu$. Then
+\begin{equation}\label{nz:eq:hess}
+\frac{d^2}{dt^2}S_1(V(t))\Big|_{0}=\langle\ddot s_0\rangle_V-\Var_V(\dot s_0).
+\end{equation}
+The same holds with $\nu$ replaced by its restriction to a fixed set $\mathcal R\subset\widetilde{\mathcal F}_1$, in particular for the small-field region $\mathcal R=\tau_V^{-1}(\mathcal R_\varepsilon(V))$, which does not depend on $V$. No boundary term occurs.
+\end{corollary}
+\begin{proof}
+Differentiate \eqref{nz:eq:S1} twice under the integral. The domain is fixed, and $s_t$ is smooth and bounded with its derivatives.
+\end{proof}
+
+\begin{corollary}[Fluctuation bound]\label{nz:cor:fluct}
+Under the hypotheses of Theorem~\ref{pf:thm:main}, for the law $\langle\cdot\rangle_{V,\varepsilon}$ restricted to the small-field region,
+\[
+\Var_{V,\varepsilon}(\dot s_0)\le\frac{2N}{c_3\beta}\big\langle|\nabla_w\dot s_0|^2\big\rangle_{V,\varepsilon}.
+\]
+\end{corollary}
+
+\begin{remark}[Reading]\label{nz:rem:read}
+\textup{(a)} In the general formula $\nabla^2\log q=\operatorname{Cov}(\mathsf S)+\E[\operatorname{sym}(D\mathsf S\,J^+)]$ (Remark~\ref{lf2:rem:pinv}) the score contains $\operatorname{div}J^+$, and a region that moves with $V$ adds boundary terms. For the $19$-path map both disappear: $\tau_V$ replaces the horizontal lift by the flow of an isometry. What is left is the drift $\langle\ddot s_0\rangle$ and the variance.
+\textup{(b)} A criterion of the form drift $\succeq\kappa$ $+$ variance with $\kappa>0$ on all transverse coarse directions, uniformly in the volume, cannot hold for a quasi-local $S_1$ (Theorem~\ref{cq:thm:soft}). The criterion to aim at is relative,
+\begin{equation}\label{nz:eq:target}
+\langle\ddot s_0\rangle_V-\Var_V(\dot s_0)\ \ge\ c\,\beta\,\|d_Vu\|^2-C\beta\varepsilon\|u\|^2-C\|u\|^2 .
+\end{equation}
+OPEN. Drift and variance are both of order $\beta$, so Corollary~\ref{nz:cor:fluct} with the crude constant $c_3$ does not decide the sign. At Gaussian order the exact balance is the Schur complement of Remark~\ref{cq:rem:relative}(a), with constant $0.74$ (NUMERICAL).
+\textup{(c)} \eqref{nz:eq:S1} presents $S_1$ as the free energy of a system of independent compact variables $w_b$, $w_\ell$ with the local interaction $S\circ\tau_V$, in which $V$ is a parameter. This is the form in which a small-field/large-field expansion would be set up. The large fields are those of $w$, and $\nu$ controls none of them by itself: their weight has to come from $S$.
+\end{remark}
+
+\subsection{Relative coercivity of the small-field effective action}\label{rc2:sec}
+\paragraph{Accounting.} In the decoupled form \eqref{nz:eq:S1} the coarse Hessian is $\langle\ddot s_0\rangle-\Var(\dot s_0)$. In a splitting of the drift into a geometric, an action and a Jacobian part, the first and the last are exactly zero: $\tau_V$ is an isometry between fibres and preserves $\widetilde J$. The score $\dot s_0$ is a sum over bonds of terms that touch only the plaquettes meeting the block of $b$ or the next one, so its locality is finite range, with no weights.
+
+\begin{lemma}[Coarse curls are controlled by fine curls; computer-assisted]\label{rc2:lem:curl}
+Let $D$ be the linearized $19$-path map and $d_c$ the curl on the coarse torus. For every $L_c\ge1$ and every fine field $A$,
+\[
+\|d_cDA\|^2\le2\,\|dA\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+In the notation of Theorem~\ref{fb:thm:F1}, $d_cg=0$, so only the transverse parts $A_k^T$ contribute, and it suffices that
+\[
+R(P)=\frac1{81}\sum_k\frac{1}{n_k}\,d_cC_kC_k^*d_c^*\ \preceq\ 2\qquad(P\ne0),
+\]
+where $d_cB=(g_\mu B_\nu-g_\nu B_\mu)_{\mu<\nu}$. For $P=0$ the left side of the lemma vanishes. \emph{Small $P$.} Let $|P_\mu|\le0.24$, so $|p_{0,\mu}|\le0.08$. Since $|1+2\cos p|\le3$, $|g|\le3\sqrt{n_0}$. By the closed form of the symbol $\|C_0\|\le3.02$. The term $k=0$ is at most $\frac{9\cdot3.02^2}{81}\le1.02$. For $k\ne0$, $n_k\ge1$, $|g|^2\le4\cdot0.24^2$ and $\frac1{81}\sum_kC_kC_k^*=DD^*\preceq\frac{1097}{361}$, so the rest is at most $0.71$. \emph{Other $P$.} The program \texttt{rel\_cert.cpp} proves $R(P)\prec2$ on $[0,\pi]^4\setminus[0,0.24]^4$ with the method of Theorem~\ref{fb:thm:F1} ($110{,}576$ tests).
+\end{proof}
+\noindent NUMERICAL: the maximum of $R$ is $1.3498$, at $P=(\pi,\pi,\pi,\pi)$; its inverse is the constant $0.7409$ of Remark~\ref{cq:rem:relative}(a). With the bound $1.3$ in place of $2$ the program fails.
+
+\begin{lemma}[Covariant form]\label{rc2:lem:cov}
+There are $C,\varepsilon_3>0$ depending only on $N$ such that for every $L_c\ge2$, every $U$ in the block tree gauge with $\sup_p\varepsilon_p\le\varepsilon\le\varepsilon_3$, and every $K$ that vanishes on the tree, with $u=D\Phi(U)K$ and $V=\Phi(U)$:
+\[
+\|K\|^2\le C\big(\|d_UK\|^2+\|u\|^2\big),\qquad\|d_Vu\|^2\le3\,\|d_UK\|^2+C\varepsilon\,\|u\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+\emph{First bound.} Split $K=A+d_U\omega$ as in step 4 of Proposition~\ref{pf:prop:stiff}. Then $D\Phi(U)A=u$, $Pd_U^*A=0$, and $\mathcal Q_U(A)\ge\frac1{7500}\|A\|^2$ gives $\|A\|^2\le7500(\|d_UA\|^2+\|u\|^2)$. The rest of that step is unchanged.
+\emph{Second bound.} Use the cutoffs of Proposition~\ref{pf:prop:stiff} with $\rho=\varepsilon^{-1/2}$. In a gauge on the cube of $\chi_j$ all links are $C\rho\varepsilon=C\varepsilon^{1/2}$-close to $1$. For $\theta\in(0,1)$, commuting $\chi_j$ through $d_VD\Phi(U)$ and $d_U$ and comparing with $U=1$ on each cube costs a factor $1+\theta$ each time and errors $C_\theta(\rho^{-2}+\rho^2\varepsilon^2)\|K\|^2=2C_\theta\varepsilon\|K\|^2$. Lemma~\ref{rc2:lem:curl} on each cube and summation give $\|d_Vu\|^2\le2(1+\theta)^4\|d_UK\|^2+C_\theta\varepsilon\|K\|^2$. Fix $\theta$ with $2(1+\theta)^4\le\frac52$, insert the first bound, and take $\varepsilon$ small.
+\end{proof}
+
+\begin{theorem}[Relative coercivity on the small-field region]\label{rc2:thm:main}
+Let $\mathcal R=\tau_V^{-1}(\mathcal R_\varepsilon(V))\subset\widetilde{\mathcal F}_1$, which does not depend on $V$, and
+\[
+S_1^\varepsilon(V)=-\log\int_{\mathcal R}e^{-S(\tau_V(w))}\,d\nu(w).
+\]
+There are $\varepsilon_0,\beta_0,C$ depending only on $N$ such that for all $L_c\ge2$, $\varepsilon\le\varepsilon_0$, $\beta\ge\beta_0$, every $V$ with $\sup_P\|V_P-1\|\le\varepsilon$ and every $u=(u_b)$,
+\begin{equation}\label{rc2:eq:main}
+\frac{\beta}{4N}\|d_Vu\|^2-C(\beta\varepsilon+1)\|u\|^2\ \le\ \frac{d^2}{dt^2}S_1^\varepsilon(e^{tu}V)\Big|_0\ \le\ \frac{10\,\beta}{N}\|d_Vu\|^2+C(\beta\varepsilon+1)\|u\|^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{1. Brascamp--Lieb.} Let $\mathcal W=S\circ\tau_V+\log\widetilde J$ on $\widetilde{\mathcal F}_1$ and $\mathcal M=\Ric+\nabla^2_{\widetilde{\mathcal F}}\mathcal W$, which is positive on $\mathcal R$ by the proof of Theorem~\ref{pf:thm:main}. On a domain with smooth convex boundary the Neumann problem $Lh=f-\langle f\rangle$ and the Bochner--Reilly formula $\langle(Lh)^2\rangle\ge\langle\mathcal M(\nabla h,\nabla h)\rangle$ give
+\[
+\Var(f)\le\big\langle\mathcal M^{-1}(\nabla f,\nabla f)\big\rangle .
+\]
+Apply this to $f=\dot s_0$ on the sets $\mathcal R^p$ and let $p\to\infty$. With Corollary~\ref{nz:cor:hess},
+\begin{equation}\label{rc2:eq:inf}
+\frac{d^2}{dt^2}S_1^\varepsilon\ \ge\ \Big\langle\inf_H\big[\ddot s_0+2\langle\nabla\dot s_0,H\rangle+\mathcal M(H,H)\big]\Big\rangle ,
+\end{equation}
+the infimum over $H$ tangent to $\widetilde{\mathcal F}_1$ at $w$.
+
+\emph{2. The bracket.} Let $\gamma(t)=\tau_{V(t)}(\exp^{\widetilde{\mathcal F}_1}_w(tH))$, $V(t)=e^{tu}V$, and $U=\gamma(0)$, $K=\dot\gamma(0)$. Then $\frac{d^2}{dt^2}S(\gamma)=\ddot s_0+2\langle\nabla\dot s_0,H\rangle+\nabla^2_{\widetilde{\mathcal F}}(S\circ\tau_V)[H,H]$. Since $\widetilde J$ does not depend on $V$ and $\Ric$, $\nabla^2_{\widetilde{\mathcal F}}\log\widetilde J\ge-C$, the bracket is at least $\frac{d^2}{dt^2}S(\gamma)-C\|H\|^2$. $K$ vanishes on the tree. From $\widetilde\Phi(\gamma(t))=V(t)$, $D\Phi(U)K=u$. $K$ is $\tau_{V*}H$ plus the velocity of $\tau_{V(t)}(w)$, and the latter is a local linear function of $u$, so $\|H\|\le\|K\|+C\|u\|$. The covariant acceleration of $\gamma$ at a link is at most $C$ times the sum of $|u|^2+|H|^2$ over nearby links, and $|\nabla_\ell S|\le C\beta\varepsilon$. With Lemma~\ref{pf:lem:action},
+\[
+\text{bracket}\ \ge\ \frac\beta N(1-C\varepsilon)\|d_UK\|^2-C(\beta\varepsilon+1)\big(\|K\|^2+\|u\|^2\big).
+\]
+
+\emph{3. Lower bound.} By the first bound of Lemma~\ref{rc2:lem:cov} the error is at most $C(\beta\varepsilon+1)(\|d_UK\|^2+\|u\|^2)$. For $\varepsilon\le\varepsilon_0$ and $\beta\ge\beta_0$ the bracket is at least $\frac{4\beta}{5N}\|d_UK\|^2-C(\beta\varepsilon+1)\|u\|^2$. By the second bound, $\|d_UK\|^2\ge\frac13\|d_Vu\|^2-C\varepsilon\|u\|^2$, and $\frac4{15}\ge\frac14$. This holds for every $H$ and every $w\in\mathcal R$. Insert it in \eqref{rc2:eq:inf}.
+
+\emph{4. Upper bound.} $\frac{d^2}{dt^2}S_1^\varepsilon\le\langle\ddot s_0\rangle$. For $H=0$, $K$ is the velocity of $\tau_{V(t)}(w)$: it equals $u_b$ on the crossing links and is $O(\varepsilon|u|)$ on the others. So $\|d_UK\|^2\le9(1+C\varepsilon)\|d_Vu\|^2+C\varepsilon\|u\|^2$, as in Lemma~\ref{pf:lem:ref}. The upper form of Lemma~\ref{pf:lem:action}, $\frac{d^2}{dt^2}S\le\frac\beta N(\|d_UK\|^2+18\varepsilon\|K\|^2)$ for geodesics, and the acceleration bound of step 2 finish the proof.
+\end{proof}
+
+\begin{remark}[What this proves and what it does not]\label{rc2:rem:scope}
+\textup{(a)} \eqref{rc2:eq:main} is the relative criterion \eqref{nz:eq:target} for the small-field effective action, for one step from the Wilson action, uniformly in the volume and in the holonomies of $V$. On the modes with $\|d_Vu\|^2\le C(\varepsilon+\beta^{-1})\|u\|^2$, in particular on the soft modes of Theorem~\ref{cq:thm:soft}, it gives no positive lower bound, and none is expected.
+\textup{(b)} The variance is not estimated by its operator norm or by a Hilbert--Schmidt norm. The first loses the comparison with the drift, since both are of order $\beta$; the second grows with the volume. The operator form \eqref{rc2:eq:inf} keeps the pointwise minimum over the fibre.
+\textup{(c)} OPEN: the full effective action $S_1$ with large fields in $w$; the same bounds for $S_k$, $k\ge2$, with constants independent of $k$; the running of $\beta_k$; everything at the crossover. The constant $\beta_0$ is at least that of Remark~\ref{pf:rem:size}.
+\textup{(d)} The theorem holds for $U(1)$ as well. It is a stability estimate and gives no mass.
+\end{remark}

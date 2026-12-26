@@ -88,7 +88,10 @@ for X in csites:
             Dc.append(row)
 Dc=np.array(Dc); Kc=Dc.T@Dc
 ev=np.linalg.eigvalsh(Tr.T@Kc@Tr); eK=np.linalg.eigvalsh(Tr.T@Keff@Tr)
-print(f"  K_eff / coarse-curl ratio on transverse: min {np.min(eK/np.maximum(ev,1e-12)):.4f}  (coarse curl eigs {np.unique(np.round(ev,6))})")
+# compare the two quadratic forms (generalized eigenvalues); dividing sorted eigenvalues, as earlier versions did, does not compare forms
+import scipy.linalg as _sl
+gen=_sl.eigh(Tr.T@Keff@Tr,Tr.T@Kc@Tr,eigvals_only=True)
+print(f"  K_eff >= c * coarse curl form on transverse: best c = {gen.min():.4f}, upper {gen.max():.4f}  (coarse curl eigs {np.unique(np.round(ev,6))})")
 # background-field lift: chart lift corrected by the Gaussian conditional mean
 Uh=Ul-PKPp@MK
 MKh=P@K@Uh; Hh=Uh.T@K@Uh

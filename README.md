@@ -1,13 +1,22 @@
 # yang-mills-vortex
 
-**Spectral Isolation, Area-Law Decay, and the Continuum Limit of a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
+**Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions: Conditional Theorems and Subsequential Continuum Limits**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r16 (2026-12-21) · 664 pages · [PDF](release/yang-mills-v35-r16.pdf) · [single-file LaTeX](release/yang-mills-v35-r16-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r17 (2026-12-26) · 720 pages · [PDF](release/yang-mills-v35-r17.pdf) · [single-file LaTeX](release/yang-mills-v35-r17-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
-We present a self-contained synthesis of a program establishing, for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\mathbb{R}^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory, with gauge group $SU(N)$ and center $\mathbb{Z}_N$, in four dimensions. At strong coupling we prove both, in lattice units and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops with an explicit lower bound on the string tension. At every coupling, the twist ratio is an exact invariant of the renormalization group and the Fourier transform of a probability law on flux sectors, and (iv) flowed Wilson loops have subsequential reflection-positive continuum limits. The road from strong coupling to the continuum is mapped route by route. Several routes fail, and we prove why: for $SU(2)$ the frames of the path average collapse; the ghost quark leaves every gauge-field expectation unchanged; and no local observable tells the theory from a shadow with zero flux tension. From these failures come the main structures of the paper: the frustum, an explicit dependency region for every blocked link; the bucket form of the mixed oscillation; the tree of knowledge, which sorts good exteriors from bad; and a gluing theorem, which carries ultraviolet and infrared bounds, once established, to the spectrum of the continuum theory. The functional inequalities rest on Ricci curvature. The fiber $\mathbb{CP}^{N-1}$ is an Einstein manifold, which fixes its logarithmic Sobolev constant; at strong coupling the full lattice measure, twisted or not, satisfies a logarithmic Sobolev inequality in every volume; Perelman's entropy and the Kontsevich integral place the Gaussian inequality and the center phases in this geometry. In the continuum limit the mass gap and confinement remain open, and the program brings them down to one explicit estimate at one physical scale.
+
+## New in r17
+
+- **Title and abstract.** They now separate what is proved from what is conditional or cited. The mass gap and the area law are proved at strong coupling, in lattice units. In the continuum limit both remain open.
+- **Section 19: the 19-path blocking step at weak coupling.** A volume-uniform Poincaré inequality on small-field fibres, a decoupling of the fibre over bonds, and relative coercivity of the small-field effective action, for one step from the Wilson action at very large β. Also a theorem that a gauge-invariant quasi-local action has no volume-uniform margin in its coarse Hessian.
+- **Section 20: trajectories, persistence of the gap, and localization.** A ladder that separates finite-volume, volume-uniform and physical-scale statements of the gap.
+- **Correction.** The Gaussian Schur complement dominates 0.74 times the coarse Wilson form, not 1.26 times.
+
+The proofs in Sections 19 and 20 were checked by the author. No independent expert has verified them. Three lemmas are computer-assisted, with programs in `manuscript/anc/weak_coupling/`.
 
 ---
 
@@ -48,7 +57,7 @@ Build the manuscript from `manuscript/` with three passes of `pdflatex main.tex`
 |---|---|
 | `manuscript/` | LaTeX source: `main.tex`, the `n_*.tex` and `w_s*.tex` section files, figures |
 | `manuscript/numerics/` | Numerical scripts, data and run logs |
-| `manuscript/anc/` | Ancillary computations |
+| `manuscript/anc/` | Ancillary computations; `anc/weak_coupling/` holds the certificates for Sections 19 and 20 |
 | `manuscript/cert/` | Certification script |
 | `notebooks/explore_v35.ipynb` | Executed notebook that produces the figures |
 | `docs/img/` | The figures |

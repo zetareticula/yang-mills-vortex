@@ -1,0 +1,558 @@
+\section{Trajectories, persistence of the gap, and localization}\label{tj:sec}
+\noindent\emph{Status.} The results of this section date from 21--25 December 2026. The proofs were checked by the author. No independent expert has verified them, and PROVED is to be read with this in mind. Steps marked computer-assisted rest on programs in \texttt{anc/weak\_coupling/}, which have not been reproduced independently. No statement here proves a mass gap, an area law, \hlink{w:hyp:P1}{(P1$'$)} or \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} along the trajectory.
+
+\subsection{Persistence of the gap: what is proved and what is open}\label{ps:sec}
+Positivity of the transfer-matrix gap in a finite volume is proved. The missing theorem is that the first excited eigenvalue does not approach the vacuum eigenvalue as the volume grows, at weak coupling. Control in physical units is a further problem. This subsection keeps the levels apart. It proves no gap at weak coupling.
+
+\paragraph{Notation.} Take $d=4$ and the Wilson action. For $\beta>0$ and a cubic spatial torus with $L$ sites per side, let $\lambda_0(\beta,L)>\lambda_1(\beta,L)$ be the two largest distinct eigenvalues of the transfer matrix $T$ of Proposition~\ref{w:prop:TMfinite} on gauge-invariant $L^2$, all electric-flux sectors included. Put
+\[
+\Delta(\beta,L)=\log\frac{\lambda_0(\beta,L)}{\lambda_1(\beta,L)},\qquad
+\Delta_*(\beta)=\inf_{L\ge L_0}\Delta(\beta,L).
+\]
+These are in lattice units. With spacing $a$, the physical gap is $a^{-1}\Delta(\beta,L)$.
+
+\begin{lemma}[Finite volume]\label{ps:lem:finite}
+For every $\beta>0$ and $L$, $T$ is injective and $0<\Delta(\beta,L)<\infty$. Hence $\Delta_*(\beta)<\infty$, and whether $\Delta_*(\beta)>0$ does not depend on $L_0$.
+\end{lemma}
+\begin{proof}
+$\Delta(\beta,L)>0$ is Proposition~\ref{w:prop:TMfinite}. In temporal gauge $T=M\,\Pi K\,M$ on gauge-invariant functions. Here $M$ is multiplication by $e^{-\beta S_s/2}>0$, $\Pi$ is the projection on gauge-invariant functions, and $K$ is the product over spatial links of convolution by $e^{-\beta\sigma}$ on $SU(N)$. $K$ commutes with gauge transformations, hence with $\Pi$. The function $e^{-\beta\sigma}=e^{-\beta}\exp\big(\frac\beta{2N}(\chi+\bar\chi)\big)$, with $\chi$ the fundamental character, is a sum of products $\chi^p\bar\chi^q$ with positive coefficients. Every irreducible representation occurs in some $V^{\otimes p}\otimes\bar V^{\otimes q}$, so every character coefficient is positive, and $K$ is positive and injective. So $T$ is positive and injective on an infinite-dimensional space, and $\lambda_1(\beta,L)>0$. For the last statement, changing $L_0$ adds or removes finitely many positive numbers in the infimum.
+\end{proof}
+
+\paragraph{The ladder.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.05\textwidth}p{0.43\textwidth}p{0.44\textwidth}@{}}
+\hline
+ & Statement & Status\\
+\hline
+(L1) & $\Delta(\beta,L)>0$ for each $\beta$ and $L$ & PROVED, Prop.~\ref{w:prop:TMfinite}. The bound there is exponentially small in the volume.\\
+(L2) & $\Delta_*(\beta)>0$ at strong coupling & PROVED for $\beta\le2\times10^{-6}$ (Thm~\ref{w:thm:P1strongall}, with the gap bound of Theorem~A). For $\beta<N^2/48$ the log-Sobolev inequality is proved (Thm~\ref{sh:thm:PW}), and clustering is CITED \cite{SZZ23}.\\
+(L3) & There are $\beta_n\to\infty$ with $\Delta_*(\beta_n)>0$ for every $n$ & OPEN. \textbf{The volume target.} No bound uniform in $n$ is asserted.\\
+(L4) & $\inf_na_n^{-1}\Delta_*(\beta_n)>0$ for a stated conversion $\beta_n\mapsto a_n$ & OPEN for the asymptotically free conversion. For the intrinsic one it follows from (L3) when $\Delta_*(\beta_n)\to0$, Prop.~\ref{ps:prop:persist}(ii).\\
+(L5) & The continuum limit is nontrivial & OPEN. Not a consequence of (L3) or (L4).\\
+(L6) & $a_n$ agrees with the asymptotically free scale up to bounded factors & OPEN. Not a consequence of (L3).\\
+\hline
+(N1) & $\Delta_*(\beta)>0$ for every $\beta>0$ & OPEN, not needed, and doubtful for larger $N$ (Remark~\ref{ps:rem:bulk}).\\
+(N2) & $\inf_{\beta>0}\Delta_*(\beta)>0$, one constant in lattice units & DISPROVED, conditional on \textup{\hlink{cont:C1}{(C1)}}, \textup{\hlink{cont:C5}{(C5)}} and (TI) (Prop.~\ref{ps:prop:common}).\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{hypothesis}[The volume target]\label{ps:hyp:V}
+There is a sequence $\beta_n\to\infty$ such that $\inf_{L\ge L_0}\Delta(\beta_n,L)>0$ for every $n$. Status: OPEN.
+\end{hypothesis}
+
+\begin{definition}[Scale conversion]\label{ps:def:scale}
+A \emph{scale conversion} for $(\beta_n)$ is a choice of spacings $a_n>0$ with $a_n\to0$. \emph{Physical persistence} for $(\beta_n,a_n)$ is the statement
+\begin{equation}\label{ps:eq:phys}
+\inf_n\ \inf_{L\ge L_0}\ a_n^{-1}\Delta(\beta_n,L)>0 .
+\end{equation}
+The conversion is \emph{intrinsic}, with unit $\ell_0>0$, if $a_n$ is the largest number of the form $2^{-j}\ell_0$, $j\in\Z$, with $a_n\le\ell_0\Delta_*(\beta_n)$. It is \emph{asymptotically free} if $a_n$ is the spacing of \textup{\hlink{cont:C1}{(C1)}}, or that of the two-loop formula.
+\end{definition}
+
+\begin{proposition}[Persistence, with the conversion explicit]\label{ps:prop:persist}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{From the lattice to the limit.} Let $a_n\to0$ be dyadic multiples of one length and suppose $\Delta_*(\beta_n)\ge\mu a_n$ for every $n$, with $\mu>0$. Let $\langle\cdot\rangle_n$ be limits as $L\to\infty$ of the time-infinite states at $\beta_n$. Then every subsequential limit of the spatially flowed loops, as in Proposition~\ref{w:prop:limits}(a), satisfies $\|T_t|_{\Omega^\perp}\|\le e^{-\mu t}$ for every dyadic $t>0$. If it is nontrivial, it has $\Spec(H)\subset\{0\}\cup[\mu,\infty)$.
+\item \emph{Intrinsic units.} Assume Hypothesis~\ref{ps:hyp:V} and $\Delta_*(\beta_n)\to0$. Then the intrinsic conversion satisfies $a_n\to0$ and
+\[
+\frac1{\ell_0}\ \le\ \frac{\Delta_*(\beta_n)}{a_n}\ <\ \frac2{\ell_0},
+\]
+so \eqref{ps:eq:phys} holds and \textup{(i)} applies with $\mu=1/\ell_0$.
+\item \emph{Any other conversion.} Under the assumptions of \textup{(ii)}, let $(\bar a_n)$ be a scale conversion and $a_n$ the intrinsic one. Then \eqref{ps:eq:phys} holds for $(\beta_n,\bar a_n)$ if and only if $\inf_na_n/\bar a_n>0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) On each spatial torus $\|T_t|_{\Omega^\perp}\|\le e^{-\Delta(\beta_n,L)t/a_n}\le e^{-\mu t}$ for $t\in\{a_n,2a_n,\dots\}$. So covariances of slice functionals of norm at most one, separated by a time $t$, are at most $e^{-\mu t}$, uniformly in $L$, and this passes to $\langle\cdot\rangle_n$. The proof of Proposition~\ref{w:prop:limits} then applies: it uses reflection positivity, the symmetries of the slice, time translations, compactness, and this bound for supports separated in time. The last statement is Corollary~\ref{w:cor:classify}. (ii) By Lemma~\ref{ps:lem:finite}, $0<\Delta_*(\beta_n)<\infty$, so $a_n$ is defined, and $a_n\le\ell_0\Delta_*(\beta_n)<2a_n$ by maximality. (iii) By (ii), $\Delta_*(\beta_n)/\bar a_n$ lies between $\ell_0^{-1}a_n/\bar a_n$ and $2\ell_0^{-1}a_n/\bar a_n$.
+\end{proof}
+
+\noindent\emph{What (ii) does and does not say.} In (ii) the bound is a choice of units. The content is Hypothesis~\ref{ps:hyp:V}, which is open. The physical question reappears in (iii): the ratio $a_n/\bar a_n$ of the intrinsic to the asymptotically free spacing must not tend to zero. Positivity of each $\Delta_*(\beta_n)$ does not give this. For instance $\Delta_*(\beta_n)=\bar a_n^2$ is positive for every $n$ and violates \eqref{ps:eq:phys}. A lower bound also allows $\Delta_*(\beta_n)/a_n\to\infty$, in which case $T_t|_{\Omega^\perp}=0$ for $t>0$ in the limit, so nontriviality has to be proved separately.
+
+\begin{remark}[Separate obligations]\label{ps:rem:oblig}
+\textup{(a)} \emph{Volume.} Hypothesis~\ref{ps:hyp:V}. \textup{(b)} \emph{Scale.} \eqref{ps:eq:phys} for the asymptotically free conversion. \textup{(c)} \emph{Nontriviality.} The limit is not $\C\Omega$, see \hlink{hyp:NT}{(NT$_\ell$)}. \textup{(d)} \emph{Matching.} The intrinsic and the asymptotically free spacings agree up to bounded factors. By Proposition~\ref{ps:prop:persist}(iii), (a) and (d) give (b). No implication from (a) alone to (b), (c) or (d) is known. In (b) the infimum is over all $L\ge L_0$ at each $a_n$, so the thermodynamic limit is taken first. A single choice $L(a)$ with $aL(a)$ bounded would not test the thermodynamic limit.
+\end{remark}
+
+\begin{remark}[How $\lambda_1$ can approach $\lambda_0$]\label{ps:rem:how}
+Suppose $\Delta(\beta,L_k)\to0$ along $L_k\to\infty$. Expected mechanisms are: \textup{(1)} gapless excitations, as for the photon of $U(1)$; \textup{(2)} coexisting phases, whose splitting closes with the volume; \textup{(3)} an electric-flux sector whose energy $E_e-E_0$ does not stay away from zero. Clustering of contractible loops at a uniform rate addresses (1) and (2) but not (3), because contractible loops do not leave the zero-flux sector. Since $\Delta$ includes all sectors, Hypothesis~\ref{ps:hyp:V} contains a statement about flux energies. The zero-flux version is weaker, and it suffices for contractible observables. For the infinite-volume dichotomy see Lemma~\ref{w:lem:gapped}.
+\end{remark}
+
+\begin{remark}[All couplings; heuristic]\label{ps:rem:bulk}
+Simulations with the Wilson action find a rapid crossover for $N\le4$ and a first-order bulk transition for larger $N$, stronger as $N$ grows \cite{Rin23}. If two phases coexist in infinite volume at some $\beta_c$, one expects $\Delta(\beta_c,L)\to0$, and (N1) fails there. This is HEURISTIC. It would become a proof if coexistence at $\beta_c$ and the closing of the transfer-matrix spectrum were both proved. Neither is. Hypothesis~\ref{ps:hyp:V} is not affected, because it concerns a sequence $\beta_n\to\infty$.
+\end{remark}
+
+\begin{proposition}[No common constant in lattice units, conditional]\label{ps:prop:common}
+Assume \textup{\hlink{cont:C1}{(C1)}} and \textup{\hlink{cont:C5}{(C5)}} along $(\beta_n,a_n)$, and
+\begin{itemize}[itemsep=0pt]
+\item[\textup{(TI)}] for time separations $r>0$, $S_{\Theta\Theta}(r)$ is the limit of the covariances of the lattice field $\Theta_{a_n}$ in time-infinite states on spatial tori with at least $L_0$ sites per side.
+\end{itemize}
+Then $\Delta_*(\beta_n)\to0$. In particular $\inf_{\beta>0}\Delta_*(\beta)=0$.
+\end{proposition}
+\begin{proof}
+If not, $\Delta_*(\beta_n)\ge c>0$ along a subsequence. $\Theta_{a_n}$ is gauge invariant, is supported in a number $s$ of time slices independent of $n$, and $\|\Theta_{a_n}\|_\infty$ grows at most polynomially in $1/a_n$ (Lemma~\ref{lem:fixed-scale-steps}(ii)). So at time separation $r$ its covariance is at most $\|\Theta_{a_n}\|_\infty^2e^{-c(r/a_n-s)}\to0$. Hence $S_{\Theta\Theta}(r)=0$ for every $r>0$, against \textup{\hlink{cont:C5}{(C5)}}.
+\end{proof}
+\noindent Status: DISPROVED, conditional on \textup{(C1)}, \textup{(C5)} and \textup{(TI)}. \textup{(TI)} is an order-of-limits statement. The cited construction uses four-dimensional tori, where the bound from $\Delta_*$ alone does not control the thermal corrections, so \textup{(TI)} is listed as a separate assumption.
+
+\begin{remark}[Why the target is specific to the group]\label{ps:rem:U1}
+Compact $U(1)$ in $d=4$ satisfies (L1), and it is gapped at strong coupling \cite{OS78}. At large $\beta$ the Wilson action has a perimeter-law phase \cite{Guth80}, and for the Villain action the photon is massless \cite{FS82}. A proof of Hypothesis~\ref{ps:hyp:V} must therefore use a property of $SU(N)$ that fails for $U(1)$ (Corollary~\ref{w:cor:abelian}). Asymptotic freedom is one such property. It is not expected to be sufficient alone: $SU(N)$ with massless quarks in the conformal window is asymptotically free and is expected to have no gap.
+\end{remark}
+\noindent\emph{Status.} Lemma~\ref{ps:lem:finite} and Proposition~\ref{ps:prop:persist} are proved, and Proposition~\ref{ps:prop:common} is proved from its stated assumptions; all three are self-checked only. The programme is: find weak-coupling lattice theories with thermodynamic spectral isolation, then prove persistence on the physical scale.
+
+\subsection{What ``the trajectory'' means}\label{tr:sec}
+A lattice theory is fixed by $\beta$ alone. The spacing $a$ is a unit of length attached to it. Put $\kappa=\frac1{4Nb_0}=\frac{12\pi^2}{11N^2}$.
+
+\begin{definition}[Scale functions]\label{tr:def}
+A \emph{trajectory} is a sequence $(\beta_n,a_n)$ with $\beta_n\to\infty$, $a_n\to0$.
+\begin{enumerate}[label=\textup{(T\arabic*)},itemsep=0pt]
+\item It is \emph{leading-order} if $\log(1/a_n)/\beta_n\to\kappa$. This is all that \textup{\hlink{cont:C1}{(C1)}} fixes.
+\item It is \emph{two-loop normalized} if $a_n\Lambda=e^{-\kappa\beta_n}\big(\frac{\beta_n}{2Nb_0}\big)^{b_1/(2b_0^2)}(1+o(1))$ with $\Lambda>0$ fixed (\S\ref{w:sec:setting}).
+\item It is \emph{intrinsic} if $a_n$ is defined by a length measured in the theory at $\beta_n$, as in \textup{(RC)} (Hypothesis~\ref{rc:ax}) or in entry units (Theorem~\ref{sf:thm:gap}).
+\end{enumerate}
+\end{definition}
+\noindent \textup{(T2)} implies \textup{(T1)}. The converse fails: under \textup{(T1)} the ratio $a_n\Lambda\,e^{\kappa\beta_n}$ may be any $e^{o(\beta_n)}$, so \textup{(T1)} does not fix a physical length. No relation between \textup{(T2)} and \textup{(T3)} is proved.
+
+In units of the lattice, let $m(\beta)\in[0,\infty)$ be the supremum of the rates $m$ for which the clustering of $\hyperref[core:G]{(\mathfrak G)}$ holds at $\beta$ on every spatial torus, with $C_{F,G}$ the same for all translates, and let $\rho(\beta)$ be the infimum of ${\rhoT}$ over the spatial tori.
+
+\begin{proposition}[The two axioms on some trajectory]\label{tr:prop:intrinsic}
+Let $\beta_n\to\infty$ and suppose $m(\beta_n)<\infty$ for every $n$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0pt]
+\item If $m(\beta_n)>0$ and $\rho(\beta_n)>0$ for every $n$, without any uniformity in $n$, then with
+\[
+a_n:=\ell_0\min\big\{\tfrac12m(\beta_n),\sqrt{\rho(\beta_n)}\big\}
+\]
+the bounds of $\hyperref[core:G]{(\mathfrak G)}$ and $\hyperref[core:T]{(\mathfrak T)}$ hold along $(\beta_n,a_n)$ with $m_*=1/\ell_0$ and $\rho_*=1/\ell_0^2$. If $m(\beta_n)\to0$, then $a_n\to0$.
+\item Conversely, if they hold along some $(\beta_n,a_n)$ with constants $m_*,\rho_*$, then $m(\beta_n)\ge m_*a_n>0$ and $\rho(\beta_n)\ge\rho_*a_n^2>0$. They then hold along $(\beta_n,a'_n)$ whenever $a'_n\le Ca_n$, with $m_*/C$ and $\rho_*/C^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+A rate $m$ and a tension $\rho$ in lattice units are $m/a_n$ and $\rho/a_n^2$ in physical units. (i) $\frac12m(\beta_n)$ is an admissible rate, and $\frac12m(\beta_n)/a_n\ge1/\ell_0$, $\rho(\beta_n)/a_n^2\ge1/\ell_0^2$. (ii) The same conversion.
+\end{proof}
+\noindent So on an intrinsic trajectory the uniform lower bounds are a choice of units. What the choice does not give is stated separately: that the limit is nontrivial, that the ratio $m/\sqrt\rho$ stays bounded, which is part of $\hyperref[core:S]{(\mathfrak S)}$, and that $(\beta_n,a_n)$ is a trajectory to which \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} apply, which $\hyperref[core:R]{(\mathfrak R)}$ uses. The input of (i), a lattice gap and a lattice tension at each large $\beta$, is OPEN, and it is specific to the group: compact $U(1)$ in $d=4$ is gapless at large $\beta$ \cite{FS82}.
+
+\begin{proposition}[``For every trajectory'' is too strong]\label{tr:prop:universal}
+Suppose that along every leading-order trajectory the clustering of $\hyperref[core:G]{(\mathfrak G)}$ holds with some $m_*>0$, which may depend on the trajectory. Then there is $\delta>0$ with $m(\beta)\ge e^{-(\kappa-\delta)\beta}$ for all large $\beta$. In particular the gap in units of $\Lambda$ tends to $\infty$ on every two-loop normalized trajectory.
+\end{proposition}
+\begin{proof}
+Otherwise there are $\beta_n\ge n^2$, $\beta_n\to\infty$, with $m(\beta_n)<e^{-(\kappa-1/n)\beta_n}$. Put $a_n=n\,e^{-(\kappa-1/n)\beta_n}$ for $n>1/\kappa$. Then $\log(1/a_n)/\beta_n=\kappa-\frac1n-\frac{\log n}{\beta_n}\to\kappa$, but $m(\beta_n)/a_n<\frac1n\to0$. For the last statement divide by $a_n\Lambda$ of \textup{(T2)}.
+\end{proof}
+
+\begin{remark}[Reading of the hypotheses, and what changes]\label{tr:rem}
+\textup{(a)} In \hlink{w:hyp:P1}{(P1$'$)}, \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$, ``on the trajectory'' means: along \emph{one} trajectory, fixed in advance. A sequence is enough. For use with $\hyperref[core:R]{(\mathfrak R)}$ it must be the one of \textup{\hlink{cont:C1}{(C1)}}.
+
+\textup{(b)} \emph{Bounds at each $\beta$ suffice for the two axioms.} If \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} holds at each $\beta_n$ for blocks of some finite side $L_n$, with rate $b_n>0$ and constants that may depend on $n$, then $m(\beta_n)\ge b_n/L_n$ and $\rho(\beta_n)\ge b_n/L_n^2$ by Theorem~\ref{rt:thm:Aex}, and Proposition~\ref{tr:prop:intrinsic}(i) applies. So a block size $L_n$ or $K_k$ that grows without control is admissible for this purpose. The exclusion in Remark~\ref{w:rem:singleK} concerns a fixed $\ell$ in the units of $a_*$ only, and Hypothesis~\ref{uv:hyp:scale} is needed only to compare units.
+
+\textup{(c)} \emph{The obstruction at $\ell\propto a$} (Theorem~\ref{thm:Dposition}(ii)(b), quoted in Theorem~\ref{thm:final0}(e)) uses \textup{\hlink{cont:C1}{(C1)}} and \textup{\hlink{cont:C5}{(C5)}}. It is a cited-input result for that trajectory, not a statement without hypotheses. It excludes $L_n$ bounded with $b$ uniform; it does not exclude $L_n\to\infty$.
+
+\textup{(d)} \hlink{w:hyp:P1}{(P1$'$)} with constants $a_0,K,r$ uniform in $n$ is stronger than what (b) gives, and it remains OPEN on every trajectory.
+\end{remark}
+
+\subsection{Lattice defects: smoothing the observable, or changing the measure}\label{sm:sec}
+Defects of the size of the lattice spacing are present in the Wilson measure. There are two ways to deal with them. The first keeps the measure and defines the physical observables by the flow. It changes neither the gap nor the electric-flux energies. The second restricts or changes the action, and gives a different lattice theory.
+
+Fix a finite spatial torus, let $\mathcal M=SU(N)^{E}$ be the configurations of the links of one time slice, $\mathscr G$ the group of gauge transformations of the slice, and $\varphi_s:\mathcal M\to\mathcal M$ the lattice Wilson flow of the three-dimensional Wilson action, so $W^\tau_R(C)=W_R(C)\circ\varphi_{\tau/a^2}$. Explicitly, for an orthonormal basis $X_c$ of $\mathfrak{su}(N)$ let $\partial_{l,c}f(U)=\frac d{d\epsilon}f(\dots,e^{\epsilon X_c}U_l,\dots)|_{\epsilon=0}$ and $(\nabla f)_l=\sum_cX_c\,\partial_{l,c}f\in\mathfrak{su}(N)$. The flow is $\partial_sU_l=-g_0^2(\nabla S_3)_l(U)\,U_l$, with $S_3\propto g_0^{-2}$ the three-dimensional Wilson action of the slice, so the right side is tangent to $SU(N)$ and does not depend on $g_0$.
+
+\begin{theorem}[The flow changes no spectrum]\label{sm:thm:flow}
+Let $s\ge0$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\varphi_s$ is a diffeomorphism of $\mathcal M$. It commutes with $\mathscr G$, and with $U\mapsto z^mU$ for every $m$ with $\delta m=0$ on the spatial plaquettes, in particular with the central operator $\Omega$ of Lemma~\ref{w:lem:trace}.
+\item $F\mapsto F\circ\varphi_s$ is an isometric automorphism of $C(\mathcal M)^{\mathscr G}$ that preserves the central charge. So the products of flowed loops of charge $e$ span a dense subspace of the charge-$e$ part of $C(\mathcal M)^{\mathscr G}$, for every $\tau\ge0$.
+\item Let $e\ne0$, $\mu>0$, $\tau\ge0$. Then $E_e-E_0\ge\mu$ if and only if $|\langle\bar\psi(0)\psi(t)\rangle_\infty|\le C_\psi e^{-\mu t}$ for every product $\psi$ of flowed loops $W^\tau_R(C)$ of total charge $e$. Likewise the transfer matrix has gap at least $\mu$ on the charge-zero sector if and only if the connected correlations of the neutral products of flowed loops decay at rate $\mu$.
+\end{enumerate}
+So the electric-flux energies, ${\rhoT}$ and the gap at each $a$ and each spatial torus do not depend on $\tau$, and are the same as for bare loops.
+\end{theorem}
+\begin{proof}
+(i) The flow is generated by a smooth vector field on a compact manifold, so $\varphi_s$ exists for all $s\in\R$ and $\varphi_{-s}$ is its inverse. The action is invariant under $\mathscr G$ and under $U\mapsto z^mU$ when $\delta m=0$ on its plaquettes, and both act by isometries of the bi-invariant metric. So the gradient field is invariant, and the flow commutes with both.
+
+(ii) By (i), $F\circ\varphi_s$ is gauge invariant with the charge of $F$, and $F\mapsto F\circ\varphi_{-s}$ is the inverse map. It is an isometry for the sup norm because $\varphi_s$ is onto. The products of bare loops are dense in $C(\mathcal M)^{\mathscr G}$ \cite{Dur80} with Stone--Weierstrass, and averaging over $\Omega$ shows the same for each charge. An isometric automorphism maps dense subspaces to dense subspaces.
+
+(iii) This is the proof of Theorem~\ref{w:thm:fluxloop}. It uses only that the $\psi$ of charge $e$ are dense in $P_e\mathscr H_s$, and this holds by (ii), since multiplication by the strictly positive continuous $\Omega_0$ is bounded and boundedly invertible. For charge zero, use the vectors $\psi\Omega_0-\langle\psi\rangle_\infty\Omega_0$ and Lemma~\ref{w:lem:gap}.
+\end{proof}
+
+\begin{corollary}[A smoothing that loses information gives only upper bounds]\label{sm:cor:projection}
+Let $\pi$ be a measurable map from $\mathcal M$ to some space, not necessarily injective, and $\psi$ a bounded gauge-invariant function of charge $e\ne0$ that depends on $U$ only through $\pi(U)$, with $\psi\Omega_0\ne0$. If $\langle\bar\psi(0)\psi(t)\rangle_\infty\ge ce^{-\lambda t}$ for some $c>0$ and all $t$, then $E_e-E_0\le\lambda$. Decay of such correlations at rate $\mu$, for functions of $\pi(U)$ only, does not give $E_e-E_0\ge\mu$.
+\end{corollary}
+\begin{proof}
+$\psi\Omega_0\in P_e\mathscr H_s$, so the correlation is at most $\|\psi\Omega_0\|^2e^{-(E_e-E_0)t}$. The lower bound on the energy needs a dense set of vectors; a function of $\pi(U)$ may be orthogonal to the lowest state.
+\end{proof}
+\noindent This applies to centre projection, to blocking, and to any detector of vortices or defects. The flow is the case in which nothing is lost.
+
+\begin{definition}[Physical observables]\label{sm:def:phys}
+The physical observables of the continuum limit at resolution $\sqrt\tau$, $\tau>0$ fixed in physical units, are the limits of the functionals of $\cA^\tau$ (Proposition~\ref{w:prop:limits}).
+\end{definition}
+\noindent\emph{Why this definition.} (a) At every $a$ it selects no sector and changes no energy, by Theorem~\ref{sm:thm:flow}. (b) If the lattice gap is at least $m_*$ in physical units, uniformly in $a$, then the limit has gap at least $m_*$ on $\mathscr H^\tau$ for every $\tau$, with the same $m_*$ (Proposition~\ref{w:prop:limits}(b)). (c) Bare loops are expected to have trivial limits (Remark~\ref{w:rem:perimeter}). The definition does not show that the limit is nontrivial, nor that the spaces $\mathscr H^\tau$ for different $\tau$ agree in the limit. The inverse flow is not controlled uniformly as $a\to0$, since $s=\tau/a^2\to\infty$.
+
+\paragraph{The alternative: an admissibility rule.}
+For $0<\varepsilon<\sigma_{\max}=\max\sigma$ let $\mathsf A_\varepsilon=\{\sigma(U_p)\le\varepsilon\text{ for every }p\}$ and $\mu^\varepsilon=\mu(\,\cdot\mid\mathsf A_\varepsilon)$, with $\mu$ the Wilson measure. Put $\kappa=\frac{12\pi^2}{11N^2}$.
+
+\begin{proposition}[What the rule does]\label{sm:prop:adm}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\mu^\varepsilon$ is reflection positive for site reflections. So the time translation by one step is self-adjoint and by two steps is positive on the reconstructed space. A positive one-step transfer matrix is incompatible with the rule \cite{Cre04}.
+\item On a torus with even sides and $V$ sites, for $\beta\ge1$,
+\[
+\|\mu^\varepsilon-\mu\|_{\mathrm{TV}}=\mu(\mathsf A_\varepsilon^c)\le6V\,A_N\,\beta^{2(N^2-1)}e^{-\beta\varepsilon},\qquad A_N=(2\pi\sqrt N)^{4(N^2-1)}e^{48/N}.
+\]
+\item Let the torus have fixed physical sides and let $\log(1/a)/\beta(a)\to\kappa$. If $\varepsilon>4\kappa=\frac{48\pi^2}{11N^2}$, then $\|\mu^\varepsilon-\mu\|_{\mathrm{TV}}\to0$: every bounded observable has the same limits in both theories. Such an $\varepsilon<\sigma_{\max}$ exists exactly when $N\ge5$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The weight is a product over plaquettes of the nonnegative real function $e^{-\beta\sigma}\mathbf 1_{\{\sigma\le\varepsilon\}}$, invariant under inversion, and every plaquette lies in one closed half-torus. The proof of Lemma~\ref{w:lem:siteRP} applies. With $(F,G)=\E_{\mu^\varepsilon}[\overline{\theta F}\,G]$ and $T_1$ the translation by one step, invariance gives $(F,T_1G)=(T_1F,G)$, so $T_1$ is symmetric and $T_2=T_1^2\ge0$.
+
+(ii) The equality is the definition of conditioning. For the bound, fix an orientation $(\mu,\nu)$. The Wilson measure with $\beta\ge0$ is reflection positive in planes through sites and in planes midway between sites \cite{OS78}. Use site reflections in the directions $\mu,\nu$ and midpoint reflections in the other two. The images of one $(\mu,\nu)$-plaquette are then all $V$ plaquettes of this orientation, each once. The chessboard estimate used in Proposition~\ref{w:prop:CB} gives
+\[
+\mu(\sigma(U_p)>\varepsilon)\le\mu\big(\sigma(U_q)>\varepsilon\text{ for all }q\text{ of orientation }(\mu,\nu)\big)^{1/V}\le\big(e^{-\beta\varepsilon V}/Z\big)^{1/V},
+\]
+and $Z^{-1/V}\le A_N\beta^{2(N^2-1)}$ by the bound on $Z$ in its proof. Sum over the $6V$ plaquettes.
+
+(iii) $V=O(a^{-4})=e^{(4\kappa+o(1))\beta}$. The last sentence is arithmetic: $4\kappa$ is $10.77$, $4.79$, $2.69$, $1.72$, $1.20$ for $N=2,\dots,6$, while $\sigma_{\max}=2$ for even $N$ and $1+\cos\frac\pi N$ for odd $N$, that is $1.5$ for $N=3$ and $1.81$ for $N=5$; for $N\ge5$, $4\kappa$ decreases and $\sigma_{\max}\ge1.8$.
+\end{proof}
+
+\begin{remark}[Small $N$, and changed actions]\label{sm:rem:smallN}
+\textup{(i)} \emph{$N=2$, numerical.} Minimizing the Wilson action of $SU(2)$ on $4^4$ and $5^4$ tori with one plaquette held at $\sigma_p\approx2$ gives configurations with $\sum_q\sigma(U_q)\approx6.6<4\kappa=10.77$. Weighing cost against position, such a defect has density of order $a^{-4}e^{-6.6\beta}$ up to powers of $\beta$, which diverges. So for $SU(2)$ the rule is expected to remove configurations that are present in every physical volume, and whether the limit is changed is then a question of universality, which is not proved here. This is a heuristic count. The same comparison is the known threshold for topological dislocations, action below $\frac{12}{11N}\cdot\frac{8\pi^2}{g_0^2}$.
+\textup{(ii)} \emph{Consequence for the paper.} The cited input \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} is for the Wilson action. With an admissibility rule, or an improved or over-improved action, it would have to be proved again, together with reflection positivity. For $N\ge5$ and $\varepsilon>4\kappa$ the rule can be added in fixed physical volume at no cost, by Proposition~\ref{sm:prop:adm}(iii); it then also gives nothing new in the limit.
+\textup{(iii)} \emph{What neither option does.} Neither gives a lower bound on the gap or on ${\rhoT}$. By Theorem~\ref{sm:thm:flow} the flow leaves $\hyperref[core:G]{(\mathfrak G)}$ and $\hyperref[core:T]{(\mathfrak T)}$ exactly as hard as they were.
+\end{remark}
+
+\subsection{The unique compatible localization, and the one bound left}\label{ul:sec}
+Notation: $Z^{\mathrm h}_Y$, $\Phi^{\mathrm h}_{\mathrm{fr}}$, $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$ as in \S\ref{rt:sec:hull}, $N_S$ and $n=|N_S|$ as in \hlink{w:hyp:P1}{(P1$'$)}, $m(X)=|X\setminus N_S|$, $0<r<\tfrac12\log2$ and $c_r=-\log(2-e^{2r})$. Blocks are adjacent when their closed cubes intersect; in $d=4$ a block has at most $80$ neighbours.
+
+\begin{theorem}[Existence and uniqueness of the compatible localization]\label{ul:thm:unique}
+Let $S$ be a family of at most two source data with $|J_i|\,\|F_i\|_\infty\le r$. There is exactly one family $\Psi(X;J)$, indexed by the nonempty sets $X$ of blocks, with
+\begin{equation}\label{ul:eq:compat}
+\log\frac{Z^{\mathrm h}_Y(J)}{Z^{\mathrm h}_Y(0)}=\sum_{\varnothing\ne X\subseteq Y}\Psi(X;J)\qquad\text{for every set }Y\text{ of blocks.}
+\end{equation}
+It is $\Psi=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$. It is analytic in $J$, vanishes at $J=0$, vanishes unless $X$ is connected and $H_i\subseteq L(X)$ for some $i$, and satisfies \hlink{w:hyp:P2}{(P2)} for homogeneous source data. This holds for every $\beta$, $a$ and torus.
+\end{theorem}
+\begin{proof}
+\emph{Existence.} The left side of \eqref{ul:eq:compat} is well defined and analytic by the zero-freeness in Corollary~\ref{w:cor:P1c}. M\"obius inversion on the Boolean lattice \cite{Rot64} gives \eqref{ul:eq:compat} for $\Psi=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$.
+\emph{Uniqueness.} The difference $D$ of two solutions satisfies $\sum_{\varnothing\ne X\subseteq Y}D(X)=0$ for every $Y$. If $D(X)=0$ whenever $|X|<k$ and $|Y|=k$, the identity for $Y$ reads $D(Y)=0$. Induct on $k$.
+\emph{Properties.} Connectedness and \hlink{w:hyp:P2}{(P2)} are Proposition~\ref{w:prop:freeMobH}(ii), (iv). If no hull lies in $L(X)$, then no source enters any $Z^{\mathrm h}_Y$ with $Y\subseteq X$, every left side is $0$, and so is $\Psi(X)$.
+\end{proof}
+
+\begin{proposition}[Compatibility cannot be weakened to the torus]\label{ul:prop:nonunique}
+Require \eqref{ul:eq:compat} only for $Y=\Lambda_\ell$. Then the localization is not unique, even among families that are connected, analytic, local, and zero at $J=0$, and \hlink{w:hyp:P2}{(P2)} can fail.
+\end{proposition}
+\begin{proof}
+Let $X_1\ne X_2$ be connected sets of blocks containing $N_S$. Replace $\Psi(X_1)$ by $\Psi(X_1)+\varepsilon J_1$ and $\Psi(X_2)$ by $\Psi(X_2)-\varepsilon J_1$, $\varepsilon\ne0$. The total is unchanged and the four properties persist. If $F_1$ is homogeneous and some $m$ with $\delta m=0$ on $P(X_1)$ has $q_1(m)\ne0$, the new term is not invariant under $J_1\mapsto z^{q_1(m)}J_1$.
+\end{proof}
+
+\begin{lemma}[Counting]\label{ul:lem:count}
+For a set $N$ of $n$ blocks and $m\ge0$, the number of sets $W$ of $m$ blocks, disjoint from $N$, all of whose components are adjacent to $N$, is at most $e^n(81e)^m$ in $d=4$.
+\end{lemma}
+\begin{proof}
+Open each block outside $N$ independently with probability $p=\frac1{81}$, and let $W^*$ be the set of open blocks joined to $N$ by open paths. For an admissible $W$, $\{W^*=W\}$ holds exactly when the blocks of $W$ are open and the blocks outside $N\cup W$ adjacent to $N\cup W$ are closed. There are at most $80(n+m)$ of the latter, so the probability is at least $p^m(1-p)^{80(n+m)}\ge81^{-m}e^{-(n+m)}$, because $(1+\frac1{80})^{80}\le e$. The events are disjoint, so the probabilities sum to at most $1$.
+\end{proof}
+
+\begin{proposition}[Every finite depth is free]\label{ul:prop:depth}
+For every $M\ge0$ and $b>0$, at every $\beta$, $a$ and torus, and for all source data as in Theorem~\ref{ul:thm:unique},
+\[
+\sup_J\sum_{X:\,m(X)\le M}\big|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)\big|\,e^{b\,m(X)}\ \le\ 2c_r\,(162\,e^{1+b})^M\,(4e)^n .
+\]
+\end{proposition}
+\begin{proof}
+Theorem~\ref{w:thm:wJ}(i), applied as in Corollary~\ref{w:cor:P1c}, gives $|\log(Z^{\mathrm h}_Y(J)/Z^{\mathrm h}_Y(0))|\le c_r$, so $|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)|\le2^{|X|}c_r\le2^{n+m(X)}c_r$. A contributing $X$ is connected and contains a hull, so it meets $N_S$, and every component of $X\setminus N_S$ is adjacent to $X\cap N_S$. There are at most $2^n$ choices of $X\cap N_S$ and, by Lemma~\ref{ul:lem:count}, at most $e^n(81e)^m$ of $X\setminus N_S$ with $m$ blocks. The sum is at most $c_r(4e)^n\sum_{m\le M}(162e^{1+b})^m$, and the ratio exceeds $2$.
+\end{proof}
+\noindent $M=0$ is Remark~\ref{rem:TDSDform}(ii), up to the constant.
+
+\begin{theorem}[One rate is left]\label{ul:thm:rate}
+Fix $b>0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item \emph{Sufficient.} Suppose there are $M,A<\infty$, $K_0\ge1$ and $\kappa>b+1+\log81$ such that, uniformly in $a\le a_*$ on the trajectory, the torus and $S$, on the budget \eqref{w:eq:budget} with $K=\max(4e,2eK_0)$,
+\begin{equation}\label{ul:eq:rate}
+\big|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)\big|\le A\,K_0^{\,n}\,e^{-\kappa\,m(X)}\qquad\text{whenever }m(X)>M .
+\end{equation}
+Then \textup{(TD-SD$_{\mathrm c}$)} holds with rate $b$, this $K$, and $a_0=2c_r(162e^{1+b})^M+A\,(1-81e^{1+b-\kappa})^{-1}$.
+\item \emph{Necessary.} \textup{(TD-SD$_{\mathrm c}$)} with constants $a_0,K,b,r$ gives \eqref{ul:eq:rate} with $\kappa=b$, $A=a_0$, $K_0=K$, $M=0$.
+\item \emph{Where a counterexample must live.} If \textup{(TD-SD$_{\mathrm c}$)} fails for every choice of constants, then for every $M,A,K_0$ and every $\kappa>1+\log81$ there are $a$, a torus, $S$, $J$ and $X$ with $m(X)>M$ that violate \eqref{ul:eq:rate}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Proposition~\ref{ul:prop:depth} bounds the part $m(X)\le M$. For $m(X)>M$ use \eqref{ul:eq:rate} and the count of its proof: the sum is at most $A(2eK_0)^n\sum_m(81e^{1+b-\kappa})^m$. (ii) Each term is at most the sum. (iii) Contraposition of (i), with $b=\frac12(\kappa-1-\log81)$.
+\end{proof}
+
+\paragraph{Changing the block scale.}
+For $L\in\mathbb N$ let a \emph{coarse block} be a cube of $L^4$ blocks, side $L\ell$, on tori whose sides are multiples of $L\ell$. Coarse objects carry a prime. For a set $X$ of blocks let $\operatorname{cov}(X)$ be the set of coarse blocks containing a block of $X$.
+
+\begin{lemma}[Push-forward]\label{ul:lem:push}
+$\Delta\Phi^{\mathrm h\prime}_{\mathrm{fr}}(X';J)=\sum_{X:\,\operatorname{cov}(X)=X'}\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$.
+\end{lemma}
+\begin{proof}
+Let $Y$ be the set of blocks inside the coarse set $Y'$. A link or plaquette in a closed coarse block lies in one of its closed blocks, so $L(Y')=L(Y)$, $P(Y')=P(Y)$ and $Z^{\mathrm h\prime}_{Y'}=Z^{\mathrm h}_Y$. By \eqref{ul:eq:compat} its normalized logarithm is $\sum_{X\subseteq Y}\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$, and $X\subseteq Y$ if and only if $\operatorname{cov}(X)\subseteq Y'$. So the right side of the lemma satisfies \eqref{ul:eq:compat} at the coarse scale; use uniqueness.
+\end{proof}
+
+\begin{theorem}[Any rate becomes every rate]\label{ul:thm:scale}
+Suppose \textup{(TD-SD$_{\mathrm c}$)} holds at scale $\ell$ with constants $a_0,K,b,r$. Then for every $L\ge1$ the bound \eqref{ul:eq:rate} holds at scale $L\ell$ with
+\[
+\kappa=\frac{b(L+1)}{625},\qquad A=a_0,\qquad K_0=K^{L^4}e^{80\kappa},\qquad M=0,
+\]
+on every budget \eqref{w:eq:budget} with this $r$ and a constant at least $K_0$. Consequently the following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt]
+\item \textup{(TD-SD$_{\mathrm c}$)} holds at some fixed physical scale with some $b>0$;
+\item \eqref{ul:eq:rate} holds at some fixed physical scale with some $\kappa>1+\log81$, on the budget of Theorem~\ref{ul:thm:rate}\textup{(i)};
+\item for every $\bar b$, \textup{(TD-SD$_{\mathrm c}$)} holds with rate $\bar b$ at some fixed physical scale.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Budget.} A block of $N_S$ lies in a coarse block of $N'_S$, so $n\le L^4n'$. If $H_i$ meets a block it meets the coarse block containing it. Hence the coarse budget with constant at least $K^{L^4}$ implies the budget \eqref{w:eq:budget} at scale $\ell$.
+
+\emph{Geometry.} The distance of two blocks, fine or coarse, is the $\ell^\infty$ distance of their indices on the torus; adjacent means distance $1$. For a coarse block $B$ let $3B$ be the set of coarse blocks at distance at most $1$ from $B$. Let $X$ contribute to $X'=\operatorname{cov}(X)$, so $X$ is connected and contains a block of $N_S$. Let $W''$ be the set of coarse blocks of $X'$ at distance at least $2$ from $N'_S$. A coarse block has at most $80$ neighbours, so $|W''|\ge m'(X')-80n'$. Choose greedily $T\subseteq W''$ with pairwise distance at least $3$; each choice excludes at most $5^4=625$ blocks, itself included, so $|T|\ge|W''|/625$.
+
+Let $B\in T$. Some fine block of $X$ lies in $B$, and some block of $X$ lies in $N_S$, hence outside $3B$. Take a path of distinct, successively adjacent blocks of $X$ from the first to the second. Along it the $\ell^\infty$ distance to the cube $B$, counted in fine blocks, starts at $0$, changes by at most $1$ per step, and exceeds $L$ outside $3B$. So it takes each of the values $0,1,\dots,L$ at a block in $3B$: the path has at least $L+1$ \emph{distinct blocks} in $3B$. None of them is in $N_S$, because $3B\cap N'_S=\varnothing$. For different $B\in T$ the sets $3B$ are disjoint, because a common coarse block would put the two within distance $2$. Therefore
+\[
+m(X)\ \ge\ (L+1)\,|T|\ \ge\ (L+1)\,\frac{m'(X')-80n'}{625}.
+\]
+\emph{Bound.} By Lemma~\ref{ul:lem:push}, $|\Delta\Phi^{\mathrm h\prime}_{\mathrm{fr}}(X';J)|\le e^{-b\min m(X)}\sum_X|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)|e^{bm(X)}\le a_0K^{L^4n'}e^{80\kappa n'}e^{-\kappa m'(X')}$.
+
+\emph{Equivalence.} (a)$\Rightarrow$(c): take $L$ with $\kappa>\bar b+1+\log81$, and apply Theorem~\ref{ul:thm:rate}(i), whose constant $\max(4e,2eK_0)$ exceeds $K_0$. (c)$\Rightarrow$(b): Theorem~\ref{ul:thm:rate}(ii) with $\bar b>1+\log81$, after increasing $K$. (b)$\Rightarrow$(a): Theorem~\ref{ul:thm:rate}(i).
+\end{proof}
+\noindent At one fixed scale the sufficient and the necessary rate differ by $1+\log81\approx5.40$. The theorem says that this gap is a choice of block size.
+
+\paragraph{What the tail cannot be derived from.}
+\begin{proposition}[Finite depth and structure do not determine the tail]\label{ul:prop:indep}
+Fix $M$, $0<\delta\le1$, and constants $A,K_0,\kappa>0$. For one source datum on a large enough torus there is a family $\widetilde\Psi(X;J)$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=0pt]
+\item $\widetilde\Psi(X;J)=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$ whenever $m(X)\le M$;
+\item $\widetilde\Psi$ is analytic, zero at $J=0$, supported on connected $X\supseteq$ hull, and satisfies \hlink{w:hyp:P2}{(P2)};
+\item the sums $\sum_{X\subseteq Y}\widetilde\Psi(X;J)$ are bounded by $c_r+\delta$ for every $Y$;
+\item $\widetilde\Psi$ violates \eqref{ul:eq:rate}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $X_*$ be connected, contain $N_S$, and have $m(X_*)>M$ and $AK_0^ne^{-\kappa m(X_*)}<\delta$. Put $\rho=rK^{-n}/\|F_1\|_\infty$ and $\widetilde\Psi=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}+\delta\,\mathbf 1_{\{X=X_*\}}(J_1/\rho)^{N}$. Since $z^N=1$, the added term is invariant under $J_1\mapsto z^qJ_1$. It changes the sum over $X\subseteq Y$ only for $Y\supseteq X_*$, by at most $\delta$. At $|J_1|=\rho$ either $|\widetilde\Psi(X_*)|\ge\delta$ for some phase, or $|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X_*;J)+\delta(J_1/\rho)^N|<\delta$ for every phase; in the second case replace $\delta$ by $-\delta$ in the added term, and $|{-\delta}(J_1/\rho)^N+\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X_*;J)|\ge\delta$ for every phase by the triangle inequality $|x-y|\ge2|y|-|x+y|$.
+\end{proof}
+\noindent So a proof of \eqref{ul:eq:rate} must use how $Z^{\mathrm h}_{Y_1\cup Y_2}$ is glued from $Z^{\mathrm h}_{Y_1}$ and $Z^{\mathrm h}_{Y_2}$ by Haar integration over the shared links. Compatibility, connectedness, covariance, zero-freeness and all finite depths together do not suffice.
+
+\paragraph{Where the Haar integrals do give the tail.}
+\begin{theorem}[From local clusters to \textup{(TD-SD$_{\mathrm c}$)}]\label{ul:thm:transfer}
+Let blocks have side $La$, let $b>0$, $D=1+2e^b$, and write $H=H_1\cup H_2$. Suppose there are weights $\phi(c;J)$, indexed by clusters $c$ with at least one source and connected link set $L(c)$, that do not depend on $Y$, and constants $A$, $K_1$ and a budget \eqref{w:eq:budget} with constants $r,K$, such that
+\begin{equation}\label{ul:eq:cluster}
+\log\frac{Z^{\mathrm h}_Y(J)}{Z^{\mathrm h}_Y(0)}=\sum_{c\text{ in }Y}\phi(c;J)\ \text{ for every }Y,\qquad\sup_J\sum_c|\phi(c;J)|\,e^{\eta|L(c)\setminus H|}\le A\,K_1^{\,n},
+\end{equation}
+where $c$ is in $Y$ if its plaquettes lie in $P(Y)$ and its hulls in $L(Y)$. If $\eta L\ge625\log D$, then \textup{(TD-SD$_{\mathrm c}$)} holds with rate $b$, $a_0=A$, this $r$, and the constant $\max(K,\,3D^{80}K_1)$.
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{rt:thm:TDSDstrong}, $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)=\sum_c\phi(c;J)\kappa(c,X)$ with $|\kappa(c,X)|\le2^{|X|}$ and $\kappa(c,X)=0$ unless $X\subseteq B(c)$, the set of blocks containing a link of $L(c)$. So
+\[
+\sum_X|\kappa(c,X)|\,e^{b|X\setminus N_S|}\le3^{\,n}\,D^{|B(c)\setminus N_S|}.
+\]
+At most $80n$ blocks are adjacent to $N_S$. Among the blocks of $B(c)$ at distance at least $2$ from $N_S$ choose $T$ with pairwise distance at least $3$ and $|T|\ge(|B(c)\setminus N_S|-80n)/625$. Let $v\in T$. No block of $3v$ is in $N_S$, so $H$ does not meet the closed region of $3v$. The connected set $L(c)$ has a link in $v$ and contains a hull, so it contains a path from $v$ to a site outside that region, hence at least $L$ links with an endpoint in its interior. None of them is in $H$, and the interiors are disjoint for different $v$. Hence
+\begin{equation}\label{ul:eq:cover}
+|B(c)\setminus N_S|\ \le\ 80\,n+\frac{625}{L}\,|L(c)\setminus H| ,
+\end{equation}
+and $D^{|B(c)\setminus N_S|}\le D^{80n}e^{\eta|L(c)\setminus H|}$. Sum over $c$.
+\end{proof}
+\noindent The number $625=5^4$ comes from the choice of separated blocks. $D^{|B|}$ counts the subsets $X$ of the blocks touched by \emph{one} cluster. The number of clusters is not counted here: it is already in the sum \eqref{ul:eq:cluster}. So no condition of the form $\eta>\log D$ per link is needed. The hull must be exempt: for a hull that fills its blocks, $|H|$ is of order $L^4n$, so $e^{\eta|H|}$ with $\eta\propto1/L$ is not bounded by $K_1^n$ uniformly in $L$.
+
+\paragraph{The activities, and the rooted estimate.}
+Fix source data $(F_i,H_i)$, $i=1,2$, and write the weight as $\prod_p(1+\rho_p)\prod_i(1+h_i)$ up to a constant factor per plaquette, with $\rho_p=e^{\beta(1-\sigma_p)}-1$ and $h_i=e^{J_iF_i}-1$. So $|\rho_p|\le u:=e^\beta-1$ and $\|h_i\|_\infty\le\bar h_i:=e^{|J_i|\|F_i\|_\infty}-1$. Give the plaquette $p$ its four links as support, and the source $i$ its whole hull $H_i$, also where $F_i$ does not depend on it. A \emph{polymer} $\gamma$ is a nonempty set of plaquettes and sources that is connected when two elements are joined if their supports \emph{share a link}. Let $Y(\gamma)$ be the union of the supports, and
+\begin{equation}\label{ul:eq:activity}
+w(\gamma)=\int\prod_{p\in\gamma}\rho_p\prod_{i\in\gamma}h_i\prod_{l\in Y(\gamma)}d\Haar(U_l),\qquad |w(\gamma)|\le\bar w(\gamma):=u^{\#\{p\in\gamma\}}\prod_{i\in\gamma}\bar h_i .
+\end{equation}
+A \emph{cluster} is a finite sequence of polymers $c=(\gamma_1,\dots,\gamma_k)$ whose incompatibility graph $G_c$ (an edge when $Y(\gamma_i)\cap Y(\gamma_j)\ne\varnothing$) is connected, $L(c)=\bigcup_iY(\gamma_i)$, and
+\begin{equation}\label{ul:eq:ursell}
+\phi(c;J)=\frac1{k!}\Big(\sum_{g\subseteq G_c\ \text{connected, spanning}}(-1)^{|E(g)|}\Big)\prod_{i=1}^kw(\gamma_i).
+\end{equation}
+
+\begin{lemma}[Restriction]\label{ul:lem:restrict}
+For every set $Y$ of blocks, $e^{\beta|P(Y)|}Z^{\mathrm h}_Y(J)$, in the normalization above, is the hard-core gas of exactly those polymers whose plaquettes lie in $P(Y)$ and whose sources satisfy $H_i\subseteq L(Y)$. The number $w(\gamma)$ is the same for every such $Y$. Hence, when the series converge absolutely, \eqref{ul:eq:cluster} holds with the weights \eqref{ul:eq:ursell}, which do not depend on $Y$.
+\end{lemma}
+\begin{proof}
+$Z^{\mathrm h}_Y$ integrates the product over $P(Y)$ and the entering sources against Haar measure on $L(Y)$. There is no boundary condition and no boundary term: a plaquette or source not contained in $Y$ is absent, not modified. Expand the product; each term is a set of plaquettes and sources, which splits uniquely into its connected components. Components share no link, so the product Haar measure factorizes, and links outside the supports integrate to $1$. The integral \eqref{ul:eq:activity} involves only the links of $Y(\gamma)\subseteq L(Y)$. The Ursell coefficient in \eqref{ul:eq:ursell} depends only on $c$. Clusters without a source cancel in $\log Z^{\mathrm h}_Y(J)-\log Z^{\mathrm h}_Y(0)$, and clusters with a source vanish at $J=0$.
+\end{proof}
+
+\begin{lemma}[Rooted estimate]\label{ul:lem:rooted}
+Let $\mu>0$, $\eta\ge0$, and suppose
+\begin{equation}\label{ul:eq:GK}
+\sum_{\gamma:\,Y(\gamma)\ni l}\bar w(\gamma)\,e^{(\mu+\eta)|Y(\gamma)|}\le e^\mu-1\qquad\text{for every link }l.
+\end{equation}
+Then $\sum_{c:\,L(c)\ni l}|\phi(c;J)|\,e^{\eta|L(c)|}\le\mu$ for every link $l$. Consequently \eqref{ul:eq:cluster} holds with $A=2\mu$ and $K_1=1$, whatever the sizes of the hulls.
+\end{lemma}
+\begin{proof}
+Put $x(\gamma)=\bar w(\gamma)e^{\eta|Y(\gamma)|}$. For a finite set $\Lambda$ of links let $\Xi_\Lambda$ be the gas with activities $-x(\gamma)$, $Y(\gamma)\subseteq\Lambda$, and for $l\in\Lambda$ let $R_{\Lambda,l}=\Xi_\Lambda/\Xi_{\Lambda\setminus l}$. At most one polymer of a configuration contains $l$, so
+\begin{equation}\label{ul:eq:ratio}
+R_{\Lambda,l}=1-\sum_{\gamma:\ l\in Y(\gamma)\subseteq\Lambda}x(\gamma)\,\frac{\Xi_{\Lambda\setminus Y(\gamma)}}{\Xi_{\Lambda\setminus l}} .
+\end{equation}
+\emph{Bound.} $R_{\Lambda,l}\ge e^{-\mu}$, by induction on $|\Lambda|$: remove the links of $Y(\gamma)\setminus l$ one at a time; the quotient in \eqref{ul:eq:ratio} is a product of $|Y(\gamma)|-1$ factors $1/R$ for smaller sets, so it is at most $e^{\mu(|Y(\gamma)|-1)}$, and \eqref{ul:eq:GK} gives $R_{\Lambda,l}\ge1-e^{-\mu}(e^\mu-1)=e^{-\mu}$.
+
+\emph{Signs.} As formal power series in the $x(\gamma)$, $1-R_{\Lambda,l}$ has nonnegative coefficients and no constant term, by the same induction, since each $1/R=1/(1-(1-R))$ has nonnegative coefficients. So $-\log R_{\Lambda,l}$ has nonnegative coefficients, and so has $-\log\Xi_\Lambda=-\sum\log R$. By uniqueness of the expansion of the logarithm, the coefficient of each monomial of $-\log\Xi_\Lambda$ is the sum of the absolute values of the combinatorial factors in \eqref{ul:eq:ursell} over the clusters with that monomial; these factors have the sign $(-1)^{k-1}$, because all clusters with one monomial are orderings of the same polymers and have the same factor.
+
+\emph{Conclusion.} $\log\Xi_\Lambda-\log\Xi_{\Lambda\setminus l}$ is the sum over the clusters in $\Lambda$ with $l\in L(c)$. By the first two steps their absolute values, with $|w|$ replaced by $x$, add up to $-\log R_{\Lambda,l}\le\mu$. (The identity holds for the activities $sx$ with $s$ small, and extends to $s=1$ because $R\ge e^{-\mu}$ for all $s\in[0,1]$ and a power series with nonnegative coefficients converges up to its first singularity on the positive axis.) Since $|L(c)|\le\sum_i|Y(\gamma_i)|$, the rooted bound follows.
+
+\emph{Two sources.} Fix one link $l_i\in H_i$ for each $i$, before the clusters are chosen. A cluster with source $i$ has a polymer $\gamma\ni i$, and $Y(\gamma)\supseteq H_i\ni l_i$ by definition of the support. So every cluster with a source is counted at $l_1$ or at $l_2$, and one with both sources at both, which only increases the upper bound. The sum is at most $2\mu$.
+\end{proof}
+
+\begin{lemma}[The condition holds]\label{ul:lem:GKholds}
+Let $u<0.0095$, that is $\beta<\log1.0095=9.455\ldots\times10^{-3}$, and $\mu=\frac16$. There is $\eta=\eta(\beta)>0$ and, for each block side $La$, a budget $r,K$ depending only on $\beta$ and $L$, such that \eqref{ul:eq:GK} holds in $d=4$ for every family of at most two source data in the budget \eqref{w:eq:budget}, uniformly in the volume and the hulls.
+\end{lemma}
+\begin{proof}
+Put $t=e^{\mu+\eta}$ and $v=ut^3$. \emph{Counting.} Let $B$ be a set of links, and sum over the sets $S$ of plaquettes each of whose components shares a link with $B$. Explore $S$ from $B$: each link, when its turn comes, is assigned those plaquettes of $S$ through it, among at most $6$, that were not found before, and each plaquette found has at most $3$ new links, which are explored in turn. This is injective in $S$, and $|B\cup Y(S)|\le|B|+3|S|$. So $\sum_Su^{|S|}t^{|B\cup Y(S)|}\le(tG)^{|B|}$, where $G$ is the smallest solution of $G=(1+vG^3)^6$, the limit of the sums over explorations of finite depth.
+
+\emph{No source.} With $B=\{l\}$, the polymers of plaquettes through $l$ contribute at most $t(G-1)$. Let $s=1+(e^\mu-1)/t$. At $\eta=0$, $s=2-e^{-1/6}=1.1535\ldots$. The function $(s^{1/6}-1)/s^3$ is increasing for $s<(18/17)^6$, so $G<s$ exactly when $ut^3<(s^{1/6}-1)/s^3$. At $\eta=0$ this reads $u<e^{-1/2}(s^{1/6}-1)/s^3=0.009518\ldots$. By continuity it holds for some $\eta>0$, and then $\delta:=e^\mu-1-t(G-1)>0$.
+
+\emph{With sources.} A polymer whose only source is $i$ is $H_i$ with a set $S$ as above for $B=H_i$; one with both sources is $H_1\cup H_2$ with such an $S$. Dropping the condition $Y(\gamma)\ni l$, they contribute at most $q_1+q_2+q_1q_2$ with $q_i=\bar h_i(tG)^{|H_i|}$ (in the second case $|H_1\cup H_2|\le|H_1|+|H_2|$ and $tG\ge1$). A closed block has $4L(L+1)^3$ links, so $|H_i|\le4L(L+1)^3n$. Take $K=(tG)^{4L(L+1)^3}$ and $r=\min(\frac14,\delta/5)$. Then $\bar h_i\le2|J_i|\|F_i\|_\infty\le2rK^{-n}$, $q_i\le2r$, and the contribution is at most $4r+4r^2\le5r\le\delta$.
+\end{proof}
+
+\begin{corollary}[The headline estimate for $\beta<9.4\times10^{-3}$]\label{ul:cor:range}
+Let $0\le\beta<\log1.0095$. For every $b>0$, \textup{(TD-SD$_{\mathrm c}$)} holds with rate $b$ at scale $\ell=La$ for every $L\ge L_0(\beta,b)=\lceil625\log(1+2e^b)/\eta(\beta)\rceil$, with $a_0=\frac13$, uniformly in the volume.
+\end{corollary}
+\begin{proof}
+Lemmas~\ref{ul:lem:restrict}, \ref{ul:lem:rooted} and~\ref{ul:lem:GKholds} give \eqref{ul:eq:cluster} with $A=2\mu=\frac13$, $K_1=1$, even with the weight $e^{\eta|L(c)|}$. The link set $L(c)$ is connected, since plaquettes and hulls are. Apply Theorem~\ref{ul:thm:transfer}.
+\end{proof}
+\noindent This replaces $\beta\le10^{-21}$ of Theorem~\ref{rt:thm:TDSDstrong}, at the price of a larger block. It is a statement at fixed $\beta$, and it says nothing about $\beta(a)\to\infty$.
+
+\paragraph{The estimate needed on the trajectory.}
+\begin{proposition}[A uniform bound that includes the vacuum clusters is false]\label{ul:prop:vacuum}
+Let $\beta(a)\to\infty$. There are no constant $C$ and weights $w_a(\Gamma)$ on finite sets $\Gamma$ of plaquettes with
+\[
+\log Z_{Y}(0)=\sum_{\Gamma\subseteq Y}w_a(\Gamma)\ \text{ for every finite set }Y\text{ of plaquettes},\qquad\sup_a\sup_p\sum_{\Gamma\ni p}|w_a(\Gamma)|\le C,
+\]
+where $Z_Y(0)$ is the free-boundary partition function with weight $e^{-\beta\sigma_p}$. The same holds if each $\sigma_p$ is shifted by any constant $c(\beta)$.
+\end{proposition}
+\begin{proof}
+Let $Q$ be the six faces of one lattice cube. By M\"obius inversion $w_a(Q)=\sum_{Y\subseteq Q}(-1)^{|Q\setminus Y|}\log Z_Y(0)$. The $1$-skeleton has $12$ links and $8$ sites, so its fundamental group is free of rank $5$. Any five faces, joined to a base point, form a free basis of it, and the sixth is a product of these five or their inverses. Under Haar measure a free basis gives five independent Haar variables. So with $z_1=\int e^{-\beta\sigma(V)}dV$ we have $Z_Y=z_1^{|Y|}$ for $|Y|\le5$, and $w_a(Q)=\log Z_Q-6\log z_1$. A shift of $\sigma_p$ by a constant cancels here. Let $\mathfrak d=N^2-1$ and let $\beta\ge1$. By Laplace's method $z_1\le C_N\beta^{-\mathfrak d/2}$. Restricting the five variables to the ball of radius $\beta^{-1/2}$ about $\mathbf 1$ keeps all six exponents bounded, so $Z_Q\ge c_N\beta^{-5\mathfrak d/2}$. Hence $w_a(Q)\ge\frac{\mathfrak d}2\log\beta-C'_N\to\infty$.
+\end{proof}
+\noindent For $SU(2)$, $w(Q)=\log\sum_{n\ge1}n^2(I_n(\beta)/I_1(\beta))^6$, with slope $\frac32$ in $\log\beta$. The divergence is the count of flat directions, and it has no bearing on the gap. It cancels in $\log Z_Y(J)-\log Z_Y(0)$, which is why \eqref{ul:eq:cluster} sums only over clusters with a source.
+
+\begin{theorem}[The cluster estimate on the trajectory is equivalent to \textup{(TD-SD$_{\mathrm c}$)}]\label{ul:thm:equiv}
+The following are equivalent, with all constants independent of $a\le a_*$, the torus and the sources.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=0pt]
+\item \textup{(TD-SD$_{\mathrm c}$)} holds at some fixed physical scale $\ell$ with some $b>0$.
+\item At some fixed physical scale $\ell_0$ there are weights as in \eqref{ul:eq:cluster}, for sets $Y$ of blocks of side $\ell_0$, with constants $A,K_1,r,K$ and a rate $\eta_a\ge\varepsilon\,a/\ell_0$ for some $\varepsilon>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{\textup{(b)}$\Rightarrow$\textup{(a)}.} Let $M$ be an integer with $M\varepsilon\ge625\log(1+2e^b)$ and $\ell=M\ell_0$. A set of blocks of side $\ell$ is a set of blocks of side $\ell_0$ with the same links and plaquettes, so the identity in \eqref{ul:eq:cluster} holds at scale $\ell$ with the same weights. Also $n\le M^4n'$, so the bound and the budget hold with $K_1^{M^4}$ and $K^{M^4}$. Since $\eta_a\ell/a\ge M\varepsilon$, Theorem~\ref{ul:thm:transfer} applies.
+
+\emph{\textup{(a)}$\Rightarrow$\textup{(b)}.} Take $\ell_0=\ell$ and $L=\ell/a\ge2$. For each $X$ with $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;\cdot)\not\equiv0$ define one cluster $c_X$ with weight $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$. Its sources are those with $H_i\subseteq L(X)$; there is at least one, by Theorem~\ref{ul:thm:unique}. Its plaquettes are as follows. Each $v\in X$ has a plaquette $p_v$ that lies in no other closed block, because $L\ge2$. Two sites of a closed block are joined by a path of at most $4L$ links in it, and each link lies in a plaquette of the block. Use such chains to join $p_v$ to a common site for each edge $\{v,v'\}$ of a spanning tree of $X$, and to join each hull of $c_X$ to one $p_v$. This takes at most $2|X|$ chains, each with at most $16L$ links, and the $p_v$ have at most $4|X|\le2L|X|$ links. So $L(c_X)$ is connected and $|L(c_X)\setminus H|\le34L|X|$. If $X\subseteq Y$ then $c_X$ is in $Y$. If $c_X$ is in $Y$ then $p_v\in P(Y)$ for every $v\in X$, so $X\subseteq Y$. Hence \eqref{ul:eq:compat} is the identity in \eqref{ul:eq:cluster}. With $\eta_a=\frac b{34}\frac a\ell$ and $|X|\le n+m(X)$, the sum in \eqref{ul:eq:cluster} is at most $e^{bn}\sum_X|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)|e^{bm(X)}\le a_0(Ke^b)^n$.
+\end{proof}
+\noindent So the value $625\log(1+2e^b)$ is not a threshold: any $\varepsilon>0$ will do, after enlarging the block. What is needed is that $\eta_a/a$ stays bounded below, that is, a decay rate per \emph{physical} length. By Theorem~\ref{rt:thm:Aex} the estimate then contains the gap and the area law. It is a reformulation of the open problem, not a weaker input. The identity in \eqref{ul:eq:cluster} is about the Wilson partition functions themselves, so it already excludes an auxiliary or reweighted measure, and complex or signed weights are allowed.
+
+\paragraph{Representation and decay, separated.}
+The estimate has two parts. The \emph{representation} is unconditional: by Theorem~\ref{ul:thm:unique} the activities $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$ exist at every $\beta$, do not depend on the region, and are carried by connected $X$; there is one weight per $X$, so no multiplicity arises from the hulls. For a multi-index $\alpha\ne0$ put $\kappa_X(\alpha)=\partial_J^\alpha\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;0)$. The cumulant of the sources in the region $Y$ is $\sum_{X\subseteq Y}\kappa_X(\alpha)$, and it differs from the cumulant on the torus by exactly
+\begin{equation}\label{ul:eq:remainder}
+R_Y(\alpha)=-\sum_{X\not\subseteq Y}\kappa_X(\alpha).
+\end{equation}
+The \emph{decay} \eqref{ul:eq:rate} is what is open. The next results say what must be proved for it.
+
+For real $J$ let $\langle\cdot\rangle_{Y,J}$ be the free-boundary measure on $Y$ tilted by the entering sources, put $\langle F_i\rangle_{Y,J}:=0$ if $H_i\not\subseteq L(Y)$, and
+\[
+E_i(X;J)=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\langle F_i\rangle_{Y,J}=\partial_{J_i}\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J).
+\]
+
+\begin{theorem}[Real one-point functions suffice]\label{ul:thm:onepoint}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
+\item Suppose there are $A,K_0,K_1,\kappa,M$ with $|E_i(X;J)|\le A\|F_i\|_\infty K_0^{\,n}e^{-\kappa m(X)}$ for $m(X)>M$ and all \emph{real} $J$ with $|J_i|\,\|F_i\|_\infty\le rK_1^{-n}$. Then for every $\kappa'<\kappa$ there are $A',K_0',K$, depending only on the constants and $\kappa'$, such that \eqref{ul:eq:rate} holds with rate $\kappa'$ for all \emph{complex} $J$ with $|J_i|\,\|F_i\|_\infty\le rK^{-n}$.
+\item Conversely \eqref{ul:eq:rate} with rate $\kappa$ gives the bound in \textup{(i)} with the same $\kappa$, on a smaller budget.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Fix $X$, $m=m(X)$, and $f(J)=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$. Since $f(0)=0$, $f(J)=\int_0^1\sum_iJ_iE_i(X;tJ)\,dt$, so $|f|\le\varepsilon:=2rAK_0^ne^{-\kappa m}$ for real $J$ with $|J_i|\,\|F_i\|_\infty\le\rho:=rK_1^{-n}$. For complex $J$ in this range $|f|\le B:=c_r2^{n+m}$, as in Proposition~\ref{ul:prop:depth}. If $\varepsilon\ge B$ there is nothing to prove.
+
+Let $g$ be analytic on the unit disc, continuous up to the boundary, with $|g|\le B$ there and $|g|\le\varepsilon$ on $[-1,1]$. In the upper half disc the harmonic measure of the arc at $z$ is $\frac2\pi\arg\frac{1+z}{1-z}$, which for $|z|\le s$ is at most $\omega:=\frac4\pi\arctan s$. The two-constants theorem gives $|g(z)|\le\varepsilon^{1-\omega}B^\omega$ for $|z|\le s$, and the same holds in the lower half. Apply this in $J_1$ with $J_2$ real, then in $J_2$ with $J_1$ complex. For $|J_i|\,\|F_i\|_\infty\le s\rho$,
+\[
+|f(J)|\le\varepsilon^{(1-\omega)^2}B^{1-(1-\omega)^2}\le(1+2rA)(1+c_r)\,(2K_0)^n\,e^{-\kappa m+2\omega(\kappa+\log2)m}.
+\]
+Take $s$ with $2\omega(\kappa+\log2)\le\kappa-\kappa'$ and $K=K_1/s$.
+
+(ii) Cauchy's estimate in $J_i$ on half the radius.
+\end{proof}
+\noindent So complex sources and cumulants of high order are not a separate obligation. For real $F_i$ every measure in (i) is a positive measure. By Theorems~\ref{ul:thm:rate} and~\ref{ul:thm:scale}, \textup{(TD-SD$_{\mathrm c}$)} at some fixed physical scale is equivalent to the bound in (i) at some fixed physical scale with some $\kappa>1+\log81$.
+
+\begin{proposition}[Which cumulants are needed]\label{ul:prop:orders}
+Let $0<\delta\le1$ and suppose that for $m(X)>M$
+\[
+|\kappa_X(\alpha)|\le A\,K_0^{\,n}\,\alpha!\,\Big(\frac{K_0^{\,n}}r\Big)^{|\alpha|}\prod_i\|F_i\|_\infty^{\alpha_i}\ e^{-\kappa m(X)}\qquad\text{for }1\le|\alpha|\le\delta\,m(X).
+\]
+Then \eqref{ul:eq:rate} holds with the same $\kappa$ on the budget with $K=\max(4,2K_0,2e^{(\kappa+\log2)/\delta})$.
+\end{proposition}
+\begin{proof}
+Expand $f$ in powers of $J$; there are $j+1$ multi-indices of order $j$. For $j\le\delta m$ the hypothesis bounds the sum by $AK_0^ne^{-\kappa m}\sum_j(j+1)(K_0/K)^{nj}\le4AK_0^ne^{-\kappa m}$. For $j>\delta m$ Cauchy's estimate on $|J_i|\,\|F_i\|_\infty=r$ and $|f|\le c_r2^{n+m}$ give at most $c_r2^{n+m}\sum_{j>\delta m}(j+1)K^{-nj}\le4c_r2^{n+m}(K/2)^{-n\delta m}\le4c_r2^ne^{-\kappa m}$.
+\end{proof}
+
+\begin{proposition}[Two inputs that do not suffice]\label{ul:prop:traps}
+There are families $\Psi(X;J)$ with the structural properties of Proposition~\ref{ul:prop:indep}\textup{(ii)}, bounded sums over $X\subseteq Y$, and no bound \eqref{ul:eq:rate}, such that respectively:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=0pt]
+\item all cumulants of order at most $k$ agree with those of $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}$, for a prescribed $k$;
+\item every boundary remainder \eqref{ul:eq:remainder} decays exponentially in the distance: $|R_Y|\le Ce^{-d(N_S,Y^c)}$ for every $Y$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Take one source and $x=J_1\|F_1\|_\infty/r$. (i) Add $\pm\delta\,x^{Nq}\mathbf 1_{\{X=X_*\}}$ with $Nq>k$ and $m(X_*)$ large, as in Proposition~\ref{ul:prop:indep}; on the budget it has size $\delta K^{-nNq}$, which does not decrease with $m(X_*)$. (ii) Let $X_\rho$ be the set of blocks at distance at most $\rho$ from $N_S$, and $\Psi(X;J)=x^N\sum_{\rho\ge1}e^{-\rho}\mathbf 1_{\{X=X_\rho\}}$, on tori of growing size. Then $X_\rho\not\subseteq Y$ only if $\rho\ge d(N_S,Y^c)$, which gives the bound on $R_Y$. But $m(X_\rho)\ge(2\rho+1)^4-n\ge\rho^4$ for large $\rho$, so $e^{-\rho}$ violates \eqref{ul:eq:rate} for every $\kappa$.
+\end{proof}
+\noindent Case (ii) is the difference between decay in distance and decay in the number of blocks. An estimate of the form $\kappa_Y=\kappa+R_Y$ with $R_Y$ small far from the boundary is of the first kind. It gives clustering at most, and not the area law.
+
+\paragraph{Block hops, and the order of vanishing in $\beta$.}
+\begin{lemma}[Block hops]\label{ul:lem:hop}
+Let $A=(A_{\xi\eta})$ be a bounded operator on $\bigoplus_\xi\mathcal H_\xi$, $\xi$ in a graph with distance $d$, and $R(z)=(1-zA)^{-1}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=0pt]
+\item If $A_{\xi\eta}=0$ for $d(\xi,\eta)>1$, then $(A^k)_{\xi\eta}=0$ for $k<d(\xi,\eta)$. For $|z|\,\|A\|\le\theta<1$, $\|R_{\xi\eta}(z)\|\le\theta^{d(\xi,\eta)}/(1-\theta)$.
+\item The coefficient of order $d(\xi,\eta)$ is the sum over shortest paths of the ordered products, and it can vanish. On a square with unitary links of holonomy $-1$, $(A^k)_{\xi\eta}=0$ for opposite corners and every $k$.
+\item If only $\sup_\xi\sum_\eta\|A_{\xi\eta}\|e^{\kappa d(\xi,\eta)}\le\alpha$, then $\|R_{\xi\eta}(z)\|\le e^{-\kappa d(\xi,\eta)}/(1-|z|\alpha)$ for $|z|\alpha<1$, $\xi\neq\eta$, but the zero at $z=0$ has order $1$ as soon as $A_{\xi\eta}\ne0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) A nonzero product is a walk of $k$ steps, each of length at most $1$; then $\|R_{\xi\eta}\|\le\sum_{k\ge d}\theta^k$. (ii) The two paths of length $2$ differ by the factor $-1$. In a gauge where one link is $-1$ and the others are $1$, the reflection exchanging the two paths, combined with a gauge transformation, maps the $(\xi,\eta)$ entry of $A^k$ to its negative. (iii) The weighted row sums are submultiplicative by the triangle inequality. The coefficient of $z$ is $A_{\xi\eta}$.
+\end{proof}
+\noindent Block interactions generated by renormalization are of type (iii): exact finite range is not proved for them in $d=4$ (\hlink{w:hyp:Ufr}{(U$_*^{\mathrm{fr}}$)}). The exact statement (i) has an analogue for the Wilson measure itself, with $\beta$ in the place of $z$ and no renormalization step.
+
+\begin{theorem}[Order of vanishing in $\beta$]\label{ul:thm:order}
+Let blocks have side $La$. For fixed $J$ with $|J_i|\,\|F_i\|_\infty\le r$, the function $\beta\mapsto\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$ is analytic near $\beta=0$ and has there a zero of order at least
+\[
+p(X)=\frac{L}{1875}\,\big(m(X)-80\,n\big).
+\]
+\end{theorem}
+\begin{proof}
+For $k\ge1$ the coefficient of $\beta^k$ in $\log(Z^{\mathrm h}_Y(J)/Z^{\mathrm h}_Y(0))$ is $\frac{(-1)^k}{k!}\sum[\mathsf k_I(\sigma_{p_1},\dots,\sigma_{p_k})-\mathsf k_\varnothing(\sigma_{p_1},\dots,\sigma_{p_k})]$. The sum is over $p_1,\dots,p_k\in P(Y)$, $I$ is the set of sources that enter $Y$, and $\mathsf k_I$ is the joint cumulant under Haar measure tilted by $\prod_{i\in I}e^{J_iF_i}$. Put $u(p,I')=\sum_{I''\subseteq I'}(-1)^{|I'\setminus I''|}\mathsf k_{I''}(p)$, so that the bracket is $\sum_{\varnothing\ne I'\subseteq I}u(p,I')$. A joint cumulant vanishes if its variables split into two independent groups, and it does not depend on a source that shares no link with the component of the $p_j$. Hence $u(p,I')=0$ unless the plaquettes $p_j$ and the hulls $H_i$, $i\in I'$, form one set $c$ connected through shared links. These weights do not depend on $Y$, so as in Theorem~\ref{ul:thm:transfer} the coefficient of $\beta^k$ in $\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$ is a sum over $c$ with $X\subseteq B(c)$. Start from a hull and add the elements of $c$ one at a time, each sharing a link with the earlier ones: a plaquette adds at most $3$ links outside $H$. So $|L(c)\setminus H|\le3k$, and \eqref{ul:eq:cover} gives $m(X)\le80n+1875k/L$. For $k=0$, $X\subseteq N_S$ and $p(X)\le0$.
+\end{proof}
+
+\begin{theorem}[Zero-freeness in complex $\beta$ gives the decay]\label{ul:thm:fisher}
+Let $\beta_0>0$ and let $D\subsetneq\mathbb C$ be a simply connected domain containing $0$ and $\beta_0$, with Green function $g_D$. Suppose there are $B,K_0,K_1$ such that for every set $Y$ of blocks of side $La$ and all real $J$ with $|J_i|\,\|F_i\|_\infty\le rK_1^{-n}$ the functions $\beta\mapsto Z^{\mathrm h}_Y(J)$ and $\beta\mapsto Z^{\mathrm h}_Y(0)$ have no zero in $D$, and
+\begin{equation}\label{ul:eq:fisher}
+\Big|\log\frac{Z^{\mathrm h}_Y(J)}{Z^{\mathrm h}_Y(0)}\Big|\le B\,K_0^{\,n}\quad\text{on }D .
+\end{equation}
+Then at $\beta_0$, for real $J$ in this range,
+\[
+|\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)|\le B\,(2K_0e^{80\gamma})^n\,e^{-(\gamma-\log2)\,m(X)},\qquad\gamma=\frac{L\,g_D(\beta_0,0)}{1875}.
+\]
+If $\gamma>b+1+\log162$, then \textup{(TD-SD$_{\mathrm c}$)} holds at $\beta_0$ with rate $b$ for blocks of side $La$, with constants depending only on $B,K_0,K_1,\gamma,b,r$.
+\end{theorem}
+\begin{proof}
+The logarithm is the branch continued from $\beta=0$. By M\"obius inversion $f=\Delta\Phi^{\mathrm h}_{\mathrm{fr}}(X;J)$ is analytic on $D$ with $|f|\le2^{n+m(X)}BK_0^n$. Let $\varphi$ map $D$ conformally onto the unit disc with $\varphi(0)=0$, so $g_D(\cdot,0)=-\log|\varphi|$. By Theorem~\ref{ul:thm:order} and the Schwarz lemma for $f\circ\varphi^{-1}$, $|f(\beta_0)|\le2^{n+m(X)}BK_0^n\,e^{-\max(p(X),0)\,g_D(\beta_0,0)}$. This is the bound. The step from real to complex $J$ in the proof of Theorem~\ref{ul:thm:onepoint}(i) uses only a bound on $f$ for real $J$; then apply Theorem~\ref{ul:thm:rate}(i).
+\end{proof}
+
+\begin{corollary}[On the trajectory]\label{ul:cor:fishertraj}
+Suppose that at some fixed physical scale $\ell_0$ there are domains $D_a\ni0,\beta(a)$ on which the hypotheses of Theorem~\ref{ul:thm:fisher} hold with $B,K_0,K_1$ independent of $a$, and that $g_{D_a}(\beta(a),0)\ge\varepsilon\,a/\ell_0$ for some $\varepsilon>0$. Then \textup{(TD-SD$_{\mathrm c}$)} holds at some fixed physical scale.
+\end{corollary}
+\begin{proof}
+Sets of blocks of side $M\ell_0$ are sets of blocks of side $\ell_0$, so \eqref{ul:eq:fisher} holds at that scale with $K_0^{M^4},K_1^{M^4}$, and $\gamma\ge M\varepsilon/1875$. Take $M$ large.
+\end{proof}
+
+\begin{remark}[How wide the domain must be]\label{ul:rem:strip}
+\textup{(i)} The hypotheses of Corollary~\ref{ul:cor:fishertraj} are OPEN. They say that no zero in $\beta$ of the free-boundary partition functions, with or without sources, comes too close to the real axis between $0$ and $\beta(a)$.
+\textup{(ii)} \emph{Heuristic.} For the strip $|\operatorname{Im}\beta|<w$, $g_D(\beta,0)=\log\coth\frac{\pi\beta}{4w}\approx2e^{-\pi\beta/(2w)}$. At leading order $a\Lambda\approx e^{-c\beta}$ with $c=\frac{12\pi^2}{11N^2}$. The two rates agree at
+\[
+w_*=\frac{\pi}{2c}=\frac{11N^2}{24\pi}\qquad(0.584\text{ for }SU(2),\ 1.313\text{ for }SU(3)).
+\]
+This compares the rate with asymptotic scaling only. A strip that is asymptotically narrower gives a bound that is weaker than asymptotic scaling, but still a gap and a string tension at every $\beta$. A uniformly bounded strip that is asymptotically wider would give, by Theorem~\ref{ul:thm:fisher}, a string tension that is infinite in units of $\Lambda$. So if the tension in these units is finite, the zero-free domain has asymptotic half-width at most $w_*$. \textup{(iii)} \emph{No width is needed at a single $\beta$.} If for each $n$ there is some domain $D_n\ni0,\beta_n$ on which the hypotheses of Theorem~\ref{ul:thm:fisher} hold for all block sides, with constants that may depend on $n$, then $g_{D_n}(\beta_n,0)>0$, the theorem applies for $L$ large, and the lattice gap and tension are positive at every $\beta_n$. That gives the two axioms on an intrinsic trajectory. An earlier version of this remark said that the argument succeeds only for $w=w_*$; that is true only if the spacing is fixed by \textup{(T2)}.
+\end{remark}
+
+\begin{remark}[Status]\label{ul:rem:status}
+Theorems~\ref{ul:thm:unique}, \ref{ul:thm:rate}, \ref{ul:thm:scale}, \ref{ul:thm:transfer}, \ref{ul:thm:equiv}, \ref{ul:thm:onepoint}, \ref{ul:thm:order}, \ref{ul:thm:fisher}, Lemmas~\ref{ul:lem:hop}, \ref{ul:lem:restrict}, \ref{ul:lem:rooted}, \ref{ul:lem:GKholds}, Propositions~\ref{ul:prop:nonunique}, \ref{ul:prop:depth}, \ref{ul:prop:indep}, \ref{ul:prop:vacuum}, \ref{ul:prop:orders}, \ref{ul:prop:traps} and Corollary~\ref{ul:cor:range} are PROVED. The rate \eqref{ul:eq:rate}, and equivalently Theorem~\ref{ul:thm:equiv}\textup{(b)}, is OPEN along the trajectory. It contains an area law (Theorem~\ref{rt:thm:circ}). Decay of pair covariances does not supply it (Remark~\ref{w:rem:freeMob}(iii)). With it, Theorem~\ref{rt:thm:Aex} gives the gap and the area law uniformly in $a$; the continuum statement needs in addition $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$ (Theorem~\ref{core:thmII}).
+\end{remark}
+
+\subsection{Charge components and \textup{(P2)}}\label{cq:sec:charge}
+Fix $X$, homogeneous sources $F_1,F_2$ and $m\in C^1(\Lambda;\Z_N)$ with $\delta m=0$ on the plaquettes of $R(X)$. Put $q=q(m)$, $(z^qJ)_i=z^{q_i(m)}J_i$, and let $\Phi(X;\cdot)$ be analytic on a polydisc about $0$, with $\Phi(X;J)=\sum_\alpha\varphi_\alpha J^\alpha$. For $c\in\Z_N$ let $\Phi_c$ be the sum of the terms with $\alpha\cdot q\equiv c$.
+
+\begin{lemma}[A phase on the right is not \textup{(P2)}]\label{cq:lem:charge}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $\Phi_c(X;z^qJ)=z^c\Phi_c(X;J)$ for every $\Phi$ and every $c$, with no hypothesis.
+\item $\Phi(X;z^qJ)=z^c\Phi(X;J)$ on the polydisc if and only if $\Phi=\Phi_c$.
+\item \hlink{w:hyp:P2}{(P2)} for this $m$ is the case $c=0$: every coefficient with $\alpha\cdot q(m)\not\equiv0$ vanishes.
+\item The identity of \textup{(ii)} with some $c=c(X,J,m)$ allowed to be nonzero does not imply central cancellation. For one charged loop $C$ with $\langle m,C\rangle=1$ and $N$-ality $k\not\equiv0$, $\Phi(X;J)=\varepsilon J$ satisfies it with $c=k$, while $\partial_J\Phi(X;0)=\varepsilon\ne0$, against Lemma~\ref{w:lem:centralcancel}\textup{(ii)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$(z^qJ)^\alpha=z^{\alpha\cdot q}J^\alpha$ gives (i). Comparing coefficients, (ii) says $(z^{\alpha\cdot q}-z^c)\varphi_\alpha=0$ for every $\alpha$, that is $\varphi_\alpha=0$ unless $\alpha\cdot q\equiv c$. (iii) is (ii) with $c=0$. (iv) is a substitution.
+\end{proof}
+\noindent So the statement to prove has no factor on the right,
+\[
+\Phi\big(X;z^{q(m)}J\big)=\Phi(X;J)\qquad\text{for every }m\text{ with }\delta m=0\text{ on }R(X),
+\]
+and the charge depends on $m$, not only on $X$ and $J$. It is proved at every $\beta$, $a$ and volume for the free-boundary activities (Theorem~\ref{w:thm:freeMob}(iv)), for declared hulls (Proposition~\ref{w:prop:freeMobH}(iv)), and for every covariant representation (Theorem~\ref{mk:thm:closed}(i)). The implication \textup{(P1$'_{\mathrm{cov}}$)} $\Rightarrow$ \hlink{w:hyp:P1}{(P1$'$)}$\,\wedge\,$\hlink{w:hyp:P2}{(P2)} is Theorem~\ref{mk:thm:closed}(ii). What is open is the norm bound for one such family, for instance \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}.
+

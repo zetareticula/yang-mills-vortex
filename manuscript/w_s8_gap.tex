@@ -80,6 +80,44 @@ Hence, under these inputs (and granting the lower bound of (a), which the paper 
 Part (a) and part (b) are the cited implications; both pass through Hypothesis~H and are conditional on it. Theorem~\ref{thm:nogo} is not used. It shows that a flat $\Z_N$ model with the same fibre laws has $\rho_2=0$, so it is a counterexample to a non-implication between hypotheses. It is not an argument about limits of the Wilson theory, and it does not eliminate class \textup{(b)} for that theory.
 \end{proof}
 
+\subsubsection{Gapped and gapless spectra}\label{w:sec:gapped}
+For $\mu>0$ one has $[\mu,\infty)\subsetneq(0,\infty)$ and $(0,\infty)\setminus[\mu,\infty)=(0,\mu)$. The inclusion alone does not separate the two cases: the positive spectrum of a gapped operator also lies in $(0,\infty)$. What separates them is the bottom of the spectrum on $\Omega^\perp$.
+
+\begin{lemma}[Gapped and gapless]\label{w:lem:gapped}
+Let $H\ge0$ be self-adjoint on $\mathscr H\ne\C\Omega$, $H\Omega=0$, $\|\Omega\|=1$, and put $m(H)=\inf\operatorname{spec}(H|_{\Omega^\perp})\in[0,\infty)$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Gapped.} For $\mu>0$: $m(H)\ge\mu$ if and only if $\ker H=\C\Omega$ and $\operatorname{spec}(H)\subset\{0\}\cup[\mu,\infty)$. If $m(H)>0$, it is the largest such $\mu$, and $\operatorname{spec}(H)\cap(0,m(H))=\varnothing$.
+\item \emph{Gapless.} $m(H)=0$ if and only if $\dim\ker H\ge2$ or $\operatorname{spec}(H)\cap(0,\varepsilon)\ne\varnothing$ for every $\varepsilon>0$.
+\item \emph{Semigroup form.} For $\mu>0$ and any one $t>0$: $m(H)\ge\mu$ if and only if $\|e^{-tH}|_{\Omega^\perp}\|\le e^{-\mu t}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\C\Omega$ reduces $H$, so $\operatorname{spec}(H)=\{0\}\cup\Sigma$ with $\Sigma=\operatorname{spec}(H|_{\Omega^\perp})$, which is closed and nonempty, and $m(H)=\min\Sigma$.
+
+(i) If $\min\Sigma\ge\mu>0$, then $0\notin\Sigma$, so $H|_{\Omega^\perp}$ is injective and $\ker H=\C\Omega$; and $\Sigma\subset[\mu,\infty)$. Conversely let $\ker H=\C\Omega$ and $\operatorname{spec}(H)\subset\{0\}\cup[\mu,\infty)$. Then $\Sigma\subset\{0\}\cup[\mu,\infty)$. If $0\in\Sigma$, it is an isolated point of the spectrum of a self-adjoint operator, hence an eigenvalue, with an eigenvector in $\Omega^\perp\cap\ker H=0$, a contradiction. So $\min\Sigma\ge\mu$. The last sentence follows because $m(H)\in\Sigma$.
+
+(ii) If $\dim\ker H\ge2$, then $0\in\Sigma$. If $\operatorname{spec}(H)$ meets every $(0,\varepsilon)$, so does $\Sigma$, and $\inf\Sigma=0$. Conversely, if $m(H)=0$, then $0\in\Sigma$. Either $0$ is isolated in $\Sigma$, and it is an eigenvalue on $\Omega^\perp$, so $\dim\ker H\ge2$; or $\Sigma$ meets every $(0,\varepsilon)$.
+
+(iii) By the spectral theorem $\|e^{-tH}|_{\Omega^\perp}\|=\sup_{\lambda\in\Sigma}e^{-t\lambda}=e^{-t\,m(H)}$.
+\end{proof}
+
+\begin{corollary}[The excluded interval]\label{w:cor:gapinterval}
+\textup{(i)} \emph{Conditional.} Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at a fixed physical scale $\ell$. Let $T$ be the transfer matrix at spacing $a\le a_*$ of a state as in Theorem~\ref{w:thm:gapclus}, and $H_a=-a^{-1}\log T$ on $(\ker T)^\perp$. If $(\ker T)^\perp\ne\C\Omega$, then $m(H_a)\ge b/\ell$, that is
+\[
+\ker H_a=\C\Omega,\qquad\operatorname{spec}(H_a)\cap\Big(0,\frac b\ell\Big)=\varnothing ,
+\]
+uniformly in $a$. In every limit of Proposition~\ref{w:prop:limits}\textup{(a)} the same holds for $H=-a_1^{-1}\log T_{a_1}$ on $(\ker T_{a_1})^\perp$, if this space is not $\C\Omega$.
+
+\textup{(ii)} \emph{Without hypotheses.} For $\beta\le2\times10^{-6}$ the first statement of \textup{(i)} holds with $\ell=a$ and $b=\frac1{80}$. This is a gap in lattice units at fixed $\beta$, and it says nothing about $a\to0$.
+\end{corollary}
+\begin{proof}
+(i) Theorem~A(b) gives $\|T_t|_{\Omega^\perp}\|\le e^{-bt/\ell}$; take $t=a$ in Lemma~\ref{w:lem:gapped}(iii), then use (i) of the lemma. For the limits, Proposition~\ref{w:prop:limits}(b) with $m=b/\ell$ and $t=a_1$. (ii) Theorem~\ref{w:thm:P1strongall}, then (i).
+\end{proof}
+
+\begin{remark}[A gap at every spacing is not enough]\label{w:rem:gapuniform}
+Let $m(H_a)>0$ for every $a$, without a uniform lower bound. Both ways of being gapless in Lemma~\ref{w:lem:gapped}(ii) can appear in the limit. On $\C^2$ let $H_a=\operatorname{diag}(0,a)$: then $m(H_a)=a>0$, and the limit is $0$, with a two-dimensional kernel. On $\C\Omega\oplus L^2(0,1)$ let $H_a=0\oplus(\lambda+a)$: then $m(H_a)=a>0$, and the limit has a unique vacuum and spectrum $[0,1]$. So the uniformity in $a$ of $b/\ell$, with $\ell$ a fixed physical length, is the content of the estimate. \hlink{w:hyp:P1}{(P1$'$)} is OPEN along the trajectory. The passage to a theory on $\R^4$ needs in addition $\hyperref[core:R]{(\mathfrak R)}$ (Theorem~\ref{core:thmII}(ii)).
+\end{remark}
+
 \subsubsection{The continuum target: a state on the local block algebra}\label{w:sec:blockstate}
 The object to construct is a compatible state on an algebra of local, gauge-invariant observables at physical scales. A limiting effective interaction at $a_*$ is not that object. The effective interactions, the conditional laws and the functional inequalities are the means of controlling the state. Block observables are used instead of bare loops because their normalization is fixed at a physical scale. Bare Wilson loops carry perimeter renormalization.
 
