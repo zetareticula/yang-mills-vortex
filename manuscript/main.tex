@@ -11,7 +11,7 @@
 \usepackage[shortlabels]{enumitem}
 \usepackage{xcolor}
 \definecolor{linkblue}{RGB}{0,85,210}\definecolor{citegreen}{RGB}{0,140,60}\definecolor{urlpurple}{RGB}{110,0,140}
-\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlpurple,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pagebackref=true,linktoc=all,hypertexnames=false,pdfauthor={Karl Whitford-Pollard},pdftitle={Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions: Conditional Theorems and Subsequential Continuum Limits},pdfkeywords={lattice gauge theory; center symmetry; spectral isolation; area law; continuum limit}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlpurple,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pagebackref=true,linktoc=all,hypertexnames=false,pdfauthor={Karl Whitford-Pollard},pdftitle={Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions},pdfkeywords={lattice gauge theory; center symmetry; spectral isolation; area law; continuum limit}]{hyperref}
 \renewcommand*{\backref}[1]{}
 \renewcommand*{\backrefalt}[4]{\ifcase#1\or{\small\ [cited p.~#2]}\else{\small\ [cited pp.~#2]}\fi}
 \usepackage{bookmark}
@@ -58,9 +58,9 @@
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
-\title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions:\\[4pt] \large Conditional Theorems and Subsequential Continuum Limits}}
+\title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r17, December 26, 2026\thanks{Release r17 changes the title and the abstract, separates unconditional, conditional and cited results, and adds Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r18, December 27, 2026\thanks{Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -69,7 +69,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory, with gauge group $SU(N)$ and center $\Z_N$, in four dimensions. At strong coupling we prove both, in lattice units and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops with an explicit lower bound on the string tension. At every coupling, the twist ratio is an exact invariant of the renormalization group and the Fourier transform of a probability law on flux sectors, and (iv) flowed Wilson loops have subsequential reflection-positive continuum limits. The road from strong coupling to the continuum is mapped route by route. Several routes fail, and we prove why: for $SU(2)$ the frames of the path average collapse; the ghost quark leaves every gauge-field expectation unchanged; and no local observable tells the theory from a shadow with zero flux tension. From these failures come the main structures of the paper: the frustum, an explicit dependency region for every blocked link; the bucket form of the mixed oscillation; the tree of knowledge, which sorts good exteriors from bad; and a gluing theorem, which carries ultraviolet and infrared bounds, once established, to the spectrum of the continuum theory. The functional inequalities rest on Ricci curvature. The fiber $\mathbb{CP}^{N-1}$ is an Einstein manifold, which fixes its logarithmic Sobolev constant; at strong coupling the full lattice measure, twisted or not, satisfies a logarithmic Sobolev inequality in every volume; Perelman's entropy and the Kontsevich integral place the Gaussian inequality and the center phases in this geometry. In the continuum limit the mass gap and confinement remain open, and the program brings them down to one explicit estimate at one physical scale.
+We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\Z_N$ in four dimensions. At strong coupling, in lattice units and uniformly in the volume, we prove: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The strong-coupling results are the first instance of a general mechanism: we prove that the same estimates, held uniformly along the continuum trajectory and joined to an order-of-limits and a one-scale hypothesis, isolate the vacuum of the theory on $\R^4$, reconstructed from a cited construction, and give confinement, with $m_A^2\asymp\rho_2^T$, $\sigma\asymp\rho_2^T(1-\cos2\pi/N)$ and $m_A\asymp\sqrt\sigma$. The paper is a roadmap to that conclusion: it identifies the estimates that remain to be established and develops tools toward them. The proposed argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and uses logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
 \end{abstract}
 \phantomsection\label{nav:toc}\tableofcontents
 \begin{center}\fbox{\begin{minipage}{0.92\textwidth}\small
@@ -77,7 +77,7 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 \smallskip
 
 \begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
-Start here & \hyperref[sum:cond]{Summary of the conditional results}; \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$}, \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
+Start here & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$}, \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
 Headline open estimate & \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}: one bound that gives both the gap and the area law; \hyperref[core:headline]{statement and status}\\
 What is proved & Theorem~\ref{thm:final0}; strong coupling, Theorem~\ref{w:thm:TY}\\
 Confinement & \hyperref[vx:sec:mvm]{Thin vortices and twist memory}, Theorem~\ref{vx:thm:mvm}; \hyperref[sec:torusroute]{the torus route}\\
@@ -87,7 +87,8 @@ Numbers & \hyperref[nu:sec]{Numbers: proved, projected, measured}; window, Propo
 Continuum & \hyperref[ct:sec]{The pivot to the continuum}: read-out, Theorem~\ref{ct:thm:readout}; gluing, Theorem~\ref{ct:thm:gluing}; classification, Theorem~\ref{ct:thm:classify}; dynamical isolation, Theorem~\ref{ct:thm:dyn}\\
 Frames & \hyperref[fr:sec]{Frame geometry of the 19-path average}: XNOR spread identity, Theorem~\ref{fr:thm:spread}; frame collapse, Theorem~\ref{fr:thm:collapse}\\
 Weak coupling & \hyperref[bk:sec]{The 19-path blocking step at weak coupling}: fibre inequality, Theorem~\ref{pf:thm:main}; relative coercivity, Theorem~\ref{rc2:thm:main}; no volume-uniform margin, Theorem~\ref{cq:thm:soft}\\
-Persistence & \hyperref[tj:sec]{Trajectories, persistence of the gap, and localization}: the ladder of gap statements, \S\ref{ps:sec}\\
+Persistence & \hyperref[tj:sec]{Trajectories, persistence of the gap, and localization}: the ladder of gap statements, \S\ref{ps:sec}; two boxes as a cursor, \S\ref{cu:sec}\\
+Minimum viable model & with no open hypothesis at strong coupling: Theorem~\ref{cu:thm:mvm}\\
 Open obligations & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref[sec:map]{dependency map}; \hyperref[sec:uniformity]{uniformity checklist}\\
 \end{tabular}
 \end{minipage}}\end{center}
@@ -112,7 +113,7 @@ Open obligations & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref[sec:ma
 \end{enumerate}
 Steps (1)--(3), and the existence and classification of limits in (5), are proved. Step (4), the elimination in (5), and the inputs collected in \S\ref{sec:axiomC} are conditional, as stated where each is used.
 
-\noindent The Yang--Mills and mass-gap statements are the destination of the programme. The Roadmap (\hyperref[sec:roadmap]{``Roadmap: from the summary to theorems''}) lists, for each conditional conclusion of the \hyperref[sum:cond]{summary}, the theorem that proves the implication and the final obligations \textup{(O1)}--\textup{(O7)} still open.
+\noindent The Yang--Mills and mass-gap statements are the destination of the programme. The Roadmap (\hyperref[sec:roadmap]{``Roadmap: from the conditional theorem to its inputs''}) lists, for each conclusion of Theorem~\ref{core:thmII}, the theorem that proves the implication and the final obligations \textup{(O1)}--\textup{(O7)} still open.
 
 \section*{The main argument in brief}\addcontentsline{toc}{section}{The main argument in brief}
 This outline sorts the results by status and gives one reference for each. Notation, the full dependency map and the uniformity checklist are collected in the appendices (\S\S\ref{w:sec:index}, \ref{sec:map}, \ref{sec:uniformity}).
@@ -123,7 +124,7 @@ This outline sorts the results by status and gives one reference for each. Notat
 \item \emph{Flux sectors.} The twist ratios are the Fourier transform of a probability law on $\Z_N^3$ (Theorem~\ref{thm:fluxmeasure}). Screening of the twist and suppression of the charged sectors are equivalent with explicit constants (Lemma~\ref{lem:twistfe}, Theorem~\ref{thm:screenstatus}). The condensation rate equals the electric gap, ${\rhoT}=\min_{e\ne0}(E_e-E_0)/L_3$ (Theorem~\ref{w:thm:rho2}, Remark~\ref{rem:rateprefactor}).
 \item \emph{Fibre geometry.} Fibre log-Sobolev constant $2/N$ (Theorem~\ref{thm:lsi}), Gram bounds for the $19$-path map (Proposition~\ref{w:prop:gram}), the equivariant chart (Lemma~\ref{w:lem:chart}).
 \item \emph{Strong coupling.} Clustering, gap and the Tomboulis--Yaffe rate at small $\beta$ (Theorem~\ref{w:thm:TY}).
-\item \emph{Continuum, unconditional.} Subsequential, reflection-positive limits of the spatially flowed Wilson-loop functionals exist, with dyadic translation and cubic symmetry. A spacing-uniform lattice gap, if available, passes to the reconstruction (Proposition~\ref{w:prop:limits}). Nontriviality, full $O(4)$ symmetry and the local field content are not established. The continuum target is a compatible state on the local block algebras. Its subsequential existence, reflection positivity and dyadic symmetries are proved (Theorem~\ref{w:thm:blockstate}). Compatibility across scales holds if the limiting laws do not charge the singular set of the coarse map. Reconstruction on $\R^4$ with a gap is Theorem~\ref{w:thm:OSR4}, conditional on (T), (E4), (Clus) and (NT).
+\item \emph{Continuum.} Subsequential, reflection-positive limits of the spatially flowed Wilson-loop functionals exist, with dyadic translation and cubic symmetry. A spacing-uniform lattice gap, if available, passes to the reconstruction (Proposition~\ref{w:prop:limits}). Nontriviality, full $O(4)$ symmetry and the local field content are not established. The continuum target is a compatible state on the local block algebras. Its subsequential existence, reflection positivity and dyadic symmetries are proved (Theorem~\ref{w:thm:blockstate}). Compatibility across scales holds if the limiting laws do not charge the singular set of the coarse map. Reconstruction on $\R^4$ with a gap is Theorem~\ref{w:thm:OSR4}, conditional on (T), (E4), (Clus) and (NT).
 \item \emph{Obstructions.} Effective actions are never convex (Lemma~\ref{w:lem:hessneg}). None of the crossover inputs holds at the bare scale (Theorem~\ref{thm:Dposition}). Block data do not determine the flux sector (Theorem~\ref{thm:nogo}). Twist screening is neither perturbative nor local (Lemma~\ref{lem:flattwist}, Theorem~\ref{thm:screenstatus}).
 \end{enumerate}
 
@@ -150,14 +151,14 @@ The gap does not imply tension (Theorem~\ref{thm:nogo}), so progress on the firs
 
 \paragraph{III. Imported.} The continuum construction \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} is cited, not proved here (Remark~\ref{rem:citedCI}).
 
-\paragraph{IV. What is open.} After Proposition~\ref{core:prop:routes}, the open statements are $\hyperref[core:T]{(\mathfrak T)}$, $\hyperref[core:G]{(\mathfrak G)}$, $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$ on the trajectory; Theorem~\ref{core:thmII} derives the conditional conclusions (i)--(iii) of the \hyperref[sum:cond]{summary} from them. The one-estimate route replaces the first two by \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, which is the headline open problem of the paper (\hyperref[core:headline]{statement and status}). The list below records what the other routes still need. The inputs \textup{\hlink{def:axiomC}{(I1)}}--\textup{\hlink{def:axiomC}{(I9)}} are listed in Definition~\ref{def:axiomC}. After the reductions above, four independent kinds of statement remain:
+\paragraph{IV. What is open.} After Proposition~\ref{core:prop:routes}, the open statements are $\hyperref[core:T]{(\mathfrak T)}$, $\hyperref[core:G]{(\mathfrak G)}$, $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$ on the trajectory; Theorem~\ref{core:thmII} derives its conclusions (i)--(iii) from them. The one-estimate route replaces the first two by \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, which is the headline open problem of the paper (\hyperref[core:headline]{statement and status}). The list below records what the other routes still need. The inputs \textup{\hlink{def:axiomC}{(I1)}}--\textup{\hlink{def:axiomC}{(I9)}} are listed in Definition~\ref{def:axiomC}. After the reductions above, four independent kinds of statement remain:
 \begin{itemize}[itemsep=0pt]
 \item ultraviolet control at $a_*$ in both sectors;
 \item the crossover input at $\ell_\diamond$, of which \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} is the weakest form;
 \item a tension input;
 \item non-triviality \textup{\hlink{def:axiomC}{(I8)}}.
 \end{itemize}
-The renormalized quasi-locality \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} is a candidate to join the first. The statements of the \hyperref[sum:cond]{summary} are to be read with these inputs.
+The renormalized quasi-locality \textup{\hlink{hyp:QLR}{(QL$_{\mathrm R}$)}} is a candidate to join the first. The statements of Theorem~\ref{core:thmII} are to be read with these inputs.
 
 \paragraph{Theorem architecture.} Appendix~\ref{app:arch} arranges the results as eight statements $\mathsf T_A$--$\mathsf T_H$, with the proved and open part of each and their dependencies.
 
@@ -370,7 +371,7 @@ Each $Z^{(w)}_Q(\eta)$ is the integral of a strictly positive continuous functio
 \end{proof}
 
 \begin{remark}[What the theorem rests on, and what it does not give]\label{rem:dilute}
-\textup{(i)} The implication is unconditional: it uses only the positivity of twisted partition functions and the monotonicity in Lemma~\ref{lem:sector}, and integration; it is Proposition~\ref{w:prop:density}(a) in the present normalization. The only hypothesis is the lower bound on twist ratios, i.e.\ Condition~\ref{cond:M}.
+\textup{(i)} The implication uses only the positivity of twisted partition functions and the monotonicity in Lemma~\ref{lem:sector}, and integration; it is Proposition~\ref{w:prop:density}(a) in the present normalization. The only hypothesis is the lower bound on twist ratios, i.e.\ Condition~\ref{cond:M}.
 
 \textup{(ii)} Earlier versions stated $\rho_2\ge c_*/\ell^2$. Since $q_*\ge c_*$ only when $c_*\le\frac{N-2}{N-1}$ (so never for $N=2$), and $q_*\ge c_*/2$ when $c_*\le\frac{2N-3}{N-1}$, the correct constant is $\bar c=q_*(1-\varepsilon)$, and it is used in every later statement (Definition~\ref{def:standing}, Lemma~\ref{lem:margin}, Theorem~\ref{thm:main}).
 
@@ -595,7 +596,7 @@ Absolute continuity holds by construction of the density.
 \end{proof}
 
 \begin{remark}[Scope of the normalization]\label{rem:coarsenorm}
-\textup{(i)} \emph{Unconditional part.} If $S_{k_c}$ and $\Phi_Q(\eta,\cdot)$ are finite-valued and continuous on the compact space $X$, then $W_{Q,\eta}$ is bounded and
+\textup{(i)} \emph{The finite-valued case.} If $S_{k_c}$ and $\Phi_Q(\eta,\cdot)$ are finite-valued and continuous on the compact space $X$, then $W_{Q,\eta}$ is bounded and
 \[
 e^{-\sup_XW_{Q,\eta}}\le Z_{Q,\eta}\le e^{-\inf_XW_{Q,\eta}}<\infty.
 \]
@@ -666,7 +667,7 @@ If $\mu=Z^{-1}e^{-W}d\Haar$ on $SU(N)^m$ with $\osc W\le\Omega$, then $\Ent_\mu(
 $\Ric_{SU(N)}=\frac N2\langle\cdot,\cdot\rangle$ (Lemma~\ref{w:lem:ricci}), so Haar measure satisfies the inequality with constant $\frac4N$, by Bakry--\'Emery and tensorization. Since $\Ent_\mu(g)=\inf_{t>0}\int(g\log g-g\log t-g+t)\,d\mu$ has a nonnegative integrand, $\Ent_\mu\le\|d\mu/d\Haar\|_\infty\Ent_{\Haar}$. Also $\E_{\Haar}|\nabla F|^2\le\|d\Haar/d\mu\|_\infty\E_\mu|\nabla F|^2$, and the product of the two norms is $e^{\osc W}$ \cite{HS87}.
 \end{proof}
 \begin{remark}[Where the first pillar stands]\label{rem:firstpillar}
-Proposition~\ref{prop:coarseweight} is unconditional, because $E_{\mathrm{osc}}$ is defined by the oscillation bound. What remains of the pillar is
+Proposition~\ref{prop:coarseweight} assumes no open hypothesis, because $E_{\mathrm{osc}}$ is defined by the oscillation bound. What remains of the pillar is
 \[
 \textup{(Eg)}\qquad\sup_Q\mu_L\big(E_{\mathrm{osc}}(Q)^c\big)\le\varepsilon<1\quad\text{uniformly in }a\text{ and }L.
 \]
@@ -1610,6 +1611,16 @@ K.~R.~Ito, Permanent quark confinement in four-dimensional hierarchical lattice 
 \bibitem{tH76} G.~'t~Hooft, Computation of the quantum effects due to a four-dimensional pseudoparticle, \emph{Phys.\ Rev.\ D} \textbf{14} (1976) 3432--3450.
 
 \bibitem{tH79} G.~'t~Hooft, A property of electric and magnetic flux in non-abelian gauge theories, \emph{Nucl.\ Phys.\ B} \textbf{153} (1979) 141--160.
+
+\bibitem{Gin70} J.~Ginibre, General formulation of Griffiths' inequalities, \emph{Comm.\ Math.\ Phys.} \textbf{16} (1970) 310--328.
+
+\bibitem{KT02} T.~G.~Kov\'acs, E.~T.~Tomboulis, Vortex waistlines and long range fluctuations, \emph{Phys.\ Rev.\ D} \textbf{65} (2002) 074501; arXiv:hep-lat/0108017.
+
+\bibitem{GO02} J.~Greensite, \v S.~Olejn\'ik, $k$-string tensions and center vortices at large $N$, arXiv:hep-lat/0209088.
+
+\bibitem{Fro79} J.~Fr\"ohlich, Confinement in $Z_n$ lattice gauge theories implies confinement in $SU(n)$ lattice Higgs theories, \emph{Phys.\ Lett.\ B} \textbf{83} (1979) 195--198.
+
+\bibitem{EFKMW90} J.~Engels, J.~Fingberg, F.~Karsch, D.~Miller and M.~Weber, Non-perturbative thermodynamics of $SU(N)$ gauge theories, \emph{Phys.\ Lett.\ B} \textbf{252} (1990) 625--630.
 
 \bibitem{tH81} G.~'t~Hooft, Some twisted self-dual solutions for the Yang--Mills equations on a hypertorus, \emph{Comm.\ Math.\ Phys.} \textbf{81} (1981) 267--275.
 

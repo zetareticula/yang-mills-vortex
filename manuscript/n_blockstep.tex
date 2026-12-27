@@ -1129,3 +1129,194 @@ the infimum over $H$ tangent to $\widetilde{\mathcal F}_1$ at $w$.
 \textup{(c)} OPEN: the full effective action $S_1$ with large fields in $w$; the same bounds for $S_k$, $k\ge2$, with constants independent of $k$; the running of $\beta_k$; everything at the crossover. The constant $\beta_0$ is at least that of Remark~\ref{pf:rem:size}.
 \textup{(d)} The theorem holds for $U(1)$ as well. It is a stability estimate and gives no mass.
 \end{remark}
+
+\subsection{The one-loop coefficient of the $19$-path step}\label{ol:sec}
+We compute the coefficient $\delta\beta$ of Proposition~\ref{w:prop:oneloop} for $L=3$, $d=4$ and the Wilson action $S=\beta\sum_p\sigma(U_p)$, $\sigma(U)=1-\frac1N\Re\Tr U$, $\beta=2N/g^2$. Directions are $0,1,2,3$ (elsewhere in this section they are numbered $1$ to $4$, in the same order). The formula and its finiteness are proved; the numbers are floating-point computations; the limit at large depth is conditional. The results are checked only by the AI system that drafted them.
+
+\paragraph{1. The symbol of the linearized map.} Let $p$ be the fine momentum, $T_\mu$ the directions $\nu\ne\mu$, and $s_\nu(1)=1$, $s_\nu(0)=0$, $s_\nu(-1)=-e^{-ip_\nu}$.
+
+\begin{lemma}[Symbol]\label{ol:lem:symbol}
+On $A_\nu(x)=\hat A_\nu e^{ip\cdot x}$ the map $D$ acts by the matrix
+\begin{align*}
+D_{\mu\mu}(p)&=\Big(\frac1{19}\sum_{r\in S_\mu}e^{ip\cdot r}\Big)\big(1+e^{ip_\mu}+e^{2ip_\mu}\big),\\
+D_{\mu\nu}(p)&=\frac{1-e^{3ip_\mu}}{19}\sum_{r\in S_\mu}s_\nu(r_\nu)\exp\Big(i\sum_{\rho\in T_\mu,\ \rho<\nu}r_\rho p_\rho\Big)\qquad(\nu\ne\mu).
+\end{align*}
+With $d_\nu=e^{ip_\nu}-1$ and $g_\mu=e^{3ip_\mu}-1$ one has $D(p)d=g$. At coarse momentum $P$ the operator $DD^*$ is $\frac1{81}\sum_{k\in\{0,1,2\}^4}D(p_k)D(p_k)^*\succeq\frac1{19}$, $p_k=\frac{P+2\pi k}3$. So $D$ has rank $4$ at every $P$.
+\end{lemma}
+\begin{proof}
+The outgoing leg crosses a link in direction $\nu$ at the point reached by the steps $\rho<\nu$. The returning leg crosses the same link, shifted by $3\hat\mu$, backwards; this gives the factor $1-e^{3ip_\mu}$. The line gives the diagonal term. $D\nabla=\nabla_{\mathrm c}$ is gauge covariance. The lower bound is Theorem~\ref{jc:thm:J} at $U=1$.
+\end{proof}
+\noindent \emph{Modes, per coarse momentum and colour.} There are $4\cdot81=324$ fine modes.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \emph{Gauge directions.} The $80$ vertical ones (gauge functions vanishing at the coarse sites) lie in $\ker D$ and are removed by the tree gauge of Lemma~\ref{lf2:lem:tree}. The coarse gauge direction ($1$ for $P\ne0$) is mapped by $D$ onto the coarse gauge direction.
+\item \emph{Flat modes.} At $P=0$ the $4$ constant fields. $D(0)=3\cdot\mathbf 1$, so they are not in $\ker D$: they belong to the coarse field.
+\item \emph{Fluctuations.} $\dim\ker D=320$, so $320-80=240=244-4$ modes are integrated, all with $\|dA\|^2\ge\frac12\|A\|^2$ (Theorem~\ref{fb:thm:F1}).
+\item \emph{Soft modes.} The transverse modes of the Schur complement with eigenvalue $O(|P|^2)$ (Proposition~\ref{cq:prop:soft}) are coarse modes. They are held fixed in this step.
+\end{itemize}
+
+\paragraph{2. The constrained Gaussian integral.} Work in the block tree gauge, with $244$ free links per block. Let $H$ be the Hessian of $S$ in units of $\beta/N$ at a critical point $U^*$ of $S$ with $\widetilde\Phi(U^*)=V$, $D=D\widetilde\Phi(U^*)$, and $M_t=H+tD^*D$.
+
+\begin{lemma}[Exact determinant]\label{ol:lem:det}
+Let $H$ be positive on $\ker D$, and $t$ large enough that $M_t>0$. With $n$ free real variables and $m$ constraints,
+\begin{equation}\label{ol:eq:gauss}
+\int e^{-\frac{\beta}{2N}\langle w,Hw\rangle}\,\delta(Dw)\,dw=\Big(\frac{2\pi N}\beta\Big)^{\frac{n-m}2}\big(\det M_t\,\det DM_t^{-1}D^*\big)^{-1/2}.
+\end{equation}
+The right side does not depend on $t$, and
+\begin{equation}\label{ol:eq:schur}
+\big(DM_t^{-1}D^*\big)^{-1}=K+t,\qquad \langle B,KB\rangle=\operatorname{ext}\{\langle w,Hw\rangle:Dw=B\}.
+\end{equation}
+Moreover $\det M_t\det DM_t^{-1}D^*=\det(DD^*)\,\det(H|_{\ker D})$.
+\end{lemma}
+\begin{proof}
+On $\{Dw=0\}$ one may replace $H$ by $M_t$. Under the Gaussian law with matrix $\frac\beta NM_t$ the vector $Dw$ is Gaussian with covariance $\frac N\beta DM_t^{-1}D^*$; its density at $0$ times the full integral is \eqref{ol:eq:gauss}. The left side does not contain $t$. Minimizing $\langle w,M_tw\rangle$ at $Dw=B$ gives $\langle B,(DM_t^{-1}D^*)^{-1}B\rangle$, and $\langle w,M_tw\rangle=\langle w,Hw\rangle+t|B|^2$ there. For the last formula use $\delta(Dw)=\det(DD^*)^{-1/2}\delta_{\ker D}$.
+\end{proof}
+\noindent \emph{The four factors.} (a) The transverse fluctuation determinant is $\det(H|_{\ker D})$. (b) The coarea Jacobian is $\widetilde J=\det(DD^*)^{1/2}$; it is contained in \eqref{ol:eq:gauss} and must not be added again. (c) The tree gauge has no Faddeev--Popov determinant (Lemma~\ref{lf2:lem:tree}(i)). (d) The density of Haar measure in the coordinate $U_\ell=e^{X_\ell}U^*_\ell$ is $1+O(|X_\ell|^2)$ with a coefficient that does not depend on $U^*$. Since $\langle|X_\ell|^2\rangle=O(\beta^{-1})$, it contributes only at order $\beta^{-1}$. (e) The second derivative of $\widetilde\Phi$ does not enter, because $dS(U^*)=0$: the Lagrange multiplier vanishes. In another gauge the terms $\Delta^{\mathrm D}$ and $h$ of Proposition~\ref{w:prop:oneloop} appear separately; the total is the same.
+
+\noindent \emph{Soft modes do no harm.} By \eqref{ol:eq:schur}
+\begin{equation}\label{ol:eq:ratio}
+\log\det M_t+\log\det DM_t^{-1}D^*=\log\det M_t-\log\det(K+t).
+\end{equation}
+The eigenvalues of $K$ that tend to $0$ enter only through $K+t\ge t$ near them. No lower bound on $K$ is used.
+
+\paragraph{3. Constant flux.} Fix a plane $m<n$ and $\Theta=\operatorname{diag}(\theta_1,\dots,\theta_N)$, $\sum\theta_i=0$. Let $U^f$ have $U_{x,n}=e^{ifx_m\Theta/9}$ and all other links $1$. Every plaquette in the plane $(m,n)$ is $e^{i\frac f9\Theta}$ (up to orientation), the others are $1$.
+
+\begin{lemma}[Background]\label{ol:lem:bg}
+$U^f$ is a critical point of $S$ with respect to all links. If $|f\theta_i|<\frac{3\pi}2$, then $Q(U^f)=V^f$, the coarse field of constant flux $f\Theta$ per plaquette. The tree term is $81\,\beta\big(1-\frac1N\sum_i\cos\frac{f\theta_i}9\big)=\frac\beta{2N}f^2\Tr\Theta^2+O(f^4)$ per coarse plaquette of the plane, that is, coefficient exactly $1$.
+\end{lemma}
+\begin{proof}
+All links commute, and $\nabla_\ell S$ is the lattice divergence of the constant field $\sin(\frac f9\Theta)$, hence $0$. The holonomy of path $r$ differs from that of the straight path by the flux through a strip. It is $e^{i\varphi_r\Theta}$ with $\varphi_r=\pm\frac f3r_\nu$ if $\{\mu,\nu\}=\{m,n\}$, and $\varphi_r=0$ for bonds in the other directions. It is odd in $r$, so $A_b=V_b\cdot\frac1{19}\sum_r\cos(\varphi_r\Theta)$ with a positive diagonal factor. Each coarse plaquette stands for $81$ fine ones of the plane.
+\end{proof}
+
+\noindent Write $U_\ell=e^{X_\ell}U^f_\ell$. The second variation splits into the $\frac{N(N-1)}2$ complex modes $w=X_{ij}$, $i<j$, with charge $\alpha=\theta_i-\theta_j$ and mean $s=\frac12(\theta_i+\theta_j)$, and $N-1$ real neutral modes. Let $\tilde w_1,\dots,\tilde w_4$ be the signed links of $p$ in cyclic order, transported to its first corner with the phases of charge $\alpha$, and $F$ the flux of $p$ ($\frac f9$ or $0$). In units of $\beta/N$ the charged form is $\langle w,Hw\rangle=\sum_ph_p$,
+\begin{equation}\label{ol:eq:H}
+h_p=\cos(sF)\Big[\cos\tfrac{\alpha F}2\sum_a|\tilde w_a|^2+2\Re\,e^{i\alpha F/2}\sum_{a<b}\tilde w_a\overline{\tilde w_b}\Big],
+\end{equation}
+\begin{equation}\label{ol:eq:D}
+(Dw)_b=\frac{\sum_re^{-i\alpha\varphi_r/2}\cos(s\varphi_r)\,\tilde w(\gamma_{b,r})}{\sum_r\cos(\alpha\varphi_r/2)\cos(s\varphi_r)},
+\end{equation}
+$\tilde w(\gamma)$ being the transported sum along $\gamma$. For the neutral modes put $\alpha=0$, $s=\theta_i$, and project on $\sum_iw_i=0$. To derive \eqref{ol:eq:H}, expand $U_p=\prod_ae^{\tilde X_a}\cdot e^{iF\Theta}$ to second order and take the $(i,j)$ and $(j,i)$ entries; the two orders of $\tilde X_a\tilde X_b$ have the weights $e^{iF\theta_i}$ and $e^{iF\theta_j}$. For \eqref{ol:eq:D}, the derivative of $\Pi$ at $PV$, $P=\operatorname{diag}(P_i)>0$, sends $YV$ to the anti-Hermitian matrix with entries $\frac{Y_{ij}-\overline{Y_{ji}}}{P_i+P_j}$, up to its trace part.
+
+Let $\mathcal L_{\alpha,s}(f)$ be $\log\det M_t+\log\det DM_t^{-1}D^*$ per coarse site for \eqref{ol:eq:H}, \eqref{ol:eq:D}.
+
+\begin{theorem}[One-loop coefficient]\label{ol:thm:main}
+Let $S_1^{(1)}$ be the $\beta^0$ term of the effective action after one step.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item In infinite volume $\mathcal L_{\alpha,s}(f)$ exists and is $C^\infty$ near $f=0$, even in $f$. On a torus of side $L_c$ on which $V^f$ exists, the finite-volume value differs by $O(e^{-cL_c})$, with $c>0$ depending on $N$ only. There are real numbers $a_{mn},d_{mn}$, independent of $N$, with
+\begin{equation}\label{ol:eq:ad}
+\mathcal L_{\alpha,s}(f)=\mathcal L_{0,0}+f^2\big(a_{mn}\alpha^2+2d_{mn}s^2\big)+O(f^4).
+\end{equation}
+\item The coefficient of the coarse Wilson action in the plane $(m,n)$ changes by $\delta\beta_{mn}$, independent of $\beta$:
+\begin{equation}\label{ol:eq:db}
+\delta\beta_{mn}=2N^2\,a_{mn}+(N^2-2)\,d_{mn}\quad(SU(N)),\qquad\delta\beta_{mn}=2\,d_{mn}\quad(U(1),\ S=\beta\sum(1-\cos)).
+\end{equation}
+\item The quadratic part of $S_1^{(1)}$ at $V=1$, to order $K^2$, is $\sum_{m<n}\delta\beta_{mn}W_{mn}$, where $W_{mn}$ is the corresponding part of the coarse Wilson action $\sum\sigma(V_P)$ restricted to the plaquettes parallel to $(m,n)$. There are six coefficients and no mixed terms $F_{mn}F_{m'n'}$. In particular the projection $\mathcal P$ of Definition~\ref{uv:def:projection} gives $\mathcal P(S_1^{(1)})=\delta\beta_{mn}$ for the plane $(m,n)$ in which its test field lies.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Proposition~\ref{pf:prop:stiff} applies to $U^f$ in the tree gauge for small $f$, at every volume, and gives $\|d_{U^f}H\|^2\ge c_3\|H\|^2$ on $\ker D$. By Lemma~\ref{pf:lem:action}, $H\ge\frac{c_3}2$ on $\ker D$. Since $DD^*\succeq c$ and $H$ is bounded, $M_t\ge c'$ for a fixed large $t$, and $DM_t^{-1}D^*\ge c''$. Both operators have finite range or exponentially decaying kernels, so the kernels of their inverses and logarithms decay exponentially (Combes--Thomas), uniformly in the volume and in small $f$. In the gauge above, $H$ and $D$ are finite-range operators whose matrix elements carry phases $e^{i\alpha\cdot(\text{flux through a triangle})}$ relative to translation-invariant ones. Expand the resolvents in differences in $f$: each derivative in $f$ produces a polynomial in the distances, which the exponential decay controls. So all derivatives of the trace per site exist, uniformly in the volume, and the torus value differs from the infinite one only through paths that wind. Complex conjugation maps $f$ to $-f$. The variable $f$ enters through $\alpha f$ and $sf$ only, evenly in $s$; so there is no $\alpha s$ term. For $\alpha=0$ a complex mode counts as two real ones, which defines $d_{mn}$ as the coefficient of $\frac12\log\det$ for a real neutral mode with weight $\cos(sF)$.
+
+(ii) By Lemma~\ref{ol:lem:det} the one-loop term per coarse site is $\sum_{i<j}\mathcal L_{\alpha_{ij},s_{ij}}+\frac12(\text{neutral})$. The neutral modes give $d\,(1-\frac1N)\sum\theta_i^2$, the trace of $\operatorname{diag}(\theta_i^2)$ compressed to $\sum w_i=0$. With $\sum\theta_i=0$,
+\[
+\sum_{i<j}(\theta_i-\theta_j)^2=N\Tr\Theta^2,\qquad\sum_{i<j}\tfrac14(\theta_i+\theta_j)^2=\tfrac{N-2}4\Tr\Theta^2 .
+\]
+So the coefficient of $f^2\Tr\Theta^2$ is $Na+\frac{N-2}2d+\frac{N-1}Nd$. The Wilson action has $\frac\beta{2N}$. Multiply by $2N$. For $U(1)$ there is one neutral mode, and $\beta(1-\cos f)=\frac\beta2f^2+\dots$.
+
+(iii) By the decay in (i), which holds around every coarse field with small plaquettes, $S_1^{(1)}$ is a sum of gauge-invariant local terms with exponentially decaying size, so its quadratic part at $V=1$ has a smooth symbol, and the $K^2$ part is a quadratic form in the constant field strengths $F_{mn}$. The map $Q$ and $S$ commute with the reflection of each axis, because $S_\mu$ and the order of steps are invariant. A reflection of axis $m$ changes the sign of $F_{mn}$ for every $n$; so $F_{mn}F_{m'n'}$ is excluded unless the planes coincide. By global colour invariance each coefficient multiplies $\Tr F_{mn}^2$. Constant flux and the slowly varying field of Definition~\ref{uv:def:projection} both read off this coefficient.
+\end{proof}
+
+\begin{remark}[The six planes are not equivalent]\label{ol:rem:aniso}
+The paths take their transverse steps in increasing order of directions. So $Q$ does not commute with permutations of the axes, and $\delta\beta_{mn}$ depends on the plane. Averaging $A_b$ over the $6$ orders of the transverse steps restores the full hypercubic symmetry, at the price of a new map for which the constants of this section would have to be redone. The differences are of relative size $O(\beta^{-1})$ in the action. Traceless combinations of the $\Tr F_{mn}^2$ are marginal, not irrelevant, so this needs to be followed through the recursion.
+\end{remark}
+
+\paragraph{4. Values.} \textup{(NUMERICAL.)} Two methods were used: finite cells of $q$ blocks carrying one flux quantum, with extrapolation $q\to\infty$; and an exact expansion of the symbols to order $f^2$ with the Moyal product. The second also gives the later steps. Formulas \eqref{ol:eq:H}, \eqref{ol:eq:D} were compared with second derivatives of the exact $SU(3)$ action and map.
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+plane & $(0,1)$ & $(0,2)$ & $(0,3)$ & $(1,2)$ & $(1,3)$ & $(2,3)$\\
+\hline
+$a_{mn}$ & $-0.0772$ & $-0.0804$ & $-0.0823$ & $-0.0851$ & $-0.0871$ & $-0.0876$\\
+$d_{mn}$ & $-0.1244$ & $-0.1248$ & $-0.1247$ & $-0.1245$ & $-0.1238$ & $-0.1221$\\
+\hline
+$U(1)$ & $-0.249$ & $-0.250$ & $-0.249$ & $-0.249$ & $-0.248$ & $-0.244$\\
+$SU(2)$ & $-0.867$ & $-0.893$ & $-0.908$ & $-0.930$ & $-0.944$ & $-0.945$\\
+$SU(3)$ & $-2.26$ & $-2.32$ & $-2.35$ & $-2.40$ & $-2.43$ & $-2.43$\\
+\end{tabular}
+\end{center}
+So $\beta_1=\beta_0+\delta\beta+O(\beta_0^{-1})$ with $\delta\beta<0$. In the variable $u=\beta/2N=g^{-2}$ the shift is $\delta\beta/2N$. The asymptotic value would be $-\frac{11N^2}{12\pi^2}\log3$, which is $-0.408$ for $SU(2)$ and $-0.918$ for $SU(3)$. The first step is about twice as large.
+
+\begin{proposition}[Exact check, and $U(1)$]\label{ol:prop:u1}
+Let $d^{\mathrm{pl}}_{mn}$ be the part of $d_{mn}$ that comes from the weights $\cos(sF)$ in $H$, with $D$ at $f=0$. Then
+\[
+\frac16\sum_{m<n}d^{\mathrm{pl}}_{mn}=-\frac18\Big(1-\frac1{81}\Big)=-\frac{10}{81}.
+\]
+In particular the compact $U(1)$ theory has a nonzero $\delta\beta$ at the first step.
+\end{proposition}
+\begin{proof}
+The change of $\frac12\log\det$ is $\frac12\Tr(G\,\delta H)$, with $G$ the covariance constrained by $Dw=0$ and $\langle w,\delta Hw\rangle=-\frac{s^2F^2}2\sum_{p\,\parallel\,(m,n)}|(dw)_p|^2$. Summed over all planes, $\sum_p\langle|(dw)_p|^2\rangle=\Tr(GH)=240$ per block, the number of fluctuation modes in the tree gauge. Each plane has $81$ plaquettes per block and $F=\frac f9$. So the average over planes is $-\frac14\cdot\frac1{81}\cdot\frac{240}6=-\frac{10}{81}$.
+\end{proof}
+\noindent Computed: $-0.1234568$, against $-\frac{10}{81}=-0.1234568$; the remaining part of $d$, from the weights in $D$, is $-0.0006$ on average.
+
+\paragraph{5. Where the non-abelian structure enters.} It enters through $a_{mn}$, and only there: through modes with $\alpha\ne0$, for which the phases of parallel transport and the factors $e^{i\alpha F/2}$ in \eqref{ol:eq:H} appear. For an abelian group $\alpha=0$ for every mode. The coefficient $d_{mn}$ comes from the nonlinearity of $\cos$ and of the polar map (lattice tadpoles) and is present for every group, $U(1)$ included. So the sign of $\delta\beta$ at the first step does \emph{not} separate $SU(N)$ from $U(1)$: both are negative. What separates them is the behaviour in the depth.
+
+\begin{proposition}[Later steps; CONDITIONAL]\label{ol:prop:depth}
+Let $K_k$ be the quadratic form of the tree-level effective action after $k$ steps in the background $V^f$, as a function of $\alpha f,sf$ up to second order, and $a^{(k)},d^{(k)}$ the coefficients \eqref{ol:eq:ad} of step $k$, computed with $K_{k-1}$ in place of $H$. To order $\beta^0$ the coefficients add: after $n$ steps $\beta_n-\beta_0=\sum_{k\le n}\delta\beta^{(k)}+O_n(\beta_0^{-1})$ as a formal expansion. Assume
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=0pt]
+\item $K_k$ converges, with its derivatives in $f$ of order $\le2$ at $f=0$, in a norm with exponentially weighted kernels;
+\item the one-loop free energy of the Wilson action on the fine lattice $3^{-n}\Z^4$, with constant flux $f$ and the infrared regulator $t|D^{(n)}w|^2$ on the unit lattice, has at order $f^2$ the expansion $-\frac{11}{24\pi^2}\alpha^2\,n\log3+C_{\alpha,s}+o(1)$, the standard logarithm of the background-field calculation.
+\end{enumerate}
+Then $a^{(k)}\to-\frac{11}{24\pi^2}\log3=-0.05102$, $d^{(k)}\to0$ and $\delta\beta^{(k)}\to-\frac{11N^2}{12\pi^2}\log3=-4Nb_0\log3$ for $SU(N)$, $b_0=\frac{11N}{48\pi^2}$. For $U(1)$ the partial sums $\sum_{k\le n}\delta\beta^{(k)}$ converge.
+\end{proposition}
+\begin{proof}
+At constant flux the background is critical at every step (its image under blocking is again of constant flux), so there is no first-order shift, and the $\beta^0$ term of one step is evaluated at the background by the next. A constant field strength is reproduced with coefficient $1$ by the tree term. This gives additivity. By \eqref{ol:eq:ratio} for the composed map $D^{(n)}$, the sum over $k\le n$ of the one-loop terms equals (b) minus $\log\det(K_n+t)$. The second term converges by (a). Subtract the values for $n$ and $n-1$. For $\alpha=0$ there is no logarithm in (b), so the sums themselves converge.
+\end{proof}
+\noindent \emph{Status of the hypotheses.} (a) is expected from Proposition~\ref{mn:prop:uniform} and the exponential decay at each step, and is not proved here. (b) is the standard one-loop calculation \textup{(\cite{GW73,Pol73})}; it has not been written out for the Wilson action with this regulator.
+
+\noindent \emph{Later steps} \textup{(NUMERICAL)}. The kernel $K_{k-1}$ was computed on $9^4$ coarse momenta (plane $(0,1)$) or $7^4$ (plane $(2,3)$) and cut off at a few blocks. The errors in brackets are estimates from successive momentum grids. They do not include the cut-off, whose effect was not bounded.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+plane, step & $a$ & $d$ & $a-\frac12d$ & $SU(2)$ & $SU(3)$\\
+\hline
+$(0,1)$, $k=1$ & $-0.0772$ & $-0.1244$ & $-0.015$ & $-0.867$ & $-2.26$\\
+$(0,1)$, $k=2$ & $-0.0583(5)$ & $-0.0020$ & $-0.057$ & $-0.470$ & $-1.06$\\
+$(0,1)$, $k=3$ & $-0.054(1)$ & $\phantom{-}0.0003$ & $-0.054$ & $-0.431$ & $-0.97$\\
+$(2,3)$, $k=1$ & $-0.0876$ & $-0.1221$ & $-0.027$ & $-0.945$ & $-2.43$\\
+$(2,3)$, $k=2$ & $-0.051(2)$ & $\phantom{-}0.0005$ & $-0.051$ & $-0.41$ & $-0.91$\\
+\hline
+predicted limit & $-0.0510$ & $0$ & $-0.0510$ & $-0.408$ & $-0.918$\\
+\end{tabular}
+\end{center}
+The abelian coefficient $2d$ falls from about $-0.25$ to a few thousandths after one step. The non-abelian one approaches the universal value, to within about $6\%$ at the third step in plane $(0,1)$. This supports Proposition~\ref{ol:prop:depth}, but it is not a proof of convergence.
+
+\paragraph{6. Consequence for \textup{(Rem)}.} In the notation of Hypothesis~\ref{uv:hyp:Rem}, the first step has $2N R_0=\delta\beta_{mn}+\frac{11N^2}{12\pi^2}\log3+O(\beta^{-1})$. Over the six planes this lies between $-0.46$ and $-0.54$ for $SU(2)$ and between $-1.34$ and $-1.52$ for $SU(3)$, while $2N\cdot2b_0\log3$ is $0.408$ and $0.918$. So at one-loop order, with the numerical values above, the bound $|R_k|<2b_0\log L$ \emph{fails} at $k=0$. The failure does not hurt the step count: $R_0<0$ makes the coupling grow faster, and it is one bounded shift, not one per step. Hypothesis~\ref{uv:hyp:Rem} is therefore stated for $k\ge1$.
+
+\paragraph{7. The remainder.}
+\begin{proposition}[Fixed torus]\label{ol:prop:rem}
+Let $\varepsilon$ be small and fixed, $S_1^\varepsilon$ as in Theorem~\ref{rc2:thm:main}. For each torus and each $V^f$ on it with sufficiently small $f$,
+\[
+S_1^\varepsilon(V^f)=\beta S(U^f)+S_1^{(1)}(V^f)+c_\beta+O_{L_c}(\beta^{-1}).
+\]
+\end{proposition}
+\begin{proof}
+In the coordinates $w$ of Proposition~\ref{nz:prop:noise} the domain is a fixed compact set, $S\circ\tau_V+\log\widetilde J$ is strictly convex along the fibre (proof of Theorem~\ref{pf:thm:main}), and $U^f$, in the tree gauge, is an interior critical point for small $f$. Laplace's method applies in finitely many variables, and Lemma~\ref{ol:lem:det} gives the determinant.
+\end{proof}
+\noindent \emph{Uniformity.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Volume and momentum, one-loop term:} uniform, by Theorem~\ref{ol:thm:main}(i).
+\item \emph{Gauge projection:} no issue. The tree gauge is exact, and the coefficient is that of a gauge-invariant function.
+\item \emph{Volume, remainder:} OPEN. The constant in Proposition~\ref{ol:prop:rem} grows with the number of variables. Theorem~\ref{rc2:thm:main} does not help: its error is $C(\beta\varepsilon+1)\|u\|^2$, and on a field of momentum $K$ one has $\|d_Vu\|^2=O(|K|^2)\|u\|^2$. So as $K\to0$ it gives \emph{no} bound on the coefficient of $K^2$, whatever $\varepsilon$ is. That is the exact obstruction.
+\item \emph{Depth:} OPEN, even at one loop, where it is hypothesis (a) above.
+\end{itemize}
+
+\begin{proposition}[A sufficient estimate]\label{ol:prop:suff}
+Let $\mathcal E_\beta=D^2S_1^\varepsilon(1)-\beta K-D^2S_1^{(1)}(1)$ on a torus, with kernel $\mathcal E_\beta(b,b')$, and suppose that
+\begin{equation}\label{ol:eq:suff}
+\sup_b\sum_{b'}d(b,b')^2\,\|\mathcal E_\beta(b,b')\|\le\frac{C_2}\beta
+\end{equation}
+uniformly in the volume. Then for a transverse field $u$ of a single momentum $K$, $|\langle u,\mathcal E_\beta u\rangle|\le\frac{c\,C_2}{\beta}\,|K|^2\|u\|^2$ with a numerical constant $c$, so $\beta_1=\beta+\delta\beta+O(C_2\beta^{-1})$ uniformly in the volume.
+\end{proposition}
+\begin{proof}
+$\mathcal E_\beta$ is translation invariant and even under the reflection of all axes (positions of bonds taken at midpoints). By gauge invariance it annihilates constant fields up to terms with $d(b,b')\ge L_c/3$, as in the proof of Theorem~\ref{cq:thm:soft}; by \eqref{ol:eq:suff} those sum to $O(C_2\beta^{-1}L_c^{-2})=O(C_2\beta^{-1}|K|^2)$. The rest of the symbol is $\sum_b\mathcal E_\beta(0,b)(\cos(K\cdot x_b)-1)$, and $1-\cos y\le\frac{y^2}2$.
+\end{proof}
+\noindent This answers which formulation to use. A lower bound on the Schur complement is false (Proposition~\ref{cq:prop:soft}) and not needed. A scale-dependent Sobolev norm or a relative bound such as Theorem~\ref{rc2:thm:main} controls stability, but does not see the coefficient. The determinant ratio \eqref{ol:eq:ratio} settles the one-loop term. For the remainder one needs \eqref{ol:eq:suff}: second moments of the truncated correlations in the formula of Corollary~\ref{nz:cor:hess}, to one order beyond the Gaussian. This is OPEN. It is weaker than an expansion of the whole action.
+
+\paragraph{Status.} PROVED (checked only by the drafting AI): Lemmas~\ref{ol:lem:symbol}--\ref{ol:lem:bg}, Theorem~\ref{ol:thm:main}, which uses the computer-assisted Theorem~\ref{fb:thm:F1}, and Propositions~\ref{ol:prop:u1}, \ref{ol:prop:rem}, \ref{ol:prop:suff}. NUMERICAL: the table, the later steps and the failure of the bound at $k=0$. CONDITIONAL: Proposition~\ref{ol:prop:depth}. OPEN: \eqref{ol:eq:suff}, uniformity in the depth, large fields. None of this proves \textup{(O1)}, \textup{(O2)}, \hlink{w:hyp:P1}{(P1$'$)}, confinement or a gap.
+\noindent Programs and logs: \texttt{anc/oneloop}.

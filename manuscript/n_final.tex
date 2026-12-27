@@ -219,7 +219,7 @@ Let $\beta(a)\to\infty$ as $a\to0^+$ in four-dimensional $\mathrm{SU}(N)$ lattic
   \item \textbf{Crossover route.} Assume \textup{(O2)} (via \textup{(P$_0$)}, \textup{(WS$_0$)}--\textup{(WS$_{K-1}$)} on a fixed-$K$ window, and (F)), together with \textup{(R3)}, \textup{(G)}, \textup{(X1)}, \textup{(X3)} and \textup{(O3)}. Then \textup{(P1$'$)} and \textup{(P2)} hold at scale $\ell_+$, and Theorem~\textup{\texttt{thm:final}} gives the gap in every nontrivial limit. Excluding the trivial limit needs \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
   \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P1$'$) and (P2) hold at scale $\ell$ for source data with $H_i=\operatorname{supp}F_i$ connected (Theorem~\ref{thm:td-free-conditional-closure}); under the declared-hull version \textup{(TD-SD$_{\mathrm c}$)} they hold for all source data (Corollary~\ref{w:cor:P1c}), and Theorem~A follows. Since (DD) is the bound of (P1$'$) for this family, this is a reduction, not an independent proof.
 \end{enumerate}
-Unconditional closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}, or else (DD) in its declared-hull version.
+Closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}, or else (DD) in its declared-hull version.
 \end{theorem}
 
 \begin{proposition}[Sub-obligation split of \textup{(TD$^{\mathrm{free}}_\ell$)}]
@@ -407,30 +407,34 @@ Assume \textup{(P-OP)}, and let $\varphi_\tau(\mathcal C)=\sum_{\mathcal D\subse
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
 \item $\varphi_\tau(\mathcal C)=\sum_{X:\,c(X)\supseteq\mathcal C}\ \sum_{\mathcal D\subseteq\mathcal C}(-1)^{|\mathcal C\setminus\mathcal D|}\,\psi_{X,\cup\mathcal D}(\tau)$, with $\psi_{X,\cup\mathcal D}:=0$ when $X\cap\cup\mathcal D=\varnothing$;
 \item $|\varphi_\tau(\mathcal C)|\le2^{|\mathcal C|}\sum_{X:\,c(X)\supseteq\mathcal C}\|\psi_X\|$, where $\|\psi_X\|=\sup_{\Lambda,\tau}\|\psi_{X,\Lambda}\|_\infty$;
-\item if $b\ge0$ and \textup{(P-OP$^\ast$)} holds with $\kappa_\ast\ge b+\log3$, then for every cube $Q_0\in\mathcal V$,
+\item if $b\ge0$ and \textup{(P-OP$^\ast$)} holds with $\kappa_\ast\ge\log(1+2e^b)$, in particular if $\kappa_\ast\ge b+\log3$, then for every cube $Q_0\in\mathcal V$,
 \[
-\sum_{\mathcal C\ni Q_0}|\varphi_\tau(\mathcal C)|\,e^{b|\mathcal C|}\le3e^b\,K^d\,C_*^\ast,
+\sum_{\mathcal C\ni Q_0}|\varphi_\tau(\mathcal C)|\,e^{b|\mathcal C|}\le2e^b\,K^d\,C_*^\ast,
 \]
 where $K^d$ is the number of sites of a $K$-cube.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(i) Insert the expansion. By consistency $\psi_{X,\cup\mathcal D}$ depends on $\mathcal D$ only through $\mathcal D\cap c(X)$. The M\"obius transform over $\mathcal D\subseteq\mathcal C$ of a function of $\mathcal D\cap c(X)$ vanishes unless $\mathcal C\subseteq c(X)$: for $Q\in\mathcal C\setminus c(X)$, the terms $\mathcal D$ and $\mathcal D\triangle\{Q\}$ cancel. (ii) There are $2^{|\mathcal C|}$ terms in the inner sum. (iii) By (ii), and exchanging sums, the left side is at most $\sum_{X:\,c(X)\ni Q_0}\|\psi_X\|\sum_{\mathcal C\subseteq c(X)}2^{|\mathcal C|}e^{b|\mathcal C|}\le\sum_{X:\,c(X)\ni Q_0}\|\psi_X\|\,(1+2e^b)^{|c(X)|}$. Since $|c(X)|\le\mathbb T_c(X)+1$ and $1+2e^b\le3e^b$ for $b\ge0$, $(1+2e^b)^{|c(X)|}\le3e^b\,e^{(b+\log3)\mathbb T_c(X)}$. If $\kappa_\ast\ge b+\log3$, this is at most $3e^be^{\kappa_\ast\mathbb T_c(X)}$. Finally, $X$ meets $Q_0$ only if it contains one of the $K^d$ sites of $Q_0$, and \textup{(P-OP$^\ast$)} bounds the sum over $X$ containing a given site by $C_*^\ast$.
+(i) Insert the expansion. By consistency $\psi_{X,\cup\mathcal D}$ depends on $\mathcal D$ only through $\mathcal D\cap c(X)$. The M\"obius transform over $\mathcal D\subseteq\mathcal C$ of a function of $\mathcal D\cap c(X)$ vanishes unless $\mathcal C\subseteq c(X)$: for $Q\in\mathcal C\setminus c(X)$, the terms $\mathcal D$ and $\mathcal D\triangle\{Q\}$ cancel. (ii) There are $2^{|\mathcal C|}$ terms in the inner sum. (iii) By (ii) the left side is at most $\sum_{\mathcal C\ni Q_0}2^{|\mathcal C|}e^{b|\mathcal C|}\sum_{X:\,c(X)\supseteq\mathcal C}\|\psi_X\|$. All terms are nonnegative, so the sums may be exchanged. For fixed $X$ with $c(X)\ni Q_0$ and $n=|c(X)|$, the sum over $\mathcal C$ with $Q_0\in\mathcal C\subseteq c(X)$ collects the powers of $e^b$ by the size of $\mathcal C$:
+\[
+\sum_{Q_0\in\mathcal C\subseteq c(X)}(2e^b)^{|\mathcal C|}=\sum_{k=1}^{n}\binom{n-1}{k-1}(2e^b)^k=2e^b\,(1+2e^b)^{n-1}.
+\]
+Since $n-1\le\mathbb T_c(X)$, this is at most $2e^b\,e^{\log(1+2e^b)\,\mathbb T_c(X)}\le2e^b\,e^{\kappa_\ast\mathbb T_c(X)}$. Finally, $X$ meets $Q_0$ only if it contains one of the $K^d$ sites of $Q_0$, and \textup{(P-OP$^\ast$)} bounds the sum over $X$ containing a given site by $C_*^\ast$.
 \end{proof}
 
 \begin{corollary}[Rate condition for the anchored activity bound]\label{w:cor:POPstar}
 Assume \textup{(P-OP)}(a) and \textup{(P-OP$_c$)} with constants $\kappa_c,C_*$. If $b\ge0$ and
 \[
-\kappa_c>b+\log3+\log(2eD),\qquad D=3^d-1,
+\kappa_c>\log(1+2e^b)+\log(2eD),\qquad D=3^d-1,
 \]
-then, with $q=2eD\,e^{-(\kappa_c-b-\log3)}<1$, Lemma~\ref{w:lem:OPmobius}\textup{(iii)} holds with $C_*^\ast=2C_*/(1-q)$:
+then, with $q=2eD\,(1+2e^b)\,e^{-\kappa_c}<1$, Lemma~\ref{w:lem:OPmobius}\textup{(iii)} holds with $C_*^\ast=2C_*/(1-q)$:
 \[
-\sum_{\mathcal C\ni Q_0}|\varphi_\tau(\mathcal C)|\,e^{b|\mathcal C|}\le\frac{6e^b\,K^d\,C_*}{1-q}.
+\sum_{\mathcal C\ni Q_0}|\varphi_\tau(\mathcal C)|\,e^{b|\mathcal C|}\le\frac{4e^b\,K^d\,C_*}{1-q}.
 \]
-For $d=4$, $D=80$ and $\log(2eD)=\log(160e)\approx6.08$. Under \textup{(P-OP)} alone, $\kappa_c=\kappa$ and the condition is $\kappa>b+\log3+\log(160e)$.
+For $d=4$, $D=80$ and $\log(2eD)=\log(160e)\approx6.08$. Under \textup{(P-OP)} alone, $\kappa_c=\kappa$ and the condition is $\kappa>\log(1+2e^b)+\log(160e)$. At $b=0$ this is $\log3+\log(160e)$, and for $b>0$ it is weaker than $b+\log3+\log(160e)$.
 \end{corollary}
 \begin{proof}
-Lemma~\ref{w:lem:POPstar} with $\kappa'=b+\log3$, then Lemma~\ref{w:lem:OPmobius}(iii).
+Lemma~\ref{w:lem:POPstar} with $\kappa'=\log(1+2e^b)$, then Lemma~\ref{w:lem:OPmobius}(iii).
 \end{proof}
 
 \begin{lemma}[Anchored M\"obius activities from single-volume bounds]\label{w:lem:OPdirect}
@@ -465,7 +469,7 @@ by \textup{(P-OP$_c$)} applied at the single volume $\cup\mathcal D$ for each $\
 \emph{Step 3: counting.} As in Step 3 of the proof of Lemma~\ref{w:lem:POPstar}, $\sum_{\mathcal D}e^{-\kappa''t_{Q_0}(\mathcal D)}\le\sum_{t\ge0}(eD)^t2^{t+1}e^{-\kappa''t}=2/(1-q')$.
 \end{proof}
 
-\noindent\emph{Comparison with Corollary~\ref{w:cor:POPstar}.} That corollary reaches the same bound through \textup{(P-OP$^\ast$)}, under $\kappa_c>b+\log3+\log(2eD)$, with constant $6e^bK^dC_*/(1-q)$. Lemma~\ref{w:lem:OPdirect} needs only $\kappa_c>\log(1+e^b)+\log(2eD)$. Since $1+e^b<3e^b$ for $b\ge0$, the condition is strictly weaker, by $\log\frac{3e^b}{1+e^b}\in[\log\frac32,\log3)$; for $d=4$, $b=0$, the threshold drops from $\log3+\log(160e)\approx7.18$ to $\log2+\log(160e)\approx6.77$. The dominant loss $\log(2eD)\approx6.08$, from counting the volumes $\cup\mathcal D$, remains. Removing it needs a per-cube activity bound for the Haar system, which is the open item of the rate obstruction; this lemma does not supply one.
+\noindent\emph{Comparison with Corollary~\ref{w:cor:POPstar}.} That corollary reaches the same bound through \textup{(P-OP$^\ast$)}, under $\kappa_c>\log(1+2e^b)+\log(2eD)$, with constant $4e^bK^dC_*/(1-q)$. Lemma~\ref{w:lem:OPdirect} needs only $\kappa_c>\log(1+e^b)+\log(2eD)$. The condition is strictly weaker, by $\log\frac{1+2e^b}{1+e^b}\in[\log\frac32,\log2)$ for $b\ge0$; for $d=4$, $b=0$, the threshold drops from $\log3+\log(160e)\approx7.18$ to $\log2+\log(160e)\approx6.77$. The dominant loss $\log(2eD)\approx6.08$, from counting the volumes $\cup\mathcal D$, remains. Removing it needs a per-cube activity bound for the Haar system, which is the open item of the rate obstruction; this lemma does not supply one.
 
 \noindent\emph{Scope.} The lemma concerns the frozen-boundary activities $\varphi_\tau$ on the route to \textup{(TD-SD)}. It does not bear on route \textup{(V)} through $E_{\mathrm{osc}}$: there the supremum over exteriors is required by Theorem~\ref{thm:vol} and cannot be moved or removed (Remark~\ref{rem:routeVinputs}).
 
@@ -578,7 +582,7 @@ Let $N\ge2$ and $\ell>0$. Assume \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\e
 \item $\Spec(H_a)\subset\{0\}\cup[\,b/\ell,\infty)$ for the reflection-positive transfer Hamiltonian;
 \item every subsequential reflection-positive continuum limit $\langle\cdot\rangle$ of Theorem~\ref{thm:final0}(c) satisfies $\|T_t|_{\Omega^\perp}\|\le e^{-bt/\ell}$ for every dyadic $t>0$, and $\Omega$ is the unique invariant vector. Here $T_t$ is the semigroup on $\mathscr H^\tau$ and $H$ its generator. The limit is either trivial, $\mathscr H^\tau=\C\Omega$, or has $\Spec(H)\subset\{0\}\cup[\,b/\ell,\infty)$.
 \end{enumerate}
-The conclusion permits the trivial representation $\mathscr H^\tau=\C\Omega$. Nontriviality of the continuum limit is not asserted here; it is an open item in the roadmap. Conditional: this theorem is conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, which is open at physical scale (see the status paragraph after Theorem~III); it is unconditional at strong coupling by Theorem~\ref{thm:final0}(a).
+The conclusion permits the trivial representation $\mathscr H^\tau=\C\Omega$. Nontriviality of the continuum limit is not asserted here; it is an open item in the roadmap. Conditional: this theorem is conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, which is open at physical scale (see the status paragraph after Theorem~III); at strong coupling it is Theorem~\ref{thm:final0}(a).
 \end{finA}
 
 \begin{finB}\label{thm:finalB}
@@ -589,7 +593,7 @@ $|\langle W_R(C)\rangle|\le r^{-1}a_0\,(K^2e^b)^{n_C}\,e^{-(b/\ell^2)A'}$ with $
 \item $E_e-E_0\ge(b/\ell^2)L_3$ for every nonzero electric-flux sector $e$, hence ${\rhoT}\ge b/\ell^2$;
 \item for every representation of nonzero $N$-ality and every planar dyadic loop of area $A$ in the continuum limit, $|\langle W_R(C)\rangle|\le r^{-1}a_0(K^2e^b)^{\bar n_C}e^{-(b/\ell^2)A'}$ with $A'$ as in (a) and $\bar n_C=\limsup_{a\to0}n_C$.
 \end{enumerate}
-By the proof of Theorem~\ref{thm:final}, \hlink{w:hyp:P2}{(P2)} enters only through Lemma~\ref{w:lem:centralcancel}, and so only in (a), (b) and (c) above. Conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$; unconditional only at strong coupling.
+By the proof of Theorem~\ref{thm:final}, \hlink{w:hyp:P2}{(P2)} enters only through Lemma~\ref{w:lem:centralcancel}, and so only in (a), (b) and (c) above. Conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$; proved only at strong coupling.
 \end{finB}
 
 \begin{finthm}[Collapse of the named conditions]\label{thm:collapse}
@@ -600,7 +604,7 @@ Every named condition of the paper other than \textup{\hlink{w:hyp:P1}{(P1$'$)}}
 \item \emph{Reduced to other conditions.} \hlink{cond:M}{(M)} and \hlink{cond:TC}{(TC)} follow from Condition~\ref{cond:S} and (H2) (Theorem~\ref{thm:closeH2}). Under the lower bound $Y_{k_c}\ge-C'$, (H2) is equivalent to \hlink{cond:M}{(M)} (Theorem~\ref{thm:equiv}), so for \hlink{cond:M}{(M)} this is a reformulation rather than a reduction; clause~3 of Condition~\ref{cond:S} enters only the upper bound in \hlink{cond:TC}{(TC)}. \hlink{w:hyp:CRK}{(C$_{R,K}$)} follows from \hlink{w:hyp:Uexp}{(U$_*^{\exp}$)} and $\alpha_m(\Phi_\infty)<1$ (Corollary~\ref{w:cor:CRKdob}); \hlink{hyp:Ddiamond}{(D$_\diamond$)} follows from \hlink{uv:P0}{(P$_0$)}, the window steps and (F) (Proposition~\ref{prop:WS}); \hlink{sumrule:P1}{(P1)} and (FG) follow from flatness at the crossover (Corollary~\ref{cor:flatP1FG}).
 \item \emph{Not used by Theorem~\ref{thm:final}.} All remaining conditions, among them \hlink{hyp:Ddiamond}{(D$_\diamond$)}, \hlink{def:OL}{(OL)}, the slab inputs and \hlink{def:axiomC}{(I1)}--\hlink{def:axiomC}{(I9)}, together with every condition in (a)--(c).
 \end{enumerate}
-Status of the inputs. \textup{\hlink{w:hyp:P2}{(P2)}}, the central covariance of Hypothesis~\ref{w:hyp:P2}, is exact for the bare Wilson action and is \emph{closed} for every covariant representation (Fork~F1 appendix, F1.AC, Theorem~7.19(i)), in particular for the free-boundary activity $\Phi_{\mathrm{fr}}$ (Theorem~\ref{w:thm:freeMob}(iv)); it is not claimed for representations that are not covariant. \textup{\hlink{w:hyp:P1}{(P1$'$)}}, the summability input of Corollary~\ref{w:cor:P1gap}, equivalent to uniform clustering (Theorem~\ref{w:thm:P1clus}), holds at strong coupling with $\ell=a$ (Theorem~\ref{w:thm:P1strongall}), and fails along the trajectory when $\ell\propto a$ with $b$ uniform (Theorem~\ref{thm:final0}(e)). \textbf{Status: OPEN} at one physical scale $\ell$; it is not proved: no uniform mixing bound for the constrained fibre measure, uniform in $\eta$, is established. Consequently Theorems~II-A and~II-B are conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, and are unconditional only at strong coupling. Neither is proved along the trajectory, and the covariance step alone does not establish them. For the free-boundary family $\Phi_{\mathrm{fr}}$ the open residual is \textup{(TD$^{\mathrm{free}}_\ell$)} (Remark~\ref{w:rem:freeMob}(i)), the \textup{\hlink{w:hyp:P1}{(P1$'$)}} bound for the source-subtracted activities $\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0)$. It contains the free-boundary plate area law (Remark~\ref{w:rem:TD1}(ii)). It is a different statement from the norm bound (O1) of Remark~7.15 in the Fork~F1 appendix, which concerns the bond family $\Phi^0_\sharp$. The two are separate open statements for separate families, and neither is proved.
+Status of the inputs. \textup{\hlink{w:hyp:P2}{(P2)}}, the central covariance of Hypothesis~\ref{w:hyp:P2}, is exact for the bare Wilson action and is \emph{closed} for every covariant representation (Fork~F1 appendix, F1.AC, Theorem~7.19(i)), in particular for the free-boundary activity $\Phi_{\mathrm{fr}}$ (Theorem~\ref{w:thm:freeMob}(iv)); it is not claimed for representations that are not covariant. \textup{\hlink{w:hyp:P1}{(P1$'$)}}, the summability input of Corollary~\ref{w:cor:P1gap}, equivalent to uniform clustering (Theorem~\ref{w:thm:P1clus}), holds at strong coupling with $\ell=a$ (Theorem~\ref{w:thm:P1strongall}), and fails along the trajectory when $\ell\propto a$ with $b$ uniform (Theorem~\ref{thm:final0}(e)). \textbf{Status: OPEN} at one physical scale $\ell$; it is not proved: no uniform mixing bound for the constrained fibre measure, uniform in $\eta$, is established. Consequently Theorems~II-A and~II-B are conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$, and are proved only at strong coupling. Neither is proved along the trajectory, and the covariance step alone does not establish them. For the free-boundary family $\Phi_{\mathrm{fr}}$ the open residual is \textup{(TD$^{\mathrm{free}}_\ell$)} (Remark~\ref{w:rem:freeMob}(i)), the \textup{\hlink{w:hyp:P1}{(P1$'$)}} bound for the source-subtracted activities $\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0)$. It contains the free-boundary plate area law (Remark~\ref{w:rem:TD1}(ii)). It is a different statement from the norm bound (O1) of Remark~7.15 in the Fork~F1 appendix, which concerns the bond family $\Phi^0_\sharp$. The two are separate open statements for separate families, and neither is proved.
 \end{finthm}
 \begin{proof}
 Items (a)--(c) are the cited results. Item (d) is a listing of conditions that the proof of Theorem~\ref{thm:final} does not use: that proof cites only \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}}, reflection positivity and results listed in Theorem~\ref{thm:final0}.

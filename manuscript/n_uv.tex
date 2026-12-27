@@ -726,15 +726,15 @@ $\mathcal P$ is linear, $\mathcal P(S^{\mathrm{Wilson}})=1$, and $\mathcal P$ us
 \noindent\emph{Dependence on the projection.} Another projection changes the coupling by a scheme transformation $g'^2=g^2+cg^4+\dots$, so $u'=u-c+O(g^2)$: the coupling itself shifts by a constant, and the per-step remainder $R_k$ below changes by $O(g_k^2)$. Thresholds such as $k_*$ move by $O(1)$ steps; Lemma~\ref{uv:lem:stepcount} is unaffected. A projection using centre data would itself be non-abelian input in the sense of Remark~\ref{uv:rem:windowcount}(iv); $\mathcal P$ above does not.
 
 \begin{hypothesis}[\textup{(Rem)}, the remainder bound of \textup{(O1)}]\label{uv:hyp:Rem}
-There are $g_1>0$ and $\rho<2b_0\log L$, independent of $a$, of the volume and of the boundary condition, such that for every $k$ with $g_k<g_1$ along the flow, with $u_k$ defined by $\mathcal P$, one has $u_{k+1}=u_k-2b_0\log L+R_k$ with $|R_k|\le\rho$. Status: OPEN.
+There are $g_1>0$ and $\rho<2b_0\log L$, independent of $a$, of the volume and of the boundary condition, such that for every $k\ge1$ with $g_k<g_1$ along the flow, with $u_k$ defined by $\mathcal P$, one has $u_{k+1}=u_k-2b_0\log L+R_k$ with $|R_k|\le\rho$, and $|u_1-u_0|\le C$. Status: OPEN. The first step is treated apart because for the $19$-path map the bound fails there at one-loop order: $u_1-u_0$ is about twice $-2b_0\log3$ (\S\ref{ol:sec}, numerical).
 \end{hypothesis}
 
 \begin{lemma}[Step count from a remainder bound]\label{uv:lem:stepcount}
 Let $L>1$ be the blocking factor, $u_k=g_k^{-2}$ the block coupling at step $k$ (counted toward the infrared) defined through the projection $\mathcal P$ of Definition~\ref{uv:def:projection}, and $b_0=\frac{11N}{48\pi^2}$. Fix $0<g_{\mathrm{pert}}<g_1$ and assume
 \[
-u_{k+1}=u_k-2b_0\log L+R_k,\qquad |R_k|\le\rho<2b_0\log L\quad\text{whenever }g_k<g_1. \tag{Rem}
+u_{k+1}=u_k-2b_0\log L+R_k,\qquad |R_k|\le\rho<2b_0\log L\quad\text{whenever }k\ge1,\ g_k<g_1. \tag{Rem}
 \]
-Let $k_*=\max\{k:g_k\le g_{\mathrm{pert}}\}$ and $k_1=\min\{k\ge k_*:g_k\ge g_1\}$. Then
+Suppose the coupling after one step is at most $g_{\mathrm{pert}}$, which holds for small $a$. Let $k_*=\max\{k:g_k\le g_{\mathrm{pert}}\}$ and $k_1=\min\{k\ge k_*:g_k\ge g_1\}$. Then
 \[
 \frac{g_{\mathrm{pert}}^{-2}-g_1^{-2}}{2b_0\log L+\rho}\ \le\ k_1-k_*\ <\ \frac{g_{\mathrm{pert}}^{-2}-g_1^{-2}}{2b_0\log L-\rho}+2 ,
 \]
@@ -812,7 +812,7 @@ The first equation defines $r_k$. Consider the condition
 \end{equation}
 
 \begin{proposition}[Marginal part: bounded partial sums suffice]\label{uv:prop:marg}
-Fix $u_*\ge g_1^{-2}$, $u_*>0$, and let $K(a)$ be such that $u_k,\bar u_k\ge u_*$ for all $k<K(a)$. Assume \textup{(Rem)}, put $\delta=2b_0\log L-\rho>0$, and assume \textup{(M-Rem$'$)}. Then $d_k=u_k-\bar u_k$ satisfies
+Fix $u_*\ge g_1^{-2}$, $u_*>0$, and let $K(a)$ be such that $u_k,\bar u_k\ge u_*$ for all $k<K(a)$. Count the steps from the field obtained after one blocking, so that \textup{(Rem)} covers $k=0$. Assume \textup{(Rem)}, put $\delta=2b_0\log L-\rho>0$, and assume \textup{(M-Rem$'$)}. Then $d_k=u_k-\bar u_k$ satisfies
 \[
 \max_{0\le k\le K(a)}|d_k|\le e^{C_*}\big(|d_0|+R_*\big),\qquad C_*=2b_1\log L\,\Big(\frac1{u_*^2}+\frac1{\delta u_*}\Big),
 \]

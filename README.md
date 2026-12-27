@@ -1,13 +1,23 @@
 # yang-mills-vortex
 
-**Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions: Conditional Theorems and Subsequential Continuum Limits**
+**Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r17 (2026-12-26) · 720 pages · [PDF](release/yang-mills-v35-r17.pdf) · [single-file LaTeX](release/yang-mills-v35-r17-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r18 (2026-12-27) · 756 pages · [PDF](release/yang-mills-v35-r18.pdf) · [single-file LaTeX](release/yang-mills-v35-r18-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
-We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory, with gauge group $SU(N)$ and center $\mathbb{Z}_N$, in four dimensions. At strong coupling we prove both, in lattice units and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops with an explicit lower bound on the string tension. At every coupling, the twist ratio is an exact invariant of the renormalization group and the Fourier transform of a probability law on flux sectors, and (iv) flowed Wilson loops have subsequential reflection-positive continuum limits. The road from strong coupling to the continuum is mapped route by route. Several routes fail, and we prove why: for $SU(2)$ the frames of the path average collapse; the ghost quark leaves every gauge-field expectation unchanged; and no local observable tells the theory from a shadow with zero flux tension. From these failures come the main structures of the paper: the frustum, an explicit dependency region for every blocked link; the bucket form of the mixed oscillation; the tree of knowledge, which sorts good exteriors from bad; and a gluing theorem, which carries ultraviolet and infrared bounds, once established, to the spectrum of the continuum theory. The functional inequalities rest on Ricci curvature. The fiber $\mathbb{CP}^{N-1}$ is an Einstein manifold, which fixes its logarithmic Sobolev constant; at strong coupling the full lattice measure, twisted or not, satisfies a logarithmic Sobolev inequality in every volume; Perelman's entropy and the Kontsevich integral place the Gaussian inequality and the center phases in this geometry. In the continuum limit the mass gap and confinement remain open, and the program brings them down to one explicit estimate at one physical scale.
+We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. At strong coupling, in lattice units and uniformly in the volume, we prove: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The strong-coupling results are the first instance of a general mechanism: we prove that the same estimates, held uniformly along the continuum trajectory and joined to an order-of-limits and a one-scale hypothesis, isolate the vacuum of the theory on $\mathbb{R}^4$, reconstructed from a cited construction, and give confinement, with $m_A^2\asymp\rho_2^T$, $\sigma\asymp\rho_2^T(1-\cos2\pi/N)$ and $m_A\asymp\sqrt\sigma$. The paper is a roadmap to that conclusion: it identifies the estimates that remain to be established and develops tools toward them. The proposed argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and uses logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+
+## New in r18
+
+- **Status.** The mass gap and the area law are proved at strong coupling, in lattice units. In the continuum limit both remain open. So do (P1′), (TD-SD_c) and the crossover from weak to strong coupling.
+- **Title and abstract.** Shorter title, rewritten abstract. The separate summary of conditional results is removed.
+- **Section 19.12.** The one-loop coefficient of the 19-path blocking step, for the first step.
+- **Sections 20.6–20.9.** Two boxes as a cursor for the twist ratio; from a finite supremum to a margin; Roadmap obligations (O3), (O4) and (O6); the crossover inputs reduced to one.
+- **Sections 20.10–20.12.** A centre criterion for the area law of the blocked field, its surface form, and bounds for several loops on a torus. These are implications: the smallness they assume is open for the blocked Wilson action along the continuum trajectory. Counterexamples show what small fugacity and locality alone do not give.
+
+The sections new in r18 were checked only by the AI system that drafted them. No independent expert has verified them. Programs are in `manuscript/anc/oneloop/`, `anc/cursor/`, `anc/centre/` and `anc/surface/`; they are tests, not proofs.
 
 ## New in r17
 
@@ -57,7 +67,7 @@ Build the manuscript from `manuscript/` with three passes of `pdflatex main.tex`
 |---|---|
 | `manuscript/` | LaTeX source: `main.tex`, the `n_*.tex` and `w_s*.tex` section files, figures |
 | `manuscript/numerics/` | Numerical scripts, data and run logs |
-| `manuscript/anc/` | Ancillary computations; `anc/weak_coupling/` holds the certificates for Sections 19 and 20 |
+| `manuscript/anc/` | Ancillary computations; `anc/weak_coupling/` holds the certificates for Sections 19 and 20; `oneloop/`, `cursor/`, `centre/`, `surface/` go with §§19.12, 20.6, 20.10–20.12 |
 | `manuscript/cert/` | Certification script |
 | `notebooks/explore_v35.ipynb` | Executed notebook that produces the figures |
 | `docs/img/` | The figures |
