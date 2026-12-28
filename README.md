@@ -3,11 +3,22 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r19 (2026-12-27) · 771 pages · [PDF](release/yang-mills-v35-r19.pdf) · [single-file LaTeX](release/yang-mills-v35-r19-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r20 (2026-12-27) · 789 pages · [PDF](release/yang-mills-v35-r20.pdf) · [single-file LaTeX](release/yang-mills-v35-r20-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
 We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. At strong coupling, in lattice units and uniformly in the volume, we prove: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The strong-coupling results are the first instance of a general mechanism: we prove that the same estimates, held uniformly along the continuum trajectory and joined to an order-of-limits and a one-scale hypothesis, isolate the vacuum of the theory on $\mathbb{R}^4$, reconstructed from a cited construction, and give confinement, with $m_A^2\asymp\rho_2^T$, $\sigma\asymp\rho_2^T(1-\cos2\pi/N)$ and $m_A\asymp\sqrt\sigma$. The paper is a roadmap to that conclusion: it identifies the estimates that remain to be established and develops tools toward them. The proposed argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and uses logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+
+## New in r20
+
+- **Status.** Unchanged for the continuum: the mass gap and the area law remain open in the continuum limit and at weak coupling. So do (O2), (P1′) on the trajectory and the crossover.
+- **Section 20.17.** A proof of the infrared bound that Section 20.16 cited, and a result on averaged slabs.
+- **Section 20.18.** (P1′) and (P2) together are equivalent to uniform clustering plus a charged area bound; an exit criterion with one first-moment condition; a lower bound on the depth of any exit.
+- **Section 20.19.** Area laws with no open hypothesis, on the lattice and at bounded coupling: β < 1/√3 for SU(2) and β < N²/24 for the Wilson action, and arbitrary centre-neutral interactions at small fundamental coupling. The ranges for the Wilson action were known before; the text gives the credits.
+- **Section 20.20.** A conditional theorem: a centre-sensitive estimate on the blocked action implies an area law for fine Wilson loops. The implication is proved. The estimate is open at weak coupling.
+- **Section 20.21.** To first order in the centre part, one blocking step contracts the centre norm for every neutral part. The criterion fails at depths up to a multiple of log β.
+
+Sections 20.17–20.21 were checked only by the AI system that drafted them. No independent expert has verified them. Programs are in `manuscript/anc/transfer/`; they are tests, not proofs.
 
 ## New in r19
 

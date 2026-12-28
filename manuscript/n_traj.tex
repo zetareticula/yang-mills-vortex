@@ -1015,7 +1015,7 @@ With $|\mathcal L|\le|C|+\sum s(j)$ and Step 3, $|\langle\omega(C)^{n_R}\rangle_
 \noindent\emph{Remarks on the statement.} (a) The bound holds for \emph{every} loop as stated. It is nontrivial, that is less than $1$, only if $\lambda A'>\kappa|C|$; for an $R\times R$ square, $R>4\kappa/\lambda$. The perimeter factor cannot be dropped: a bound $A(C)e^{-\lambda A}$ holds with $A(C)=e^{\kappa|C|}$, not with a constant. (b) The string tension, $\sigma=-\lim\frac1{RT}\log|\langle W(R\times T)\rangle|$ as $R,T\to\infty$ after the volume (lower limit if the limit is not known to exist), satisfies $\sigma\ge\lambda$ in units of the lattice of $S$. (c) The word ``every $S_0$'' includes $S_0$ for which the neutral sector is critical or has several phases.
 
 \begin{theorem}[Clustering, separately, from the full norm]\label{ce:thm:cluster}\emph{(PROVED)}
-Let $\delta=2\|\Phi\|_\kappa$, with \emph{all} of $\Phi$ and not only its centre part, and $\eta=\kappa-\delta(1+e^\delta)>0$. For bounded $F,G$ depending on link sets $H_F,H_G$ and every torus,
+Let $\delta=2\|\Phi\|_\kappa$, with \emph{all} of $\Phi$ and not only its centre part, the sets $X$ being connected, and $\eta=\kappa-\delta(1+e^\delta)>0$. For bounded $F,G$ depending on link sets $H_F,H_G$ and every torus,
 \[
 |\Cov(F,G)|\le2\,\|F\|\|G\|\,e^{\kappa(|H_F|+|H_G|)}\,e^{-\eta\,d(H_F,H_G)} .
 \]
@@ -1186,8 +1186,8 @@ The values of $\mathsf D_k$ are $2\operatorname{artanh}$ of the measured mean, w
 \paragraph{9. Remaining obstacles, in order of consequence.}
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
 \item $(\mathrm X_{\mathrm c})$ for $\beta\to\infty$. OPEN. No method known.
-\item The supremum over all coarse fields in \eqref{ce:eq:norm}. A version that tolerates rough fields of small probability is not available. OPEN.
-\item $(\mathrm W)$, or a bound on the neutral terms of wrapping sets. OPEN.
+\item The supremum over all coarse fields in \eqref{ce:eq:norm}. An averaged condition that tolerates rough fields of small probability is enough (Theorems~\ref{ca:ann}, \ref{ra:transfer}). Whether the blocked action satisfies it is OPEN.
+\item $(\mathrm W)$, or a bound on the neutral terms of wrapping sets. OPEN, but not needed for fine loops in boxes with free boundary conditions (Theorem~\ref{ra:transfer}).
 \item A gap: clustering of the neutral sector, which the centre criterion does not give. OPEN.
 \item Agreement of $\ell_{k_i}$ with the asymptotically free scale, \textup{(O1)}, and \textup{(O5)}--\textup{(O7)}. OPEN.
 \item For $N\ge3$, a check of \cite{Kan08}.
@@ -1667,7 +1667,7 @@ Given all other links, a $0$-link shares a plaquette with six others of its slab
 \end{proof}
 
 \begin{remark}[What is new and what is not]\label{dz:rem:new}
-The mechanism, $d$-dimensional gauge theory conditioned to $(d-1)$-dimensional spin models with exponential decay, is that of Durhuus and Fr\"ohlich \cite{DF80}; see also \cite{Cha21,CNS25}. Corollary~\ref{dz:cor:wilson} is a strong-coupling result and is not claimed to improve on the literature, in particular not on \cite{CNS25} for large $N$. Compared with this paper: Theorem~\ref{w:thm:area} has $\beta\le3\times10^{-5}$; Proposition~\ref{prop:blockarea} has finite range in all directions, a slab thickness $N_0$ and rate $\frac{\log2}{2(2N_0+R_0+1)}$ per slab. \emph{Sharpness:} with $m$ fixed, the rate $m/r$ in \eqref{dz:eq:area} has the right order in $r$: for the action of Theorem~\ref{dz:thm:no}(iii), $r=R$, and an $R\times R$ loop has expectation at least $c\,e^{-mR}R^{-4}$, against the upper bound $\frac2{1-\alpha}e^{-mR}$.
+The mechanism, $d$-dimensional gauge theory conditioned to $(d-1)$-dimensional spin models with exponential decay, is that of Durhuus and Fr\"ohlich \cite{DF80}; see also \cite{Cha21,CNS25}. Larger explicit ranges of $\beta$ are in Theorem~\ref{ua:main}. Corollary~\ref{dz:cor:wilson} is a strong-coupling result and is not claimed to improve on the literature, in particular not on \cite{CNS25} for large $N$. Compared with this paper: Theorem~\ref{w:thm:area} has $\beta\le3\times10^{-5}$; Proposition~\ref{prop:blockarea} has finite range in all directions, a slab thickness $N_0$ and rate $\frac{\log2}{2(2N_0+R_0+1)}$ per slab. \emph{Sharpness:} with $m$ fixed, the rate $m/r$ in \eqref{dz:eq:area} has the right order in $r$: for the action of Theorem~\ref{dz:thm:no}(iii), $r=R$, and an $R\times R$ loop has expectation at least $c\,e^{-mR}R^{-4}$, against the upper bound $\frac2{1-\alpha}e^{-mR}$.
 \end{remark}
 
 \paragraph{4. Interactions with tails: the weakest hypotheses found.}
@@ -2048,6 +2048,7 @@ Slab thickness and temporal extent have to be told apart. A \emph{slab of $n$ la
 \begin{equation}\label{lc:eq:IR}
 0\le\widehat G_L(k)\le\Big[\Big(1+\frac{2N}{J_E}\Big)^n-1\Big]\,\frac{3}{\sum_{\mu\le3}(1-\cos k_\mu)} .
 \end{equation}
+A proof of \eqref{lc:eq:IR} that does not use these sources is given in Theorem~\ref{ia:ir}; it was checked only by the drafting AI system.
 \begin{lemma}\label{lc:lem:LRO}\emph{(PROVED from \eqref{lc:eq:IR})}
 Let $I=(2\pi)^{-3}\int\frac{dk}{\sum(1-\cos k_\mu)}=0.50546\ldots$, and
 \[
@@ -2098,4 +2099,4 @@ Uniform or averaged thick-slab bound, $n=n(\beta)\to\infty$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}
-\noindent Nothing here gives \hlink{w:hyp:P1}{(P1$'$)}, \textup{(O2)} or a mass gap. Program: \texttt{anc/centre/c1check.py} (exact test, not a proof).
+\noindent For averaged slabs see Proposition~\ref{ia:avg}. Nothing here gives \hlink{w:hyp:P1}{(P1$'$)}, \textup{(O2)} or a mass gap. Program: \texttt{anc/centre/c1check.py} (exact test, not a proof).

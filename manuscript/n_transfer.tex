@@ -1,0 +1,583 @@
+% Sections 20.17-20.21
+\providecommand{\cS}{\mathcal S}\providecommand{\cT}{\mathcal T}\providecommand{\cG}{\mathcal G}\providecommand{\Fk}{\mathsf F_k}\providecommand{\Fset}{\mathfrak X}
+\providecommand{\spn}{\operatorname{span}}\providecommand{\Avg}{\operatorname{Av}}\providecommand{\suppo}{\operatorname{supp}}\providecommand{\TT}{\mathbb T}
+\subsection{The infrared bound without external input, and averaged slabs}\label{ia:sec}
+Checked only by the AI system that drafted it; no independent expert has verified it. Theorem~\ref{ia:ir} proves the input \eqref{lc:eq:IR}, which \S\ref{lc:sec} cites.
+
+\paragraph{1. The bound.}
+Let $\Gamma$ be a finite connected graph (``time''), and consider $SU(N)$ gauge fields on $\TT_L^3\times\Gamma$: links $U_{x,e}$ over the edges $e$ of $\Gamma$ and spatial links at every vertex of $\Gamma$. Plaquettes (spatial bond)$\times e$ have weight $e^{J\Re\Tr U_p}$, $J=\beta/N>0$. Spatial plaquettes have weight $e^{J'\Re\Tr U_p}$, $J'\ge0$. Let $\gamma$ be a closed path in $\Gamma$ that uses $p$ different edges once each, $P_x$ the trace of the holonomy of $U$ along $\gamma$ at $x$, $G(x)=\langle P_x\overline{P_0}\rangle$ and $\widehat G(k)=\sum_xG(x)e^{ik\cdot x}$.
+\begin{theorem}[Infrared bound]\label{ia:ir}\emph{(PROVED)}
+For every $L\ge2$ and every momentum $k\ne0$ of $\TT^3_L$,
+\[
+0\le\widehat G(k)\sum_{\mu=1}^3(1-\cos k_\mu)\ \le\ 3D_p,\qquad D_p=\Big(1+\frac{2N^2}\beta\Big)^p-1 .
+\]
+If $\Gamma$ is a ring of $n$ edges and $\gamma=\Gamma$, then also $G(0)\ge1$.
+\end{theorem}
+\begin{proof}
+\emph{1. Coherent states.} Let $\mathcal F$ be the Fock space over two copies of $\C^{N\times N}$ for each temporal link of a hyperplane $x_\mu=s$, with annihilation operators $a,b$. For a field $g=(g_{x,e})$ put $v_g=\exp\{\sqrt{J/2}\,(g\cdot a^*+\bar g\cdot b^*)\}\Omega$. Then
+\[
+\langle v_{g'},v_g\rangle=\prod_{x,e}e^{J\Re\Tr g_{x,e}g_{x,e}'^{\,*}}=:K(g,g'),\qquad a\,v_g=\sqrt{J/2}\;g\,v_g,\qquad b\,v_g=\sqrt{J/2}\;\bar g\,v_g .
+\]
+Let $B(g)=\sum_{x}h(x)P_x(g)$, the sum over the hyperplane, $|h|=1$; it is a polynomial of degree $p$. Let $\mathsf B$ be the same polynomial in $(2/J)^{1/2}a$, and $\mathsf C$ the polynomial $\overline B$ in $(2/J)^{1/2}b$. So $\mathsf Bv_g=B(g)v_g$, $\mathsf Cv_g=\overline{B(g)}v_g$, and $\mathsf B$ commutes with $\mathsf C$ and $\mathsf C^*$. All vectors below are in the domains. Expanding the first term on the right,
+\begin{equation}\label{ia:id}
+|B(g)-B(g')|^2K(g,g')=-\big\langle(\mathsf B-\mathsf C^*)v_{g'},(\mathsf B-\mathsf C^*)v_g\big\rangle+\big\langle v_{g'},[\mathsf C,\mathsf C^*]v_g\big\rangle .
+\end{equation}
+Indeed the four products are $B(g)\overline{B(g')}K$, $-|B(g)|^2K$, $-|B(g')|^2K$ and $\langle v_{g'},\mathsf C\mathsf C^*v_g\rangle$, while $\langle v_{g'},\mathsf C^*\mathsf Cv_g\rangle=\overline{B(g)}B(g')K$.
+
+\emph{2. The commutator.} Different $x$ use different modes, so only equal $x$ contribute. In $[\mathsf C_x,\mathsf C_x^*]$ normal ordering contracts the links in a nonempty subset of the $p$ edges, each with a factor $2/J$. Contracting $k$ of them turns the product of two traces into a product of $k$ traces of unitary matrices built from $g$ and $g'$. So the last term of \eqref{ia:id} is $K(g,g')Q(g,g')$ with $|Q|\le L^2\sum_{k\ge1}\binom pk(2N/J)^k=L^2D_p$.
+
+\emph{3. Transfer matrix.} In direction $\mu$ let $T$ have the kernel $A^{1/2}K(g,g')K_{\rm m}(\cdot)A^{1/2}$, with $A>0$ the weight inside a hyperplane and $K_{\rm m}$ the weights of spatial plaquettes across. $K$ and $K_{\rm m}$ are of positive type, so $T\ge0$. The links in direction $\mu$ act by gauge transformations; let $\Pi$ be the projection on invariants. It commutes with $T$ and $B$, and $Z=\Tr\Pi T^L$. Let $\lambda_i$ be the eigenvalues of $T$ on the range of $\Pi$ and $B_{ij}$ the matrix elements of $B$ for $h(x)=e^{ik\cdot x}$. $G$ is real and even, by charge conjugation and translation. Summing the geometric series and symmetrizing in $i,j$, with $c=\cos k_\mu$,
+\[
+\widehat G(k)=\frac1{2ZL^2}\sum_{i,j}|B_{ij}|^2\frac{(\lambda_i^2-\lambda_j^2)(\lambda_i^L-\lambda_j^L)}{(\lambda_i-\lambda_j)^2+2\lambda_i\lambda_j(1-c)} .
+\]
+The denominator is at least $\frac{1-c}2(\lambda_i+\lambda_j)^2$, since $1-c\le2$. Also $(\lambda_i+\lambda_j)|\lambda_i^{L-1}-\lambda_j^{L-1}|\ge|\lambda_i^L-\lambda_j^L|$ for $L\ge2$. Hence
+\[
+(1-c)\widehat G(k)\le\frac1{ZL^2}\sum_{i,j}|B_{ij}|^2(\lambda_i-\lambda_j)(\lambda_i^{L-1}-\lambda_j^{L-1})=\frac{\Tr(\Pi T^{L-1}X)}{ZL^2},
+\]
+where $X$ has the kernel $|B(g)-B(g')|^2T(g,g')$. By \eqref{ia:id}, $X$ is minus a positive operator (Schur products with $K_{\rm m}$ and multiplication by $A^{1/2}$ keep positivity) plus the operator with kernel $Q\,T$. $\Pi T^{L-1}\ge0$, so the first part contributes at most $0$. The second is an average of $Q$ with positive weights, so at most $L^2D_p$. If $k_\mu=0$ the bound is trivial. Add the three directions. $\widehat G(k)=L^{-3}\langle|\sum_xP_xe^{ik\cdot x}|^2\rangle\ge0$.
+
+\emph{4. $G(0)\ge1$ on the ring.} $|\Tr P|^2=1+\chi_{\rm ad}(P)$. In the time direction let $\mathcal T\ge0$ be the transfer matrix in temporal gauge, with all gauge averages in one layer. Then
+\[\langle\chi_{\rm ad}(P_x)\rangle=Z^{-1}\Tr(\mathcal T^n\Pi')/d_{\rm ad},\]
+where $\Pi'$ is the projection on the adjoint isotypic part at $x$ and on invariants elsewhere. It commutes with $\mathcal T$, so this is $\ge0$.
+\end{proof}
+\noindent\emph{Consequence.} \ref{lc:lem:LRO} and \ref{lc:thm:no}(iii), (iv) hold with the same $\beta_{\rm d}(n)$ and no cited input. The method is that of Borgs and Seiler; no novelty is claimed for the form \eqref{ia:id} of the argument. \emph{Exact test:} on a chain (one space dimension) for $SU(2)$ and $U(1)$, with $p\le6$, $L\le16$, $0.3\le\beta\le40$, the ratio of the two sides never exceeds $0.39$.
+
+\paragraph{2. Averaged slabs.}
+Notation of \S\ref{ts:sec}: $g_{xy}(\xi,\xi')\le1$ is the norm of the conditional mean of $\mathcal K_{xy}$ in a slab of $n$ layers.
+\begin{proposition}\label{ia:avg}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,nosep]
+\item \emph{(PROVED)} On the torus with $L_0=2n$, $\E[g_{xy}(\xi_0,\xi_1)^2]\ge N^{-2}G_{2n}(x-y)$. So for $\beta>\beta_{\rm d}(2n)$ the averaged form of \ref{ts:thm:one}(v), with constants uniform in all tori, is false, already for $K=2$. It needs $n\ge\beta/(7.9N^2)$.
+\item \emph{(PROVED)} In the time-infinite state on a finite spatial torus, for even $K$,
+\[\E\prod_{j\le K}g_{xy}(\xi_{j-1},\xi_j)\ge\big(\E\,g_{xy}(\xi_0,\xi_1)^2\big)^K.\]
+So the averaged form there implies the one-slab bound $\E\,g_{xy}^2\le Ce^{-m|x-y|}$.
+\item \emph{(PROVED)} For any law of the slices, $\E\|\overline{\mathcal K}_{xy}\|_{\rm HS}^2=\sup_{\widehat K}|\E\Tr\mathcal K_{xy}\widehat K^*|^2/\E\|\widehat K\|_{\rm HS}^2$, the supremum over functions $\widehat K$ of the slices. So one-slab decay fails if and only if the slices allow an estimate of $\mathcal K_{xy}$ whose quality does not decay.
+\item \emph{(OPEN)} Whether $\E\,g_{xy}^2$ decays in the time-infinite state, for given $n$ and $\beta$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Condition on both slices. The two halves of the ring are independent and have the same law, and $P_x=\Tr A_xA_x'^{-1}$. So $G_{2n}=\E\sum_{abcd}|\E_\xi (A_x)_{ab}\overline{(A_y)_{cd}}|^2=\E\|\overline{\mathcal K}_{xy}\|_{\rm HS}^2\le N^2\E g_{xy}^2$. By \ref{ia:ir} the mean of $G_{2n}$ over $x$ stays above a positive constant. For $K=2$ both factors of the product equal $g_{xy}(\xi_0,\xi_1)$. (ii) $g\ge g^2$. $M(\xi,\xi')=\lambda^{-n}\mathcal T^n(\xi,\xi')g(\xi,\xi')^2$ is a symmetric kernel, by time reflection, and the left side is at least $\langle\Omega,M^K\Omega\rangle$. For even $K$, $t\mapsto t^K$ is convex, and Jensen's inequality for the spectral measure of $\Omega$ gives $\ge\langle\Omega,M\Omega\rangle^K$. (iii) is Cauchy--Schwarz, with equality at $\widehat K=\overline{\mathcal K}$.
+\end{proof}
+\noindent In (i) the pair of slices has density proportional to $Z_{\rm slab}(\xi,\xi')^2$. In the full theory the density differs by a factor that is exponential in the volume, so (i) does not transfer.
+
+\noindent\emph{NUMERICAL, $SU(2)$.} Slices taken from a $L^4$ simulation, then two independent replicas of the slab between them; $q^2=\langle(L^{-3}\sum_x\frac12\Tr A_xA_x'^{-1})^2\rangle$, the space average of a lower bound for $\E g_{xy}^2$. Few slice pairs (4--6), one seed each; errors are naive.
+\begin{center}\small\begin{tabular}{@{}ccccc@{}}\toprule
+$\beta$ & $n$ & $L=8$ & $L=12$ & $L=16$\\\midrule
+2.3 & 1 & 0.303(7) & 0.288(15) & 0.248(19)\\
+2.5 & 1 & 0.396(3) & 0.396(2) & 0.372(16)\\
+2.3 & 2 & 0.016(7) & 0.0043(9) & 0.0056(17)\\
+2.5 & 2 & 0.088(7) & 0.068(8) & 0.077(6)\\
+2.5 & 3 & 0.022(1) & 0.011(4) & 0.007(2)\\
+2.7 & 3 & 0.038(7) & 0.040(6) & --\\
+2.3 & 4 & 0.0009(1) & 0.00023(1) & --\\
+2.5 & 4 & 0.0063(13) & 0.0030(5) & --\\\bottomrule
+\end{tabular}\end{center}
+At fixed $n$ the order persists with the volume once $\beta$ is large. This suggests, but does not prove, that averaging does not rescue thin slabs, and that the needed thickness grows like the inverse deconfinement temperature, much faster than $\beta$.
+
+
+
+\subsection{Uniform clustering and a charged area bound}\label{ca:sec}
+Checked only by the AI system that drafted it; no independent expert has verified it.
+
+\paragraph{1. What \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} say together.}
+For homogeneous $F$ with hull $H$ there is a unique $1$-chain $j_F$ on $H$ with $F(z^mU)=z^{\langle m,j_F\rangle}F(U)$. For a set $H$ of links, $N_H$ is the set of blocks meeting it, and $A(F)=\min|Y\setminus N_H|$ over block sets $Y\supseteq N_H$ such that $j_F$ is the boundary of a chain of plaquettes of $R(Y)$; $A(F)=\infty$ if there is none.
+\begin{definition}[(AL), charged area bound]
+There are $C,K\ge1$, $b>0$ such that, uniformly as in (P1$'$), $|\langle F\rangle|\le CK^n\|F\|_\infty e^{-bA(F)}$ for every $F$ that is a homogeneous source datum or a product of two, $n$ the number of blocks meeting the hulls.
+\end{definition}
+\begin{theorem}\label{ca:eq}\emph{(PROVED)}
+There is a representation that satisfies (P1$'$) for all source data and (P2) for all homogeneous ones, if and only if (UC) and (AL) hold. From (UC) with rate $m=b/\ell$ and (AL) with rate $b$ one gets (P1$'$) with rate $b/2$.
+\end{theorem}
+\begin{proof}
+\emph{Only if.} (UC) is \ref{w:thm:P1clus}. By (P2), $\partial_J\Phi(X;0)$ vanishes unless $\langle m,j_F\rangle=0$ for all $m$ closed on $R(X)$, that is, by \ref{mc:lem:dual}, unless $j_F$ bounds in $R(X)$. Then $|X\setminus N_S|\ge A(F)$ (take $Y=X\cup N_S$). Cauchy's estimate gives $|\langle F\rangle|\le r^{-1}a_0K^{2n}e^{-bA(F)}$. For a product, $\Cov(F_1,F_2)=\sum_X\partial_1\partial_2\Phi(X;0)$ is bounded in the same way with the charge $j_1+j_2$, and $A(F_1F_2)\le A(F_1)+A(F_2)$ takes care of $\langle F_1\rangle\langle F_2\rangle$.
+
+\emph{If.} Non-homogeneous families are represented as in \ref{w:thm:P1clus}. Let the data be homogeneous, $|J_i|\|F_i\|\le\rho=rK^{-n}$, $u_i=e^{J_iF_i}$. Replacing $J$ by $(z^{a_i}J_i)$ and taking Fourier components in $a\in\Z_N^2$ splits every function of $J$ into parts of charge $q\in\Z_N^2$. The part of $u_i$ of charge $q$ is homogeneous with chain $qj_i$, and $\|(u_i-1)_q\|\le2\rho$. Let $A_i(q)$, $A_{12}(q)$ be the least $|Y\setminus N_S|$ over \emph{connected} $Y\supseteq N_{H_i}$, resp.\ $Y\supseteq N_S$, in which $qj_i$, resp.\ $q_1j_1+q_2j_2$, bounds. Unions of fillings show $A_i(q+q')\le A_i(q)+A_i(q')$, $A_{12}(q+q')\le A_{12}(q)+A_{12}(q')$ and $A_{12}(q+q')\le A_{12}(q)+A_i(q')$. So $\|f\|_w=\sum_q|f_q|e^{bA(q)/2}$ is submultiplicative.
+Components of a filling that do not meet $N_{H_i}$ carry cycles and can be dropped, and $N_{H_i}$ is connected. So $A_i(q)\le A(F)$ for $F$ of charge $q$, and (AL) gives $\|\E u_i-1\|_w\le2NCr$. For the covariance, the $q$-part is at most $4CK^n\rho^2e^{-b\,d/\ell}$ by (UC), and at most $4(C+C^2)K^{2n}\rho^2e^{-bA(q)}$ by (AL), with $A(q)$ the cost without connection. Take the geometric mean. Joining the two hulls by a chain of at most $d/\ell$ blocks, $A_{12}(q)\le A(q)+d/\ell$. So $\|\Cov(u_1,u_2)\|_w\le C'r^2$. For small $r$ the logarithms of $\E u_i$ and of $1+\Cov(u_1,u_2)/(\E u_1\E u_2)$ converge in these norms and have norm at most $1$. In particular $Z(J)\ne0$.
+Now $\log Z(J)-\log Z(0)$ is the sum of these three logarithms. Put the part of charge $q$ of each on a minimal set $Y$ for $A_i(q)$, resp.\ $A_{12}(q)$. This is a family with $\sum_X|\Phi(X)|e^{\frac b2|X\setminus N_S|}\le3$, $\Phi(X;0)=0$, and the required dependence on $J$. If $\delta m=0$ on $R(Y)$, the phase $z^{\langle m,\sum q_ij_i\rangle}$ is $1$, because $\sum q_ij_i$ bounds in $R(Y)$. This is (P2).
+\end{proof}
+\noindent So (P2) is not an estimate of its own. Its content is (AL). For a \emph{given} other family, such as the free-boundary one, the bound of (P1$'$) can still fail; (TD-SD$_{\rm c}$) and (P1$'_{\rm cov}$) are statements about given kinds of families and are not shown to follow.
+
+\paragraph{2. The exit criterion.}
+Let $S=\sum_X\Phi_X$, bounded terms with (Z), on tori of a lattice with unit blocks. Let $\mathsf b(X)$ be the least number of blocks of a connected block set $Y$ with $X\subset R(Y)$, and $\hat p_X=1-e^{-2\delta(\Phi_X)}$.
+\begin{theorem}[Exit under one first-moment condition]\label{ca:exit}\emph{(PROVED)}
+If, uniformly in the torus,
+\begin{equation}\label{ca:fm}
+\sup_l\sum_{X\ni l}(|X|-1)\,\hat p_X<1,\qquad\sup_l\sum_{X\ni l}\hat p_X\,e^{\kappa_0|X|+\lambda_0\mathsf b(X)}<\infty\quad\text{for some }\kappa_0,\lambda_0>0,
+\end{equation}
+then (UC) and (AL) hold, hence (P1$'$) and (P2) for one family, the gap and the area law at the scale of this lattice, with constants that depend only on the two numbers in \eqref{ca:fm}, $\kappa_0$, $\lambda_0$ and $N$.
+\end{theorem}
+\begin{proof}
+By \ref{pk:thm:decay}, whose proof uses only subadditivity of the cost, with $\mathsf b$ in place of $\hat a$, there are $\kappa,\lambda>0$ with
+\[\P_{\hat p}\Big(\sum_{X\in\mathcal C(J)}\mathsf b(X)\ge a\Big)\le e^{\kappa|J|-\lambda a}\qquad\text{for every link set }J.\]
+
+(AL): as in \ref{pk:thm:dom}(iii), $\E_\Gamma F=0$ unless $j_F$ bounds in $K_\Gamma$, and then it bounds using only sets of $\mathcal C(H)$. The blocks of these sets together with $N_H$ form an admissible $Y$. So $A(F)\le\sum_{\mathcal C(H)}\mathsf b(X)$, and $|\langle F\rangle|\le\|F\|e^{\kappa|H|-\lambda A(F)}$ with $|H|\le32n$.
+
+(UC): $\Cov(F,G)=\frac12\langle(F-F')(G-G')\rangle$ for two independent copies. Their joint interaction is $\Phi_X(U)+\Phi_X(U')$, of oscillation $2\delta(\Phi_X)$, so \ref{pk:thm:dom}(i) holds for it with $\hat p$. If $\Gamma$ does not join $H_F$ to $H_G$, exchange the two copies on the links joined to $H_F$. Every $\rho_X$, $X\in\Gamma$, is unchanged and $F-F'$ changes sign, so $\E_\Gamma=0$. If it does, the blocks of the sets of $\mathcal C(H_F)$ connect the hulls, so $\sum\mathsf b(X)\ge d-2$. So $|\Cov(F,G)|\le2e^{2\lambda}\|F\|\|G\|e^{32\kappa n-\lambda d}$. Apply Theorem~\ref{ca:eq}.
+\end{proof}
+\noindent For connected $X$ this contains \ref{ce:cor:O3} with respect to (P1$'$) and (P2), and replaces its small exponential norm. It does not contradict \ref{dz:thm:no}, where the second number in \eqref{ca:fm} is not bounded in $R$. A \emph{brute-force test} on twelve random $\Z_2$ models with six plaquettes found no violation. Separate hypotheses are also possible: (UC) follows from $\alpha_m<1$ (\ref{ob:thm:exit}) with neutral terms included, and (AL) from the next theorem, which ignores them.
+\begin{theorem}[Averaged centre criterion]\label{ca:ann}\emph{(PROVED implication)}
+Let
+\[p_X(V)=1-\exp\{-\osc_{\omega}\Phi_X(\omega V)\},\qquad\omega\in\Z_N^{\rm links};\]
+it depends only on the class of $V$ modulo the centre. Suppose there are numbers $q_X$ with
+\begin{equation}\label{ca:prod}
+\E\prod_{X\in\mathcal A}p_X(V)\le\prod_{X\in\mathcal A}q_X\ \text{ for all finite }\mathcal A,\qquad\kappa\ge\sup_l\sum_{X\ni l}q_X\,e^{\kappa(|X|-1)+\lambda\mathsf b(X)},
+\end{equation}
+the mean in the measure of $S$ itself. Then $|\langle F\rangle|\le\|F\|e^{\kappa|H|-\lambda A(F)}$ for homogeneous $F$, that is (AL).
+\end{theorem}
+\begin{proof}
+Given the class of $V$, $\omega$ has uniform reference measure and interaction $\Phi_X(\omega V)$. Apply \ref{pk:thm:dom} to it. $|\langle F\rangle|/\|F\|$ is at most the probability that $\mathcal A=\mathcal C(H)$ has $\sum_{\mathcal A}\mathsf b\ge A(F)$. Given the class, $\P(\mathcal A\subset\Gamma)\le\prod_{\mathcal A}p_X(V)$. Average and sum over all finite $\mathcal A$ in which every member is joined to $H$. With $w_X=q_Xe^{\lambda\mathsf b(X)}$ it is enough that $\mathcal S(J)=\sum_{\mathcal A\text{ rooted at }J}\prod_{\mathcal A}w_X\le e^{\kappa|J|}$. Induct on the number of links. Take $l\in J$ and sum over the members containing $l$: $\mathcal S(J)\le e^{\kappa(|J|-1)}\prod_{X\ni l}(1+w_Xe^{\kappa(|X|-1)})\le e^{\kappa|J|}$.
+\end{proof}
+\noindent Rough fields may now have $p_X(V)$ near $1$, if they are rare in the sense of \eqref{ca:prod}. \emph{Necessary test,} $N=2$: for the staple sign $f_b$ of \ref{ce:prop:test}, $|\langle f_b\rangle|\le\sum_{X\ni b,\,|X|\ge4}q_X\le\kappa e^{-3\kappa-\lambda}<\frac1{3e}=0.1227$. (If no open $X$ with a plaquette at $b$ occurs, $\E_\Gamma f_b=0$.) The table after \ref{ce:prop:test} has $0.19$ and $0.50$ after two steps at $\beta=2.5$, $2.6$, so (numerically, on $3^4$ coarse tori) \eqref{ca:prod} fails there at $k=2$; at $\beta\le2.4$ it is not excluded.
+
+\paragraph{3. How deep an exit must be.}
+\begin{proposition}\label{ca:depth}\emph{(PROVED)}
+Suppose that (X2) and (X3) of \ref{w:thm:crossred} hold at depth $k$ for the Wilson action at coupling $\beta$, uniformly in all tori whose time extent is at least $r_0$ coarse units, or that (UC) holds at block side $\ell=3^ka$ on these tori. Then $3^kr_0\ge\beta/(3.95N^2)$.
+\end{proposition}
+\begin{proof}
+Take time extent $n=3^kr_0$ and let the spatial torus grow. $\Tr P_x$ is a gauge-invariant function of bounded support with mean $0$. By \ref{w:thm:crossred}(i), or by (UC), $G_L(x)\to0$ exponentially, uniformly in $L$. If $\beta>\beta_{\rm d}(n)$ this contradicts \ref{lc:lem:LRO}, so $\beta\le3.95N^2n$.
+\end{proof}
+\noindent This sharpens ``$k\to\infty$'' to $k\ge\log_3\beta-O(1)$. The true rate is expected to be linear in $\beta$. The same reasoning shows what the uniformity in (P1$'$) contains: tori of time extent $\ell$ are allowed, so (P1$'$) includes confinement at temperature $1/\ell$, and $\ell$ has to exceed the inverse deconfinement temperature.
+
+
+
+\subsection{Area laws at bounded coupling, with no open hypothesis}\label{ua:sec}
+Checked only by the AI system that drafted it; no independent expert has verified it. These are lattice results for couplings below explicit bounds. None is an area law at weak coupling or a continuum statement.
+
+\paragraph{1. The Wilson action.}
+$S=\beta\sum_p(1-\frac1N\Re\Tr U_p)$ on a four-dimensional torus with sides $L_\mu$, $G=SU(N)$. $W_F(R,T)$ is the normalized fundamental loop on an $R\times T$ rectangle, and
+\[
+\sigma_{\rm lat}(\beta)=\liminf_{R,T\to\infty}-\frac1{RT}\log|\langle W_F(R,T)\rangle_\beta|
+\]
+in an infinite-volume state, both sides tending to infinity.
+\begin{theorem}\label{ua:main}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $N=2$, $0<\beta<\frac1{\sqrt3}=0.577\ldots$: with $\kappa=\sqrt3\,\beta<1$, on every torus with $R\le\frac12L_i$, $T\le L_0$,
+\[
+|\langle W_F(R,T)\rangle|\le\Big(\min\Big\{1,\frac{\pi\,\kappa^R}{1-\kappa}\Big\}\Big)^T .
+\]
+\item $N\ge2$, $0<\beta<\frac{N^2}{24}$: the same with $\kappa=\frac{12\beta}{N^2-12\beta}$ and $\pi$ replaced by a constant $C_N$.
+\end{enumerate}
+Hence $\sigma_{\rm lat}(\beta)\ge\log\frac1\kappa>0$ in every infinite-volume limit of these tori: $\sigma_{\rm lat}\ge\log\frac1{\sqrt3\beta}$ for $SU(2)$, and $\sigma_{\rm lat}\ge\log\frac{N^2-12\beta}{12\beta}$ in general. The same tension bound holds for every irreducible representation of nonzero $N$-ality.
+\end{theorem}
+
+\emph{One link of $SU(2)$.}
+Identify $SU(2)$ with $S^3\subset\mathbb R^4$, $a\mapsto U$, $\frac12\Re\Tr(UV^{-1})=a\cdot b$. For $h\in\mathbb R^4$ let $\rho_h$ have density $\propto e^{h\cdot a}$ on $S^3$, $s=|h|$, and $L=\Delta+\nabla(h\cdot a)\cdot\nabla$.
+\begin{lemma}\label{ua:gap}
+For every $h$: the spectral gap of $-L$ is at least $3$, and $\Var_{\rho_h}(a\cdot\delta)\le\frac14|\delta|^2$.
+\end{lemma}
+\begin{proof}
+Let $h=su$, $t=a\cdot u$, $a_\perp=a-tu$. $L$ preserves the functions $k(t)Y_l(a_\perp)$, $Y_l$ a homogeneous harmonic polynomial of degree $l$ on $\mathbb R^3$, and acts on $k$ by
+\[
+(1-t^2)k''+\big(s(1-t^2)-(2l+3)t\big)k'-\big(l(l+2)+l\,s\,t\big)k .
+\]
+\emph{$l\ge1$.} Barta's inequality with the positive function $e^{-ct}$, $c=\frac{ls}{2l+3}$, bounds the bottom of the spectrum of $-L$ from below by the infimum over $t$ of
+\[
+l(l+2)+l\,s\,t-(2l+3)c\,t+c(s-c)(1-t^2)=l(l+2)+c(s-c)(1-t^2)\ \ge\ 3 .
+\]
+\emph{$l=0$.} If $-Lk=\lambda k$ with $k$ not constant, then $k'\ne0$ satisfies
+\[
+-(1-t^2)k'''-\big(s(1-t^2)-5t\big)k''+(3+2st)k'=\lambda k' .
+\]
+The same argument with $c=\frac{2s}5$ gives $\lambda\ge\inf_t\{3+c(s-c)(1-t^2)\}\ge3$.
+
+\emph{Variance.} For $|\delta|=1$, $\Var(a\cdot\delta)\le\frac13\E|\nabla(a\cdot\delta)|^2=\frac13\big(1-\E(a\cdot\delta)^2\big)\le\frac13\big(1-\Var(a\cdot\delta)\big)$.
+\end{proof}
+\begin{lemma}\label{ua:inf}
+In the geodesic distance of $S^3$, $W_1(\rho_h,\rho_{h'})\le\frac1{2\sqrt3}|h-h'|$.
+\end{lemma}
+\begin{proof}
+Let $f$ be $1$-Lipschitz and $\delta=h'-h$. Along $h_\tau=h+\tau\delta$, $\frac{d}{d\tau}\rho_{h_\tau}(f)=\Cov(f,a\cdot\delta)=\E\,\nabla f\cdot\nabla\psi$ with $-L\psi=a\cdot\delta-\E\,a\cdot\delta$. This is at most $(\E|\nabla\psi|^2)^{1/2}$, and $\E|\nabla\psi|^2=\langle a\cdot\delta,(-L)^{-1}(a\cdot\delta-\E\,a\cdot\delta)\rangle\le\frac13\Var(a\cdot\delta)\le\frac1{12}|\delta|^2$.
+\end{proof}
+
+\noindent\textbf{Proof of Theorem \ref{ua:main}.}
+\emph{Reduction to three dimensions} (Durhuus--Fr\"ohlich \cite{DF80}). Let the loop lie in the $(0,1)$-plane, $T$ in direction $0$. Fix all spatial links. The time links of different layers are then independent. In one layer the law $\nu$ of $(U_x)$, $x\in\prod_{i\le 3}\Z/L_i$, has the density
+\[\propto\ \exp\Big\{\frac\beta N\sum_{\langle xy\rangle}\Re\Tr(U_x\xi'_{xy}U_y^{-1}\xi_{xy}^{-1})\Big\},\qquad\xi,\xi'\ \text{fixed}.\] It is invariant under $U_x\mapsto zU_x$ for all $x$, $z$ in the centre, so $\nu(U_x)=0$.
+
+\emph{Influences, $N=2$.} Given the other links, $a_x$ has the law $\rho_h$ with $h=\beta\sum_{y\sim x}\mathcal R_{xy}a_y$, $\mathcal R_{xy}\in SO(4)$, a sum of six terms. By Lemma~\ref{ua:inf}, changing $a_y$ moves this law by at most $\frac\beta{2\sqrt3}d(a_y,a_y')$ in $W_1$. The row sums of the influence matrix are at most $6\cdot\frac\beta{2\sqrt3}=\kappa$, for \emph{all} $\xi,\xi'$.
+
+\emph{Influences, general $N$.} Use the metric $\Tr X^*X$, for which $\operatorname{Ric}=\frac N2$. The law of $U_x$ has the potential $-\frac\beta N\Re\Tr(U_xH)$, $H$ a sum of six unitary matrices, with Hessian at least $-\frac{6\beta}N$. By the Bakry--\'Emery gradient bound the solution of $-L\psi=\varphi-\E\varphi$ has $|\nabla\psi|\le\|\nabla\varphi\|_\infty/(\frac N2-\frac{6\beta}N)$. As before each neighbour has influence at most $\frac\beta N\big/\big(\frac N2-\frac{6\beta}N\big)$, and six of them give $\frac{12\beta}{N^2-12\beta}$, which is less than $1$ if and only if $\beta<\frac{N^2}{24}$.
+
+\emph{Decay.} By Dobrushin's comparison theorem for $W_1$, for $f$ depending on $U_x$ with Lipschitz constant $1$, and two values $u,u'$ of $U_y$, 
+\[|\nu(f|U_y=u)-\nu(f|U_y=u')|\le\sum_{n\ge|x-y|}\kappa^n\,d(u,u')\le\frac{\operatorname{diam}G}{1-\kappa}\,\kappa^{|x-y|}.\] Matrix elements $\Re\langle\xi_1,U_x\xi_2\rangle$ with unit vectors are $1$-Lipschitz, and their mean is $0$. So $\|\nu(U_x|U_y)\|_{\rm op}\le g:=\min\{1,\frac{\operatorname{diam}G}{1-\kappa}\kappa^{R}\}$ if $|x-y|=R$. The diameter is $\pi$ for $SU(2)$.
+
+\emph{Product over the layers.} Write the loop as $\frac1N\Tr(B_0M_0)$, $M_{\tau-1}=U'_\tau M_\tau U_\tau^{-1}$, with $B_0,M_T$ the two spatial sides, which are fixed. In each layer the conditional mean of $M\mapsto U'MU^{-1}$ has Hilbert--Schmidt operator norm at most $g$. The layers are independent, so $|\E(W_F\,|\text{ spatial links})|\le\frac1N\|B_0\|_{\rm HS}\|M_T\|_{\rm HS}\,g^T=g^T$. Average over the spatial links. For the last claims let the volume grow, then $R,T\to\infty$; for another representation only the Lipschitz constant changes. \hfill$\square$
+
+
+\noindent\emph{Checks.} Numerically, for $0\le s\le12$: smallest gap $3.0000$, largest variance $0.2500$, both at $s=0$. These are tests, not part of the proof.
+
+\noindent\emph{Relation to known results: Theorem \ref{ua:main} is not new.} The method is that of \cite{DF80} with explicit single-site constants.
+\begin{itemize}[nosep]
+\item Cao, Nissim and Sheffield \cite{CNS25b} prove an area law in the 't~Hooft regime by the curvature method, following \cite{SZZ23}. According to \cite{Coh26} their range for $SU(2)$, $d=4$, is $\beta<\frac16$, which is (ii) at $N=2$. So (ii) should be credited to them.
+\item According to \cite{Coh26}, Part I of an unrefereed record of Rajabu \cite{Rajabu26} (October 2026) states (i), an area law on tori for $\beta<1/\sqrt3$, with the same constant $1/(2\sqrt3)$. We have not read that record. The priority is his.
+\item Part II of \cite{Rajabu26} is reported to state an area law for $\beta<\frac23$, from the constant $\frac14$ in the chordal metric. With that constant the proof above gives $\beta<\frac23$ and $\sigma_{\rm lat}\ge\log\frac2{3\beta}$. We did not prove the constant for all $h$. Linear programs on coarse grids for $s\le4$ agree with it up to grid error.
+\item Corollary \ref{dz:cor:wilson} has $\beta<0.168$ for all $N$.
+\end{itemize}
+So the largest range known to us for $SU(2)$ is the claimed $\frac23$. The largest for which a complete proof is written out here is $1/\sqrt3$.
+
+
+\paragraph{2. An arbitrary centre-neutral interaction.}
+Four-dimensional torus with sides $L_\mu$, $G=SU(N)$, product Haar measure as reference, and
+\[
+S(U)=-\frac{1}N\sum_{p\ \text{temporal}}\beta_p\,\Re\Tr U_p\ +\ S_{\rm n}(U),\qquad|\beta_p|\le b .
+\]
+$S_{\rm n}$ is \emph{any} bounded measurable function that does not change when a single time link is multiplied by a centre element. No smallness, locality or gauge invariance is assumed. Examples: all spatial plaquettes $\beta_s\Re\Tr U_p$ with any $\beta_s$; adjoint plaquettes $\beta_A|\Tr U_p|^2$ with any $\beta_A$, positive or negative; every function of the adjoint field.
+\begin{theorem}\label{un:main}
+Let $W_R$ be a loop in an irreducible representation of $N$-ality $n\not\equiv0$ on a rectangle of $r\times T$ links in a $(0,i)$-plane, $T$ in the time direction, $r\le\frac12L_i$, $T\le L_0$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $N=2$, $b<\beta_{\rm c}$, the critical coupling of the ferromagnetic Ising model on $\Z^3$ ($\beta_{\rm c}=0.2216\ldots$ numerically), and all spatial sides at least a length $L(b)$. Then $|\langle W_R\rangle|\le(\min\{1,Ce^{-mr}\})^T$, with $C<\infty$, $m>0$ depending on $b$ only.
+\item Every $N\ge2$, $6\tanh b<1$, that is $b<0.168$. Then the same holds with any $m<\log\frac1{6\tanh b}$ and $C=2/(1-6e^m\tanh b)$.
+\end{enumerate}
+The constants do not depend on $S_{\rm n}$, on the volume, or on the representation. So the string tension of these loops is at least $m$ in lattice units.
+\end{theorem}
+\begin{proof}
+\emph{Centre variables.} Replace every time link $U_l$ by $\omega_lU_l$ and average over $\omega_l\in\Z_N$. Haar measure is invariant, $S_{\rm n}$ does not change, and a spatial link carries no $\omega$. A temporal plaquette in layer $\tau$ over the spatial bond $\langle xy\rangle$ contains the time links at $x$ and $y$ only, with opposite orientation. So, given $U$, the law of $\omega$ has the density
+\[
+\propto\ \prod_\tau\exp\Big\{\frac1N\sum_{\langle xy\rangle}\beta_p\,\Re\big(\omega_{x,\tau}\overline{\omega_{y,\tau}}\,\Tr U_p\big)\Big\},
+\]
+a product over the layers $\tau$. The loop contains one time link at $x$ and one at $y$, $|x-y|=r$, in each of $T$ layers, and $W_R(\omega U)=\prod_\tau(\omega_{x,\tau}\overline{\omega_{y,\tau}})^{\pm n}\,W_R(U)$. Since $|W_R(U)|\le1$,
+\[
+|\langle W_R\rangle|\le\E_U\prod_\tau\big|\big\langle(\omega_{x,\tau}\overline{\omega_{y,\tau}})^n\big\rangle_U\big| .
+\]
+$S_{\rm n}$ enters only the law of $U$. It remains to bound one layer for \emph{every} $U$.
+
+(i) For $N=2$ the layer is an Ising model on the spatial torus with couplings $J_{xy}=\frac12\beta_p\Tr U_p\in[-b,b]$. By the Griffiths inequalities $|\langle\omega_x\omega_y\rangle_J|\le\langle\omega_x\omega_y\rangle_{|J|}\le\langle\omega_x\omega_y\rangle_{b}$. For $b<\beta_{\rm c}$ the ferromagnet has exponential decay \cite{ABF87}. It is uniform in the torus by the finite criterion of \cite{DCT16}: there is a finite set $B\ni0$ with $\varphi_b(B)<1$, and the Simon--Lieb inequality can be iterated on every torus whose sides exceed the diameter of $B$ by $2$. This fixes $L(b)$.
+
+(ii) Changing $\omega_y$ changes the log-density at $x$ by $h=\frac1N\beta_p\Re(\omega_x(\overline{\omega_y}-\overline{\omega_y'})\Tr U_p)$, whose oscillation is at most $4b$. So the total-variation influence is at most $\tanh b$ (Lemma \ref{w:lem:dobcov} and the lemma quoted there). There are six neighbours, so the influence matrix with weight $e^{m|x-y|}$ has row sums at most $6e^m\tanh b<1$. The layer is invariant under a common rotation of all $\omega_x$, so $\langle\omega_x^n\rangle=0$. Dobrushin's comparison theorem gives $|\langle(\omega_x\overline{\omega_y})^n\rangle|\le\frac{2e^{-mr}}{1-6e^m\tanh b}$, as in the proof of Theorem \ref{dz:thm:slab}.
+\end{proof}
+\begin{corollary}[Fundamental--adjoint action]
+For $S=\beta_F\sum_p(1-\frac12\Re\Tr U_p)+\beta_A\sum_p(1-\frac14|\Tr U_p|^2)$ on $SU(2)$ and $0\le\beta_F<\beta_{\rm c}$, fundamental loops have an area law with a tension that is bounded below uniformly in $\beta_A\in\mathbb R$.
+\end{corollary}
+\begin{corollary}[Anisotropic Wilson action]
+For the Wilson action with temporal coupling $\beta_t<\beta_{\rm c}$ ($N=2$), or $\beta_t<0.168$ ($N\ge3$), and \emph{any} spatial coupling $\beta_s$, loops in time-like planes have an area law with a tension that is bounded below uniformly in $\beta_s$.
+\end{corollary}
+
+\noindent For the isotropic Wilson action Theorem~\ref{ua:main} reaches further. Proposition~\ref{ce:prop:examples} had the fundamental--adjoint statement for $\beta_F\le7.2\times10^{-3}$. The proof uses centre shifts of single links. For the isotropic Wilson action at large $\beta$ their cost is of order $\beta$ and the comparison model is ordered, so this proof does not reach weak coupling. The comparison by centre variables goes back to \cite{MP79,Fro79}, the reduction of a layer to a spin model to \cite{DF80}. The literature was not searched for this statement, and no novelty is claimed.
+
+\paragraph{3. The continuum string tension.} A lower bound along a trajectory $\beta(a)$ asks for $a_0,\sigma_0>0$ with $\liminf_{a\downarrow0}a^{-2}\sigma_{\rm lat}(\beta(a))\ge\sigma_0$.
+\begin{proposition}\label{ua:traj}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For every infinite-volume limit of symmetric tori, $\sigma_{\rm lat}(\beta)$ is at most $-\log\langle W_F(1,1)\rangle_\beta$, which tends to $0$ as $\beta\to\infty$.
+\item \emph{Intrinsic trajectory.} If $a(\beta)^2:=\sigma_{\rm lat}(\beta)/\sigma_0$ wherever this is positive, the target holds along it if and only if $\sigma_{\rm lat}(\beta)>0$ for all large $\beta$.
+\item \emph{Independent trajectory.} A trajectory known only through $\beta/\log\frac1a\to c$ is not precise enough. If the target holds along $a(\beta)$ with $a^{-2}\sigma_{\rm lat}$ bounded, then along $\tilde a(\beta)=e^{\sqrt\beta}a(\beta)$ the limit is the same $c$, but $\tilde a^{-2}\sigma_{\rm lat}\to0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Reflection positivity in planes through sites and through midpoints of links gives $W(R,T)^2\le W(R-1,T)W(R+1,T)$ with $W(0,T)=1$. So $-\log W$ is concave in $R$ and vanishes at $R=0$, and $-\log W(R,T)\le-R\log W(1,T)\le-RT\log W(1,1)$. Positivity: $W(1,1)>0$, and the inequality gives $W(R+1,T)>0$ step by step. For the limit let $s=\langle1-\frac1N\Re\Tr U_p\rangle_\beta$ and $P$ the number of plaquettes. $\log Z$ is convex, so $\frac\beta2sP\le\log Z(\frac\beta2)-\log Z(\beta)\le-\log Z(\beta)\le C_NP\log\beta$, the last step by restricting to links within $\beta^{-1/2}$ of $1$. So $s\le2C_N\beta^{-1}\log\beta$, uniformly in the volume. (ii) is the definition, with $a\to0$ by (i). (iii) $\log\frac1{\tilde a}=\log\frac1a-\sqrt\beta$, and $\log\frac1a\sim\beta/c$.
+\end{proof}
+\noindent So this target has two separate parts: (A) $\sigma_{\rm lat}(\beta)>0$ for arbitrarily weak coupling, and (B) agreement of $\sigma_{\rm lat}(\beta)$ with the two-loop asymptotically free scale \emph{up to a bounded factor}. (B) needs the trajectory to be prescribed with that precision; the relation \hlink{cont:C1}{(C1)} is of the form in (iii). Neither part is proved, for any $N\ge2$. The proof above cannot give (A): it uses one-layer slabs with arbitrary frozen spatial links, and that criterion is false for $\beta>3.04N^2$ (Theorem \ref{lc:thm:no} with $n=1$).
+
+\noindent\emph{Two remarks on the formulation.} The loops should be rectangles with both sides tending to infinity. A lower bound $\sigma_{\rm phys}\ge\sigma_0$ also allows $\sigma_{\rm phys}=\infty$, so an upper bound is needed before one can speak of a finite physical tension. The target follows from (P1$'$) and (P2) at a fixed physical scale $\ell$, with $\sigma_0=b/\ell^2$ (Theorem~\ref{w:thm:A}(c)). It is not shown to imply either of them, or a mass gap.
+
+
+
+\subsection{From the centre part of the blocked action to fine Wilson loops}\label{ra:sec}
+Checked only by the AI system that drafted it; no independent expert has verified it. Two statements have to be kept apart. \emph{Transfer:} three hypotheses on the mixed blocked action imply an area law for \emph{fine} loops (Theorem~\ref{ra:transfer}); the implication is proved. \emph{Estimate:} the exact $SU(N)$ blocked action satisfies them at some depth $k(\beta)$ as $\beta\to\infty$; this is OPEN, and nothing here proves it. The transfer uses neither $(\mathrm W)$ nor the Tomboulis--Yaffe inequality, on which Theorem~\ref{ce:thm:twist}(iii) depends. 
+
+\paragraph{The mixed blocked action.}
+\textbf{Lattice.} Fine lattice $\Z^4$, links $l$, Wilson action $\beta\sum_p\sigma(U_p)$, $\sigma=1-\frac1N\Re\Tr$. Blocks are the centred cubes of side $\ell=3^k$. $\Lambda$ is a finite box of blocks with free boundary conditions. Two blocks are \emph{neighbours} if they have a common face; a \emph{bond} $b$ is a pair of neighbours. $Q^k$ is the $k$-fold $19$-path map.
+
+\textbf{Conventions.} $Y,X$ are sets of blocks. A fine link or plaquette is \emph{in} $Y$ if all its end points lie in $\bigcup Y$. A bond or coarse plaquette $P$ is \emph{in} $X$ if its two, resp.\ four, blocks belong to $X$. $|X|$ is the number of blocks.
+\begin{lemma}[Supports]\label{ra:supp}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $Q^k(U)_b$ depends only on the fine links in the two blocks of $b$.
+\item If $Y=Y_1\sqcup Y_2$ and no block of $Y_1$ is a neighbour of one of $Y_2$, then every fine link and every fine plaquette in $Y$ is in $Y_1$ or in $Y_2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $k=1$ a path goes from the centre of a block by at most two transverse unit steps, three steps along $b$, and back. All its sites are within distance $1$, in every coordinate, of one of the two centres. For $k>1$, a bond of level $k-1$ on such a path joins blocks of level $k-1$ that lie in the two blocks of $b$, and induction applies. (ii) A link has end points in one block or in two neighbours, so it is not divided. A plaquette is a cycle of four links; if it had sites in both parts, one of its links would be divided.
+\end{proof}
+\textbf{The variables.} Let $C$ be a fine loop and $\cT$ the set of blocks that contain a site of $C$. Let $u$ be the restriction of $U$ to the fine links in $\cT$, $V_b=Q^k(U)_b$ for the bonds $b$ with both blocks outside $\cT$, and $y=(u,V)$. For $Y\subseteq\Lambda$ let $\cG_Y$ be the $\sigma$-algebra of the $u_l$, $l$ in $Y\cap\cT$, and the $V_b$, $b$ in $Y\setminus\cT$. With $\E_0$ the mean under product Haar measure put
+\[
+\cS_Y=-\log\E_0\Big[\exp\Big\{-\beta\sum_{p\text{ in }Y}\sigma(U_p)\Big\}\Big|\,\cG_Y\Big],\qquad\Phi_X=\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}\cS_Y .
+\]
+These are bounded functions of $y$. Under the Wilson measure $y$ has the density $Z^{-1}e^{-\cS_\Lambda(y)}$ with respect to its law $\nu_0$ under $\E_0$.
+\begin{lemma}[Locality]\label{ra:loc}
+$\cS_\Lambda=\sum_{X\subseteq\Lambda}\Phi_X$. $\Phi_X$ is $\cG_X$-measurable. $\Phi_X=0$ unless $X$ is connected through faces. If $X\cap\cT=\varnothing$, then $\Phi_X$ is the free-boundary term $\Phi_{k,X}$ of the blocked action (\S\ref{ce:sec}) and does not depend on $C$.
+\end{lemma}
+\begin{proof}
+The first two claims are M\"obius inversion and the definition. Let $X=X_1\sqcup X_2$ with no neighbours across, both nonempty, and $Y=Y_1\sqcup Y_2$, $Y_i\subseteq X_i$. By Lemma~\ref{ra:supp} the plaquettes in $Y$ are those in $Y_1$ and those in $Y_2$, and $\cG_Y=\cG_{Y_1}\vee\cG_{Y_2}$. The sum over plaquettes in $Y_i$, and $\cG_{Y_i}$, are functions of the fine links in $Y_i$. The two sets of links are disjoint, so the pairs are independent under $\E_0$, and for independent pairs $\E_0[f_1f_2|\cG_{Y_1}\vee\cG_{Y_2}]=\E_0[f_1|\cG_{Y_1}]\,\E_0[f_2|\cG_{Y_2}]$. So $\cS_Y=\cS_{Y_1}+\cS_{Y_2}$. Insert this in $\Phi_X$: in the term with $\cS_{Y_1}$ the sum over $Y_2\subseteq X_2$ of $(-1)^{|X_2\setminus Y_2|}$ is $0$, and conversely. The last claim is the definition with $\cG_Y$ generated by the $V_b$ alone.
+\end{proof}
+\textbf{The centre action.} Let $\mathbf T=\Z_N^{\text{bonds of }\Lambda}$, $z=e^{2\pi i/N}$. For $t\in\mathbf T$ let $\Fk(t)U$ be $U$ with every fine link that crosses the face of a bond $b$ multiplied by $z^{\pm t_b}$, the sign according to orientation, and no other link changed. Let $t\cdot y$ multiply $V_b$ by $z^{t_b}$ for $b$ outside $\cT$, and the links of $u$ that cross the face of a bond $b$ in $\cT$ by $z^{\pm t_b}$. The $t_b$ of bonds between $\cT$ and its complement act trivially on $y$.
+\begin{lemma}[Centre covariance]\label{ra:cov}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $y(\Fk(t)U)=t\cdot y(U)$, and $\nu_0$ is invariant under $y\mapsto t\cdot y$.
+\item The curl of $\Fk(t)$ on a fine plaquette $p$ is $(\delta t)_P$ if $p$ has a site in each of the four blocks of $P$, and $0$ otherwise.
+\item If $(\delta t)_P=0$ for all coarse plaquettes $P$ in $X$, then $\Phi_X(t\cdot y)=\Phi_X(y)$ for $\nu_0$-almost every $y$.
+\item $W_{R'}(C)$ is a function of $u$, and $W_{R'}(C)(t\cdot y)=z^{n\langle t,\widehat C\rangle}W_{R'}(C)(y)$, $n$ the $N$-ality of $R'$, $\widehat C(b)$ the signed number of crossings of $C$ through the face of $b$. $\widehat C$ is closed, and its bonds have both blocks in $\cT$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $k=1$ each path of $b$ crosses the face of $b$ once and no other face, so every path holonomy, and its polar part, is multiplied by $z^{t_b}$. For $k>1$, the shift of level $k$ induces on the field of level $1$ the shift of level $k-1$: a level-$1$ bond is multiplied by $z^{t_b}$ if it crosses the face of the level-$k$ bond $b$, and by $1$ otherwise. Use induction. For $u$ this is the definition. $\Fk(t)$ preserves Haar measure, so $\nu_0$ is invariant.
+
+(ii) If $p$ has sites in one or two blocks, it crosses no face, or the same face twice in opposite directions. A plaquette cannot have sites in exactly three blocks. If it has sites in four, they form a coarse plaquette $P$, and its links cross the four faces with the orientation of $\partial P$.
+
+(iii) Let $Y\subseteq X$, $f=\exp\{-\beta\sum_{p\text{ in }Y}\sigma(U_p)\}$. By (ii), $f\circ\Fk(t)=f$: a plaquette $p$ in $Y$ with sites in four blocks belongs to a $P$ in $Y$. By (i), $\Fk(t)$ maps $\cG_Y$ to itself: $h(y)\circ\Fk(t)=h(t\cdot y)$. For bounded $\cG_Y$-measurable $h$, with $g(y)=\E_0[f|\cG_Y]$,
+\[
+\E_0[h(y)g(t\cdot y)]=\E_0[h(t^{-1}\!\cdot y)g(y)]=\E_0[h(t^{-1}\!\cdot y)f]=\E_0[h(y)\,f\circ\Fk(t)]=\E_0[h(y)f]=\E_0[h(y)g(y)].
+\]
+So $g(t\cdot y)=g(y)$ almost everywhere, and the same holds for $\cS_Y$ and $\Phi_X$.
+
+(iv) All links of $C$ have both ends in $\cT$. The phase of the holonomy is the product of the phases of its links, and centre elements are scalars in $R'$. If $t=\delta g$, then $\Fk(t)$ is the gauge transformation that is constant $z^{\pm g}$ on blocks, so $\langle\delta g,\widehat C\rangle=0$ for all $g$, that is $\partial\widehat C=0$.
+\end{proof}
+
+\paragraph{Hypotheses and theorem.}
+\[
+p_X(y)=1-\exp\big\{-\osc_{t\in\mathbf T}\Phi_X(t\cdot y)\big\}.
+\]
+It is constant on orbits of $\mathbf T$, and it is $0$ if $\Phi_X$ does not depend on the centre, however large $\Phi_X$ is.
+\begin{hypothesis}\label{ra:hyp}
+There are $q_X\in[0,1]$, $\kappa,\lambda>0$, $M<\infty$, uniform in $\Lambda$ and in the loops $C$ considered, with
+\begin{gather}
+\E\prod_{X\in\cA}p_X\le\prod_{X\in\cA}q_X\quad\text{for every finite family }\cA\text{ of different sets},\label{ra:prod}\\
+\sup_x\sum_{X\ni x,\ X\cap\cT=\varnothing}q_X\,e^{\kappa(|X|-1)+\lambda|X|}\le\kappa,\label{ra:bulk}\\
+\sup_{x\in\cT}\sum_{X\ni x}q_X\,e^{\kappa(|X|-1)+\lambda|X|}\le M .\label{ra:tube}
+\end{gather}
+$\E$ is the mean of the fine Wilson measure in $\Lambda$. (For $X\cap\cT=\varnothing$ the $p_X$ are functions of the blocked field only, so their joint law does not depend on $C$.)
+\end{hypothesis}
+\begin{theorem}[Transfer; CONDITIONAL on Hypothesis~\ref{ra:hyp}]\label{ra:transfer}
+For every planar $C$ of $R\times T$ fine links and every irreducible $R'$ of $N$-ality $n\not\equiv0$, in $\Lambda$ and in every infinite-volume limit of such boxes,
+\[
+|\langle W_{R'}(C)\rangle|\le\exp\Big\{M|\cT|-\lambda\Big\lfloor\frac R\ell\Big\rfloor\Big\lfloor\frac T\ell\Big\rfloor\Big\},\qquad|\cT|\le\frac{2(R+T)}\ell+8 .
+\]
+So $\sigma_{\rm lat}(\beta)\ge\lambda\,9^{-k}$ for fixed $\beta,k$. $M$ may depend on $\beta$ and $k$ and need not be small.
+\end{theorem}
+
+\paragraph{Proof.}
+\medskip\noindent\emph{Step 1: the joint law of centre variables and active sets.}
+\begin{lemma}[Centre percolation]\label{ra:joint}
+Fix $y$ and let $M_X=\sup_t\Phi_X(t\cdot y)$, $\rho_X(t)=e^{M_X-\Phi_X(t\cdot y)}-1\ge0$. Then
+\[
+\P(t,\Gamma\,|\,y)=\frac1{\mathcal N(y)}\prod_{X\in\Gamma}\rho_X(t),\qquad t\in\mathbf T,\ \Gamma\text{ a family of subsets }X\text{ of }\Lambda,
+\]
+is a probability with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item The marginal of $t$ is $\propto e^{-\cS_\Lambda(t\cdot y)}$. If $y$ has the Wilson law, so has $t\cdot y$.
+\item Given $(t,y)$ the events $\{X\in\Gamma\}$ are independent, with probabilities $1-e^{\Phi_X(t\cdot y)-M_X}\le p_X(y)$.
+\item $\P(\cA\subseteq\Gamma|y)\le\prod_{\cA}p_X(y)$, and under \eqref{ra:prod}, $\P(\cA\subseteq\Gamma)\le\prod_{\cA}q_X$ for every finite $\cA$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\sum_\Gamma\prod_{X\in\Gamma}\rho_X=\prod_X(1+\rho_X)=\prod_Xe^{M_X}\,e^{-\cS_\Lambda(t\cdot y)}$ by Lemma~\ref{ra:loc}. This gives the marginal, and given $t$ the weight is a product with $\P(X\in\Gamma)=\rho_X/(1+\rho_X)$. $M_X-\Phi_X\le\osc\Phi_X$ gives (ii), and (iii) follows by averaging over $t$ and then over $y$. For the second claim in (i), with $D(y)=\sum_se^{-\cS_\Lambda(s\cdot y)}$, which is constant on orbits, and bounded $h$,
+\[
+\int d\nu_0(y)\,e^{-\cS_\Lambda(y)}\sum_t\frac{e^{-\cS_\Lambda(t\cdot y)}}{D(y)}h(t\cdot y)=\sum_t\int d\nu_0(y)\,\frac{e^{-\cS_\Lambda(t^{-1}\cdot y)}e^{-\cS_\Lambda(y)}}{D(y)}h(y)=\int d\nu_0\,e^{-\cS_\Lambda}h,
+\]
+by invariance of $\nu_0$.
+\end{proof}
+\medskip\noindent\emph{Step 2: charge selection.}
+For a family $\Gamma$ let $K_\Gamma$ be the set of coarse plaquettes that are in some $X\in\Gamma$. $C_1$ is the group of $\Z_N$-chains of all bonds of $\Lambda$, $C_2(K_\Gamma)$ that of chains of plaquettes of $K_\Gamma$, $\partial:C_2(K_\Gamma)\to C_1$ and $\delta:\mathbf T\to\Z_N^{K_\Gamma}$ its dual, with $\langle t,\partial c\rangle=\langle\delta t,c\rangle$.
+\begin{lemma}\label{ra:charge}
+If $n\widehat C\notin\partial C_2(K_\Gamma)$, then $\sum_tz^{n\langle t,\widehat C\rangle}\prod_{X\in\Gamma}\rho_X(t)=0$ for almost every $y$.
+\end{lemma}
+\begin{proof}
+In the finite group $C_1$, $\partial C_2(K_\Gamma)$ is the annihilator of $\ker\delta$: it is contained in it, and $|\operatorname{ann}(\ker\delta)|=|\operatorname{im}\delta|=|\operatorname{im}\partial|$. This holds for prime and composite $N$. So there is $s$ with $\delta s=0$ on $K_\Gamma$ and $z^{n\langle s,\widehat C\rangle}\ne1$. By Lemma~\ref{ra:cov}(iii), $\rho_X(t+s)=\rho_X(t)$ for $X\in\Gamma$. Shifting $t$ multiplies the sum by $z^{n\langle s,\widehat C\rangle}$.
+\end{proof}
+\noindent By Lemmas~\ref{ra:cov}(iv), \ref{ra:joint}(i) and \ref{ra:charge}, and $|W_{R'}|\le1$,
+\begin{equation}\label{ra:prob}
+|\langle W_{R'}(C)\rangle|\le\P\big(n\widehat C\in\partial C_2(K_\Gamma)\big).
+\end{equation}
+\medskip\noindent\emph{Step 3: geometry.}
+\begin{lemma}[Filling cost]\label{ra:geom}
+Let $n\widehat C\in\partial C_2(K_\Gamma)$, and let $\cA$ be the family of all $X\in\Gamma$ joined to $\cT$, that is, connected to $\cT$ by a chain of members of $\Gamma$ in which consecutive ones share a block and the last one meets $\cT$. Then $\sum_{X\in\cA}|X|\ge\lfloor R/\ell\rfloor\lfloor T/\ell\rfloor$.
+\end{lemma}
+\begin{proof}
+\emph{(a) Reduction to $\cA$.} Let $n\widehat C=\partial c$. Assign every plaquette of $\operatorname{supp}c$ to one $X\in\Gamma$ that contains it. Divide $\Gamma$ into classes, two sets being in one class if a chain of members with common blocks joins them. Different classes have disjoint sets of blocks. Let $c_\alpha$ be the part of $c$ assigned to the class $\alpha$. The bonds of $\partial c_\alpha$ have both blocks in blocks of the class, so the supports of the $\partial c_\alpha$ are disjoint. If the class $\alpha$ has no block in $\cT$, then $\partial c_\alpha$ is disjoint from $\operatorname{supp}\widehat C$ by Lemma~\ref{ra:cov}(iv), hence $0$. Drop these $c_\alpha$. The rest is assigned to members of $\cA$ and still has boundary $n\widehat C$.
+
+\emph{(b) Projection.} Let $C$ lie in a $(\mu,\nu)$-plane, and let $\pi$ project coarse bonds and plaquettes parallel to this plane onto $\Z^2$ and send the others to $0$. Then $\pi\partial=\partial\pi$: for a plaquette in directions $(\mu,\varrho)$ the two $\mu$-bonds have the same projection and opposite signs, and a plaquette in two transverse directions has no parallel bond. Of any $\ell$ consecutive links in one direction exactly one crosses a face. So $\pi\widehat C$ is the boundary of an $r\times s$ rectangle $D$, $r\ge\lfloor R/\ell\rfloor$, $s\ge\lfloor T/\ell\rfloor$. If $rs=0$ there is nothing to prove.
+
+\emph{(c) Uniqueness.} $\pi c-n\mathbf 1_D$ is a finite $2$-chain on $\Z^2$ without boundary. Across every bond its values on the two sides agree, and it vanishes far away, so it is $0$. Since $n\not\equiv0$, $\pi c\ne0$ on each of the $rs$ plaquettes of $D$. So $\operatorname{supp}c$ has at least $rs$ plaquettes parallel to $(\mu,\nu)$.
+
+\emph{(d) Capacity.} A coarse plaquette in $X$ parallel to $(\mu,\nu)$ is determined by its lowest block, which belongs to $X$. So $X$ contains at most $|X|$ of them.
+\end{proof}
+\medskip\noindent\emph{Step 4: counting.}
+Let $w_X=q_Xe^{\lambda|X|}$. A family is \emph{rooted at} $J$ if each member is joined to $J$ by members of the family.
+\begin{lemma}\label{ra:count}
+Let $\Fset$ be a finite collection of sets with $\sup_x\sum_{X\in\Fset,X\ni x}w_Xe^{\kappa(|X|-1)}\le\kappa$. For every finite $J$, $\mathcal B_\Fset(J):=\sum_{\cA\subseteq\Fset\text{ rooted at }J}\prod_{X\in\cA}w_X\le e^{\kappa|J|}$.
+\end{lemma}
+\begin{proof}
+Induction on the number of blocks that occur in $\Fset$ or $J$. $\mathcal B(\varnothing)=1$. Let $x\in J$, $\Fset_x=\{X\in\Fset:X\ni x\}$, and for $\cA$ rooted at $J$ let $\cA_1=\cA\cap\Fset_x$, which can be any subset, with several members, and $\cA_2=\cA\setminus\cA_1$. Put
+\[
+J'=(J\setminus x)\cup\bigcup_{X\in\cA_1}(X\setminus x),\qquad|J'|\le|J|-1+\sum_{X\in\cA_1}(|X|-1).
+\]
+$\cA_2$ is rooted at $J'$: take $X\in\cA_2$ and a chain from $X$ to $J$. If no member of the chain contains $x$, the last one meets $J$ in a block other than $x$. Otherwise stop before the first member that contains $x$; the last one kept shares with it a block other than $x$. Moreover $\cA_2\subseteq\Fset\setminus\Fset_x$, where $x$ does not occur, and $\cA\mapsto(\cA_1,\cA_2)$ is injective. By induction
+\[
+\mathcal B_\Fset(J)\le\sum_{\cA_1\subseteq\Fset_x}\prod_{X\in\cA_1}w_X\,e^{\kappa|J'|}\le e^{\kappa(|J|-1)}\prod_{X\in\Fset_x}\big(1+w_Xe^{\kappa(|X|-1)}\big)\le e^{\kappa(|J|-1)}e^{\kappa}.\qedhere
+\]
+\end{proof}
+\begin{lemma}\label{ra:tubecount}
+Under \eqref{ra:bulk}, \eqref{ra:tube}, $\sum_{\cA\text{ rooted at }\cT}\prod_{X\in\cA}w_X\le e^{M|\cT|}$.
+\end{lemma}
+\begin{proof}
+Let $\cA_1$ be the members that meet $\cT$, and $J'=\bigcup_{\cA_1}(X\setminus\cT)$. As before, the other members are rooted at $J'$: before the first member of a chain that meets $\cT$ comes a set disjoint from $\cT$, and the common block is not in $\cT$. By Lemma~\ref{ra:count} for the sets disjoint from $\cT$, the sum is at most
+\[
+\prod_{X\cap\cT\ne\varnothing}\big(1+w_Xe^{\kappa|X\setminus\cT|}\big)\le\exp\sum_{x\in\cT}\sum_{X\ni x}w_Xe^{\kappa(|X|-1)}\le e^{M|\cT|}.\qedhere
+\]
+\end{proof}
+\medskip\noindent\emph{Conclusion.}
+\begin{proof}[Proof of Theorem~\ref{ra:transfer}]
+On the event in \eqref{ra:prob} the family $\cA\subseteq\Gamma$ of Lemma~\ref{ra:geom} is rooted at $\cT$ and has $\sum_{\cA}|X|\ge A:=\lfloor R/\ell\rfloor\lfloor T/\ell\rfloor$. Sum over the possible $\cA$ and use Lemma~\ref{ra:joint}(iii):
+\[
+|\langle W_{R'}(C)\rangle|\le\sum_{\substack{\cA\text{ rooted at }\cT\\\sum|X|\ge A}}\ \prod_{X\in\cA}q_X\le e^{-\lambda A}\sum_{\cA\text{ rooted at }\cT}\ \prod_{X\in\cA}w_X\le e^{M|\cT|-\lambda A}.
+\]
+A side of $R$ links meets at most $R/\ell+2$ blocks. The bound does not depend on $\Lambda$.
+\end{proof}
+\noindent\emph{Not used:} tori, twists, the wrapping condition (W), the Tomboulis--Yaffe inequality, reflection positivity, any bound on neutral terms.
+
+\noindent\emph{Computer checks} (\texttt{anc/transfer/route-A-checks.py}): the supports in Lemma~\ref{ra:supp}(i) for $k=1,2$; Lemma~\ref{ra:cov}(ii) for $k=2$ on $6\times10^4$ random plaquettes; Lemma~\ref{ra:joint}(iii) by exact enumeration in $200$ small $\Z_2$ models. All agree. They are tests, not proofs.
+
+\paragraph{Consequences.}\label{ra:cons}
+\begin{corollary}[Physical tension; CONDITIONAL]\label{ra:phys}
+If Hypothesis~\ref{ra:hyp} holds along $\beta(a)$ with fixed $\kappa,\lambda>0$ at depths with $3^{k(a)}a\le\ell_0$ and any finite $M(a)$, then $\sigma_{\rm phys}\ge\lambda/\ell_0^2$.
+\end{corollary}
+\begin{proof}
+$a^{-2}\sigma_{\rm lat}\ge\lambda(3^ka)^{-2}$. $M(a)$ drops out because $R,T\to\infty$ first.
+\end{proof}
+\begin{corollary}[Depth]\label{ra:deep}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Hypothesis~\ref{ra:hyp} at depth $k$ requires $9^k\ge\lambda/\sigma_{\rm lat}(\beta)$, with $\sigma_{\rm lat}$ of the same free-boundary state. This is Theorem~\ref{ra:transfer} read backwards.
+\item CONDITIONAL on equality of $\sigma_{\rm lat}$ for free-boundary and torus limits: $9^k\ge c_N\lambda\beta/\log\beta$. (For torus limits $\sigma_{\rm lat}\le C_N\beta^{-1}\log\beta$, by reflection positivity; Proposition~\ref{ua:traj}(i).)
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Length and depth.} The block side is $\ell=3^k$. If $\sigma_{\rm lat}$ is exponentially small in $\beta$, as asymptotic freedom suggests, (i) makes the \emph{length} $\ell$ at least exponentially large in $\beta$. That is the same as a \emph{depth} $k$ at least linear in $\beta$. It is an expectation, not a result.
+\begin{proposition}[Necessary test, $N=2$]\label{ra:test}
+Let $f_b$ be the sign of $\Tr V_b\Sigma_b$, $\Sigma_b$ the sum of the staples of $b$. If \eqref{ra:prod} and \eqref{ra:bulk} hold with $\cT=\varnothing$ in the volume considered, then
+\[
+|\langle f_b\rangle|\le\sum_{X\ni x,\,|X|\ge4}q_X\le\kappa\,e^{-3\kappa-4\lambda}<\frac1{3e}=0.1227 ,\qquad x\text{ a block of }b .
+\]
+\end{proposition}
+\begin{proof}
+Let $t_b$ change the sign of $V_b$ only. $\Sigma_b$ does not contain $b$, so $f_b(t_b\cdot V)=-f_b(V)$. By Lemma~\ref{ra:joint}(i), $\langle f_b\rangle=\E\sum_{t,\Gamma}\P(t,\Gamma|V)f_b(t\cdot V)$. If no $X\in\Gamma$ contains a coarse plaquette through $b$, then $\delta t_b=0$ on $K_\Gamma$, all $\rho_X$, $X\in\Gamma$, are invariant under $t\mapsto t+t_b$, and the sum over $t$ is $0$. So $|\langle f_b\rangle|$ is at most the probability that some $X\in\Gamma$ contains such a plaquette. Such an $X$ contains $x$ and has at least four blocks. By Lemma~\ref{ra:joint}(iii) with one-element families, the probability is at most $\sum q_X$ over these $X$, and in \eqref{ra:bulk} each has a weight at least $e^{3\kappa+4\lambda}$. Finally $\max_\kappa\kappa e^{-3\kappa}=\frac1{3e}$.
+\end{proof}
+\noindent NUMERICAL, $SU(2)$, one $54^4$ torus per coupling, cold start, $14$ thermalization and $12$ measurement cycles, naive errors: $\langle f_b\rangle$ after one, two, three steps is $0.9921(1)$, $0.562(5)$, $0.125(67)$ at $\beta=2.6$ and $0.9973(1)$, $0.840(3)$, $0.008(68)$ at $\beta=2.7$. So the hypothesis, taken on these tori, is rejected at one and two steps. At three steps it is not rejected; the coarse lattice has two sites per side and the errors are large, so this is not evidence for it.
+
+\paragraph{The bottleneck.}\label{ra:bott}
+The open input is \eqref{ra:prod}, uniformly over \emph{all} finite families, in the fine Wilson measure, together with the sums \eqref{ra:bulk} and \eqref{ra:tube}.
+\begin{proposition}[Small means are not enough]\label{ra:small}
+There are $\Z_2$ mixtures in which $\E p_P\le2\varepsilon$ for every plaquette $P$, $\varepsilon$ as small as one likes, all $p_X$ of larger sets are $0$, and Wilson loops have a perimeter law. So \eqref{ra:prod} cannot be replaced by a bound on single means.
+\end{proposition}
+\begin{proof}
+With probability $\varepsilon$, independent of everything else, let the plaquette coupling on the whole lattice be a large $K$, and otherwise $0$. In the measure so defined, as a $\Z_2$ gauge theory with one global random coupling, $\E p_P=\varepsilon(1-e^{-2K})$. By \ref{se:thm:counter}(ii), $\langle W(C)\rangle\ge\varepsilon e^{-c(K)|C|}$. The product fails: $\E\prod_{\cA}p_P=\varepsilon(1-e^{-2K})^{|\cA|}$.
+\end{proof}
+\noindent This is a model for the mechanism (coexistence of a confined and a deconfined regime), not a statement about $SU(N)$.
+\begin{lemma}[A sufficient conditional form]\label{ra:seq}
+If for every $X$, almost surely, $\E\big[p_X\,\big|\,p_{X'},X'\ne X\big]\le q_X$, then \eqref{ra:prod} holds. For the sets of one fixed shape it is enough to have a product bound for families at mutual distance $\ge d$: if such families satisfy $\E\prod p_X\le\varepsilon^{|\cA|}$, then all families of that shape satisfy \eqref{ra:prod} with $q=\varepsilon^{1/\chi}$, $\chi=\chi(d)$ the number of colours that separate them.
+\end{lemma}
+\begin{proof}
+The first claim: condition on all but one factor and iterate. The second: divide $\cA$ into $\chi$ families $\cA_i$ of separated sets. By H\"older's inequality and $p_X^\chi\le p_X$, $\E\prod_\cA p_X\le\prod_i(\E\prod_{\cA_i}p_X)^{1/\chi}\le\varepsilon^{|\cA|/\chi}$.
+\end{proof}
+\noindent So for plaquette-sized sets the first target is: \emph{separated} plaquette activities have a product bound, at some $k(\beta)$, with small $\varepsilon$. For larger sets $\chi$ grows with the size, and the lemma alone does not give \eqref{ra:bulk}.
+
+\emph{Uniform or averaged.} The averaged form is the one to pursue. There is a heuristic reason why the supremum over fields may fail at intermediate depths: a block field with constant centre flux, $V_P=-1$ on all plaquettes of one orientation, has fine representatives with a free global colour direction. If that direction orders, the effective action is non-local at this $V$. HEURISTIC; at the final depth nothing is excluded.
+
+\noindent\emph{Thick slabs.} \begin{proposition}\label{ra:slab}
+If slabs of $n$ layers satisfy the bound of \S\ref{ts:sec}, uniform or averaged as in \ref{ts:thm:one}(v), in the form $Ce^{-\mu R/n}$ with fixed $C,\mu>0$, then $\sigma_{\rm lat}(\beta)\ge\mu/n^2$. So $n(\beta)\ge(\mu/\sigma_{\rm lat}(\beta))^{1/2}$ is necessary.
+\end{proposition}
+\begin{proof}
+\ref{ts:thm:one}(ii), (v) give the tension $m/n$ with $m=\mu/n$.
+\end{proof}
+
+
+\paragraph{Status}
+\begin{center}\small\begin{tabular}{@{}p{9.4cm}p{5.6cm}@{}}\toprule
+Lemmas \ref{ra:supp}--\ref{ra:cov}: supports, locality, covariance & PROVED\\
+Lemma \ref{ra:joint}: joint law and product domination & PROVED\\
+Lemmas \ref{ra:charge}--\ref{ra:tubecount}: selection, geometry, counting & PROVED\\
+Theorem \ref{ra:transfer}, Corollary \ref{ra:phys} & CONDITIONAL on Hypothesis \ref{ra:hyp}\\
+Corollary \ref{ra:deep}(i); (ii) & PROVED; CONDITIONAL\\
+Propositions \ref{ra:test}, \ref{ra:small}, \ref{ra:slab}, Lemma \ref{ra:seq} & PROVED\\
+Hypothesis \ref{ra:hyp} for $SU(N)$ at some $k(\beta)$, $\beta\to\infty$ & OPEN\\
+Finiteness of $M$ for $k\ge1$ & OPEN\\
+Mass gap, continuum limit & not addressed\\\bottomrule
+\end{tabular}\end{center}
+\noindent ``PROVED'' means: proof written out here by the drafting system, not independently verified.
+
+
+\subsection{The centre norm under one blocking step}\label{sa:sec}
+Checked only by the AI system that drafted it; no independent expert has verified it. Whether the criterion $(\mathrm X_{\mathrm c})$ holds at some depth $k(\beta)\to\infty$ is not decided here. To first order in the centre part one step contracts the norm, for every neutral part (Theorem~\ref{sa:lin}). The criterion fails at depths $k\le c_N\log\beta$ (Theorem~\ref{sa:obst}). What is missing is the passage from a large to a small centre norm, and a second-order bound.
+
+\paragraph{1. Definition and threshold.}
+From \S\ref{ce:sec}. $S_k(V)=-\log\E_{\rm Haar}[e^{-S(U)}|Q^k(U)=V]$. For a $1$-chain $j$ with coefficients in $\Z_N$,
+\[
+S_{k,j}(V)=\Avg_t z^{-\langle t,j\rangle}S_k(tV),\qquad \Psi_{[j]}=S_{k,j}+S_{k,-j},
+\]
+\[
+\delta_k(\kappa,\lambda)=\sup_l\sum_{[j]:\,l\in\suppo j}\|\Psi_{[j]}\|_\infty e^{\kappa s(j)+\lambda\mathsf a(j)},
+\]
+with $s(j)$ the number of links, $\mathsf a(j)$ the least filling area, and $\|\cdot\|_\infty$ the essential supremum over \emph{all} $V$. The neutral part $S_{k,0}$ does not enter.
+\[
+\textbf{Criterion }(\mathrm X_{\rm c}):\qquad \kappa\ \ge\ \delta\,(1+e^\delta),\quad\delta=\delta_k(\kappa,\lambda),\ \lambda>0,\ \text{on every torus with sides}\ge3 .
+\]
+The filling form \ref{dz:thm:fill} asks for $\delta_k(\kappa,0)<\delta_\kappa$ and $\delta_k(\kappa,\lambda)<\infty$ for some $\lambda>0$, where $\delta_\kappa(1+e^{\delta_\kappa})=\kappa$; it implies $(\mathrm X_{\rm c})$ with a smaller $\lambda$. \emph{Threshold in one number:} either form implies, for the shift $t_b$ of one bond by one unit,
+\begin{equation}\label{sa:D}
+|S_k(t_bV)-S_k(V)|\le2\sum_{[j]\ni b}\|\Psi_{[j]}\|_\infty\le2\delta e^{-4\kappa}<0.0868\qquad\text{for almost every }V .
+\end{equation}
+
+\paragraph{2. Exact recursion of the centre components.}
+One step: $V=Q(U)$, $U$ the field at depth $k$. $\mathsf F(t)$ multiplies the $27$ links across the face of $b$ by $z^{t_b}$. For a fine chain $j$ let $\hat\jmath$ be the coarse chain with $\langle\mathsf F(t),j\rangle=\langle t,\hat\jmath\rangle$: $\hat\jmath(b)$ adds up $j$ over the $27$ links across the face of $b$. Then $\widehat{\partial c}=\partial\hat c$, where $\hat c(P)$ adds up $c$ over the $9$ plaquettes attached to $P$. So $\mathsf a(\hat\jmath)\le\mathsf a(j)$.
+\begin{proposition}\label{sa:rec}\emph{(PROVED)}
+\[S_{k+1}(tV)-S_{k+1}(V)=-\log\E^{(k)}\Big[\exp\Big\{-\sum_j\big(z^{\langle t,\hat\jmath\rangle}-1\big)S_{k,j}(U)\Big\}\,\Big|\,Q(U)=V\Big],\]
+with $\E^{(k)}$ the mean in the measure $e^{-S_k}d$Haar. Components with $\hat\jmath=0$ do not contribute: at the next depth they are neutral. If $S_k$ is neutral, so is $S_{k+1}$.
+\end{proposition}
+\begin{proof}
+This is \ref{ce:lem:shift} for one step, with $S_k(\mathsf F(t)U)=\sum_jz^{\langle t,\hat\jmath\rangle}S_{k,j}(U)$.
+\end{proof}
+
+\paragraph{3. First-order contraction.}
+Let $\mathcal H$ be the group of all $\omega\in\Z_N^{\rm links}$ with $\langle\omega,\gamma\rangle=0$ for each of the $19$ paths $\gamma$ of every coarse bond. Then $Q(\omega U)=Q(U)$ for $\omega\in\mathcal H$. By duality (\ref{mc:lem:dual}) the annihilator of $\mathcal H$ is $\spn\{\gamma\}$, the $\Z_N$-combinations of blocking paths.
+\begin{lemma}[Selection rule]\label{sa:sel}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Let $\E^0_V$ be the mean over the fibre $\{Q(U)=V\}$ with weight $e^{-S_{k,0}}$, $S_{k,0}$ \emph{any} neutral function. Then $\E^0_V[S_{k,j}]=0$ unless $j\in\spn\{\gamma\}$.
+\item If $j\in\spn\{\gamma\}$ is closed and $\hat\jmath\ne0$, then $s(j)\ge s(\hat\jmath)+4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\omega\in\mathcal H$ preserves Haar measure, the fibre and $S_{k,0}$, and $S_{k,j}(\omega U)=z^{\langle\omega,j\rangle}S_{k,j}(U)$. If $j\notin\spn\{\gamma\}$, some $\omega\in\mathcal H$ has $\langle\omega,j\rangle\ne0$.
+
+(ii) Write $j=\sum n_\gamma\gamma$. The middle link of a path lies on no other path, so $j$ has the coefficient $n_\gamma$ there, and $\hat\jmath(b)=\sum_{\gamma\text{ of }b}n_\gamma$. Hence every $b\in\suppo\hat\jmath$ has at least one middle link in $\suppo j$. Now let $B$ be a block that touches $\suppo\hat\jmath$. The part of $\gamma$ inside $B$ is a lattice path from the centre to a point $y$ with coordinates in $\{-1,0,1\}$, whose last step is in the direction $\mu$ of the bond. Call $|y|\le3$ the number of nonzero coordinates. The last link, from $y-y_\mu e_\mu$ to $y$, determines $(\mu,y)$, and paths with fewer nonzero coordinates do not use it. So these $152$ chains are independent over $\Z_N$ (remove them from the largest $|y|$ down). Since some $n_\gamma\ne0$ at $B$, $j$ has at least one link inside $B$. A nonzero closed $\hat\jmath$ touches at least four blocks.
+\end{proof}
+\noindent\emph{Computer check:} the $152$ chains have rank $152$ modulo $2$, $3$ and $5$. For $\hat\jmath=\partial P$, with one path per bond, the least $s(j)$ over all $19^4$ choices is $8$, the boundary of a $1\times3$ strip. A single fine plaquette attached to $P$ is \emph{not} in $\spn\{\gamma\}$: its contribution vanishes at first order. (Checked modulo $2$ against all $1216$ paths of a $6^4$ lattice, for all $864$ attached plaquettes.)
+
+Put $S^{(s)}=S_{k,0}+s\,(S_k-S_{k,0})$ and $S^{(s)}_{k+1}(V)=-\log\E_{\rm Haar}[e^{-S^{(s)}(U)}|Q(U)=V]$, so that $S^{(1)}_{k+1}=S_{k+1}$ and $S^{(0)}_{k+1}$ is neutral.
+\begin{theorem}[First-order contraction, any neutral part]\label{sa:lin}\emph{(PROVED)}
+The first-order term $\mathcal L=\frac{d}{ds}S^{(s)}_{k+1}\big|_{s=0}$ has the components $\mathcal L_i(V)=\sum_{j\in\spn\{\gamma\},\,\hat\jmath=i}\E^0_V[S_{k,j}]$. For all $\kappa,\lambda\ge0$, every neutral part $S_{k,0}$, every coupling, and every torus,
+\[
+\delta[\mathcal L](\kappa,\lambda)\ \le\ 19\,e^{-4\kappa}\ \delta_k(\kappa,\lambda).
+\]
+This is a contraction for $\kappa>\frac14\log19=0.737$.
+\end{theorem}
+\begin{proof}
+$\mathcal L(V)=\E^0_V[S_k-S_{k,0}]$. As $S_{k,0}$ is invariant under $\mathsf F(t)$, $\E^0_{tV}[S_{k,j}]=z^{\langle t,\hat\jmath\rangle}\E^0_V[S_{k,j}]$, which identifies the components; Lemma~\ref{sa:sel}(i) removes the others. For $b\in\suppo\hat\jmath$, $j$ contains one of the $19$ middle links of $b$. So
+\[
+\sum_{[i]\ni b}\|\mathcal L_{[i]}\|_\infty e^{\kappa s(i)+\lambda\mathsf a(i)}\le\sum_{m=1}^{19}\ \sum_{[j]\ni l_m}\|\Psi_{[j]}\|_\infty\,e^{\kappa(s(j)-4)+\lambda\mathsf a(j)}\le19e^{-4\kappa}\delta_k(\kappa,\lambda).
+\]
+Here Lemma~\ref{sa:sel}(ii) and $\mathsf a(\hat\jmath)\le\mathsf a(j)$ were used, and $\|\E^0_V[\Psi_{[j]}]\|\le\|\Psi_{[j]}\|_\infty$.
+\end{proof}
+\noindent\textbf{The remainder.} Exactly,
+\begin{equation}\label{sa:rem}
+S_{k+1}=S^{(0)}_{k+1}+\mathcal L-\int_0^1(1-s)\,\Var^{(s)}_V\big(S_k-S_{k,0}\big)\,ds .
+\end{equation}
+At $s=0$ the variance is a sum of $\Cov^0_V(S_{k,j},S_{k,j'})$, which vanishes unless $j+j'\in\spn\{\gamma\}$. Two cases remain. If $j\notin\spn\{\gamma\}$, then $j'$ has to compensate the charge of $j$ under $\mathcal H$. If both lie in $\spn\{\gamma\}$, both have mean values that need not vanish, and their covariance at large distance is a property of the \emph{neutral} measure on the fibre. \textbf{Exact obstruction to a second-order bound:} for a neutral part without decay of correlations, given $V$, the sum over the position of $j'$ is not bounded uniformly in the volume. A bound $\delta_{k+1}\le19e^{-4\kappa}\delta_k+C\delta_k^2$ therefore needs, in addition, summable correlations of the neutral measure on almost every fibre. That is OPEN at large $\beta$. ``Large'' neutral terms are harmless at first order; \emph{long-range} neutral correlations are not harmless at second order.
+
+\noindent\textbf{Entry.} At depth $0$, $\delta_0(\kappa,\lambda)=6\beta e^{4\kappa+\lambda}$, which is large. Theorem~\ref{sa:lin} acts when $\delta_k$ is already small. Nothing here brings a large $\delta_k$ down. Moreover Theorem~\ref{sa:lin} also holds for $U(1)$ with $\Z_M\subset U(1)$, where at large $\beta$ entry never occurs. So entry is where the non-abelian group must be used.
+
+\paragraph{4. The depth.}
+\begin{theorem}[Obstruction for the exact blocked action]\label{sa:obst}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item There are $c_N>0$, $\beta_N$ such that for $\beta\ge\beta_N$ and all $k\le c_N\log\beta$ the exact action $S_k$ violates $(\mathrm X_{\rm c})$ and its filling form, for every $\kappa,\lambda$, on every torus. The set of $V$ where \eqref{sa:D} fails has positive measure.
+\item The averaged Hypothesis~\ref{ra:hyp}, on tori of time extent $r_0$ coarse units with constants uniform in the spatial size, fails if $3^kr_0<\beta/(3.95N^2)$.
+\item If Hypothesis~\ref{ra:hyp} holds at depth $k$ in infinite volume, then $9^k\ge\lambda/\sigma_{\rm lat}(\beta)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $\mathcal A=\{\|V_P-1\|<\frac12|1-z|\text{ for a fixed }P\ni b\}$. $\mathcal A$ and $t_b\mathcal A$ are disjoint. By \eqref{sa:D}, $\P(V\in\mathcal A)\le e^{0.0868}\,\P(V\in t_b\mathcal A)\le1.091\,(1-\P(V\in\mathcal A))$, so $\P(\mathcal A)\le0.522$. On the other hand, one step maps plaquettes with $\|U_p-1\|\le\varepsilon$ to plaquettes with $\|V_P-1\|\le C_N\varepsilon$, $\varepsilon\le\varepsilon_0/C_N$ (\ref{pf:lem:region}, whose proof is local). So $\mathcal A$ holds if all fine plaquettes in the at most $C\,81^k$ positions near $P$ satisfy $\|U_p-1\|\le c\,C_N^{-k}$. As $\E\|U_p-1\|^2\le C\beta^{-1}\log\beta$ uniformly in the volume (convexity of $\log Z$), Chebyshev's inequality gives $1-\P(\mathcal A)\le C'(81\,C_N^2)^k\beta^{-1}\log\beta<0.4$ for $k\le c_N\log\beta$. (ii) Apply the proof of Theorem~\ref{ra:transfer} on such a torus to the fine correlation $\langle\Tr P_x\overline{\Tr P_0}\rangle$ of two Polyakov loops, $x$ on an axis through $0$, $\cT$ the blocks that meet them. Only Step 3(c) changes. Project a filling of $n(\widehat P_x-\widehat P_0)$ to the plane of the time axis and that axis, a torus $r_0\times L$. Two chains there with the same boundary differ by a constant, so the projection is nonzero on at least $r_0\min(d,L-d)$ plaquettes, $d$ the coarse distance. $|\cT|$ is fixed. So the correlation is at most $N^2e^{M|\cT|-\lambda r_0\min(d,L-d)}$; for general $x$ use the axis with the largest component of $x$. Hence its spatial mean tends to $0$ as $L\to\infty$. This contradicts \ref{lc:lem:LRO}, since the time extent is $3^kr_0$. (iii) Theorem~\ref{ra:transfer}.
+\end{proof}
+\noindent\textbf{Minimal depth.} The true minimal depth $k_*(\beta)$, if it exists, satisfies (iii): $3^{k_*}$ is at least of the order of $\sigma_{\rm lat}^{-1/2}$. If the tension follows asymptotic freedom, $k_*$ is at least linear in $\beta$. The \emph{proved} bounds are only logarithmic. No upper bound on $k_*$ is known, not even that it is finite. \emph{Rough size (HEURISTIC):} \eqref{sa:D} forces a coarse plaquette coupling below $0.0072$ for $SU(2)$. If that is about $e^{-\sigma\ell_k^2}$, then $\ell_k\sqrt\sigma\gtrsim2.2$, about one fermi.
+
+
+\paragraph{Status.}
+\begin{center}\small\begin{tabular}{@{}p{10.2cm}p{4.6cm}@{}}\toprule
+Prop.~\ref{sa:rec}, Lemma \ref{sa:sel}, Theorem \ref{sa:lin}: recursion, selection rule, first-order contraction & PROVED\\
+Theorem \ref{sa:obst}: failure at small depth & PROVED\\
+Second-order bound & OPEN; reason identified\\
+$(\mathrm X_{\rm c})$ at some $k(\beta)$, large $\beta$ & OPEN, not disproved\\
+Fine-loop transfer & Theorem~\ref{ra:transfer}\\
+Area law at weak coupling, mass gap, continuum & OPEN\\\bottomrule
+\end{tabular}\end{center}
+
