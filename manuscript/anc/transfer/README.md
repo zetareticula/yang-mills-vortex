@@ -5,5 +5,6 @@ Programs for Sections 20.17-20.21. They are tests, not proofs.
 - vmf_check.py: spectral gap, variance and transport constant for one SU(2) link.
 - griffiths_check.py: exact test of the Ising comparison with random couplings.
 - blocking-paths-check.py: independence of the 19 paths and the least surviving current.
+- certificate.py: integer certificates for the path module and the minimal current (every Z_N); constants of the centre norm. Run it in this directory.
 - route-A-checks.py: supports, two-step centre shift, joint percolation law. Run it in this directory; it reads blocking-paths-check.py.
 - blocktest3.c, blocktest3-results.txt: blocked SU(2) test for up to three steps. Usage: L beta thermalization measurements seed. Numerical.
