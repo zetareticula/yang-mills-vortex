@@ -3,11 +3,21 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r18 (2026-12-27) · 756 pages · [PDF](release/yang-mills-v35-r18.pdf) · [single-file LaTeX](release/yang-mills-v35-r18-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r19 (2026-12-27) · 771 pages · [PDF](release/yang-mills-v35-r19.pdf) · [single-file LaTeX](release/yang-mills-v35-r19-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
 We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. At strong coupling, in lattice units and uniformly in the volume, we prove: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The strong-coupling results are the first instance of a general mechanism: we prove that the same estimates, held uniformly along the continuum trajectory and joined to an order-of-limits and a one-scale hypothesis, isolate the vacuum of the theory on $\mathbb{R}^4$, reconstructed from a cited construction, and give confinement, with $m_A^2\asymp\rho_2^T$, $\sigma\asymp\rho_2^T(1-\cos2\pi/N)$ and $m_A\asymp\sqrt\sigma$. The paper is a roadmap to that conclusion: it identifies the estimates that remain to be established and develops tools toward them. The proposed argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and uses logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+
+## New in r19
+
+- **Status.** Unchanged for the continuum: the mass gap and the area law are proved at strong coupling, in lattice units, and both remain open in the continuum limit. So do (O2), (P1′) on the trajectory and the crossover.
+- **Section 20.13.** The Dobrushin condition with exponential tails does not give an area law (counterexamples). It does for interactions of finite extent in one direction; for the Wilson action this covers β < 0.168. (P2) is proved for free-boundary activities whose terms satisfy the locality condition (Z). The slab hypothesis (L-exp′) is false as a general statement and open for the block interactions.
+- **Section 20.14.** Thick slabs of the Wilson action: decay in one slab gives the area law. At fixed thickness this decay fails for large β (cited input).
+- **Section 20.15.** Comparison with independent percolation of the interaction terms: a sufficient condition for the area law, open for the blocked action, and a necessary test. In SU(2) simulations the test excludes the condition after one blocking step at β = 2.3–2.6 and after two at β = 2.5 and 2.6.
+- **Section 20.16.** Stability of the source functions, and why it does not transfer charged decay.
+
+Sections 20.13–20.16 were checked only by the AI system that drafted them. No independent expert has verified them. Programs are in `manuscript/anc/centre/`; they are tests, not proofs.
 
 ## New in r18
 
@@ -67,7 +77,7 @@ Build the manuscript from `manuscript/` with three passes of `pdflatex main.tex`
 |---|---|
 | `manuscript/` | LaTeX source: `main.tex`, the `n_*.tex` and `w_s*.tex` section files, figures |
 | `manuscript/numerics/` | Numerical scripts, data and run logs |
-| `manuscript/anc/` | Ancillary computations; `anc/weak_coupling/` holds the certificates for Sections 19 and 20; `oneloop/`, `cursor/`, `centre/`, `surface/` go with §§19.12, 20.6, 20.10–20.12 |
+| `manuscript/anc/` | Ancillary computations; `anc/weak_coupling/` holds the certificates for Sections 19 and 20; `oneloop/`, `cursor/`, `centre/`, `surface/` go with §§19.12, 20.6, 20.10–20.16 |
 | `manuscript/cert/` | Certification script |
 | `notebooks/explore_v35.ipynb` | Executed notebook that produces the figures |
 | `docs/img/` | The figures |
