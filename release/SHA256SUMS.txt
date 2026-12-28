@@ -1,2 +1,2 @@
-8ce6a441a42dfa3bac4ea61d1c4703e0fbd90274ad77430bad362cd0df70b59d  yang-mills-v35-r23-flat.tex
-5dc09f809bc06eeab85e1fec315e7bac031560b5a0abb6b8ca888fa8e7886c12  yang-mills-v35-r23.pdf
+db1ee86f33abe61732eead7b46b31b6ebe76a63656b99d246dbb030f65ac7493  yang-mills-v35-r24-flat.tex
+6a0df39ee26488675a737cd0b19370f286f92925f8adaaffd3311228a40dfcfa  yang-mills-v35-r24.pdf

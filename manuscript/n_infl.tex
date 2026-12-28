@@ -1,0 +1,80 @@
+% Labels iq:*
+\subsection{Response directions and the influence bound}\label{iq:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. Two proposals for the entry condition $(\mathrm E)$ of \S\ref{eh:sec} are examined: coercivity on the directions that enter the response, and a bound of the influence by a centre-charged and a neutral part. The first is true for one observable and does not give decay. The second is proved for the exact blocked measures. Its right-hand side is not shown to be small: $(\mathrm E)$ stays OPEN.
+
+\paragraph{1. Coercivity on response directions.}
+Let $H\ge0$ be a translation invariant quadratic form of finite range on the bond fields of the coarse torus of side $L$, gauge invariant, so that $Hd\chi=0$. Sources $J$ are local and orthogonal to $\ker H$. The response direction of $J$ is $v_J=H^+J$.
+\begin{proposition}\label{iq:prop:coer}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{(PROVED)} If $\mathcal T_{\rm obs}$ contains the translates of one $v_J\ne0$, $J$ of finite support, then $\inf\{\langle v,Hv\rangle/\|v\|^2:v\in\mathcal T_{\rm obs},\,v\perp\ker H\}\to0$ as $L\to\infty$.
+\item \emph{(PROVED)} For the lattice Maxwell form $H=d^*d$ in $d=4$ and the source $J=d^*\mathbf 1_p$ of one plaquette, $\langle v_J,Hv_J\rangle\ge c_*\|v_J\|^2$ with $c_*\to1/G(0)=6.45$, $G(0)=0.1549$ the Green function of $\Z^4$ at $0$. The covariances $\langle J,H^+J_x\rangle$ nevertheless decay only like $|x|^{-4}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The span of the translates contains $\hat v_J(k)e^{ik\cdot x}$ for each momentum $k$ of the torus. $\hat J$ is a nonzero trigonometric polynomial that does not depend on $L$. So for every $\epsilon>0$ and large $L$ there is $k\ne0$, $|k|\le\epsilon$, with $\hat J(k)\ne0$, hence $\hat v_J(k)\ne0$. A gauge invariant form of finite range at $k$ is bounded by $C|k|^2$, as in Theorem~\ref{cq:thm:soft}. (ii) On transverse fields $H$ is multiplication by $\hat k^2=\sum4\sin^2\frac{k_\mu}2$, and $|\hat J|^2=\hat k_1^2+\hat k_2^2$. By symmetry $\langle J,H^+J\rangle=\frac12$ and $\langle J,H^{+2}J\rangle=\frac12G(0)$ in the limit. The covariance is the lattice version of a second derivative of $|x|^{-2}$.
+\end{proof}
+\noindent So a uniform bound of the form (4.1) is available only for finitely many observables at a time, and there it also holds for a massless field. It gives finite susceptibility of that observable. It does not give decay, and $(\mathrm E)$ needs all bonds at once. The directions that enter Dobrushin's condition are different. They are the directions of \emph{one} bond $x$, with all others fixed. There no volume and no soft mode occurs, and the right constant is the spectral gap $\lambda_1$ of the conditional law of $V_x$, not a Hessian.
+
+\paragraph{2. The influence bound.}
+$S_k(V)=-\log\E_{\Haar}[e^{-S}|Q^k=V]$ is the exact blocked action on a finite torus, a smooth gauge invariant function (iterate \eqref{nz:eq:S1}). Let $S_k^{\rm neu}(V)=\Avg_tS_k(tV)$ be its mean over all centre shifts $t\in\Z_N^{\rm bonds}$, and $S_k^{\rm ch}=S_k-S_k^{\rm neu}$. For a bond $x$ and exterior field $\eta$, $\mu_x^\eta\propto e^{-S_k(\cdot,\eta)}$ is the exact conditional law of $V_x$, $\lambda_1(x,\eta)$ its spectral gap on $SU(N)$ (metric $-\Tr X^2$), and
+\[
+\mathcal E_{\bullet}=\sup_x\sum_{y\ne x}e^{\gamma d(x,y)}\sup_\eta\Big(\frac{\E_{\mu_x^\eta}\|\nabla_x\nabla_yS_k^{\bullet}\|^2}{\lambda_1(x,\eta)}\Big)^{1/2},\qquad\bullet\in\{{\rm ch},{\rm neu}\}.
+\]
+\begin{theorem}\label{iq:thm:T}\emph{(PROVED)}
+For the exact blocked Wilson measures, at every $\beta$, $N$, depth $k$, and on every torus,
+\[
+(\mathrm T)\qquad\sup_x\sum_{y\ne x}e^{\gamma d(x,y)}C_{xy}\ \le\ \frac{\pi\sqrt N}2\,\big(\mathcal E_{\rm ch}+\mathcal E_{\rm neu}\big).
+\]
+So if $\frac{\pi\sqrt N}2(\mathcal E_{\rm ch}+\mathcal E_{\rm neu})\le1-\delta$ at one depth with $3^{k(a)}a\le\ell_+$, uniformly in $a$ and the volume, and $\|\Phi\|_{\sharp,\gamma}\le A_*$, then Theorem~\ref{eh:thm:full} applies with $m_{\mathrm W}$ replaced by $\gamma$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{eh:prop:cov}(iii) for $H=S_k$, and the triangle inequality in $L^2(\mu_x^\eta)$. The last claim is the remark after Theorem~\ref{eh:thm:full}.
+\end{proof}
+\noindent\emph{The mixed derivative in the fine theory.} With $U=\tau_V(w)$ as in Proposition~\ref{nz:prop:noise} (iterated to depth $k$), $s(V,w)=S(\tau_V(w))$ and $\langle\cdot\rangle_V$ the exact fibre mean,
+\begin{equation}\label{iq:eq:mixed}
+\nabla_x\nabla_yS_k(V)=\big\langle\nabla_x\nabla_ys\big\rangle_V-\Cov_V\big(\nabla_xs,\nabla_ys\big),\qquad x\ne y .
+\end{equation}
+This is Corollary~\ref{nz:cor:hess}, polarized. Both terms are of order $\beta$ before cancellation, on every scale. An estimate of $\mathcal E_{\rm ch}+\mathcal E_{\rm neu}$ has to control their difference, for all $V$.
+
+\noindent\emph{The bound is not empty.} At depth $0$, $\|\nabla_x\nabla_yS\|\le\frac\beta N$ for each of the $18$ neighbours and $\osc_xS\le12\beta$. So the right side of $(\mathrm T)$ is at most $9\pi\sqrt N\,e^\gamma\,\frac\beta N\sqrt{\frac N{N^2-1}}\,e^{6\beta}$. For $SU(2)$ and small $\gamma$ it is below $1$ for $\beta\le0.046$. (Better ranges are known, Theorem~\ref{ua:main}.)
+
+\paragraph{3. The charged part alone does not decide entry.}
+\begin{proposition}\label{iq:prop:neu}\emph{(PROVED)}
+For every gauge invariant specification of $SU(N)$ on a torus with sides at least $3$, in particular for every $S_k$, and every plaquette $P$,
+\[
+\frac{\pi\sqrt N}2\big(\mathcal E_{\rm ch}+\mathcal E_{\rm neu}\big)\ \ge\ \alpha^\sharp\ \ge\ 2\,\P\big(\|\mathrm{Ad}\,V_P-1\|<1\big)-1 .
+\]
+The event does not depend on the centre. For an action with $S^{\rm ch}=0$, for instance the adjoint Wilson action with coupling $\beta_A\to\infty$, $\mathcal E_{\rm ch}=0$ and $\liminf\mathcal E_{\rm neu}\ge\frac2{\pi\sqrt N}$, so entry fails.
+\end{proposition}
+\begin{proof}
+Let $b\in P$, $v$ an end point of $b$, and $g\in SU(N)$ with $\|\mathrm{Ad}\,g-1\|=2$, for instance $g=\operatorname{diag}(i,-i,1,\dots,1)$. Apply the gauge transformation $g$ at $v$. By gauge invariance the conditional law of $V_b$ given $g\eta$ is that given $\eta$, multiplied by $g$, and $\eta$, $g\eta$ differ in seven bonds. Write $V_P=V_bM_\eta$ and $\mathcal A_\eta=\{V_b:\|\mathrm{Ad}(V_bM_\eta)-1\|<1\}$. If $V_b$ and $gV_b$ were both in $\mathcal A_\eta$, then $\|\mathrm{Ad}\,g-1\|\le\|\mathrm{Ad}\,g\,(1-\mathrm{Ad}(V_bM_\eta))\|+\|\mathrm{Ad}(gV_bM_\eta)-1\|<2$. So the two laws are at a distance of at least $2\mu(\mathcal A_\eta|\eta)-1$. Average over $\eta$. For the adjoint action the probability tends to $1$ as $\beta_A\to\infty$, by the convexity argument in the proof of Theorem~\ref{sa:obst}(i).
+\end{proof}
+\noindent So $\mathcal E_{\rm ch}\to0$ would not be enough. A necessary condition for $(\mathrm E)$ is that the \emph{adjoint} plaquette of the blocked field is disordered: $\P(\|\mathrm{Ad}\,V_P-1\|<1)\le1-\frac\delta2$. NUMERICAL, existing data for $SU(2)$ (\S\ref{ra:sec}): the mean of $|\frac12\Tr V_P|$, which is $\frac4{3\pi}=0.4244$ for Haar measure, is $0.559$, $0.435(1)$, $0.432(8)$ after one, two, three steps at $\beta=2.6$, and $0.593$, $0.461(1)$, $0.422(11)$ at $\beta=2.7$. The neutral part of a single plaquette is close to Haar after two or three steps there, sooner than the sign. This concerns means, at moderate coupling. $(\mathrm E)$ asks for a bound for every exterior field.
+
+\paragraph{4. The chain from entry to the gap.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.47\textwidth}p{0.45\textwidth}@{}}
+\hline
+Input proposed & What is needed\\
+\hline
+1. Uniform contraction with weight $e^{\gamma d}$ & Yes. By $(\mathrm T)$ it follows from $\mathcal E_{\rm ch}+\mathcal E_{\rm neu}$ small. OPEN\\
+2. $\|\Phi\|_{\sharp,\gamma}\le A_*$ & Yes, for the tails and constants. OPEN\\
+3. Reflection positivity after blocking & Not needed. The fine Wilson theory has a positive transfer matrix, and its spectrum is read off from $Z(n)$ and $Z(2n)$, which blocking does not change\\
+4. A rich class of observables & Not needed. $Z(n)=\Tr\mathsf T^n$ contains every eigenvalue (Theorem~\ref{eh:thm:full})\\
+\hline
+\end{tabular}
+\end{center}
+\noindent Under 1 and 2 the rate on block observables is $\frac\gamma{\ell_+}\min\{1,\frac\delta{2A_*}\}$ (Theorem~\ref{sf:thm:gap}). For the full spectrum Theorem~\ref{eh:thm:full} gives at least half of it. With the weighted contraction in 1, $\gamma$ replaces $m_{\mathrm W}$ in both.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.72\textwidth}p{0.20\textwidth}@{}}
+\hline
+Coercivity on all response directions, uniform in the volume & DISPROVED\\
+Coercivity on one response direction; it does not imply decay & PROVED (Maxwell)\\
+$(\mathrm T)$ for the exact blocked measures, $C_N=\frac{\pi\sqrt N}2$ & PROVED\\
+$\mathcal E_{\rm ch}$ small suffices & DISPROVED\\
+$C_N(\mathcal E_{\rm ch}+\mathcal E_{\rm neu})\le1-\delta$ at one bounded physical scale, uniformly in $a$; entry; the mass gap & OPEN\\
+\hline
+\end{tabular}
+\end{center}
