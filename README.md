@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r24 (2026-12-28) · 812 pages · [PDF](release/yang-mills-v35-r24.pdf) · [single-file LaTeX](release/yang-mills-v35-r24-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r25 (2026-12-28) · 819 pages · [PDF](release/yang-mills-v35-r25.pdf) · [single-file LaTeX](release/yang-mills-v35-r25-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
@@ -14,7 +14,16 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 - **Yes, at strong coupling.** The lattice theory has a mass gap, uniformly in the volume (Theorem 0.5).
 - **Yes, in every finite box.** The gap is positive at every coupling, with an explicit lower bound that vanishes as the box grows (Section 20.24).
 - **Yes, given one estimate.** If the blocked theory satisfies a uniform Dobrushin condition at one bounded physical scale, the full lattice Hamiltonian has a gap uniform in the volume and the lattice spacing (Theorem 20.195). This implication is proved.
-- **Still to be shown.** That estimate, for SU(N) toward the continuum limit. Without it, a mass gap in the continuum is not proved.
+- **Yes, given one inequality in a finite box.** If 16 log Z(L⁴) − log Z((2L)⁴) ≤ 10⁻⁵ for one box size L, the infinite-volume lattice theory has a mass gap, with an explicit lower bound. If this holds in one box of fixed physical size for all small lattice spacings, the gap is uniform in the spacing (Theorem 20.202, Corollary 20.203). These implications are proved.
+- **Still to be shown.** One of these two estimates, for SU(N) toward the continuum limit. Without it, a mass gap in the continuum is not proved.
+
+## New in r25
+
+- **Status.** Unchanged for the continuum: the mass gap remains open for SU(N) toward the continuum limit.
+- **Section 20.28.** A finite-box theorem. The box-doubling inequality of Section 20.25 is no longer needed: one inequality between the partition functions of two finite tori implies a mass gap in infinite volume. The inequality is proved at strong coupling and open along the continuum trajectory. Positivity alone cannot prove it, and neither can a box of fixed lattice size. The proof of Theorem 20.195 was recomputed.
+- **Section 20.29.** Numerical. A Monte Carlo test of one box in SU(2). On 4⁴ at β = 1.9 the entropy is 0.0040(4), below the threshold 1/150 of Section 20.25. This is a coarse lattice, and it does not reach the condition of Section 20.28.
+
+Sections 20.28 and 20.29 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r24
 

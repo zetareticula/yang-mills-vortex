@@ -1,4 +1,4 @@
-Programs for Sections 20.17-20.27. They are tests, not proofs.
+Programs for Sections 20.17-20.29. They are tests, not proofs.
 - ir.py: exact test of the infrared bound on a chain, SU(2) and U(1).
 - avg.c: SU(2) slab between two slices of a 4D simulation, two replicas. Usage: avg L beta n thermalization slices sweeps seed. Numerical, small lattices.
 - exitchk.py: exact test of the doubled percolation bound on small Z_2 models.
@@ -15,3 +15,6 @@ Programs for Sections 20.17-20.27. They are tests, not proofs.
 - twist_gap.py: spectrum of the adjoint Laplacian in a twisted box. onestep_check.py: third-order term of one blocking step; running-coupling arithmetic.
 - gap-exact-tests.py: the gap bound from two partition functions, exact transfer matrices (Z_2, 3D) and Kaufman's formula (2D Ising). gap-free-field-test.py: the doubling inequality (M) for free fields.
 - response_check.py: coercivity on one response direction and the decay of its covariance, lattice Maxwell field.
+- finite-box-tests.py: exact tests of the extensivity lemma and the constant in the finite-box theorem (2D Ising, 4D free fields).
+- one-box-su2.c, one-box-analysis.py, one-box-data/: Monte Carlo test of one box, SU(2). Compile: gcc -O3 -march=native -ffast-math -fopenmp-simd one-box-su2.c -lm. The files r_L_beta.txt hold the pairs D1 D2; v2_1.0.txt is the check on 2^4. Numerical, coarse lattices.
+- flux-tube-estimate.py: estimate of the same quantity from winding flux tubes. Heuristic.
