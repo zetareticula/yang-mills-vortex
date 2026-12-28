@@ -1,0 +1,121 @@
+% Labels sa2:*. Uses bd:* and mg:cl:*.
+\subsection{Coupling ranges, the vacuum residual, and an analytic route}\label{sa2:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. $D_3(L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$, written $D_3(\beta;L)$; by Theorem~\ref{bd:thm} $D_3(\beta;L)\le\frac1{200}$ for one $L$ gives a mass gap at $\beta$, and $D_3(\beta;2L)\le155\,D_3(\beta;L)^2$. $\Theta$ is as in \S\ref{mg:cl:sec}; $D_3\le\Theta$. $\mathsf p_L$ is the mean plaquette on the torus $L^4$ (not a pressure).
+
+\paragraph{1. The two thresholds.} For $L\in\mathbb N$ put
+\[
+\beta_-(L)=\sup\{b:\ D_3(s;L)\le\tfrac1{200}\ \text{for all }0\le s\le b\},\qquad
+\beta_+(L)=\inf\{b:\ D_3(s;L)>\tfrac1{200}\ \text{for all }s\ge b\}.
+\]
+\begin{proposition}\label{sa2:thr}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $0<\beta_-(L)\le\beta_+(L)$, and $\beta_+(L)<\infty$ if $N$ is prime.
+\item $\beta_-(2L)\ge\beta_-(L)+3.6\cdot10^{-7}L^{-4}$ if $\beta_-(L)<\infty$. There is a gap at every $\beta<\beta_*:=\sup_L\beta_-(L)$, and at $\beta=\beta_-(L)$.
+\item Let $a(\cdot)$ be a continuous, strictly decreasing scale function with $a(\beta)\to0$, and $a\mapsto\beta(a)$ its inverse. If
+\begin{equation}\label{sa2:lim}
+\ell_*:=\limsup_{L\to\infty}\,L\,a\big(\beta_-(L)\big)<\infty ,
+\end{equation}
+then $D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for every $\mathsf L_0>\ell_*$ and all small $a$ with $\mathsf L_0/a\in\mathbb N$, and the physical gap is bounded below uniformly in $a$.
+\item Along $L=2^hL_1$ alone, \eqref{sa2:lim} holds if and only if $\log\frac1{a(\beta_-(2^hL_1))}\ge h\log2-C$ for all $h$. Then (iii) holds for the spacings $a=\mathsf L_0/(2^hL_1)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $D_3(0;L)=0$ and continuity. For $N$ prime the proof of Proposition~\ref{mg:cl:obs}(ii), with spatial torus $(2L)^3$, gives $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N$. (ii) For $s\le\beta_-(L)$, $D_3(s;2L)\le\frac{155}{200^2}=0.003875$. Since $\partial_\beta D_3(\beta;L')=96L'^4\,(\text{difference of two mean plaquettes})$, $|\partial_\beta D_3(\cdot;2L)|\le192\cdot16\,L^4$, and $0.001125/3072>3.6\cdot10^{-7}$. Theorem~\ref{bd:thm} gives the gap. (iii) For $L=\mathsf L_0/a$ large, $L\,a(\beta_-(L))<\mathsf L_0$, so $a(\beta_-(L))<a$, that is $\beta(a)<\beta_-(L)$. For the uniform gap the bound must be smaller than $\frac1{155}$ uniformly, which $\frac1{200}$ is. (iv) Take logarithms.
+\end{proof}
+\noindent So the step $\beta_-(2L)-\beta_-(L)$ is what has to be bounded below. A uniform physical gap needs, on average, $\frac{\log2}{\text{rate}}$: with $\frac{d\log(1/a)}{d\beta}=\frac{12\pi^2}{11N^2}-\frac{51}{121\beta}+\dots$ this is about $0.26$ for $SU(2)$ and $0.58$ for $SU(3)$ at large $\beta$. Proved is a step of order $L^{-4}$, and these steps have a finite sum. That is the exact distance between what is proved and the continuum statement.
+
+\noindent\emph{Which regions occur.} At fixed $L=\mathsf L_0/a$ the integral over $s\in[\beta_0,\beta(a)]$ passes only boxes of physical size $L\,a(s)\ge\mathsf L_0$. The region that is perturbative \emph{at the scale $L$} lies at $s>\beta(a)$, if $\mathsf L_0$ is not small in units of the correlation length. It is not entered. So there is no third, perturbative piece to be controlled, and no term $c\,s^{-1}L^{-4}$ along the path. Conversely an estimate $\int_{\beta_0}^\infty|\mathsf p_L-\mathsf p_{2L}|\,ds\le CL^{-4}$ with the constant that the criterion needs is \emph{false} at fixed $L$ for $N$ prime (DISPROVED), because $\Theta_\beta(L)\ge8D_0$ and $\liminf_{\beta\to\infty}\Theta_\beta(L)\ge24\log N$. The upper limit $\beta(a)$ is essential.
+
+\paragraph{2. The vacuum residual is controlled by $\Theta$.} Let $f=\lim L^{-4}\log Z(L^4)$, let $\lambda_0(L)$ be the largest eigenvalue on the spatial torus $L^3$, $r_L=\log\lambda_0(L)-fL^3$ and $R_L=\sum_{j\ge1}(\lambda_j/\lambda_0)^L$, so that $\log Z(L^4)-fL^4=L\,r_L+\log(1+R_L)$.
+\begin{proposition}\label{sa2:res}\emph{(PROVED, for every $\beta\ge0$)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\displaystyle L\,r_L+\log(1+R_L)=\frac1{16}\sum_{h\ge0}16^{-h}\,\Theta(2^hL)$.
+\item $r_L\ge0$ and $r_{2L}\le8\,r_L$. So $\mathcal V_L:=16L\,r_L-2L\,r_{2L}\ge0$.
+\item $0\le\mathcal V_L\le16L\,r_L\le\sum_{h\ge0}16^{-h}\Theta(2^hL)$. If $D_3(L)\le\frac1{200}$, then $\mathcal V_L\le16L\,r_L\le\Theta(L)+18\,D_3(L)^2\le1.1\,\Theta(L)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\log Z(L^4)-\frac1{16}\log Z((2L)^4)=\frac1{16}\Theta(L)$; iterate, $16^{-h}\log Z((2^hL)^4)\to fL^4$. (ii) $\log Z(2_k\vec X)\le2\log Z(\vec X)$ for every torus and direction. So $\log Z(\vec X)\ge f|\vec X|$; with $\vec X=T\times L^3$, $T\to\infty$, $r_L\ge0$. The same inequality in the three spatial directions, divided by $T$, gives $\log\lambda_0(2L)\le8\log\lambda_0(L)$. (iii) Drop $\log(1+R_L)\ge0$ in (i). If $D_3(L)=d\le\frac1{200}$, the bounds $e_r$ in the proof of Theorem~\ref{bd:thm} are $D_0(2L)\le2.02d^2$, $D_1(2L)\le8.3d^2$, $D_2(2L)\le34.8d^2$, $D_3(2L)\le155d^2$, so $\Theta(2L)=8D_0+4D_1+2D_2+D_3\le275\,d^2$. The same holds at every later scale, where $D_3$ is smaller by at least the factor $0.775$ each time. So $\sum_{h\ge1}16^{-h}\Theta(2^hL)\le\frac{275}{16}\,1.04\,d^2\le18\,d^2$, and $18d\le0.09$, $d\le\Theta(L)$.
+\end{proof}
+
+\noindent So the vacuum energy residual is not an independent obstacle. By the exchange of a space and a time direction it is a thermal quantity of the other transfer matrices, and it is bounded by the same $\Theta$ that the criterion bounds. This answers the question of a sign: $r_L\ge0$ and $\mathcal V_L\ge0$, from positivity of the transfer matrices alone. (Exact test: two-dimensional Ising model, $24$ cases on both sides of the transition; the analogue of (i) holds up to the truncation of the sum.)
+
+\noindent\emph{The response identity, with its normalization.} With $\hat{\mathsf p}_L$ the mean plaquette in the ground state on the spatial torus $L^3$ (average over all six orientations), $\partial_\beta\log\lambda_0(L)=6L^3(\hat{\mathsf p}_L-1)$, and where $f$ is differentiable
+\begin{equation}\label{sa2:resp}
+\partial_\beta\mathcal V_L=96\,L^4\,\big(\hat{\mathsf p}_L-\hat{\mathsf p}_{2L}\big).
+\end{equation}
+The bulk part cancels exactly. The factor $96L^4$ does \emph{not} cancel. A version with $\hat{\mathsf p}_L-\hat{\mathsf p}_{2L}$ alone on the right side is wrong by this factor. So a local response bound of the form $|\hat{\mathsf p}_L-\mathsf p_\infty|\le C\,\Theta\log\frac1\Theta$ gives only $C\,L^4\,\Theta\log\frac1\Theta$ for $\partial_\beta\mathcal V_L$. For the inequality $(\mathrm K)$ of item 3 the local bound has to be $C\,L^{-4}\,\Theta\log\frac1\Theta$.
+
+\paragraph{3. An analytic route to the flow inequality.} Here $(\mathrm K)$ is the inequality $\partial_\beta\Theta\le K\,\Theta\log\frac1\Theta$ where $\Theta$ is below the threshold, and the same for $D_3$. If $\int K\,d\beta\le\log\frac1a+C$ from strong coupling to $\beta(a)$, integration of $\frac d{d\beta}\log\log\frac1\Theta\ge-K$ gives the estimate in one physical box. The factor $\Theta\log\frac1\Theta$ in $(\mathrm K)$ is what complex analysis gives for a function without zeros.
+\begin{lemma}\label{sa2:har}\emph{(PROVED)}
+Let $s\in\mathbb R$, $w>0$, and let $z\mapsto D(z)$ be holomorphic in $|z-s|<w$, real on the real axis, without zeros and with $|D|<1$. Then $|D'(s)|\le\frac2w\,|D(s)|\log\frac1{|D(s)|}$.
+\end{lemma}
+\begin{proof}
+$U=-\log|D|$ is positive and harmonic in the disc. Harnack's inequality gives $|\nabla U(s)|\le\frac2wU(s)$.
+\end{proof}
+\noindent The condition on zeros cannot be dropped: $D(x)=(x-\epsilon)^2$ at $x=0$ violates the bound as $\epsilon\to0$. To get the correct rate, use the complexified size of the box in physical units. For $\alpha\in(0,1)$, $B>0$ let
+\[
+\Omega_B=\{u\in\mathbb C:\ \Re u>B|u|^\alpha\} ,
+\]
+the right half plane without a thin region at its edge.
+\begin{theorem}\label{sa2:thm}\emph{(PROVED implication; CONDITIONAL on $(\mathrm Z)$)}
+Let $\beta_1$ be in the cluster expansion region, $D_3(\beta_1;L)\le e^{-\sigma L/2}$ for $L\ge L_1$, $\sigma>0$, and let $\beta_2>\beta_1$. Let $a(z)$ be a scale function: positive and decreasing to $0$ on $[\beta_2,\infty)$, holomorphic and injective on a domain $\mathcal N\supset[\beta_2,\infty)$ with $a(\mathcal N)\supset\{v:\Re v>0,\ |v|<e^\rho a(\beta_2)\}$, $\rho>0$. Suppose there are $A,B,w>0$ and $\alpha\in(0,1)$ such that for all $L\ge L_1$:
+\begin{enumerate}[label=\textup{(Z\arabic*)},nosep]
+\item $D_3(\cdot\,;L)$ continues holomorphically to the $w$-neighbourhood of $[\beta_1,\beta_2]$, without zeros and with $|D_3|\le e^{AL^\alpha}$;
+\item $D_3(\cdot\,;L)$ continues holomorphically to $\{z\in\mathcal N:\ u=L\,a(z)\in\Omega_B,\ |u|<e^\rho L\,a(\beta_2)\}$, without zeros and with $|D_3|\le e^{A(1+|u|^\alpha)}$.
+\end{enumerate}
+Then there are $\mathsf L_0$ and $\vartheta<\frac1{200}$ with $D_3(\beta(a);\mathsf L_0/a)\le\vartheta$ for all small $a$, $\mathsf L_0/a\in\mathbb N$. So the physical mass gap is bounded below uniformly in $a$.
+\end{theorem}
+\begin{proof}
+Constants $c_i,C_i>0$ depend on $\sigma,A,B,\alpha,w,\rho,\beta_1,\beta_2$ and $a(\beta_2)$, not on $L$ or $\mathsf L_0$.
+
+\emph{Crossover.} $U_1=AL^\alpha-\log|D_3|$ is nonnegative and harmonic in the $w$-neighbourhood of $[\beta_1,\beta_2]$, and $U_1(\beta_1)\ge\frac\sigma2L$. A chain of discs gives $U_1(\beta_2)\ge c_1L$. So $-\log D_3(\beta_2;L)\ge c_1L-AL^\alpha\ge\frac{c_1}2L$ for large $L$.
+
+\emph{Weak coupling.} Let $\kappa=\cos\frac{\pi\alpha}2$, so $\Re u^\alpha\ge\kappa|u|^\alpha$ for $\Re u>0$. In the variable $u$ let $R=L\,a(\beta_2)$ and $U=A(1+\kappa^{-1}\Re u^\alpha)-\log|D_3|$. $U$ is nonnegative and harmonic in $\Omega_B\cap\{|u|<e^\rho R\}$, and $U(R)\ge c_2R$.
+
+\emph{(a) $U$ on the arc $|u|=R$.} Put $v=u/R$, $\varepsilon=R^{\alpha-1}$, $H=\{\Re v>0,\ \frac12<|v|<e^\rho\}$, and let $b$ be a small closed disc in $H$ with centre $1$. For large $R$, $b$ lies in the domain of $U$, and $U\ge c_3R$ on $b$ by Harnack. Let $w_0$ be harmonic in $H\setminus b$, equal to $1$ on $\partial b$ and $0$ on $\partial H$. Then $w_0\le C_1\Re v$ in $H\setminus b$, and $w_0\ge c_4\Re v$ on $|v|=1$ outside $b$, by Hopf's lemma at the flat part of the boundary. Let $w_1=w_0-\kappa^{-1}C_1B\,\varepsilon\,\Re v^\alpha$. On the curve $\partial\Omega_B$, that is $\Re v=B\varepsilon|v|^\alpha$, $w_1\le0$; on $|v|=\frac12$ and $|v|=e^\rho$ also $w_1\le0$; on $\partial b$, $w_1\le1$. By the maximum principle $U\ge c_3R\,w_1$. So on $|u|=R$ inside $\Omega_B$
+\[
+U\ \ge\ c_5\,R\,(\Re v-C_2\varepsilon) .
+\]
+\emph{(b) Down to $\mathsf L_0$.} Let $B'=\kappa^{-1}\max\{B,C_2\}$ and $h(u)=\Re u-B'\Re u^\alpha$, harmonic for $\Re u>0$. On $\partial\Omega_B$, $h\le B|u|^\alpha-B'\kappa|u|^\alpha\le0$. On $|u|=R$, $h\le R(\Re v-C_2\varepsilon)$. So $U\ge c_5h$ on the boundary of $\Omega_B\cap\{|u|<R\}$, and hence inside. At $z=\beta(a)$ and $L=\mathsf L_0/a$ one has $u=\mathsf L_0$, so
+\[
+\log\frac1{D_3(\beta(a);\mathsf L_0/a)}\ \ge\ c_5\big(\mathsf L_0-B'\mathsf L_0^\alpha\big)-A\big(1+\kappa^{-1}\mathsf L_0^\alpha\big).
+\]
+The right side does not depend on $a$ and tends to infinity with $\mathsf L_0$. Choose $\mathsf L_0$ so that it is larger than $\log200$.
+\end{proof}
+\noindent\emph{Remarks.} (a) \emph{Why a half plane.} Rotating the phase of $a$ by less than $\frac\pi2$ keeps $\Re(La)>0$. With $a\approx e^{-c\beta}$ this is the strip $|\Im\beta|<\frac\pi{2c}$, $c=\frac{12\pi^2}{11N^2}$: half width $\frac{11N^2}{24\pi}$, that is $0.58$ for $SU(2)$ and $1.31$ for $SU(3)$. The factor in Harnack's inequality for that strip is exactly the rate $c$ of asymptotic freedom. With a narrower strip the same argument gives only a lower bound for the physical mass that vanishes like a power of $a$. (b) \emph{$(\mathrm Z)$ is not empty.} HEURISTIC and NUMERICAL: for a gas of free particles of mass $m$ in the box, $D_3=2\sum_{k\in\mathbb Z^3}\operatorname{artanh}\exp(-\sqrt{u^2+\pi^2k^2})$ with $u=mL$. For $\alpha=\frac12$ and $B=1,\dots,3$ the argument principle on $|u|<40$ finds no zeros in $\Omega_B$. So $(\mathrm Z2)$ is what a massive scaling theory with one stable particle would satisfy. This is not evidence for it in $SU(N)$. (c) \emph{Zeros and phase transitions.} $(\mathrm Z1)$ for every $\beta_2$, with $w$ depending on $\beta_2$, gives a gap at every lattice coupling. Since four-dimensional $U(1)$ is massless at weak coupling \cite{Gut80,FS82}, there $(\mathrm Z1)$ must fail: zeros or singularities of $D_3(\cdot;L)$ come arbitrarily close to the real axis as $L\to\infty$, or the bound on its size fails. Whether this happens for $SU(N)$ is the open question. (d) No perturbation theory is used. $(\mathrm Z)$ is OPEN for $SU(N)$.
+
+\paragraph{4. From the trace bound to every limit state, in detail.} Let $\mathsf T$ be the transfer matrix on a spatial torus $\mathsf V$, $e_0$ the normalized ground state, $x_n=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$, $m=\log(\lambda_0/\lambda_1)$. For a bounded function $F$ of the links with time coordinates in $[0,s]$ let $\mathsf A_F$ be the operator with the kernel of $\mathsf T^s$ with $F$ inserted, and $\langle F\rangle_0=\lambda_0^{-s}(e_0,\mathsf A_Fe_0)$.
+\begin{lemma}\label{sa2:gs}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\|\mathsf A_F\|\le\|F\|_\infty\lambda_0^s$.
+\item For the torus of time extent $n>s$, $|\langle F\rangle_n-\langle F\rangle_0|\le2\|F\|_\infty\,x_{n-s}$.
+\item If $F$ has time support in $[0,s]$ and $G$ in $[s+t,s+t+s']$, $t\ge0$, then $|\langle FG\rangle_0-\langle F\rangle_0\langle G\rangle_0|\le\|F\|_\infty\|G\|_\infty\,e^{-mt}$.
+\end{enumerate}
+The constants do not depend on $\mathsf V$, $s$ or $s'$.
+\end{lemma}
+\begin{proof}
+(i) The kernel of $\mathsf A_F$ is bounded by $\|F\|_\infty$ times the positive kernel of $\mathsf T^s$, so $|(\phi,\mathsf A_F\psi)|\le\|F\|_\infty(|\phi|,\mathsf T^s|\psi|)$. (ii) $\langle F\rangle_n=\Tr(\mathsf T^{n-s}\mathsf A_F)/\Tr\mathsf T^n=(1+x_n)^{-1}\sum_j(\lambda_j/\lambda_0)^{n-s}f_j$ with $f_j=\lambda_0^{-s}(e_j,\mathsf A_Fe_j)$, $|f_j|\le\|F\|_\infty$, $f_0=\langle F\rangle_0$. The difference is at most $\|F\|_\infty(x_n+x_{n-s})\le2\|F\|_\infty x_{n-s}$. (iii) Let $\mathsf P$ be the projection on $e_0^\perp$. The left side is $\lambda_0^{-s-t-s'}(\mathsf A_F^*e_0,\mathsf P\mathsf T^t\mathsf P\,\mathsf A_Ge_0)$, up to the time order. Use (i) and $\|\mathsf P\mathsf T^t\mathsf P\|\le\lambda_0^te^{-mt}$.
+\end{proof}
+\begin{proposition}\label{sa2:lims}\emph{(PROVED)}
+Let the hypothesis of Theorem~\ref{bd:thm} hold, $L_h=2^hL_0$, and let $\langle\cdot\rangle$ be any limit of the states on the tori $L_h^4$. For bounded $F,G$ with bounded supports let $d(F,G)$ be the largest gap between the projections of the two supports on a coordinate axis, and $0$ if all projections overlap. Then $|\Cov(F,G)|\le\|F\|_\infty\|G\|_\infty e^{-m_0d(F,G)}$, the vacuum is unique, and the transfer matrix has a gap at least $m_0$.
+\end{proposition}
+\begin{proof}
+Let the largest gap be $t$, in direction $i$. The tori and the action are invariant under the hypercubic group, so take $i$ as time in the torus $(2L_h)^4$. $F$, $G$ and $FG$ have time supports of length at most $s_*$, independent of $h$. For $L_h\ge s_*$, Lemma~\ref{sa2:gs}(ii) with $n=2L_h$ bounds the error of the three means by $2\|\cdot\|_\infty x_{2L_h-s_*}\le2\|\cdot\|_\infty x_{L_h}$, and $x_{L_h}\le e^{D_3(L_h)}-1\to0$ on the spatial torus $(2L_h)^3$. In the ground state use (iii) with $m\ge m_0$. Let $h\to\infty$ along the subsequence. A limit is translation invariant and reflection positive, as the tori are. For $F$ with time support in $[0,s]$, the supports of $\theta\bar F$ and $\tau_tF$ have distance at least $t$ in time, so $(\mathsf P^\perp F,\mathsf T_t\mathsf P^\perp F)\le\|F\|_\infty^2e^{-m_0t}$ for all $t$, on a dense set of vectors. By Lemma~\ref{w:lem:gap} the gap is at least $m_0$; so the eigenvalue $1$ is simple.
+\end{proof}
+\noindent \emph{Supports.} The distance is between the supports, not between reference points. If $F$ and $G$ are placed at reference times $t_F<t_G$ and have extents $s_F$ (after $t_F$) and $s_G$ (before $t_G$), then $t=t_G-t_F-s_F-s_G$, and in terms of $t_G-t_F$ the constant is $\|F\|_\infty\|G\|_\infty e^{m_0(s_F+s_G)}$. For supports that interlock, so that the gaps on all four axes vanish or are small, the $\ell_\infty$ distance of the sets can be larger than $d(F,G)$; the bound is proved with $d(F,G)$. In Theorem~\ref{mg:cl:thm}(iii) $d_\infty$ is stated with this distance, as it is for boxes in Theorem~\ref{w:thm:gapclus}. $F,G$ need not be gauge invariant, because $\mathsf T$ contains the integral over the time-like links.
+
+\paragraph{5. Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.72\textwidth}p{0.20\textwidth}@{}}
+\hline
+$\beta_-(L)$, $\beta_+(L)$; $\beta_-(2L)>\beta_-(L)$; the limit superior criterion \eqref{sa2:lim} & PROVED\\
+$r_L\ge0$; $\mathcal V_L\le1.1\,\Theta(L)$ in the region of the criterion & PROVED\\
+$\int_{\beta_0}^\infty|\mathsf p_L-\mathsf p_{2L}|\,ds$ small enough at fixed $L$ ($N$ prime) & DISPROVED\\
+Response bound for $\partial_\beta\mathcal V_L$ without the factor $L^4$ & needs $CL^{-4}$ locally; OPEN\\
+$(\mathrm Z)$ $\Rightarrow$ the estimate in one physical box $\Rightarrow$ uniform physical gap & PROVED implication\\
+Trace bound $\Rightarrow$ ground state $\Rightarrow$ clustering in every limit state & PROVED\\
+$(\mathrm Z)$; $\sup_{a<a_0}D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for $SU(N)$; the continuum mass gap & OPEN\\
+\hline
+\end{tabular}
+\end{center}

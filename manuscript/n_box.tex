@@ -1,0 +1,61 @@
+% Labels bd:*. Replaces the criterion of \S\ref{mg:cl:sec} by a weaker one.
+\subsection{A sharper finite-box theorem}\label{bd:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. Notation of \S\ref{mg:cl:sec}. For $0\le r\le3$ let $D_r(L)=2\log Z_r(L)-\log Z_{r+1}(L)\ge0$, $Z_r(L)$ the partition function of the torus with $r$ sides $2L$ and $4-r$ sides $L$. Then
+\begin{equation}\label{bd:Theta}
+\Theta(L)=8D_0(L)+4D_1(L)+2D_2(L)+D_3(L)\ \ge\ 8D_0(L).
+\end{equation}
+So the condition $(\mathrm F)$, $\Theta\le10^{-5}$, needs $D_0\le1.25\cdot10^{-6}$. The NUMERICAL value $D_0(4)=0.0040(4)$ for $SU(2)$ at $\beta=1.9$ gives $\Theta(4)\ge0.032(3)$: there $(\mathrm F)$ fails, by a factor of about $3200$. $(\mathrm F)$ is, however, much stronger than necessary. Only the last term of \eqref{bd:Theta} is needed, and the threshold can be raised to $\frac1{200}$.
+\begin{theorem}\label{bd:thm}\emph{(PROVED)}
+Let $\beta\ge0$ and suppose that for one integer $L_0\ge1$
+\[
+(\mathrm F_3)\qquad d_0:=D_3(L_0)=2\log Z\big(L_0\times(2L_0)^3\big)-\log Z\big((2L_0)^4\big)\ \le\ \tfrac1{200}.
+\]
+Put $L_h=2^hL_0$ and $m_0=\frac1{L_0}\log\frac1{155\,d_0}>0$. Then
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $D_3(L_h)\le\frac1{155}e^{-m_0L_h}$ for all $h$;
+\item the transfer matrix on the spatial torus $(2L_h)^3$ has a gap at least $m_0$, for all $h$;
+\item every limit state of the tori $L_h^4$ satisfies the conclusions of Theorem~\ref{mg:cl:thm}(iii) with this $m_0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{One step.} Let $d=D_3(L)$ and let $e_r=D_r(2L)$: time extent $2L$, $r$ transverse sides $4L$, the others $2L$. Let $\vec B$ be the torus with $B_i=L$ and all other sides $2L$, $\vec B'=2_i\vec B=(2L)^4$, $K=\{k_1,\dots,k_r\}\not\ni i$ and $K_t=\{k_{t+1},\dots,k_r\}$. By definition $\log Z(2_k\vec X)=2\log Z(\vec X)-\mathsf D_k(\vec X)$ for every torus $\vec X$. Used for the directions $k_1,k_2,\dots$ one after the other, this gives the identity
+\[
+\log Z(2_K\vec B')=2^r\log Z(\vec B')-\sum_{t=1}^r2^t\,\mathsf D_{k_t}(2_{K_t}\vec B') .
+\]
+In $2_{K_t}\vec B'$ the side $k_t$ is $2L$, $r-t$ sides are $4L$ and the others are $2L$. So $\mathsf D_{k_t}(2_{K_t}\vec B')=e_{r-t}$ by the hypercubic symmetry. Also $\log Z(2_K\vec B)\le2^r\log Z(\vec B)$. Hence
+\begin{equation}\label{bd:a}
+\mathsf D_i(2_K\vec B)\ \le\ a_r:=2^rd+\sum_{t=1}^r2^t\,e_{r-t}.
+\end{equation}
+$2_K\vec B$ has time extent $L$. The torus with the same transverse sides and time extent $2L$ has the same transfer matrix, so with $x\le e^{a_r}-1$ at extent $L$,
+\begin{equation}\label{bd:e}
+e_r\ \le\ 2\log\big(1+(e^{a_r}-1)^2\big).
+\end{equation}
+\eqref{bd:a} and \eqref{bd:e} determine bounds for $e_0,e_1,e_2,e_3$ in this order, starting from $d$ alone; $a_r$ contains only $e_0,\dots,e_{r-1}$. Replace $2\log(1+u)$ by the larger $2u$, and let $G(d)$ be the resulting bound for $e_3=D_3(2L)$. By induction in $r$ all $a_r/d$ and all bounds for $e_r/d^2$ are increasing in $d$, because $(e^a-1)/a$ is. At $d=\frac1{200}$ the bounds are $e_0\le5.03\cdot10^{-5}$, $e_1\le2.07\cdot10^{-4}$, $e_2\le8.68\cdot10^{-4}$, $e_3\le3.855\cdot10^{-3}=154.2\,d^2$. So $G(d)\le155\,d^2$ for $d\le\frac1{200}$. So
+\[
+D_3(2L)\le155\,D_3(L)^2\qquad\text{if }D_3(L)\le\tfrac1{200},
+\]
+and then $D_3(2L)\le\frac{155}{200}D_3(L)<\frac1{200}$.
+
+\emph{(i)} By induction $155\,D_3(L_h)\le(155\,d_0)^{2^h}=e^{-m_0L_h}$. \emph{(ii)} With time extent $L_h$ and spatial torus $(2L_h)^3$, $e^{-L_hm}\le e^{D_3(L_h)}-1\le1.003\,D_3(L_h)\le e^{-m_0L_h}$. \emph{(iii)} On the torus $(2L_h)^4$ and with time extent $L_h$, half of the side, $x\le e^{D_3(L_h)}-1\to0$. The rest is the proof of Corollary~\ref{mg:cor:unif}.
+\end{proof}
+\noindent\emph{Remarks.} (a) No doubling hypothesis is used. (b) The fixed point of the recursion \eqref{bd:a}, \eqref{bd:e} is $1/161$, so $\frac1{200}$ is close to what this argument can give. (c) By $D_3\le\Theta$ the theorem contains Theorem~\ref{mg:cl:thm}, apart from the constants. (d) All consequences of \S\ref{mg:cl:sec} hold with $D_3\le\frac1{200}$ in place of $\Theta\le10^{-5}$: the uniform physical gap $m_{\rm phys}\ge\mathsf L_0^{-1}\log\frac1{155\vartheta}$ if $\sup_{a<a_0}D_3(\mathsf L_0/a)\le\vartheta\le\frac1{200}$; the openness of the gapped set; the obstruction by $U(1)$. (e) The derivative identity keeps its form: with $\mathsf p$ the mean plaquette on the two tori,
+\[
+\partial_\beta D_3(L)=96L^4\big(\mathsf p_{L\times(2L)^3}-\mathsf p_{(2L)^4}\big),
+\]
+since both $2\times$ the first torus and the second have $96L^4$ plaquettes. (f) In words: $D_3$ is the thermal entropy at temperature $1/L$ in a spatial box of side $2L$. In that box a flux tube that winds around space has length $2L$, so (HEURISTIC) the glueball gas dominates.
+
+\noindent\emph{Tests, exact formulas.} The bounds \eqref{bd:e} were compared with the exact values in the two-dimensional Ising model (one transverse direction; $818$ cases, no violation, largest ratio $0.50$) and for free fields in $d=4$ (no violation). They are tests, not proofs. Programs and data: \texttt{anc/transfer}.
+
+\noindent NUMERICAL, $SU(2)$, Wilson action, method of \S\ref{bx:sec}, on the smallest box $L_0=2$, that is the tori $2\times4^3$ and $4^4$ (threshold $0.005$):
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\hline
+$\beta$ & 0.7 & 0.8 & 0.9 & 1.0 & 1.4 & 1.6\\
+$D_3(2)$ & 0.00035(2) & 0.00100(6) & 0.00258(14) & 0.0052(3) & 0.074(5) & 0.20(2)\\
+$480\,u^8$ & 0.00036 & 0.00100 & 0.0024 & 0.0053 & --- & ---\\
+\hline
+\end{tabular}
+\end{center}
+The last line is the leading term of the character expansion, $u=I_2(\beta)/I_1(\beta)$: closed loops of four links of the spatial torus $4^3$, times the time circle of length $2$. There are $192$ plaquettes and $48$ straight loops around the torus, each with weight $u^8$, and $\log Z(2\times4^3)$ enters twice. It agrees with the simulation without a free parameter. So for $SU(2)$ the hypothesis $(\mathrm F_3)$ holds numerically at $\beta=0.9$ already on $4^4$, by many standard deviations, and is at the threshold near $\beta=1.0$. This is strong coupling, and it is not a proof: a proof at such $\beta$ would need a rigorous bound of the remainder of the expansion on these two tori.
+
+\paragraph{Status.} The criterion: PROVED. $(\mathrm F_3)$ in one physical box, uniformly along $\beta(a)\to\infty$, for $SU(N)$; the continuum mass gap: OPEN.

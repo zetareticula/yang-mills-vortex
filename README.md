@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r25 (2026-12-28) · 819 pages · [PDF](release/yang-mills-v35-r25.pdf) · [single-file LaTeX](release/yang-mills-v35-r25-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r26 (2026-12-28) · 825 pages · [PDF](release/yang-mills-v35-r26.pdf) · [single-file LaTeX](release/yang-mills-v35-r26-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
@@ -14,8 +14,17 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 - **Yes, at strong coupling.** The lattice theory has a mass gap, uniformly in the volume (Theorem 0.5).
 - **Yes, in every finite box.** The gap is positive at every coupling, with an explicit lower bound that vanishes as the box grows (Section 20.24).
 - **Yes, given one estimate.** If the blocked theory satisfies a uniform Dobrushin condition at one bounded physical scale, the full lattice Hamiltonian has a gap uniform in the volume and the lattice spacing (Theorem 20.195). This implication is proved.
-- **Yes, given one inequality in a finite box.** If 16 log Z(L⁴) − log Z((2L)⁴) ≤ 10⁻⁵ for one box size L, the infinite-volume lattice theory has a mass gap, with an explicit lower bound. If this holds in one box of fixed physical size for all small lattice spacings, the gap is uniform in the spacing (Theorem 20.202, Corollary 20.203). These implications are proved.
+- **Yes, given one inequality in a finite box.** If 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/200 for one box size L, the infinite-volume lattice theory has a mass gap, with an explicit lower bound (Theorem 20.207). If this holds in one box of fixed physical size for all small lattice spacings, the gap is uniform in the spacing (Section 20.30, remark (d)). These implications are proved.
 - **Still to be shown.** One of these two estimates, for SU(N) toward the continuum limit. Without it, a mass gap in the continuum is not proved.
+
+## New in r26
+
+- **Status.** Unchanged for the continuum: the mass gap remains open for SU(N) toward the continuum limit.
+- **Section 20.30.** A sharper finite-box theorem. The condition of Section 20.28 is replaced by a weaker one, with the threshold 1/200 instead of 10⁻⁵. Numerically, SU(2) satisfies it on 2×4³ and 4⁴ up to β = 0.9, which is strong coupling. This is not a proof.
+- **Section 20.31.** The two threshold couplings of a box; the finite-volume vacuum energy is controlled by the same quantity; a condition on complex zeros that implies the estimate in one physical box (the implication is proved, the condition is open); a detailed proof of clustering in every limit state.
+- **Corrections to r25.** In the simulation of Section 20.29 the condition of Section 20.28 fails, by a factor of about 3200; r25 said only that it was not reached. The distance in Theorem 20.202 (iii) is now defined: it is the largest gap between the supports along a coordinate axis.
+
+Sections 20.30 and 20.31 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r25
 

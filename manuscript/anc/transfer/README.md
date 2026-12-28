@@ -1,4 +1,4 @@
-Programs for Sections 20.17-20.29. They are tests, not proofs.
+Programs for Sections 20.17-20.31. They are tests, not proofs.
 - ir.py: exact test of the infrared bound on a chain, SU(2) and U(1).
 - avg.c: SU(2) slab between two slices of a 4D simulation, two replicas. Usage: avg L beta n thermalization slices sweeps seed. Numerical, small lattices.
 - exitchk.py: exact test of the doubled percolation bound on small Z_2 models.
@@ -18,3 +18,6 @@ Programs for Sections 20.17-20.29. They are tests, not proofs.
 - finite-box-tests.py: exact tests of the extensivity lemma and the constant in the finite-box theorem (2D Ising, 4D free fields).
 - one-box-su2.c, one-box-analysis.py, one-box-data/: Monte Carlo test of one box, SU(2). Compile: gcc -O3 -march=native -ffast-math -fopenmp-simd one-box-su2.c -lm. The files r_L_beta.txt hold the pairs D1 D2; v2_1.0.txt is the check on 2^4. Numerical, coarse lattices.
 - flux-tube-estimate.py: estimate of the same quantity from winding flux tubes. Heuristic.
+- sharper-box-tests.py: exact tests of the theorem with the threshold 1/200 (2D Ising, 4D free fields), its constants, and flux-tube estimates.
+- one-box-su2-d3.c, one-box-d3-data/: Monte Carlo for time extent n and spatial side M. Usage: one-box-su2-d3 M beta outer inner seed seconds n. The files s_beta.txt are for 2 x 4^3; evaluate with one-box-analysis.py. Numerical.
+- residual-and-zeros-tests.py: identity for the vacuum residual (2D Ising); count of zeros of D_3 for a free massive gas at complex box size.
