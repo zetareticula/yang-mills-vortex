@@ -1,0 +1,40 @@
+% Labels tt:*. Uses bd:*, sa2:*, pc:*.
+\subsection{Three checks: winding tubes, complex zeros, and a lattice frustum}\label{tt:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. Notation of \S\ref{sa2:sec}.
+
+\paragraph{1. Which finite-size effect is the largest at strong coupling.} $\log Z(L^4)-fL^4=L\,r_L+\log(1+R_L)$ has a vacuum part and a thermal part.
+\begin{proposition}\label{tt:tube}\emph{(PROVED)}
+For $SU(N)$ and fixed $L\ge5$, as $\beta\to0$, $\ L\,r_L/\log(1+R_L)\to3$. Both parts are of the order $u^{4L}$, where $u\sim c_N\beta$ is the leading character coefficient of the fundamental representation.
+\end{proposition}
+\begin{proof}
+In the character expansion the terms of $\log Z$ that do not wind around the torus are those of $fL^4$. A term that winds around axis $i$ meets each of the $L$ slabs across this axis in plaquettes that contain the direction $i$. In one slab they form a closed chain of transverse links, with at least $4$ links, because a transverse loop that winds has at least $L\ge5$. So the area is at least $4L$. Equality holds only for the straight tube over one transverse plaquette, whose weight is $u^{4L}$ to leading order (the tube is a torus, so no power of the dimension appears). There are $3L^3$ positions for each axis, times $2$ orientations for $N\ge3$. Tubes along the time axis give $\log(1+R_L)$, those along the three spatial axes give $L\,r_L$, by the same count on $T\times L^3$, $T\to\infty$.
+\end{proof}
+\noindent So the vacuum part does not decay like the exponential of $-L^2$. A sheet of area $L^2$ also winds, but for $L\ge5$ it costs more than a tube. In the inequality $(\mathrm K)$ of \S\ref{sa2:sec} the ratio of the two sides tends to $u'/(u\log\frac1u)$, not to zero. \emph{Exact test:} in the two-dimensional Ising model above the transition the ratio predicted by the same count is $1$; in nine cases it is between $0.90$ and $0.999$.
+
+\paragraph{2. Complex zeros of the partition function.} Condition $(\mathrm Z)$ of Theorem~\ref{sa2:thm} excludes zeros of $D_3(\cdot;L)$ in a complex region. The idea that zeros which stay away from the real axis are a route to confinement is not new: it was proposed by Denbleyker, Du, Liu, Meurice and Zou \cite{DDLMZ10}, with reference to Tomboulis. They report that the zeros of $Z$ for $SU(2)$ on $4^4$ and $6^4$ stay more than $0.15$ from the real axis in $\beta$, and in \cite{DBDLMZ11} that those of $U(1)$ approach it near $\beta=1.0113$.
+
+NUMERICAL, $SU(2)$, reweighting of $2$ to $3\cdot10^7$ measurements to complex $\beta$: the nearest zero of $Z$ is at $1.780(1)\pm0.474(1)\,i$ on $2^4$ and at $2.073(1)\pm0.214(1)\,i$ on $3^4$, each in two independent runs. On $4^4$ no zero was found with $|\Im\beta|<0.137$, the range of the method. HEURISTIC: the zero on $3^4$ belongs to a box of size $L\sqrt\sigma\approx2$, smaller than the box that Theorem~\ref{bd:thm} needs. Not tested: zeros of $D_3$ itself, and whether the line of zeros reported in \cite{DDLMZ10} ends at a finite real part of $\beta$. If it continues to weak coupling inside the region of $(\mathrm Z2)$, that condition is false.
+
+\paragraph{3. A lattice frustum.} This is not the dependency frustum of Definition~\ref{w:def:frustum}. Let
+\[
+\mathfrak F_{L,H}=\{(x,t):0\le t\le H,\ |x|_\infty\le L+\lfloor Lt/H\rfloor\} ,
+\]
+with the links at $t=0$ and $t=H$ fixed and free lateral sides. Consider the bound
+\begin{equation}\label{tt:F}
+\operatorname{Osc}_{U_+}\E^{U_-,U_+}_{\mathfrak F}[F]\le C\,\|F\|_\infty\,\Xi(L,H,\beta)
+\end{equation}
+for observables near the small face. The question is whether the shape alone makes $\Xi$ decay exponentially in $H$. NUMERICAL (linear algebra, one component of a free massless gauge field, a two-dimensional reduction): it does not. The response of the electric field at the small face to a field of size $1$ on the large face, times $H$, is
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\hline
+ & $L=4$ & $8$ & $16$ & $24$\\
+\hline
+$H=L/2$ & 1.18 & 1.52 & 2.01 & 2.36\\
+$H=L$ & 1.42 & 1.77 & 2.23 & 2.55\\
+$H=2L$ & 1.34 & 1.56 & 1.83 & 2.00\\
+\hline
+\end{tabular}
+\end{center}
+so the response falls like $1/H$ up to a slow growth. With a mass $\frac12$ put in by hand it falls exponentially, from $0.19$ to $1.0\cdot10^{-5}$ over the same sizes at $H=L$. So the geometry gives no coercivity of its own. An exponential bound in \eqref{tt:F} has to come from the dynamics, and it is then an input of the kind of $(\mathrm E)$ in \S\ref{eh:sec}. If $H$ is counted in lattice units, a rate that is uniform in the spacing is also too much to ask: a finite physical mass $m_{\rm phys}$ corresponds to the rate $m_{\rm phys}a\to0$.
+
+\paragraph{4. The derivative form of $(\mathrm K)$.} If $\Theta_\beta(L)=F(La)+E_a(La)$ with a continuum function $F$, then $\partial_\beta\Theta$ at fixed $L$ is a scaling term $\frac{d\log a}{d\beta}\ell F'(\ell)$ plus the derivative of $E_a$ at fixed $\ell$. If $F$ decays like $e^{-m\ell}$, the scaling term gives the rate $\frac{12\pi^2}{11N^2}$. This is a consistency check. It presupposes the continuum function, its decay, that is the gap, and control of the second term relative to $\Theta\log\frac1\Theta$ for all $\ell\ge\mathsf L_0$, not only on compact intervals, because the flow starts at strong coupling, where $\ell$ is large. None of these is proved.

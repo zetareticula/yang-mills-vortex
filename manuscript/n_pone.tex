@@ -1,0 +1,83 @@
+% Labels pc:*. Uses bd:* and sa2:*.
+\subsection{\texorpdfstring{(P1$'$)}{(P1')} from one box, and what one loop gives}\label{pc:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. $D_3(L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$ is the quantity of Theorem~\ref{bd:thm}. That theorem gives clustering on the tori $L_h^4$ and in their limits. \hlink{w:hyp:P1}{(P1$'$)} asks for more: all periodic lattices with sides in $\ell\mathbb N$, of any shape, and sources with arbitrary connected hulls, with constants that do not depend on them. Here this is closed.
+\begin{theorem}[One box gives \textup{(P1$'$)}]\label{pc:thm}\emph{(PROVED implication)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Let $\beta\ge0$ and $D_3(\beta;L_0)\le\frac1{200}$ for one $L_0\in\mathbb N$. Put $\ell=32L_0$. Then on every torus with sides in $\ell\mathbb N$ and for all source data $(F,H_F)$, $(G,H_G)$
+\[
+|\Cov(F,G)|\le C\,K^n\,\|F\|_\infty\|G\|_\infty\,e^{-m_1d(H_F,H_G)},\qquad m_1=\frac{0.036}\ell ,
+\]
+$n$ the number of blocks of side $\ell$ that meet $H_F\cup H_G$, with absolute constants $C$, $K$.
+\item If $D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for one physical length $\mathsf L_0$ and all $a\le a_*$ with $\mathsf L_0/a\in\mathbb N$, then \hlink{w:hyp:P1}{(P1$'$)} holds for these spacings along the trajectory, at the physical scale $\ell=32\,\mathsf L_0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(ii) follows from (i) and Theorem~\ref{w:thm:P1clus}, (iii)$\Rightarrow$(i). For (i), all tori below have sides in $\ell\mathbb N$, $L_h=2^h\ell$, and for a direction $i$ let $x_i(t)=\sum_{j\ge1}(\lambda_j/\lambda_0)^t$ for the transfer matrix in direction $i$ on the given transverse torus, and $X_i=\log(1+x_i)$. So $\log Z=s_i\log\lambda_0+X_i(s_i)$, and for $s=s'+s''$ in direction $k$
+\begin{equation}\label{pc:split}
+\log Z(s')+\log Z(s'')-X_k(s')-X_k(s'')\ \le\ \log Z(s)\ \le\ \log Z(s')+\log Z(s'').
+\end{equation}
+
+\emph{Step 1: all shapes.} Let $\xi_h$ be the supremum of $X_i$ over all $i$ and all tori with $s_i\ge L_h$ and transverse sides at most $2L_h$, and $A_r$ the same with at most $r$ transverse sides in $(2L_h,4L_h]$ and the others at most $2L_h$. $X_i$ decreases in $s_i$, so take $s_i=L_h$. Split each of the $r$ long sides into two pieces in $\ell\mathbb N\cap[L_h,2L_h]$. By \eqref{pc:split}, used from above for the torus with $s_i=L_h$ and from below, one direction after the other, for the one with $s_i=2L_h$,
+\[
+X_i\le\mathsf D_i\le2^{r+1}\xi_h+\sum_{t=1}^r2^tA_{r-t} ,
+\]
+since each of the $2^r$ final pieces has $\mathsf D_i\le2X_i\le2\xi_h$, and each cost $X_k$ at level $t$ belongs to a torus with $s_k\ge L_h$ and at most $r-t$ transverse sides above $2L_h$. So $A_0=\xi_h$, $A_1\le6\xi_h$, $A_2\le24\xi_h$, $A_3\le96\xi_h$. Doubling $s_i$,
+\[
+\xi_{h+1}\le\big(e^{96\xi_h}-1\big)^2\le9305\,\xi_h^2\qquad\text{if }\xi_h\le10^{-4}.
+\]
+
+\emph{Step 2: the start.} For $h=0$ the transverse sides are $\ell$ or $2\ell$, so $\xi_0\le\max_rD_r(\ell)$. By the proof of Theorem~\ref{bd:thm} all $D_r(2L)$ are at most $155\,D_3(L)^2$, and $155\,D_3(2^jL_0)\le(\frac{155}{200})^{2^j}$. With $\ell=2\cdot16L_0$ this gives $\xi_0\le1.9\cdot10^{-6}$. So $9305\,\xi_h\le e^{-0.072\cdot2^h}$ for all $h$, and therefore, choosing $h'\ge h$ with $L_{h'}\le t<2L_{h'}$,
+\begin{equation}\label{pc:x}
+x_i(t)\le e^{96\xi_{h'}}-1\le0.011\,e^{-m_1t}\qquad\text{if }t\ge L_h\text{ and all transverse sides are at most }4L_h .
+\end{equation}
+Letting $t\to\infty$: every transfer matrix has a gap at least $m_1$.
+
+\emph{Step 3: geometry.} Each hull is connected, so it lies in a product of arcs of length at most $n\ell$, made of blocks. Let $t$ be the largest over the four axes of the shorter gap between the two arcs, attained on axis $i$. Then $t\ge d-2n\ell$. If $t<(2n+1)\ell$ the claim holds with $K$ large enough. Let $t\ge(2n+1)\ell$ and $a'=t+(2n+1)\ell\le2t$. On every axis both arcs lie in an arc of length at most $a'$.
+
+\emph{Step 4: reduction of the torus.} Let $h_0$ be minimal with $L_{h_0}\ge a'$, and let all sides be at most $4L_h$, $h\ge h_0$. Replace, one after the other, every side $s_j>L_h+a'$ by $L_h+a'$. The supports fit. As in Lemma~\ref{sa2:gs}(ii), both means of $O\in\{F,G,FG\}$ differ from the mean in the ground state of the transfer matrix in direction $j$ by at most $2\|O\|_\infty x_j(L_h)$, with the same transverse torus, and \eqref{pc:x} applies. Now all sides are at most $L_h+a'\le2L_h=4L_{h-1}$. Repeat down to $h_0$. The errors add up to at most $C\|F\|_\infty\|G\|_\infty e^{-m_1t}$. At the end all sides are at most $2L_{h_0}$, and on axis $i$ both gaps between the supports are still at least $t$.
+
+\emph{Step 5: the small torus.} Take $i$ as time, $\lambda_0=1$, $\mathsf T^s=\mathsf P_0+\mathsf R_s$, $\|\mathsf R_s\|\le e^{-m_1s}$, $\|\mathsf R_s\|_{\rm HS}^2=x_i(2s)$. With the gaps $t,t'\ge t$,
+\[
+\Tr\big(\mathsf T^{t'}\mathsf A_F\mathsf T^{t}\mathsf A_G\big)=\langle F\rangle_0\langle G\rangle_0+O\big(e^{-m_1t}+x_i(2t)\big)\|F\|_\infty\|G\|_\infty ,
+\]
+and the mean of $F$, of $G$, and the norm $\Tr\mathsf T^{s_i}$ differ from their ground state values by $O(x_i(2t))$. Since $2t\ge a'>L_{h_0-1}$ and all sides are at most $4L_{h_0-1}$, \eqref{pc:x} bounds $x_i(2t)$ by $e^{-2m_1t}$. ($h_0\ge1$, since $a'>\ell$.) So $|\Cov(F,G)|\le C\|F\|_\infty\|G\|_\infty e^{-m_1t}\le Ce^{2nm_1\ell}\|F\|_\infty\|G\|_\infty e^{-m_1d}$.
+\end{proof}
+\noindent \emph{Exact test} of \eqref{pc:split} and of Step 1: two-dimensional Ising model, one split direction, unequal pieces, $392$ cases, no violation, largest ratio $0.33$.
+\begin{corollary}\label{pc:cor}\emph{(PROVED)}
+For every $\beta<\beta_*=\sup_L\beta_-(L)$ (Proposition~\ref{sa2:thr}) the lattice theory at $\beta$ satisfies the bound of \textup{(P1$'$)} at some finite block scale $\ell(\beta)$. On compact subsets of $[0,\beta_*)$ one scale suffices.
+\end{corollary}
+\begin{proof}
+For $\beta<\beta_*$ there is $L$ with $D_3(\beta;L)\le\frac1{200}$; it stays below $\frac1{200}$ at $2^hL$. By continuity finitely many $L$ cover a compact set; if they are taken from one sequence $2^hL_1$ the largest one works for all. In general use for each of the finitely many $\ell_i$ the common multiple of the scales: the bound of (i) at the scale $\ell_i$ implies the one at any multiple of $\ell_i$, with the rate $m_1$ unchanged.
+\end{proof}
+\noindent So \textup{(P1$'$)}, the mass gap and $(\mathrm F_3)$ now hang on \emph{one} inequality in one physical box. It is OPEN for $SU(N)$ as $\beta(a)\to\infty$.
+
+\paragraph{The one-loop step in the Fourier representation.}
+Number the electric fluxes $e=(e_1,e_2,e_3)\in\Z_N^3$ by the integers $\varrho=e_1+Ne_2+N^2e_3\in\{0,\dots,N^3-1\}$, with the $e_i$ as digits in base $N$. Let $\Omega_\tau$ be the centre transformation with twist $\tau\in\Z_N^3$ and $Z^\tau=\Tr(\Omega_\tau\mathsf T^n)$. The weight of the mode $\varrho$ in the trace is the Fourier coefficient
+\begin{equation}\label{pc:fourier}
+p_\varrho=\frac1{N^3}\sum_{\tau\in\Z_N^3}z^{\,e\cdot\tau}\,\frac{Z^\tau}{Z^0},\qquad \sum_\varrho p_\varrho=1,\qquad \mathsf D\ \ge\ -\log\sum_\varrho p_\varrho^2 .
+\end{equation}
+The sectors $\tau\ne0$ are the part off the Cartan stratum: their flat fields have non-commuting holonomies $\Gamma_0\Gamma_1=z^t\Gamma_1\Gamma_0$.
+\begin{proposition}\label{pc:loop}\emph{(PROVED, $N$ prime)}
+Fix the number $\eta$ of blocking layers and the coarse size $L'$, and let $\beta\to\infty$. Then $Z^\tau/Z^0=O(\beta^{-\frac32(N-1)})$ for $\tau\ne0$, so $p_\varrho\to N^{-3}$ for every $\varrho$, and
+\[
+\liminf_{\beta\to\infty}D_3\big(\beta;3^\eta L'\big)\ \ge\ 3\log N .
+\]
+So the hypothesis of Theorem~\ref{pc:thm} is false after any fixed number of layers at weak coupling.
+\end{proposition}
+\begin{proof}
+The blocked and the fine partition functions are equal, so this is the proof of Proposition~\ref{mg:cl:obs}(ii) on the spatial torus $(2\cdot3^\eta L')^3$, with \eqref{pc:fourier} and $\sum_\varrho p_\varrho^2\to N^{-3}$.
+\end{proof}
+\noindent In words. The one-loop calculation around the flat fields can be done, and off the Cartan stratum it is even massive (Proposition~\ref{vq:prop:gap}). But it shows that the $N^3$ Fourier modes become \emph{degenerate}, where \textup{(P1$'$)} through Theorem~\ref{pc:thm} needs the mode $\varrho=0$ to carry all but a fraction $\frac1{200}$ of the weight. For $N=2$ the bound is $3\log2=2.08$ against $0.005$. The number of layers has to grow with $\beta$ until the box is large in physical units, and then one loop is no longer an approximation with a proved error. So \textup{(P1$'$)} is not closed by a one-loop iteration. (DISPROVED at any fixed number of layers in this form; OPEN at the physical scale.)
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.72\textwidth}p{0.20\textwidth}@{}}
+\hline
+$D_3\le\frac1{200}$ in one box $\Rightarrow$ clustering on all tori, all source hulls & PROVED\\
+The same in one physical box $\Rightarrow$ (P1$'$) on the trajectory & PROVED implication\\
+(P1$'$)-type bound at every lattice coupling $\beta<\beta_*$ & PROVED\\
+The input of the theorem after a fixed number of weak-coupling layers & DISPROVED\\
+$D_3\le\frac1{200}$ in one physical box as $a\to0$; (P1$'$) on the trajectory & OPEN\\
+\hline
+\end{tabular}
+\end{center}

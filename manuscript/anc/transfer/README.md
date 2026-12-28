@@ -1,4 +1,4 @@
-Programs for Sections 20.17-20.31. They are tests, not proofs.
+Programs for Sections 20.17-20.33. They are tests, not proofs.
 - ir.py: exact test of the infrared bound on a chain, SU(2) and U(1).
 - avg.c: SU(2) slab between two slices of a 4D simulation, two replicas. Usage: avg L beta n thermalization slices sweeps seed. Numerical, small lattices.
 - exitchk.py: exact test of the doubled percolation bound on small Z_2 models.
@@ -21,3 +21,7 @@ Programs for Sections 20.17-20.31. They are tests, not proofs.
 - sharper-box-tests.py: exact tests of the theorem with the threshold 1/200 (2D Ising, 4D free fields), its constants, and flux-tube estimates.
 - one-box-su2-d3.c, one-box-d3-data/: Monte Carlo for time extent n and spatial side M. Usage: one-box-su2-d3 M beta outer inner seed seconds n. The files s_beta.txt are for 2 x 4^3; evaluate with one-box-analysis.py. Numerical.
 - residual-and-zeros-tests.py: identity for the vacuum residual (2D Ising); count of zeros of D_3 for a free massive gas at complex box size.
+- all-tori-tests.py: constants and exact test (2D Ising) of the splitting inequality behind (P1') on all tori.
+- winding-ratio-test.py: vacuum part against thermal part of the finite-size effect, 2D Ising.
+- action-samples-su2.c, complex-zeros.py: samples of the SU(2) action and search for zeros at complex beta. Usage: action-samples-su2 L n beta seed seconds > file; complex-zeros.py file,beta,label. Numerical; zeros marked [noise] are not significant.
+- frustum-test.py: response of a free field across a lattice frustum, massless and massive.

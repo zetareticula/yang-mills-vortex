@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r26, December 28, 2026\thanks{Release r26 adds \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r27, December 28, 2026\thanks{Release r27 has a new abstract and adds \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -69,7 +69,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\Z_N$ in four dimensions. At strong coupling, in lattice units and uniformly in the volume, we prove: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The strong-coupling results are the first instance of a general mechanism: we prove that the same estimates, held uniformly along the continuum trajectory and joined to an order-of-limits and a one-scale hypothesis, isolate the vacuum of the theory on $\R^4$, reconstructed from a cited construction, and give confinement, with $m_A^2\asymp\rho_2^T$, $\sigma\asymp\rho_2^T(1-\cos2\pi/N)$ and $m_A\asymp\sqrt\sigma$. The paper is a roadmap to that conclusion: it identifies the estimates that remain to be established and develops tools toward them. The proposed argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and uses logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\Z_N$ in four dimensions. We prove, at strong coupling and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ in lattice units for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The machinery combines cluster expansions, reflection positivity, an exact renormalization-group blocking map that preserves the twist ratio, transfer-matrix and partition-function bounds on finite tori, and logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. The mass gap and confinement in the continuum limit are the goal of the program and are not proved here.
 \end{abstract}
 \phantomsection\label{nav:toc}\tableofcontents
 \begin{center}\fbox{\begin{minipage}{0.92\textwidth}\small
@@ -22324,7 +22324,7 @@ U\ \ge\ c_5\,R\,(\Re v-C_2\varepsilon) .
 \]
 The right side does not depend on $a$ and tends to infinity with $\mathsf L_0$. Choose $\mathsf L_0$ so that it is larger than $\log200$.
 \end{proof}
-\noindent\emph{Remarks.} (a) \emph{Why a half plane.} Rotating the phase of $a$ by less than $\frac\pi2$ keeps $\Re(La)>0$. With $a\approx e^{-c\beta}$ this is the strip $|\Im\beta|<\frac\pi{2c}$, $c=\frac{12\pi^2}{11N^2}$: half width $\frac{11N^2}{24\pi}$, that is $0.58$ for $SU(2)$ and $1.31$ for $SU(3)$. The factor in Harnack's inequality for that strip is exactly the rate $c$ of asymptotic freedom. With a narrower strip the same argument gives only a lower bound for the physical mass that vanishes like a power of $a$. (b) \emph{$(\mathrm Z)$ is not empty.} HEURISTIC and NUMERICAL: for a gas of free particles of mass $m$ in the box, $D_3=2\sum_{k\in\mathbb Z^3}\operatorname{artanh}\exp(-\sqrt{u^2+\pi^2k^2})$ with $u=mL$. For $\alpha=\frac12$ and $B=1,\dots,3$ the argument principle on $|u|<40$ finds no zeros in $\Omega_B$. So $(\mathrm Z2)$ is what a massive scaling theory with one stable particle would satisfy. This is not evidence for it in $SU(N)$. (c) \emph{Zeros and phase transitions.} $(\mathrm Z1)$ for every $\beta_2$, with $w$ depending on $\beta_2$, gives a gap at every lattice coupling. Since four-dimensional $U(1)$ is massless at weak coupling \cite{Gut80,FS82}, there $(\mathrm Z1)$ must fail: zeros or singularities of $D_3(\cdot;L)$ come arbitrarily close to the real axis as $L\to\infty$, or the bound on its size fails. Whether this happens for $SU(N)$ is the open question. (d) No perturbation theory is used. $(\mathrm Z)$ is OPEN for $SU(N)$.
+\noindent\emph{Remarks.} (a) \emph{Why a half plane.} Rotating the phase of $a$ by less than $\frac\pi2$ keeps $\Re(La)>0$. With $a\approx e^{-c\beta}$ this is the strip $|\Im\beta|<\frac\pi{2c}$, $c=\frac{12\pi^2}{11N^2}$: half width $\frac{11N^2}{24\pi}$, that is $0.58$ for $SU(2)$ and $1.31$ for $SU(3)$. The factor in Harnack's inequality for that strip is exactly the rate $c$ of asymptotic freedom. With a narrower strip the same argument gives only a lower bound for the physical mass that vanishes like a power of $a$. (b) \emph{$(\mathrm Z)$ is not empty.} HEURISTIC and NUMERICAL: for a gas of free particles of mass $m$ in the box, $D_3=2\sum_{k\in\mathbb Z^3}\operatorname{artanh}\exp(-\sqrt{u^2+\pi^2k^2})$ with $u=mL$. For $\alpha=\frac12$ and $B=1,\dots,3$ the argument principle on $|u|<40$ finds no zeros in $\Omega_B$. So $(\mathrm Z2)$ is what a massive scaling theory with one stable particle would satisfy. This is not evidence for it in $SU(N)$. (c) \emph{Zeros and phase transitions.} The use of complex zeros as a criterion for confinement is due to earlier authors, see \S\ref{tt:sec}. $(\mathrm Z1)$ for every $\beta_2$, with $w$ depending on $\beta_2$, gives a gap at every lattice coupling. Since four-dimensional $U(1)$ is massless at weak coupling \cite{Gut80,FS82}, there $(\mathrm Z1)$ must fail: zeros or singularities of $D_3(\cdot;L)$ come arbitrarily close to the real axis as $L\to\infty$, or the bound on its size fails. Whether this happens for $SU(N)$ is the open question. (d) No perturbation theory is used. $(\mathrm Z)$ is OPEN for $SU(N)$.
 
 \paragraph{4. From the trace bound to every limit state, in detail.} Let $\mathsf T$ be the transfer matrix on a spatial torus $\mathsf V$, $e_0$ the normalized ground state, $x_n=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$, $m=\log(\lambda_0/\lambda_1)$. For a bounded function $F$ of the links with time coordinates in $[0,s]$ let $\mathsf A_F$ be the operator with the kernel of $\mathsf T^s$ with $F$ inserted, and $\langle F\rangle_0=\lambda_0^{-s}(e_0,\mathsf A_Fe_0)$.
 \begin{lemma}\label{sa2:gs}\emph{(PROVED)}
@@ -22360,6 +22360,131 @@ $(\mathrm Z)$; $\sup_{a<a_0}D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for $SU(N
 \hline
 \end{tabular}
 \end{center}
+
+% Labels pc:*. Uses bd:* and sa2:*.
+\subsection{\texorpdfstring{(P1$'$)}{(P1')} from one box, and what one loop gives}\label{pc:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. $D_3(L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$ is the quantity of Theorem~\ref{bd:thm}. That theorem gives clustering on the tori $L_h^4$ and in their limits. \hlink{w:hyp:P1}{(P1$'$)} asks for more: all periodic lattices with sides in $\ell\mathbb N$, of any shape, and sources with arbitrary connected hulls, with constants that do not depend on them. Here this is closed.
+\begin{theorem}[One box gives \textup{(P1$'$)}]\label{pc:thm}\emph{(PROVED implication)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Let $\beta\ge0$ and $D_3(\beta;L_0)\le\frac1{200}$ for one $L_0\in\mathbb N$. Put $\ell=32L_0$. Then on every torus with sides in $\ell\mathbb N$ and for all source data $(F,H_F)$, $(G,H_G)$
+\[
+|\Cov(F,G)|\le C\,K^n\,\|F\|_\infty\|G\|_\infty\,e^{-m_1d(H_F,H_G)},\qquad m_1=\frac{0.036}\ell ,
+\]
+$n$ the number of blocks of side $\ell$ that meet $H_F\cup H_G$, with absolute constants $C$, $K$.
+\item If $D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for one physical length $\mathsf L_0$ and all $a\le a_*$ with $\mathsf L_0/a\in\mathbb N$, then \hlink{w:hyp:P1}{(P1$'$)} holds for these spacings along the trajectory, at the physical scale $\ell=32\,\mathsf L_0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(ii) follows from (i) and Theorem~\ref{w:thm:P1clus}, (iii)$\Rightarrow$(i). For (i), all tori below have sides in $\ell\mathbb N$, $L_h=2^h\ell$, and for a direction $i$ let $x_i(t)=\sum_{j\ge1}(\lambda_j/\lambda_0)^t$ for the transfer matrix in direction $i$ on the given transverse torus, and $X_i=\log(1+x_i)$. So $\log Z=s_i\log\lambda_0+X_i(s_i)$, and for $s=s'+s''$ in direction $k$
+\begin{equation}\label{pc:split}
+\log Z(s')+\log Z(s'')-X_k(s')-X_k(s'')\ \le\ \log Z(s)\ \le\ \log Z(s')+\log Z(s'').
+\end{equation}
+
+\emph{Step 1: all shapes.} Let $\xi_h$ be the supremum of $X_i$ over all $i$ and all tori with $s_i\ge L_h$ and transverse sides at most $2L_h$, and $A_r$ the same with at most $r$ transverse sides in $(2L_h,4L_h]$ and the others at most $2L_h$. $X_i$ decreases in $s_i$, so take $s_i=L_h$. Split each of the $r$ long sides into two pieces in $\ell\mathbb N\cap[L_h,2L_h]$. By \eqref{pc:split}, used from above for the torus with $s_i=L_h$ and from below, one direction after the other, for the one with $s_i=2L_h$,
+\[
+X_i\le\mathsf D_i\le2^{r+1}\xi_h+\sum_{t=1}^r2^tA_{r-t} ,
+\]
+since each of the $2^r$ final pieces has $\mathsf D_i\le2X_i\le2\xi_h$, and each cost $X_k$ at level $t$ belongs to a torus with $s_k\ge L_h$ and at most $r-t$ transverse sides above $2L_h$. So $A_0=\xi_h$, $A_1\le6\xi_h$, $A_2\le24\xi_h$, $A_3\le96\xi_h$. Doubling $s_i$,
+\[
+\xi_{h+1}\le\big(e^{96\xi_h}-1\big)^2\le9305\,\xi_h^2\qquad\text{if }\xi_h\le10^{-4}.
+\]
+
+\emph{Step 2: the start.} For $h=0$ the transverse sides are $\ell$ or $2\ell$, so $\xi_0\le\max_rD_r(\ell)$. By the proof of Theorem~\ref{bd:thm} all $D_r(2L)$ are at most $155\,D_3(L)^2$, and $155\,D_3(2^jL_0)\le(\frac{155}{200})^{2^j}$. With $\ell=2\cdot16L_0$ this gives $\xi_0\le1.9\cdot10^{-6}$. So $9305\,\xi_h\le e^{-0.072\cdot2^h}$ for all $h$, and therefore, choosing $h'\ge h$ with $L_{h'}\le t<2L_{h'}$,
+\begin{equation}\label{pc:x}
+x_i(t)\le e^{96\xi_{h'}}-1\le0.011\,e^{-m_1t}\qquad\text{if }t\ge L_h\text{ and all transverse sides are at most }4L_h .
+\end{equation}
+Letting $t\to\infty$: every transfer matrix has a gap at least $m_1$.
+
+\emph{Step 3: geometry.} Each hull is connected, so it lies in a product of arcs of length at most $n\ell$, made of blocks. Let $t$ be the largest over the four axes of the shorter gap between the two arcs, attained on axis $i$. Then $t\ge d-2n\ell$. If $t<(2n+1)\ell$ the claim holds with $K$ large enough. Let $t\ge(2n+1)\ell$ and $a'=t+(2n+1)\ell\le2t$. On every axis both arcs lie in an arc of length at most $a'$.
+
+\emph{Step 4: reduction of the torus.} Let $h_0$ be minimal with $L_{h_0}\ge a'$, and let all sides be at most $4L_h$, $h\ge h_0$. Replace, one after the other, every side $s_j>L_h+a'$ by $L_h+a'$. The supports fit. As in Lemma~\ref{sa2:gs}(ii), both means of $O\in\{F,G,FG\}$ differ from the mean in the ground state of the transfer matrix in direction $j$ by at most $2\|O\|_\infty x_j(L_h)$, with the same transverse torus, and \eqref{pc:x} applies. Now all sides are at most $L_h+a'\le2L_h=4L_{h-1}$. Repeat down to $h_0$. The errors add up to at most $C\|F\|_\infty\|G\|_\infty e^{-m_1t}$. At the end all sides are at most $2L_{h_0}$, and on axis $i$ both gaps between the supports are still at least $t$.
+
+\emph{Step 5: the small torus.} Take $i$ as time, $\lambda_0=1$, $\mathsf T^s=\mathsf P_0+\mathsf R_s$, $\|\mathsf R_s\|\le e^{-m_1s}$, $\|\mathsf R_s\|_{\rm HS}^2=x_i(2s)$. With the gaps $t,t'\ge t$,
+\[
+\Tr\big(\mathsf T^{t'}\mathsf A_F\mathsf T^{t}\mathsf A_G\big)=\langle F\rangle_0\langle G\rangle_0+O\big(e^{-m_1t}+x_i(2t)\big)\|F\|_\infty\|G\|_\infty ,
+\]
+and the mean of $F$, of $G$, and the norm $\Tr\mathsf T^{s_i}$ differ from their ground state values by $O(x_i(2t))$. Since $2t\ge a'>L_{h_0-1}$ and all sides are at most $4L_{h_0-1}$, \eqref{pc:x} bounds $x_i(2t)$ by $e^{-2m_1t}$. ($h_0\ge1$, since $a'>\ell$.) So $|\Cov(F,G)|\le C\|F\|_\infty\|G\|_\infty e^{-m_1t}\le Ce^{2nm_1\ell}\|F\|_\infty\|G\|_\infty e^{-m_1d}$.
+\end{proof}
+\noindent \emph{Exact test} of \eqref{pc:split} and of Step 1: two-dimensional Ising model, one split direction, unequal pieces, $392$ cases, no violation, largest ratio $0.33$.
+\begin{corollary}\label{pc:cor}\emph{(PROVED)}
+For every $\beta<\beta_*=\sup_L\beta_-(L)$ (Proposition~\ref{sa2:thr}) the lattice theory at $\beta$ satisfies the bound of \textup{(P1$'$)} at some finite block scale $\ell(\beta)$. On compact subsets of $[0,\beta_*)$ one scale suffices.
+\end{corollary}
+\begin{proof}
+For $\beta<\beta_*$ there is $L$ with $D_3(\beta;L)\le\frac1{200}$; it stays below $\frac1{200}$ at $2^hL$. By continuity finitely many $L$ cover a compact set; if they are taken from one sequence $2^hL_1$ the largest one works for all. In general use for each of the finitely many $\ell_i$ the common multiple of the scales: the bound of (i) at the scale $\ell_i$ implies the one at any multiple of $\ell_i$, with the rate $m_1$ unchanged.
+\end{proof}
+\noindent So \textup{(P1$'$)}, the mass gap and $(\mathrm F_3)$ now hang on \emph{one} inequality in one physical box. It is OPEN for $SU(N)$ as $\beta(a)\to\infty$.
+
+\paragraph{The one-loop step in the Fourier representation.}
+Number the electric fluxes $e=(e_1,e_2,e_3)\in\Z_N^3$ by the integers $\varrho=e_1+Ne_2+N^2e_3\in\{0,\dots,N^3-1\}$, with the $e_i$ as digits in base $N$. Let $\Omega_\tau$ be the centre transformation with twist $\tau\in\Z_N^3$ and $Z^\tau=\Tr(\Omega_\tau\mathsf T^n)$. The weight of the mode $\varrho$ in the trace is the Fourier coefficient
+\begin{equation}\label{pc:fourier}
+p_\varrho=\frac1{N^3}\sum_{\tau\in\Z_N^3}z^{\,e\cdot\tau}\,\frac{Z^\tau}{Z^0},\qquad \sum_\varrho p_\varrho=1,\qquad \mathsf D\ \ge\ -\log\sum_\varrho p_\varrho^2 .
+\end{equation}
+The sectors $\tau\ne0$ are the part off the Cartan stratum: their flat fields have non-commuting holonomies $\Gamma_0\Gamma_1=z^t\Gamma_1\Gamma_0$.
+\begin{proposition}\label{pc:loop}\emph{(PROVED, $N$ prime)}
+Fix the number $\eta$ of blocking layers and the coarse size $L'$, and let $\beta\to\infty$. Then $Z^\tau/Z^0=O(\beta^{-\frac32(N-1)})$ for $\tau\ne0$, so $p_\varrho\to N^{-3}$ for every $\varrho$, and
+\[
+\liminf_{\beta\to\infty}D_3\big(\beta;3^\eta L'\big)\ \ge\ 3\log N .
+\]
+So the hypothesis of Theorem~\ref{pc:thm} is false after any fixed number of layers at weak coupling.
+\end{proposition}
+\begin{proof}
+The blocked and the fine partition functions are equal, so this is the proof of Proposition~\ref{mg:cl:obs}(ii) on the spatial torus $(2\cdot3^\eta L')^3$, with \eqref{pc:fourier} and $\sum_\varrho p_\varrho^2\to N^{-3}$.
+\end{proof}
+\noindent In words. The one-loop calculation around the flat fields can be done, and off the Cartan stratum it is even massive (Proposition~\ref{vq:prop:gap}). But it shows that the $N^3$ Fourier modes become \emph{degenerate}, where \textup{(P1$'$)} through Theorem~\ref{pc:thm} needs the mode $\varrho=0$ to carry all but a fraction $\frac1{200}$ of the weight. For $N=2$ the bound is $3\log2=2.08$ against $0.005$. The number of layers has to grow with $\beta$ until the box is large in physical units, and then one loop is no longer an approximation with a proved error. So \textup{(P1$'$)} is not closed by a one-loop iteration. (DISPROVED at any fixed number of layers in this form; OPEN at the physical scale.)
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.72\textwidth}p{0.20\textwidth}@{}}
+\hline
+$D_3\le\frac1{200}$ in one box $\Rightarrow$ clustering on all tori, all source hulls & PROVED\\
+The same in one physical box $\Rightarrow$ (P1$'$) on the trajectory & PROVED implication\\
+(P1$'$)-type bound at every lattice coupling $\beta<\beta_*$ & PROVED\\
+The input of the theorem after a fixed number of weak-coupling layers & DISPROVED\\
+$D_3\le\frac1{200}$ in one physical box as $a\to0$; (P1$'$) on the trajectory & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
+% Labels tt:*. Uses bd:*, sa2:*, pc:*.
+\subsection{Three checks: winding tubes, complex zeros, and a lattice frustum}\label{tt:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. Notation of \S\ref{sa2:sec}.
+
+\paragraph{1. Which finite-size effect is the largest at strong coupling.} $\log Z(L^4)-fL^4=L\,r_L+\log(1+R_L)$ has a vacuum part and a thermal part.
+\begin{proposition}\label{tt:tube}\emph{(PROVED)}
+For $SU(N)$ and fixed $L\ge5$, as $\beta\to0$, $\ L\,r_L/\log(1+R_L)\to3$. Both parts are of the order $u^{4L}$, where $u\sim c_N\beta$ is the leading character coefficient of the fundamental representation.
+\end{proposition}
+\begin{proof}
+In the character expansion the terms of $\log Z$ that do not wind around the torus are those of $fL^4$. A term that winds around axis $i$ meets each of the $L$ slabs across this axis in plaquettes that contain the direction $i$. In one slab they form a closed chain of transverse links, with at least $4$ links, because a transverse loop that winds has at least $L\ge5$. So the area is at least $4L$. Equality holds only for the straight tube over one transverse plaquette, whose weight is $u^{4L}$ to leading order (the tube is a torus, so no power of the dimension appears). There are $3L^3$ positions for each axis, times $2$ orientations for $N\ge3$. Tubes along the time axis give $\log(1+R_L)$, those along the three spatial axes give $L\,r_L$, by the same count on $T\times L^3$, $T\to\infty$.
+\end{proof}
+\noindent So the vacuum part does not decay like the exponential of $-L^2$. A sheet of area $L^2$ also winds, but for $L\ge5$ it costs more than a tube. In the inequality $(\mathrm K)$ of \S\ref{sa2:sec} the ratio of the two sides tends to $u'/(u\log\frac1u)$, not to zero. \emph{Exact test:} in the two-dimensional Ising model above the transition the ratio predicted by the same count is $1$; in nine cases it is between $0.90$ and $0.999$.
+
+\paragraph{2. Complex zeros of the partition function.} Condition $(\mathrm Z)$ of Theorem~\ref{sa2:thm} excludes zeros of $D_3(\cdot;L)$ in a complex region. The idea that zeros which stay away from the real axis are a route to confinement is not new: it was proposed by Denbleyker, Du, Liu, Meurice and Zou \cite{DDLMZ10}, with reference to Tomboulis. They report that the zeros of $Z$ for $SU(2)$ on $4^4$ and $6^4$ stay more than $0.15$ from the real axis in $\beta$, and in \cite{DBDLMZ11} that those of $U(1)$ approach it near $\beta=1.0113$.
+
+NUMERICAL, $SU(2)$, reweighting of $2$ to $3\cdot10^7$ measurements to complex $\beta$: the nearest zero of $Z$ is at $1.780(1)\pm0.474(1)\,i$ on $2^4$ and at $2.073(1)\pm0.214(1)\,i$ on $3^4$, each in two independent runs. On $4^4$ no zero was found with $|\Im\beta|<0.137$, the range of the method. HEURISTIC: the zero on $3^4$ belongs to a box of size $L\sqrt\sigma\approx2$, smaller than the box that Theorem~\ref{bd:thm} needs. Not tested: zeros of $D_3$ itself, and whether the line of zeros reported in \cite{DDLMZ10} ends at a finite real part of $\beta$. If it continues to weak coupling inside the region of $(\mathrm Z2)$, that condition is false.
+
+\paragraph{3. A lattice frustum.} This is not the dependency frustum of Definition~\ref{w:def:frustum}. Let
+\[
+\mathfrak F_{L,H}=\{(x,t):0\le t\le H,\ |x|_\infty\le L+\lfloor Lt/H\rfloor\} ,
+\]
+with the links at $t=0$ and $t=H$ fixed and free lateral sides. Consider the bound
+\begin{equation}\label{tt:F}
+\operatorname{Osc}_{U_+}\E^{U_-,U_+}_{\mathfrak F}[F]\le C\,\|F\|_\infty\,\Xi(L,H,\beta)
+\end{equation}
+for observables near the small face. The question is whether the shape alone makes $\Xi$ decay exponentially in $H$. NUMERICAL (linear algebra, one component of a free massless gauge field, a two-dimensional reduction): it does not. The response of the electric field at the small face to a field of size $1$ on the large face, times $H$, is
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\hline
+ & $L=4$ & $8$ & $16$ & $24$\\
+\hline
+$H=L/2$ & 1.18 & 1.52 & 2.01 & 2.36\\
+$H=L$ & 1.42 & 1.77 & 2.23 & 2.55\\
+$H=2L$ & 1.34 & 1.56 & 1.83 & 2.00\\
+\hline
+\end{tabular}
+\end{center}
+so the response falls like $1/H$ up to a slow growth. With a mass $\frac12$ put in by hand it falls exponentially, from $0.19$ to $1.0\cdot10^{-5}$ over the same sizes at $H=L$. So the geometry gives no coercivity of its own. An exponential bound in \eqref{tt:F} has to come from the dynamics, and it is then an input of the kind of $(\mathrm E)$ in \S\ref{eh:sec}. If $H$ is counted in lattice units, a rate that is uniform in the spacing is also too much to ask: a finite physical mass $m_{\rm phys}$ corresponds to the rate $m_{\rm phys}a\to0$.
+
+\paragraph{4. The derivative form of $(\mathrm K)$.} If $\Theta_\beta(L)=F(La)+E_a(La)$ with a continuum function $F$, then $\partial_\beta\Theta$ at fixed $L$ is a scaling term $\frac{d\log a}{d\beta}\ell F'(\ell)$ plus the derivative of $E_a$ at fixed $\ell$. If $F$ decays like $e^{-m\ell}$, the scaling term gives the rate $\frac{12\pi^2}{11N^2}$. This is a consistency check. It presupposes the continuum function, its decay, that is the gap, and control of the second term relative to $\Theta\log\frac1\Theta$ for all $\ell\ge\mathsf L_0$, not only on compact intervals, because the flow starts at strong coupling, where $\ell$ is large. None of these is proved.
 
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
@@ -23012,6 +23137,10 @@ Trajectory-level extension & OPEN\\
 \bibitem{GKS89} L.~Gross, C.~King, A.~Sengupta, Two dimensional Yang--Mills theory via stochastic differential equations, \emph{Ann.\ Physics} \textbf{194} (1989) 65--112.
 
 \bibitem{Gro75} L.~Gross, Logarithmic Sobolev inequalities, \emph{Amer.\ J.\ Math.} \textbf{97} (1975) 1061--1083.
+
+\bibitem{DDLMZ10} A.~Denbleyker, D.~Du, Y.~Liu, Y.~Meurice and H.~Zou, Fisher's zeros as boundary of renormalization group flows in complex coupling spaces, arXiv:1005.1993.
+
+\bibitem{DBDLMZ11} A.~Denbleyker, A.~Bazavov, D.~Du, Y.~Liu, Y.~Meurice and H.~Zou, Fisher's zeros, complex RG flows and confinement in LGT models, \emph{PoS} LATTICE2011 (2011) 299, arXiv:1112.2734.
 
 \bibitem{LTW03} B.~Lucini, M.~Teper and U.~Wenger, The high temperature phase transition in $SU(N)$ gauge theories, \emph{JHEP} \textbf{01} (2004) 061, arXiv:hep-lat/0307017.
 

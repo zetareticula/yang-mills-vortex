@@ -3,11 +3,11 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r26 (2026-12-28) · 825 pages · [PDF](release/yang-mills-v35-r26.pdf) · [single-file LaTeX](release/yang-mills-v35-r26-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r27 (2026-12-28) · 829 pages · [PDF](release/yang-mills-v35-r27.pdf) · [single-file LaTeX](release/yang-mills-v35-r27-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
-We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. At strong coupling, in lattice units and uniformly in the volume, we prove: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The strong-coupling results are the first instance of a general mechanism: we prove that the same estimates, held uniformly along the continuum trajectory and joined to an order-of-limits and a one-scale hypothesis, isolate the vacuum of the theory on $\mathbb{R}^4$, reconstructed from a cited construction, and give confinement, with $m_A^2\asymp\rho_2^T$, $\sigma\asymp\rho_2^T(1-\cos2\pi/N)$ and $m_A\asymp\sqrt\sigma$. The paper is a roadmap to that conclusion: it identifies the estimates that remain to be established and develops tools toward them. The proposed argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and uses logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. We prove, at strong coupling and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ in lattice units for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The machinery combines cluster expansions, reflection positivity, an exact renormalization-group blocking map that preserves the twist ratio, transfer-matrix and partition-function bounds on finite tori, and logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. The mass gap and confinement in the continuum limit are the goal of the program and are not proved here.
 
 ## The mass gap: what is proved
 
@@ -16,6 +16,21 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 - **Yes, given one estimate.** If the blocked theory satisfies a uniform Dobrushin condition at one bounded physical scale, the full lattice Hamiltonian has a gap uniform in the volume and the lattice spacing (Theorem 20.195). This implication is proved.
 - **Yes, given one inequality in a finite box.** If 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/200 for one box size L, the infinite-volume lattice theory has a mass gap, with an explicit lower bound (Theorem 20.207). If this holds in one box of fixed physical size for all small lattice spacings, the gap is uniform in the spacing (Section 20.30, remark (d)). These implications are proved.
 - **Still to be shown.** One of these two estimates, for SU(N) toward the continuum limit. Without it, a mass gap in the continuum is not proved.
+
+## New in r27
+
+- **Abstract.** Rewritten around the original four points. It contains only results that are proved, and one sentence on what is not.
+- **Section 20.32.** The same inequality in one box gives (P1′), that is uniform clustering on all periodic lattices and for all pairs of sources. A one-loop calculation at a fixed number of blocking layers gives the opposite of what the inequality needs.
+- **Section 20.33.** Three checks: at strong coupling the vacuum part of the finite-size effect is three times the thermal part; the nearest complex zeros for SU(2) on 2⁴ and 3⁴, with credit to earlier work on complex zeros and confinement; the shape of a lattice frustum alone gives no exponential decay.
+
+Sections 20.32 and 20.33 were checked only by the AI system that drafted them. No independent expert has verified them.
+
+### Progress, December 26 to 28
+
+- The mass gap was reduced to one inequality in one finite box (20.28), with the threshold raised from 10⁻⁵ to 1/200 (20.30).
+- The same inequality gives (P1′) (20.32).
+- Numerically, SU(2) satisfies the inequality on small boxes up to β = 0.9. This is strong coupling.
+- Still open: the inequality in a box of fixed physical size as the lattice spacing goes to zero. This is the continuum mass gap problem in finite-volume form.
 
 ## New in r26
 
