@@ -1,0 +1,86 @@
+% Labels eh:*. Needs gap_section.tex (mg:*).
+\subsection{The Dobrushin route: from entry to the full spectrum}\label{eh:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. Entry is Hypothesis~\ref{sf:hyp:entry}: at some depth $k(a)$ the exact blocked theory has, on all tori and for all boundary conditions,
+\[
+(\mathrm E)\qquad\alpha^\sharp(\Phi)\le1-\delta,\qquad\|\Phi\|_{\sharp,\gamma}=\sup_x\sum_{X\ni x}|X|\,\|\Phi_X\|_\infty e^{\gamma\operatorname{diam}X}\le A_* ,
+\]
+with $\delta,\gamma,A_*$ independent of $a$ and the volume. Theorem~\ref{sf:thm:gap} derives from it a gap $m_{\mathrm W}/\ell_a$, $m_{\mathrm W}=\min\{\gamma,\frac{\gamma\delta}{2A_*}\}$, on vectors of \emph{block} observables. Here it is extended to all observables. $(\mathrm E)$ is OPEN for $SU(N)$ at weak coupling.
+
+\paragraph{1. Entry controls the whole fine spectrum.}
+\begin{theorem}\label{eh:thm:full}\emph{(PROVED implication; CONDITIONAL on $(\mathrm E)$)}
+Let $(\mathrm E)$ hold at depth $k(a)$, for the free-boundary terms $\Phi_X=\Phi_{k,X}$ of \S\ref{ce:sec}, on all large tori, and let $\ell_a=3^{k(a)}a\le\ell_+$. Then condition $(\mathrm G)$ of Corollary~\ref{mg:cor:unif} holds, and the transfer matrix of the \emph{fine} theory, on its full Hilbert space and in every limit of symmetric tori with sides divisible by $3^{k(a)}$, has the gap
+\[
+m_{\rm phys}(a)\ \ge\ \frac1{\ell_a}\,\frac{\gamma\,m_{\mathrm W}}{\gamma+m_{\mathrm W}}\ \ge\ \frac{m_{\mathrm W}}{2\,\ell_a}\ \ge\ \frac\gamma{2\ell_+}\min\Big\{1,\frac{\delta}{2A_*}\Big\}.
+\]
+For all bounded fine observables with bounded support, $|\Cov(F,G)|\le\|F\|_\infty\|G\|_\infty e^{-m_{\rm phys}d_{\rm phys}(F,G)}$.
+\end{theorem}
+\begin{proof}
+All lengths are in coarse units; $m=m_{\mathrm W}$, $A=A_*$, $\mathsf v$ is the number of sites of the spatial coarse torus, and $n$ the coarse time extent.
+
+\emph{Step 1: truncation.} The terms $\Phi_X$ with $\operatorname{diam}X<r$, $r\le\frac n2$, do not wrap and are the same on the tori of time extents $n$ and $2n$, since $\Phi_{k,X}$ depends only on $X$. The others have total norm at most $4n\mathsf v\,Ae^{-\gamma r}$, resp.\ $8n\mathsf v\,Ae^{-\gamma r}$. Omit them, and call the partition functions $\bar Z$. By Lemma~\ref{lem:dobstab} the truncated interaction has $\alpha^\sharp\le1-\delta+o(1)$ as $r\to\infty$. With $\alpha_m\le\alpha^\sharp+\frac m\gamma\alpha_\gamma$ and $\alpha_\gamma\le A$ this gives $\alpha_m\le1-\frac\delta4$ for $r\ge r_0(\delta,\gamma,A)$.
+
+\emph{Step 2: a slab almost factorizes.} Let two thick slices of $r$ time layers be separated by $h=n-r\ge r$ layers, with fields $\xi,\xi'$, and let $\mathsf K(\xi,\xi')$ be the integral over the fields between them of $e^{-\sum\Phi_X}$, over the kept $X$ that meet the region between. No such $X$ meets both slices. Change $\xi$ at one bond $y$. Then
+\[
+\log\frac{\mathsf K(\xi^y,\xi')}{\mathsf K(\xi,\xi')}=\log\E_{\xi,\xi'}[e^{-g}],\qquad g=\sum_{X\ni y}(\Phi_X(\xi^y,\cdot)-\Phi_X(\xi,\cdot)),\quad|g|\le2A .
+\]
+The oscillation of $e^{-g}$ in the bond $b$ is at most $4e^{2A}\sum_{X\ni y,b}\|\Phi_X\|_\infty$, so the oscillations with weights $e^{md(b,y)}$ add up to at most $4Ae^{2A}$. By Dobrushin's comparison theorem (as in Lemma~\ref{w:lem:dobcov}), replacing $\xi'$ by any $\eta'$ changes $\E_{\xi,\xi'}[e^{-g}]$ by at most $4Ae^{2A}\frac4\delta e^{-mh}$, and the mean is at least $e^{-2A}$. Change the at most $4r\mathsf v$ bonds of $\xi$ one after the other:
+\[
+\Big|\log\frac{\mathsf K(\xi,\xi')\,\mathsf K(\eta,\eta')}{\mathsf K(\xi,\eta')\,\mathsf K(\eta,\xi')}\Big|\le\varepsilon:=64\,A\,e^{4A}\delta^{-1}\,r\,\mathsf v\,e^{-mh}\qquad\text{for all }\xi,\xi',\eta,\eta' .
+\]
+So $\mathsf K(\xi,\xi')=\mathsf a(\xi)\mathsf b(\xi')e^{\pm\varepsilon}$. This uses $(\mathrm E)$ for all boundary fields, and nothing about reflection positivity or a coarse transfer matrix.
+
+\emph{Step 3: the partition functions.} Cut the torus of extent $n$ at \emph{one} slice and that of extent $2n$ at two. With $\mathsf w$ the weight inside a slice, $\bar Z(n)=\int\mathsf w(\xi)\mathsf K(\xi,\xi)\,d\xi$ and $\bar Z(2n)=\iint\mathsf w(\xi)\mathsf w(\xi')\mathsf K(\xi,\xi')\mathsf K(\xi',\xi)\,d\xi\,d\xi'$, with the same $\mathsf K$. With $I=\int\mathsf w\,\mathsf a\,\mathsf b\,d\xi$ this gives $\bar Z(n)=Ie^{\pm\varepsilon}$ and $\bar Z(2n)=I^2e^{\pm2\varepsilon}$. The blocked and the fine partition functions are equal. So
+\[
+\mathsf D(n)=2\log Z(n)-\log Z(2n)\le4\varepsilon+16\,n\mathsf v\,Ae^{-\gamma r}.
+\]
+\emph{Step 4: the rate.} Take $r\approx\theta n$, $\theta=\frac m{\gamma+m}\le\frac12$. Both exponents are $\mu'n$, $\mu'=\frac{\gamma m}{\gamma+m}\ge\frac m2$, since $m\le\gamma$. So on the coarse torus of side $L'$, $\mathsf D(\frac{L'}2)\le P\,e^{-\mu'L'/2}$ with $P$ polynomial in $L'$. Corollary~\ref{mg:cor:block} gives the claims.
+\end{proof}
+\noindent So the restriction to ``the observable class covered by the Dobrushin theorem'' can be dropped, at the price of a factor between $\frac12$ and $1$. On the block observables themselves the rate is $m_{\mathrm W}/\ell_a$ without this factor (Theorem~\ref{sf:thm:gap}). No estimate on the conditional measures of the fine field given the block field is needed. What a continuum gap needs beyond this is a nontrivial limit theory (Remark~\ref{sf:rem:status}(e)). If the weight is put into the influence matrix, $\sup_x\sum_yC_{xy}e^{\gamma d(x,y)}\le1-\delta$, the same proof holds with $m=\gamma$; the condition on $A_*$ is then used only for the constants and the tails.
+
+\paragraph{2. Entry cannot come early.}
+\begin{proposition}\label{eh:prop:depth}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For every depth, every torus with sides at least $3$, and every coarse plaquette $P$, $\alpha^\sharp\ge2\,\P\big(\|V_P-1\|<\tfrac12|1-z|\big)-1$. For $SU(2)$ also $\alpha^\sharp\ge|\langle f_b\rangle|$, $f_b$ the sign of $\Tr V_b\Sigma_b$ of Proposition~\ref{ra:test}.
+\item For every $\delta>0$ there is $\beta_{N,\delta}$ such that $(\mathrm E)$ fails at all depths $k\le c_N\log\beta$ for $\beta\ge\beta_{N,\delta}$, $c_N$ of Theorem~\ref{sa:obst}. So the entry depth is at least of order $\log\beta(a)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Let $b\in P$, $v$ an end point of $b$, and $g$ the gauge transformation that is $z$ at $v$ and $1$ elsewhere. By gauge invariance the conditional law of $V_b$ given $g\eta$ is $z$ times that given $\eta$. $g\eta$ and $\eta$ differ in the seven other bonds at $v$, so $\alpha^\sharp\ge\|\gamma_b(\cdot|\eta)-\gamma_b(\cdot|g\eta)\|_{\rm TV}$ by the triangle inequality. For $\mathcal A_\eta=\{V_b:\|V_P-1\|<\frac12|1-z|\}$ the sets $\mathcal A_\eta$ and $z^{-1}\mathcal A_\eta$ are disjoint, so the distance is at least $2\gamma_b(\mathcal A_\eta|\eta)-1$. Average over $\eta$. For $SU(2)$, $f_b$ changes sign, and its mean changes by $2\E[f_b|\eta]$, at most twice the distance. (ii) By the proof of Theorem~\ref{sa:obst}(i) the probability in (i) tends to $1$ uniformly in $k\le c_N\log\beta$.
+\end{proof}
+\noindent This makes Corollary~\ref{sf:cor:depth} quantitative. NUMERICAL, from the data at Proposition~\ref{ra:test}: at $\beta=2.6$, $\alpha^\sharp\ge0.99$, $0.56$ after one and two steps; at $\beta=2.7$, $0.997$, $0.84$. These are lower bounds. They say that $(\mathrm E)$ with $\delta>0.01$ is excluded after one step there, and allow it later without showing it.
+
+\paragraph{3. The covariance target.}
+The proposed bridge is a bound on $\Cov_{\mu(\cdot|y)}(\nabla_xH,\nabla_yH)$ for the conditional density $e^{-H(x;y)}$ of a link $x$. In this form it does not control the influence.
+\begin{proposition}\label{eh:prop:cov}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\Cov_{\mu(\cdot|y)}(\nabla_xH,\nabla_yH)=\E_{\mu(\cdot|y)}[\nabla_x\nabla_yH]$, for invariant vector fields on $SU(N)$.
+\item It can vanish for all $y$ while the influence of $y$ on $x$ is as close to $1$ as one likes.
+\item \emph{A correct substitute.} With $\lambda_1(y)$ the spectral gap of $\mu(\cdot|y)$ on $SU(N)$ (metric $-\Tr X^2$),
+\[
+C_{xy}\le\frac{\pi\sqrt N}2\ \sup_\eta\Big(\frac{\E_{\mu(\cdot|\eta)}\|\nabla_x\nabla_yH\|^2}{\lambda_1(\eta)}\Big)^{1/2},\qquad\lambda_1(\eta)\ge\frac{N^2-1}N\,e^{-\operatorname{osc}_xH(\cdot;\eta)}>0 .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Haar measure is invariant, so $\E[X_a(G)]=\E[G\,X_aH]$ for smooth $G$, and $\E[X_aH]=0$. Take $G=\nabla_yH$. (ii) Let $N=2$, $H(x;y)=-\varphi(y)\Tr x$. Then $\nabla_xH$ is odd and $\nabla_yH$ even under $x\mapsto x^{-1}$, which preserves $\mu(\cdot|y)$, so the covariance is $0$. If $\varphi$ takes the values $\pm K$, the two laws concentrate at $\pm1$ as $K\to\infty$. (iii) Along a geodesic $y_t$ of unit speed, of length at most the diameter $\pi\sqrt N$, the total variation distance grows at most at the rate $\frac12\E|\partial_tH-\E\partial_tH|\le\frac12\Var(\partial_tH)^{1/2}\le\frac12(\E|\nabla_x\partial_tH|^2/\lambda_1)^{1/2}$. The first eigenvalue of the Laplacian on $SU(N)$ is $\frac{N^2-1}N$, and the comparison of Holley and Stroock gives the lower bound.
+\end{proof}
+\noindent (iii) has no problem with gauge degeneracy: $x$ is one link, given all others, $SU(N)$ is compact, and $\lambda_1>0$ whatever the Hessian is. Three consequences.
+
+(a) \emph{Neutral and charged terms enter alike.} $\nabla_x\nabla_y\Phi^{(0)}$ counts in full. For $(\mathrm E)$ the neutral part must have summable small mixed derivatives too, or a large $\lambda_1$ to compensate. The separation into charge sectors helps for the string tension (\S\S\ref{mw:sec}, \ref{vq:sec}), not here.
+
+(b) \emph{Weak-coupling concentration works against $(\mathrm E)$.} When the conditional law of a link concentrates, its position follows the neighbours, by gauge covariance. That is the proof of Propositions~\ref{sf:prop:fwc} and~\ref{eh:prop:depth}: concentration forces $\alpha^\sharp\ge1-o(1)$. In (iii), $\|\nabla_x\nabla_yH\|\sim\beta_k$ and $\lambda_1\sim\beta_k$ give a bound of order $\sqrt{\beta_k}$. So the bridge cannot be ``concentration gives small influence''. Entry requires that concentration be \emph{lost}: the conditional law of one block link, given all others, must be spread over $SU(N)$. That is the crossover $\beta_k=O(1)$. No small parameter is available there.
+
+(c) \emph{A finite form of the goal.} By (iii), $(\mathrm E)$ follows at a depth where $\operatorname{osc}_xH$ is bounded and $\sum_y\sup\|\nabla_x\nabla_yH\|e^{\gamma d(x,y)}$ is below an explicit threshold. Both are properties of the interaction $\Phi_{k(a)}$ in the supremum norm. For comparison, conditions (A) and (M) of \S\ref{mgp:sec} ask for less: no supremum over fields occurs in them. $(\mathrm E)$ implies $(\mathrm G)$ by Theorem~\ref{eh:thm:full}; the converse is not claimed.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.72\textwidth}p{0.20\textwidth}@{}}
+\hline
+$(\mathrm E)$ at one bounded physical scale $\Rightarrow$ gap of the full fine transfer matrix, uniform in $a$ & PROVED implication\\
+$(\mathrm E)$ fails at depths $k\le c_N\log\beta$ & PROVED\\
+Smallness of $\Cov(\nabla_xH,\nabla_yH)$ suffices for small influence & DISPROVED\\
+Influence bound by mixed derivatives and the spectral gap of one link & PROVED\\
+$(\mathrm E)$ for $SU(N)$ along $\beta(a)\to\infty$; the mass gap & OPEN\\
+\hline
+\end{tabular}
+\end{center}

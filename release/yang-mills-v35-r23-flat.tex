@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r22, December 28, 2026\thanks{Release r22 adds \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r23, December 28, 2026\thanks{Release r23 adds \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -21724,6 +21724,194 @@ $(\mathrm V_{\rm phys})$ for $SU(N)$ & OPEN\\
 \end{tabular}
 \end{center}
 
+% Labels mg:*
+\subsection{The mass gap from two partition functions}\label{mgp:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. The target is, for gauge-invariant $F$ with bounded support,
+\begin{equation}\label{mg:target}
+|\langle F(x)F(0)\rangle-\langle F\rangle^2|\le C_F^{(0)}e^{-m_0d_{\rm phys}(x,0)},\qquad m_0>0\text{ independent of }a,
+\end{equation}
+in infinite volume, along $\beta(a)$, with a blocking scale $\ell_a=3^{k(a)}a\in[\ell_-,\ell_+]$. It is reduced here to the finite-size dependence of the free energy. The remaining estimates are OPEN for $SU(N)$ at weak coupling.
+
+\paragraph{1. The criterion.}
+Wilson action, $\beta\ge0$. $\mathsf T$ is the transfer matrix on a periodic spatial box $\mathsf V$, positive and trace class, with eigenvalues $\lambda_0>\lambda_1\ge\dots\ge0$ ($\lambda_0$ is simple, since the kernel is strictly positive), and $m(\mathsf V)=\log(\lambda_0/\lambda_1)$ in lattice units. $Z(n,\mathsf V)=\Tr\mathsf T^n$ is the partition function of the torus of time extent $n$. Put
+\[
+\mathsf D(n;\mathsf V)=2\log Z(n,\mathsf V)-\log Z(2n,\mathsf V)=-\log\sum_ip_i^2,\qquad p_i=\lambda_i^n/Z(n,\mathsf V).
+\]
+This is the R\'enyi-$2$ entropy of the state $\mathsf T^n/\Tr\mathsf T^n$, the thermal state at temperature $1/n$. The bulk free energy cancels in it.
+\begin{theorem}\label{mg:thm:main}\emph{(PROVED)}
+For every $\beta\ge0$, $N$, $\mathsf V$ and $n$: $\mathsf D\ge0$, and
+\[
+\sum_{i\ge1}(\lambda_i/\lambda_0)^n\le e^{\mathsf D(n;\mathsf V)}-1,\qquad
+m(\mathsf V)\ \ge\ \frac1n\log\frac1{e^{\mathsf D(n;\mathsf V)}-1}\ \text{ if }\mathsf D(n;\mathsf V)<\log2 .
+\]
+Moreover $\mathsf D(2n;\mathsf V)\le2\log\big(1+(e^{\mathsf D(n;\mathsf V)}-1)^2\big)\le2\big(e^{\mathsf D(n;\mathsf V)}-1\big)^2$.
+\end{theorem}
+\begin{proof}
+$e^{-\mathsf D}=\sum p_i^2\le p_0\sum p_i=p_0$. With $x_n=\sum_{i\ge1}(\lambda_i/\lambda_0)^n$, $p_0=1/(1+x_n)$, so $x_n\le e^{\mathsf D}-1$, and $e^{-nm}\le x_n$. Finally $x_{2n}\le x_n^2$ and $\mathsf D(2n)=2\log(1+x_{2n})-\log(1+x_{4n})\le2\log(1+x_{2n})$.
+\end{proof}
+\begin{corollary}[Uniform clustering]\label{mg:cor:unif}\emph{(PROVED implication)}
+Suppose that for a sequence of even $L\to\infty$
+\[
+(\mathrm G)\qquad\mathsf D\big(\tfrac L2;L^3\big)\le P\,e^{-\mu L/2},\qquad\mu>0,\ \log P=o(L)
+\]
+($P$ may grow like a power of the volume). Then every limit state of the symmetric tori $L^4$ has a transfer matrix with gap at least $\mu$, and for bounded $F,G$ with bounded supports $|\Cov(F,G)|\le\|F\|_\infty\|G\|_\infty e^{-\mu\,d_\infty(F,G)}$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{mg:thm:main} $\liminf m(L^3)\ge\mu$, and $x_{L/2}\to0$. A mean on the torus $L^4$ of $F$ with time support in $[0,s]$, $s\le L/2$, is $\Tr(\mathsf T^{L-s}\mathsf A_F)/\Tr\mathsf T^L$, $\|\mathsf A_F\|\le\lambda_0^s\|F\|_\infty$. It differs from its value in the ground state $e_0$ by at most $2\|F\|_\infty x_{L-s}\le2\|F\|_\infty x_{L/2}\to0$. So the limit state is the limit of the ground states, where for time separation $t$ covariances are at most $\|F\|_\infty\|G\|_\infty e^{-m(L^3)t}$. The limit is invariant under the hypercubic group, because the tori are symmetric; this gives $d_\infty$. The gap follows by Theorem~\ref{w:thm:gapclus}.
+\end{proof}
+\begin{corollary}[After blocking]\label{mg:cor:block}\emph{(PROVED implication)}
+Let the sides be multiples of $3^k$, $k=k(a)$. The exact blocked theory has the same partition functions, so $\mathsf D$ can be computed from it. If at depth $k(a)$, on coarse tori with sides $L'=L/3^{k}$, $\mathsf D\le Pe^{-\mu'L'/2}$ with $\mu'>0$ independent of $a$ and $\log P=o(L')$, then \eqref{mg:target} holds with
+\[
+m_0=\mu'/\ell_a\ge\mu'/\ell_+,\qquad C_F^{(0)}=\|F\|_\infty^2,\qquad d_{\rm phys}=a\,d_\infty ,
+\]
+and the physical Hamiltonian has a gap at least $\mu'/\ell_+$ at every spacing $a$.
+\end{corollary}
+\begin{proof}
+$\int e^{-S_k(V)}dV=Z$ exactly, for the fine torus and for the torus with a doubled side. Then (G) holds with $\mu=\mu'3^{-k}$ in units of $a$, and $\mu/a=\mu'/\ell_a$.
+\end{proof}
+\noindent No clustering of the fibre measures has to be proved: the passage from the coarse to the fine theory is an identity.
+
+\noindent\emph{Two remarks.} (a) \emph{The constant.} It is enough to prove \eqref{mg:target} in the time direction for a dense set of $F$ with \emph{any} finite constants $C_F(a)$, even divergent as $a\to0$. By Theorem~\ref{w:thm:gapclus} this gives the gap $m_0$, and then the bound holds with $C_F^{(0)}=\langle F\,\theta F\rangle-\langle F\rangle^2$ for $F$ at time $0$. So the only question about constants is the normalization of $F$ as $a\to0$. (b) \emph{Flux sectors.} Local $F$ do not change the electric flux. If $\Tr\mathsf T^n$ is replaced by $\Tr(\mathsf P_0\mathsf T^n)=N^{-3}\sum_{\tau\in\Z_N^3}Z^{\tau}(n)$, $\mathsf P_0$ the projection on zero flux and $Z^\tau$ the partition function with twists $\tau_i$ in the $(0,i)$-planes (Lemma~\ref{w:lem:trace}), Theorem~\ref{mg:thm:main} gives the gap in that sector. Then no information on the string tension is used.
+
+\paragraph{2. Where the criterion holds.}
+\begin{proposition}\label{mg:prop:sc}\emph{(PROVED)}
+For $\beta\le\beta_0$ of Lemma~\ref{w:lem:KP}, $\mathsf D(n;L^3)\le24\,nL^3e^{-\sigma(\beta)n}$ for $n\le L$. So $(\mathrm G)$ holds with $\mu=\sigma(\beta)$.
+\end{proposition}
+\begin{proof}
+$\log Z=\sum_X\Phi(X)$. Clusters whose time projection misses a layer on the torus of extent $n$ have the same weights on both tori, and per unit of time the same number; they cancel in $2\log Z(n)-\log Z(2n)$, together with the clusters of time extent less than $n$ on the longer torus. All others are connected with time extent at least $n$, so they have at least $n$ plaquettes. By Lemma~\ref{w:lem:KP} with $a_0=1$ their sum is at most $6nL^3e^{-\sigma n}$ on the short torus, counted twice, and $12nL^3e^{-\sigma n}$ on the long one.
+\end{proof}
+\noindent\emph{Exact tests.} (i) $\Z_2$ gauge theory in three dimensions, spatial tori $2\times2$ and $2\times3$, five couplings: the bound holds and approaches the gap, for instance $\beta=0.4$, $2\times3$: $m=1.529$, bounds $1.304$, $1.439$, $1.485$, $1.518$ for $n=4,8,16,64$. (ii) Two-dimensional Ising model, Kaufman's formula, $K=0.36$: $m=0.3436$, bounds $0.244$, $0.263$, $0.293$, $0.311$ at $n=L=4,8,16,32$.
+
+\paragraph{3. From one box to all boxes.}
+Let $Z(\vec L)$ be the partition function of the torus with sides $\vec L=(L_1,\dots,L_4)$, $2_i\vec L$ the torus with $L_i$ doubled, and $\mathsf D_i(\vec L)=2\log Z(\vec L)-\log Z(2_i\vec L)\ge0$; every direction can be taken as time. Consider for $i\ne j$
+\begin{equation}\label{mg:M}
+(\mathrm M)\qquad\mathsf D_i(2_j\vec L)\le2\,\mathsf D_i(\vec L)\qquad\Longleftrightarrow\qquad Z(2_i2_j\vec L)\,Z(\vec L)^4\ \ge\ Z(2_i\vec L)^2\,Z(2_j\vec L)^2 .
+\end{equation}
+It says that the thermal entropy of a doubled periodic box is at most twice that of the box. The second form is symmetric in $i,j$.
+\begin{theorem}[One-box criterion]\label{mg:thm:box}\emph{(PROVED; CONDITIONAL on $(\mathrm M)$)}
+Let $L_0$ be even, $\delta_0=\mathsf D(L_0;L_0^3)\le\frac1{150}$, and let $(\mathrm M)$ hold for all tori whose sides are $2^hL_0$ or $2^{h+1}L_0$, $h\ge0$. Then $m\big((2^hL_0)^3\big)\ge\frac1{L_0}\log\frac1{136\,\delta_0}>0$ for all $h$, and every limit state of the tori $(2^hL_0)^4$ satisfies the conclusions of Corollary~\ref{mg:cor:unif} with this rate.
+\end{theorem}
+\begin{proof}
+Let $\delta_h=\mathsf D(2^hL_0;(2^hL_0)^3)$. Double the three spatial sides, using $(\mathrm M)$ three times: $\mathsf D(2^hL_0;(2^{h+1}L_0)^3)\le8\delta_h$. Then double the time, using Theorem~\ref{mg:thm:main}: $\delta_{h+1}\le2(e^{8\delta_h}-1)^2$. For $\delta_h\le\frac1{150}$, $e^{8\delta_h}-1\le8.22\,\delta_h$, so $\delta_{h+1}\le c\,\delta_h^2$, $c=135.2$, and $c\delta_h\le c/150<1$ is preserved. Hence $c\,\delta_h\le(c\,\delta_0)^{2^h}$. As $e^{\delta}-1\le1.01\,\delta$ in this range, Theorem~\ref{mg:thm:main} with $n=2^hL_0$ gives $m\ge\frac1{2^hL_0}\log\frac{c}{1.01\,(c\delta_0)^{2^h}}\ge\frac1{L_0}\log\frac1{c\,\delta_0}$. The bound $8\delta_h\to0$ on $\mathsf D(2^hL_0;(2^{h+1}L_0)^3)$ gives $x_{L/2}\to0$ for $L=2^{h+1}L_0$, which is what the proof of Corollary~\ref{mg:cor:unif} uses.
+\end{proof}
+\noindent In physical terms: if in one box of physical side $\mathsf L_0$ the thermal entropy at temperature $1/\mathsf L_0$ is at most $\delta_0<\frac1{150}$, uniformly in $a$, and $(\mathrm M)$ holds from $\mathsf L_0$ on, then $m_0\ge\mathsf L_0^{-1}\log\frac1{136\,\delta_0}$ uniformly in $a$ and in the volume.
+\begin{proposition}[When $(\mathrm M)$ is true and when it is not]\label{mg:prop:free}\emph{(PROVED)}
+For a free scalar lattice field of mass $m>0$, $(\mathrm M)$ holds for all tori. For the massless field without its zero mode it fails: on $16^4$, $\mathsf D_i(2_j\vec L)/\mathsf D_i(\vec L)=7.7$.
+\end{proposition}
+\begin{proof}
+$Z(n,\mathsf V)=\prod_ke^{-n\omega_k/2}(1-e^{-n\omega_k})^{-1}$, so $\mathsf D=\sum_k\log\frac{1+e^{-n\omega_k}}{1-e^{-n\omega_k}}=\sum_k\sum_{r\text{ odd}}\frac2r e^{-rn\omega_k}$. Here $e^{-s\omega(k)}$, $s\in\mathbb N$, is proportional to the ratio of the propagators at time separation $s$ and $0$; as a function of $k$ on the momentum torus it is positive definite, because $e^{-s\omega}=(e^{-\omega})^s$ and $e^{-\omega}=\frac12\big(B-\sqrt{B^2-4}\big)$, $B=2+m^2+\sum_j(2-2\cos k_j)$, is the generating function of first returns of a random walk: a power series in $\sum_j2\cos k_j$ with nonnegative coefficients. Doubling the side $j$ adds the momenta shifted by $\pi/L_j$ in the direction $j$. By Poisson summation the sum of a function with nonnegative Fourier coefficients over the shifted momenta is at most the sum over the unshifted ones. The massless case is a computation.
+\end{proof}
+\noindent NUMERICAL (exact formulas): in the two-dimensional Ising model above the critical temperature the ratio in $(\mathrm M)$ is between $1.4$ and $2.00$ for $L=4,\dots,32$ and tends to $2$. So $(\mathrm M)$ is what one expects of a massive theory in boxes larger than the correlation length, and it excludes massless excitations. For $U(1)$ in the Coulomb phase it should fail, as for the massless field (HEURISTIC). For $SU(N)$ it should fail in boxes much smaller than the confinement length, where the theory is nearly free. This is why it is asked only from $\mathsf L_0$ on.
+
+\paragraph{4. What remains.}
+Along $\beta(a)$, for one physical length $\mathsf L_0$ and uniformly in $a\le a_0$:
+\begin{enumerate}[label=\textup{(\Alph*)},nosep]
+\item $\mathsf D(\mathsf L_0;\mathsf L_0^3)\le\delta_0<\frac1{150}$: one number, for one finite box;
+\item $(\mathrm M)$ for the tori with sides $2^h\mathsf L_0,2^{h+1}\mathsf L_0$.
+\end{enumerate}
+(A) and (B) imply \eqref{mg:target}. Both are OPEN. (A) is a finite-volume statement, but it contains the ultraviolet problem, because it must hold as $a\to0$, and the crossover, because $\mathsf L_0$ has to be larger than the confinement length. It can be tested by simulation: $\mathsf D$ is a difference of free energies. (B) can be weakened: with a constant $K\ge2$ in place of $2$ the same proof works, with $8$ replaced by $K^3$ and a smaller threshold. Together with Corollary~\ref{vq:cor:area}, the gap and the string tension are both reduced to finite-size effects of the same object, the torus partition function: its dependence on the shape gives the gap, its dependence on the twist gives the tension. Neither estimate implies the other here.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.70\textwidth}p{0.22\textwidth}@{}}
+\hline
+Gap bound from $Z(n)^2/Z(2n)$, every $\beta$, every box & PROVED\\
+$(\mathrm G)$ $\Rightarrow$ uniform clustering and gap; the same after exact blocking & PROVED implications\\
+$(\mathrm G)$ at strong coupling & PROVED\\
+One-box criterion & CONDITIONAL on $(\mathrm M)$\\
+$(\mathrm M)$ for free massive fields & PROVED\\
+(A), (B) for $SU(N)$ at weak coupling; \eqref{mg:target} & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
+% Labels eh:*. Needs gap_section.tex (mg:*).
+\subsection{The Dobrushin route: from entry to the full spectrum}\label{eh:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. Entry is Hypothesis~\ref{sf:hyp:entry}: at some depth $k(a)$ the exact blocked theory has, on all tori and for all boundary conditions,
+\[
+(\mathrm E)\qquad\alpha^\sharp(\Phi)\le1-\delta,\qquad\|\Phi\|_{\sharp,\gamma}=\sup_x\sum_{X\ni x}|X|\,\|\Phi_X\|_\infty e^{\gamma\operatorname{diam}X}\le A_* ,
+\]
+with $\delta,\gamma,A_*$ independent of $a$ and the volume. Theorem~\ref{sf:thm:gap} derives from it a gap $m_{\mathrm W}/\ell_a$, $m_{\mathrm W}=\min\{\gamma,\frac{\gamma\delta}{2A_*}\}$, on vectors of \emph{block} observables. Here it is extended to all observables. $(\mathrm E)$ is OPEN for $SU(N)$ at weak coupling.
+
+\paragraph{1. Entry controls the whole fine spectrum.}
+\begin{theorem}\label{eh:thm:full}\emph{(PROVED implication; CONDITIONAL on $(\mathrm E)$)}
+Let $(\mathrm E)$ hold at depth $k(a)$, for the free-boundary terms $\Phi_X=\Phi_{k,X}$ of \S\ref{ce:sec}, on all large tori, and let $\ell_a=3^{k(a)}a\le\ell_+$. Then condition $(\mathrm G)$ of Corollary~\ref{mg:cor:unif} holds, and the transfer matrix of the \emph{fine} theory, on its full Hilbert space and in every limit of symmetric tori with sides divisible by $3^{k(a)}$, has the gap
+\[
+m_{\rm phys}(a)\ \ge\ \frac1{\ell_a}\,\frac{\gamma\,m_{\mathrm W}}{\gamma+m_{\mathrm W}}\ \ge\ \frac{m_{\mathrm W}}{2\,\ell_a}\ \ge\ \frac\gamma{2\ell_+}\min\Big\{1,\frac{\delta}{2A_*}\Big\}.
+\]
+For all bounded fine observables with bounded support, $|\Cov(F,G)|\le\|F\|_\infty\|G\|_\infty e^{-m_{\rm phys}d_{\rm phys}(F,G)}$.
+\end{theorem}
+\begin{proof}
+All lengths are in coarse units; $m=m_{\mathrm W}$, $A=A_*$, $\mathsf v$ is the number of sites of the spatial coarse torus, and $n$ the coarse time extent.
+
+\emph{Step 1: truncation.} The terms $\Phi_X$ with $\operatorname{diam}X<r$, $r\le\frac n2$, do not wrap and are the same on the tori of time extents $n$ and $2n$, since $\Phi_{k,X}$ depends only on $X$. The others have total norm at most $4n\mathsf v\,Ae^{-\gamma r}$, resp.\ $8n\mathsf v\,Ae^{-\gamma r}$. Omit them, and call the partition functions $\bar Z$. By Lemma~\ref{lem:dobstab} the truncated interaction has $\alpha^\sharp\le1-\delta+o(1)$ as $r\to\infty$. With $\alpha_m\le\alpha^\sharp+\frac m\gamma\alpha_\gamma$ and $\alpha_\gamma\le A$ this gives $\alpha_m\le1-\frac\delta4$ for $r\ge r_0(\delta,\gamma,A)$.
+
+\emph{Step 2: a slab almost factorizes.} Let two thick slices of $r$ time layers be separated by $h=n-r\ge r$ layers, with fields $\xi,\xi'$, and let $\mathsf K(\xi,\xi')$ be the integral over the fields between them of $e^{-\sum\Phi_X}$, over the kept $X$ that meet the region between. No such $X$ meets both slices. Change $\xi$ at one bond $y$. Then
+\[
+\log\frac{\mathsf K(\xi^y,\xi')}{\mathsf K(\xi,\xi')}=\log\E_{\xi,\xi'}[e^{-g}],\qquad g=\sum_{X\ni y}(\Phi_X(\xi^y,\cdot)-\Phi_X(\xi,\cdot)),\quad|g|\le2A .
+\]
+The oscillation of $e^{-g}$ in the bond $b$ is at most $4e^{2A}\sum_{X\ni y,b}\|\Phi_X\|_\infty$, so the oscillations with weights $e^{md(b,y)}$ add up to at most $4Ae^{2A}$. By Dobrushin's comparison theorem (as in Lemma~\ref{w:lem:dobcov}), replacing $\xi'$ by any $\eta'$ changes $\E_{\xi,\xi'}[e^{-g}]$ by at most $4Ae^{2A}\frac4\delta e^{-mh}$, and the mean is at least $e^{-2A}$. Change the at most $4r\mathsf v$ bonds of $\xi$ one after the other:
+\[
+\Big|\log\frac{\mathsf K(\xi,\xi')\,\mathsf K(\eta,\eta')}{\mathsf K(\xi,\eta')\,\mathsf K(\eta,\xi')}\Big|\le\varepsilon:=64\,A\,e^{4A}\delta^{-1}\,r\,\mathsf v\,e^{-mh}\qquad\text{for all }\xi,\xi',\eta,\eta' .
+\]
+So $\mathsf K(\xi,\xi')=\mathsf a(\xi)\mathsf b(\xi')e^{\pm\varepsilon}$. This uses $(\mathrm E)$ for all boundary fields, and nothing about reflection positivity or a coarse transfer matrix.
+
+\emph{Step 3: the partition functions.} Cut the torus of extent $n$ at \emph{one} slice and that of extent $2n$ at two. With $\mathsf w$ the weight inside a slice, $\bar Z(n)=\int\mathsf w(\xi)\mathsf K(\xi,\xi)\,d\xi$ and $\bar Z(2n)=\iint\mathsf w(\xi)\mathsf w(\xi')\mathsf K(\xi,\xi')\mathsf K(\xi',\xi)\,d\xi\,d\xi'$, with the same $\mathsf K$. With $I=\int\mathsf w\,\mathsf a\,\mathsf b\,d\xi$ this gives $\bar Z(n)=Ie^{\pm\varepsilon}$ and $\bar Z(2n)=I^2e^{\pm2\varepsilon}$. The blocked and the fine partition functions are equal. So
+\[
+\mathsf D(n)=2\log Z(n)-\log Z(2n)\le4\varepsilon+16\,n\mathsf v\,Ae^{-\gamma r}.
+\]
+\emph{Step 4: the rate.} Take $r\approx\theta n$, $\theta=\frac m{\gamma+m}\le\frac12$. Both exponents are $\mu'n$, $\mu'=\frac{\gamma m}{\gamma+m}\ge\frac m2$, since $m\le\gamma$. So on the coarse torus of side $L'$, $\mathsf D(\frac{L'}2)\le P\,e^{-\mu'L'/2}$ with $P$ polynomial in $L'$. Corollary~\ref{mg:cor:block} gives the claims.
+\end{proof}
+\noindent So the restriction to ``the observable class covered by the Dobrushin theorem'' can be dropped, at the price of a factor between $\frac12$ and $1$. On the block observables themselves the rate is $m_{\mathrm W}/\ell_a$ without this factor (Theorem~\ref{sf:thm:gap}). No estimate on the conditional measures of the fine field given the block field is needed. What a continuum gap needs beyond this is a nontrivial limit theory (Remark~\ref{sf:rem:status}(e)). If the weight is put into the influence matrix, $\sup_x\sum_yC_{xy}e^{\gamma d(x,y)}\le1-\delta$, the same proof holds with $m=\gamma$; the condition on $A_*$ is then used only for the constants and the tails.
+
+\paragraph{2. Entry cannot come early.}
+\begin{proposition}\label{eh:prop:depth}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For every depth, every torus with sides at least $3$, and every coarse plaquette $P$, $\alpha^\sharp\ge2\,\P\big(\|V_P-1\|<\tfrac12|1-z|\big)-1$. For $SU(2)$ also $\alpha^\sharp\ge|\langle f_b\rangle|$, $f_b$ the sign of $\Tr V_b\Sigma_b$ of Proposition~\ref{ra:test}.
+\item For every $\delta>0$ there is $\beta_{N,\delta}$ such that $(\mathrm E)$ fails at all depths $k\le c_N\log\beta$ for $\beta\ge\beta_{N,\delta}$, $c_N$ of Theorem~\ref{sa:obst}. So the entry depth is at least of order $\log\beta(a)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Let $b\in P$, $v$ an end point of $b$, and $g$ the gauge transformation that is $z$ at $v$ and $1$ elsewhere. By gauge invariance the conditional law of $V_b$ given $g\eta$ is $z$ times that given $\eta$. $g\eta$ and $\eta$ differ in the seven other bonds at $v$, so $\alpha^\sharp\ge\|\gamma_b(\cdot|\eta)-\gamma_b(\cdot|g\eta)\|_{\rm TV}$ by the triangle inequality. For $\mathcal A_\eta=\{V_b:\|V_P-1\|<\frac12|1-z|\}$ the sets $\mathcal A_\eta$ and $z^{-1}\mathcal A_\eta$ are disjoint, so the distance is at least $2\gamma_b(\mathcal A_\eta|\eta)-1$. Average over $\eta$. For $SU(2)$, $f_b$ changes sign, and its mean changes by $2\E[f_b|\eta]$, at most twice the distance. (ii) By the proof of Theorem~\ref{sa:obst}(i) the probability in (i) tends to $1$ uniformly in $k\le c_N\log\beta$.
+\end{proof}
+\noindent This makes Corollary~\ref{sf:cor:depth} quantitative. NUMERICAL, from the data at Proposition~\ref{ra:test}: at $\beta=2.6$, $\alpha^\sharp\ge0.99$, $0.56$ after one and two steps; at $\beta=2.7$, $0.997$, $0.84$. These are lower bounds. They say that $(\mathrm E)$ with $\delta>0.01$ is excluded after one step there, and allow it later without showing it.
+
+\paragraph{3. The covariance target.}
+The proposed bridge is a bound on $\Cov_{\mu(\cdot|y)}(\nabla_xH,\nabla_yH)$ for the conditional density $e^{-H(x;y)}$ of a link $x$. In this form it does not control the influence.
+\begin{proposition}\label{eh:prop:cov}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\Cov_{\mu(\cdot|y)}(\nabla_xH,\nabla_yH)=\E_{\mu(\cdot|y)}[\nabla_x\nabla_yH]$, for invariant vector fields on $SU(N)$.
+\item It can vanish for all $y$ while the influence of $y$ on $x$ is as close to $1$ as one likes.
+\item \emph{A correct substitute.} With $\lambda_1(y)$ the spectral gap of $\mu(\cdot|y)$ on $SU(N)$ (metric $-\Tr X^2$),
+\[
+C_{xy}\le\frac{\pi\sqrt N}2\ \sup_\eta\Big(\frac{\E_{\mu(\cdot|\eta)}\|\nabla_x\nabla_yH\|^2}{\lambda_1(\eta)}\Big)^{1/2},\qquad\lambda_1(\eta)\ge\frac{N^2-1}N\,e^{-\operatorname{osc}_xH(\cdot;\eta)}>0 .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Haar measure is invariant, so $\E[X_a(G)]=\E[G\,X_aH]$ for smooth $G$, and $\E[X_aH]=0$. Take $G=\nabla_yH$. (ii) Let $N=2$, $H(x;y)=-\varphi(y)\Tr x$. Then $\nabla_xH$ is odd and $\nabla_yH$ even under $x\mapsto x^{-1}$, which preserves $\mu(\cdot|y)$, so the covariance is $0$. If $\varphi$ takes the values $\pm K$, the two laws concentrate at $\pm1$ as $K\to\infty$. (iii) Along a geodesic $y_t$ of unit speed, of length at most the diameter $\pi\sqrt N$, the total variation distance grows at most at the rate $\frac12\E|\partial_tH-\E\partial_tH|\le\frac12\Var(\partial_tH)^{1/2}\le\frac12(\E|\nabla_x\partial_tH|^2/\lambda_1)^{1/2}$. The first eigenvalue of the Laplacian on $SU(N)$ is $\frac{N^2-1}N$, and the comparison of Holley and Stroock gives the lower bound.
+\end{proof}
+\noindent (iii) has no problem with gauge degeneracy: $x$ is one link, given all others, $SU(N)$ is compact, and $\lambda_1>0$ whatever the Hessian is. Three consequences.
+
+(a) \emph{Neutral and charged terms enter alike.} $\nabla_x\nabla_y\Phi^{(0)}$ counts in full. For $(\mathrm E)$ the neutral part must have summable small mixed derivatives too, or a large $\lambda_1$ to compensate. The separation into charge sectors helps for the string tension (\S\S\ref{mw:sec}, \ref{vq:sec}), not here.
+
+(b) \emph{Weak-coupling concentration works against $(\mathrm E)$.} When the conditional law of a link concentrates, its position follows the neighbours, by gauge covariance. That is the proof of Propositions~\ref{sf:prop:fwc} and~\ref{eh:prop:depth}: concentration forces $\alpha^\sharp\ge1-o(1)$. In (iii), $\|\nabla_x\nabla_yH\|\sim\beta_k$ and $\lambda_1\sim\beta_k$ give a bound of order $\sqrt{\beta_k}$. So the bridge cannot be ``concentration gives small influence''. Entry requires that concentration be \emph{lost}: the conditional law of one block link, given all others, must be spread over $SU(N)$. That is the crossover $\beta_k=O(1)$. No small parameter is available there.
+
+(c) \emph{A finite form of the goal.} By (iii), $(\mathrm E)$ follows at a depth where $\operatorname{osc}_xH$ is bounded and $\sum_y\sup\|\nabla_x\nabla_yH\|e^{\gamma d(x,y)}$ is below an explicit threshold. Both are properties of the interaction $\Phi_{k(a)}$ in the supremum norm. For comparison, conditions (A) and (M) of \S\ref{mgp:sec} ask for less: no supremum over fields occurs in them. $(\mathrm E)$ implies $(\mathrm G)$ by Theorem~\ref{eh:thm:full}; the converse is not claimed.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.72\textwidth}p{0.20\textwidth}@{}}
+\hline
+$(\mathrm E)$ at one bounded physical scale $\Rightarrow$ gap of the full fine transfer matrix, uniform in $a$ & PROVED implication\\
+$(\mathrm E)$ fails at depths $k\le c_N\log\beta$ & PROVED\\
+Smallness of $\Cov(\nabla_xH,\nabla_yH)$ suffices for small influence & DISPROVED\\
+Influence bound by mixed derivatives and the spectral gap of one link & PROVED\\
+$(\mathrm E)$ for $SU(N)$ along $\beta(a)\to\infty$; the mass gap & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
@@ -22000,7 +22188,7 @@ All figures are produced by two scripts distributed with the sources, \texttt{fi
 
 \emph{Checks of the stencil geometry.} \texttt{checks/audit\_check.py} verifies the privacy of all interior links and the bound of two tubes per plaquette ($L=3,4,6,7$), the count of $14$ neighbouring bonds and the location and privacy of their designated links ($L=6,7$), Lemma~\ref{w:lem:tube} on random configurations, and Lemma~\ref{w:lem:chord} for $N=2,3,5$; \texttt{checks/range\_check.py} verifies \eqref{w:eq:rangefiber} for $L=3,4$; \texttt{checks/dissem\_check.py} verifies that the images of the $24$ reference plaquettes under site reflections partition the plaquettes of a torus; \texttt{checks/coarse\_mismatch\_check.py} tests both bounds of Theorem~\ref{w:thm:coarsecurv}.
 
-\emph{Further checks.} \texttt{chain\_rule\_check.py}: the tower identities of Theorem~\ref{thm:exact} on random finite models. \texttt{cp3\_curvature.py}: the curvature operator of $\mathbb{CP}^3$ and $\Ric=4g$ (Lemma~\ref{lem:einstein}). \texttt{checks/range\_check.py}: the range bounds of \S\ref{w:sec:stencil} for $L=3,4$. \texttt{checks/ac\_2d.py}: the entry depth of Proposition~\ref{w:prop:AC2d}. \texttt{dualpath\_check.py}: the dual-path identities of \S\ref{w:sec:main}. None of these is used in a proof.
+\emph{Further checks.} \texttt{chain\_rule\_check.py}: the tower identities of Theorem~\ref{thm:exact} on random finite models. \texttt{cp3\_curvature.py}: the curvature operator of $\mathbb{CP}^3$ and $\Ric=4g$ (Lemma~\ref{lem:einstein}). \texttt{checks/range\_check.py}: the range bounds of \S\ref{w:sec:stencil} for $L=3,4$. \texttt{checks/ac\_2d.py}: the entry depth of Proposition~\ref{w:prop:AC2d}. \texttt{dualpath\_check.py}: the dual-path identities of \S\ref{w:sec:main}. None of these is used in a proof. The twelve check scripts named in this subsection, in Appendix~\ref{w:app:cert} and in Appendix~F were lost. The programs of the same names in \texttt{anc/checks/} are replacements, written from the statements in the text in December 2026. They reproduce the values quoted here.
 
 \emph{Exact evaluations.} Figures~\ref{w:fig:thresholds}, \ref{w:fig:orderparams} and~\ref{w:fig:frustums} plot closed formulas from the text. Figure~\ref{w:fig:gram} computes eigenvalues of the $4\times4$ symbol $D_zBD_z^*$. Figure~\ref{w:fig:2dcross} uses the character expansion of the two-dimensional block weight, with exponentially scaled Bessel functions in double precision, truncated at $2j+1\le399$. Where the minimum of the weight is below $10^{-8}$ of its maximum, it uses a decimal Bessel series at precision $2\beta/\ln10+60$ digits, evaluated at $\theta=0$ and $\theta=\pi$. As a check, the bare value $\alpha_0=3\beta$ is reproduced to $10^{-8}$.
 
@@ -24301,7 +24489,7 @@ So $Z_Y(J,t)=Z_Y(z^qJ,t)$ for every $t$. The domains $\mathbb D_*$ and $\mathcal
 \medskip
 \noindent\textbf{Remark 7.10 (link-support covariance alone does not suffice). Status: PROVED as a statement; the cohomology dimensions are COMPUTED.}
 
-\noindent\emph{Content.} (i) A factor that is a function of the links of a region, but is not invariant under every $m$ closed on the plaquettes of the region, breaks the identity. For the bond factor, the indicator needs the strips of $T_b$, not only $\mathrm{Sel}_b$ (Remark~7.16(iii)). (ii) The invariance is not gauge invariance in disguise. Let $C^1_\flat$ be the space of cochains on the links of the subcomplex $P^\sharp_b$, closed on $P^\sharp_b$, and $B^1_\flat$ the coboundaries of vertex cochains on the subcomplex. \textbf{COMPUTED} (\texttt{checks/coh\_and\_example.out}): over $\mathbb F_3$ and over $\mathbb F_2$, for $L=6$ one has $\dim Z=236$, $\dim B=208$, and for $L=7$ one has $\dim Z=255$, $\dim B=227$. So $\dim H^1=28$ in each case. These agree with the record. The record's numerical check of invariance under random closed $m$ (script \texttt{marked\_p2\_cert.py}) is not used in the proof, and it has not been re-run here.
+\noindent\emph{Content.} (i) A factor that is a function of the links of a region, but is not invariant under every $m$ closed on the plaquettes of the region, breaks the identity. For the bond factor, the indicator needs the strips of $T_b$, not only $\mathrm{Sel}_b$ (Remark~7.16(iii)). (ii) The invariance is not gauge invariance in disguise. Let $C^1_\flat$ be the space of cochains on the links of the subcomplex $P^\sharp_b$, closed on $P^\sharp_b$, and $B^1_\flat$ the coboundaries of vertex cochains on the subcomplex. \textbf{COMPUTED} (\texttt{checks/coh\_and\_example.out}): over $\mathbb F_3$ and over $\mathbb F_2$, for $L=6$ one has $\dim Z=236$, $\dim B=208$, and for $L=7$ one has $\dim Z=255$, $\dim B=227$. So $\dim H^1=28$ in each case. These agree with the record. The record's numerical check of invariance under random closed $m$ (script \texttt{marked\_p2\_cert.py}) is not used in the proof. A replacement for the script, in \texttt{anc/checks/}, confirms the dimensions and the invariance.
 
 \medskip
 \noindent\textbf{Item 7. Proposition~7.11 (factor graph, polymers and covariance of every cluster) and Lemma~7.12 (support-preserving regroupings preserve \hlink{w:hyp:P2}{(P2)}). Status: PROVED, except the convergence of the Ursell series, which is OPEN (research item of the record).}

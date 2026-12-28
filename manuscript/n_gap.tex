@@ -1,0 +1,100 @@
+% Labels mg:*
+\subsection{The mass gap from two partition functions}\label{mgp:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. The target is, for gauge-invariant $F$ with bounded support,
+\begin{equation}\label{mg:target}
+|\langle F(x)F(0)\rangle-\langle F\rangle^2|\le C_F^{(0)}e^{-m_0d_{\rm phys}(x,0)},\qquad m_0>0\text{ independent of }a,
+\end{equation}
+in infinite volume, along $\beta(a)$, with a blocking scale $\ell_a=3^{k(a)}a\in[\ell_-,\ell_+]$. It is reduced here to the finite-size dependence of the free energy. The remaining estimates are OPEN for $SU(N)$ at weak coupling.
+
+\paragraph{1. The criterion.}
+Wilson action, $\beta\ge0$. $\mathsf T$ is the transfer matrix on a periodic spatial box $\mathsf V$, positive and trace class, with eigenvalues $\lambda_0>\lambda_1\ge\dots\ge0$ ($\lambda_0$ is simple, since the kernel is strictly positive), and $m(\mathsf V)=\log(\lambda_0/\lambda_1)$ in lattice units. $Z(n,\mathsf V)=\Tr\mathsf T^n$ is the partition function of the torus of time extent $n$. Put
+\[
+\mathsf D(n;\mathsf V)=2\log Z(n,\mathsf V)-\log Z(2n,\mathsf V)=-\log\sum_ip_i^2,\qquad p_i=\lambda_i^n/Z(n,\mathsf V).
+\]
+This is the R\'enyi-$2$ entropy of the state $\mathsf T^n/\Tr\mathsf T^n$, the thermal state at temperature $1/n$. The bulk free energy cancels in it.
+\begin{theorem}\label{mg:thm:main}\emph{(PROVED)}
+For every $\beta\ge0$, $N$, $\mathsf V$ and $n$: $\mathsf D\ge0$, and
+\[
+\sum_{i\ge1}(\lambda_i/\lambda_0)^n\le e^{\mathsf D(n;\mathsf V)}-1,\qquad
+m(\mathsf V)\ \ge\ \frac1n\log\frac1{e^{\mathsf D(n;\mathsf V)}-1}\ \text{ if }\mathsf D(n;\mathsf V)<\log2 .
+\]
+Moreover $\mathsf D(2n;\mathsf V)\le2\log\big(1+(e^{\mathsf D(n;\mathsf V)}-1)^2\big)\le2\big(e^{\mathsf D(n;\mathsf V)}-1\big)^2$.
+\end{theorem}
+\begin{proof}
+$e^{-\mathsf D}=\sum p_i^2\le p_0\sum p_i=p_0$. With $x_n=\sum_{i\ge1}(\lambda_i/\lambda_0)^n$, $p_0=1/(1+x_n)$, so $x_n\le e^{\mathsf D}-1$, and $e^{-nm}\le x_n$. Finally $x_{2n}\le x_n^2$ and $\mathsf D(2n)=2\log(1+x_{2n})-\log(1+x_{4n})\le2\log(1+x_{2n})$.
+\end{proof}
+\begin{corollary}[Uniform clustering]\label{mg:cor:unif}\emph{(PROVED implication)}
+Suppose that for a sequence of even $L\to\infty$
+\[
+(\mathrm G)\qquad\mathsf D\big(\tfrac L2;L^3\big)\le P\,e^{-\mu L/2},\qquad\mu>0,\ \log P=o(L)
+\]
+($P$ may grow like a power of the volume). Then every limit state of the symmetric tori $L^4$ has a transfer matrix with gap at least $\mu$, and for bounded $F,G$ with bounded supports $|\Cov(F,G)|\le\|F\|_\infty\|G\|_\infty e^{-\mu\,d_\infty(F,G)}$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{mg:thm:main} $\liminf m(L^3)\ge\mu$, and $x_{L/2}\to0$. A mean on the torus $L^4$ of $F$ with time support in $[0,s]$, $s\le L/2$, is $\Tr(\mathsf T^{L-s}\mathsf A_F)/\Tr\mathsf T^L$, $\|\mathsf A_F\|\le\lambda_0^s\|F\|_\infty$. It differs from its value in the ground state $e_0$ by at most $2\|F\|_\infty x_{L-s}\le2\|F\|_\infty x_{L/2}\to0$. So the limit state is the limit of the ground states, where for time separation $t$ covariances are at most $\|F\|_\infty\|G\|_\infty e^{-m(L^3)t}$. The limit is invariant under the hypercubic group, because the tori are symmetric; this gives $d_\infty$. The gap follows by Theorem~\ref{w:thm:gapclus}.
+\end{proof}
+\begin{corollary}[After blocking]\label{mg:cor:block}\emph{(PROVED implication)}
+Let the sides be multiples of $3^k$, $k=k(a)$. The exact blocked theory has the same partition functions, so $\mathsf D$ can be computed from it. If at depth $k(a)$, on coarse tori with sides $L'=L/3^{k}$, $\mathsf D\le Pe^{-\mu'L'/2}$ with $\mu'>0$ independent of $a$ and $\log P=o(L')$, then \eqref{mg:target} holds with
+\[
+m_0=\mu'/\ell_a\ge\mu'/\ell_+,\qquad C_F^{(0)}=\|F\|_\infty^2,\qquad d_{\rm phys}=a\,d_\infty ,
+\]
+and the physical Hamiltonian has a gap at least $\mu'/\ell_+$ at every spacing $a$.
+\end{corollary}
+\begin{proof}
+$\int e^{-S_k(V)}dV=Z$ exactly, for the fine torus and for the torus with a doubled side. Then (G) holds with $\mu=\mu'3^{-k}$ in units of $a$, and $\mu/a=\mu'/\ell_a$.
+\end{proof}
+\noindent No clustering of the fibre measures has to be proved: the passage from the coarse to the fine theory is an identity.
+
+\noindent\emph{Two remarks.} (a) \emph{The constant.} It is enough to prove \eqref{mg:target} in the time direction for a dense set of $F$ with \emph{any} finite constants $C_F(a)$, even divergent as $a\to0$. By Theorem~\ref{w:thm:gapclus} this gives the gap $m_0$, and then the bound holds with $C_F^{(0)}=\langle F\,\theta F\rangle-\langle F\rangle^2$ for $F$ at time $0$. So the only question about constants is the normalization of $F$ as $a\to0$. (b) \emph{Flux sectors.} Local $F$ do not change the electric flux. If $\Tr\mathsf T^n$ is replaced by $\Tr(\mathsf P_0\mathsf T^n)=N^{-3}\sum_{\tau\in\Z_N^3}Z^{\tau}(n)$, $\mathsf P_0$ the projection on zero flux and $Z^\tau$ the partition function with twists $\tau_i$ in the $(0,i)$-planes (Lemma~\ref{w:lem:trace}), Theorem~\ref{mg:thm:main} gives the gap in that sector. Then no information on the string tension is used.
+
+\paragraph{2. Where the criterion holds.}
+\begin{proposition}\label{mg:prop:sc}\emph{(PROVED)}
+For $\beta\le\beta_0$ of Lemma~\ref{w:lem:KP}, $\mathsf D(n;L^3)\le24\,nL^3e^{-\sigma(\beta)n}$ for $n\le L$. So $(\mathrm G)$ holds with $\mu=\sigma(\beta)$.
+\end{proposition}
+\begin{proof}
+$\log Z=\sum_X\Phi(X)$. Clusters whose time projection misses a layer on the torus of extent $n$ have the same weights on both tori, and per unit of time the same number; they cancel in $2\log Z(n)-\log Z(2n)$, together with the clusters of time extent less than $n$ on the longer torus. All others are connected with time extent at least $n$, so they have at least $n$ plaquettes. By Lemma~\ref{w:lem:KP} with $a_0=1$ their sum is at most $6nL^3e^{-\sigma n}$ on the short torus, counted twice, and $12nL^3e^{-\sigma n}$ on the long one.
+\end{proof}
+\noindent\emph{Exact tests.} (i) $\Z_2$ gauge theory in three dimensions, spatial tori $2\times2$ and $2\times3$, five couplings: the bound holds and approaches the gap, for instance $\beta=0.4$, $2\times3$: $m=1.529$, bounds $1.304$, $1.439$, $1.485$, $1.518$ for $n=4,8,16,64$. (ii) Two-dimensional Ising model, Kaufman's formula, $K=0.36$: $m=0.3436$, bounds $0.244$, $0.263$, $0.293$, $0.311$ at $n=L=4,8,16,32$.
+
+\paragraph{3. From one box to all boxes.}
+Let $Z(\vec L)$ be the partition function of the torus with sides $\vec L=(L_1,\dots,L_4)$, $2_i\vec L$ the torus with $L_i$ doubled, and $\mathsf D_i(\vec L)=2\log Z(\vec L)-\log Z(2_i\vec L)\ge0$; every direction can be taken as time. Consider for $i\ne j$
+\begin{equation}\label{mg:M}
+(\mathrm M)\qquad\mathsf D_i(2_j\vec L)\le2\,\mathsf D_i(\vec L)\qquad\Longleftrightarrow\qquad Z(2_i2_j\vec L)\,Z(\vec L)^4\ \ge\ Z(2_i\vec L)^2\,Z(2_j\vec L)^2 .
+\end{equation}
+It says that the thermal entropy of a doubled periodic box is at most twice that of the box. The second form is symmetric in $i,j$.
+\begin{theorem}[One-box criterion]\label{mg:thm:box}\emph{(PROVED; CONDITIONAL on $(\mathrm M)$)}
+Let $L_0$ be even, $\delta_0=\mathsf D(L_0;L_0^3)\le\frac1{150}$, and let $(\mathrm M)$ hold for all tori whose sides are $2^hL_0$ or $2^{h+1}L_0$, $h\ge0$. Then $m\big((2^hL_0)^3\big)\ge\frac1{L_0}\log\frac1{136\,\delta_0}>0$ for all $h$, and every limit state of the tori $(2^hL_0)^4$ satisfies the conclusions of Corollary~\ref{mg:cor:unif} with this rate.
+\end{theorem}
+\begin{proof}
+Let $\delta_h=\mathsf D(2^hL_0;(2^hL_0)^3)$. Double the three spatial sides, using $(\mathrm M)$ three times: $\mathsf D(2^hL_0;(2^{h+1}L_0)^3)\le8\delta_h$. Then double the time, using Theorem~\ref{mg:thm:main}: $\delta_{h+1}\le2(e^{8\delta_h}-1)^2$. For $\delta_h\le\frac1{150}$, $e^{8\delta_h}-1\le8.22\,\delta_h$, so $\delta_{h+1}\le c\,\delta_h^2$, $c=135.2$, and $c\delta_h\le c/150<1$ is preserved. Hence $c\,\delta_h\le(c\,\delta_0)^{2^h}$. As $e^{\delta}-1\le1.01\,\delta$ in this range, Theorem~\ref{mg:thm:main} with $n=2^hL_0$ gives $m\ge\frac1{2^hL_0}\log\frac{c}{1.01\,(c\delta_0)^{2^h}}\ge\frac1{L_0}\log\frac1{c\,\delta_0}$. The bound $8\delta_h\to0$ on $\mathsf D(2^hL_0;(2^{h+1}L_0)^3)$ gives $x_{L/2}\to0$ for $L=2^{h+1}L_0$, which is what the proof of Corollary~\ref{mg:cor:unif} uses.
+\end{proof}
+\noindent In physical terms: if in one box of physical side $\mathsf L_0$ the thermal entropy at temperature $1/\mathsf L_0$ is at most $\delta_0<\frac1{150}$, uniformly in $a$, and $(\mathrm M)$ holds from $\mathsf L_0$ on, then $m_0\ge\mathsf L_0^{-1}\log\frac1{136\,\delta_0}$ uniformly in $a$ and in the volume.
+\begin{proposition}[When $(\mathrm M)$ is true and when it is not]\label{mg:prop:free}\emph{(PROVED)}
+For a free scalar lattice field of mass $m>0$, $(\mathrm M)$ holds for all tori. For the massless field without its zero mode it fails: on $16^4$, $\mathsf D_i(2_j\vec L)/\mathsf D_i(\vec L)=7.7$.
+\end{proposition}
+\begin{proof}
+$Z(n,\mathsf V)=\prod_ke^{-n\omega_k/2}(1-e^{-n\omega_k})^{-1}$, so $\mathsf D=\sum_k\log\frac{1+e^{-n\omega_k}}{1-e^{-n\omega_k}}=\sum_k\sum_{r\text{ odd}}\frac2r e^{-rn\omega_k}$. Here $e^{-s\omega(k)}$, $s\in\mathbb N$, is proportional to the ratio of the propagators at time separation $s$ and $0$; as a function of $k$ on the momentum torus it is positive definite, because $e^{-s\omega}=(e^{-\omega})^s$ and $e^{-\omega}=\frac12\big(B-\sqrt{B^2-4}\big)$, $B=2+m^2+\sum_j(2-2\cos k_j)$, is the generating function of first returns of a random walk: a power series in $\sum_j2\cos k_j$ with nonnegative coefficients. Doubling the side $j$ adds the momenta shifted by $\pi/L_j$ in the direction $j$. By Poisson summation the sum of a function with nonnegative Fourier coefficients over the shifted momenta is at most the sum over the unshifted ones. The massless case is a computation.
+\end{proof}
+\noindent NUMERICAL (exact formulas): in the two-dimensional Ising model above the critical temperature the ratio in $(\mathrm M)$ is between $1.4$ and $2.00$ for $L=4,\dots,32$ and tends to $2$. So $(\mathrm M)$ is what one expects of a massive theory in boxes larger than the correlation length, and it excludes massless excitations. For $U(1)$ in the Coulomb phase it should fail, as for the massless field (HEURISTIC). For $SU(N)$ it should fail in boxes much smaller than the confinement length, where the theory is nearly free. This is why it is asked only from $\mathsf L_0$ on.
+
+\paragraph{4. What remains.}
+Along $\beta(a)$, for one physical length $\mathsf L_0$ and uniformly in $a\le a_0$:
+\begin{enumerate}[label=\textup{(\Alph*)},nosep]
+\item $\mathsf D(\mathsf L_0;\mathsf L_0^3)\le\delta_0<\frac1{150}$: one number, for one finite box;
+\item $(\mathrm M)$ for the tori with sides $2^h\mathsf L_0,2^{h+1}\mathsf L_0$.
+\end{enumerate}
+(A) and (B) imply \eqref{mg:target}. Both are OPEN. (A) is a finite-volume statement, but it contains the ultraviolet problem, because it must hold as $a\to0$, and the crossover, because $\mathsf L_0$ has to be larger than the confinement length. It can be tested by simulation: $\mathsf D$ is a difference of free energies. (B) can be weakened: with a constant $K\ge2$ in place of $2$ the same proof works, with $8$ replaced by $K^3$ and a smaller threshold. Together with Corollary~\ref{vq:cor:area}, the gap and the string tension are both reduced to finite-size effects of the same object, the torus partition function: its dependence on the shape gives the gap, its dependence on the twist gives the tension. Neither estimate implies the other here.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.70\textwidth}p{0.22\textwidth}@{}}
+\hline
+Gap bound from $Z(n)^2/Z(2n)$, every $\beta$, every box & PROVED\\
+$(\mathrm G)$ $\Rightarrow$ uniform clustering and gap; the same after exact blocking & PROVED implications\\
+$(\mathrm G)$ at strong coupling & PROVED\\
+One-box criterion & CONDITIONAL on $(\mathrm M)$\\
+$(\mathrm M)$ for free massive fields & PROVED\\
+(A), (B) for $SU(N)$ at weak coupling; \eqref{mg:target} & OPEN\\
+\hline
+\end{tabular}
+\end{center}

@@ -3,11 +3,20 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r22 (2026-12-28) · 805 pages · [PDF](release/yang-mills-v35-r22.pdf) · [single-file LaTeX](release/yang-mills-v35-r22-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r23 (2026-12-28) · 810 pages · [PDF](release/yang-mills-v35-r23.pdf) · [single-file LaTeX](release/yang-mills-v35-r23-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
 We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. At strong coupling, in lattice units and uniformly in the volume, we prove: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The strong-coupling results are the first instance of a general mechanism: we prove that the same estimates, held uniformly along the continuum trajectory and joined to an order-of-limits and a one-scale hypothesis, isolate the vacuum of the theory on $\mathbb{R}^4$, reconstructed from a cited construction, and give confinement, with $m_A^2\asymp\rho_2^T$, $\sigma\asymp\rho_2^T(1-\cos2\pi/N)$ and $m_A\asymp\sqrt\sigma$. The paper is a roadmap to that conclusion: it identifies the estimates that remain to be established and develops tools toward them. The proposed argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and uses logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+
+## New in r23
+
+- **Status.** Unchanged: the mass gap, the area law at weak coupling in four dimensions and the continuum limit remain open.
+- **Section 20.25.** A lower bound on the mass gap from the partition functions of two tori, at every coupling. If a finite-size difference of free energies decays with the box, the gap is uniform in the volume and the lattice spacing. The condition is proved at strong coupling and open at weak coupling.
+- **Section 20.26.** If the blocked theory satisfies a uniform Dobrushin condition at one bounded physical scale, the full transfer matrix has a gap uniform in the lattice spacing. The implication is proved. The condition is open, and it fails at blocking depths up to a multiple of log β.
+- **Check scripts.** `manuscript/anc/checks/` contains the twelve check scripts named in the text. The originals were lost; these are replacements written from the statements in the text. All of them pass.
+
+Sections 20.25 and 20.26 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r22
 
