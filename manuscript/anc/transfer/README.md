@@ -1,4 +1,4 @@
-Programs for Sections 20.17-20.21. They are tests, not proofs.
+Programs for Sections 20.17-20.24. They are tests, not proofs.
 - ir.py: exact test of the infrared bound on a chain, SU(2) and U(1).
 - avg.c: SU(2) slab between two slices of a 4D simulation, two replicas. Usage: avg L beta n thermalization slices sweeps seed. Numerical, small lattices.
 - exitchk.py: exact test of the doubled percolation bound on small Z_2 models.
@@ -8,3 +8,8 @@ Programs for Sections 20.17-20.21. They are tests, not proofs.
 - certificate.py: integer certificates for the path module and the minimal current (every Z_N); constants of the centre norm. Run it in this directory.
 - route-A-checks.py: supports, two-step centre shift, joint percolation law. Run it in this directory; it reads blocking-paths-check.py.
 - blocktest3.c, blocktest3-results.txt: blocked SU(2) test for up to three steps. Usage: L beta thermalization measurements seed. Numerical.
+- measure-tests.py: random test of the covering step in the transfer theorem with exceptional blocks; Monte Carlo test of the colour lemma.
+- u1-blocking-control.c, u1-blocking-results.txt: the 19-path blocking for compact U(1). Usage: L beta thermalization measurements seed. Numerical.
+- vortex-exact-test.py: exact test of the bound of Wilson loops by the vortex free energy, Z_2 gauge theory on small 3D tori.
+- planar-tension.c, planar-tension-results.txt: planar loops on Lp^2 x M^2, SU(2) with or without twist, or U(1). Usage: Lp M beta twist thermalization sweeps seed [1 for U(1)], M >= 2. Numerical.
+- twist_gap.py: spectrum of the adjoint Laplacian in a twisted box. onestep_check.py: third-order term of one blocking step; running-coupling arithmetic.

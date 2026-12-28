@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r21, December 27, 2026\thanks{Release r21 replaces \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r22, December 28, 2026\thanks{Release r22 adds \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -19612,7 +19612,7 @@ Let $\tau$ be a $\Z_N$ twist through the $(\mu,\nu)$-plane of $\Lambda_k$, and $
 (\mathrm W)\qquad\varepsilon_{\mathrm w}=\sum_{X\text{ wrapping}}\big(\|\Phi_{k,X}\|_\infty+\|\Phi^\tau_{k,X}\|_\infty\big).
 \]
 Then $\big|\log(Z^{\tau_0}/Z)\big|\le8\delta e^\delta|\Lambda_k|\,e^{-\lambda L_\mu L_\nu}+\varepsilon_{\mathrm w}$.
-\item \emph{(CONDITIONAL)} If moreover $\varepsilon_{\mathrm w}\le C|\Lambda_k|e^{-\lambda L_\mu L_\nu}$ on all tori, then, with the Tomboulis--Yaffe inequality (Remark~\ref{w:rem:TYbridge}; \cite{TY85} for $N=2$, \cite{Kan08} for $N\ge3$), fundamental loops of the \emph{fine} theory on rectangles of area $A$ satisfy $|\langle W(C)\rangle|\le2e^{-\lambda A/\ell_k^2}$ in the state with $L_0\to\infty$.
+\item \emph{(CONDITIONAL)} If moreover $\varepsilon_{\mathrm w}\le C|\Lambda_k|e^{-\lambda L_\mu L_\nu}$ on all tori, then, with the Tomboulis--Yaffe inequality (Remark~\ref{w:rem:TYbridge}; \cite{TY85} for $N=2$, \cite{Kan08} for $N\ge3$), fundamental loops of the \emph{fine} theory on rectangles of area $A$ satisfy $|\langle W(C)\rangle|\le2e^{-\lambda A/\ell_k^2}$ in the state with $L_0\to\infty$. (Theorem~\ref{vq:thm:main} replaces the cited inequality by a self-contained proof for every $N$, and Corollary~\ref{vq:cor:block} needs only the bound on the vortex free energy, not $(\mathrm W)$.)
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -21382,6 +21382,347 @@ Area law at weak coupling, mass gap, continuum & OPEN\\
 \end{tabular}
 \end{center}
 \noindent\emph{Correction.} Release r20 stated $s(j)\ge s(\hat\jmath)+4$ for all closed currents. Its proof covers boundaries only, and Proposition~\ref{sb:prop:geo} is the corrected statement. The contraction theorem of r20 is not affected.
+
+% Labels mw:*. To follow the section "The centre norm under one blocking step".
+\subsection{Measure-weighted control of the centre part}\label{mw:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. The question is whether the supremum over all block fields can be replaced by an $L^p$ norm in the Gibbs measure. Answer: a bound with one fixed $p<\infty$ is \emph{not} sufficient, however small it is (Theorem~\ref{mw:thm:no}). It gives area decay for loops of area up to order $p$ (Theorem~\ref{mw:thm:finite}). It is sufficient together with a product bound for the set of exceptional blocks (Theorem~\ref{mw:thm:exc}). Whether $SU(N)$ satisfies these hypotheses at some depth is OPEN.
+
+\paragraph{1. The norms.}
+Setting and notation of \S\ref{ra:sec}: fine loop $C$, blocks of side $\ell=3^k$, $\cT$ the blocks that meet $C$, $y=(u,V)$, terms $\Phi_X$ with $X$ connected, $p_X(y)=1-\exp\{-\osc_t\Phi_X(t\cdot y)\}$, $\E$ the mean of the fine Wilson measure, $\|f\|_p=(\E|f|^p)^{1/p}$. If $\mathsf A:=\lfloor R/\ell\rfloor\lfloor T/\ell\rfloor$ and $n$ is the $N$-ality of $R'$, $n\not\equiv0$, then $|\langle W_{R'}(C)\rangle|\le\P(n\widehat C\in\partial C_2(K_\Gamma))$ by \eqref{ra:prob}. If $X$ contains no coarse plaquette, $p_X=0$ (Lemma~\ref{ra:cov}(iii)), so only $|X|\ge4$ matters. Let
+\[
+\Delta_k(\kappa,\lambda;p)=\sup_l\sum_{[j]\ni l}e^{\kappa s(j)+\lambda\mathsf a(j)}\|\Psi_{[j]}\|_{L^p(\mu_k)},\qquad
+\Delta^{\square}_k(b;p)=\sup_{x}\sum_{X\ni x,\,X\not\subseteq\cT}e^{b|X|}\,\|p_X\|_p .
+\]
+$|S_{k,j}|$ is invariant under centre shifts, so $\Delta_k$ does not see the centre variables. $\Delta_k$ does not see on which part of the field $\Psi_{[j]}$ depends. $\Delta_k^\square$ does, and it also covers the mixed terms, so it is the one that fits fine loops. As $p_X\le\osc_t\Phi_X\le4\sum_{[j]}|(\Phi_X)_j|$, $\Delta^\square_k$ is bounded by the same sum with the components of the $\Phi_X$.
+
+\paragraph{2. One fixed $p$ is not enough.}
+\begin{theorem}\label{mw:thm:no}\emph{(PROVED; the sufficiency of a fixed $p$ is DISPROVED)}
+Let $N=2$, $d=4$. For all $p<\infty$, $\kappa,\lambda,b\ge0$ and $\delta_*>0$ there is a family of actions $S$ of $V\in SU(2)^{\rm bonds}$ on tori, translation invariant, invariant under centre gauge transformations, with terms $\Phi_X$ of range one, such that $\Delta(\kappa,\lambda;p)\le\delta_*$ and $\Delta^\square(b;p)\le\delta_*$ on every torus, but, as the torus grows,
+\[
+\liminf\ \langle\tfrac12\Tr V(C)\rangle\ \ge\ \varepsilon\,e^{-c|C|}\quad\text{for every contractible loop }C\text{ without repeated bonds},
+\]
+with $c$ universal and $\varepsilon=\min\{\frac12,(\delta_*/K')^p\}$, $K'$ depending on $\kappa,\lambda,b$ only. There is no area law.
+\end{theorem}
+\begin{proof}
+Almost every $V_b$ is $\sigma_bg_b$ with $\sigma_b=\pm1$, $\Tr g_b>0$. Under Haar measure $\sigma_b$ is uniform and independent of $g_b$. Let $\chi_b=1$ if $\Tr g_b$ is below its median and $0$ otherwise. It is a neutral function of $V_b$, with mean $\frac12$. Let $\sigma_P$ be the product of $\sigma_b$ over $\partial P$, $\chi_P$ the product of $\chi_b$ over $\partial P$, and
+\[
+S(V)=\sum_P\chi_P\,(h-K\sigma_P)+\infty\cdot\mathbf 1\{\chi_b\ne\chi_{b'}\text{ for some bonds }b,b'\text{ with a common site}\}.
+\]
+So all $\chi_b$ are equal to one value $\chi$. Given $\chi=0$, $\sigma$ is uniform. Given $\chi=1$, $\sigma$ has the law of the $\Z_2$ gauge theory with coupling $K$. In both cases $\sigma$ is independent of $g$, and the $g_b$ are independent, with the law of $g_b$ given $\chi_b=\chi$. Let $\mathcal Z$ be the mean of $e^{K\sum\sigma_P}$ over uniform $\sigma$, and $h=(\#P)^{-1}\log\big(\mathcal Z\,\frac{1-\varepsilon}\varepsilon\big)$. The two values of $\chi$ have the same Haar weight, so $\P(\chi=1)=\varepsilon$ exactly.
+
+\emph{Norms.} The only centre components are $\Psi_{[\partial P]}=-K\chi\,\sigma_P$. So $\Delta(\kappa,\lambda;p)=6Ke^{4\kappa+\lambda}\varepsilon^{1/p}$. The hard constraint and $h$ are neutral. $p_X\ne0$ only if $X$ consists of the four blocks of a plaquette, with $p_X=\chi(1-e^{-2K})$, so $\Delta^\square(b;p)\le24\,e^{4b}\varepsilon^{1/p}$. Choose $\varepsilon$ so that the larger bound is $\delta_*$ (or $\varepsilon=\frac12$, if that is smaller).
+
+\emph{Loops.} The law of $g_b$ given $\chi_b$ is a class function times Haar measure, so its mean is a multiple of the identity, $c_\chi\mathbf 1$ with $c_\chi=\E[\frac12\Tr g_b|\chi_b=\chi]>0$; the same holds for $g_b^{-1}$. By independence $\langle\frac12\Tr V(C)\rangle=(1-\varepsilon)\cdot0+\varepsilon\,c_1^{|C|}\langle\sigma(C)\rangle_K$. Take $K$ large and fixed. By \ref{se:thm:counter}(ii) the last factor is at least $e^{-c(K)|C|}$ in the limit.
+\end{proof}
+\noindent The neutral hard constraint is a zero-temperature version of a first-order coexistence of two neutral phases. For a finite neutral coupling the same is expected (HEURISTIC). The example is not the blocked Wilson action. It shows that a proof must exclude such a coexistence for the blocked action; $L^p$ smallness does not. It also fails \eqref{ra:prod}: $\E\prod_{\cA}p_X=\varepsilon(1-e^{-2K})^{|\cA|}$.
+
+\paragraph{3. What one fixed $p$ gives.}
+\begin{theorem}[Area decay up to area $p$]\label{mw:thm:finite}\emph{(PROVED, as an implication)}
+Let $p\ge1$, and suppose that $q_X=\|p_X\|_p$ satisfies \eqref{ra:bulk} and \eqref{ra:tube}. No product bound is assumed. Then
+\[
+|\langle W_{R'}(C)\rangle|\ \le\ \exp\big\{M|\cT|-\lambda\min(\mathsf A,\,4\lfloor p\rfloor)\big\}.
+\]
+\end{theorem}
+\begin{proof}
+On the event in \eqref{ra:prob} there is a family $\cA\subseteq\Gamma$, rooted at $\cT$, with $\sum_{\cA}|X|\ge\mathsf A$ (Lemma~\ref{ra:geom}); drop the sets with $p_X=0$, which are almost surely not in $\Gamma$. Order $\cA$ by the distance to $\cT$ in the graph of common blocks. Then every initial segment is rooted at $\cT$. Let $m=\min(\mathsf A,4\lfloor p\rfloor)$, and stop at the first segment with $\sum|X|\ge m$. All sets have $|X|\ge4$, so it has at most $\lceil m/4\rceil\le\lfloor p\rfloor$ members. By Lemma~\ref{ra:joint}(iii) and H\"older's inequality, a family $\cA'$ of $r\le p$ sets has $\P(\cA'\subseteq\Gamma)\le\E\prod_{\cA'}p_X\le\prod\|p_X\|_r\le\prod\|p_X\|_p$. Sum over the rooted families with $\sum|X|\ge m$ as at the end of the proof of Theorem~\ref{ra:transfer}.
+\end{proof}
+\noindent The order in $p$ is right: in Theorem~\ref{mw:thm:no} loops are at least $e^{-O(p)-c|C|}$. So an $L^p$ bound with $p$ fixed controls loops of physical area up to about $4p\,\ell_0^2$, and says nothing about the string tension, which is a limit of infinite area.
+
+\paragraph{4. A sufficient substitute: rare exceptional blocks.}
+Choose numbers $r_X\in[0,1]$ (a \emph{profile}), not depending on $y$. A block $x\notin\cT$ is \emph{exceptional} for $y$ if $p_X(y)>r_X$ for some $X\ni x$. $\cB(y)$ is the set of exceptional blocks. On $\cB$ nothing at all is assumed about the action.
+\begin{theorem}[Transfer with exceptional blocks]\label{mw:thm:exc}\emph{(PROVED, as an implication)}
+Let $\kappa,\lambda>0$, $M'<\infty$, and
+\begin{gather}
+\sup_x\sum_{X\ni x,\,X\not\subseteq\cT}r_X\,e^{\kappa(|X|-1)+\lambda|X|}\le\tfrac\kappa2,\label{mw:prof}\\
+\P(D\subseteq\cB)\le e^{M'|\cT|}\varepsilon^{|D|}\ \text{ for all finite }D\subseteq\Lambda\setminus\cT,\qquad\varepsilon\le\varepsilon_*:=\frac{\kappa\,e^{-9(\kappa+\lambda)}}{8e\,(18+\kappa)}.\label{mw:dom}
+\end{gather}
+Then $|\langle W_{R'}(C)\rangle|\le\exp\{(M'+\kappa+\lambda)|\cT|-\lambda\mathsf A\}$. So $\sigma_{\rm lat}(\beta)\ge\lambda\,9^{-k}$, if the constants do not depend on $\Lambda$ and $C$.
+\end{theorem}
+\begin{proof}
+\emph{Polymers.} Fix $(y,t,\Gamma)$ with $n\widehat C\in\partial C_2(K_\Gamma)$, and let $\cA\subseteq\Gamma$ be the family of Lemma~\ref{ra:geom}. The proof of that lemma gives more: the $\mathsf A$ parallel plaquettes have different lowest blocks, so $|\bigcup_{\cA}X|\ge\mathsf A$. Let $\overline D=D\cup\{\text{face neighbours of }D\}$. Let $\mathcal F$ consist of the $X\in\Gamma$ that have a block outside $\cT\cup\cB$, and of the sets $\overline D$, $D$ a connected component of $\cB$. For the first kind $p_X\le r_X$, since otherwise all its blocks outside $\cT$ were exceptional. Let $\mathcal F'$ be the members of $\mathcal F$ that are joined to $\cT$ by chains in $\mathcal F$, and $\mathcal U=\cT\cup\bigcup\mathcal F'$.
+
+\emph{Claim:} $\bigcup_{\cA}X\subseteq\mathcal U$. By the chains that define $\cA$ it is enough to show: if $X\in\Gamma$ meets $\mathcal U$, then $X\subseteq\mathcal U$. If $X\in\mathcal F$, then $X\in\mathcal F'$. Otherwise $X\subseteq\cT\cup\cB$. $X$ is connected through faces, so it is enough to go from a block $x\in X\cap\mathcal U$ to a face neighbour $x'\in X$. If $x'\in\cT$ there is nothing to show. If $x'\in\cB$, let $D$ be its component. Then $x\in\overline D$, so $\overline D$ meets $\cT$ or a member of $\mathcal F'$, hence $\overline D\in\mathcal F'$ and $x'\in\mathcal U$.
+
+So $\sum_{\mathcal F'}|Y|\ge\mathsf A-|\cT|$.
+
+\emph{Probability.} Let $\mathcal X$ be a finite family of sets $X\not\subseteq\cT$ and $\mathcal D$ a finite family of disjoint connected sets. Given $y$, the probability that $\mathcal X\subseteq\Gamma$, that each $X\in\mathcal X$ has a block outside $\cT\cup\cB$, and that the members of $\mathcal D$ are components of $\cB$, is at most $\mathbf 1\{\bigcup\mathcal D\subseteq\cB(y)\}\prod_{\mathcal X}r_X$, by Lemma~\ref{ra:joint}(ii). ($\cB$ depends on $p_X$ only, so it is constant on centre orbits.) By \eqref{mw:dom} the mean over $y$ is at most $e^{M'|\cT|}\prod_{\mathcal X}r_X\prod_{\mathcal D}\varepsilon^{|D|}$.
+
+\emph{Counting.} Hence $|\langle W_{R'}(C)\rangle|\le e^{M'|\cT|}e^{-\lambda(\mathsf A-|\cT|)}\sum\prod w$ over all families rooted at $\cT$ of terms $X$ with $w=r_Xe^{\lambda|X|}$ and $\overline D$ with $w=\varepsilon^{|D|}e^{\lambda|\overline D|}$. By Lemma~\ref{ra:count} the sum is at most $e^{\kappa|\cT|}$, if at every $x$ the terms through $x$ satisfy $\sum we^{\kappa(|Y|-1)}\le\kappa$. The first kind gives at most $\frac\kappa2$. For the second, $|\overline D|\le9|D|$; if $x\in\overline D$, one of the at most $9$ blocks in $\overline{\{x\}}$ is in $D$; and at most $(8e)^m$ connected sets of $m$ blocks contain a given block. So with $z_*=8e\,\varepsilon\,e^{9(\kappa+\lambda)}\le\frac\kappa{18+\kappa}$ it gives at most $9\sum_{m\ge1}z_*^m=\frac{9z_*}{1-z_*}\le\frac\kappa2$.
+\end{proof}
+\begin{corollary}[$L^p$ norm plus decoupling]\label{mw:cor:p}\emph{(PROVED, as an implication)}
+Let $b=\kappa+\lambda+\log16e$, $r_X=\frac\kappa2e^{-b|X|}$ and $\varepsilon_1=\big(\frac2\kappa\Delta^\square_k(b;p)\big)^p$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \eqref{mw:prof} holds, and $\P(x\in\cB)\le\varepsilon_1$ for every block $x\notin\cT$.
+\item Suppose that for a distance $d$ and a constant $\mathsf K\ge1$
+\[
+(\mathrm D)\qquad\P(D\subseteq\cB)\le(\mathsf K\varepsilon_1)^{|D|}\quad\text{for all finite }D\subseteq\Lambda\setminus\cT\text{ with mutual distances}\ge d .
+\]
+If $\mathsf K\varepsilon_1\le\varepsilon_*^{\,d^4}$, then Theorem~\ref{mw:thm:exc} applies with $M'=0$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) The sum in \eqref{mw:prof} is at most $\frac\kappa2\sum_{m\ge1}(8e)^me^{(\kappa+\lambda-b)m}=\frac\kappa2\sum2^{-m}=\frac\kappa2$. By Chebyshev's inequality $\P(x\in\cB)\le\sum_{X\ni x}\|p_X\|_p^pr_X^{-p}=\sum(\frac2\kappa e^{b|X|}\|p_X\|_p)^p\le\varepsilon_1$, because $\sum a_i^p\le(\sum a_i)^p$. (ii) Colour the blocks by their coordinates modulo $d$. One of the $d^4$ classes contains at least $|D|/d^4$ blocks of $D$, at mutual distance (in the maximum norm) at least $d$. (The coordinates are those of the box $\Lambda$.)
+\end{proof}
+\noindent In Theorem~\ref{mw:thm:no}, $\P(D\subseteq\cB)=\varepsilon$ for \emph{all} $D$: $(\mathrm D)$ fails, and it is the only thing that fails. $(\mathrm D)$ is a statement on the \emph{neutral} observables $p_X$ in the exact Gibbs measure.
+
+\paragraph{5. The first-order map in $L^p$.}
+\begin{proposition}\label{mw:prop:lin}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{(PROVED)} Let $\mu^0_k\propto e^{-S_{k,0}}$ and $\bar\mu^0$ the law of $V=Q(U)$ under $\mu^0_k$. With $\mathcal L$ as in Theorem~\ref{sb:thm:lin}, for all $p\in[1,\infty]$,
+\[
+\sup_b\sum_{[i]\ni b}e^{\kappa s(i)+\lambda\mathsf a(i)}\|\Psi^{\mathcal L}_{[i]}\|_{L^p(\bar\mu^0)}\le19e^{-4\kappa-2\lambda}\ \sup_l\sum_{[j]\ni l}e^{\kappa s(j)+\lambda\mathsf a(j)}\|\Psi_{[j]}\|_{L^p(\mu^0_k)} .
+\]
+\item In the norms of the true measures $\mu_k$, $\mu_{k+1}$ the same bound is OPEN. On the fibre $d\mu^0_V/d\mu_V=e^A/\E_V[e^A]$, $A=S_k-S_{k,0}$, which is not bounded uniformly in the volume.
+\item \emph{(PROVED)} $\|\Cov^0_V(f,g)\|_{L^p(\bar\mu^0)}\le2\|f\|_{L^{2p}(\mu_k^0)}\|g\|_{L^{2p}(\mu_k^0)}$. The exponent doubles, so the recursion $\delta_{k+1}\le q\delta_k+C\delta_k^2$ does not close in $L^p$ by H\"older's inequality for any $p<\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By Jensen's inequality $\|\E^0_V[f]\|_{L^p(\bar\mu^0)}\le\|f\|_{L^p(\mu^0_k)}$. So \eqref{sb:eq:Li} holds with these norms, and the rest of the proof of Theorem~\ref{sb:thm:lin} is unchanged. (iii) $|\Cov^0_V(f,g)|\le2\,\E^0_V[|f|^2]^{1/2}\,\E^0_V[|g|^2]^{1/2}$; use H\"older's and Jensen's inequalities.
+\end{proof}
+\noindent In the supremum norm the recursion does close under $(\mathrm{SC}_\Theta)$: for $q<1$ and $\delta_k\le\frac{1-q}{2C}$, $\delta_{k+1}\le\frac{1+q}2\delta_k$ (Proposition~\ref{sb:prop:basin}). For the string tension no recursion is needed after entry: Theorem~\ref{mw:thm:exc} uses \emph{one} depth.
+
+\paragraph{6. Entry and the non-abelian group.}
+\begin{proposition}[No early entry, also on average]\label{mw:prop:early}\emph{(PROVED)}
+There are $c_N>0$, $\beta_N$ such that for $\beta\ge\beta_N$, $k\le c_N\log\beta$, on every torus (with $\cT=\varnothing$), $\Delta^\square_k(b;p)\ge\frac12e^{4b}$ for all $p\ge1$, $b\ge0$.
+\end{proposition}
+\begin{proof}
+For $w\in\C\setminus\{0\}$ let $f(w)=z^m$, if $\arg w\in[\frac{(2m-1)\pi}N,\frac{(2m+1)\pi}N)$, so $f(zw)=zf(w)$. Let $f_b=f(\Tr V_b\Sigma_b)$, $\Sigma_b$ the sum of the staples of $b$. As in Proposition~\ref{ra:test}, if no $X\in\Gamma$ contains a coarse plaquette through $b$, the sum over the shifts of $V_b$ is $0$. So $|\langle f_b\rangle|\le\sum_{X\ni x,|X|\ge4}\E p_X\le e^{-4b}\Delta^\square_k(b;1)$. If the six plaquettes at $b$ are close enough to $1$, $f_b=1$. By the proof of Theorem~\ref{sa:obst}(i) this has probability at least $\frac34$ for $k\le c_N\log\beta$, with a smaller $c_N$. So $|\langle f_b\rangle|\ge\frac34-\frac14$.
+\end{proof}
+\noindent So averaging does not avoid the problem of entry. It only removes atypical fields.
+
+\emph{What non-commuting holonomies do.} Write a planar loop as an ordered product $\prod_{i=1}^AM_i$, $M_i=h_iU_{p_i}h_i^{-1}$ a plaquette transported to a base point, and $\tau_i=\frac1N\Tr U_{p_i}$, which is gauge invariant.
+\begin{proposition}[Colour disorder]\label{mw:prop:col}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{(PROVED)} If, given all $\tau_i$ and all conjugacy classes, the colour directions are independent and uniform, that is $M_i=g_iD_ig_i^{-1}$ with independent Haar distributed $g_i$, then $\E[\frac1N\Tr\prod M_i\,|\,(D_i)]=\prod_i\tau_i$.
+\item \emph{(PROVED)} If the $M_i$ commute and $M_i=\operatorname{diag}(e^{i\vartheta_i},e^{-i\vartheta_i})$, then $\frac12\Tr\prod M_i=\cos\big(\sum\vartheta_i\big)$: with the same traces $\tau_i=\cos\vartheta_i$, coherent flux loses nothing.
+\item \emph{(PROVED)} If only $\|\E[M_i|M_1,\dots,M_{i-1}]-\tau_i\mathbf 1\|\le\eta$ with constants $|\tau_i|\le\tau<1$, then $\|\E\prod M_i\|\le\tau^A+\frac\eta{1-\tau}$. The second term does not decay with the area.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\int gDg^{-1}dg=\frac1N\Tr D\cdot\mathbf 1$ by Schur's lemma; integrate $g_A,g_{A-1},\dots$ (ii) is clear. (iii) With $E_i=\E\prod_{i'\le i}M_{i'}$, $\|E_i-\tau_iE_{i-1}\|\le\eta$, because the $M_i$ are unitary.
+\end{proof}
+\noindent This is the exact form of the proposed mechanism: (i) against (ii). It is also a warning. Independence as in (i) at a fixed fine scale would give a tension of order $\beta^{-1}$ in lattice units, much larger than asymptotic freedom suggests. So the colour directions have to stay correlated up to a length that grows with $\beta$, and (iii) shows that an approximate decorrelation, with an error that does not decay, is not enough. An estimate for all $A$ needs a product structure, as in $(\mathrm D)$.
+
+\emph{Control.} NUMERICAL. The same $19$-path blocking and the same sign $\langle f_b\rangle$, one $54^4$ torus per coupling, cold starts, short runs, naive errors:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\hline
+ & depth $0$ & depth $1$ & depth $2$ & depth $3$\\
+\hline
+$SU(2)$, $\beta=2.6$ & $0.9999$ & $0.9921(1)$ & $0.562(5)$ & $0.125(67)$\\
+$SU(2)$, $\beta=2.7$ & $0.9999$ & $0.9973(1)$ & $0.840(3)$ & $0.008(68)$\\
+$U(1)$, $\beta=0.9$ (confined) & $0.9064$ & $0.0336(5)$ & $0.012(8)$ & $-0.027(23)$\\
+$U(1)$, $\beta=1.2$ (Coulomb phase) & $0.9970$ & $0.9988$ & $0.9996(2)$ & $1.0000$\\
+$U(1)$, $\beta=2.0$ (Coulomb phase) & $1.0000$ & $1.0000$ & $1.0000$ & $1.0000$\\
+\hline
+\end{tabular}
+\end{center}
+\noindent Theorem~\ref{mw:thm:exc} and its hypotheses make sense for $U(1)$ too. At large $\beta$ they fail there at every depth for loops with a perimeter law. The numbers show the difference between the groups on these lattices. They prove nothing about large $\beta$.
+
+\paragraph{7. The physical scale.}
+\begin{corollary}\label{mw:cor:phys}\emph{(CONDITIONAL)}
+Along $\beta(a)$ let there be depths $k(a)$ with $3^{k(a)}a\le\ell_0$ at which \eqref{mw:prof} and \eqref{mw:dom} hold with fixed $\kappa,\lambda\ge\lambda_*>0$ and any finite $M'(a)$, uniformly in $\Lambda$ and $C$. Then $\sigma_{\rm phys}\ge\lambda_*/\ell_0^2$.
+\end{corollary}
+\begin{proof}
+$a^{-2}\sigma_{\rm lat}\ge\lambda_*(3^{k(a)}a)^{-2}$ by Theorem~\ref{mw:thm:exc}; $|\cT|\le2(R+T)/\ell+8$ is of lower order than $\mathsf A$, so $M'(a)$ drops out.
+\end{proof}
+\noindent\textbf{The remaining estimate}, for $SU(N)$ and depths $k(a)$ with $3^{k(a)}a\le\ell_0$, uniformly in the volume and as $a\to0$:
+\[
+(\mathrm E_p)\qquad\Delta^\square_{k(a)}(b;p)\le\delta_*\quad\text{and}\quad(\mathrm D)\ \text{with fixed }d,\mathsf K,\qquad\mathsf K\big(\tfrac2\kappa\delta_*\big)^p\le\varepsilon_*^{\,d^4}.
+\]
+$(\mathrm E_p)$ is weaker than the uniform statement, since it allows any behaviour on rare fields. It is OPEN: neither proved nor disproved. (Near $\cT$ the bounds may be replaced by a finite $M'$.)
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.70\textwidth}p{0.22\textwidth}@{}}
+\hline
+A bound on $\Delta_k(\kappa,\lambda;p)$ with fixed $p<\infty$ implies an area law & DISPROVED\\
+It implies area decay up to area $4\lfloor p\rfloor$ (block form, with tube bound) & PROVED\\
+Transfer with exceptional blocks; $L^p$ plus $(\mathrm D)$ & PROVED implications\\
+First-order contraction in $L^p$ of the neutral reference measure & PROVED\\
+The same in $L^p$ of the true measure; a closed $L^p$ recursion & OPEN\\
+No entry at depth $k\le c_N\log\beta$, also on average & PROVED\\
+Colour disorder lemma & PROVED; its hypothesis is not proved for $SU(N)$\\
+$(\mathrm E_p)$; positive physical string tension & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
+% Labels vq:*
+\subsection{Vanishing vortex free energy implies an area law}\label{vq:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. Theorem~\ref{vq:thm:main} is of Tomboulis--Yaffe type \cite{TY85,Kan08}. It is proved here for every $N$ from site reflection positivity, so that Theorem~\ref{ce:thm:twist}(iii) needs neither the citation nor $(\mathrm W)$. The implication is proved. That $SU(N)$ satisfies its hypothesis at weak coupling is OPEN.
+
+\paragraph{1. Setting.}
+\emph{The class of models.} $G$ is a compact group whose centre contains $\Z_N$, $z=e^{2\pi i/N}$. The lattice is a torus in $d\ge2$ dimensions with sides $L_1,L_2$ even and $L_\perp=\prod_{\mu\ge3}L_\mu$. The weight is $\prod_pw(U_p)$ with $w>0$ a bounded class function, $w(U^{-1})=w(U)$. The Wilson action of $SU(N)$ at every $\beta$ is included. For $\tau\in\Z_N$ let $Z^\tau$ be the partition function with $w(U_p)$ replaced by $w(z^\tau U_p)$ on the $L_\perp$ plaquettes $p\parallel(1,2)$ at one position of the $(1,2)$-plane (a centre vortex wrapping the other directions), and
+\[
+F_\tau=-\log\frac{Z^\tau}{Z^0},\qquad \nu(m)=\frac{\sum_\tau z^{m\tau}Z^\tau}{\sum_\tau Z^\tau},\qquad\nu_*=\max_{m\ne0}|\nu(m)| .
+\]
+$C$ is the boundary of an $R\times T$ rectangle $D$ in a $(1,2)$-plane, $R<L_1$, $T<L_2$; $W(C)=D_{R'}^{-1}\Tr R'(U_C)$ is normalized, $D_{R'}=\dim R'$, and $q\not\equiv0$ is the $N$-ality of $R'$.
+\begin{theorem}[Vortex free energy and Wilson loops]\label{vq:thm:main}\emph{(PROVED)}
+$\nu(m)\ge0$ for all $m$, $F_\tau\ge0$, and
+\begin{equation}\label{vq:fin}
+|\langle W(C)\rangle|\ \le\ N\,D_{R'}^{\,2(R+T)}\ \nu_*^{\,RT/(L_1L_2)}\qquad\text{if }\ 2RT+2(R+T)\le L_1L_2 .
+\end{equation}
+Moreover $\nu_*\le\sum_{\tau\ne0}(1-e^{-F_\tau})\le(N-1)\max_\tau F_\tau$.
+\end{theorem}
+\begin{corollary}[Area law]\label{vq:cor:area}\emph{(PROVED implication)}
+Suppose that along a sequence of tori with $L_1L_2\to\infty$
+\[
+(\mathrm V)\qquad F_\tau\le P\,e^{-\rho L_1L_2}\ \text{ for all }\tau,\qquad\rho>0,\quad\log P=o(L_1L_2)
+\]
+($P$ may grow with the volume, for instance $P=c\,L_\perp$ on symmetric tori). Then in every limit state of these tori, for \emph{all} rectangles in $(1,2)$-planes and all $R'$ of nonzero $N$-ality,
+\[
+|\langle W(C)\rangle|\le N\,D_{R'}^{\,2(R+T)}\,e^{-\rho RT}.
+\]
+So the string tension is at least $\rho$, the decay rate of the vortex free energy.
+\end{corollary}
+\begin{proof}[Proof of the corollary]
+$\nu_*^{RT/(L_1L_2)}\le\exp\big\{-RT\big[\rho-\frac{\log((N-1)P)}{L_1L_2}\big]\big\}$. Let $L_1L_2\to\infty$ with $C$ fixed.
+\end{proof}
+
+\paragraph{2. Proof of Theorem~\ref{vq:thm:main}.}
+\emph{Step 1: an ensemble with free vortex numbers.} The \emph{cells} are the $\#:=L_1L_2$ plaquettes $c$ of the $(1,2)$-torus. For $n=(n_c)\in\Z_N^{\#}$ and a configuration $U$ let
+\[
+\varpi(U,n)=w_\perp(U)\prod_c\prod_yw\big(z^{n_c}U_{c,y}\big),
+\]
+$y$ over the $L_\perp$ transverse sites, $U_{c,y}$ the plaquette above $c$ at $y$, and $w_\perp$ the product over all plaquettes not parallel to $(1,2)$. $\E$ is the mean in the probability $\propto\varpi$. For $t\in\Z_N^{\text{bonds of the (1,2)-torus}}$ let $tU$ multiply all links above the bond $b$ by $z^{t_b}$. Haar measure and $w_\perp$ are invariant: a plaquette in directions $(\mu,\varrho)$, $\mu\le2<\varrho$, contains two links above the same bond, with opposite orientation. So $\varpi(tU,n)=\varpi(U,n+\delta t)$, and $W(C)(tU)=z^{q\sum_{c\in D}(\delta t)_c}W(C)(U)$ (Stokes). $\delta t$ runs over all $n$ with $\sum n_c=0$, each equally often. Since $\int\varpi(U,n)dU$ depends only on $\tau=\sum n_c$ and is $Z^\tau$,
+\begin{equation}\label{vq:nu}
+\E\Big[\prod_cz^{mn_c}\Big]=\nu(m).
+\end{equation}
+Averaging $\langle W(C)\rangle$ over $t$, and writing $\mathbf 1\{\sum n_c=0\}=\frac1N\sum_mz^{m\sum n_c}$,
+\begin{equation}\label{vq:rep}
+\langle W(C)\rangle=\frac{\sum_{m\in\Z_N}\E\big[W(C)\prod_{c\in D}z^{(m+q)n_c}\prod_{c\notin D}z^{mn_c}\big]}{\sum_{m\in\Z_N}\nu(m)} .
+\end{equation}
+\emph{Step 2: reflection positivity.} Let $\theta$ be the reflection of the torus in the planes $x_1\in\{k,k+\frac{L_1}2\}$, acting on configurations by $U_l\mapsto U_{\theta l}$ and $n_c\mapsto-n_{\theta c}$. It reverses the orientation of $(1,2)$-plaquettes, so $z^{n_c}U_{c,y}$ goes to a conjugate of $(z^{n_{\theta c}}U_{\theta c,y})^{-1}$ or its reversal, and $\varpi$ is invariant because $w$ is an even class function. Every cell, and every plaquette not in the fixed planes, lies in one closed half. So, given the links in the fixed planes, the variables $(U,n)$ of the two halves are independent and are mirror images of each other. With $(\Theta f)(U,n)=\overline{f(\theta(U,n))}$ this gives $\E[f\,\Theta f]=\E\big[|\E[f\,|\,\text{fixed planes}]|^2\big]\ge0$ for $f$ of one closed half; the same holds in the direction $2$. This is the argument of Lemma~\ref{w:lem:siteRP}, with $n$ added. The sides are even, so the chessboard estimate \cite[Thm.~4.1]{FILS78} holds: if $f_c$ depends on the variables of the closed cell $c$ (over all $y$), then
+\begin{equation}\label{vq:chess}
+\Big|\E\prod_cf_c\Big|\le\prod_c\|f_c\|,\qquad\|f_c\|=\Big(\E\prod_{c'}f_c^{(c')}\Big)^{1/\#}\le\sup|f_c| ,
+\end{equation}
+$f_c^{(c')}$ the reflected copies. For $f_c=z^{mn_c}$, $\Theta f_c=\overline{z^{-mn_{\theta c}}}=z^{mn_{\theta c}}$, so all copies are $z^{mn_{c'}}$, and $\|z^{mn_c}\|=\nu(m)^{1/\#}$ by \eqref{vq:nu}. In particular $\nu(m)\ge0$. Then $Z^\tau/Z^0=\sum_mz^{-m\tau}\nu(m)/\sum_m\nu(m)\le1$, that is $F_\tau\ge0$.
+
+\emph{Step 3: the loop.} $D_{R'}W(C)$ is a sum of $D_{R'}^{|C|}$ products of matrix elements $R'(U_l)_{ab}$, one for each of the $|C|=2(R+T)$ links $l$ of $C$, each of modulus at most $1$. Assign the factor of $l$ to the cell \emph{outside} $D$ that has $l$ in its boundary. At most $|C|$ cells get such factors. In the $m$-th term of \eqref{vq:rep} apply \eqref{vq:chess}: a cell in $D$ has norm $\nu(m+q)^{1/\#}$; a cell outside $D$ without matrix elements has norm $\nu(m)^{1/\#}$; the others have norm at most $1$. With $a=RT/\#$ and $p=|C|/\#$ each term is at most $D_{R'}^{|C|}\,\nu(m+q)^a\,\nu(m)^{1-a-p}$. Since $\nu(0)=1$ and $\nu_*\le1$, this is at most $D_{R'}^{|C|}\nu_*^{a}$ for $m=0$, $D_{R'}^{|C|}\nu_*^{1-a-p}$ for $m=-q$, and $D_{R'}^{|C|}\nu_*^{1-p}$ otherwise. The condition in \eqref{vq:fin} says $1-a-p\ge a$. The denominator is at least $\nu(0)=1$.
+
+\emph{Step 4.} For $m\ne0$, $\sum_\tau z^{m\tau}Z^\tau=\sum_{\tau\ne0}z^{m\tau}(Z^\tau-Z^0)$, and $\sum_\tau Z^\tau\ge Z^0$. So $\nu(m)\le\sum_{\tau\ne0}(1-e^{-F_\tau})$.\hfill$\square$
+
+\noindent\emph{Exact test.} $\Z_2$ gauge theory on $L_1\times2\times2$, $L_1=4,6,8$, nine couplings on both sides of the transition, loops $1\times1$ and $2\times1$, transfer matrices without sampling: the bound of Step~3 holds in all cases. At $\beta=0.2$, $L_1=8$, loop $2\times1$: $\langle W\rangle=0.0392$, bound $0.0437$.
+
+\paragraph{3. Consequences.}
+\begin{corollary}[The condition may be checked after blocking]\label{vq:cor:block}\emph{(PROVED implication)}
+$Z^\tau/Z^0$ is the same for the fine theory and for the exact blocked theory at every depth $k$ (Theorem~\ref{thm:exact}(i), Theorem~\ref{ce:thm:twist}(i)). So if at some depth $k(\beta)$ the blocked theory has $F_\tau\le P\,e^{-\lambda L_1'L_2'}$ on coarse tori with sides $L'_\mu=L_\mu/3^k$, $\log P=o(L_1'L_2')$, then \emph{fine} Wilson loops have an area law with $\sigma_{\rm lat}\ge\lambda\,9^{-k}$. If $3^{k}a\le\ell_0$ along $\beta(a)$, with fixed $\lambda$, then $\sigma_{\rm phys}\ge\lambda/\ell_0^2$.
+\end{corollary}
+\noindent No percolation bound, no bound on neutral terms, no tube constant and no $(\mathrm W)$ occur. The entry problem becomes an estimate of one number for each box.
+\begin{corollary}[Where $(\mathrm V)$ is known]\label{vq:cor:known}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{(PROVED)} Strong coupling, $SU(N)$, $d=4$, $\beta\le\beta_0$: Theorem~\ref{w:thm:TY}, on symmetric tori. So the area law holds there.
+\item \emph{(PROVED)} Every $\beta$, every $G$ in the class, and a \emph{fixed} transverse size $L_\perp$, with or without a twist in the transverse directions: if $w=e^{-\beta\sigma}$, $\sigma=1-\frac1N\Re\Tr$, then
+\[
+\nu_*\le\big(1-e^{-2\beta L_\perp}\big)^{L_1L_2},\qquad\sigma_{\rm lat}\ge-\log\big(1-e^{-2\beta L_\perp}\big)\ge e^{-2\beta L_\perp}>0 .
+\]
+\item $SU(N)$, $d=4$, large $\beta$, symmetric tori: OPEN.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(ii) Given $U$, the $n_c$ are independent under $\varpi$, with weights $v_c(n)=\prod_yw(z^nU_{c,y})$. As $|\frac1N\Re\Tr(z^n-z^{n'})U|\le2$, $v_c(n)\ge e^{-2\beta L_\perp}v_c(n')$. So the law of $n_c$ is $e^{-2\beta L_\perp}$ times the uniform law plus a positive rest, and $|\E[z^{mn_c}|U]|\le1-e^{-2\beta L_\perp}$ for $m\ne0$. Insert this in \eqref{vq:nu}, and use \eqref{vq:fin}. A transverse twist changes only $w_\perp$.
+\end{proof}
+\noindent (ii) is the elementary fact that a gauge theory with a centre confines when it is effectively two-dimensional. It holds for $U(1)$ too. The bound tends to $0$ as $L_\perp\to\infty$, as it must for $U(1)$ in four dimensions at large $\beta$.
+
+\emph{Can the hypothesis be dropped?} No. $\Z_2$ gauge theory in $d=4$ at large $\beta$ is in the class and has a perimeter law (\ref{se:thm:counter}(ii)). There $F_\tau$ grows with the box. So ``always an area law'' is false for the class. Theorem~\ref{vq:thm:main} gives it for the models that satisfy $(\mathrm V)$.
+
+\subsection{The entry estimate: what one step and a twisted box give}\label{vq:entry}
+\paragraph{1. The exact commutator term of one step.}
+Let $X_1,\dots,X_m\in\mathfrak{su}(N)$ be the logarithms of the loops $U_{\gamma_r}U_{\gamma_1}^{-1}$ of the $m=19$ paths, $A=\frac1m\sum X_r$, $\delta_r=X_r-A$, $\langle\cdot\rangle$ the mean over $r$, and $\Pi$ the polar projection.
+\begin{proposition}\label{vq:prop:one}\emph{(PROVED)}
+For $h=\max\|X_r\|$ small, up to the scalar part of $\langle\delta^3\rangle$,
+\[
+\log\Pi\big(\langle e^{X}\rangle\big)=A+\tfrac16\langle\delta^3\rangle-\tfrac1{12}\big\langle[\delta,[\delta,A]]\big\rangle+O(h^5),\qquad
+\big(A,-\tfrac1{12}\langle[\delta,[\delta,A]]\rangle\big)=\tfrac1{12}\big\langle\|[\delta,A]\|^2\big\rangle\ge0 ,
+\]
+with $(X,Y)=-\Tr XY$. For $\delta$ with independent centred components of variance $v$ in a basis $iT_a$ with $\Tr T_aT_b=\frac12\delta_{ab}$, the commutator term is $+\frac{Nv}{12}A$ in the mean.
+\end{proposition}
+\begin{proof}
+Let $\bar H=\langle e^X\rangle=1+A+\frac S2+\frac T6+O(h^4)$, $S=\langle X^2\rangle$, $T=\langle X^3\rangle$. Then $\bar H^*\bar H=1+(S-A^2)+\frac12[S,A]+O(h^4)$, and $\bar H(\bar H^*\bar H)^{-1/2}$ has the logarithm $A+\frac T6-\frac14(SA+AS)+\frac13A^3+O(h^4)$. Insert $X=A+\delta$: $S=A^2+\langle\delta^2\rangle$, $T=A^3+A\langle\delta^2\rangle+\langle\delta A\delta\rangle+\langle\delta^2\rangle A+\langle\delta^3\rangle$. The terms linear in $A$ are $-\frac1{12}(A\langle\delta^2\rangle+\langle\delta^2\rangle A-2\langle\delta A\delta\rangle)$. $X\mapsto-X$ maps $\bar H$ to $\bar H^*$ and the logarithm to its negative, so there are no terms of even order. The last claim: with $\delta=i\sum_a\delta_aT_a$, $-\langle[\delta,[\delta,A]]\rangle=v\sum_a[T_a,[T_a,A]]=NvA$, the adjoint Casimir.
+\end{proof}
+\noindent So the correction is of \emph{third} order in the fields: there is no second-order term. It vanishes for $U(1)$. Its sign is definite: non-commuting transports \emph{enlarge} the averaged field, relative to $A$, by $\frac{Nv}{12}$, $v=O(\beta_k^{-1})$, and so lower the trace. This is a non-abelian gain of the right sign, of relative order $\beta_k^{-1}$ per step. It is one of several contributions of that order and is not the whole one-loop coefficient (Theorem~\ref{ol:thm:main}). It also confirms that one step at large $\beta_k$ cannot give $\Delta\le\delta_*$: the gain has to be summed over about $\beta$ steps.
+
+\paragraph{2. The running coupling.}
+With $b_0=\frac{11N}{48\pi^2}$ and $\eta=\frac{b_1}{2b_0^2}=\frac{51}{121}$, perturbation theory gives, up to $O(1/\beta_c)$,
+\[
+k(\beta)\log3\approx\frac{12\pi^2}{11N^2}(\beta-\beta_c)-\eta\log\frac\beta{\beta_c},\qquad 3^{k(\beta)}a\,\Lambda\approx\Big(\frac{24\pi^2\beta_c}{11N^2}\Big)^\eta e^{-12\pi^2\beta_c/(11N^2)} .
+\]
+This is HEURISTIC for the blocked action: no theorem says that a single coupling $\beta_k$ describes it, and the formula fails where it would be needed, at $\beta_c=O(1)$. The drop per step is $0.408$ for $SU(2)$ and $0.918$ for $SU(3)$. What replaces the formula is a statement without perturbation theory:
+\begin{lemma}[No fixed point, finite crossing]\label{vq:lem:cross}\emph{(PROVED)}
+Let $g\mapsto\mathcal R(g)$ be continuous on $[\beta_c,\beta_1]$ with $\mathcal R(g)<g$ there. Then the iteration from any starting point in $[\beta_c,\beta_1]$ is below $\beta_c$ after at most $1+(\beta_1-\beta_c)/\min(g-\mathcal R(g))$ steps, and the minimum is positive.
+\end{lemma}
+\begin{proof}
+A continuous positive function on a compact interval has a positive minimum.
+\end{proof}
+\noindent So if a renormalized coupling with a continuous step-scaling function exists in the continuum limit, a finite physical crossing scale can fail in one way only: a zero of $\mathcal R(g)-g$ in $[\beta_c,\beta_1]$. In $U(1)$, in the Coulomb phase, all couplings are such zeros. Excluding them for $SU(N)$ is the dynamical content of the entry theorem. OPEN.
+
+\paragraph{3. The twisted box: a gap without a quark.}
+Let two transverse directions form a torus $\Z_M^2$ with one unit of twist, and let $\Gamma_1\Gamma_2=z\Gamma_2\Gamma_1$ be clock and shift matrices. The flat field with transition matrices $\Gamma_1,\Gamma_2$ has zero action.
+\begin{proposition}\label{vq:prop:gap}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item The adjoint covariant Laplacian $\mathsf H_0$ on $\Z^2\times\Z_M^2$ in this field has $\inf\operatorname{spec}\mathsf H_0=4\sin^2\frac\pi{NM}=:\lambda_M$. For $U(1)$, or without twist, it is $0$.
+\item If every link is within $\eta$ of the flat field in some gauge, $\mathsf H_U\ge\lambda_M-16\eta$, and for $2(\cosh\alpha-1)<\lambda_M-16\eta$
+\[
+\|\mathsf H_U^{-1}(x,y)\|\le\frac{e^{-\alpha|x_1-y_1|}}{\lambda_M-16\eta-2(\cosh\alpha-1)}\qquad\text{(Combes--Thomas)} .
+\]
+\item For a fundamental test charge in $\Z^4$ there is no such gap: for every infinite-volume Gibbs state of the Wilson action, $\inf\operatorname{spec}(-D_U^2)=0$ almost surely.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The matrices $\Gamma_1^a\Gamma_2^b$, $(a,b)\ne(0,0)$ modulo $N$, are a basis of $\mathfrak{sl}(N)$. Conjugation by $\Gamma_1$, $\Gamma_2$ multiplies them by $z^{b}$, $z^{-a}$. So $\mathsf H_0$ is a sum of scalar Laplacians with transverse momenta in $\frac{2\pi}M(\Z+\frac bN)$ and $\frac{2\pi}M(\Z-\frac aN)$, not both integral. (ii) The adjoint hopping terms differ by at most $2\eta$ in norm, in $8$ directions. With $e^{\alpha x_1}$, the real part of the conjugated operator is $\mathsf H_U-(\cosh\alpha-1)(\mathsf T+\mathsf T^*)$, $\|\mathsf T\|\le1$. (iii) Given the other links, the links of a box have a density bounded below. So almost surely, for every $n$, there is a box of side $n$ in which all links are, up to a gauge transformation, within $n^{-2}$ of $1$. A cut-off constant vector there has energy at most $Cn^{-2}$.
+\end{proof}
+\noindent This is the precise form of the ``shadow'' eigenvalue problem. The fundamental charge has no gap, (iii), so Combes--Thomas cannot be applied to it. The gluon in a twisted box has one, (i). It is purely non-abelian, and it removes the massless modes at the quadratic level that prevent decoupling in $U(1)$. The scale of the gap is $\frac{2\pi}{NM}$, so it closes as $M\to\infty$. The corresponding semiclassical picture on $\mathbb R^2\times T^2$, with confinement by a gas of centre vortices and conjectured continuity to $\mathbb R^4$, is due to Tanizaki and \"Unsal (PTEP 2022, 04A108).
+
+\paragraph{4. Does the planar tension survive $M\to\infty$?}
+NUMERICAL. $16^2\times M^2$; $\hat\sigma=-\frac12\nabla^2\log W(R,R)$ at $R=3$; statistical errors only.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\hline
+$M$ & $2$ & $3$ & $4$ & $6$ & $8$\\
+\hline
+$SU(2)$, $\beta=2.3$, twisted & $0.124(9)$ & $0.128(10)$ & $0.157(7)$ & $0.148(11)$ & $0.172(9)$\\
+$SU(2)$, $\beta=2.5$, twisted & $0.033(1)$ & -- & $0.046(2)$ & $0.055(2)$ & --\\
+$U(1)$, $\beta=1.2$ & $0.161(2)$ & $0.066(4)$ & $0.024(1)$ & $0.011(1)$ & $0.006(1)$\\
+\hline
+\end{tabular}
+\end{center}
+\noindent For $U(1)$ the tension disappears as the box opens, for $SU(2)$ it does not, in this range. $\hat\sigma$ at $R=3$ still contains Coulomb terms, and these couplings are moderate. This is not evidence about $\beta\to\infty$.
+
+\paragraph{5. A volume-dependent bound on the gap.}
+\begin{proposition}\label{vq:prop:hopf}\emph{(PROVED)}
+Let $\mathsf T$ be the transfer matrix of the Wilson action on a periodic spatial box of $L^3$ sites, with eigenvalues $\lambda_0>|\lambda_1|\ge\dots$, and $m(L)=-\log|\lambda_1/\lambda_0|$ in lattice units. For every $\beta>0$ and every compact $G$ with $|\frac1N\Re\Tr U|\le1$,
+\[
+m(L)\ \ge\ -\log\tanh(3\beta L^3)\ \ge\ 2e^{-6\beta L^3}.
+\]
+\end{proposition}
+\begin{proof}
+The kernel is $\mathsf T(U,U')=e^{-\beta v(U)/2}\,k(U,U')\,e^{-\beta v(U')/2}$, $v$ the sum of $\sigma$ over the spatial plaquettes, and $k(U,U')$ the integral over the time links of $\exp\{-\beta\sum\sigma(U_p)\}$ over the $3L^3$ time-like plaquettes. As $0\le\sigma\le2$, $e^{-6\beta L^3}\le k\le1$. In the ratio $\frac{\mathsf T(U_1,U_1')\mathsf T(U_2,U_2')}{\mathsf T(U_1,U_2')\mathsf T(U_2,U_1')}$ the factors with $v$ cancel, so its logarithm is at most $\mathsf d=12\beta L^3$. Hopf's theorem for positive kernels gives $|\lambda_1|/\lambda_0\le\tanh(\mathsf d/4)$. Finally $-\log\tanh x=\log\frac{1+e^{-2x}}{1-e^{-2x}}\ge2e^{-2x}$.
+\end{proof}
+\noindent The bound holds for $U(1)$ too. At a fixed physical box size $L=\ell/a$ it vanishes as $a\to0$. This is a property of the bound; it says nothing about the true gap.
+
+\paragraph{6. The remaining estimate.}
+By Corollary~\ref{vq:cor:block} the entry theorem can be bypassed by a simpler target, for $SU(N)$, $d=4$, symmetric tori of physical side $\mathsf L$:
+\[
+(\mathrm V_{\rm phys})\qquad F_\tau(\beta(a),\mathsf L/a)\ \le\ P(\mathsf L)\,e^{-\rho\,\mathsf L^2},\qquad\rho>0,\ \log P(\mathsf L)=o(\mathsf L^2),\ \text{ uniformly in }a\le a_0 .
+\]
+It implies $\sigma_{\rm phys}\ge\rho$ (PROVED). It needs no decay of neutral correlations as an extra hypothesis. It is OPEN. Corollary~\ref{vq:cor:known}(ii) proves it only with a transverse size fixed in lattice units and with a rate that is doubly exponentially small on the physical scale.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.72\textwidth}p{0.20\textwidth}@{}}
+\hline
+Vanishing vortex free energy $(\mathrm V)$ $\Rightarrow$ area law, every $N$, every model of the class & PROVED\\
+$(\mathrm V)$ at strong coupling; at every $\beta$ for fixed transverse size & PROVED\\
+Area law for every model of the class without $(\mathrm V)$ & DISPROVED\\
+Commutator term of one step, with sign; twisted gluon gap; no gap for the test charge & PROVED\\
+Mass gap in a finite box, with a bound that vanishes with the volume & PROVED\\
+Mass gap uniform in the volume and in $a$, large $\beta$ & OPEN\\
+$\sup_{\beta\ge\beta_0}\Delta_{k(\beta)}(\kappa,\lambda;p)<\delta_*$ at bounded physical scale, $d=4$ & OPEN\\
+$(\mathrm V_{\rm phys})$ for $SU(N)$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}
 
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}

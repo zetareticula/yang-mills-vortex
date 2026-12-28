@@ -3,11 +3,20 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r21 (2026-12-27) · 795 pages · [PDF](release/yang-mills-v35-r21.pdf) · [single-file LaTeX](release/yang-mills-v35-r21-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r22 (2026-12-28) · 805 pages · [PDF](release/yang-mills-v35-r22.pdf) · [single-file LaTeX](release/yang-mills-v35-r22-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
 We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. At strong coupling, in lattice units and uniformly in the volume, we prove: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ for $\beta\le3\times10^{-5}$. We also prove (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops. The strong-coupling results are the first instance of a general mechanism: we prove that the same estimates, held uniformly along the continuum trajectory and joined to an order-of-limits and a one-scale hypothesis, isolate the vacuum of the theory on $\mathbb{R}^4$, reconstructed from a cited construction, and give confinement, with $m_A^2\asymp\rho_2^T$, $\sigma\asymp\rho_2^T(1-\cos2\pi/N)$ and $m_A\asymp\sqrt\sigma$. The paper is a roadmap to that conclusion: it identifies the estimates that remain to be established and develops tools toward them. The proposed argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and uses logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+
+## New in r22
+
+- **Status.** Unchanged: the area law at weak coupling in four dimensions, the mass gap and the continuum limit remain open.
+- **Section 20.22.** Measure-weighted norms. A bound in L^p with one fixed p does not give an area law (counterexample). It does together with a product bound for exceptional blocks. The hypotheses are open for SU(N) at weak coupling.
+- **Section 20.23.** If the centre-vortex free energy vanishes exponentially with the area of the box, Wilson loops have an area law, for every N and every coupling. The implication is proved by reflection positivity; results of this type are due to Tomboulis–Yaffe and Kanazawa. The condition is proved at strong coupling, and at every coupling if the transverse size is fixed in lattice units. It is open for SU(N) at weak coupling in four dimensions.
+- **Section 20.24.** The commutator term of one blocking step, the gluon gap in a twisted box, and a lower bound on the mass gap in a finite box that vanishes as the box grows.
+
+Sections 20.22–20.24 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r21
 
