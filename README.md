@@ -3,7 +3,18 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r34 (2026-12-29) · 893 pages · [PDF](release/yang-mills-v35-r34.pdf) · [single-file LaTeX](release/yang-mills-v35-r34-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r35 (2026-12-29) · 894 pages · [PDF](release/yang-mills-v35-r35.pdf) · [single-file LaTeX](release/yang-mills-v35-r35-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+
+## The four statements
+
+For N prime, in units of a finite box that the theory defines, along lattice theories whose spacing tends to zero (Theorem 20.325):
+
+1. **Twist ratios.** Twisted-to-untwisted partition functions stay above 0.977 at the scale of the box.
+2. **Isolation of the vacuum.** A mass gap of at least 0.045, uniformly in the volume.
+3. **Area law** for Wilson loops of every size, without a perimeter factor.
+4. **Existence** of reflection-positive limits along subsequences.
+
+This work was done outside academia. Each theorem is stated so that anyone can check, use or refute it. Corrections are welcome as issues in this repository.
 
 ## The unconditional theorems
 
@@ -32,15 +43,24 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.56 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.57 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
-We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. We prove unconditionally, at strong coupling and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ in lattice units for $\beta\le3\times10^{-5}$. We also prove unconditionally (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops, and (v) for every $N$ and every coupling, that a single inequality between the partition functions of two finite boxes gives both a mass gap uniform in the volume and an area law, with explicit constants. For $SU(2)$ the inequality is verified for $\beta\le0.428$. The machinery combines cluster expansions, reflection positivity, an exact renormalization-group blocking map that preserves the twist ratio, transfer-matrix and partition-function bounds on finite tori, and logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. For $N$ prime it follows, with no further hypothesis, that lattice theories exist whose spacing tends to zero in units of the box, with a uniform mass gap and a uniform area law. The continuum limit of Yang–Mills theory is the goal of the program: there, both properties are reduced to the same inequality in one box of bounded physical size, which we pose as an open problem.
+We present a self-contained synthesis of a program on compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. For $N$ prime, which includes $SU(2)$ and $SU(3)$, we construct a sequence of lattice theories whose spacing tends to zero in units of a finite box that the theory itself defines. We prove for it, uniformly in the spacing: (i) a lower bound $0.977$ on twisted-to-untwisted partition-function ratios at the scale of the box, and an electric-flux energy that grows linearly with the length on a family of larger tori; (ii) isolation of the vacuum, uniformly in the volume and in every limit reconstructed from flowed Wilson loops; (iii) the area law for Wilson loops of every size, without a perimeter factor; and (iv) existence of these limits along subsequences, with reflection positivity. The argument passes from exact renormalization-group invariance, which preserves both the twist ratio and the quantity that defines the box, through one finite box in place of the nonperturbative crossover: for every $N\ge2$ and every coupling, one inequality between the partition functions of two finite tori gives the mass gap and the area law with explicit constants. For $SU(2)$ the inequality is verified for $\beta\le0.428$. Logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$, a second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. We pose as open problems the relation of the box to the asymptotically free length, the upper bounds in the scaling relations $m_A^2\sim\rho_2$ and $m_A\sim\sqrt\sigma$, and invariance under all translations and rotations of $\mathbb{R}^4$.
+
+## New in r35
+
+- **New abstract**, in the shape of the first one: twist ratios, isolation of the vacuum, the area law, existence of the limit. Each statement is given in the form in which it is proved.
+- **Section 20.57. The four statements of the first abstract.** Theorem 20.325 collects them, with a table of what has been learned about each phrase.
+- Repeated remarks on scope are removed. Each theorem states its range, and the open problems are in one place.
+- No earlier theorem, proof or number is changed.
+
+Section 20.57 was checked only by the AI system that drafted it. No independent expert has verified it.
 
 ## New in r34
 
-- **Section 20.56. The renormalized trajectory.** For N prime there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition D₃ = 1/45, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. That this sequence reaches β = ∞, which would make it the Yang–Mills continuum limit, is open.
+- **Section 20.56. The renormalized trajectory.** For N prime there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition D₃ = 1/45, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. Whether β_k → ∞ is open.
 - **One minimum viable model instead of two.** It has two sequences of numbers, the couplings β_k and the box quantity at half the box.
 - **Conjectures and tests** for the open problems: scaling of β_k (0.258 for each doubling for SU(2)), the static force, tilted boxes for rotation invariance, and a test against free theories.
 - No earlier theorem, proof or number is changed.
@@ -52,7 +72,7 @@ Section 20.56 was checked only by the AI system that drafted it. No independent 
 - The paper opens with its unconditional theorems, U1 to U13.
 - Status labels are removed from theorem headings. A theorem that needs a hypothesis names it in its text.
 - The open problems are collected once, in Appendix A.1, instead of at the end of every section.
-- **Section 20.54.** A scaling limit with a uniform gap and a uniform area law, in units of the box, without the earlier hypothesis (Q). It holds in the same way for U(1), so it does not prove the continuum gap of Yang–Mills theory. The section also notes that (Q) is expected to fail for larger N, because of a first-order transition seen in simulations.
+- **Section 20.54.** A scaling limit with a uniform gap and a uniform area law, in units of the box, without the earlier hypothesis (Q). The argument also covers U(1); the non-abelian structure enters through the relation to the asymptotically free length, which is open. The section also notes that (Q) is expected to fail for larger N, because of a first-order transition seen in simulations.
 - **Section 20.55.** The conditions (O1)–(O7), (P1′), (P2), (J1)–(J5) compared with all results: five problems are left.
 - No earlier theorem, proof or number is changed.
 

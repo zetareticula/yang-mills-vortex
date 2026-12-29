@@ -1,0 +1,37 @@
+\subsection{The four statements of the first abstract, in the units of the box}\label{fst:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. The first abstract of this work named four statements: (i) a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale, (ii) isolation of the vacuum in the reconstructed theory, (iii) the area law, (iv) existence of the limit. K.~Whitford-Pollard asked how much of them the present text proves. In the units of the box each has a proved form.
+\begin{theorem}[The four statements]\label{fst:thm}
+Let $N$ be prime and let $\beta_k$ be the couplings of Theorem~\ref{rt2:thm}: spacing $a_k=2^{-k}$ in units of the box, $D_3(\beta_k;2^k)=\frac1{45}$. Uniformly in $k\ge1$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Twist ratios.} On the torus with one side $1$ and three sides $2$, every twist $\tau$ in planes that contain the side $1$ has
+\[
+0.977\ \le\ \frac{Z^\tau}{Z^0}\ \le\ 1 .
+\]
+On the tori $B_j$ with sides $\ell_j,\ell_j,8\cdot2^j\ell_j,8\cdot2^j\ell_j$, $\ell_j=2^j\ell_0$, a twist of the $(\ell_j,\ell_j)$ plane has $1-Z^\tau/Z^0\le2(N-1)(120N^2)^{-1/3}e^{-\sigma_*\ell_j^2}$, and electric flux along $\ell_j$ costs at least $\sigma_*\ell_j$. All these ratios are exactly preserved by blocking.
+\item \emph{Isolation of the vacuum.} The gap is at least $0.045$ on every spatial torus with sides $2\cdot2^{k_i}$. In every limit of the flowed loops in infinite volume, taken on tori with sides in $2^{12}\mathbb N$, the reconstructed Hamiltonian has $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ and a unique vacuum.
+\item \emph{Area law.} $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ for all rectangles and all representations of nonzero $N$-ality, in the limit states of the symmetric tori.
+\item \emph{Existence.} As $k\to\infty$ the flowed-loop functionals have convergent subsequences. The limits are reflection positive, invariant under dyadic translations and the cubic group, and have a reconstructed Hilbert space with commuting positive transfer matrices. In finite volume, with winding loops, this space is larger than $\C\Omega$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By Lemma~\ref{vo:X} with $a=\frac1{45}$, $x_{2^k}\le X(\frac1{45})\le0.01124$ for the spatial torus $(2^{k+1})^3$. Take the side $2^k$ as time. Then $Z^\tau=\Tr(\Omega_\tau\mathsf T^{2^k})$ with $\Omega_\tau$ unitary, commuting with $\mathsf T$ and equal to $1$ on the ground state, and Theorem~\ref{an:thm}(iii) gives $Z^\tau/Z^0\ge\frac{1-x}{1+x}\ge0.977$. For $B_j$ use $1-Z^\tau/Z^0\le2\sum_{m\ne0}\nu(m)\le2(N-1)e^{-U_j}$ with $U_j=\sigma_L\ell_j^2+\frac13\log(120N^2)$ (proof of Theorem~\ref{ow:thm}, Lemma~\ref{oa:const}), and Proposition~\ref{su:flux}. Invariance: Theorem~\ref{thm:exact}. (ii), (iii): Theorem~\ref{rt2:thm}(ii). (iv) Proposition~\ref{w:prop:limits}(a) and Theorem~\ref{lc2:var}(i).
+\end{proof}
+
+\paragraph{What the first abstract saw, and what has been learned since.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.65\textwidth}@{}}
+\hline
+First abstract & Now\\
+\hline
+``a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale'' & \textbf{The right quantity with the right sign.} A twist that costs almost nothing is the mark of confinement (Theorem~\ref{an:thm}). Proved in box units, with the number $0.977$\\
+``positivity of the center-vortex density $\rho_2$, equivalently'' & The ratio is equivalent to the weight of the charged flux sectors (Lemma~\ref{lem:twistfe}). The block density is another quantity, and no local data determine the flux sector (Theorem~\ref{thm:nogo}). Proved: the flux tension on the tori $B_j$\\
+``isolation of the vacuum in the reconstructed continuum theory on $\R^4$'' & Proved for the theory reconstructed from flowed loops, with dyadic translations. The step to all of $\R^4$ needs continuous translations and rotations (Theorem~\ref{w:thm:OSR4}(T), (E4)): a problem\\
+``$m_A^2\sim\rho_2$'', ``$\sigma\sim\rho_2(1-\cos2\pi/N)$'', ``$m_A\sim\sqrt\sigma$'' & The three lower bounds are proved with one unit. The factor $1-\cos\frac{2\pi}N$ is the exact weight of the unit-flux sectors in $1-Z^\tau/Z^0$. The upper bounds are the numbers $\Sigma_k$ and $(\mathrm{Fo}_\ell)$: problems\\
+``the area-law regime'' & Proved, for loops of every size and without a perimeter factor\\
+``existence of the continuum measure via uniform functional inequalities'' & Subsequential limits exist, by compactness. The functional inequalities on $\mathbb{CP}^{N-1}$ are theorems of their own and are not used for this. A measure on distributional fields: cited work, or a problem\\
+``from renormalization-group control through a finite nonperturbative crossover'' & Replaced. Exact blocking preserves the ratios and $D_3$, no control of the effective action is needed, and the crossover is one inequality in one finite box\\
+``transported by compactness rather than by scalar iteration'' & Both occur. Exact invariance carries the ratio down the tower. A scalar iteration, $d\mapsto43\,d^2$, carries the box inequality to all larger volumes (Theorem~\ref{vo:thm})\\
+\hline
+\end{tabular}
+\end{center}
+\noindent So the renormalization group enters this argument through what it leaves \emph{exactly invariant}, and not through estimates of what it changes. The relation of the unit to the asymptotically free length is problem 1 of \S\ref{lc2:sec}.
