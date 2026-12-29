@@ -2,7 +2,7 @@
 \noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. Notation of \S\ref{gl:sec}. The proposed bound was: there are $A_1,A_2$, independent of $\beta$ and of the sides, with $\E_{\pi_0}r_1^2\le A_1\nu(n)^2$ and $\E_{\pi_0}r_2^2\le A_2$, where $\nu(2n)=\E_{\pi_0}[r_1r_2]$. On a torus nothing is conditioned: the seam fields $h_-,h_+$ are integrated with Haar measure, so no class of admissible boundary fields is needed.
 
 \paragraph{1. The definitions, for $SU(2)$.} $K^0,K^1$ are the kernels of the untwisted and the twisted slab of thickness $n$. Put $K_\pm=\frac12(K^0\pm K^1)$, the parts with electric flux $0$ and $1$. $K_+>0$; $K_-$ has no sign.
-\begin{lemma}\label{sr:id}\emph{(PROVED)}
+\begin{lemma}\label{sr:id}
 With $d\pi_+\propto K_+^2\,dh_-dh_+$ and $\varrho=K_-/K_+$,
 \[
 \nu(n)=\frac{\int K_-(h,h)\,dh}{\int K_+(h,h)\,dh},\qquad
@@ -15,7 +15,7 @@ $\nu=\frac{Z^0-Z^1}{Z^0+Z^1}$, $Z^j(n)=\int K^j(h,h)dh$, $Z^j(2n)=\int(K^j)^2$, 
 \noindent So for $\nu$ the factors are $r_1=2\varrho$ and $r_2=1$ (up to the denominator), and $A_2=1$ is trivial. All the content is in $\varrho$. If one takes instead $r_1=r_2=K^1/K^0$, the formula is one for the twist ratio $R$, and where $R\ge0.977$ the bound is true with $A_1=1.05$ and says nothing about $\nu\approx\frac{1-R}2$.
 
 \paragraph{2. The second moment is of the wrong size.}
-\begin{theorem}\label{sr:false}\emph{(DISPROVED: the uniform slab-response bound)}
+\begin{theorem}\label{sr:false}
 Let $G=SU(2)$, all sides at least $3$, and $L_4$ the fourth side. The $(1,2)$-plaquettes in a seam slice belong to both slabs with half their action, as in $\mathsf T=e^{-V/2}\mathsf Ke^{-V/2}$. As $\beta\to0$, with $u=I_2(\beta)/I_1(\beta)$,
 \[
 \E_{\pi_+}\varrho^2=2L_4\,u^2+O(u^4),\qquad \nu(n)=O\big(u^{L_1L_2}\big).
@@ -32,7 +32,7 @@ $\int K_-^2=\frac14\big(Z^0(2n)+Z^1(2n)-2Z^{\rm mix}\big)$, $Z^{\rm mix}=\int K^
 \noindent \emph{Exact check of the mechanism.} $\Z_2$ gauge theory on $3\times3\times2$ (three dimensions, $n=1$), exact summation, $t=\tanh\beta$: for $t=0.050$, $0.100$, $0.197$, $\nu(1)=1.9\cdot10^{-12}$, $9.7\cdot10^{-10}$, $4.5\cdot10^{-7}$, which is $t^9$, and $\E\varrho^2=0.00125$, $0.0050$, $0.0199$, which is $\frac12t^2$. The ratio $\E\varrho^2/\nu^2$ is between $10^{11}$ and $10^{20}$.
 
 \noindent In words. A vortex sheet that ends on a seam has an edge, a magnetic monopole line. The edge costs a \emph{local} amount, whatever the size of the $(1,2)$-plane. The square $\varrho^2$ sees this cost. The flux weight $\nu$ is exponentially small in the area, and this comes from \emph{cancellations} in $\E\varrho$. Cauchy's inequality destroys them. So no choice of gauge, of boundary class or of polymer expansion can repair the statement: in the region where the polymer expansion converges, the statement is false.
-\begin{corollary}\label{sr:kp}\emph{(PROVED)}
+\begin{corollary}\label{sr:kp}
 The implication ``uniform Koteck\'y--Preiss bound at the seam $\Rightarrow\E r_1^2\le A_1\nu^2$'' is false. In the decomposition $r_1=\nu(n)(1+\xi)$ the variable $\xi$ is not bounded in $L^2$ by a constant.
 \end{corollary}
 \begin{proof}

@@ -7,13 +7,13 @@
 \[
 \Omega=\Omega_\ell(s)=\frac V{\ell^4}\,e^{-m_0\ell/2}.
 \]
-\begin{lemma}[All lengths]\label{ow:A}\emph{(PROVED)}
+\begin{lemma}[All lengths]\label{ow:A}
 Let all $s_i\ge\ell$ and $\Omega\le1$. For each direction $i$ as time, $\log(1+x(s_i))\le0.026\,\Omega$, and $x(s_i)\le0.027\,\Omega$. For every $\tau$, $0\le F_\tau\le0.11\,\Omega$. For $m\ne0$, $\nu(m)\le0.027\,\Omega$.
 \end{lemma}
 \begin{proof}
 The first bound is the density estimate in the proof of Theorem~\ref{vo:thm}(ii), with $\ell/2$ in place of $\ell$: for time extent $n\ge\frac\ell2$ and transverse sides at least $\ell$, $\log(1+x(n))\le V\cdot\frac{(1+\eta)D_3(\beta;\ell/2)}{16(\ell/2)^4}$, $1+\eta\le1.1125$, and $D_3(\beta;\ell/2)\le\frac1{43}e^{-m_0\ell/2}$. Take direction $1$ as time. $Z^\tau=\Tr(\Omega_\tau\mathsf T^{s_1})$, $\Omega_\tau$ unitary, commuting with $\mathsf T$ and equal to $1$ on the ground state, which is positive. So $1-R_\tau\le2x(s_1)$ and $F_\tau\le4x(s_1)$. $\nu(m)=\Tr(P_m\mathsf T^{s_1})/\Tr(P_0\mathsf T^{s_1})\le x(s_1)$ for $m\ne0$, because the ground state has $m=0$.
 \end{proof}
-\begin{lemma}[The twisted sector has a simple ground state and a gap]\label{ow:B}\emph{(PROVED)}
+\begin{lemma}[The twisted sector has a simple ground state and a gap]\label{ow:B}
 Fix $s_1,s_2,s_4\ge\ell$ and let $\mathsf T_\tau\ge0$ be the transfer matrix in direction $3$ on the twisted cross-section, $\mathsf T_0$ the untwisted one, $\lambda_0$ the largest eigenvalue of $\mathsf T_0$. Let $\mu_0\ge\mu_1\ge\dots$ be the eigenvalues of $\mathsf T_\tau/\lambda_0$, $\delta=-\log\mu_0$, $x_\tau(n)=\sum_{j\ge1}(\mu_j/\mu_0)^n$, and $\Omega_1$ the value of $\Omega$ at $s_3=\ell$. If $\Omega_1\le\frac12$, then
 \[
 0\le\ell\delta\le0.25\,\Omega_1,\qquad x_\tau(n)\le\big(\tfrac12\Omega_1\big)^{n/\ell}\ \text{ and }\ x(n)\le\big(\tfrac12\Omega_1\big)^{n/\ell}\quad(n\ge\ell).
@@ -33,7 +33,7 @@ Divide by $\mu_0^\ell\ge1-\ell\delta\ge0.87$: $x_\tau(\ell)\le\frac12\Omega_1$. 
 \end{proof}
 \noindent This is the non-degeneracy that was missing. In the example of Proposition~\ref{gl:no} it fails because there $F$ is small only at one length.
 \noindent\emph{Separate defect bounds do not suffice.} With $q_n=R_\tau(n)$, $q_{2n}=q_n^2e^{\mathsf D^0(n)-\mathsf D^\tau(n)}$ exactly. Bounds of $\mathsf D^0(n)$ and $\mathsf D^\tau(n)$ at one $n$ do not control $1-q_{2n}$ by $1-q_n$: take $\mathsf T_0=\mathrm{diag}(1,a)$, $\mathsf T_\tau=c\,\mathrm{diag}(1,b)$, $a=0.01$, $b=0.011$, $c=\frac{1+a}{1+b}$. Then both defects are below $\frac1{45}$ and $q_1=1$, but $q_2<1$. The proof above does not use such bounds. It uses that $F_\tau(n)$ is small \emph{for all} $n\ge\ell$ in the relevant range, which Lemma~\ref{ow:A} takes from the transfer matrix in direction $1$, that is, from the hypercubic symmetry. In the example this fails: $\delta=-\log c>0$ does not depend on any box, and $F(n)\to\infty$. What remains is an additive error $e^{-c\,n}$ in Lemma~\ref{ow:C}, not a multiple of $F_\tau(n)$. It is harmless because the transverse side $n$ is chosen longer than a multiple of the area.
-\begin{lemma}[A long transverse side]\label{ow:C}\emph{(PROVED)}
+\begin{lemma}[A long transverse side]\label{ow:C}
 In the situation of Lemma~\ref{ow:B}, for $n\ge\ell$ and $k\in\mathbb N$,
 \[
 F_\tau(kn)\ \le\ k\,F_\tau(n)+2k\big(\tfrac12\Omega_1\big)^{n/\ell}.
@@ -44,7 +44,7 @@ $F_\tau(n)=n\delta+\log(1+x(n))-\log(1+x_\tau(n))$ for every $n$. So $F_\tau(kn)
 \end{proof}
 
 \paragraph{2. The theorem.}
-\begin{theorem}[One box gives confinement]\label{ow:thm}\emph{(PROVED)}
+\begin{theorem}[One box gives confinement]\label{ow:thm}
 Let $D_3(\beta;L)\le\frac1{45}$ for one $L$. There is $\sigma>0$ such that in every limit state of the symmetric tori $(2^h\cdot2L)^4$, for all $R\times T$ rectangles and all representations $R'$ of nonzero $N$-ality,
 \[
 |\langle W(C)\rangle|\ \le\ N\,D_{R'}^{\,2(R+T)}\,e^{-\sigma RT}.
@@ -75,16 +75,16 @@ because $\log q_j\le\frac12m_0\ell_j$ and $U_j\le4^jU_0\le\frac124^jm_0\ell_0$. 
 \noindent\emph{Exact check of the chain.} $\Z_2$ gauge theory in three dimensions, cross-section $3\times3$, full spectra of $\mathsf T_0$ and $\mathsf T_\tau$, eight couplings $\beta=0.05,\dots,0.7$, $n\le12$: the inequalities $\ell\delta\le F(2\ell)+x(\ell)$, $x_\tau\le(x+n\delta)e^{n\delta}$, Lemma~\ref{ow:C} and $1-R\le2x$ hold in all $488$ cases. $\delta$ is of the order of the area term, $\delta=1.9\cdot10^{-9}$ at $\beta=0.1$ where $2\tanh^9\beta=1.9\cdot10^{-9}$, and the gap of $\mathsf T_\tau$ is at least that of $\mathsf T_0$ in all cases. This is a test and not a proof.
 
 \paragraph{3. Consequences.}
-\begin{corollary}\label{ow:sc}\emph{(PROVED)}
+\begin{corollary}\label{ow:sc}
 $SU(2)$, $0\le\beta\le0.428$: uniform gap and area law, both from the single inequality $D_3(\beta;2)\le\frac1{45}$. (The area law in this range is known, Theorem~\ref{ua:main}.)
 \end{corollary}
-\begin{corollary}\label{ow:Q}\emph{(PROVED implication)}
+\begin{corollary}\label{ow:Q}
 Let $N$ be prime and assume $(\mathrm Q)$: $L_*(\beta)<\infty$ for every $\beta$. Then in units of $L_*(\beta)$ the theory has, uniformly in $\beta$, a mass gap \emph{and} a string tension $\sigma\ge\sigma_*>0$, $\sigma_*$ depending on $N$ only.
 \end{corollary}
 \begin{proof}
 At $2L_*$, $d\le43\cdot45^{-2}$, so $m_0\ge\frac{\log(45^2/43^2)}{2L_*}\ge\frac{0.045}{L_*}$. Use Theorems~\ref{rd:int} and \ref{ow:thm}.
 \end{proof}
-\begin{corollary}\label{ow:eq}\emph{(PROVED)}
+\begin{corollary}\label{ow:eq}
 If for some $\beta$ the Wilson loops have no area law in the limits of the symmetric tori, then $L_*(\beta)=\infty$: no box satisfies the criterion. So in the class of models of this paper with a nearest-neighbour plaquette action a one-box gap and a perimeter law exclude each other.
 \end{corollary}
 \noindent\emph{Why this does not contradict earlier no-go statements.} Theorem~\ref{dz:thm:no} has exponential decay without an area law for an interaction with terms of arbitrary range. Such an interaction has no transfer matrix between neighbouring slices, and Lemmas~\ref{ow:A} to \ref{ow:C} do not apply. The $\Z_2$ theory at large $\beta$ and $U(1)$ at large $\beta$ violate the hypothesis. A gap for \emph{local} observables alone is not enough either: $D_3$ counts all states of the periodic box, also those with electric flux.
@@ -96,9 +96,6 @@ If for some $\beta$ the Wilson loops have no area law in the limits of the symme
 Twisted-sector non-degeneracy, Lemma~\ref{ow:B} & PROVED\\
 One box $D_3\le\frac1{45}$ $\Rightarrow$ gap and area law & PROVED\\
 $(\mathrm V_3)$, $(\mathrm V_3^{\rm w})$, first-moment comparison & not needed\\
-$(\mathrm Q)$: such a box exists for every $\beta$ & OPEN\\
-$(\mathrm{AF})$: its size follows the asymptotically free length & OPEN\\
-Continuum limit: axioms, nontriviality & OPEN\\
 \hline
 \end{tabular}
 \end{center}

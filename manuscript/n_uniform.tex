@@ -8,7 +8,7 @@
 (for degenerate levels take the sum over the level). $L\varepsilon_j=\ell E_j$ is the energy of the level in units of the inverse box size. So the right side says how fast $\ell E_j$ grows when the box grows.
 
 \paragraph{2. The reduction.} Let $a(\beta)$ be the asymptotically free trajectory, $\frac{a(\beta-s)}{a(\beta)}\to e^{s/(4Nb_0)}$, $4Nb_0=\frac{11N^2}{12\pi^2}$ (with $\beta=2N/g^2$; $0.372$ for $N=2$, $0.836$ for $N=3$).
-\begin{theorem}[Flow criterion]\label{fl:thm}\emph{(PROVED implication)}
+\begin{theorem}[Flow criterion]\label{fl:thm}
 Assume that there are $\ell_1,C_0,\kappa>0$, $90C_0>1$, such that for all large $\beta$, with $L=\lceil\ell_1/a(\beta)\rceil$ and $s=\frac1\kappa\log(90C_0)$,
 \begin{align*}
 (\mathrm{BD})\quad& x_L(\beta)\le C_0 &&\text{(one small physical box)},\\
@@ -28,7 +28,7 @@ a(\beta_{\rm t})L_*(\beta_{\rm t})\le a(\beta_{\rm t})L\le\frac{a(\beta_{\rm t})
 \noindent \emph{Parity of $L$.} No evenness is needed in this section: the spatial sides are $2L$, the time extents $L$ and $2L$ are powers of the one-step matrix $\mathsf T\ge0$, and Theorem~\ref{vo:thm}, Corollary~\ref{rd:lb} and Proposition~\ref{cu:prop:plaq}(i) hold for every integer $L\ge1$ (in \ref{rd:lb}, $L\ge2^7L_*$). Only Theorem~\ref{sz:conv}, which uses the time $\frac L2$, needs even $L$ and has its own rounding.
 
 \noindent \emph{No comparison of two theories is used.} The proof does not say that $x$ is small at $\beta_{\rm t}+s$ in the box $L$, and it does not need a relation between $x_{L'}(\beta)$ and $x_L(\beta-s)$. The finer theory is only the start of the path, and the conclusion is about its end. $(\mathrm{AF})$ is a statement about all large couplings, and every large coupling is the end of such a path. The price is in the hypotheses: (BD) and (LF) are needed for \emph{all} large $\beta$ with the same constants. This uniformity is where control of the renormalization group is needed.
-\begin{proposition}[Integrated endpoint characterization]\label{fl:iff}\emph{(PROVED)}
+\begin{proposition}[Integrated endpoint characterization]\label{fl:iff}
 $(\mathrm{AF})$ holds if and only if for some $\ell_1$ and $s$ and all large $\beta$, with $L=\lceil\ell_1/a(\beta)\rceil$,
 \[
 96\,L^4\int_{\beta-s}^{\beta}\big(P_L-P_{2L}\big)(\beta')\,d\beta'\ \ge\ D_3(\beta;L)-\tfrac1{45}.
@@ -42,7 +42,7 @@ By Proposition~\ref{cu:prop:plaq}(i) the left side is $D_3(\beta;L)-D_3(\beta-s;
 \noindent So the open problem has been moved to a window of \emph{fixed} length $s$ in $\beta$, that is, a fixed number of doublings, $s/(4Nb_0\log2)$. Uniformity in $a$ is needed for two statements about boxes of bounded physical size, and not for a limit of infinitely many scales.
 
 \paragraph{Asymptotic freedom and the recursion are not enough.}
-\begin{proposition}[Counterexample to the inference; proposed by K.~Whitford-Pollard]\label{fl:cex}\emph{(PROVED)}
+\begin{proposition}[Counterexample to the inference; proposed by K.~Whitford-Pollard]\label{fl:cex}
 Let $\beta(a)=b\log\frac1{a\Lambda}$, $c>0$, $\xi(\beta)=e^{c\beta}$ and $D(\beta;L)=\frac1{43}e^{-L/\xi(\beta)}$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $D(\beta;2L)=43D(\beta;L)^2$, and $L_*(\beta)=\lceil\xi(\beta)\log\frac{45}{43}\rceil<\infty$ for every $\beta$. If $cb>1$, then $aL_*(\beta(a))\to\infty$. So $(\mathrm{AF})$ does not follow from $\beta(a)\to\infty$, the recursion, and $L_*<\infty$.
@@ -108,7 +108,6 @@ $\beta(a)\to\infty$, recursion and $L_*<\infty$ $\Rightarrow$ $(\mathrm{AF})$ & 
 (LF) as a consequence of positivity alone, for all gauge groups and time extents & DISPROVED ($\Z_2$)\\
 (LF) and convergence of its rate in the $O(N)$ model, leading order in $\frac1N$ & NUMERICAL\\
 (LF) for $SU(N)$ in small and in large boxes & HEURISTIC\\
-(BD); (LF) for $SU(N)$ on the trajectory; $(\mathrm{AF})$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}

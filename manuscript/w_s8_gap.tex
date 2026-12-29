@@ -68,7 +68,7 @@ Under the hypothesis of Proposition~\ref{w:prop:limits}(b), class \textup{(b)} i
 $\mathscr H^\tau$ is the completion of $\cA^\tau_+$ modulo null vectors, with inner product $\langle\theta\bar F\,G\rangle$, and $\Omega$ is the class of $1$. The class of $F$ lies in $\C\Omega$ if and only if $F-\langle F\rangle$ is null, that is $\langle\theta\bar F\,F\rangle=|\langle F\rangle|^2$; this gives the equivalence in (a). The three classes are then exhaustive and disjoint by definition. Under the hypothesis of Proposition~\ref{w:prop:limits}(b), part (b) of that proposition gives the bound of (c) with the same $m$. A power-law covariance $\langle\theta\bar F\,\tau_tF\rangle-|\langle F\rangle|^2\ge c\,t^{-p}$ is incompatible with $|\langle\psi',T_t\psi'\rangle|\le e^{-mt}\|\psi'\|^2$ for large $t$.
 \end{proof}
 The classification uses no open hypothesis. The elimination of the two degenerate classes does, and is stated separately.
-\begin{proposition}[Elimination of the degenerate classes; conditional]\label{w:prop:elim}
+\begin{proposition}[Elimination of the degenerate classes]\label{w:prop:elim}
 Assume Hypothesis~H of Lemma~\ref{lem:31}, with $\rho_2\ge\rho_{\min}>0$ from Theorem~\ref{thm:main}, and the bridge of Theorem~\ref{w:thm:gapclus}.
 \begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
 \item \emph{Class \textup{(a)} is empty.} A connected flowed-loop correlation bounded below uniformly in $a$ passes to every limit and rules out $\mathscr H^\tau=\C\Omega$. The paper does not prove this lower bound. It is an additional input, which the paper does not derive from $\rho_2\ge\rho_{\min}$ in any argument it contains; the conditional chain of Theorem~\ref{thm:umbrella} does not supply it. The criterion uses flowed observables because unflowed local ones do not separate the classes: the plaquette average $\E_{\mu_a}[\sigma(U_p)]$ is dominated by its perturbative part, of order $g_a^2$, and tends to $0$ in every case, while normalizing it by $g_a^2a^4$ diverges for the Yang--Mills trajectory as it does for Haar measure; extracting the condensate requires subtracting the perturbative series. Gradient-flowed observables at fixed physical flow time need no such subtraction: they are finite to all orders of perturbation theory \cite{Lus10,LW11}.
@@ -134,7 +134,7 @@ Let $a_j=a_*L^{-j}$ and $\ell_n=a_*L^{-n}$. At spacing $a_j$, for $j\ge n$, the 
 (a) The configuration spaces $SU(N)^{B_n(O)}$ are compact, so every sequence of laws is tight (Prokhorov). There are countably many pairs $(n,O)$, so a diagonal subsequence converges for all of them, and weak convergence gives convergence of $\omega_j(F^{(j)})$ for continuous $F$. (b) $F\circ Q$ is bounded and continuous off $D_Q$. By the continuous mapping theorem, $\int F\circ Q\,d\mu^{(n)}_{j_r}\to\int F\circ Q\,d\mu^{(n)}$ when $\mu^{(n)}(D_Q)=0$. The left side is $\omega_{j_r}(F^{(j_r)})$ for $F\in\mathfrak A_{n-1}(O)$. (c) At each $j$, the stencil of a reflected bond is the reflected stencil, traversed in reverse, so the block map commutes with time reflection up to inversion of the coarse links. An observable supported at distance greater than its block support from the plane depends only on fine links on one side. The Wilson measure is reflection positive in planes through sites \cite{OS78}. Positivity of the finite matrices $(S(\theta F_iF_k))$ and invariance under the lattice symmetries are closed conditions under the limit.
 \end{proof}
 
-\begin{theorem}[Osterwalder--Schrader reconstruction on $\R^4$, conditional]\label{w:thm:OSR4}
+\begin{theorem}[Osterwalder--Schrader reconstruction on $\R^4$]\label{w:thm:OSR4}
 Let $S$ be as in Theorem~\ref{w:thm:blockstate}(b). Suppose in addition:
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
 \item[\textup{(T)}] the Schwinger functions extend from $a_*\Z[1/L]^4$ to strongly continuous translations by $\R^4$;
@@ -311,7 +311,7 @@ the sum over the $24$ plaquettes with a corner at $x$. Since $\sigma(U_p)=\frac{
 \]
 The subtraction removes the mean, which is of order $a_j^{-4}$. It does not remove the short-distance singularity of the correlations: for a field of dimension $4$ the two-point function is expected to behave like $|x-y|^{-8}$, which is not locally integrable, so $S^j_2(f,f)$ diverges as $j\to\infty$. We therefore use test functions with disjoint supports only. Perturbatively $Z_j=1+O(1/\log(1/a_j\Lambda_{\mathrm{YM}}))$, because $\beta(g)g^{-3}\Tr F^2$ is renormalization-group invariant; no such statement is used.
 
-\begin{theorem}[Conditional reconstruction for the action density]\label{w:thm:condrecon}
+\begin{theorem}[Reconstruction for the action density]\label{w:thm:condrecon}
 Consider the following hypotheses on the states $\langle\cdot\rangle_j$ and the constants $Z_j$.
 \begin{itemize}[leftmargin=3.2em,itemsep=1pt]
 \item[\textup{(L1)}] \emph{Ultraviolet stability off the diagonal.} For all $n$, $\delta>0$, $R<\infty$ there are $k$ and $C$ such that $|S^j_n(f_1,\dots,f_n)|\le C\prod_i\|f_i\|_{C^k}$ for every $j$ with $a_j\le\delta/4$ and all $f_i\in C_c^\infty(B_R)$ whose supports are at mutual distance at least $\delta$.

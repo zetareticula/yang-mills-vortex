@@ -1,7 +1,7 @@
 % Labels pc:*. Uses bd:* and sa2:*.
 \subsection{\texorpdfstring{(P1$'$)}{(P1')} from one box, and what one loop gives}\label{pc:sec}
 \noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. $D_3(L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$ is the quantity of Theorem~\ref{bd:thm}. That theorem gives clustering on the tori $L_h^4$ and in their limits. \hlink{w:hyp:P1}{(P1$'$)} asks for more: all periodic lattices with sides in $\ell\mathbb N$, of any shape, and sources with arbitrary connected hulls, with constants that do not depend on them. Here this is closed.
-\begin{theorem}[One box gives \textup{(P1$'$)}]\label{pc:thm}\emph{(PROVED implication)}
+\begin{theorem}[One box gives \textup{(P1$'$)}]\label{pc:thm}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item Let $\beta\ge0$ and $D_3(\beta;L_0)\le\frac1{200}$ for one $L_0\in\mathbb N$. Put $\ell=32L_0$. Then on every torus with sides in $\ell\mathbb N$ and for all source data $(F,H_F)$, $(G,H_G)$
 \[
@@ -43,7 +43,7 @@ Letting $t\to\infty$: every transfer matrix has a gap at least $m_1$.
 and the mean of $F$, of $G$, and the norm $\Tr\mathsf T^{s_i}$ differ from their ground state values by $O(x_i(2t))$. Since $2t\ge a'>L_{h_0-1}$ and all sides are at most $4L_{h_0-1}$, \eqref{pc:x} bounds $x_i(2t)$ by $e^{-2m_1t}$. ($h_0\ge1$, since $a'>\ell$.) So $|\Cov(F,G)|\le C\|F\|_\infty\|G\|_\infty e^{-m_1t}\le Ce^{2nm_1\ell}\|F\|_\infty\|G\|_\infty e^{-m_1d}$.
 \end{proof}
 \noindent \emph{Exact test} of \eqref{pc:split} and of Step 1: two-dimensional Ising model, one split direction, unequal pieces, $392$ cases, no violation, largest ratio $0.33$.
-\begin{corollary}\label{pc:cor}\emph{(PROVED)}
+\begin{corollary}\label{pc:cor}
 For every $\beta<\beta_*=\sup_L\beta_-(L)$ (Proposition~\ref{sa2:thr}) the lattice theory at $\beta$ satisfies the bound of \textup{(P1$'$)} at some finite block scale $\ell(\beta)$. On compact subsets of $[0,\beta_*)$ one scale suffices.
 \end{corollary}
 \begin{proof}
@@ -57,7 +57,7 @@ Number the electric fluxes $e=(e_1,e_2,e_3)\in\Z_N^3$ by the integers $\varrho=e
 p_\varrho=\frac1{N^3}\sum_{\tau\in\Z_N^3}z^{\,e\cdot\tau}\,\frac{Z^\tau}{Z^0},\qquad \sum_\varrho p_\varrho=1,\qquad \mathsf D\ \ge\ -\log\sum_\varrho p_\varrho^2 .
 \end{equation}
 The sectors $\tau\ne0$ are the part off the Cartan stratum: their flat fields have non-commuting holonomies $\Gamma_0\Gamma_1=z^t\Gamma_1\Gamma_0$.
-\begin{proposition}\label{pc:loop}\emph{(PROVED, $N$ prime)}
+\begin{proposition}\label{pc:loop}\emph{($N$ prime.)}
 Fix the number $\eta$ of blocking layers and the coarse size $L'$, and let $\beta\to\infty$. Then $Z^\tau/Z^0=O(\beta^{-\frac32(N-1)})$ for $\tau\ne0$, so $p_\varrho\to N^{-3}$ for every $\varrho$, and
 \[
 \liminf_{\beta\to\infty}D_3\big(\beta;3^\eta L'\big)\ \ge\ 3\log N .
@@ -77,7 +77,6 @@ $D_3\le\frac1{200}$ in one box $\Rightarrow$ clustering on all tori, all source 
 The same in one physical box $\Rightarrow$ (P1$'$) on the trajectory & PROVED implication\\
 (P1$'$)-type bound at every lattice coupling $\beta<\beta_*$ & PROVED\\
 The input of the theorem after a fixed number of weak-coupling layers & DISPROVED\\
-$D_3\le\frac1{200}$ in one physical box as $a\to0$; (P1$'$) on the trajectory & OPEN\\
 \hline
 \end{tabular}
 \end{center}

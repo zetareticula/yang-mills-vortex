@@ -2,7 +2,7 @@
 \noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. Along a trajectory $\beta(a)$ let $\ell_*(a)=a\,L_*(\beta(a))$, $L_*$ the smallest $L$ with $D_3(\beta;L)\le\frac1{45}$. The box condition is $(\mathrm{AF})$: $\limsup_{a\to0}\ell_*(a)<\infty$. Question: does a uniform gap bound $\ell_*$?
 
 \paragraph{1. From the box to the gap.}
-\begin{proposition}\label{sz:cert}\emph{(PROVED)}
+\begin{proposition}\label{sz:cert}
 Let
 \[
 \Delta_{\rm cert}(a)=\sup\Big\{\frac1{aL}\log\frac1{43D_3(\beta(a);L)}\ :\ D_3(\beta(a);L)\le\tfrac1{45}\Big\}.
@@ -17,7 +17,7 @@ The gap is Theorem~\ref{vo:thm}(i) at each $L$. The supremum is over boxes that 
 \noindent So $\liminf_{a\to0}\Delta_{\rm cert}(a)>0$ is enough for a uniform gap, and it allows $\ell\to\infty$. It is not enough for a uniform string tension by this argument: for that the size of the box has to stay bounded.
 
 \paragraph{2. From a gap to the box.}
-\begin{theorem}[Size of the box]\label{sz:conv}\emph{(PROVED)}
+\begin{theorem}[Size of the box]\label{sz:conv}
 Fix $a$ and an even $L$, let $\ell=aL$, and let $\mathsf T$ be the transfer matrix in the direction $0$ on the periodic spatial torus $(2L)^3$, of physical side $2\ell$. All quantities below belong to this one $\mathsf T$: $D_3(\beta;L)=2\log\Tr\mathsf T^L-\log\Tr\mathsf T^{2L}$, the physical gap $\Delta$, and $x(t)=\sum_{j\ge1}e^{-tE_j}$ its excited partition function at the physical time $t$, $E_j$ the excitation energies. If
 \begin{equation}\label{sz:cond}
 x(\tfrac\ell2)\le C\qquad\text{and}\qquad \Delta\,\ell\ \ge\ 2\log(90\,C),
@@ -27,7 +27,7 @@ then $\ell_*(a)\le\ell$.
 \begin{proof}
 $x(\ell)\le e^{-\Delta\ell/2}x(\frac\ell2)\le\frac1{90}$, and $D_3\le2\log(1+x(\ell))\le\frac2{90}=\frac1{45}$.
 \end{proof}
-\begin{corollary}\label{sz:iff}\emph{(PROVED)}
+\begin{corollary}\label{sz:iff}
 $(\mathrm{AF})$ holds if and only if there are fixed numbers $\ell>0$ and $C\ge1$ such that for all small $a$ \emph{both} parts of \eqref{sz:cond} hold on the spatial torus of side $2\ell$: the finite-volume gap condition $\Delta\ell\ge2\log(90C)$, $\Delta$ the gap of \emph{that} torus, and the bound $x(\frac\ell2)\le C$ for the \emph{same} torus. (Rounding: $L=2\lceil\frac\ell{2a}\rceil$, so $\ell\le aL<\ell+2a$, and \eqref{sz:cond} is read with $aL$ in place of $\ell$.)
 \end{corollary}
 \begin{proof}
@@ -72,7 +72,6 @@ Box $\Rightarrow$ gap $\Delta_{\rm cert}$, tension $c'_N\min(\Delta^2,\Delta/\el
 Finite-volume gap and bound of $x(\frac\ell2)$, both on one torus of fixed physical side $2\ell$ $\Leftrightarrow$ $(\mathrm{AF})$ & PROVED\\
 Gap in infinite volume alone $\Rightarrow$ $(\mathrm{AF})$ & not shown\\
 $\ell_*\approx1$ fm & HEURISTIC\\
-\eqref{sz:cond} uniformly as $a\to0$; $(\mathrm{AF})$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}

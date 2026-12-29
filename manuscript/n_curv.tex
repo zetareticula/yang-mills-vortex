@@ -1,7 +1,7 @@
 % Labels oc:*.
 \subsection{Curvature from the gauge orbits}\label{oc:sec}
 \noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. The setting is that of \S\ref{w:sec:curv}: the metric $\langle X,Y\rangle=-\Tr XY$ on each link, $d\mu\propto e^{-H}\prod d\Haar$, $H=\beta\sum_p\sigma(U_p)$, and the Langevin generator $\mathcal L f=\Delta f-\langle\nabla H,\nabla f\rangle$. The law $\rho_t$ of this process solves the master (Fokker--Planck) equation $\partial_t\rho=\Delta\rho+\operatorname{div}(\rho\nabla H)$. The Christoffel symbols of the link space are $\nabla_XY=\frac12[X,Y]$ for left-invariant fields, and also for right-invariant ones. They give $\mathrm{Ric}=\frac N2$ and Corollary~\ref{w:cor:curvwilson}, that is a spectral gap for $\beta<N^2/48$ in four dimensions. For gauge-invariant functions there is more: the directions of the gauge orbits, those of the Faddeev--Popov ghosts, contribute to the Hessian term of Bochner's formula.
-\begin{theorem}\label{oc:thm}\emph{(PROVED)}
+\begin{theorem}\label{oc:thm}
 Let the $d$-dimensional torus have even sides, and let $f$ be smooth and gauge invariant. Then at every configuration
 \begin{equation}\label{oc:hess}
 |\mathrm{Hess}f|^2\ \ge\ \frac1d\,\mathrm{Ric}(\nabla f,\nabla f)=\frac N{2d}\,|\nabla f|^2 .
@@ -30,7 +30,7 @@ On a link $e$ at $x$, $\nabla_YK=\pm\frac12[Y_e,K_e]$ in the corresponding trivi
 
 Bochner's formula is $\Gamma_2(f)=|\mathrm{Hess}f|^2+(\mathrm{Ric}+\mathrm{Hess}H)(\nabla f,\nabla f)$. With \eqref{oc:hess} and Lemma~\ref{w:lem:plaqhess}, $\Gamma_2(f)\ge\kappa\,\Gamma(f)$ for gauge-invariant $f$. The semigroup $P_t=e^{t\mathcal L}$ commutes with gauge transformations. The Bakry--\'Emery argument uses the inequality only for functions of $P_tf$, so it holds on the gauge-invariant functions.
 \end{proof}
-\begin{corollary}[Mass gap in lattice units]\label{oc:cor}\emph{(PROVED)}
+\begin{corollary}[Mass gap in lattice units]\label{oc:cor}
 For $d=4$ and $\beta<\frac{5N^2}{192}$ the $SU(N)$ Wilson theory has exponential clustering of gauge-invariant local observables, uniformly on all tori with even sides, and every infinite-volume limit of symmetric even tori has a unique vacuum and a transfer matrix with a gap $m'>0$ in lattice units. With $\gamma_\nu$ of \S\ref{w:sec:langevin}, $m'=\min(\kappa\nu/(2\gamma_\nu),\nu/4)$ for any $\nu>0$.
 \end{corollary}
 \begin{proof}

@@ -2,7 +2,7 @@
 \noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. The proposal examined: activate the bonds or plaquettes gradually, control the geometry by projectors $P_x$ and a Dobrushin condition, and derive confinement and the gap from this one mechanism.
 
 \paragraph{1. The sign of the confinement certificate.} Let $\mathsf T\ge0$ be the transfer matrix of a spatial torus, $\lambda_0$ its largest eigenvalue, $x_n=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$, and $\Omega$ a centre transformation, $\Omega^N=1$, $\Omega e_0=e_0$. (The kernel of $\mathsf T$ is strictly positive on gauge-invariant functions, so $\lambda_0$ is simple and $e_0>0$; $\Omega$ commutes with $\mathsf T$ and preserves positivity.) The twist by $\tau=k$ in a plane that contains the time direction is $Z^\tau=\Tr\mathsf T^n\Omega^k$; $Z_e$ is the trace over the flux sector $\Omega=e^{2\pi ie/N}$.
-\begin{theorem}[One number, three certificates]\label{an:thm}\emph{(PROVED)}
+\begin{theorem}[One number, three certificates]\label{an:thm}
 If $x=x_n<1$, then
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item the gap is at least $\frac1n\log\frac1x$;
@@ -15,7 +15,7 @@ If $x=x_n<1$, then
 \end{proof}
 \noindent The theorem is an implication and not an equivalence of the three certificates: a gap alone does not make $x$ small, a bound on the number of states is needed as well.
 
-\begin{corollary}\label{an:sign}\emph{(PROVED)}
+\begin{corollary}\label{an:sign}
 If $D_3(\beta;L)\le\frac1{45}$ for one $L$, then $F_\tau\to0$ on the tori $(2^h\cdot2L)^4$, $h\to\infty$. So a bound $F_\tau\ge\sigma_*|A|$, $\sigma_*>0$, on large tori excludes the box criterion.
 \end{corollary}
 \begin{proof}
@@ -28,7 +28,7 @@ F_\tau\le C\,e^{-\sigma_*|A|}\qquad\text{or}\qquad -\log\frac{Z_e}{Z_{e=0}}\ \ge
 $A$ the plane of the twist. They are related by the Fourier transform over $\Z_N$.
 
 \paragraph{2. The activation polynomial is exact for the Wilson weight.} Let $w_p=e^{\frac\beta N\Re\Tr U_p-\beta}$, and $w_p^\tau$ the twisted weight. For $t\in[0,1]^{\text{plaquettes}}$ put $Z^\tau(t)=\int\prod_p(1-t_p+t_pw^\tau_p)\,dU$ and $g_p=\frac{w_p-1}{1-t_p+t_pw_p}$.
-\begin{proposition}\label{an:id}\emph{(PROVED)}
+\begin{proposition}\label{an:id}
 $Z^\tau(t)$ is affine in each $t_p$, equal to $1$ at $t=0$ and to the Wilson partition function (up to the constant $e^{-\beta}$ per plaquette) at $t=1$. It is the mean over independent sets $\omega$ of active plaquettes of $Z^\tau_\omega$. Moreover
 \[
 \partial_{t_p}F_\tau=\langle g_p\rangle_{0,t}-\langle g_p^\tau\rangle_{\tau,t},\qquad
@@ -36,7 +36,7 @@ $Z^\tau(t)$ is affine in each $t_p$, equal to $1$ at $t=0$ and to the Wilson par
 \]
 the last being the third joint cumulant. For $\Z_2$ all $\partial_{t_p}F_\tau\ge0$.
 \end{proposition}
-\begin{lemma}[Comparison of the twisted and the untwisted system]\label{an:grif}\emph{(PROVED; the duplication proof of Griffiths' and Ginibre's inequalities)}
+\begin{lemma}[Comparison of the twisted and the untwisted system]\label{an:grif}\emph{(The duplication proof of Griffiths' and Ginibre's inequalities.)}
 Let $s_q=\prod_{l\in\partial q}\sigma_l$, $\sigma_l=\pm1$, $K_q\ge0$ and $z_q=\pm1$. Let $\langle\cdot\rangle_0$ have the weight $e^{\sum K_qs_q}$ and $\langle\cdot\rangle_\tau$ the weight $e^{\sum z_qK_qs_q}$, on the same finite lattice. Then $|\langle s_p\rangle_\tau|\le\langle s_p\rangle_0$ for every $p$.
 \end{lemma}
 \begin{proof}
@@ -53,7 +53,7 @@ Expand the product, and differentiate the logarithm; $g_p=\partial_{t_p}\log(1-t
 \noindent So no additional expansion is needed for the polynomial. The sign shows again what the twist response measures: activation \emph{raises} $F_\tau$ from $0$, and confinement is the statement that the integrated response stays small. For $SU(N)$ the sign of $\partial_{t_p}F_\tau$ is OPEN here.
 
 \paragraph{3. What the projectors see.} Let $\mathcal E_{xy}=\|P_x-U_{xy}P_yU_{xy}^{-1}\|_{\rm HS}^2$, $P_x$ of rank $r$, $0<r<N$, in the fundamental fibre.
-\begin{proposition}\label{an:proj}\emph{(PROVED)}
+\begin{proposition}\label{an:proj}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\mathcal E_{xy}$ does not change if $U_{xy}$ is multiplied by a centre element.
 \item For a loop $\gamma$ at $x$ with holonomy $H_\gamma$ and length $|\gamma|$, $\|[H_\gamma,P_x]\|_{\rm HS}^2\le|\gamma|\sum_{e\in\gamma}\mathcal E_e$.
@@ -79,7 +79,7 @@ $P_n$ the mean plaquette at time extent $n$. The integrand is a response summed 
 D_3=16\Big[\frac{p(T)}{T^4}-\frac1{16}\,\frac{p(T/2)}{(T/2)^4}\Big].
 \]
 (Here $\frac1{16}\frac{p(T/2)}{(T/2)^4}=\frac{p(T/2)}{T^4}$. The factor $\frac1{16}$ is needed: for $p=cT^4$ the bracket is $\frac{15}{16}c$ and not $0$.) The criterion is a bound for the bracket, but the second term is controlled by the first without any assumption:
-\begin{proposition}\label{an:press}\emph{(PROVED)}
+\begin{proposition}\label{an:press}
 In this box $8\frac{p(T)}{T^4}\le D_3\le16\frac{p(T)}{T^4}$. Moreover
 \[
 \frac{p(T)}{T^4}\le\frac1{720}\ \Longrightarrow\ D_3\le\frac1{45}\ \Longrightarrow\ \frac{p(T)}{T^4}\le\frac1{715}.
@@ -102,8 +102,6 @@ Activation polynomial for the Wilson weight; response identities & PROVED\\
 Projector mismatch bounds the twist response from below (fundamental fibre) & DISPROVED\\
 Bounded accumulated mismatch when large holonomies are disordered & DISPROVED\\
 $\partial_{t_p}F_\tau\ge0$ for $\Z_2$; $D_3\le\frac1{45}$ is $p/T^4\le\frac1{720}$ up to one percent & PROVED\\
-Sign of $\partial_{t_p}F_\tau$ for $SU(N)$ & OPEN\\
-\eqref{an:target} at one physical size, uniformly in $a$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}

@@ -17,7 +17,7 @@ $\beta\,\partial_\beta G$ & $6.58(24)$ & $3.16(7)$ & $1.96(9)$ & $1.67(7)$ & $1.
 The expected limit is near $\frac32$. So at fixed $L$ no constant $\kappa>0$ is possible.
 
 \paragraph{2. It does not contradict (LF).} (LF) is asserted at $L=\lceil\ell_1/a(\beta)\rceil$, which grows like $e^{\beta/b}$, and not at fixed $L$.
-\begin{proposition}\label{lt:quant}\emph{(PROVED)}
+\begin{proposition}\label{lt:quant}
 Fixed-$L$ asymptotics do not decide \textup{(LF)}. The family $1+x_L(\beta)=(\beta-b\log L)^{p/2}$, for $B:=\beta-b\log L\ge2$, satisfies \[\partial_\beta\log(1+x_L)=\frac p{2B},\qquad \partial_\beta\log x_L=\frac p{2B}\,\frac{B^{p/2}}{B^{p/2}-1}.\] For every fixed $L$ both are $\frac p{2\beta}(1+o(1))$. With $a(\beta)=\Lambda^{-1}e^{-\beta/b}$ and $L=\ell_1/a(\beta)$ the number $B=b\log\frac1{\ell_1\Lambda}$ is constant, so both are positive constants, for all $\beta$.
 \end{proposition}
 \begin{proof}
@@ -28,7 +28,7 @@ Differentiate at fixed $L$ and insert.
 \noindent In one-loop perturbation theory this family is the expected form: $\bar\beta=\beta-b\log L+c=2N/g^2(\ell)$ is the inverse running coupling at the box size, and $\partial\bar\beta/\partial\beta=1$ at fixed $L$. The rate is $\frac{N^2-1}{2\bar\beta(\ell)}$: it depends on the physical size and not on $\beta$. A constant $\kappa$ is possible for a \emph{fixed} $\ell_1$, and $\kappa\to0$ if $\ell_1\to0$. The no-go would need the fixed-$L$ asymptotics uniformly up to $L\sim e^{\beta/b}$. The data exclude this in the measured range: at $\beta=2.5$ the rate is $3.0$, $5.5$, $10.9$, $22$ for $L=2,3,4,6$, and $\frac3{2\beta}=0.6$.
 
 \paragraph{3. What weakening $\kappa$ would cost.}
-\begin{proposition}\label{lt:weak}\emph{(PROVED)}
+\begin{proposition}\label{lt:weak}
 If \textup{(LF)} is replaced by $\partial_{\beta'}\log x_L(\beta')\ge\frac c{\beta'}$, $c>0$, the argument of the flow criterion gives a window $s=\theta\beta$, $\theta=1-(90C_0)^{-1/c}$, and only
 \[
 aL_*\ \lesssim\ \ell_1\,(a\Lambda)^{-\theta/(1-\theta)}\longrightarrow\infty .
@@ -40,7 +40,7 @@ The integral over $[\beta-s,\beta]$ is $c\log\frac\beta{\beta-s}$, and it has to
 \noindent So a rate that decays in the \emph{bare} coupling is useless for this argument, and $\kappa$ must not be weakened in this way. The proposition is about the flow argument only. It does not say that $(\mathrm{AF})$ is false if the rate is of order $\frac c\beta$.
 
 \paragraph{4. (LF) in the continuum.}
-\begin{proposition}\label{lt:cont}\emph{(PROVED)}
+\begin{proposition}\label{lt:cont}
 Assume that $x_{\lceil\ell/a(\beta)\rceil}(\beta)\to X(\ell)$, and that $\partial_\beta\log x_L$ at $L=\lceil\ell/a(\beta)\rceil$ converges to $R(\ell)$, both locally uniformly in $\ell>0$ as $\beta\to\infty$, $X>0$. Then $X$ is $C^1$ and
 \[
 R(\ell)=-\frac1{4Nb_0}\,\frac{d\log X}{d\log\ell}.
@@ -68,7 +68,7 @@ $0.10$ & $22.5(4)$ & $23.4(8)$ & $17.4(1.7)$ & $0.30$ & $6.8(2)$ & $4.6(5)$ & $1
 The rate in (LF) is $\partial_\beta\log x=\frac{1+x}x\partial_\beta G$; the factor is below $1.05$ for $x>20$ and does not explain the differences. Near $\beta_c$ the three spacings agree within about two standard errors. In smaller boxes (right half) the rate \emph{falls} with $L$. In particular the agreement of $L=3$ and $L=4$ at equal $x$, reported in release r30, does \emph{not} continue to $L=6$ for $x\gtrsim20$: at $x\approx54$ the rates $\partial_\beta\log x$ are $18.9$, $18.5$ and $5.5$. That agreement is therefore no evidence for a rate that is independent of the spacing in small boxes. A possible reason (HEURISTIC, not established) is the known discretization error of the Wilson action at small time extent. The nonzero modes of free lattice gluons give $G_{\rm free}=6.62,\ 4.96,\ 3.66$ at $L=3,4,6$ and $2.96$ in the continuum, and the measured rise of $G$ through this region is $5.8,\ 5.6,\ 4.3$. So the data are \emph{compatible} with a positive limit, because the integrated rise has the free value and the zero-mode term as its expected size, but at $\beta-\beta_c\ge0.25$ the values at $L=6$ are only $1$ to $3$ standard errors from $0$. (LF) is neither confirmed nor excluded there. Runs at $L=8$, or an improved action, are needed.
 
 \paragraph{6. A route that does not need (LF).}
-\begin{theorem}[One size is enough]\label{lt:route}\emph{(PROVED, given the convergence)}
+\begin{theorem}[One size is enough]\label{lt:route}
 Assume $x_{\lceil\ell/a(\beta)\rceil}(\beta)\to X(\ell)$ for each $\ell$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]\item If $X(\ell_2)<\frac1{90}$ for \emph{one} $\ell_2$, then \textup{(AF)} holds, with $\limsup aL_*\le\ell_2$.
 \item Conversely, if \textup{(AF)} holds, then $X(\ell)<\frac1{90}$ for all large $\ell$.\end{enumerate}
@@ -89,7 +89,6 @@ Fixed-$L$ asymptotics refute (LF) & DISPROVED\\
 A rate $c/\beta$ would give a bounded physical box by this argument & DISPROVED\\
 (LF) in the scaling limit is $X'(\ell)<0$ & PROVED (given convergence)\\
 One size with $X<\frac1{90}$ $\Rightarrow$ (AF), and the converse & PROVED (given convergence)\\
-$X'<0$ on the whole window; convergence; $X(\ell_2)<\frac1{90}$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}

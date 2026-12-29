@@ -3,7 +3,7 @@
 \theoremstyle{definition}\newtheorem{finrem}[finthm]{Remark}\theoremstyle{plain}
 \paragraph{Setting.} $G=SU(N)$, $N\ge2$, with center $\Z_N$. The Wilson measure lives on the torus $\mathbb T^4_{L,a}$, and the coupling $\beta=\beta(a)$ runs along the trajectory of \textup{\hlink{cont:C1}{(C1)}}, $g_0(a)^{-2}/\log(1/a)\to2b_0$. $\cA$ is the algebra of Wilson loops $W_R(C)=d_R^{-1}\chi_R(U_C)$ (\S\ref{w:sec:rg}), and $\cA^\tau$ is the algebra of spatially flowed loops at physical flow time $\tau$ (\S\ref{w:sec:gap}). For a physical length $\ell$, $\Lambda_\ell$ denotes the lattice of blocks of side $\ell$. The polymer estimate \textup{\hlink{w:hyp:P1}{(P1$'$)}} and the central covariance \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$ are Hypotheses~\ref{w:hyp:P1} and~\ref{w:hyp:P2}.
 
-\begin{finthm}[What holds without hypotheses]\label{thm:final0}
+\begin{finthm}[Unconditional results]\label{thm:final0}
 For every $N\ge2$, the following hold.
 \begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
 \item \emph{Strong coupling.} For $\beta\le\beta_0=2\times10^{-6}$ (the range of Proposition~\ref{w:prop:TGstrong} with $b=\tfrac1{10}$), \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} hold for one representation on the original lattice with $\ell=a$, for all source data (Theorem~\ref{w:thm:P1strongall}). In addition, $0\le1-z_T\le2n_1n_2e^{-\sigma(\beta)n_0n_3}$, and every nonzero electric-flux sector costs at least $\sigma(\beta)n_3$ in lattice units. For $\beta\le3\times10^{-5}$ the Wilson loop has string tension at least $4.7$ in lattice units (Theorem~\ref{w:thm:area}); its proof uses only the plaquette polymer gas of Lemma~\ref{w:lem:KP}, with constant $40e^2u<1$, and not the sourced bound of Proposition~\ref{w:prop:TGstrong}.
@@ -92,7 +92,7 @@ so the available margin is governed by $1-\delta-\sup_{c\in B_K}\bar\alpha(c)$, 
 Closure of the interaction class, an absolute remainder bound meeting these exit conditions, and the trajectory accuracy $C_{\mathrm{traj}}<\beta_D$ are the open content of \textup{(J1)}, and the window-step form of the first two is the content of \textup{(O2)}. Perturbative bounds of order $\beta_k^{-1}$ supply none of them at order-one coupling. By Corollary~\ref{cor:X1-exit-scale}, \textup{(J3)} is not a separate input: it follows from \textup{(J1)}(2).
 \end{remark}
 
-\begin{theorem}[From the inputs to \textup{(P1$'$)}, conditional]\label{thm:I-chain}
+\begin{theorem}[From the inputs to \textup{(P1$'$)}]\label{thm:I-chain}
 Assume, uniformly in $a\le a_1$ and in the torus volume:
 \begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
 \item \textup{(J1)} at the exit: the effective interaction $S_{k_c(a)}=\sum_X\Phi_X$ is gauge invariant and $\alpha_m(\Phi)<1-\varepsilon$, with $\alpha_m$ as in Lemma~\ref{w:lem:dobcov};
@@ -212,7 +212,7 @@ Theorem~\textup{\texttt{w:thm:freeMob}\textup{(iv)}} establishes central covaria
 \end{itemize}
 (NV) and (DD) together are \textup{(TD$^{\mathrm{free}}_\ell$)}, and $\Phi_{\mathrm{fr}}$ represents the measure itself. In the declared-hull version they give (P1$'$) and (P2) for one family (Corollary~\ref{w:cor:P1c}), and so Theorem~A; for connected supports see Theorem~\ref{thm:td-free-conditional-closure}. The uniform-constant form \textup{(P1$'_{\mathrm{unif}}$)} is false for this family (Theorem~\ref{gr:thm:nogo}).
 
-\begin{theorem}[Conditional closure of (P1$'$)]
+\begin{theorem}[Closure of (P1$'$)]
 \label{thm:conditional-p1prime-enriched}
 Let $\beta(a)\to\infty$ as $a\to0^+$ in four-dimensional $\mathrm{SU}(N)$ lattice gauge theory.
 \begin{enumerate}

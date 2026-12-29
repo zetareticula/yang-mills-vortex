@@ -10,14 +10,14 @@ A_b=\tfrac1{19}\textstyle\sum_rg_r,\qquad r_b=|A_b|,\qquad c_{kl}=\tfrac12\Tr(g_
 When $r_b>0$, put $Q_b=A_b/r_b$ and $V_r=Q_b^*g_r=v_r\mathbf 1+i\,\mathbf a_r\cdot\boldsymbol\sigma$. For three selected paths $k_0,k_1,k_2$, the separation is $F_b=\max_{i<j}|\mathbf a_{k_i}\times\mathbf a_{k_j}|$. The mean agreement is $\bar c_b=\frac1{342}\sum_{k\ne l}c_{kl}$.
 \end{definition}
 
-\begin{lemma}[Polar factor]\label{fr:lem:polar}\emph{(proved)}
+\begin{lemma}[Polar factor]\label{fr:lem:polar}
 Every nonzero $q\in\mathbb H$ satisfies $q^*q=|q|^2\mathbf 1$. Hence, if $r_b>0$, then $Q_b\in SU(2)$, the polar decomposition of $A_b$ is $A_b=Q_b\,(r_b\mathbf 1)$, and both singular values of $A_b$ equal $r_b$. The map $(g_r)_r\mapsto Q_b$ is real-analytic on $\{r_b>0\}$.
 \end{lemma}
 \begin{proof}
 For $q=v\mathbf 1+i\,\mathbf a\cdot\boldsymbol\sigma$, $q^*q=(v^2+|\mathbf a|^2)\mathbf 1$, because $(\mathbf a\cdot\boldsymbol\sigma)^2=|\mathbf a|^2\mathbf 1$ and the cross terms cancel. Since $A_b\in\mathbb H$, $A_b^*A_b=r_b^2\mathbf 1$, so $(A_b^*A_b)^{1/2}=r_b\mathbf 1$ and the polar factor is $A_b/r_b$. It is unitary with determinant $|A_b/r_b|^2=1$. The norm $r_b$ is real-analytic where it is positive.
 \end{proof}
 
-\begin{lemma}[Frame moments]\label{fr:lem:moments}\emph{(proved)}
+\begin{lemma}[Frame moments]\label{fr:lem:moments}
 If $r_b>0$, then $V_r\in SU(2)$, $v_r^2+|\mathbf a_r|^2=1$, and
 \[
 \tfrac1{19}\textstyle\sum_rV_r=r_b\mathbf 1,\qquad\text{so}\qquad \sum_rv_r=19\,r_b,\qquad \sum_r\mathbf a_r=0 .
@@ -27,7 +27,7 @@ If $r_b>0$, then $V_r\in SU(2)$, $v_r^2+|\mathbf a_r|^2=1$, and
 $\frac1{19}\sum_rV_r=Q_b^*A_b=r_bQ_b^*Q_b=r_b\mathbf 1$. Compare the scalar and Pauli parts.
 \end{proof}
 
-\begin{lemma}[Gauge behaviour]\label{fr:lem:gauge}\emph{(proved)}
+\begin{lemma}[Gauge behaviour]\label{fr:lem:gauge}
 Let $b$ run from $x$ to $y$, and let $g_r\mapsto h_xg_rh_y^{-1}$ for all $r$, with $h_x,h_y\in SU(2)$. Then $r_b$ and every $c_{kl}$ are unchanged, $Q_b\mapsto h_xQ_bh_y^{-1}$, and $V_r\mapsto h_yV_rh_y^{-1}$. Hence $v_r$ is unchanged and $\mathbf a_r\mapsto R(h_y)\mathbf a_r$, where $R:SU(2)\to SO(3)$ is the adjoint map. In particular $|\mathbf a_k\times\mathbf a_l|$ and $F_b$ are gauge invariant.
 \end{lemma}
 \begin{proof}
@@ -35,7 +35,7 @@ $A_b\mapsto h_xA_bh_y^{-1}$, and left and right multiplication by unit quaternio
 \end{proof}
 
 \subsection*{The XNOR identity and the spread of the frames}\label{fr:sec:xnor}
-\begin{proposition}[Pair agreements in frame form]\label{fr:prop:xnor}\emph{(proved)}
+\begin{proposition}[Pair agreements in frame form]\label{fr:prop:xnor}
 For $(g_r)_r\in SU(2)^{19}$ with $r_b>0$,
 \[
 c_{kl}=\langle g_k,g_l\rangle=\langle V_k,V_l\rangle=v_kv_l+\mathbf a_k\cdot\mathbf a_l,\qquad 1-c_{kl}=\tfrac12|V_k-V_l|^2,
@@ -52,7 +52,7 @@ For $SU(2)$, $g_l^{-1}=g_l^*$ and $\Tr(g_kg_l^*)$ is real, so $c_{kl}=\langle g_
 On centre configurations $g_r=s_r\mathbf 1$ with $s_r=\pm1$, $c_{kl}=s_ks_l$ is the XNOR of the two signs in $\pm1$ form, and $\bar c_b$ is the fraction of agreeing ordered pairs minus the fraction of disagreeing ones. In general $c_{kl}>0$ exactly when the loop $g_kg_l^{-1}$ is closer to $\mathbf 1$ than to $-\mathbf 1$ (Lemma~\ref{fa:lem:xnor}). Proposition~\ref{fr:prop:xnor} says that $1-\bar c_b$, the mean disagreement of the paths, determines the polar radius $r_b$ exactly.
 \end{remark}
 
-\begin{theorem}[Spread identity]\label{fr:thm:spread}\emph{(proved)}
+\begin{theorem}[Spread identity]\label{fr:thm:spread}
 If $r_b>0$, then
 \[
 \tfrac1{19}\textstyle\sum_r|V_r-r_b\mathbf 1|^2=\tfrac1{19}\sum_r(v_r-r_b)^2+\tfrac1{19}\sum_r|\mathbf a_r|^2=1-r_b^2=\tfrac{18}{19}(1-\bar c_b).
@@ -62,7 +62,7 @@ If $r_b>0$, then
 $|V_r-r_b\mathbf 1|^2=|V_r|^2-2r_bv_r+r_b^2=1-2r_bv_r+r_b^2$. Average over $r$ and use $\frac1{19}\sum_rv_r=r_b$ (Lemma~\ref{fr:lem:moments}) to get $1-r_b^2$. The middle expression is the same sum split into scalar and Pauli parts. The last equality is Proposition~\ref{fr:prop:xnor}.
 \end{proof}
 
-\begin{corollary}[Separation is bounded by disagreement]\label{fr:cor:sepbound}\emph{(proved)}
+\begin{corollary}[Separation is bounded by disagreement]\label{fr:cor:sepbound}
 For any three selected paths, if $r_b>0$,
 \[
 F_b\;\le\;\tfrac{19}2\,(1-r_b^2)\;=\;9\,(1-\bar c_b).
@@ -72,7 +72,7 @@ F_b\;\le\;\tfrac{19}2\,(1-r_b^2)\;=\;9\,(1-\bar c_b).
 $|\mathbf a_k\times\mathbf a_l|\le|\mathbf a_k|\,|\mathbf a_l|\le\frac12(|\mathbf a_k|^2+|\mathbf a_l|^2)\le\frac12\sum_r|\mathbf a_r|^2\le\frac{19}2(1-r_b^2)$, by Theorem~\ref{fr:thm:spread}. Then use $\frac{19}2\cdot\frac{18}{19}=9$.
 \end{proof}
 
-\begin{corollary}[A necessary condition on any separation domain]\label{fr:cor:necessary}\emph{(proved)}
+\begin{corollary}[A necessary condition on any separation domain]\label{fr:cor:necessary}
 Let $\mathcal D$ be any set of configurations with $r_b>0$ on $\mathcal D$ and $\inf_{\mathcal D}F_b\ge\gamma>0$. Then on $\mathcal D$
 \[
 r_b^2\le1-\tfrac{2\gamma}{19},\qquad \bar c_b\le1-\tfrac{\gamma}9 .
@@ -84,7 +84,7 @@ Rearrange Corollary~\ref{fr:cor:sepbound}. If all $g_r$ coincide, $r_b=1$ and $\
 \end{proof}
 
 \subsection*{The good set}\label{fr:sec:good}
-\begin{proposition}[Frames on the good set]\label{fr:prop:good}\emph{(proved)}
+\begin{proposition}[Frames on the good set]\label{fr:prop:good}
 Let $\mathcal D^{\rm good}=\{(g_r)_r:\ |A_b-g_0|_{\rm HS}\le\delta_N\}$, with $\delta_N=\frac1{4N}$ and $g_0$ the holonomy of the path $r=0$, as in \S7.2 of the stencil audit. For $SU(2)$, on $\mathcal D^{\rm good}$:
 \begin{enumerate}
 \item[(i)] $r_b\ge1-\delta_N/\sqrt2$, so $\mathcal D^{\rm good}$ lies at distance at least $1-\delta_N/\sqrt2$ from the singular locus $\{r_b=0\}$;
@@ -101,14 +101,14 @@ For $N=2$ the bound in (iii) is $F_b\le19/(8\sqrt2)\approx1.68$, which is weaker
 \end{remark}
 
 \subsection*{The coaxial locus}\label{fr:sec:coaxial}
-\begin{proposition}[Characterization of the coaxial locus]\label{fr:prop:coaxial}\emph{(proved)}
+\begin{proposition}[Characterization of the coaxial locus]\label{fr:prop:coaxial}
 Assume $r_b>0$. Then $F_b=0$ if and only if there is a unit vector $\mathbf n$ with $\mathbf a_{k_0},\mathbf a_{k_1},\mathbf a_{k_2}\in\R\mathbf n$, that is, if and only if $V_{k_0},V_{k_1},V_{k_2}$ lie in one maximal torus $T_{\mathbf n}=\{\cos\theta\,\mathbf 1+i\sin\theta\,\mathbf n\cdot\boldsymbol\sigma\}$. This locus is closed in $\{r_b>0\}$ and gauge invariant.
 \end{proposition}
 \begin{proof}
 If all three vectors vanish, any $\mathbf n$ works. Otherwise, the vanishing cross products make the nonzero vectors pairwise parallel, hence parallel to one of them, say $\mathbf n$; zero vectors lie on $\R\mathbf n$. A unit quaternion with Pauli part in $\R\mathbf n$ has the form $\cos\theta\,\mathbf 1+i\sin\theta\,\mathbf n\cdot\boldsymbol\sigma$. The converse is immediate. Closedness holds because $F_b$ is continuous on $\{r_b>0\}$ by Lemma~\ref{fr:lem:polar}. Gauge invariance is Lemma~\ref{fr:lem:gauge}, with $\mathbf n\mapsto R(h_y)\mathbf n$.
 \end{proof}
 
-\begin{proposition}[Disagreement does not force separation]\label{fr:prop:noconverse}\emph{(proved)}
+\begin{proposition}[Disagreement does not force separation]\label{fr:prop:noconverse}
 Take $\alpha=0.05$, $\beta=\arcsin(2\sin\alpha)\approx0.10013$, and selected paths $k_0=0$, $k_1=+\hat\nu$, $k_2=+\hat\rho$. Let
 \[
 g_0=g_{+\hat\nu}=e^{i\alpha\sigma_3},\qquad g_{+\hat\rho}=e^{-i\beta\sigma_3},\qquad g_r=\mathbf 1\ \ \text{for the other 16 paths}.
@@ -123,7 +123,7 @@ So $\bar c_b<1$ and the three axes are nonzero, yet $F_b=0$. Consequently, no in
 All $g_r$ lie in the abelian torus $T_{\mathbf e_3}$, so $\sum_rg_r=(16+2\cos\alpha+\cos\beta)\mathbf 1+i(2\sin\alpha-\sin\beta)\sigma_3=19r_b\mathbf 1$, because $\sin\beta=2\sin\alpha$. Hence $A_b=r_b\mathbf 1$, $Q_b=\mathbf 1$ and $V_r=g_r$, which gives the axes. Next, $A_b-g_0=(r_b-\cos\alpha)\mathbf 1-i\sin\alpha\,\sigma_3$, whose Hilbert--Schmidt norm is $\sqrt2\,((r_b-\cos\alpha)^2+\sin^2\alpha)^{1/2}\approx0.0707$. Since $r_b<1$, Proposition~\ref{fr:prop:xnor} gives $\bar c_b<1$. The cross products vanish by Proposition~\ref{fr:prop:coaxial}. The numerical values were checked in double precision.
 \end{proof}
 
-\begin{theorem}[Frame collapse]\label{fr:thm:collapse}\emph{(proved)}
+\begin{theorem}[Frame collapse]\label{fr:thm:collapse}
 For $SU(2)$, the frame separation of one bond satisfies the following.
 \begin{enumerate}
 \item[(i)] \emph{Upper bound.} $F_b\le9(1-\bar c_b)$, so the frames collapse onto one axis as the nineteen paths come into agreement.
@@ -150,7 +150,7 @@ Corollary~\ref{fr:cor:sepbound}, Proposition~\ref{fr:prop:noconverse} and Coroll
 \end{figure}
 
 \subsection*{The frame Gram operator}\label{fr:sec:gram}
-\begin{proposition}[Frame Gram bounds]\label{fr:prop:gram}\emph{(proved)}
+\begin{proposition}[Frame Gram bounds]\label{fr:prop:gram}
 Assume $r_b>0$. Let $\Phi:\R^3\to\R^{19}$, $w\mapsto(\mathbf a_k\cdot w)_k$, and $G=\Phi^*\Phi=\sum_k\mathbf a_k\mathbf a_k^T$.
 \begin{enumerate}
 \item[(i)] $G\preceq19(1-r_b^2)\,I$.
@@ -167,7 +167,7 @@ Part (ii) gives coercivity on a plane, not on $\R^3$; coercivity on $\R^3$ would
 \end{remark}
 
 \subsection*{Linking and the XNOR bit}\label{fr:sec:link}
-\begin{lemma}[A linking sheet flips the agreement]\label{fr:lem:linkflip}\emph{(proved)}
+\begin{lemma}[A linking sheet flips the agreement]\label{fr:lem:linkflip}
 Let $m\in C^1(\Lambda;\Z_2)$ and apply the centre twist $U_e\mapsto(-1)^{m(e)}U_e$. For every closed loop $\gamma$ the holonomy is multiplied by $(-1)^{\langle m,\gamma\rangle}$. If $\gamma=\partial S$ for a plaquette $2$-chain $S$, then $\langle m,\gamma\rangle=\langle dm,S\rangle$, the number of plaquettes of $S$ in the support of $dm$, modulo $2$. Replacing $m$ by $m+d\lambda$, $\lambda\in C^0(\Lambda;\Z_2)$, changes no holonomy of a closed loop. In particular, for the pair loop $\gamma=\gamma_k\gamma_l^{-1}$ of two stencil paths, $c_{kl}\mapsto(-1)^{\langle dm,S\rangle}c_{kl}$.
 \end{lemma}
 \begin{proof}
@@ -178,14 +178,14 @@ The holonomy is a product of the $U_e^{\pm1}$ along $\gamma$. The centre factors
 The support of $dm$ is the set of plaquettes pierced by the dual sheet $\Sigma$, and $\langle dm,S\rangle$ is the intersection number of $S$ with $\Sigma$ modulo $2$, the linking number of $\gamma$ with $\Sigma$. The phase depends on the twist only through $\Sigma$, so it cannot be removed by moving the twist by a gauge transformation, only by moving the sheet across the loop. The identity $\langle m,\gamma\rangle=\langle dm,S\rangle$ needs $\gamma$ to bound, modulo $2$: $H_1(\mathbb T^4;\Z_2)\cong\Z_2^4$, so not every closed loop does. The pair loops $\gamma_k\gamma_l^{-1}$ do, since both paths run inside the tube of one block, which is contractible when the block is smaller than the torus. For a loop that does not bound, $\langle m,\gamma\rangle$ depends on $dm$ and on the class $[m]\in H^1(\mathbb T^4;\Z_2)$, which is the 't~Hooft twist sector: there the linking picture meets the flux sectors of ${\rhoT}$.
 \end{remark}
 
-\begin{lemma}[Centre configurations]\label{fr:lem:centre}\emph{(proved)}
+\begin{lemma}[Centre configurations]\label{fr:lem:centre}
 If $g_k=s_k\mathbf 1$ with $s_k=\pm1$ for all $k$, then $c_{kl}=s_ks_l$, $r_b=|\sum_ks_k|/19\ge1/19$, $Q_b=\operatorname{sgn}(\sum_ks_k)\mathbf 1$, every $\mathbf a_k=0$, and $F_b=0$.
 \end{lemma}
 \begin{proof}
 $A_b=(\sum_ks_k/19)\mathbf 1$, and $\sum_ks_k$ is odd, hence nonzero. Its polar factor is the sign of the scalar. Each $V_k=\pm s_k\mathbf 1$ is a scalar, so its Pauli part vanishes.
 \end{proof}
 
-\begin{corollary}[A linking sheet creates disagreement, not separation]\label{fr:cor:vortex}\emph{(proved)}
+\begin{corollary}[A linking sheet creates disagreement, not separation]\label{fr:cor:vortex}
 Start from $U\equiv\mathbf 1$ and apply a twist as in Lemma~\ref{fr:lem:linkflip}. The relative signs $s_ks_l=(-1)^{\langle dm,S_{kl}\rangle}$ are gauge invariant and split the $19$ paths into two classes of sizes $n_+,n_-$. Then $r_b=|n_+-n_-|/19$, $1-\bar c_b=\frac{19}{18}(1-r_b^2)$, and $F_b=0$.
 \end{corollary}
 \begin{proof}
@@ -199,7 +199,7 @@ The stencil paths are displaced from one another by at most one lattice spacing 
 \subsection*{Spectral read-outs of the frame Gram operator}\label{fr:sec:gramspec}
 Let $0<g_1\le\dots\le g_n$ be the nonzero eigenvalues of $G$ (Proposition~\ref{fr:prop:gram}), $n\le3$, put $\zeta_G(s)=\sum_jg_j^{-s}$ and $\Theta_G(t)=\sum_je^{-tg_j}$, so that $\Gamma(s)\zeta_G(s)=\int_0^\infty t^{s-1}\Theta_G(t)\,dt$.
 
-\begin{proposition}[UV/IR root of the frame Gram operator]\label{fr:prop:gramroot}\emph{(proved)}
+\begin{proposition}[UV/IR root of the frame Gram operator]\label{fr:prop:gramroot}
 Fix a threshold $\mu>0$, let $n_{\rm IR}=\#\{j:g_j<\mu\}$, $n_{\rm UV}=n-n_{\rm IR}$, and
 \[
 \Delta(s)=\sum_{g_j\ge\mu}g_j^{-s}-\sum_{g_j<\mu}g_j^{-s}.
@@ -215,7 +215,7 @@ Fix a threshold $\mu>0$, let $n_{\rm IR}=\#\{j:g_j<\mu\}$, $n_{\rm UV}=n-n_{\rm 
 (i) $f(s)=\mu^s\Delta(s)=\sum_{\rm UV}(g_j/\mu)^{-s}-\sum_{\rm IR}(g_j/\mu)^{-s}$. Each UV term is nonincreasing in $s$ and each IR term strictly increasing, so $f$ is strictly decreasing. As $s\to+\infty$ an IR term diverges, so $f\to-\infty$; as $s\to-\infty$ the IR terms tend to $0$ and each UV term is at least $1$, so $f>0$ eventually. Hence one zero, and $f(0)=n_{\rm UV}-n_{\rm IR}$ gives its sign. (ii) $\Delta$ is a sum of terms of one sign. (iii) $g_j\le\Tr G=\sum_k|\mathbf a_k|^2\le19(1-r_b^2)=18(1-\bar c_b)$ by Theorem~\ref{fr:thm:spread}; parallel vectors give rank at most one. (iv) $\zeta_G(s)^{-1/s}=g_1\big(m_1+\sum_{g_j>g_1}(g_1/g_j)^s\big)^{-1/s}\to g_1$, with $m_1$ the multiplicity of $g_1$.
 \end{proof}
 
-\begin{proposition}[Spectral entropy is monotone]\label{fr:prop:entropy}\emph{(proved)}
+\begin{proposition}[Spectral entropy is monotone]\label{fr:prop:entropy}
 Let $p_j(t)=e^{-tg_j}/\Theta_G(t)$ and $S(t)=-\sum_jp_j\log p_j$. Then $S(t)=\log\Theta_G(t)+t\langle g\rangle_t$ and
 \[
 \frac{dS}{dt}=-t\operatorname{Var}_t(g)\le0,

@@ -9,7 +9,7 @@
 \paragraph{2. The convention for local and winding terms.} Use the free-boundary terms $\Phi_{k,X}$ of \S\ref{ce:sec}: suppose that $S_k=\sum_X\Phi_{k,X}$ on every torus, up to a constant per site, where $\Phi_{k,X}$ depends only on the set $X$ and not on the torus as long as $\operatorname{diam}X<\frac L4$. (This is part of the hypotheses below. Sets that wind around the torus have a larger diameter.) Fix $r=\lfloor\frac L4\rfloor$. \emph{Local} are the terms with $\operatorname{diam}X<r$; they are identical on $\mathbb T_1$ and $\mathbb T_2$. \emph{All other terms} belong to $\omega$. The rule is the same for all $k$, both tori and all $t$. (That section blocks by a factor $3$; then $2^k$ is replaced by $3^k$ below.) Let $\|\Phi\|_\gamma=\sup_l\sum_{X\ni l}e^{\gamma\operatorname{diam}X}\|\Phi_X\|_\infty$, $l$ links.
 
 \paragraph{3. Items (2) and (3) in the Dobrushin region.} Say that an action is in the region $\mathcal D(\alpha,m,\gamma,A)$, $\alpha<1$, $0<m\le\gamma$, if it has such a representation with $\|\Phi\|_\gamma\le A$ and the bound $\alpha_m(\Phi)\le\alpha$ of Lemma~\ref{w:lem:dobcov} holds, uniformly for all tori. The region is convex and contains $0$.
-\begin{theorem}\label{cl:dob}\emph{(PROVED; the entry into the region is an hypothesis)}
+\begin{theorem}\label{cl:dob}
 Let $S,S'\in\mathcal D(\alpha,m,\gamma,A)$, $\delta=S'-S$ and $L\ge8$. Then
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item the winding part satisfies $\sup_t|\langle\omega^{(2)}\rangle_{2,t}-2\langle\omega^{(1)}\rangle_{1,t}|\le128\,L^4e^{-\gamma(L/4-1)}\|\delta\|_\gamma$;
@@ -33,7 +33,7 @@ D_3(\beta;2^kL)\ \le\ \Big(\frac{1024A}{1-\alpha}+128\Big)A\;L^4\,e^{-m(L/4-1)} 
 \[
 \beta^*_k=\sup\{\beta\ge\beta_1:\ L_*(\beta')\le2^k\text{ for all }\beta'\in[\beta_1,\beta]\}.
 \]
-\begin{theorem}[One number per scale]\label{cl:marg}\emph{(PROVED)}
+\begin{theorem}[One number per scale]\label{cl:marg}
 Suppose $a(\beta)\to0$ as $\beta\to\infty$, $L_*$ is bounded on compact sets, and $\beta_k^*<\infty$ for all $k$. Let $k_0$ be such that $L_*(\beta_1)\le2^{k_0}$; all $k$ below are at least $k_0$. Then $(\mathrm{AF})$ holds if and only if $\sup_k2^k\,a(\beta_k^*)<\infty$. For $a(\beta)=\Lambda^{-1}e^{-\beta/b}$ this says that the total deficit is bounded:
 \[
 \sup_{k>k_0}\ \sum_{k_0\le j<k}\Big(b\log2-(\beta^*_{j+1}-\beta^*_j)\Big)<\infty,\qquad b=4Nb_0 .

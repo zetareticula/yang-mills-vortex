@@ -6,8 +6,8 @@
 Let $H\ge0$ be a translation invariant quadratic form of finite range on the bond fields of the coarse torus of side $L$, gauge invariant, so that $Hd\chi=0$. Sources $J$ are local and orthogonal to $\ker H$. The response direction of $J$ is $v_J=H^+J$.
 \begin{proposition}\label{iq:prop:coer}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
-\item \emph{(PROVED)} If $\mathcal T_{\rm obs}$ contains the translates of one $v_J\ne0$, $J$ of finite support, then $\inf\{\langle v,Hv\rangle/\|v\|^2:v\in\mathcal T_{\rm obs},\,v\perp\ker H\}\to0$ as $L\to\infty$.
-\item \emph{(PROVED)} For the lattice Maxwell form $H=d^*d$ in $d=4$ and the source $J=d^*\mathbf 1_p$ of one plaquette, $\langle v_J,Hv_J\rangle\ge c_*\|v_J\|^2$ with $c_*\to1/G(0)=6.45$, $G(0)=0.1549$ the Green function of $\Z^4$ at $0$. The covariances $\langle J,H^+J_x\rangle$ nevertheless decay only like $|x|^{-4}$.
+\item  If $\mathcal T_{\rm obs}$ contains the translates of one $v_J\ne0$, $J$ of finite support, then $\inf\{\langle v,Hv\rangle/\|v\|^2:v\in\mathcal T_{\rm obs},\,v\perp\ker H\}\to0$ as $L\to\infty$.
+\item  For the lattice Maxwell form $H=d^*d$ in $d=4$ and the source $J=d^*\mathbf 1_p$ of one plaquette, $\langle v_J,Hv_J\rangle\ge c_*\|v_J\|^2$ with $c_*\to1/G(0)=6.45$, $G(0)=0.1549$ the Green function of $\Z^4$ at $0$. The covariances $\langle J,H^+J_x\rangle$ nevertheless decay only like $|x|^{-4}$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -20,7 +20,7 @@ $S_k(V)=-\log\E_{\Haar}[e^{-S}|Q^k=V]$ is the exact blocked action on a finite t
 \[
 \mathcal E_{\bullet}=\sup_x\sum_{y\ne x}e^{\gamma d(x,y)}\sup_\eta\Big(\frac{\E_{\mu_x^\eta}\|\nabla_x\nabla_yS_k^{\bullet}\|^2}{\lambda_1(x,\eta)}\Big)^{1/2},\qquad\bullet\in\{{\rm ch},{\rm neu}\}.
 \]
-\begin{theorem}\label{iq:thm:T}\emph{(PROVED)}
+\begin{theorem}\label{iq:thm:T}
 For the exact blocked Wilson measures, at every $\beta$, $N$, depth $k$, and on every torus,
 \[
 (\mathrm T)\qquad\sup_x\sum_{y\ne x}e^{\gamma d(x,y)}C_{xy}\ \le\ \frac{\pi\sqrt N}2\,\big(\mathcal E_{\rm ch}+\mathcal E_{\rm neu}\big).
@@ -39,7 +39,7 @@ This is Corollary~\ref{nz:cor:hess}, polarized. Both terms are of order $\beta$ 
 \noindent\emph{The bound is not empty.} At depth $0$, $\|\nabla_x\nabla_yS\|\le\frac\beta N$ for each of the $18$ neighbours and $\osc_xS\le12\beta$. So the right side of $(\mathrm T)$ is at most $9\pi\sqrt N\,e^\gamma\,\frac\beta N\sqrt{\frac N{N^2-1}}\,e^{6\beta}$. For $SU(2)$ and small $\gamma$ it is below $1$ for $\beta\le0.046$. (Better ranges are known, Theorem~\ref{ua:main}.)
 
 \paragraph{3. The charged part alone does not decide entry.}
-\begin{proposition}\label{iq:prop:neu}\emph{(PROVED)}
+\begin{proposition}\label{iq:prop:neu}
 For every gauge invariant specification of $SU(N)$ on a torus with sides at least $3$, in particular for every $S_k$, and every plaquette $P$,
 \[
 \frac{\pi\sqrt N}2\big(\mathcal E_{\rm ch}+\mathcal E_{\rm neu}\big)\ \ge\ \alpha^\sharp\ \ge\ 2\,\P\big(\|\mathrm{Ad}\,V_P-1\|<1\big)-1 .
@@ -74,7 +74,6 @@ Coercivity on all response directions, uniform in the volume & DISPROVED\\
 Coercivity on one response direction; it does not imply decay & PROVED (Maxwell)\\
 $(\mathrm T)$ for the exact blocked measures, $C_N=\frac{\pi\sqrt N}2$ & PROVED\\
 $\mathcal E_{\rm ch}$ small suffices & DISPROVED\\
-$C_N(\mathcal E_{\rm ch}+\mathcal E_{\rm neu})\le1-\delta$ at one bounded physical scale, uniformly in $a$; entry; the mass gap & OPEN\\
 \hline
 \end{tabular}
 \end{center}

@@ -9,7 +9,7 @@ For $g=(g_1,\dots,g_{19})\in SU(2)^{19}$ put $A=\frac1{19}\sum_kg_k$, $r=|A|$, a
 \emph{Metric.} The manuscript uses the bi-invariant metric $\langle X,Y\rangle=-\operatorname{Tr}XY$ on $\mathfrak{su}(2)$ (\S\ref{w:sec:setting}). On $SU(2)$ this is twice the round metric of the unit sphere $S^3$. The source $SU(2)^{19}$ and the target $SU(2)$ carry the same scale, so the operator $D\Phi D\Phi^*$ and its eigenvalues do not depend on the scale. The volume constant does. With the Hilbert--Schmidt volume $\operatorname{vol}_{HS}(SU(2))=4\sqrt2\,\pi^2$, the fibre normalization below is $(4\sqrt2\pi^2)^{18}$, not $(2\pi^2)^{18}$.
 
 \subsection{Gram operator and spectral bounds}
-\begin{proposition}[Gram operator of the polar map]\label{fa:prop:gram}\emph{(proved)}
+\begin{proposition}[Gram operator of the polar map]\label{fa:prop:gram}
 For every $g$ with $r>0$, with $M:=Q(19I-G)Q^{T}$ and $Q$ a $3\times4$ orthonormal basis of $V^\perp$,
 \[
 D\Phi\,D\Phi^{*}=\frac1{361\,r^2}\,M .
@@ -19,7 +19,7 @@ D\Phi\,D\Phi^{*}=\frac1{361\,r^2}\,M .
 The tangent space is $\bigoplus_kg_k^\perp$. Since $\Phi=A/|A|$, $D\Phi(Y)=\frac1rP_{V^\perp}DA(Y)$ with $DA(Y)=\frac1{19}\sum_kY_k$, so $D\Phi(Y)=\frac1{19r}P_{V^\perp}\sum_kY_k$. The adjoint is $D\Phi^*(w)=\frac1{19r}\big(P_{g_k^\perp}P_{V^\perp}w\big)_k$ with $P_{g_k^\perp}=I-g_kg_k^{T}$. Composing gives the formula.
 \end{proof}
 
-\begin{proposition}[Spectral bounds, rank, and Jacobian]\label{fa:prop:spec}\emph{(proved)}
+\begin{proposition}[Spectral bounds, rank, and Jacobian]\label{fa:prop:spec}
 For every $g$ with $r>0$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
 \item $\max(1,19r^2)\,I_3\preceq M\preceq 19\,I_3$;
@@ -40,7 +40,7 @@ For every $g$ with $r>0$:
 (iii) From (ii), $\det M\in[\max(1,19r^2)^3,\,19^3]$, and $J_\Phi=\sqrt{\det M}/(19^3r^3)$.
 \end{proof}
 
-\begin{lemma}[Pair agreements determine the polar radius]\label{fa:lem:xnor}\emph{(proved)}
+\begin{lemma}[Pair agreements determine the polar radius]\label{fa:lem:xnor}
 For $g\in SU(2)^{19}$ put $c_{kl}=\tfrac12\operatorname{Tr}(g_kg_l^{-1})\in[-1,1]$. Then
 \[
 361\,r^2=19+\sum_{k\ne l}c_{kl},
@@ -56,7 +56,7 @@ For the good set $r\ge\frac34$ of Remark~\ref{fa:rem:numerics} the condition rea
 \emph{Computer-certified, not a proof.} A fixed-radius minimization of $\lambda_{\min}(M)$ gives $2.20,\ 1.045,\ 1.010,\ 1.036$ at $r\approx0.30,\ 0.10,\ 0.03,\ 0.01$, and sampling on the good set $r\ge3/4$ gave $\lambda_{\min}\ge14.19$ (bound $19r^2\le10.7$ there). Random sampling of $2\cdot10^5$ configurations gave $\min(\lambda_{\min}-19r^2)\approx-4\cdot10^{-14}$, which is rounding error at the aligned equality case. These checks do not replace the proofs above.
 \end{remark}
 
-\begin{proposition}[Coarea normalization]\label{fa:prop:coarea}\emph{(proved)}
+\begin{proposition}[Coarea normalization]\label{fa:prop:coarea}
 For $f\ge0$ on $SU(2)^{19}$,
 $\int f\,dg=\int_{SU(2)}dV\int_{\mathcal F_V}f\,J_\Phi^{-1}\,d\sigma_V$, and $\int_{\mathcal F_V}J_\Phi^{-1}\,d\sigma_V=c$ for every $V$, where $c=\operatorname{vol}(SU(2))^{18}$ in the metric of the convention above. The fibre-conditioned law is $\nu_V=J_\Phi^{-1}\sigma_V/c$.
 \end{proposition}
@@ -65,7 +65,7 @@ The first identity is the coarea formula. Left multiplication by $h\in SU(2)$ is
 \end{proof}
 
 \subsection{Supports of the fibre conditionals}
-\begin{proposition}[Supports]\label{fa:prop:support}\emph{(proved)}
+\begin{proposition}[Supports]\label{fa:prop:support}
 Fix $V$ and an environment $s=\sum_{k\notin B}g_k$ for a set $B$ of path indices.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
 \item For $B=\{i\}$, the conditional law of $g_i$ is supported on at most two points of $S^3$ (roots of $t^2-2t\langle s,V\rangle+|s|^2-1=0$, $t=19r$), empty if $|P_{V^\perp}s|>1$. It is singular with respect to Haar. \emph{Definitional clarification.} For line 59, which introduces $t$ only through the quoted identity $t=19r$, set $t:=19|A|$ with $A=\frac1{19}\sum_kg_k$, so $t=|\sum_kg_k|$. The quadratic in item (a) is then a necessary existence condition on $g$, not a definition of $t$. This clarifies line 59 only. It does not reconcile other uses of $t$ elsewhere in this section, which are not checked here, and it is not a new theorem.
@@ -146,7 +146,7 @@ where $c$ bounds the number of blocks of side $\ell$ meeting a unit-length piece
 \end{proof}
 \noindent Under \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} the same steps give Theorem~A(c), with the same area rate and prefactor $r^{-1}a_0(K^2e^b)^{n_C}$.
 
-\begin{remark}[What the estimate controls]\label{fa:rem:controls}\emph{(proved)}
+\begin{remark}[What the estimate controls]\label{fa:rem:controls}
 The argument controls: (i) each individual $\partial_J\Phi(X;0)$, which vanishes identically for non-spanning $X$; (ii) sums over families $\{X\ni v\}$, through the norm in \hlink{w:hyp:P1}{(P1$'$)}; (iii) the one-point function $\langle W_R(C)\rangle$. The exponential rate comes only from the norm summed over families. Individual terms carry no exponential decay in $A'$ on their own. Covariances are controlled by the same mechanism through the mixed derivative $\partial_{J_F}\partial_{J_G}\log Z$; this gives the flux bound of \texttt{w\_s10\_main.tex} (line 222) with $|\mathsf X|\ge L_3(t-a)/\ell^2$.
 \end{remark}
 
@@ -168,7 +168,7 @@ Let $L\ge6$ and let the selected link of $(b,r)$ sit at height $k_{b,r}=k_0+(|r|
 A plaquette contains two parallel links at transverse distance $1$ and at the same longitudinal coordinate. Two selected links of the same bond lie on lines $r,r'$ with $|r-r'|_\infty\le2$. If $|r-r'|_1=1$, then $|r|_1$ and $|r'|_1$ have different parity, so the heights differ by $1$ and the links lie at different longitudinal coordinates. If $|r-r'|_1\ge2$, the lines are not at transverse distance $1$. For distinct parallel bonds, either the bonds are transversally displaced, and their lines are at transverse distance at least $L-2\ge4$, or they are longitudinally displaced. In the second case their selected links have longitudinal coordinates in $[2,L-2]$ measured from different coarse sites, so these coordinates differ by at least $4$; this covers lines that are collinear or transversally adjacent. Finally, let $e$ be a selected $\hat\mu$-link of $b$ and $e'$ a selected link of a bond in a direction $\hat\nu\ne\hat\mu$. A plaquette containing $e$ and a $\hat\nu$-link has $\hat\mu$-coordinates in $[k,k+1]\subset[2,L-2]$ modulo $L$, measured from the coarse lattice. Every link of a line of a $\hat\nu$-bond lies at $\hat\mu$-coordinate in $\{-1,0,1\}$ modulo $L$. These sets are disjoint for $L\ge6$.
 \end{proof}
 
-\begin{lemma}[Explicit disk fillings of the $19$ paths]\label{fa:lem:fillings}\emph{(proved)}
+\begin{lemma}[Explicit disk fillings of the $19$ paths]\label{fa:lem:fillings}
 For $b=(x,x+L\hat\mu)$ and $r\in S_\mu$, let $S(u,u')$ denote the strip of $L$ plaquettes between the lines $x+u+[0,L]\hat\mu$ and $x+u'+[0,L]\hat\mu$, for $|u-u'|_1=1$. Put
 \[
 \Sigma_{b,0}=0,\qquad \Sigma_{b,s\hat\nu}=S(0,s\hat\nu),\qquad \Sigma_{b,s\hat\nu+t\hat\rho}=S(0,s\hat\nu)+S(s\hat\nu,s\hat\nu+t\hat\rho)\ \ (\nu<\rho),
@@ -184,7 +184,7 @@ oriented so that $\partial\Sigma_{b,r}=\gamma_{b,r}-\gamma_{b,0}$ as $1$-chains.
 (i) For $r=s\hat\nu$, the path $\gamma_{b,r}$ steps from $x$ to $x+s\hat\nu$, runs $L$ steps along $\hat\mu$, and steps back. The boundary of $S(0,s\hat\nu)$ consists of the two lines and the two transverse unit edges at the ends, which are exactly the transverse steps of $\gamma_{b,r}$. So $\partial S(0,s\hat\nu)=\gamma_{b,r}-\gamma_{b,0}$ with the stated orientation. For $r=s\hat\nu+t\hat\rho$, the path steps along $\hat\nu$ and then $\hat\rho$, and returns by the reverse steps. Hence $\gamma_{b,r}-\gamma_{b,s\hat\nu}=\partial S(s\hat\nu,s\hat\nu+t\hat\rho)$: the steps along $\hat\nu$ at the base and the top cancel between the two paths. Adding the two identities gives $\partial\Sigma_{b,r}=\gamma_{b,r}-\gamma_{b,0}$. The strips $S(0,\pm\hat\nu)$ and $S(s\hat\nu,s\hat\nu+t\hat\rho)$ are precisely the $6+12$ strips defining $T_b$ (\S\ref{w:sec:stencil}). (ii) is $\langle m,\partial\Sigma\rangle=\langle\delta m,\Sigma\rangle$. (iii) follows from (i) and (ii).
 \end{proof}
 
-\begin{proposition}[Marking invariance and the fine-loop phase]\label{fa:prop:marking}\emph{(proved)}
+\begin{proposition}[Marking invariance and the fine-loop phase]\label{fa:prop:marking}
 Let $m\in C^1(\Lambda;\Z_N)$ with $\delta m=0$ on $T_b$, and let $S_mU=z^mU$ linkwise.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
 \item With $w_r=g_{b,0}^{-1}g_{b,r}$, the goodness condition of $b$ is a function of $(w_r)_{r\in S_\mu}$ alone, and $w_r(S_mU)=w_r(U)$. Hence $\mathbf 1_{\{b\text{ bad}\}}\circ S_m=\mathbf 1_{\{b\text{ bad}\}}$, and $\widehat V_b\circ S_m=z^{q_b}\widehat V_b$ on $\{b\text{ good}\}$.
@@ -199,7 +199,7 @@ Let $m\in C^1(\Lambda;\Z_N)$ with $\delta m=0$ on $T_b$, and let $S_mU=z^mU$ lin
 Theorem~\ref{w:thm:exhaustive} assumes that $F$ is a function of the marked field and is unchanged on bonds marked $\star$. That hypothesis is correct as stated, but it covers only functions of $\widehat V$. A fine Wilson loop through a bad bond is not such a function, and by Proposition~\ref{fa:prop:marking}(ii) it keeps its phase on bad bonds. Since $\{b\text{ bad}\}$ is $S_m$-invariant under the hypothesis of Proposition~\ref{fa:prop:marking}, the integrand $W_R(C)\,\mathbf 1_{\{\text{marking}=\sigma\}}$ transforms pointwise with the same phase $z^{k\langle m,C\rangle}$. Expectations under $\mu$ acquire in addition the positive weight $e^{-\Delta S_m}$ of Theorem~\ref{w:thm:exhaustive}(i). Only the plaquette-holonomy representation of $\mathbf 1_{\{b\text{ bad}\}}$ is not established: the non-abelian Stokes form of $w_r$ (proof of Lemma~\ref{w:lem:tube}) involves path conjugators as well as plaquette holonomies.
 \end{remark}
 
-\begin{lemma}[Covering bound with an enlarged support]\label{fa:lem:cover}\emph{(proved)}
+\begin{lemma}[Covering bound with an enlarged support]\label{fa:lem:cover}
 Let the blocks have side $L$ in fine units, so $\ell=La$, and let $d\ge0$ be an integer. Suppose $X$ is such that, for every pair of fine faces $f$ inside $D$ and $g$ outside $D$, the $d$-neighbourhood $R^d(X)$ of $R(X)$ projects onto $f$ or onto $g$. Then $R^d(X)$ projects onto all of $D$ or onto all of its complement in the $(\mu,\nu)$-torus, and
 \[
 |X|\ \ge\ \frac{A'}{(L+2d)^2}\quad\text{(fine units)},\qquad\text{equivalently}\qquad |X|\ \ge\ \frac{A'_{\mathrm{phys}}}{\ell^2\,(1+2d/L)^2}.

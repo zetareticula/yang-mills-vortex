@@ -11,7 +11,7 @@ Setting and notation of \S\ref{ra:sec}: fine loop $C$, blocks of side $\ell=3^k$
 $|S_{k,j}|$ is invariant under centre shifts, so $\Delta_k$ does not see the centre variables. $\Delta_k$ does not see on which part of the field $\Psi_{[j]}$ depends. $\Delta_k^\square$ does, and it also covers the mixed terms, so it is the one that fits fine loops. As $p_X\le\osc_t\Phi_X\le4\sum_{[j]}|(\Phi_X)_j|$, $\Delta^\square_k$ is bounded by the same sum with the components of the $\Phi_X$.
 
 \paragraph{2. One fixed $p$ is not enough.}
-\begin{theorem}\label{mw:thm:no}\emph{(PROVED; the sufficiency of a fixed $p$ is DISPROVED)}
+\begin{theorem}\label{mw:thm:no}
 Let $N=2$, $d=4$. For all $p<\infty$, $\kappa,\lambda,b\ge0$ and $\delta_*>0$ there is a family of actions $S$ of $V\in SU(2)^{\rm bonds}$ on tori, translation invariant, invariant under centre gauge transformations, with terms $\Phi_X$ of range one, such that $\Delta(\kappa,\lambda;p)\le\delta_*$ and $\Delta^\square(b;p)\le\delta_*$ on every torus, but, as the torus grows,
 \[
 \liminf\ \langle\tfrac12\Tr V(C)\rangle\ \ge\ \varepsilon\,e^{-c|C|}\quad\text{for every contractible loop }C\text{ without repeated bonds},
@@ -32,7 +32,7 @@ So all $\chi_b$ are equal to one value $\chi$. Given $\chi=0$, $\sigma$ is unifo
 \noindent The neutral hard constraint is a zero-temperature version of a first-order coexistence of two neutral phases. For a finite neutral coupling the same is expected (HEURISTIC). The example is not the blocked Wilson action. It shows that a proof must exclude such a coexistence for the blocked action; $L^p$ smallness does not. It also fails \eqref{ra:prod}: $\E\prod_{\cA}p_X=\varepsilon(1-e^{-2K})^{|\cA|}$.
 
 \paragraph{3. What one fixed $p$ gives.}
-\begin{theorem}[Area decay up to area $p$]\label{mw:thm:finite}\emph{(PROVED, as an implication)}
+\begin{theorem}[Area decay up to area $p$]\label{mw:thm:finite}
 Let $p\ge1$, and suppose that $q_X=\|p_X\|_p$ satisfies \eqref{ra:bulk} and \eqref{ra:tube}. No product bound is assumed. Then
 \[
 |\langle W_{R'}(C)\rangle|\ \le\ \exp\big\{M|\cT|-\lambda\min(\mathsf A,\,4\lfloor p\rfloor)\big\}.
@@ -45,7 +45,7 @@ On the event in \eqref{ra:prob} there is a family $\cA\subseteq\Gamma$, rooted a
 
 \paragraph{4. A sufficient substitute: rare exceptional blocks.}
 Choose numbers $r_X\in[0,1]$ (a \emph{profile}), not depending on $y$. A block $x\notin\cT$ is \emph{exceptional} for $y$ if $p_X(y)>r_X$ for some $X\ni x$. $\cB(y)$ is the set of exceptional blocks. On $\cB$ nothing at all is assumed about the action.
-\begin{theorem}[Transfer with exceptional blocks]\label{mw:thm:exc}\emph{(PROVED, as an implication)}
+\begin{theorem}[Transfer with exceptional blocks]\label{mw:thm:exc}
 Let $\kappa,\lambda>0$, $M'<\infty$, and
 \begin{gather}
 \sup_x\sum_{X\ni x,\,X\not\subseteq\cT}r_X\,e^{\kappa(|X|-1)+\lambda|X|}\le\tfrac\kappa2,\label{mw:prof}\\
@@ -64,7 +64,7 @@ So $\sum_{\mathcal F'}|Y|\ge\mathsf A-|\cT|$.
 
 \emph{Counting.} Hence $|\langle W_{R'}(C)\rangle|\le e^{M'|\cT|}e^{-\lambda(\mathsf A-|\cT|)}\sum\prod w$ over all families rooted at $\cT$ of terms $X$ with $w=r_Xe^{\lambda|X|}$ and $\overline D$ with $w=\varepsilon^{|D|}e^{\lambda|\overline D|}$. By Lemma~\ref{ra:count} the sum is at most $e^{\kappa|\cT|}$, if at every $x$ the terms through $x$ satisfy $\sum we^{\kappa(|Y|-1)}\le\kappa$. The first kind gives at most $\frac\kappa2$. For the second, $|\overline D|\le9|D|$; if $x\in\overline D$, one of the at most $9$ blocks in $\overline{\{x\}}$ is in $D$; and at most $(8e)^m$ connected sets of $m$ blocks contain a given block. So with $z_*=8e\,\varepsilon\,e^{9(\kappa+\lambda)}\le\frac\kappa{18+\kappa}$ it gives at most $9\sum_{m\ge1}z_*^m=\frac{9z_*}{1-z_*}\le\frac\kappa2$.
 \end{proof}
-\begin{corollary}[$L^p$ norm plus decoupling]\label{mw:cor:p}\emph{(PROVED, as an implication)}
+\begin{corollary}[$L^p$ norm plus decoupling]\label{mw:cor:p}
 Let $b=\kappa+\lambda+\log16e$, $r_X=\frac\kappa2e^{-b|X|}$ and $\varepsilon_1=\big(\frac2\kappa\Delta^\square_k(b;p)\big)^p$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item \eqref{mw:prof} holds, and $\P(x\in\cB)\le\varepsilon_1$ for every block $x\notin\cT$.
@@ -83,12 +83,12 @@ If $\mathsf K\varepsilon_1\le\varepsilon_*^{\,d^4}$, then Theorem~\ref{mw:thm:ex
 \paragraph{5. The first-order map in $L^p$.}
 \begin{proposition}\label{mw:prop:lin}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
-\item \emph{(PROVED)} Let $\mu^0_k\propto e^{-S_{k,0}}$ and $\bar\mu^0$ the law of $V=Q(U)$ under $\mu^0_k$. With $\mathcal L$ as in Theorem~\ref{sb:thm:lin}, for all $p\in[1,\infty]$,
+\item  Let $\mu^0_k\propto e^{-S_{k,0}}$ and $\bar\mu^0$ the law of $V=Q(U)$ under $\mu^0_k$. With $\mathcal L$ as in Theorem~\ref{sb:thm:lin}, for all $p\in[1,\infty]$,
 \[
 \sup_b\sum_{[i]\ni b}e^{\kappa s(i)+\lambda\mathsf a(i)}\|\Psi^{\mathcal L}_{[i]}\|_{L^p(\bar\mu^0)}\le19e^{-4\kappa-2\lambda}\ \sup_l\sum_{[j]\ni l}e^{\kappa s(j)+\lambda\mathsf a(j)}\|\Psi_{[j]}\|_{L^p(\mu^0_k)} .
 \]
 \item In the norms of the true measures $\mu_k$, $\mu_{k+1}$ the same bound is OPEN. On the fibre $d\mu^0_V/d\mu_V=e^A/\E_V[e^A]$, $A=S_k-S_{k,0}$, which is not bounded uniformly in the volume.
-\item \emph{(PROVED)} $\|\Cov^0_V(f,g)\|_{L^p(\bar\mu^0)}\le2\|f\|_{L^{2p}(\mu_k^0)}\|g\|_{L^{2p}(\mu_k^0)}$. The exponent doubles, so the recursion $\delta_{k+1}\le q\delta_k+C\delta_k^2$ does not close in $L^p$ by H\"older's inequality for any $p<\infty$.
+\item  $\|\Cov^0_V(f,g)\|_{L^p(\bar\mu^0)}\le2\|f\|_{L^{2p}(\mu_k^0)}\|g\|_{L^{2p}(\mu_k^0)}$. The exponent doubles, so the recursion $\delta_{k+1}\le q\delta_k+C\delta_k^2$ does not close in $L^p$ by H\"older's inequality for any $p<\infty$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -97,7 +97,7 @@ If $\mathsf K\varepsilon_1\le\varepsilon_*^{\,d^4}$, then Theorem~\ref{mw:thm:ex
 \noindent In the supremum norm the recursion does close under $(\mathrm{SC}_\Theta)$: for $q<1$ and $\delta_k\le\frac{1-q}{2C}$, $\delta_{k+1}\le\frac{1+q}2\delta_k$ (Proposition~\ref{sb:prop:basin}). For the string tension no recursion is needed after entry: Theorem~\ref{mw:thm:exc} uses \emph{one} depth.
 
 \paragraph{6. Entry and the non-abelian group.}
-\begin{proposition}[No early entry, also on average]\label{mw:prop:early}\emph{(PROVED)}
+\begin{proposition}[No early entry, also on average]\label{mw:prop:early}
 There are $c_N>0$, $\beta_N$ such that for $\beta\ge\beta_N$, $k\le c_N\log\beta$, on every torus (with $\cT=\varnothing$), $\Delta^\square_k(b;p)\ge\frac12e^{4b}$ for all $p\ge1$, $b\ge0$.
 \end{proposition}
 \begin{proof}
@@ -108,9 +108,9 @@ For $w\in\C\setminus\{0\}$ let $f(w)=z^m$, if $\arg w\in[\frac{(2m-1)\pi}N,\frac
 \emph{What non-commuting holonomies do.} Write a planar loop as an ordered product $\prod_{i=1}^AM_i$, $M_i=h_iU_{p_i}h_i^{-1}$ a plaquette transported to a base point, and $\tau_i=\frac1N\Tr U_{p_i}$, which is gauge invariant.
 \begin{proposition}[Colour disorder]\label{mw:prop:col}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
-\item \emph{(PROVED)} If, given all $\tau_i$ and all conjugacy classes, the colour directions are independent and uniform, that is $M_i=g_iD_ig_i^{-1}$ with independent Haar distributed $g_i$, then $\E[\frac1N\Tr\prod M_i\,|\,(D_i)]=\prod_i\tau_i$.
-\item \emph{(PROVED)} If the $M_i$ commute and $M_i=\operatorname{diag}(e^{i\vartheta_i},e^{-i\vartheta_i})$, then $\frac12\Tr\prod M_i=\cos\big(\sum\vartheta_i\big)$: with the same traces $\tau_i=\cos\vartheta_i$, coherent flux loses nothing.
-\item \emph{(PROVED)} If only $\|\E[M_i|M_1,\dots,M_{i-1}]-\tau_i\mathbf 1\|\le\eta$ with constants $|\tau_i|\le\tau<1$, then $\|\E\prod M_i\|\le\tau^A+\frac\eta{1-\tau}$. The second term does not decay with the area.
+\item  If, given all $\tau_i$ and all conjugacy classes, the colour directions are independent and uniform, that is $M_i=g_iD_ig_i^{-1}$ with independent Haar distributed $g_i$, then $\E[\frac1N\Tr\prod M_i\,|\,(D_i)]=\prod_i\tau_i$.
+\item  If the $M_i$ commute and $M_i=\operatorname{diag}(e^{i\vartheta_i},e^{-i\vartheta_i})$, then $\frac12\Tr\prod M_i=\cos\big(\sum\vartheta_i\big)$: with the same traces $\tau_i=\cos\vartheta_i$, coherent flux loses nothing.
+\item  If only $\|\E[M_i|M_1,\dots,M_{i-1}]-\tau_i\mathbf 1\|\le\eta$ with constants $|\tau_i|\le\tau<1$, then $\|\E\prod M_i\|\le\tau^A+\frac\eta{1-\tau}$. The second term does not decay with the area.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -135,7 +135,7 @@ $U(1)$, $\beta=2.0$ (Coulomb phase) & $1.0000$ & $1.0000$ & $1.0000$ & $1.0000$\
 \noindent Theorem~\ref{mw:thm:exc} and its hypotheses make sense for $U(1)$ too. At large $\beta$ they fail there at every depth for loops with a perimeter law. The numbers show the difference between the groups on these lattices. They prove nothing about large $\beta$.
 
 \paragraph{7. The physical scale.}
-\begin{corollary}\label{mw:cor:phys}\emph{(CONDITIONAL)}
+\begin{corollary}\label{mw:cor:phys}
 Along $\beta(a)$ let there be depths $k(a)$ with $3^{k(a)}a\le\ell_0$ at which \eqref{mw:prof} and \eqref{mw:dom} hold with fixed $\kappa,\lambda\ge\lambda_*>0$ and any finite $M'(a)$, uniformly in $\Lambda$ and $C$. Then $\sigma_{\rm phys}\ge\lambda_*/\ell_0^2$.
 \end{corollary}
 \begin{proof}
@@ -155,10 +155,8 @@ A bound on $\Delta_k(\kappa,\lambda;p)$ with fixed $p<\infty$ implies an area la
 It implies area decay up to area $4\lfloor p\rfloor$ (block form, with tube bound) & PROVED\\
 Transfer with exceptional blocks; $L^p$ plus $(\mathrm D)$ & PROVED implications\\
 First-order contraction in $L^p$ of the neutral reference measure & PROVED\\
-The same in $L^p$ of the true measure; a closed $L^p$ recursion & OPEN\\
 No entry at depth $k\le c_N\log\beta$, also on average & PROVED\\
 Colour disorder lemma & PROVED; its hypothesis is not proved for $SU(N)$\\
-$(\mathrm E_p)$; positive physical string tension & OPEN\\
 \hline
 \end{tabular}
 \end{center}

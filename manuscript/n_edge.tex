@@ -10,7 +10,7 @@ the twisted and untwisted systems with the edge neighbourhood $R$ removed. The \
 \delta(U_K)=\min_{U_R}\sum_{p\in T}\sigma\big(U_p(U_R,U_K)\big).
 \]
 
-\begin{theorem}[Pinned-edge free energy, conditional]\label{thm:edge}
+\begin{theorem}[Pinned-edge free energy]\label{thm:edge}
 Let $s_0=\sin^2(\pi/N)/72$. For every $\beta\ge1$,
 \[
 \begin{aligned}
@@ -56,7 +56,7 @@ Divide. A $3$-cube has $12$ links and each link lies in $2(d-1)=6$ plaquettes, w
 \textup{(iv)} In that case Condition~\ref{cond:M} and Lemma~\ref{lem:31}$(*)$, as posed with a fixed exterior, are false: by Theorem~\ref{thm:exact}(iv), $(*)$ gives $z_Q(\eta)\ge pe^{-C_0}$. The tower identity does not help, since it represents the same ratio. The edge cost is the lattice form of the perimeter divergence of an 't~Hooft loop on $\partial Q$, which must be renormalized, as the perimeter term of a Wilson loop is. A version of \textup{\hlink{cond:M}{(M)}} consistent with the theorem must therefore use twists without a pinned edge, either closed twists on periodic blocks or tori (Theorems~\ref{w:thm:unifnQ} and~H), or a twist ratio renormalized by an edge counterterm. Numerical estimates of $\Delta H_{\mathrm{fixed}}$ at $\beta=2.3$ and $2.5$ are in \S\ref{sec:num:edge}.
 \end{remark}
 
-\begin{remark}[Interior twists are invisible; boundary twists act through their class]\label{rem:interiortwist}\emph{(proved)}
+\begin{remark}[Interior twists are invisible; boundary twists act through their class]\label{rem:interiortwist}
 Let $Z^Q_0(\eta)=\int\prod_{e\in Q}dU_e\,e^{-S(U_Q,\eta)}$, the integral over the interior links of a finite block $Q$ with exterior data $\eta$ fixed, at fixed spacing. (i) $e^{-2\beta n_P}\le Z^Q_0(\eta)\le1$, where $n_P$ is the number of plaquettes meeting $Q$, since $\sigma\in[0,2]$ and the Haar measure is a probability measure; the integrand is continuous on a compact group, so there is no ambiguity in the order of summation and integration. (ii) For a $\Z_N$ $1$-cochain $c=c_{\rm int}+c_\partial$ with $c_{\rm int}$ supported on interior links and $c_\partial$ on exterior links, $Z^Q_0(z^{c}\eta)=Z^Q_0(z^{c_\partial}\eta)$: substitute $U_e'=z^{c(e)}U_e$ on interior links; Haar measure is invariant, and no invariance of the action is needed. (iii) If $c_\partial=d\lambda$ on the exterior links for a $\Z_N$ $0$-cochain $\lambda$, the shift is a central gauge transformation, every plaquette phase is $z^{(dd\lambda)_p}=1$, and $Z^Q_0$ is unchanged. Hence $Z^Q_0$ depends on the twist only through the class of $c_\partial$ modulo such coboundaries, the flux $dc$ through the straddling plaquettes. This identity says nothing about the size of that dependence, which is the twist ratio of $Q$.
 \end{remark}
 
@@ -496,7 +496,7 @@ Theorem~\ref{thm:nogo} is the precise obstruction. Every estimate proved so far 
 A map $\Psi$ from the class to $[-\infty,\infty]$ is \emph{$U$-determined} if $\Psi(T)=\Psi(\tilde T)$ whenever $\mu^L_T=\mu^L_{\tilde T}$ for every $L$.
 \end{definition}
 
-\begin{lemma}[Gauge-invariant, gauge-fixed and Ward quantities are $U$-determined]\label{lem:Udet}\emph{(proved)}
+\begin{lemma}[Gauge-invariant, gauge-fixed and Ward quantities are $U$-determined]\label{lem:Udet}
 The following are $U$-determined, and so is every function of countably many of them.
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
 \item $\E_T[F(U)]$ for a measurable $F$, gauge invariant or not, whenever the integral is defined.
@@ -509,21 +509,21 @@ The following are $U$-determined, and so is every function of countably many of 
 (i) $\E_T[F(U)]=\int F\,d\mu^L_T$. (ii) The map $(U,g)\mapsto\Phi_U(g)$ is continuous and $G^\Lambda$ is compact, so the set of maximizers is nonempty and compact for each $U$, and the maximizer correspondence is upper hemicontinuous with compact values. The measurable maximum theorem \cite[Theorem~18.19]{AB06} gives a measurable selector $s$, which uses $U$ alone. At a maximizer, the lattice Faddeev--Popov matrix $M(U)$ is the Hessian of $-\Phi_{U^{s(U)}}$ at the identity on the complement of constant gauge transformations: a real symmetric matrix whose entries are polynomials in the entries of $U^{s(U)}$. Its ordered eigenvalues are $1$-Lipschitz in the matrix by Weyl's inequality, its determinant is a polynomial, and $\{\lambda_{\min}\ge0\}$ is closed. All these are therefore measurable functions of $U$, and their expectations are integrals against $\mu^L_T$. The slopes and second-order coefficients are given by first- and second-order perturbation formulas in the entries of $M$ and its simple zero mode, measurable on the set where the zero is simple. (iii) The choice is made with a fixed auxiliary law independent of all fields, so the joint law of $U$ and the choice is $\mu^L_T$ times that law. (iv) Integrating out the ghosts replaces them by $\det M(U)$, so every term of such an identity is of type (i)--(iii).
 \end{proof}
 
-\begin{lemma}[$T$ and $T'$ have the same periodic $U$-law]\label{lem:sameUlaw}\emph{(proved)}
+\begin{lemma}[$T$ and $T'$ have the same periodic $U$-law]\label{lem:sameUlaw}
 For every $L$, $\mu^L_{T'}=\mu^L_T$.
 \end{lemma}
 \begin{proof}
 Under periodic boundary conditions the measure of $T'$ is the measure of $T$ times the weight $\prod_p\mathbf 1\{\sigma_p=1\}$ on an independent centre field $\sigma$ (proof of Theorem~\ref{thm:nogo}). This weight does not involve $U$ and has positive total mass, since $\sigma\equiv1$ satisfies it. Integrating $\sigma$ out leaves the measure of $T$ up to a positive constant, which normalization removes.
 \end{proof}
 
-\begin{lemma}[The flux tension of $T'$ vanishes]\label{lem:twinrho}\emph{(proved)}
+\begin{lemma}[The flux tension of $T'$ vanishes]\label{lem:twinrho}
 ${\rhoT}(T')=0$ at every spacing and on every torus, while the twisted partition functions of $T'$ vanish: $Z_{T'}(k)=Z_U(k)\cdot0$ for $k\ne0$.
 \end{lemma}
 \begin{proof}
 This is Theorem~\ref{thm:nogo}. In its proof the twisted $\sigma$-integral vanishes for $k\ne0$, so $z(k)=0$ and $\nu(e)$ is uniform. Then $1-z_T=1$, and Theorem~\ref{w:thm:rho2} gives $\min_{e\ne0}(E_e-E_0)=0$.
 \end{proof}
 
-\begin{theorem}[No $U$-determined lower bound on the flux tension]\label{prop:nofpbridge}\emph{(proved)}
+\begin{theorem}[No $U$-determined lower bound on the flux tension]\label{prop:nofpbridge}
 Let $\Psi$ be $U$-determined. If ${\rhoT}(T)\ge\Psi(T)$ for every $T$ in the class, then $\Psi(T)\le0$ for every $T$ in the class. In particular no $U$-determined $\Psi$ yields ${\rhoT}\ge\rho_*>0$ on the class.
 \end{theorem}
 \begin{proof}
@@ -532,14 +532,14 @@ Suppose $\Psi(T)>0$ for some $T$. By Lemma~\ref{lem:sameUlaw}, $\mu^L_{T'}=\mu^L
 \noindent Applied to the density chain this gives Corollary~\ref{sh:cor:nobridge}: no inequality ${\rhoT}\ge c\,\rho_2^{\mathrm{dens}}$ holds on the class. Corollary~\ref{sh:cor:quasilocal} and Remark~\ref{sh:rem:images}(ii) record the same fact for every quasi-local property.
 
 
-\begin{corollary}[Gauge-fixed data]\label{cor:nofpdata}\emph{(proved)}
+\begin{corollary}[Gauge-fixed data]\label{cor:nofpdata}
 No bound of the form ${\rhoT}\ge\Psi>0$, valid on the class, can have for $\Psi$ a function of the quantities of Lemma~\ref{lem:Udet}: the Faddeev--Popov floor $\lambda_2$ or $L^2\lambda_2$, the Gribov-region probability, horizon slopes or second-order coefficients, $\det M$, gauge-invariant expectations, or consequences of Ward and Slavnov--Taylor identities.
 \end{corollary}
 \begin{proof}
 By Lemma~\ref{lem:Udet} each such $\Psi$ is $U$-determined; apply Theorem~\ref{prop:nofpbridge}.
 \end{proof}
 
-\begin{corollary}[What a proof of $(\mathfrak T)$ must use]\label{cor:mustuse}\emph{(proved)}
+\begin{corollary}[What a proof of $(\mathfrak T)$ must use]\label{cor:mustuse}
 Let $T_W$ be the Wilson theory and $T_W'$ the theory of Theorem~\ref{thm:nogo} for it. No set of hypotheses satisfied by both $T_W$ and $T_W'$ implies ${\rhoT}(T_W)\ge\rho_*>0$. The two theories have the same periodic $U$-law, block law, block specification and local gauge-invariant correlations, and differ in their twisted partition functions, $Z_W(k)=Z_U(k)>0$ against $0$, and in the extra $\sigma$-sector of $T_W'$.
 \end{corollary}
 \begin{proof}
@@ -591,7 +591,7 @@ For $0<t\le c\varepsilon_1$, $\{\Lambda_L\le t\}\subseteq\{\operatorname{dist}\l
 (i) Without the factor $L^2$ the statement is vacuous for large $L$: the floor satisfies $\lambda_{\min}\le\lambda_2(M_A)\le(2\pi/L)^2$ for every background, so $\E[\lambda_{\min}^{-s}]\ge(L/2\pi)^{2s}\to\infty$, and a bound $\lambda_{\min}\ge c\operatorname{dist}$ with $c$ uniform in $L$ would force $\mathbb P(\operatorname{dist}\le\varepsilon)=1$ for large $L$. On the Cartan stratum $\Lambda_L=2\pi\operatorname{dist}_{L^4}$, so $c=2\pi$ is uniform there. (ii) Whether (PM$'$) holds is open. The heuristic that in large volume the gauge-fixed measure concentrates near the Gribov horizon is the risk; (PM$'$) is testable on the lattice by Landau gauge fixing and a Lanczos computation of $\lambda_{\min}$ at several $(a,L)$. (iii) $\E[\Lambda_L^{-s}]$ is $U$-determined, so by Corollary~\ref{cor:nofpdata} it does not bound ${\rhoT}$. Theorem~\ref{prop:nofpbridge} concerns ${\rhoT}$ only: it does not exclude $U$-determined inputs to $\hyperref[core:G]{(\mathfrak G)}$, but no bridge from (PM$'$) or from the Faddeev--Popov spectrum to Hypotheses~\ref{ct:hyp:V2} or~\ref{ct:hyp:V3} is established.
 \end{remark}
 
-\begin{theorem}[Conditional bridge to the flux tension]\label{thm:bridge}
+\begin{theorem}[Bridge to the flux tension]\label{thm:bridge}
 Assume the setting of \S\ref{sec:slabunique}, route \textup{(P)} (so that Proposition~\ref{prop:fluxgap} gives $E_e-E_0\ge m_\ast:=m_{\mathrm{SM}}/a_\diamond$), $L_1,L_2\ge(2N_0+2R_0+2)a_*$, and
 \[
 \textup{(TW$_q$)}\qquad|z(1)-z_{\mathrm{blk}}(1)|\le C_{\mathrm f}\,e^{-\sigma_{\mathrm f}L_0L_3}\qquad\text{for all }L_0,

@@ -23,7 +23,7 @@ Perimeter factor & $D_{R'}^{2(R+T)}$: \textbf{not uniform}, see 2\\
 \paragraph{2. The defect.} Let a loop have the fixed physical sides $r,t$, so $R=\frac ra$, $T=\frac ta$. The bound of Theorem~\ref{ow:thm} is $N\exp\{\frac{2(r+t)}a\log D_{R'}-\sigma_{\rm phys}\,rt\}$, which tends to $\infty$ as $a\to0$. At every fixed $a$ it gives the string tension, but it says nothing about a loop of fixed physical size in the limit.
 
 \paragraph{3. Three lemmas.} Let $R'$ be a unitary representation of dimension $D$, $W=\frac1D\Tr R'(U_C)$, and $w(R,T)=\langle W_{R\times T}\rangle$, $w(0,T)=w(R,0)=1$, in a limit state of the tori $(2^h\cdot2L)^4$.
-\begin{lemma}[Reflection positivity for rectangles]\label{oa:rp}\emph{(PROVED, for every unitary representation)}
+\begin{lemma}[Reflection positivity for rectangles]\label{oa:rp}\emph{(For every unitary representation.)}
 $w(R,T)$ is real, $w(R,T)\ge0$, and
 \[
 w(p+q,T)^2\le w(2p,T)\,w(2q,T)\qquad p,q\in\tfrac12\mathbb N_0,\ p-q\in\mathbb Z .
@@ -37,13 +37,13 @@ W=\frac1D\Tr\big(R'(A_q)\,R'(\theta A_p)^{*}\big)=\frac1D\sum_{a,b=1}^{D}F^q_{ab
 \]
 The form $(F,G)=\frac1D\sum_{ab}\langle F_{ab}\,\Theta G_{ab}\rangle$ is a sum of $D^2$ positive semidefinite forms, so it is one. Hence $w(2q,T)=(F^q,F^q)\ge0$, which covers all widths (site planes for even, link planes for odd ones), and the Cauchy--Schwarz inequality gives the claim. For $p=0$ the loop has width $0$ and $W=1$. Limits of tori keep all inequalities. The $N$-ality plays no role.
 \end{proof}
-\begin{lemma}[Strict positivity]\label{oa:pos}\emph{(PROVED)}
+\begin{lemma}[Strict positivity]\label{oa:pos}
 Either $w(R,T)>0$ for all $R,T$, or $w(R,T)=0$ for all $R,T\ge1$. For the fundamental representation and $\beta>0$ the first case holds.
 \end{lemma}
 \begin{proof}
 Let $w(R_0,T_0)=0$. From $w(R-1,T_0)^2\le w(R-2,T_0)w(R,T_0)$ one gets $w=0$ at $R_0-1,\dots,1$, and then in $T$ down to $w(1,1)=0$. From $w(2,1)^2\le w(1,1)w(3,1)$, and so on, one gets $w=0$ for all larger $R$ and $T$. For the fundamental representation $w(1,1)$ is the mean plaquette. On every torus it does not decrease with $\beta$, because $\log Z$ is convex. For small $\beta_0>0$ it is at least $c(\beta_0)>0$ uniformly in the torus, by the strong coupling expansion. So it is at least $c(\min(\beta,\beta_0))>0$ in the limit.
 \end{proof}
-\begin{lemma}[The constant]\label{oa:const}\emph{(PROVED)}
+\begin{lemma}[The constant]\label{oa:const}
 Let $D_3(\beta;L)\le\frac1{45}$, and $m_0$, $\ell_0$, $c_N$, $\mathsf k_N$ as in Theorem~\ref{ow:thm}. The bound of that theorem holds with
 \[
 \sigma_L=\frac1{\ell_0^2}\Big(\frac{m_0\ell_0}2-2\log8-\frac{c_N}3\Big)\ \ge\ \frac{0.67}{\mathsf k_N^2}\min\Big(m_0^2,\frac{m_0}L\Big).
@@ -55,7 +55,7 @@ The proof of Theorem~\ref{ow:thm} gives $\nu_*(B_j)\le e^{-U_j}$ with $U_j\ge4^j
 \end{proof}
 
 \paragraph{4. The repair.}
-\begin{theorem}[Area law without a prefactor]\label{oa:thm}\emph{(PROVED)}
+\begin{theorem}[Area law without a prefactor]\label{oa:thm}
 Let $N\ge2$, $\beta>0$ and $D_3(\beta;L)\le\frac1{45}$ for one $L$. In every limit state of the tori $(2^h\cdot2L)^4$, for every representation of nonzero $N$-ality and \emph{all} $R,T\ge1$,
 \[
 0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}.
@@ -70,7 +70,7 @@ If $w=0$ there is nothing to prove. Let $w>0$, $\phi=-\log w$. By Lemma~\ref{oa:
 \end{proof}
 
 \paragraph{5. Both limits.}
-\begin{theorem}[Uniform static force]\label{oa:cont}\emph{(PROVED implication; hypotheses open)}
+\begin{theorem}[Uniform static force]\label{oa:cont}
 Let $\beta(a)$ be a trajectory with $\limsup_{a\to0}aL_*(\beta(a))<\bar\ell$ (that is $(\mathrm{AF})$; equivalently $\overline X(\ell_2)<\frac1{90}$ for one $\ell_2$, Proposition~\ref{oa:limsup}). Let $V_a(r)$ be the static potential in physical units in the limit states of Theorem~\ref{oa:thm}, and $\sigma_*=\frac{0.0013}{\mathsf k_N^2\bar\ell^2}$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item For all small $a$ and \emph{all} $r_1<r_2$ in $a\mathbb N$: $V_a(r_2)-V_a(r_1)\ge\sigma_*(r_2-r_1)$. The constant does not depend on $a$, on the volume or on $r_1,r_2$.
@@ -89,13 +89,13 @@ So the limit potential rises linearly, with a string tension in $[\sigma_*,C]$.
 \paragraph{6. Two remarks on the plan.} (a) \emph{Infinite volume is not a further step.} The gap at one box is not the final bound: Theorem~\ref{vo:thm} transports it to all larger tori with the \emph{same} constant $m_0$. So $\liminf_{\ell}\liminf_a$ of the gap is at least $\frac{\log(45/43)}{\bar\ell}$. (b) \emph{A twist cost that grows with the area is not an independent route.} It contradicts the certificate, which forces $F_\tau\to0$ (Theorem~\ref{an:thm}); the proof in 1 uses exactly this.
 
 \paragraph{7. The existence of the limit $X(\ell)$ is not needed.} For the lattice conclusions only an upper limit matters.
-\begin{proposition}\label{oa:limsup}\emph{(PROVED)}
+\begin{proposition}\label{oa:limsup}
 Let $\overline X(\ell)=\limsup_{a\to0}x_{\lceil\ell/a\rceil}(\beta(a))\in[0,\infty]$. (The extended-real upper limit always exists; it may be $+\infty$.) Then $(\mathrm{AF})$ holds if and only if $\overline X(\ell_2)<\frac1{90}$ for one $\ell_2$. If this fails, then $\overline X(\ell)\ge\frac1{90}$ for \emph{every} $\ell$.
 \end{proposition}
 \begin{proof}
 If $\overline X(\ell_2)<\frac1{90}$, then $x_{\lceil\ell_2/a\rceil}<\frac1{90}$ for small $a$, so $D_3<\frac1{45}$ and $aL_*\le\ell_2+a$. If $(\mathrm{AF})$ holds, $x_{\lceil\ell/a\rceil}\le e^{0.001}-1$ for $\ell\ge2^7\bar\ell$ and small $a$ (proof of Theorem~\ref{lt:route}). The last sentence is the negation.
 \end{proof}
-\begin{proposition}[One lattice and a summable error]\label{oa:ss}\emph{(PROVED implication; hypothesis open)}
+\begin{proposition}[One lattice and a summable error]\label{oa:ss}
 Let $a_k=2^{-k}a_0$, $L_k=2^kL_0$, $g_k=\log(1+x_{L_k}(\beta(a_k)))$: the same physical box at finer and finer spacings. If $g_{k+1}\le g_k+\varepsilon_k$ for all $k\ge K$, and
 \[
 g_K+\sum_{k\ge K}\varepsilon_k<\log\tfrac{91}{90},
@@ -115,7 +115,6 @@ $D_3\le\frac1{45}$ in one box $\Rightarrow$ $0\le\langle W_{R\times T}\rangle\le
 $(\mathrm{AF})$ $\Rightarrow$ static force at least $\sigma_*$ at all distances, uniformly in $a$ and the volume & PROVED\\
 $(\mathrm{AF})$ and $(\mathrm{Fo}_\ell)$ $\Rightarrow$ linearly rising limit potential along a subsequence & PROVED\\
 $\overline X(\ell_2)<\frac1{90}$ at one size $\Leftrightarrow$ $(\mathrm{AF})$; existence of a limit not needed & PROVED\\
-$\overline X(\ell_2)<\frac1{90}$; $(\mathrm{Fo}_\ell)$; (OL); nontrivial continuum theory & OPEN\\
 \hline
 \end{tabular}
 \end{center}

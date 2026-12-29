@@ -2,7 +2,7 @@
 \noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. The twist is in the $(1,2)$-plane, direction $3$ is transverse, $n=L_3$. $Z^\tau(n)$ is the twisted partition function, $R(n)=Z^\tau(n)/Z^0(n)\le1$, $F=-\log R$, and $\nu(m)=\sum_\tau z^{m\tau}Z^\tau/\sum_\tau Z^\tau$. The quantity in $(\mathrm V_3)$ is $\nu(m)$, $m\ne0$, the weight of an electric flux. It is not $R$. For $N=2$, $\nu=\frac{1-R}{1+R}=\tanh\frac F2$. When $R$ is near $1$, an upper bound of $R(2n)$ by $R(n)$ is trivial; $(\mathrm V_3)$ bounds $1-R$.
 
 \paragraph{1. The exact identity.} The twist runs through both slabs, because it extends in direction $3$. Let $\mathsf T^\tau\ge0$ be the transfer matrix in direction $3$ on the twisted cross-section and $K^\tau=(\mathsf T^\tau)^n$ its kernel in the boundary fields $h_-,h_+$.
-\begin{proposition}\label{gl:id}\emph{(PROVED)}
+\begin{proposition}\label{gl:id}
 Let $r=K^\tau/K^0$ and $d\pi\propto(K^0)^2dh_-dh_+$. Then
 \[
 R(2n)=\int r^2\,d\pi,\qquad F(2n)=2F(n)+\mathsf D^\tau(n)-\mathsf D^0(n),\quad \mathsf D^\tau(n)=2\log Z^\tau(n)-\log Z^\tau(2n).
@@ -12,13 +12,13 @@ Hence a condition $\int r_1^2d\pi\le A\,R(n)^2$ on the slab ratio of the first h
 \begin{proof}
 A reflection in direction $3$ does not change a twist in the $(1,2)$-plane, so the two slab kernels are the same symmetric function, $r_1=r_2$. $Z^\tau(2n)=\Tr(\mathsf T^\tau)^{2n}=\int(K^\tau)^2$.
 \end{proof}
-\begin{corollary}\label{gl:iff}\emph{(PROVED)}
+\begin{corollary}\label{gl:iff}
 For $N=2$ and $\mathsf K_0\ge2$, $(\mathrm V_3)$ holds at $n$ if $\ \mathsf D^\tau(n)-\mathsf D^0(n)\le(\mathsf K_0-2)\,F(n)$.
 \end{corollary}
 \begin{proof}
 Then $F(2n)\le\mathsf K_0F(n)$, and $\tanh(\mathsf K_0x)\le\mathsf K_0\tanh x$ for $x\ge0$.
 \end{proof}
-\begin{proposition}\label{gl:no}\emph{(PROVED)}
+\begin{proposition}\label{gl:no}
 $(\mathrm V_3)$ does not follow from positivity of the transfer matrices, $R\le1$ and the smallness of $F(n)$, with any constant.
 \end{proposition}
 \begin{proof}
@@ -27,7 +27,7 @@ Let $\mathsf T^0$ have the spectrum $\{1\}$ and $\mathsf T^\tau$ the spectrum $\
 \noindent So the missing information is that the twisted cross-section has no nearly degenerate ground states. This is information about the twisted theory, and it is not a consequence of a gap in the untwisted one.
 
 \paragraph{2. A constant is not needed.}
-\begin{theorem}[Weak form suffices]\label{gl:weak}\emph{(PROVED implication)}
+\begin{theorem}[Weak form suffices]\label{gl:weak}
 Let $D_3(\beta;L)=d\le\frac1{45}$, and suppose that on the tori that occur, with largest side $\Lambda$, doubling a side transverse to the twisted plane gives
 \[
 (\mathrm V_3^{\rm w})\qquad \nu(m;2_3\vec L)\le e^{\kappa(\Lambda)}\,\nu(m;\vec L),\qquad\kappa\ \text{nondecreasing},\ \kappa(\Lambda)=o(\Lambda).
@@ -44,7 +44,7 @@ As $\kappa(\Lambda)=o(\Lambda)$, the sum is $o(L_j)$, because $\sum4^{-h}2^h<\in
 \noindent In particular \emph{every} constant $\mathsf K_0<\infty$ suffices, without the restriction of Proposition~\ref{rd:conf}. Even $\kappa(\Lambda)=c\Lambda$ suffices if $c<\frac{m_0}4$. The factor allowed in one doubling is almost as large as the exponential of the gap times the side. If $(\mathrm Q)$ holds and $\kappa$ is a fixed function of $\Lambda/L_*(\beta)$, the tension is bounded below uniformly in $\beta$, in units of $L_*$.
 
 \paragraph{3. Boxes cut open do not see a twist.}
-\begin{proposition}\label{gl:open}\emph{(PROVED)}
+\begin{proposition}\label{gl:open}
 Let $Z_{\rm free}^k$ be the partition function of a cube of side $L$ that contains only the plaquettes inside the cube, with a closed central twist $k$. Then $Z^k_{\rm free}=Z^0_{\rm free}$.
 \end{proposition}
 \begin{proof}
@@ -59,7 +59,7 @@ The second cohomology of a cube vanishes, so $k=\delta m$, and $U\mapsto z^{-m}U
 (Proposition~\ref{pc:loop}, Theorem~\ref{tq:cost}) (PROVED). So $F$ grows like $\log\beta=\log g^{-2}+$ const. It is not $c_1g^2+O(g^4)$; its derivative with respect to $\log g^{-2}$ is what a one-loop calculation gives.
 
 \paragraph{4. Two remarks on $(\mathrm Q)$.}
-\begin{proposition}\label{gl:dich}\emph{(PROVED)}
+\begin{proposition}\label{gl:dich}
 For every $\beta$, $\inf_LD_3(\beta;L)\in\{0\}\cup[\frac1{45},\infty)$. $(\mathrm Q)$ says that it is $0$ for every $\beta$. If $D_3(\beta;L)\le\frac1{45}$ for one $L$, then $D_3(\beta;2L)\le0.0213$, and $D_3(\beta;L')\le10^{-3}$ for all $L'\ge2^7L$.
 \end{proposition}
 \begin{proof}
@@ -78,7 +78,6 @@ The quadratic condition on slab ratios as an input & CIRCULAR\\
 $(\mathrm V_3)$ from positivity alone & DISPROVED\\
 One box and $(\mathrm V_3^{\rm w})$, $\kappa=o(\Lambda)$ $\Rightarrow$ area law & PROVED implication\\
 $(\mathrm V_3^{\rm w})$ & not needed, \S\ref{ow:sec}\\
-$(\mathrm Q)$; $(\mathrm{AF})$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}

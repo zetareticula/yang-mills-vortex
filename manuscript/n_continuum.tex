@@ -248,7 +248,7 @@ There is $m'>0$ such that for all observables $F,G$ supported in boxes, all coar
 with constants allowed to depend on $F,G$ and on $a$.
 \end{hypothesis}
 
-\begin{remark}[Smoothing the coarse variables does not help Hypothesis~\ref{ct:hyp:V2}]\label{ct:rem:smooth}\emph{(proved)}
+\begin{remark}[Smoothing the coarse variables does not help Hypothesis~\ref{ct:hyp:V2}]\label{ct:rem:smooth}
 Let $p_\tau$ be the heat kernel of $SU(N)$ and couple an auxiliary coarse variable to the coarse observable by $d\hat\mu(U,V)=d\mu_a(U)\,\prod_b p_\tau\big(Q_b(U),V_b\big)\,dV_b$. Since $\int p_\tau(Q,V)\,dV=1$ for every $Q$, the $U$-marginal of $\hat\mu$ is $\mu_a$: the fine theory is unchanged. The conditional law of a block of $V$ given the coarse variables outside is $\pi(\cdot\mid y)=(\nu_y\circ Q^{-1})K$, with $\nu_y$ the fibre law given $y$ and $K$ the Markov kernel of $p_\tau$. Markov kernels and push-forwards do not increase total variation, so
 \[
 \|\pi(\cdot\mid y)-\pi(\cdot\mid y')\|_{TV}\le\|\nu_y\circ Q^{-1}-\nu_{y'}\circ Q^{-1}\|_{TV}\le\|\nu_y-\nu_{y'}\|_{TV}.
@@ -297,7 +297,7 @@ c(a)=\sup_b\sum_{X\ni b}\sup|\Phi^{(a)}_X| ,
 \]
 the largest total interaction containing one variable. Hypothesis (K1), compactness of $\{\Phi^{(a)}\}$ in $\|\cdot\|_r$, implies $\sup_{a\le a_*}c(a)\le c_0<\infty$; only this bound is used below.
 
-\begin{lemma}[Coarse loops do not freeze]\label{ct:lem:nontriv}\emph{(proved)}
+\begin{lemma}[Coarse loops do not freeze]\label{ct:lem:nontriv}
 Assume the coarse marginal is Gibbsian with interaction $\Phi^{(a)}$ and $\sup_{a\le a_*}c(a)\le c_0$. Let $R$ be a nontrivial irreducible representation of dimension $d_R$ and $W_b=d_R^{-1}\operatorname{Re}\chi_R(V_b)$. Then, uniformly in $a\le a_*$, in the volume and in the boundary condition,
 \[
 \Var_{\mu_a}(W_b)\ \ge\ e^{-4c_0}\,\Var_{\Haar}(W_b)=e^{-4c_0}\times\begin{cases}1/(2d_R^2),&R\ \text{not self-conjugate},\\ 1/d_R^2,&R\ \text{self-conjugate}.\end{cases}
@@ -309,14 +309,14 @@ For distinct non-tree variables $b_1,\dots,b_n$ and real $\lambda_i$,
 Given all other variables, the conditional density of $V_b$ with respect to Haar measure is $e^{-H_b}/\int e^{-H_b}$, with $H_b=\sum_{X\ni b}\Phi_X$ of oscillation at most $2c_0$; a probability density whose maximum and minimum differ by at most a factor $e^{2c_0}$ is at least $e^{-2c_0}$. For a density $p\ge\delta$, $\Var_p(f)=\frac12\iint(f(x)-f(y))^2p(x)p(y)\,dx\,dy\ge\delta^2\Var_{\Haar}(f)$. Then $\Var(W_b)\ge\E[\Var(W_b\mid\text{rest})]\ge e^{-4c_0}\Var_{\Haar}(W_b)$. Under Haar measure $\E\chi_R=0$ and $\E|\chi_R|^2=1$; $\E\chi_R^2$ is the multiplicity of the trivial representation in $R\otimes R$, which is $0$ unless $R$ is self-conjugate, in which case $\chi_R$ is real. Hence $\E(\operatorname{Re}\chi_R)^2=\frac12$ or $1$. For $n$ variables the joint conditional density is at least $e^{-2nc_0}$ with respect to $\Haar^{\otimes n}$, under which the $W_{b_i}$ are independent and identically distributed.
 \end{proof}
 
-\begin{corollary}[Infinite-dimensional state space]\label{ct:cor:dimH}\emph{(proved, conditional)}
+\begin{corollary}[Infinite-dimensional state space]\label{ct:cor:dimH}
 Assume the hypotheses of Lemma~\ref{ct:lem:nontriv}, and suppose that along a subsequence $a\to0$ the laws of the coarse variables converge to a reflection-positive limit in which the time-zero coarse loop variables are observables fixed by the reflection. Then the reconstructed Hilbert space satisfies $\dim\mathscr H=\infty$; in particular the limit is not the trivial theory $\mathscr H=\C\Omega$.
 \end{corollary}
 \begin{proof}
 For a time-zero observable $F$ fixed by the reflection $\Theta$, $\langle\Theta F,F\rangle-|\langle F\rangle|^2=\Var(F)$, which is the squared norm of $F\Omega-\langle F\rangle\Omega$. The variance bounds of Lemma~\ref{ct:lem:nontriv} are uniform in $a$ and pass to the limit, since the $W_b$ are bounded continuous functions of the coarse variables. So for every $n$ the vectors $W_{b_i}\Omega-\langle W_{b_i}\rangle\Omega$, $i\le n$, are linearly independent.
 \end{proof}
 
-\begin{corollary}[Thick centre configurations have positive density]\label{ct:cor:thickcentre}\emph{(proved, conditional)}
+\begin{corollary}[Thick centre configurations have positive density]\label{ct:cor:thickcentre}
 Under the hypotheses of Lemma~\ref{ct:lem:nontriv}, let $V_{\partial q}$ be the holonomy of a coarse plaquette $q$ and $N(q)=\{V_{\partial q}\in\bigcup_{j\ne0}B_\delta(z^j\mathbf 1)\}$. Then $\mu_a(N(q))\ge e^{-2c_0}\Haar\big(\bigcup_{j\ne0}B_\delta(z^j\mathbf 1)\big)>0$, uniformly in $a$ and the volume.
 \end{corollary}
 \begin{proof}
@@ -432,7 +432,7 @@ The Bakry--\'Emery criterion on a domain with locally convex boundary and Neuman
 \end{proof}
 
 \subsection*{Configuration-wise coercivity and a localized Bakry--\'Emery programme}\label{ct:sec:locBE}
-\begin{remark}[Annealed and configuration-wise coercivity]\label{ct:rem:annealed}\emph{(proved)}
+\begin{remark}[Annealed and configuration-wise coercivity]\label{ct:rem:annealed}
 Let $H(A)$ be self-adjoint operators on a fixed field space, $\mathcal B_\ell$ a cover by blocks of physical side $\ell$ with coverage $m_{\rm cov}=\inf_x\#\{B\ni x\}\ge1$ and multiplicity $M_{\rm ov}=\sup_x\#\{B\ni x\}$, $\|f\|_B$ the restriction norm, and $\chi_B(A)\in\{0,1\}$ a gauge-invariant bad-block indicator. Suppose
 \[
 \langle f,H(A)f\rangle\ \ge\ \lambda_*\sum_B\|f\|_B^2-(\lambda_*+\kappa_{\rm bad})\sum_B\chi_B(A)\|f\|_B^2-\gamma_{\rm int}\|f\|^2 .

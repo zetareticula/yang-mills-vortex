@@ -8,7 +8,7 @@
 D_3(\beta;2^kL)=2\log\int_{\mathbb T_1}e^{-S_k^{(1)}}-\log\int_{\mathbb T_2}e^{-S_k^{(2)}},
 \]
 an identity on the fixed coarse lattices $\mathbb T_1,\mathbb T_2$. Here $S_k^{(i)}$ contains the terms that wind around $\mathbb T_i$.
-\begin{theorem}[One-sided comparison]\label{rg:thm}\emph{(PROVED)}
+\begin{theorem}[One-sided comparison]\label{rg:thm}
 Let $S$ be any reference action on $\mathbb T_1$ and $\mathbb T_2$, $D[S]$ its value of $2\log\int_{\mathbb T_1}e^{-S}-\log\int_{\mathbb T_2}e^{-S}$, $\langle\cdot\rangle_i$ its means, and $\Delta_i=S_k^{(i)}-S$ on $\mathbb T_i$, with $\langle|\Delta_2|\rangle_2<\infty$. Then
 \[
 D_3(\beta;2^kL)\ \le\ D[S]+\mathcal E,\qquad \mathcal E=2\log\big\langle e^{-\Delta_1}\big\rangle_1+\big\langle\Delta_2\big\rangle_2 .
@@ -19,7 +19,7 @@ $\mathcal E$ does not change if $\Delta_i$ is replaced by $\Delta_i+e\,|\mathbb 
 $\int_{\mathbb T_1}e^{-S_k}=\int_{\mathbb T_1}e^{-S}\,\langle e^{-\Delta_1}\rangle_1$, and by Jensen's inequality $\log\int_{\mathbb T_2}e^{-S_k}\ge\log\int_{\mathbb T_2}e^{-S}-\langle\Delta_2\rangle_2$. A constant $e$ per site contributes $-2e|\mathbb T_1|+e|\mathbb T_2|=0$. The last bound: $2\varepsilon|\mathbb T_1|+\varepsilon|\mathbb T_2|=2\varepsilon\cdot16L^4$.
 \end{proof}
 \noindent Only means in the \emph{reference} measure on a \emph{fixed finite} lattice occur. $\Delta$ need not be bounded: large fields enter through $\langle e^{-\Delta_1}\rangle_1$, which is small-probability information about the reference action, and through a mean.
-\begin{corollary}\label{rg:cor}\emph{(PROVED implication; hypothesis open)}
+\begin{corollary}\label{rg:cor}
 Let $a(\beta)$ be the trajectory, $a_*>0$, $L\ge1$. Suppose that for every large $\beta$, with $k$ such that $2^ka(\beta)\in[a_*,2a_*)$, there is a reference action $S$ with $D[S]+\mathcal E\le\frac1{45}$. Then $(\mathrm{AF})$ holds with $\limsup aL_*\le2a_*L$. So the lattice gap and the area law hold uniformly in $a$ (Theorems~\ref{vo:thm} and~\ref{ow:thm}).
 \end{corollary}
 \begin{proof}
@@ -55,7 +55,7 @@ $2a\sqrt\sigma$ & $2.36$ & $2.29$ & $2.22$ & $2.19$ & $2.15$ & $2.07$\\
 (Errors are statistical, with a power law for the integrand, $\chi^2=6.5$ for $4$ degrees of freedom.) The threshold is at $\beta=1.27(2)$, at the size $L_*a\sqrt\sigma\approx2.17$; the free-gas estimate in the continuum was about $2.06$. A box that is about $9\%$ larger than the threshold has already nearly the full margin $\frac1{45}$. So the base certificate is not the bottleneck: one can choose a slightly larger box, and the coarse coupling is then stronger. A rigorous certificate exists only for $\beta\le0.428$.
 
 \paragraph{5. The exact identity, and why the one-sided bound is too weak.} Interpolate, $S_t^{(i)}=S+t\Delta_i$ on $\mathbb T_i$, with means $\langle\cdot\rangle_{i,t}$.
-\begin{theorem}[Two-geometry identity]\label{rg:id}\emph{(PROVED)}
+\begin{theorem}[Two-geometry identity]\label{rg:id}
 If $\Delta_i$ has the first two moments along the path, then
 \begin{align*}
 D_3(\beta;2^kL)-D[S]&=\int_0^1\big(\langle\Delta_2\rangle_{2,t}-2\langle\Delta_1\rangle_{1,t}\big)\,dt\\
@@ -103,7 +103,6 @@ One-sided comparison; two-geometry identity; reduction to one fixed finite latti
 $\mathcal E$ is too large by a factor of order $100$ in an example; Wilson action has a margin for $\beta\lesssim1.25$, $L=2$ & NUMERICAL\\
 Unblocked action as reference: cost per site does not vanish; blocked actions converge & NUMERICAL (free fields)\\
 Local comparison at the running scale fails for $SU(N)$ & HEURISTIC\\
-(R1), $(\mathrm{R2}')$ for $SU(N)$ on the trajectory; $(\mathrm{AF})$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}

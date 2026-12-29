@@ -3,7 +3,7 @@
 \noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here; the constants use interval arithmetic.
 
 \paragraph{1. Values, not derivatives.} For the continuum only one value is needed.
-\begin{proposition}\label{cb:val}\emph{(PROVED implication)}
+\begin{proposition}\label{cb:val}
 If for one physical length $\ell_0$, along $a\to0$ with $\ell_0/a\in\mathbb N$, $\vartheta:=\limsup D_3(\beta(a);\ell_0/a)<\frac1{200}$, then for all small $a$ the infinite-volume theory has a physical gap at least $m(a)$ with $\liminf_{a\to0}m(a)\ge\frac1{\ell_0}\log\frac1{155\vartheta}$ ($=+\infty$ if $\vartheta=0$).
 \end{proposition}
 \begin{proof}
@@ -12,7 +12,7 @@ Theorem~\ref{bd:thm} at each $a$, in units of $a$.
 \noindent Neither convergence of $D_3$ nor any bound on its derivative in $\beta$ is used. The smallness of the upper limit is OPEN for $SU(N)$. Here the inequality is proved on the smallest box for $SU(2)$ at bounded lattice coupling.
 
 \paragraph{2. The theorem.}
-\begin{theorem}\label{cb:thm}\emph{(PROVED, computer-assisted constants)}
+\begin{theorem}\label{cb:thm}\emph{(Computer-assisted constants.)}
 For $SU(2)$ with the Wilson action in four dimensions and $0\le\beta\le0.27$,
 \[
 D_3(\beta;2)=2\log Z(2\times4^3)-\log Z(4^4)\ \le\ 0.00496\ <\ \tfrac1{200}.
@@ -24,7 +24,7 @@ Hence for every such $\beta$ the infinite-volume lattice theory has a unique vac
 \mathsf K(a,b)=\int\prod_{x\in\Lambda}dg_x\ \exp\Big(\frac\beta2\sum_{l=(x,y)}\Tr\big(a_l\,g_y\,b_l^{-1}g_x^{-1}\big)\Big).
 \]
 Up to a constant this is the integral of the time-like plaquettes over the time-like links between two time slices.
-\begin{lemma}\label{cb:lem}\emph{(PROVED)}
+\begin{lemma}\label{cb:lem}
 Let $\varphi(t)=\log\Phi(t)$, $\Phi(t)=\sum_{k\ge0}\frac{(t/4)^k}{k!(k+1)!}$, $t_0=6\beta^2$, $\gamma=2\beta^2\varphi'(t_0)$, and let $\mathsf A_2$ be the matrix on the even sites that counts the paths of two steps between different sites. If $30\gamma<4$, then for all $a,b$
 \[
 24\beta^2-\tfrac{17}4\beta^4\ \le\ \log\mathsf K(a,b)\ \le\ 32\,\varphi(t_0)-2\log\det\big(1-\tfrac\gamma4\mathsf A_2\big).
@@ -52,7 +52,7 @@ The kernel of the transfer matrix on $4^3$ is $e^{-V(a)/2}\mathsf K(a,b)e^{-V(b)
 \]
 So $1-e^{-D_3}\le\frac12(e^s-1)^2$. The eigenvalues of $\mathsf A_2$ are $\lambda^2-6$, $\lambda=\sum_{i=1}^32\cos k_i$, $k_i\in\frac\pi2\mathbb Z_4$, each counted with half its multiplicity on $\Lambda$. The bounds of Lemma~\ref{cb:lem} give at $\beta=0.27$ $\ s\le0.0949$ and $D_3\le0.00496$, by interval arithmetic with $40$ digits (\texttt{anc/transfer/certified-box.py}). The difference of the two bounds is increasing in $\beta$ on $[0,0.27]$ (Lemma~\ref{cb:mono}). Now apply Theorem~\ref{bd:thm} with $L_0=2$.
 \end{proof}
-\begin{lemma}\label{cb:mono}\emph{(PROVED)}
+\begin{lemma}\label{cb:mono}
 $\beta\mapsto32\varphi(6\beta^2)-2\log\det(1-\frac\gamma4\mathsf A_2)-24\beta^2+\frac{17}4\beta^4$ is increasing on $[0,0.27]$.
 \end{lemma}
 \begin{proof}

@@ -5,7 +5,7 @@
 \]
 
 \paragraph{1. The insertion form is false.}
-\begin{theorem}\label{tq:false}\emph{(DISPROVED: $(\mathrm Q_{\rm ins})$)}
+\begin{theorem}\label{tq:false}
 Let $P$ be the number of plaquettes whose value $\Phi$ changes, and $\mu_\eta(G)>0$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item At $\beta=0$, $\mathcal R_\eta(G)=1$ for \emph{every} $\eta$ and $G$. For $\beta\ge0$, $e^{-2\beta P}\le\mathcal R_\eta(G)\le e^{2\beta P}$. So no choice of the admissible class gives $q_N<1$.
@@ -16,10 +16,10 @@ This holds for every compact gauge group with a nontrivial centre, abelian or no
 \begin{proof}
 (i) $\Phi$ preserves Haar measure. $\mu_\eta(\Phi G)=Z^{-1}\int_Ge^{-S(\Phi U)}dU$ and $|S(\Phi U)-S(U)|\le2\beta P$, as $1-\frac1N\Re\Tr$ takes values in $[0,2]$. (ii) The product telescopes, because $\Phi^n=1$.
 \end{proof}
-\noindent\emph{An example at large $\beta$, for every $N$.} \emph{(PROVED)} Take one link of $SU(N)$ or $U(1)$ and an exterior in which all six staples equal a central element, so that the weight is $e^{\frac{6\beta}N\Re\Tr(\bar zU)}$, $z\ne1$, and let $\Phi U=zU$, $G=\{\|U-1\|<\epsilon\}$. Then $\mathcal R_\eta(G)\ge e^{6\beta(1-\Re z-2\epsilon)}\to\infty$ for small $\epsilon$. The background decides the sign, and the example does not distinguish $U(1)$ from $SU(N)$. The same is true of the remark that $\chi_\lambda(zU)=z^{|\lambda|}\chi_\lambda(U)$ is a pure phase: this holds for the characters of $SU(N)$ too. Fusion multiplicities cannot be the mechanism either, because the tensor products of $SU(2)$ are multiplicity free.
+\noindent\emph{An example at large $\beta$, for every $N$.}  Take one link of $SU(N)$ or $U(1)$ and an exterior in which all six staples equal a central element, so that the weight is $e^{\frac{6\beta}N\Re\Tr(\bar zU)}$, $z\ne1$, and let $\Phi U=zU$, $G=\{\|U-1\|<\epsilon\}$. Then $\mathcal R_\eta(G)\ge e^{6\beta(1-\Re z-2\epsilon)}\to\infty$ for small $\epsilon$. The background decides the sign, and the example does not distinguish $U(1)$ from $SU(N)$. The same is true of the remark that $\chi_\lambda(zU)=z^{|\lambda|}\chi_\lambda(U)$ is a pure phase: this holds for the characters of $SU(N)$ too. Fusion multiplicities cannot be the mechanism either, because the tensor products of $SU(2)$ are multiplicity free.
 
 \noindent If the supremum is restricted to $\beta\ge\beta_1>0$ and to sets $G$ of small action, (i) and (ii) do not apply. But then the inequality has the wrong sign for confinement:
-\begin{theorem}[A suppressed twist excludes the gap criterion]\label{tq:opp}\emph{(PROVED)}
+\begin{theorem}[A suppressed twist excludes the gap criterion]\label{tq:opp}
 Let $Z^\tau$ be the partition function of the periodic box with time extent $2^kL$ and spatial torus $(2^{k+1}L)^3$, with a central twist $\tau$ in a plane that contains the time axis. If $D_3(\beta;L)\le\frac1{45}$, then $Z^\tau/Z^0\ge0.977$ for all $k\ge0$. So if for some $\beta$
 \[
 \frac{Z^\tau}{Z^0}\le q<0.977\quad\text{on all large boxes of this shape},
@@ -32,7 +32,7 @@ Proposition~\ref{aw:twist}(iii). If $L_*(\beta)<\infty$, apply it with $L=L_*(\b
 \noindent In words: where the gap criterion holds, central insertions are \emph{not} suppressed; their cost tends to $0$ with the size of the box. A uniform cost $q<1$ is the behaviour of the ordered phase. The $\Z_2$ theory at large $\beta$ has it, and there the Wilson loop has a perimeter law (Theorem~\ref{se:thm:counter}(ii)). So the condition $D^2(N-1)q_N<1$ with $q_N$ the cost of a central insertion would make the vortex expansion converge and lead away from an area law.
 
 \paragraph{2. The dual form, with characters.} The area law at strong coupling comes from the other side, from the suppression of nontrivial \emph{representations}. For the plaquette weight let $\alpha_\lambda(\beta)=\frac{c_\lambda(\beta)}{d_\lambda c_0(\beta)}$, so that $\alpha_\lambda$ is the cost of a plaquette in the representation $\lambda$.
-\begin{proposition}\label{tq:char}\emph{(PROVED)}
+\begin{proposition}\label{tq:char}
 For $G=SU(N)$ or $U(1)$ and $\lambda\ne0$: $0\le\alpha_\lambda(\beta)<1$ for every $\beta$, but $\sup_{\beta}\alpha_\lambda(\beta)=1$. For $SU(2)$ and $\lambda=\frac12$, $\alpha=\frac{I_2(\beta)}{I_1(\beta)}\ge\frac\beta{\beta+4}$. So $D^2\alpha<1$ requires $\beta<\frac4{D^2-1}$.
 \end{proposition}
 \begin{proof}
@@ -41,7 +41,7 @@ $\alpha_\lambda=\int\frac{\overline{\chi_\lambda}}{d_\lambda}\,d\mu_\beta$, $\mu
 \noindent So a uniform $q_N<1$ fails here at the other end, $\beta\to\infty$. The telescoping estimate, the counting of rooted networks and the bound $k\ge c\,\mathcal S/\ell^2$ are correct as conditional algebra. Their input cannot be a one-plaquette or one-insertion constant that is uniform in $\beta$. It can only be a constant at a \emph{physical scale}, after blocking, and this is $(\mathrm Q)$ again.
 
 \paragraph{3. The exact place where $U(1)$ differs.}
-\begin{theorem}[The classical cost of a twist]\label{tq:cost}\emph{(PROVED)}
+\begin{theorem}[The classical cost of a twist]\label{tq:cost}
 Consider the periodic box $L^4$, $L\ge2$, and one twist in the $(0,1)$-plane.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $U(1)$, twist $e^{i\theta}$, $0<\theta\le\pi$, weight $e^{-\beta\sum(1-\cos)}$. The smallest twisted action is at least $\frac{2\theta^2}{\pi^2}\beta$, \emph{uniformly in} $L$. So for fixed $L$, $-\log\frac{Z^\theta}{Z^0}\ge\frac{2\theta^2}{\pi^2}\beta-C_L\log(\beta+2)$. Moreover $-\log\frac{Z^\theta}{Z^0}\le\frac{\theta^2}2\beta$ for all $L$ and $\beta$.
@@ -58,7 +58,7 @@ since $\langle\sin\phi_p\rangle=0$ and $\langle\cos\phi_p\rangle\le1$; and $1-\c
 \noindent So the exact step is the relation $AB=zBA$: \emph{noncommuting holonomies}. In $U(1)$ a twist costs an action of order $\beta$ in a box of any size. In $SU(N)$ it costs none, only a fluctuation factor. Fusion multiplicities and the separation of character sectors are not needed for this.
 
 \noindent\emph{This is necessary, not sufficient.} (a) In a box of fixed size $D_3\ge3\log N-o(1)$ as $\beta\to\infty$ also for $SU(N)$, $N$ prime (Proposition~\ref{pc:loop}). (b) At a fixed time extent $n$ and large $\beta$, the $SU(N)$ theory in infinite spatial volume is deconfined (\cite{BS83}, and \S\ref{lc:sec}). Fusion rules, noncommuting holonomies, the character sectors and the Jacobian are all present there. So none of the four mechanisms, nor all of them together, proves $(\mathrm Q)$ unless the argument also uses that \emph{all four} sides of the box grow. In four dimensions that is where the running of the coupling enters.
-\begin{corollary}[What a proof of \textup{(Q)} must do]\label{tq:must}\emph{(PROVED, given \cite{Gut80,FS82,BS83})}
+\begin{corollary}[What a proof of \textup{(Q)} must do]\label{tq:must}\emph{(Given \cite{Gut80,FS82,BS83}.)}
 A proof of $(\mathrm Q)$ has to use a property that fails for $U(1)$ in four dimensions, and a property that fails for $SU(N)$ at fixed time extent.
 \end{corollary}
 \begin{proof}
@@ -73,7 +73,6 @@ $(\mathrm Q_{\rm ins})$, uniform in $\beta\ge0$ & DISPROVED\\
 A uniform cost of central twists on large boxes at some $\beta$ $\Rightarrow$ $(\mathrm Q)$ fails there & PROVED\\
 One-plaquette charged suppression, uniform in $\beta$ & DISPROVED\\
 Classical twist cost: order $\beta$ for $U(1)$, zero for $SU(N)$ & PROVED\\
-$(\mathrm Q)$: $L_*(\beta)<\infty$ for every $\beta$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}

@@ -420,7 +420,7 @@ Assume \textup{\hlink{led:UV}{(UV)}}, \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$
 
 \emph{Conclusion.} The proofs of conclusions (i) and (iii) of Theorem~\ref{thm:umbrella} use \textup{\hlink{led:UV}{(UV)}}, \textup{(IR)} and \textup{\hlink{led:CI}{(CI)}} only, not \textup{(L-exp)} and not \textup{\hlink{hyp:BR}{(BR$_\kappa$)}} at the block scale. Apply them with block scale $\ell_\diamond$. Clustering of the block theory is carried to the transfer matrix of the original theory by Theorem~\ref{w:thm:PIgap} and the hybrid argument of route \textup{(P)}.
 \end{proof}
-\begin{corollary}[Conditional: margin $\Rightarrow$ gap]\label{cor:marginGap}
+\begin{corollary}[Margin $\Rightarrow$ gap]\label{cor:marginGap}
 Let $C_{xy}(\gamma)=\sup\{\|\gamma_x(\cdot\mid\xi)-\gamma_x(\cdot\mid\xi')\|_{\mathrm{TV}}:\xi=\xi'\text{ off }y\}$ \textup{(}$x$ the influenced site\textup{)}, $\alpha_m(\gamma)=\sup_x\sum_{y\ne x}C_{xy}(\gamma)e^{m\,d(x,y)}$ and $\alpha^\sharp=\alpha_0$, as in Lemmas~\ref{lem:dobstab} and~\ref{lem:dobstabm}. Assume:
 \begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
 \item \textup{\hlink{def:axiomC}{(I1)}--\hlink{def:axiomC}{(I3)}}, i.e.\ \textup{\hlink{led:UV}{(UV)}}, \textup{(R3)} in $\|\cdot\|_{\sharp,\gamma}$ and the single inequality $\alpha^\sharp(\Phi^\infty_\diamond)\le1-\delta$ with $\|\Phi^\infty_\diamond\|_{\sharp,\gamma}<\infty$ \textup{(Hypothesis~\ref{hyp:Ddiamond})};
@@ -844,7 +844,7 @@ With $k_1$ as in Lemma~\ref{uv:lem:stepcount}, $k_c-k_1\le K_1$ with $K_1$ indep
 \noindent Heuristic readings of (Entry), through roughening and through adiabatic continuity on $\R^3\times S^1$, are in Remark~\ref{sh:rem:paths}; its place in the renormalization ladder is Remark~\ref{sh:rem:images}(iii).
 
 
-\begin{theorem}[Route \textup{(P)} anchored to the projection; CONDITIONAL]\label{uv:thm:conditional}
+\begin{theorem}[Route \textup{(P)} anchored to the projection]\label{uv:thm:conditional}
 Assume \textup{(P-reg)}, \textup{(Rem)}, \textup{(Scale)}, \textup{(Entry)}, \textup{\hlink{hyp:WS}{(WS$_k$)}} for $k<K$ and \textup{(F)}, and \textup{\hlink{w:hyp:Ustar}{(U$_*$)}} at $a_\diamond=L^Ka_*$ with $\sup_k\alpha_m(\Phi^\diamond_k)\le A<\infty$. Then:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt]
 \item $k_1-k_*$ and $k_c-k_1$ are bounded uniformly in $a$, and $a_\diamond$ is a physical length, $c\,L^K\le\Lambda a_\diamond\le C\,L^K$;
@@ -886,11 +886,11 @@ Hypothesis~\ref{hyp:Ddiamond} is an \emph{entry} statement: the effective intera
 
 Throughout, $\ell_j=L^j\ell_1$ for a fixed physical scale $\ell_1$ and blocking factor $L$, $\Phi^{(a)}_{\ell}$ is the effective block interaction at physical scale $\ell$ for bare spacing $a$, and $\alpha^\sharp$, $\alpha_m$, $\|\cdot\|_{\sharp,\gamma}$ are as in Corollary~\ref{cor:marginGap}.
 
-\begin{hypothesis}[\textup{(G$^{\mathrm{win}}$)}, Gibbs property on a window; OPEN]\label{dw:hyp:Gwin}
+\begin{hypothesis}[\textup{(G$^{\mathrm{win}}$)}, Gibbs property on a window]\label{dw:hyp:Gwin}
 There are physical scales $0<\ell_1\le\ell_2$ and $a_0>0$ such that for every $a\le a_0$ and every block scale $\ell\in[\ell_1,\ell_2]$ of the form $L^ja_*$, the block law of the Wilson measure at $\ell$, on every finite torus and with every boundary condition, is Gibbs for an interaction $\Phi^{(a)}_\ell$.
 \end{hypothesis}
 
-\begin{hypothesis}[\textup{(D$^{\mathrm{win}}_\diamond$)}, entry on a window; OPEN, conditional on \textup{(G$^{\mathrm{win}}$)}]\label{dw:hyp:Dwin}
+\begin{hypothesis}[\textup{(D$^{\mathrm{win}}_\diamond$)}, entry on a window, conditional on \textup{(G$^{\mathrm{win}}$)}]\label{dw:hyp:Dwin}
 Assume \textup{(G$^{\mathrm{win}}$)}. There are $\delta>0$, $\gamma>0$ and $A_*<\infty$ such that for every $a\le a_0$ there is a block scale $\ell_\diamond(a)\in[\ell_1,\ell_2]$ with
 \[
 \alpha^\sharp\big(\Phi^{(a)}_{\ell_\diamond(a)}\big)\le1-\delta,\qquad \big\|\Phi^{(a)}_{\ell_\diamond(a)}\big\|_{\sharp,\gamma}\le A_*,
@@ -898,7 +898,7 @@ Assume \textup{(G$^{\mathrm{win}}$)}. There are $\delta>0$, $\gamma>0$ and $A_*<
 both uniformly over finite tori and boundary conditions. One successful scale per bare spacing is required; the scale may depend on $a$, but only within $[\ell_1,\ell_2]$.
 \end{hypothesis}
 
-\begin{theorem}[Window entry $\Rightarrow$ gap on block observables; CONDITIONAL]\label{dw:thm:gap}
+\begin{theorem}[Window entry $\Rightarrow$ gap on block observables]\label{dw:thm:gap}
 Assume \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)}, and put
 \[
 m_{\mathrm W}:=\min\Big\{\gamma,\ \frac{\gamma\delta}{2A_*}\Big\}.
@@ -917,28 +917,28 @@ Then for every $a\le a_0$, uniformly in $a$ and in the spatial volume:
 Fix $a\le a_0$ and write $\Phi=\Phi^{(a)}_{\ell_\diamond(a)}$. (i) As in the proof of Corollary~\ref{cor:marginGap}(i), $e^{md}-1\le\frac m\gamma(e^{\gamma d}-1)$ for $0<m\le\gamma$, so $\alpha_m(\Phi)\le\alpha^\sharp(\Phi)+\frac m\gamma\alpha_\gamma(\Phi)\le1-\delta+\frac m\gamma A_*\le1-\delta/2$ at $m=m_{\mathrm W}$, using $\alpha_\gamma(\Phi)\le\|\Phi\|_{\sharp,\gamma}\le A_*$. (ii) The proof of Corollary~\ref{cor:marginGap}(ii) uses only that the weighted row sums of the influence matrix are at most some $\alpha<1$, and the Gibbs property at the scale considered; here $\alpha=1-\delta/2$ and the Gibbs property is \textup{(G$^{\mathrm{win}}$)} at $\ell_\diamond(a)$, so $\sum_n C^n$ has weighted row sums at most $2/\delta$. (iii) The proof of Corollary~\ref{cor:marginGap}(iii) uses reflection positivity, Lemma~\ref{lem:slab} at the block scale and the spectral theorem, at the fixed spacing $a$; it applies with $\ell_\diamond$ replaced by $\ell_\diamond(a)$. The constants $m_{\mathrm W}$ and $2/\delta$ do not depend on $a$, and $\ell_\diamond(a)\le\ell_2$. None of the three steps uses the limit $\Phi^\infty_\diamond$ or the convergence \textup{(R3)}.
 \end{proof}
 
-\begin{proposition}[Fixed scale $\Rightarrow$ window; PROVED implication]\label{dw:prop:fixed}
+\begin{proposition}[Fixed scale $\Rightarrow$ window]\label{dw:prop:fixed}
 Assume \textup{\hlink{led:UV}{(UV)}}, \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} with constants $\delta,\gamma$, \textup{(R3)} and \textup{\hlink{uv:G}{(G)}}. Then \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)} hold with $\ell_1=\ell_2=\ell_\diamond$, margin $\delta/2$, and $A_*=\|\Phi^\infty_\diamond\|_{\sharp,\gamma}+\sup_{a\le a_0}\varepsilon_a$. With margin $\delta/2$, $m_{\mathrm W}$ equals the $m_{\mathrm D}=\min\{\gamma,\gamma\delta/(4A)\}$ of Corollary~\ref{cor:marginGap}, with $A$ replaced by its supremum over $a\le a_0$.
 \end{proposition}
 \begin{proof}
 \textup{(G)} is \textup{(G$^{\mathrm{win}}$)} with $\ell_1=\ell_2=\ell_\diamond$. The continuity step of Theorem~\ref{thm:dobclosure} gives $\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta/2$ for $a\le a_0$, and $\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le\|\Phi^\infty_\diamond\|_{\sharp,\gamma}+\varepsilon_a$, with $\varepsilon_a\to0$ by \textup{(R3)}, so the supremum is finite after shrinking $a_0$.
 \end{proof}
 
-\begin{proposition}[Reduction~A $\Rightarrow$ window; PROVED implication]\label{dw:prop:redA}
+\begin{proposition}[Reduction~A $\Rightarrow$ window]\label{dw:prop:redA}
 Assume the hypotheses of Corollary~\ref{cor:finitewindow}: \hlink{uv:P0}{(P$_0$)} uniformly in $a\le a_0$, \hlink{hyp:WS}{(WS$_0$)}--\hlink{hyp:WS}{(WS$_{K-1}$)} and \textup{(F)}. Then \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)} hold with $\ell_1=\ell_2=\ell_\diamond=L^Ka_*$, the margin $\delta$ supplied by \textup{(F)}, and $A_*=\sup_{c\in B_K}\|A_c\|_{\sharp,\gamma}+\varepsilon_K$.
 \end{proposition}
 \begin{proof}
 Corollary~\ref{cor:finitewindow} gives, for every $a\le a_0$, $\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta$ and $\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le\sup_{c\in B_K}\|A_c\|_{\sharp,\gamma}+\varepsilon_K$. Each \hlink{hyp:WS}{(WS$_k$)} includes Gibbsianness of the image (Remark~\ref{rem:finitewindow}), which gives \textup{(G$^{\mathrm{win}}$)} at $\ell_\diamond$.
 \end{proof}
 
-\begin{lemma}[Affine contraction $\Rightarrow$ bounded entry; PROVED]\label{dw:lem:affine}
+\begin{lemma}[Affine contraction $\Rightarrow$ bounded entry]\label{dw:lem:affine}
 Let $x_0,\dots,x_{J_0}$ be nonnegative numbers with $x_0\le A_0$, and suppose there are $0<\kappa\le1$ and $E\ge0$ with $x_{j+1}\le(1-\kappa)x_j+E$ for $0\le j<J_0$. Let $\varepsilon_*>0$ with $E\le\kappa\varepsilon_*/2$, put $c=\kappa\varepsilon_*/2$ and $J:=\lceil(A_0-\varepsilon_*)/c\rceil_+$. Then for $0\le j<J_0$: \textup{(AC1)} $x_{j+1}\le x_j-c$ whenever $x_j>\varepsilon_*$, and \textup{(AC2)} $x_j\le\varepsilon_*$ implies $x_{j+1}<\varepsilon_*$. If $J\le J_0$, then $x_j\le\varepsilon_*$ for every $j$ with $J\le j\le J_0$. The same conclusions hold, with $c=(\kappa-\eta)\varepsilon_*$, under the relative form $x_{j+1}\le(1-\kappa+\eta)x_j$, $0\le\eta<\kappa$, for $0\le j<J_0$. Nothing is asserted about indices beyond $J_0$.
 \end{lemma}
 \begin{proof}
 If $x_j>\varepsilon_*$, then $x_{j+1}\le x_j-\kappa x_j+\kappa\varepsilon_*/2\le x_j-\kappa\varepsilon_*/2$. If $x_j\le\varepsilon_*$, then $x_{j+1}\le(1-\kappa)\varepsilon_*+\kappa\varepsilon_*/2=(1-\kappa/2)\varepsilon_*<\varepsilon_*$, using $1-\kappa\ge0$. Suppose $J\le J_0$. If $x_i>\varepsilon_*$ for all $i<J$, then by \textup{(AC1)} $x_J\le A_0-Jc\le\varepsilon_*$; so some $j_*\le J$ has $x_{j_*}\le\varepsilon_*$, and \textup{(AC2)}, applied at the indices $j_*\le j<J_0$ where the recurrence holds, keeps $x_j\le\varepsilon_*$ for $j_*\le j\le J_0$. For the relative form, $x_{j+1}\le x_j-(\kappa-\eta)x_j$ gives the decrement $(\kappa-\eta)\varepsilon_*$ while $x_j\ge\varepsilon_*$, and $x_{j+1}\le x_j$ always.
 \end{proof}
 
-\begin{corollary}[A second route: persistence; CONDITIONAL]\label{dw:cor:persist}
+\begin{corollary}[A second route: persistence]\label{dw:cor:persist}
 Let $\kappa,E,\varepsilon_*,A_0$ be independent of $a\le a_0$, with $E\le\kappa\varepsilon_*/2$ and $\varepsilon_*\le1-\delta$, and put $J=\lceil(A_0-\varepsilon_*)/c\rceil_+$, $c=\kappa\varepsilon_*/2$. Assume, for every $a\le a_0$: \textup{(G$^{\mathrm{win}}$)} at the scales $\ell_j$, $0\le j\le J$, so that $x_j(a):=\sup\alpha^\sharp\big(\Phi^{(a)}_{\ell_j}\big)$, the supremum over finite tori and boundary conditions, is defined there; $x_0(a)\le A_0$; the recurrence $x_{j+1}(a)\le(1-\kappa)x_j(a)+E$ for $0\le j<J$; and $\|\Phi^{(a)}_{\ell_J}\|_{\sharp,\gamma}\le A_*$. Then \textup{(D$^{\mathrm{win}}_\diamond$)} holds with $\ell_\diamond(a)=\ell_1=\ell_2=\ell_J=L^J\ell_1$. In particular the entry condition holds at the terminal scale $\ell_J$. The affine recurrence also gives persistence for subsequent blocking indices for which its hypotheses continue to hold.
 \end{corollary}
 \begin{proof}
@@ -965,7 +965,7 @@ Let $\{A_c\}_{c\in B}$ be a chart of block interactions, as in \hlink{uv:P0}{(P$
 \lambda_\varepsilon=\tfrac12\big(3e^{2\varepsilon}-1\big),\qquad q_\varepsilon=2\varepsilon e^{4\varepsilon}.
 \]
 
-\begin{proposition}[Chart decrement criterion; PROVED]\label{cd:prop:crit}
+\begin{proposition}[Chart decrement criterion]\label{cd:prop:crit}
 Let $\Phi_j=A_{c_j}+R_j$ and $\Phi_{j+1}=A_{c_{j+1}}+R_{j+1}$ with $\|R_j\|_{\sharp,0},\|R_{j+1}\|_{\sharp,0}\le\varepsilon$, and $x=\alpha^\sharp(\Phi)$. Then
 \[
 x_{j+1}\le\lambda_\varepsilon\,w(c_{j+1})+q_\varepsilon,\qquad x_j\ge\frac{w(c_j)-q_\varepsilon}{\lambda_\varepsilon}.
@@ -1001,7 +1001,7 @@ $w_{\mathrm{num}}$ & 0.076 & 0.38 & 0.76 & 1.52 & 3.77 & 7.22 & 13.6 & 14.2 & 16
 The leading term at small $\beta$ is exact: $w(\beta)=18\cdot\frac4{3\pi}\beta+O(\beta^2)$, since the first-order influence is $\frac\beta2\E_{\mathrm{Haar}}|\langle u,A-A'\rangle|$, maximal at $|A-A'|=2$ with $\E|u_1|=\frac4{3\pi}$. Hence $\beta_D\approx\pi/24\approx0.13$ is a \emph{linearized} threshold estimate, not an established critical coupling. As $\beta\to\infty$, $w\to18$ (Proposition~\ref{w:prop:finefail}). Consequences: \textup{(i)} the numerical values establish failure of the Dobrushin condition wherever they exceed $1$; \textup{(ii)} they do not establish the location of the threshold; \textup{(iii)} a lower bound on $\mathcal G_j$ needs a lower bound on $w$ at $c_j$ and an upper bound at $c_{j+1}$, which numerical maximization does not supply; \textup{(iv)} near $\beta=2.5$ one blocking step at the one-loop rate ($L=2$, $\Delta\beta\approx0.26$) lowers $w_{\mathrm{num}}$ by about $0.5$, a relative decrease of about $0.03$, which tends to $0$ as $\beta\to\infty$. So an affine contraction in $\alpha^\sharp$ with a uniform $\kappa$ cannot hold above the crossover; there the controlled quantity is $u_k$ (Lemma~\ref{uv:lem:stepcount}).
 \end{remark}
 
-\begin{hypothesis}[\textup{(CR$_\varepsilon$)}, chart remainder on the crossover window; OPEN]\label{cd:hyp:CR}
+\begin{hypothesis}[\textup{(CR$_\varepsilon$)}, chart remainder on the crossover window]\label{cd:hyp:CR}
 There are a finite-dimensional chart $\{A_c\}_{c\in B}$, a finite sequence of steps $k_1\le j<k_1+K$ starting where Lemma~\ref{uv:lem:stepcount} stops ($g_{k_1}\ge g_1$), and $\varepsilon>0$ such that, for every $a\le a_0$, every finite torus and every boundary condition, the exact blocked interaction satisfies $\Phi_j=A_{c_j}+R_j$ with $c_j\in B$, $\|R_j\|_{\sharp,0}\le\varepsilon$, the criterion of Proposition~\ref{cd:prop:crit} with a common $c>0$ at each step, $\alpha^\sharp(\Phi_{k_1+K})\le1-\delta$, and $\|\Phi_{k_1+K}\|_{\sharp,\gamma}\le A_*$.
 \end{hypothesis}
 
@@ -1034,11 +1034,11 @@ Fix $\delta>0$, $\gamma>0$ and $A_*<\infty$. For a bare spacing $a$, call the de
 both uniformly over tori and boundary conditions. Put $K(a):=\inf\{k\ge0:\ k\text{ admissible}\}$, with $\inf\emptyset=\infty$, and $\ell_{\mathrm{entry}}(a):=L^{K(a)}a$. The Gibbs property is part of admissibility, so it holds at $K(a)$ by definition and is never inferred from another depth. The margin $\delta$ is fixed in the definition, so it is not reduced at the first entry.
 \end{definition}
 
-\begin{hypothesis}[\textup{(Entry)}, scale-free entry; OPEN]\label{sf:hyp:entry}
+\begin{hypothesis}[\textup{(Entry)}, scale-free entry]\label{sf:hyp:entry}
 There are $\delta>0$, $\gamma>0$, $A_*<\infty$ and $a_0>0$ such that $K(a)<\infty$ for every $a\le a_0$.
 \end{hypothesis}
 
-\begin{theorem}[Scale-free gap on block observables; CONDITIONAL on \textup{(Entry)}]\label{sf:thm:gap}
+\begin{theorem}[Scale-free gap on block observables, under \textup{(Entry)}]\label{sf:thm:gap}
 Assume \textup{(Entry)} and put $c_*:=\min\{\gamma,\gamma\delta/(2A_*)\}$. Then for every $a\le a_0$, uniformly in $a$ and in the spatial volume, conclusions \textup{(i)}--\textup{(ii)} of Theorem~\ref{dw:thm:gap} hold at the scale $\ell_{\mathrm{entry}}(a)$ with $m_{\mathrm W}$ replaced by $c_*$, and
 \[
 \Spec(H_a)\subset\{0\}\cup\big[c_*/\ell_{\mathrm{entry}}(a),\infty\big)
@@ -1049,7 +1049,7 @@ on the closure of the centred block-observable vectors at scale $\ell_{\mathrm{e
 The proof of Theorem~\ref{dw:thm:gap} is carried out at one fixed spacing $a$ and one block scale. Steps (i)--(iii) use $\alpha^\sharp\le1-\delta$, $\|\cdot\|_{\sharp,\gamma}\le A_*$, the Gibbs property at that scale, reflection positivity and Lemma~\ref{lem:slab}, all at fixed $a$. They do not use $\ell_\diamond(a)\in[\ell_1,\ell_2]$. That condition enters only in the final infimum of Theorem~\ref{dw:thm:gap}(iii), which is not claimed here. Apply those steps at $\ell_{\mathrm{entry}}(a)$.
 \end{proof}
 
-\begin{proposition}[Relation to the window form; PROVED]\label{sf:prop:window}
+\begin{proposition}[Relation to the window form]\label{sf:prop:window}
 \textup{(i)} \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)} imply \textup{(Entry)} with the same $\delta,\gamma,A_*$, and $\ell_{\mathrm{entry}}(a)\le\ell_\diamond(a)\le\ell_2$.
 \textup{(ii)} Conversely, \textup{(Entry)} together with $\sup_{a\le a_0}\ell_{\mathrm{entry}}(a)<\infty$ and $\inf_{a\le a_0}\ell_{\mathrm{entry}}(a)>0$ implies \textup{(D$^{\mathrm{win}}_\diamond$)} with $\ell_\diamond(a)=\ell_{\mathrm{entry}}(a)$, $\ell_1=\inf_a\ell_{\mathrm{entry}}(a)$ and $\ell_2=\sup_a\ell_{\mathrm{entry}}(a)$, and the Gibbs property at those scales. It does not imply \textup{(G$^{\mathrm{win}}$)} at the other scales of the window.
 \textup{(iii)} The conclusion of Theorem~\ref{sf:thm:gap} gives a gap in physical units, $\inf_a m_{\mathrm{entry}}(a)>0$, exactly when $\sup_a\ell_{\mathrm{entry}}(a)<\infty$.
@@ -1058,7 +1058,7 @@ The proof of Theorem~\ref{dw:thm:gap} is carried out at one fixed spacing $a$ an
 (i) The block scale $\ell_\diamond(a)$ of \textup{(D$^{\mathrm{win}}_\diamond$)} is of the form $L^ja_*$. \textup{(G$^{\mathrm{win}}$)} gives the Gibbs property at that scale itself, and \textup{(D$^{\mathrm{win}}_\diamond$)} gives the two bounds there. So that depth is admissible in the sense of Definition~\ref{sf:def:entry}, $K(a)$ is finite, and the first admissible depth is no later. No Gibbs property is transferred between depths. (ii) The two conditions of \textup{(D$^{\mathrm{win}}_\diamond$)} hold at $\ell_{\mathrm{entry}}(a)$ by definition, and that scale lies in $[\ell_1,\ell_2]$ by the choice of $\ell_1,\ell_2$. (iii) The lower bound $c_*/\ell_{\mathrm{entry}}(a)$ is bounded below in $a$ if and only if $\ell_{\mathrm{entry}}$ is bounded above.
 \end{proof}
 
-\begin{proposition}[Fixed-depth weak coupling: no entry at bounded depth; PROVED]\label{sf:prop:fwc}
+\begin{proposition}[Fixed-depth weak coupling: no entry at bounded depth]\label{sf:prop:fwc}
 Let $d=4$, $L\ge3$, $k\ge0$, and let $\Lambda$ be a block torus of side $m\ge3$ at depth $k$, so the fine torus has side $mL^k$. Let the fine measure be the Wilson measure with coefficient $\beta$, and suppose the block law at depth $k$ on $\Lambda$ has a specification $\gamma^{(\beta)}$, that is, a regular version of its single-bond conditional laws. Then for every bond $x$ of $\Lambda$,
 \[
 \sum_{y\ne x}C_{xy}\big(\gamma^{(\beta)}\big)\ \ge\ 2-\kappa_k(\beta),\qquad \kappa_k(\beta)\to0\quad(\beta\to\infty),
@@ -1085,14 +1085,14 @@ and $\theta(\beta)\to0$, with $\varepsilon,c$ and the Haar ratio fixed independe
 \emph{Step 4: conclusion.} Let $\nu$ be the law of $V_x$ given $B_\varepsilon$, so $\nu=\int\gamma_x(\cdot\mid\eta)\,\mu(d\eta\mid B_\varepsilon)$ and $\nu(B_r(\mathbf 1))\ge1-\theta$. By Step 1, $\int\gamma_x(\cdot\mid\tau_g\eta)\,\mu(d\eta\mid B_\varepsilon)=(\ell_g)_*\nu$, which gives mass at least $1-\theta$ to $B_r(g)$, disjoint from $B_r(\mathbf 1)$. So the two averaged laws are at total variation at least $1-2\theta$. Total variation of averages is at most the average of total variations, so some $\eta$ has $\|\gamma_x(\cdot\mid\eta)-\gamma_x(\cdot\mid\tau_g\eta)\|_{\mathrm{TV}}\ge1-2\theta$, and Step 2 gives $\sum_{y\ni v,y\ne x}C_{xy}\ge1-2\theta$. The same argument at $v'$ gives the second $1-2\theta$. Put $\kappa_k=4\theta$.
 \end{proof}
 
-\begin{corollary}[Entry depth diverges; PROVED]\label{sf:cor:depth}
+\begin{corollary}[Entry depth diverges]\label{sf:cor:depth}
 Let $\beta(a)\to\infty$ as $a\to0$, and fix $\delta>0$, $\gamma>0$, $A_*$. For every $k$ there is $a_k>0$ with $K(a)>k$ for $a\le a_k$. Hence $K(a)\to\infty$ and $\widehat a(a)=L^{-K(a)}\to0$.
 \end{corollary}
 \begin{proof}
 Admissibility at depth $j$ requires $\alpha^\sharp(\Phi^{(a)}_j)\le1-\delta$ on every finite torus, in particular on a block torus of side $3$. There a Gibbs specification is a regular version of the conditional laws, so Proposition~\ref{sf:prop:fwc} gives $\alpha^\sharp\ge2-\kappa_j(\beta(a))>1-\delta$ for $a$ small. If the block law is not Gibbs at depth $j$, the depth is not admissible either. Apply this to $j=0,\dots,k$.
 \end{proof}
 
-\begin{corollary}[Spectral read-out in entry units; CONDITIONAL on \textup{(Entry)}]\label{sf:cor:spectral}
+\begin{corollary}[Spectral read-out in entry units, under \textup{(Entry)}]\label{sf:cor:spectral}
 Assume \textup{(Entry)}. For each $a\le a_0$ let $F_a$ be a bounded centred block observable at scale $\ell_{\mathrm{entry}}(a)$ with $\|F_a\|_\infty\le1$, put $\widehat C_a(s):=\langle\psi_{F_a},e^{-s\,\ell_{\mathrm{entry}}(a)H_a}\psi_{F_a}\rangle$, and let $\widehat\mu_a$ be its spectral measure in the rescaled variable $\widehat\lambda=\ell_{\mathrm{entry}}(a)\lambda$. Then:
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
 \item $\operatorname{supp}\widehat\mu_a\subset[c_*,\infty)$ and $\widehat\mu_a([c_*,\infty))\le1$ for every $a\le a_0$;
@@ -1148,7 +1148,7 @@ Status: (a) is a consequence of Definition~\ref{sf:def:entry} and Corollary~\ref
 \subsubsection{One leaf: the renormalization-condition trajectory}\label{rc:sec}
 This subsection follows a single route and states its inputs as one axiom. Everything else in the manuscript is compatible with that axiom; nothing here proves it.
 
-\begin{hypothesis}[\textup{(RC)}, renormalization condition; ASSUMED]\label{rc:ax}
+\begin{hypothesis}[\textup{(RC)}, renormalization condition]\label{rc:ax}
 Fix $G=SU(N)$ and $d=4$. Let $\xi(\beta)\in(0,\infty]$ be the infinite-volume correlation length of the Wilson lattice theory at coupling $\beta$, in lattice units, defined as the inverse of the largest exponential decay rate common to all bounded local observables. Then:
 \begin{enumerate}[label=\textup{(RC\arabic*)},itemsep=1pt]
 \item $\xi(\beta)<\infty$ for every $\beta>0$;
@@ -1157,7 +1157,7 @@ Fix $G=SU(N)$ and $d=4$. Let $\xi(\beta)\in(0,\infty]$ be the infinite-volume co
 \end{enumerate}
 \end{hypothesis}
 
-\begin{theorem}[Mass gap on the renormalization-condition trajectory; CONDITIONAL on \textup{(RC)}]\label{rc:thm}
+\begin{theorem}[Mass gap on the renormalization-condition trajectory, under \textup{(RC)}]\label{rc:thm}
 Assume \textup{(RC)}. Then the limiting theory of \textup{(RC3)} has a unique vacuum and a mass gap at least $1/\ell_0$.
 \end{theorem}
 \begin{proof}
@@ -1171,7 +1171,7 @@ Theorem~\ref{rc:thm} is PROVED as an implication. Axiom~\textup{(RC)} is ASSUMED
 \subsubsection{One leaf: confinement through the first moment}\label{cf:sec}
 This subsection follows a single route to confinement and states its inputs as one hypothesis. Everything else in the manuscript is compatible with it; nothing here proves it.
 
-\begin{hypothesis}[\textup{(CF)}, first-moment confinement; ASSUMED]\label{cf:hyp}
+\begin{hypothesis}[\textup{(CF)}, first-moment confinement]\label{cf:hyp}
 Fix $G=SU(N)$, $d=4$ and the Wilson action, and use the graft decomposition $\Delta S_{a,R}=\sum_{j=1}^{M_R}\phi_j+\mathcal E_{\partial R}$ of Proposition~\ref{prop:bridge}, with $c_1R^2\le M_R\le c_2R^2$. There are constants $c_*>0$ and $C_\partial,C<\infty$, independent of $a$, the coarse field $V$ and $R$, such that:
 \begin{enumerate}[label=\textup{(CF\arabic*)},itemsep=1pt]
 \item \emph{first moment under the twisted law:} $\sum_{j=1}^{M_R}\E_{\nu_{1,V}}\phi_j\ge c_*M_R$;
@@ -1180,7 +1180,7 @@ Fix $G=SU(N)$, $d=4$ and the Wilson action, and use the graft decomposition $\De
 \end{enumerate}
 \end{hypothesis}
 
-\begin{theorem}[Confinement on the first-moment route; CONDITIONAL on \textup{(CF)}]\label{cf:thm}
+\begin{theorem}[Confinement on the first-moment route, under \textup{(CF)}]\label{cf:thm}
 Assume \textup{(CF)}. Then, uniformly in $a$, the electric-flux tension satisfies $\rho_2^T\ge\tau/\ell^2$, every center-charged loop observable decays in Euclidean time at rate at least $\tau L_3/\ell^2$, and the Wilson-loop string tension satisfies $\sigma\ge\tau/\ell^2>0$.
 \end{theorem}
 \begin{proof}

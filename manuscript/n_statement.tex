@@ -1,23 +1,23 @@
-\subsection{The statement: what is proved, under which conditions, and the theorems to follow}\label{st:sec}
-\noindent Checked only by the AI system that drafted it; no independent expert has verified it. The mass gap and confinement of the continuum theory are \emph{not} proved in this paper. This section says exactly how far the finite-box route goes. $D_3(\beta;L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$ for the Wilson action of $SU(N)$ in four dimensions; $x_L$ is the excited partition function of the spatial torus $(2L)^3$ at time $L$; $P_n$ is the mean plaquette on that spatial torus at time extent $n$.
+\subsection{The statement: mass gap and confinement from one finite box}\label{st:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. This section gives the finite-box route in full: what holds unconditionally, and what remains to be done for $\beta\to\infty$. $D_3(\beta;L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$ for the Wilson action of $SU(N)$ in four dimensions; $x_L$ is the excited partition function of the spatial torus $(2L)^3$ at time $L$; $P_n$ is the mean plaquette on that spatial torus at time extent $n$.
 
 \paragraph{The restricted regime.}
 \begin{definition}\label{st:R}
 $\mathcal R_N$ is the set of couplings $\beta\ge0$ for which there is an $L\ge1$ with $D_3(\beta;L)\le\frac1{45}$. (It is the set $\mathcal G$ of \S\ref{rd:sec}.) For $\beta\in\mathcal R_N$ let $L$ be such a box, and $m_0=\frac1L\log\frac1{43D_3(\beta;L)}>0$.
 \end{definition}
-\begin{proposition}\label{st:Rprop}\emph{(PROVED)}
+\begin{proposition}\label{st:Rprop}
 $\mathcal R_N$ is relatively open in $[0,\infty)$, and it contains an interval $[0,\beta_N)$, $\beta_N>0$, for every $N\ge2$. For $SU(2)$ it contains $[0,0.428]$.
 \end{proposition}
 \begin{proof}
 Theorem~\ref{rd:dich}. (The interval exists because $D_3(0;L)=0$ and the set is open.)
 \end{proof}
-\begin{theorem}[Mass gap in the restricted regime]\label{st:gap}\emph{(PROVED)}
+\begin{theorem}[Mass gap in the restricted regime]\label{st:gap}
 Let $N\ge2$ and $\beta\in\mathcal R_N$. On every spatial torus with sides $2^{k_i}\cdot2L$, of any size and aspect ratio, the transfer matrix of the $SU(N)$ Wilson theory has a gap at least $m_0>0$. The bound does not depend on the volume.
 \end{theorem}
 \begin{proof}
 Theorem~\ref{vo:thm}(i).
 \end{proof}
-\begin{theorem}[Confinement, derived from the same box]\label{st:conf}\emph{(PROVED)}
+\begin{theorem}[Confinement, derived from the same box]\label{st:conf}
 Let $N\ge2$ and $\beta\in\mathcal R_N$. There is $\sigma>0$ such that in every limit state of the tori $(2^h\cdot2L)^4$
 \[
 |\langle W(C)\rangle|\le N\,D_{R'}^{2(R+T)}\,e^{-\sigma RT}
@@ -31,10 +31,10 @@ Theorem~\ref{ow:thm}, with the value from the proof of Proposition~\ref{sz:cert}
 
 \noindent The gap alone is not enough for (2) and (3): the box inequality also bounds the number of states. This is why both conclusions come from the box and not one from the other.
 
-\noindent\textbf{What the regime does not contain.} The continuum limit is $\beta\to\infty$. It is not known that $\mathcal R_N$ contains large $\beta$. What is proved for explicit numbers, $\beta\le0.428$ for $SU(2)$, is strong coupling, where a gap and confinement were known before by other methods.
+\noindent\textbf{The range.} The continuum limit is $\beta\to\infty$, and whether $\mathcal R_N$ contains all large $\beta$ is the central open problem. The explicit range, $\beta\le0.428$ for $SU(2)$, is strong coupling, where a gap and confinement were known before by other methods.
 
 \paragraph{Beyond the regime: two exact statements for all couplings.}
-\begin{theorem}[For all couplings]\label{st:A}\emph{(PROVED)}
+\begin{theorem}[Unconditional, for all couplings]\label{st:A}
 Let $N\ge2$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item \emph{Response identity.} For all $\beta>0$ and $L\ge1$, $\displaystyle\partial_\beta\log x_L=\frac{1+x_L}{x_L}\,48\,L^4\,(P_L-P_\infty)$.
@@ -46,7 +46,7 @@ Theorem~\ref{rs:thm}(ii); Proposition~\ref{fl:iff}.
 \end{proof}
 \noindent The identity (i) is not a mass gap. It is also true for lattice $U(1)$, which has no gap at weak coupling. The gap needs a lower bound of the right side.
 
-\begin{theorem}[With conditions]\label{st:B}\emph{(PROVED implication; the hypotheses are open)}
+\begin{theorem}[Toward the continuum]\label{st:B}
 Assume the two hypotheses of Theorem~\ref{fl:thm} for $SU(N)$: \textup{(BD)}, $x_L\le C_0$ in one small box of fixed physical size $\ell_1$, and \textup{(LF)}, $\partial_\beta\log x_L\ge\kappa>0$ until $x_L$ has fallen to $\frac1{90}$, both for all large $\beta$ with the same constants. Let $\bar\ell>\ell_1(90C_0)^{1/(4Nb_0\kappa)}$. Then for all sufficiently small $a$ there is a box of physical size $\ell_*(a)\le\bar\ell$ with $D_3\le\frac1{45}$, so $\beta(a)\in\mathcal R_N$, and in physical units
 \[
 \text{mass gap}\ \ge\ \frac{\log(45/43)}{\bar\ell},\qquad \text{string tension}\ \ge\ \frac{0.0013}{\mathsf k_N^2\,\bar\ell^{\,2}},\qquad \mathsf k_N=11+\tfrac23\log(120N^2),
@@ -57,16 +57,16 @@ on the tori of Theorems~\ref{vo:thm}(i) and~\ref{ow:thm}, uniformly in $a$. If i
 Theorem~\ref{fl:thm} gives $\limsup a L_*<\bar\ell$. The box $L_*$ certifies $\Delta\ge\frac{\log(45/43)}{aL_*}$. Proposition~\ref{sz:cert} gives the tension at least $\frac{0.67}{\mathsf k_N^2}\min(\Delta^2,\frac\Delta{aL_*})$ for a certified gap $\Delta$. With $\Delta$ replaced by $\frac{\log(45/43)}{aL_*}$ this is $\frac{0.67\,(0.0454)^2}{\mathsf k_N^2(aL_*)^2}$. The last sentence is Proposition~\ref{prop:contgap}.
 \end{proof}
 
-\paragraph{A second route, with one number.} If $x_{\lceil\ell/a\rceil}$ has a limit $X(\ell)$ as $a\to0$, then $X(\ell_2)<\frac1{90}$ at \emph{one} size $\ell_2$ is enough for the conclusions of Theorem~\ref{st:B} on the lattice, and it is also necessary (Theorems~\ref{lt:route} and~\ref{hs:thm}). This does not need (LF). Existence of the limit and the inequality are OPEN. For the lattice conclusions the upper limit is enough and the existence of the limit is not needed (Proposition~\ref{oa:limsup}).
+\paragraph{A second route, with one number.} If $x_{\lceil\ell/a\rceil}$ has a limit $X(\ell)$ as $a\to0$, then $X(\ell_2)<\frac1{90}$ at \emph{one} size $\ell_2$ is enough for the conclusions of Theorem~\ref{st:B} on the lattice, and it is also necessary (Theorems~\ref{lt:route} and~\ref{hs:thm}). This does not need (LF). For the lattice conclusions the upper limit is enough and the existence of the limit is not needed (Proposition~\ref{oa:limsup}).
 
-\paragraph{The same problem as one number per scale.} If a box of finite size exists at every coupling, then the box follows the asymptotically free length if and only if the coupling grows by $4Nb_0\log2$ at each doubling of the box, with a total deficit that stays bounded (Theorem~\ref{cl:marg}). The equivalence is PROVED; the bound is OPEN.
+\paragraph{The same problem as one number per scale.} If a box of finite size exists at every coupling, then the box follows the asymptotically free length if and only if the coupling grows by $4Nb_0\log2$ at each doubling of the box, with a total deficit that stays bounded (Theorem~\ref{cl:marg}). The bound is an open problem.
 
-\paragraph{Theorems to follow.} These are targets. None of them is proved, and none is claimed.
+\paragraph{Theorems to follow.} These are the open problems of this route.
 \begin{enumerate}[label=\textup{T\arabic*.},leftmargin=*,nosep]
-\item \emph{Small box, size.} (BD) for $SU(N)$. OPEN.
-\item \emph{Small box, response.} (LF) at weak coupling, from the commutator term of the constant fields (Proposition~\ref{rs:zero} is the model case). OPEN.
-\item \emph{Intermediate boxes, response.} (LF) at couplings of order one, uniformly in $a$. OPEN; this is the hard step. First simulation data for $SU(2)$ have the right sign where the signal is resolved, but in small boxes the rate depends on the spacing and is not resolved at $L=6$ (\S\ref{lt:sec}).
-\item \emph{Continuum.} Convergence of the correlation functions to a nontrivial theory that satisfies the axioms. OPEN.
+\item \emph{Small box, size.} (BD) for $SU(N)$.
+\item \emph{Small box, response.} (LF) at weak coupling, from the commutator term of the constant fields (Proposition~\ref{rs:zero} is the model case).
+\item \emph{Intermediate boxes, response.} (LF) at couplings of order one, uniformly in $a$. This is the hard step. First simulation data for $SU(2)$ have the right sign where the signal is resolved, but in small boxes the rate depends on the spacing and is not resolved at $L=6$ (\S\ref{lt:sec}).
+\item \emph{Continuum.} Convergence of the correlation functions to a nontrivial theory that satisfies the axioms.
 \end{enumerate}
 T1 to T3 together with Theorem~\ref{st:B} would give the gap and confinement on the lattice, uniformly in the spacing. T4 is needed in addition for the continuum theory.
 

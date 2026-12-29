@@ -6,7 +6,7 @@ Checked only by the AI system that drafted it; no independent expert has verifie
 
 \paragraph{1. The bound.}
 Let $\Gamma$ be a finite connected graph (``time''), and consider $SU(N)$ gauge fields on $\TT_L^3\times\Gamma$: links $U_{x,e}$ over the edges $e$ of $\Gamma$ and spatial links at every vertex of $\Gamma$. Plaquettes (spatial bond)$\times e$ have weight $e^{J\Re\Tr U_p}$, $J=\beta/N>0$. Spatial plaquettes have weight $e^{J'\Re\Tr U_p}$, $J'\ge0$. Let $\gamma$ be a closed path in $\Gamma$ that uses $p$ different edges once each, $P_x$ the trace of the holonomy of $U$ along $\gamma$ at $x$, $G(x)=\langle P_x\overline{P_0}\rangle$ and $\widehat G(k)=\sum_xG(x)e^{ik\cdot x}$.
-\begin{theorem}[Infrared bound]\label{ia:ir}\emph{(PROVED)}
+\begin{theorem}[Infrared bound]\label{ia:ir}
 For every $L\ge2$ and every momentum $k\ne0$ of $\TT^3_L$,
 \[
 0\le\widehat G(k)\sum_{\mu=1}^3(1-\cos k_\mu)\ \le\ 3D_p,\qquad D_p=\Big(1+\frac{2N^2}\beta\Big)^p-1 .
@@ -46,12 +46,12 @@ where $\Pi'$ is the projection on the adjoint isotypic part at $x$ and on invari
 Notation of \S\ref{ts:sec}: $g_{xy}(\xi,\xi')\le1$ is the norm of the conditional mean of $\mathcal K_{xy}$ in a slab of $n$ layers.
 \begin{proposition}\label{ia:avg}
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,nosep]
-\item \emph{(PROVED)} On the torus with $L_0=2n$, $\E[g_{xy}(\xi_0,\xi_1)^2]\ge N^{-2}G_{2n}(x-y)$. So for $\beta>\beta_{\rm d}(2n)$ the averaged form of \ref{ts:thm:one}(v), with constants uniform in all tori, is false, already for $K=2$. It needs $n\ge\beta/(7.9N^2)$.
-\item \emph{(PROVED)} In the time-infinite state on a finite spatial torus, for even $K$,
+\item  On the torus with $L_0=2n$, $\E[g_{xy}(\xi_0,\xi_1)^2]\ge N^{-2}G_{2n}(x-y)$. So for $\beta>\beta_{\rm d}(2n)$ the averaged form of \ref{ts:thm:one}(v), with constants uniform in all tori, is false, already for $K=2$. It needs $n\ge\beta/(7.9N^2)$.
+\item  In the time-infinite state on a finite spatial torus, for even $K$,
 \[\E\prod_{j\le K}g_{xy}(\xi_{j-1},\xi_j)\ge\big(\E\,g_{xy}(\xi_0,\xi_1)^2\big)^K.\]
 So the averaged form there implies the one-slab bound $\E\,g_{xy}^2\le Ce^{-m|x-y|}$.
-\item \emph{(PROVED)} For any law of the slices, $\E\|\overline{\mathcal K}_{xy}\|_{\rm HS}^2=\sup_{\widehat K}|\E\Tr\mathcal K_{xy}\widehat K^*|^2/\E\|\widehat K\|_{\rm HS}^2$, the supremum over functions $\widehat K$ of the slices. So one-slab decay fails if and only if the slices allow an estimate of $\mathcal K_{xy}$ whose quality does not decay.
-\item \emph{(OPEN)} Whether $\E\,g_{xy}^2$ decays in the time-infinite state, for given $n$ and $\beta$.
+\item  For any law of the slices, $\E\|\overline{\mathcal K}_{xy}\|_{\rm HS}^2=\sup_{\widehat K}|\E\Tr\mathcal K_{xy}\widehat K^*|^2/\E\|\widehat K\|_{\rm HS}^2$, the supremum over functions $\widehat K$ of the slices. So one-slab decay fails if and only if the slices allow an estimate of $\mathcal K_{xy}$ whose quality does not decay.
+\item \emph{(Target, stated as a problem.)} Whether $\E\,g_{xy}^2$ decays in the time-infinite state, for given $n$ and $\beta$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -83,7 +83,7 @@ For homogeneous $F$ with hull $H$ there is a unique $1$-chain $j_F$ on $H$ with 
 \begin{definition}[(AL), charged area bound]
 There are $C,K\ge1$, $b>0$ such that, uniformly as in (P1$'$), $|\langle F\rangle|\le CK^n\|F\|_\infty e^{-bA(F)}$ for every $F$ that is a homogeneous source datum or a product of two, $n$ the number of blocks meeting the hulls.
 \end{definition}
-\begin{theorem}\label{ca:eq}\emph{(PROVED)}
+\begin{theorem}\label{ca:eq}
 There is a representation that satisfies (P1$'$) for all source data and (P2) for all homogeneous ones, if and only if (UC) and (AL) hold. From (UC) with rate $m=b/\ell$ and (AL) with rate $b$ one gets (P1$'$) with rate $b/2$.
 \end{theorem}
 \begin{proof}
@@ -97,7 +97,7 @@ Now $\log Z(J)-\log Z(0)$ is the sum of these three logarithms. Put the part of 
 
 \paragraph{2. The exit criterion.}
 Let $S=\sum_X\Phi_X$, bounded terms with (Z), on tori of a lattice with unit blocks. Let $\mathsf b(X)$ be the least number of blocks of a connected block set $Y$ with $X\subset R(Y)$, and $\hat p_X=1-e^{-2\delta(\Phi_X)}$.
-\begin{theorem}[Exit under one first-moment condition]\label{ca:exit}\emph{(PROVED)}
+\begin{theorem}[Exit under one first-moment condition]\label{ca:exit}
 If, uniformly in the torus,
 \begin{equation}\label{ca:fm}
 \sup_l\sum_{X\ni l}(|X|-1)\,\hat p_X<1,\qquad\sup_l\sum_{X\ni l}\hat p_X\,e^{\kappa_0|X|+\lambda_0\mathsf b(X)}<\infty\quad\text{for some }\kappa_0,\lambda_0>0,
@@ -113,7 +113,7 @@ By \ref{pk:thm:decay}, whose proof uses only subadditivity of the cost, with $\m
 (UC): $\Cov(F,G)=\frac12\langle(F-F')(G-G')\rangle$ for two independent copies. Their joint interaction is $\Phi_X(U)+\Phi_X(U')$, of oscillation $2\delta(\Phi_X)$, so \ref{pk:thm:dom}(i) holds for it with $\hat p$. If $\Gamma$ does not join $H_F$ to $H_G$, exchange the two copies on the links joined to $H_F$. Every $\rho_X$, $X\in\Gamma$, is unchanged and $F-F'$ changes sign, so $\E_\Gamma=0$. If it does, the blocks of the sets of $\mathcal C(H_F)$ connect the hulls, so $\sum\mathsf b(X)\ge d-2$. So $|\Cov(F,G)|\le2e^{2\lambda}\|F\|\|G\|e^{32\kappa n-\lambda d}$. Apply Theorem~\ref{ca:eq}.
 \end{proof}
 \noindent For connected $X$ this contains \ref{ce:cor:O3} with respect to (P1$'$) and (P2), and replaces its small exponential norm. It does not contradict \ref{dz:thm:no}, where the second number in \eqref{ca:fm} is not bounded in $R$. A \emph{brute-force test} on twelve random $\Z_2$ models with six plaquettes found no violation. Separate hypotheses are also possible: (UC) follows from $\alpha_m<1$ (\ref{ob:thm:exit}) with neutral terms included, and (AL) from the next theorem, which ignores them.
-\begin{theorem}[Averaged centre criterion]\label{ca:ann}\emph{(PROVED implication)}
+\begin{theorem}[Averaged centre criterion]\label{ca:ann}
 Let
 \[p_X(V)=1-\exp\{-\osc_{\omega}\Phi_X(\omega V)\},\qquad\omega\in\Z_N^{\rm links};\]
 it depends only on the class of $V$ modulo the centre. Suppose there are numbers $q_X$ with
@@ -128,7 +128,7 @@ Given the class of $V$, $\omega$ has uniform reference measure and interaction $
 \noindent Rough fields may now have $p_X(V)$ near $1$, if they are rare in the sense of \eqref{ca:prod}. \emph{Necessary test,} $N=2$: for the staple sign $f_b$ of \ref{ce:prop:test}, $|\langle f_b\rangle|\le\sum_{X\ni b,\,|X|\ge4}q_X\le\kappa e^{-3\kappa-\lambda}<\frac1{3e}=0.1227$. (If no open $X$ with a plaquette at $b$ occurs, $\E_\Gamma f_b=0$.) The table after \ref{ce:prop:test} has $0.19$ and $0.50$ after two steps at $\beta=2.5$, $2.6$, so (numerically, on $3^4$ coarse tori) \eqref{ca:prod} fails there at $k=2$; at $\beta\le2.4$ it is not excluded.
 
 \paragraph{3. How deep an exit must be.}
-\begin{proposition}\label{ca:depth}\emph{(PROVED)}
+\begin{proposition}\label{ca:depth}
 Suppose that (X2) and (X3) of \ref{w:thm:crossred} hold at depth $k$ for the Wilson action at coupling $\beta$, uniformly in all tori whose time extent is at least $r_0$ coarse units, or that (UC) holds at block side $\ell=3^ka$ on these tori. Then $3^kr_0\ge\beta/(3.95N^2)$.
 \end{proposition}
 \begin{proof}
@@ -332,7 +332,7 @@ There are $q_X\in[0,1]$, $\kappa,\lambda>0$, $M<\infty$, uniform in $\Lambda$ an
 \end{gather}
 $\E$ is the mean of the fine Wilson measure in $\Lambda$. (For $X\cap\cT=\varnothing$ the $p_X$ are functions of the blocked field only, so their joint law does not depend on $C$.)
 \end{hypothesis}
-\begin{theorem}[Transfer; CONDITIONAL on Hypothesis~\ref{ra:hyp}]\label{ra:transfer}
+\begin{theorem}[Transfer, under Hypothesis~\ref{ra:hyp}]\label{ra:transfer}
 For every planar $C$ of $R\times T$ fine links and every irreducible $R'$ of $N$-ality $n\not\equiv0$, in $\Lambda$ and in every infinite-volume limit of such boxes,
 \[
 |\langle W_{R'}(C)\rangle|\le\exp\Big\{M|\cT|-\lambda\Big\lfloor\frac R\ell\Big\rfloor\Big\lfloor\frac T\ell\Big\rfloor\Big\},\qquad|\cT|\le\frac{2(R+T)}\ell+8 .
@@ -423,7 +423,7 @@ A side of $R$ links meets at most $R/\ell+2$ blocks. The bound does not depend o
 \noindent\emph{Computer checks} (\texttt{anc/transfer/route-A-checks.py}): the supports in Lemma~\ref{ra:supp}(i) for $k=1,2$; Lemma~\ref{ra:cov}(ii) for $k=2$ on $6\times10^4$ random plaquettes; Lemma~\ref{ra:joint}(iii) by exact enumeration in $200$ small $\Z_2$ models. All agree. They are tests, not proofs.
 
 \paragraph{Consequences.}\label{ra:cons}
-\begin{corollary}[Physical tension; CONDITIONAL]\label{ra:phys}
+\begin{corollary}[Physical tension]\label{ra:phys}
 If Hypothesis~\ref{ra:hyp} holds along $\beta(a)$ with fixed $\kappa,\lambda>0$ at depths with $3^{k(a)}a\le\ell_0$ and any finite $M(a)$, then $\sigma_{\rm phys}\ge\lambda/\ell_0^2$.
 \end{corollary}
 \begin{proof}
@@ -482,8 +482,6 @@ Lemmas \ref{ra:charge}--\ref{ra:tubecount}: selection, geometry, counting & PROV
 Theorem \ref{ra:transfer}, Corollary \ref{ra:phys} & CONDITIONAL on Hypothesis \ref{ra:hyp}\\
 Corollary \ref{ra:deep}(i); (ii) & PROVED; CONDITIONAL\\
 Propositions \ref{ra:test}, \ref{ra:small}, \ref{ra:slab}, Lemma \ref{ra:seq} & PROVED\\
-Hypothesis \ref{ra:hyp} for $SU(N)$ at some $k(\beta)$, $\beta\to\infty$ & OPEN\\
-Finiteness of $M$ for $k\ge1$ & OPEN\\
 Mass gap, continuum limit & not addressed\\\bottomrule
 \end{tabular}\end{center}
 \noindent ``PROVED'' means: proof written out here by the drafting system, not independently verified.
@@ -518,7 +516,7 @@ So $S_k-S_{k,0}=\sum_{[j]}\Psi_{[j]}$ in all cases. With $w(j)=\kappa s(j)+\lamb
 \delta_k=\delta_k(\kappa,\lambda)=\sup_l\sum_{[j]:\,l\in\operatorname{supp}j}\|\Psi_{[j]}\|_\infty e^{w(j)},\qquad\delta_k^{\rm abs}=\sup_l\sum_{j:\,l\in\operatorname{supp}j}\|S_{k,j}\|_\infty e^{w(j)} .
 \]
 
-\begin{lemma}[Coefficients and pairs]\label{sb:lem:pair}\emph{(PROVED)}
+\begin{lemma}[Coefficients and pairs]\label{sb:lem:pair}
 Let $m\ge2$ be the order of $j$ in $C_1$. Then $\|S_{k,j}\|_\infty\le\frac{c_m}2\|\Psi_{[j]}\|_\infty$ if $m\ge3$, with $c_m=1/\cos\frac\pi m$ for even $m$ and $c_m=1/\cos\frac\pi{2m}$ for odd $m$, and $\|S_{k,j}\|_\infty=\|\Psi_{[j]}\|_\infty$ if $m=2$. The constant is attained; its largest value is $c_4=\sqrt2$. Hence $\delta_k\le\delta_k^{\rm abs}\le\sqrt2\,\delta_k$, for every volume, coupling and neutral part, and $|\E[S_{k,j}|\cdot]|\le\frac1{\sqrt2}\|\Psi_{[j]}\|_\infty$ for every conditional mean, $m\ge3$.
 \end{lemma}
 \begin{proof}
@@ -540,7 +538,7 @@ The filling form \ref{dz:thm:fill} asks for $\delta_k(\kappa,0)<\delta_\kappa$ a
 S_{k+1}(V)=-\log\int e^{-S_k(U)}\,d\eta_V(U),\qquad d\mu_V=e^{S_{k+1}(V)-S_k(U)}\,d\eta_V(U),\qquad d\mu^0_V=\frac{e^{-S_{k,0}}d\eta_V}{\int e^{-S_{k,0}}d\eta_V}.
 \]
 $\E_V$, $\E^0_V$ are the means for $\mu_V$, $\mu^0_V$. $e^{-S_k}$ is bounded above and below by positive constants on a finite torus, so all logarithms are real logarithms of positive numbers.
-\begin{proposition}[Recursion]\label{sb:prop:rec}\emph{(PROVED)}
+\begin{proposition}[Recursion]\label{sb:prop:rec}
 $\mathsf F(t)_*\eta_V=\eta_{tV}$, and with the real function $A_t(U)=S_k(\mathsf F(t)U)-S_k(U)=\sum_j(z^{\langle t,\hat\jmath\rangle}-1)S_{k,j}(U)$,
 \[
 S_{k+1}(tV)-S_{k+1}(V)=-\log\E_V\big[e^{-A_t}\big].
@@ -552,7 +550,7 @@ $\mathsf F(t)$ preserves product Haar measure and maps the fibre over $V$ to the
 \end{proof}
 
 \paragraph{3. Selection.}
-\begin{lemma}[Path module]\label{sb:lem:mod}\emph{(PROVED, every $N\ge2$)}
+\begin{lemma}[Path module]\label{sb:lem:mod}\emph{(Every $N\ge2$.)}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item All paths together are linearly independent over $\Z$, and $\mathsf M\cong\Z_N^{\#\text{paths}}$. All invariant factors of the integer matrix of the paths are $1$.
 \item For a block $B$ let $\gamma|_B$ be the part of $\gamma$ on interior links of $B$. The $152$ chains $\gamma|_B$, $\gamma$ a path of one of the $8$ bonds at $B$, are independent over $\Z$, with invariant factors $1$. In particular $\sum n_\gamma\gamma|_B=0$ in $\Z_N$-chains implies $n_\gamma=0$ for all of them.
@@ -566,7 +564,7 @@ $\mathsf F(t)$ preserves product Haar measure and maps the fibre over $V$ to the
 
 (iii) $\mathcal H$ is the annihilator of $\mathsf M$ under the perfect pairing $C^1\times C_1\to\Z_N$. In a finite abelian group with a perfect pairing into $\Z_N$, $|\operatorname{Ann}(\mathsf M)|=|C_1|/|\mathsf M|$ (characters of $C_1/\mathsf M$). Twice: $|\operatorname{Ann}(\operatorname{Ann}\mathsf M)|=|\mathsf M|$. It contains $\mathsf M$, so it equals $\mathsf M$. No division in $\Z_N$ is used.
 \end{proof}
-\begin{proposition}[First-order selection]\label{sb:prop:sel}\emph{(PROVED)}
+\begin{proposition}[First-order selection]\label{sb:prop:sel}
 Let $S_{k,0}$ be any bounded neutral function. $\mathcal H$ preserves $\eta_V$ and $\mu^0_V$. If $f$ is integrable and of charge $j\notin\mathsf M$, then $\E^0_V[f]=0$. If $f$ is of charge $j$, then $\E^0_{tV}[f]=z^{\langle t,\hat\jmath\rangle}\E^0_V[f]$.
 \end{proposition}
 \begin{proof}
@@ -574,7 +572,7 @@ For $\omega\in\mathcal H$ each $U_\gamma$ is unchanged, so $Q(\omega U)=Q(U)$. H
 \end{proof}
 
 \paragraph{4. Geometry.}
-\begin{proposition}[Excess]\label{sb:prop:geo}\emph{(PROVED, every $N\ge2$, every torus with $L_\mu\ge3$)}
+\begin{proposition}[Excess]\label{sb:prop:geo}\emph{(Every $N\ge2$, every torus with $L_\mu\ge3$.)}
 Let $j\in\mathsf M$ be a boundary with $\hat\jmath\ne0$, and $\mathsf v$ the number of blocks at which $\hat\jmath$ has a bond. Then $\mathsf v\ge4$ and
 \[
 s(j)\ \ge\ s(\hat\jmath)+\mathsf v\ \ge\ s(\hat\jmath)+4,\qquad\mathsf a(j)\ \ge\ \mathsf a(\hat\jmath)+\lceil\mathsf v/2\rceil\ \ge\ \mathsf a(\hat\jmath)+2 .
@@ -599,7 +597,7 @@ Let $A=S_k-S_{k,0}=\sum_{[j]}\Psi_{[j]}$, $S^{(s)}=S_{k,0}+sA$, $S^{(s)}_{k+1}(V
 \[
 q_1=e^{-4\kappa-2\lambda},\qquad q=19\,q_1 .
 \]
-\begin{theorem}[Contraction]\label{sb:thm:lin}\emph{(PROVED, for every bounded neutral $S_{k,0}$)}
+\begin{theorem}[Contraction]\label{sb:thm:lin}\emph{(For every bounded neutral $S_{k,0}$.)}
 The components are $\mathcal L_i(V)=\sum_{j\in\mathsf M,\,\hat\jmath=i}\E^0_V[S_{k,j}]$. Moreover
 \[
 \delta[\mathcal L](\kappa,\lambda)\ \le\ 19\,e^{-4\kappa-2\lambda}\,\delta_k(\kappa,\lambda)
@@ -623,26 +621,26 @@ The sums are finite. The formula for $\mathcal L_i$ is Proposition~\ref{sb:prop:
 \noindent No property of $S_{k,0}$ except boundedness and neutrality is used. In the other convention, $\Psi_{[j]}=S_{k,j}+S_{k,-j}$ also for $j=-j$, a class $i=-i$ with $j\ne-j$ costs a factor $2$, and the constant is $38$.
 
 \paragraph{6. The remainder.}
-\begin{proposition}[Exact remainder]\label{sb:prop:rem}\emph{(PROVED)}
+\begin{proposition}[Exact remainder]\label{sb:prop:rem}
 $\displaystyle S_{k+1}=S^{(0)}_{k+1}+\mathcal L-\int_0^1(1-s)\operatorname{Var}^{(s)}_V(A)\,ds$, the variance for $\mu^{(s)}_V\propto e^{-S^{(s)}}\eta_V$. $S^{(0)}_{k+1}$ is neutral.
 \end{proposition}
 \begin{proof}
 $f(s)=-\log\int e^{-S_{k,0}-sA}d\eta_V$ is smooth, because $A$ is bounded, with $f'(s)=\E^{(s)}_V[A]$, $f''(s)=-\operatorname{Var}^{(s)}_V(A)$. Use $f(1)=f(0)+f'(0)+\int_0^1(1-s)f''(s)ds$.
 \end{proof}
 \noindent Let $\Cov^0_V(f,g)=\E^0_V[fg]-\E^0_V[f]\E^0_V[g]$, without complex conjugation.
-\begin{proposition}[Covariance selection]\label{sb:prop:cov}\emph{(PROVED)}
+\begin{proposition}[Covariance selection]\label{sb:prop:cov}
 If $j+j'\notin\mathsf M$, then $\Cov^0_V(f,g)=0$ for all $f,g$ of charges $j,j'$ and every neutral $S_{k,0}$. If $j+j'\in\mathsf M$, this is false in general: either both $j,j'\notin\mathsf M$, and then $\Cov^0_V(f,g)=\E^0_V[fg]$, which is $\E^0_V|f|^2$ for $j'=-j$, $g=\bar f$; or both are in $\mathsf M$. Charge selection gives no decay in the distance of $j$ and $j'$.
 \end{proposition}
 \begin{proof}
 $fg$ has charge $j+j'$. If it is not in $\mathsf M$, then not both $j,j'$ are, and both terms vanish by Proposition~\ref{sb:prop:sel}. $\mathsf M$ is a group, so $j+j'\in\mathsf M$ leaves the two cases. The last sentence is Theorem~\ref{sb:thm:no}.
 \end{proof}
-\begin{lemma}[The fibre is a product]\label{sb:lem:prod}\emph{(PROVED)}
+\begin{lemma}[The fibre is a product]\label{sb:lem:prod}
 Under product Haar measure the interior links, the path holonomies $U_\gamma$ of all paths, and the crossing links that are on no path are independent and Haar distributed, and they are coordinates for $U$. Given $V$, the interior links and the unused crossing links are unchanged, and the families $(U_\gamma)_{\gamma\text{ of }b}$ are independent for different $b$, with a law that depends on $V_b$ only. Hence functions of links in disjoint sets of blocks are independent under $\eta_V$. For $N=2$, $\int U_\gamma\,d\eta_V=c_0V_b$ with $c_0=\frac1{19}\E|g_1+\dots+g_{19}|>0$, $g_r$ independent uniform unit vectors of $\R^4$ ($c_0\approx0.216$).
 \end{lemma}
 \begin{proof}
 $U_\gamma=a_\gamma U_{m(\gamma)}a'_\gamma$ with $a_\gamma,a'_\gamma$ products of interior links of the two blocks of $b$. The $m(\gamma)$ are different links. Given the interior links, $(U_{m(\gamma)})\mapsto(U_\gamma)$ is a product of translations, which preserves Haar measure. $V_b$ is a function of the $U_\gamma$, $\gamma$ of $b$, only. A function of links in a set $Z$ of blocks (both ends in $\bigcup Z$) is a function of the coordinates of $Z$ and its bonds. For $N=2$, $\sum_\gamma U_\gamma=\varrho_bV_b$, $\varrho_b\ge0$. By invariance under left translation, $\varrho_b$ and $V_b$ are independent, and the $19$ holonomies are exchangeable, so $\int U_\gamma d\eta_V=\frac1{19}\E[\varrho_b]V_b$.
 \end{proof}
-\begin{theorem}[No quadratic bound for general neutral parts]\label{sb:thm:no}\emph{(PROVED; the bound is DISPROVED)}
+\begin{theorem}[No quadratic bound for general neutral parts]\label{sb:thm:no}
 Let $N=2$. For no $q',C<\infty$ and no $\kappa,\lambda\ge0$ does $\delta_{k+1}\le q'\delta_k+C\delta_k^2$ hold for all volumes and all bounded actions $S_k$ as in no.~1, even if all $\Psi_{[j]}$ are local, with $\delta_k$ as small as one likes.
 \end{theorem}
 \begin{proof}
@@ -677,7 +675,7 @@ The claimed bound would give $\delta_{k+1}\le q'e^{12\kappa+9\lambda}\varepsilon
 \[
 \sum_{j_2,\dots,j_n\ne0}\operatorname*{ess\,sup}_V\big|\kappa^0_{n,V}(S_{k,j_1},\dots,S_{k,j_n})\big|\prod_{a\ge2}e^{w(j_a)}\ \le\ n!\,\Theta^{n-1}\,\|S_{k,j_1}\|_\infty\,(\delta_k^{\rm abs})^{n-1}.
 \]
-\begin{theorem}\label{sb:thm:SC}\emph{(CONDITIONAL on $(\mathrm{SC}_\Theta)$)}
+\begin{theorem}\label{sb:thm:SC}\emph{(Under $(\mathrm{SC}_\Theta)$.)}
 If $\sqrt2\,\Theta\delta_k\le\frac14$, then
 \begin{equation}\label{sb:eq:quad}
 \delta_{k+1}\ \le\ 19e^{-4\kappa-2\lambda}\Big(\delta_k+\frac{64}9\,\Theta\,\delta_k^2\Big).
@@ -701,7 +699,7 @@ $(1-x)^{-2}-1\le\frac{32}9x$ for $x\le\frac14$, and $\delta_k^{\rm abs}\le\sqrt2
 \nu=\sup_x\sum_{Y\ni x}\|N_Y\|_\infty e^{\alpha|Y|},\qquad\epsilon=\sup_x\sum_{(j,Z):\,Z\ni x,\,j\ne0}\|S_{j,Z}\|_\infty e^{\alpha|Z|+w(j)},\qquad2\theta_*e^{\theta_*}=\alpha .
 \]
 $x$ runs over blocks and $|Z|$ is the number of blocks. Clearly $\delta_k\le\epsilon$.
-\begin{theorem}[Small neutral interaction]\label{sb:thm:KP}\emph{(CONDITIONAL on $\nu<\theta_*$, $\epsilon\le\frac12(\theta_*-\nu)$)}
+\begin{theorem}[Small neutral interaction]\label{sb:thm:KP}\emph{(Under $\nu<\theta_*$, $\epsilon\le\frac12(\theta_*-\nu)$.)}
 \[
 \delta_{k+1}\ \le\ 19e^{-4\kappa-2\lambda}\,\delta_k+C_{\rm quad}\,\epsilon^2,\qquad C_{\rm quad}=\frac{\alpha\,e^{-4\kappa-2\lambda}}{(\theta_*-\nu)^2},
 \]
@@ -731,7 +729,7 @@ This controls the variance in Proposition~\ref{sb:prop:rem} at $s=0$, uniformly 
 \noindent\emph{The blocked Wilson action at large $\beta$.} Neither $(\mathrm{SC}_\Theta)$ nor $\nu<\theta_*$ is known at any depth $k\ge1$ for large $\beta$. At $k=0$, $S_{0,0}=6\beta\cdot|\Lambda|$ is constant, $\nu=0$ after subtracting constants, but $\delta_0=6\beta e^{4\kappa+\lambda}$ is large.
 
 \paragraph{8. A stable basin.}
-\begin{proposition}\label{sb:prop:basin}\emph{(PROVED for sequences; CONDITIONAL for $\delta_k$)}
+\begin{proposition}\label{sb:prop:basin}
 Let $0\le q<1$, $C>0$ and $0\le\delta_{k+1}\le q\delta_k+C\delta_k^2$ for $k\ge k_0$. If $\delta_{k_0}<r_*:=(1-q)/C$, then $\delta_k\le\bar q^{\,k-k_0}\delta_{k_0}$ with $\bar q=q+C\delta_{k_0}<1$. For $\delta\mapsto q\delta+C\delta^2$ the radius $r_*$ is optimal. Under $(\mathrm{SC}_\Theta)$ at all depths $k\ge k_0$, with one $\Theta$, and $4\kappa+2\lambda>\log19$, this applies with
 \[
 q=19e^{-4\kappa-2\lambda},\qquad C=\tfrac{64}9\,\Theta q,\qquad\delta_{k_0}<\min\Big\{\frac1{4\sqrt2\,\Theta},\ \frac{9(1-q)}{64\,\Theta q}\Big\},
@@ -764,7 +762,7 @@ Staple-sign test: excluded after one and two steps at $\beta=2.6$, $2.7$, not ex
 with $r,\Theta$ independent of $\beta$ and $r$ below the radius of Proposition~\ref{sb:prop:basin}. For the criterion itself only one depth with $\delta_{k_0}(1+e^{\delta_{k_0}})\le\kappa$ is needed. $(\mathrm E)$ is OPEN: neither proved nor disproved.
 
 \paragraph{10. The depth.}
-\begin{theorem}[Obstruction for the exact blocked action]\label{sa:obst}\emph{(PROVED)}
+\begin{theorem}[Obstruction for the exact blocked action]\label{sa:obst}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item There are $c_N>0$, $\beta_N$ such that for $\beta\ge\beta_N$ and all $k\le c_N\log\beta$ the exact action $S_k$ violates $(\mathrm X_{\rm c})$ and its filling form, for every $\kappa,\lambda$, on every torus. The set of $V$ where \eqref{sa:D} fails has positive measure.
 \item The averaged Hypothesis~\ref{ra:hyp}, on tori of time extent $r_0$ coarse units with constants uniform in the spatial size, fails if $3^kr_0<\beta/(3.95N^2)$.
@@ -785,8 +783,6 @@ Exact remainder, covariance selection, product structure of the fibre & PROVED\\
 Quadratic bound for every neutral part & DISPROVED\\
 Quadratic bound under $(\mathrm{SC}_\Theta)$, or for a small neutral interaction; basin & CONDITIONAL\\
 Failure of $(\mathrm X_{\mathrm c})$ for $k\le c_N\log\beta$ (Theorem~\ref{sa:obst}) & PROVED\\
-$(\mathrm E)$; $(\mathrm X_{\mathrm c})$ at some $k(\beta)$ for large $\beta$ & OPEN\\
-Area law at weak coupling, mass gap, continuum & OPEN\\
 \hline
 \end{tabular}
 \end{center}

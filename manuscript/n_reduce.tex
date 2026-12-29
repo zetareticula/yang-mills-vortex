@@ -4,7 +4,7 @@
 \noindent Notation: $D_3(\beta;L)=2\log\Tr\mathsf T^L-\log\Tr\mathsf T^{2L}$ on the spatial torus $(2L)^3$. The time extents $L$ and $2L$ grow with the box; with fixed powers $\mathsf T^2$, $\mathsf T^4$ the quantity is a different one unless $L=2$. With $q_j=\lambda_j^L/\sum_k\lambda_k^L$, $D_3=-\log\sum q_j^2$, so $D_3<\frac1{45}$ says that the purity exceeds $e^{-1/45}=0.978\dots$
 
 \paragraph{1. The blocked comparison: two boxes, means instead of suprema.}
-\begin{lemma}\label{rd:fe}\emph{(PROVED)}
+\begin{lemma}\label{rd:fe}
 Let $L=3^kL'$ and let $S_k$ be the exact blocked action, $\int e^{-S_k}=Z$. Let $S_0$ be any reference action on the coarse boxes $B_1=L'\times(2L')^3$, $B_2=(2L')^4$, $\Delta=S_k-S_0$, $D^{(0)}=2\log Z_0(B_1)-\log Z_0(B_2)$. Then
 \begin{equation}\label{rd:gb}
 D_3(\beta;L)\ \le\ D^{(0)}+\langle\Delta\rangle_{0,B_2}-2\langle\Delta\rangle_{k,B_1}.
@@ -15,7 +15,7 @@ A term $c\,|B|$ in $\Delta$ drops out. So, if $\|\Delta-c|B_i|\|_\infty\le\eta_i
 Blocking preserves partition functions, so $D_3$ can be computed from $S_k$. By Jensen's inequality, $-\langle\Delta\rangle_0\le\log\frac{Z_k}{Z_0}\le-\langle\Delta\rangle_k$ on each box. $|B_2|=2|B_1|$.
 \end{proof}
 \noindent No comparison of operators is needed, and the constant is $3\eta$ instead of $8\eta$. (A bound $|\Delta|\le\eta$ compares kernels pointwise. This gives inequalities of traces; it does not give $e^{-\eta}\mathsf T_0\le\mathsf T\le e^\eta\mathsf T_0$ as quadratic forms.)
-\begin{theorem}[Exit criterion with two finite boxes]\label{rd:exit}\emph{(PROVED implication)}
+\begin{theorem}[Exit criterion with two finite boxes]\label{rd:exit}
 Let $\beta>0$ and suppose that at some depth $k$ the right side of \eqref{rd:gb} is at most $\frac1{45}$. Then the \emph{fine} theory at $\beta$ has the gap, the clustering and \textup{(P1$'$)}-bound of Theorem~\ref{vo:thm} and Corollary~\ref{vo:G}, on all large tori. For $SU(2)$, $L'=2$ and the Wilson action at $\beta_0\le0.4$ as reference, it is enough that
 \[
 \langle\Delta\rangle_{0,4^4}-2\langle\Delta\rangle_{k,2\times4^3}\le0.0159 .
@@ -30,7 +30,7 @@ Lemma~\ref{rd:fe}, Theorem~\ref{vo:thm}, and $D^{(0)}\le0.0063$ by Theorem~\ref{
 \begin{definition}
 $L_*(\beta)=\min\{L\ge1:D_3(\beta;L)\le\frac1{45}\}\in\mathbb N\cup\{\infty\}$, and $\mathcal G=\{\beta\ge0:L_*(\beta)<\infty\}$.
 \end{definition}
-\begin{theorem}[Dichotomy]\label{rd:dich}\emph{(PROVED)}
+\begin{theorem}[Dichotomy]\label{rd:dich}
 $\mathcal G$ is open in $[0,\infty)$ and contains $0$; for $SU(2)$, $L_*\le2$ on $[0,0.428]$. Either $\mathcal G=[0,\infty)$, or there is a finite $\beta_c>0$ with $[0,\beta_c)\subset\mathcal G$ and
 \[
 D_3(\beta_c;L)>\tfrac1{45}\ \text{ for every }L,\qquad L_*(\beta)\to\infty\ \text{ as }\beta\uparrow\beta_c .
@@ -39,7 +39,7 @@ D_3(\beta_c;L)>\tfrac1{45}\ \text{ for every }L,\qquad L_*(\beta)\to\infty\ \tex
 \begin{proof}
 $D_3(0;L)=0$. If $D_3(\beta;L)\le\frac1{45}$, then $D_3(\beta;2L)\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and $D_3(\cdot;2L)$ is continuous, so a neighbourhood of $\beta$ is in $\mathcal G$. If $\mathcal G\ne[0,\infty)$, let $\beta_c=\min([0,\infty)\setminus\mathcal G)$. If $L_*$ did not tend to infinity, one value $L$ would occur along a sequence $\beta_n\uparrow\beta_c$, and by continuity $D_3(\beta_c;L)\le\frac1{45}$. The case of $SU(2)$ is Theorem~\ref{aw:thm}.
 \end{proof}
-\begin{theorem}[One qualitative hypothesis gives a uniform theory]\label{rd:int}\emph{(PROVED implication)}
+\begin{theorem}[One qualitative hypothesis gives a uniform theory]\label{rd:int}
 Let $N$ be prime and assume
 \[
 (\mathrm Q)\qquad L_*(\beta)<\infty\ \text{ for every }\beta\ge0 .
@@ -55,7 +55,7 @@ Measure lengths in units of $L_*(\beta)$, that is, put $a(\beta)=1/L_*(\beta)$. 
 For fixed $L$, $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N>\frac1{45}$ (Proposition~\ref{pc:loop}). So for every $K$, $L_*(\beta)>K$ for large $\beta$. (i) is the step from $L_*$ to $2L_*$. (ii), (iii): Corollary~\ref{vo:G} at each $\beta$, with $\mathsf L_0=2$, and \eqref{pc:x}. All constants there are absolute.
 \end{proof}
 \noindent No uniformity in $\beta$ is assumed in $(\mathrm Q)$; the uniformity is produced by the choice of the unit. $(\mathrm Q)$ fails for the $U(1)$ theory at weak coupling, so a proof must use that the group is not abelian.
-\begin{corollary}[What \textup{(LB)} is]\label{rd:lb}\emph{(PROVED)}
+\begin{corollary}[What \textup{(LB)} is]\label{rd:lb}
 If $L_*(\beta)<\infty$, then $D_3(\beta;L)\le10^{-3}$ for \emph{every} integer $L\ge2^7L_*(\beta)$. Hence, for any scale function $a(\beta)\to0$, the following are equivalent:
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
 \item there is $\mathsf L_0$ with $D_3(\beta;\lceil\mathsf L_0/a(\beta)\rceil)\le\frac1{45}$ for all large $\beta$;
@@ -73,13 +73,13 @@ Let $\ell=2^hL_*\le L\le2\ell$, $h\ge7$. In the proof of Theorem~\ref{vo:thm}(ii
 This is what remains of \textup{(O1)}.
 
 \paragraph{3. Upper bounds on the gap: the obligation \textup{(O6)} and \textup{(NT$_\ell$)}.}
-\begin{lemma}\label{rd:up}\emph{(PROVED)}
+\begin{lemma}\label{rd:up}
 Let $n'<n$ and let $x_n$ belong to the transfer matrix of a spatial torus $M$, $m(M)$ its gap. Then $m(M)\le\frac1{n-n'}\log\frac{x_{n'}}{x_n}$. Moreover \hlink{hyp:NT}{(NT$_\ell$)} holds if and only if there is $C<\infty$ such that for every $a\le a_*$ some spatial torus has $m_A(a;L)\le C/\ell$.
 \end{lemma}
 \begin{proof}
 $x_n=\sum r_j^{n-n'}r_j^{n'}\le r_1^{n-n'}x_{n'}$. For the equivalence: ``only if'' is in the proof of Proposition~\ref{prop:conditional-o7}(i). ``If'': let $e_0>0$ be the ground state and $e_1$ an eigenvector of the first excited level. Bounded gauge-invariant $F$ of one slice with $\langle e_1,Fe_0\rangle\ne0$ exist, because the functions $Fe_0$ are dense. Then $\Cov(\theta\bar F,\tau_tF)\ge|\langle e_1,Fe_0\rangle|^2e^{-m_At}\ge e^{-2(C/\ell+1/\ell)t}$ for large $t$, and (NT$_\ell$) only asks for a sequence $t_n\to\infty$ that may depend on $a$.
 \end{proof}
-\begin{theorem}\label{rd:two}\emph{(PROVED implication)}
+\begin{theorem}\label{rd:two}
 Assume $(\mathrm Q)$, $N$ prime, and
 \[
 (\mathrm S)\qquad\limsup_{\beta\to\infty}\ x_{\lceil n/2\rceil}\big((2n)^3\big)\le C_{\mathrm S}<\infty,\qquad n=L_*(\beta)-1 .
@@ -92,7 +92,7 @@ $D_3(\beta;n)>\frac1{45}$ because $L_*$ is minimal. As $D_3\le2\log(1+x_n)$, $x_
 \noindent So the ``energy half'' of \textup{(O6)} is one number: the partition function at half the scale $L_*$. $(\mathrm S)$ is an ultraviolet stability bound. It says nothing about the crossover, and it is OPEN here.
 
 \paragraph{4. The hypothesis \textup{(WL$_\ell$)} is false.}
-\begin{lemma}[Bare loops]\label{rd:bare}\emph{(PROVED)}
+\begin{lemma}[Bare loops]\label{rd:bare}
 For the Wilson action of $SU(N)$, $d=4$, on every torus of sides larger than $n+1$ and in every limit, the fundamental $n\times n$ loop, $n\ge2$, satisfies
 \[
 |\langle W_{n\times n}\rangle|\le\Big(1-\frac N{8\beta+N}\Big)^{4n-8}\le\exp\Big(-\frac{(4n-8)N}{8\beta+N}\Big).
@@ -101,14 +101,14 @@ For the Wilson action of $SU(N)$, $d=4$, on every torus of sides larger than $n+
 \begin{proof}
 Take the $4n-8$ links of the loop that do not touch a corner. No two of them are in one plaquette, so given all other links they are independent, each with density $\propto e^{\frac\beta N\Re\Tr(UA)}$, $A$ a sum of six unitary matrices. We show $\|\E U\|\le\varrho:=1-\frac N{8\beta+N}$; then the mean of the product along the loop has norm at most $\varrho^{4n-8}$, and $|\frac1N\Tr X|\le\|X\|$. Let $w$ be a unit vector. Write $U=Vg$, $V$ Haar and $g$ in an $SU(2)$ acting on a plane that contains $w$. Given $V$, $g$ is a point of $S^3$ with density $\propto e^{\frac\beta Nh\cdot g}$, $|h|\le2\|A\|\le12$. So $\E[g|V]$ is $\frac{I_2(s)}{I_1(s)}$ times a unitary matrix, $s=\frac\beta N|h|\le\frac{12\beta}N$, and $\|\E Uw\|\le\frac{I_2(s)}{I_1(s)}$. The ratio is increasing and at most $\frac s{\frac32+\sqrt{s^2+\frac94}}\le1-\frac{3/2}{s+3/2}$.
 \end{proof}
-\begin{theorem}\label{rd:wl}\emph{(DISPROVED: \textup{(WL$_\ell$)})}
+\begin{theorem}\label{rd:wl}
 On every trajectory with $\frac{\ell}{a\,\beta(a)}\to\infty$, in particular on every asymptotically free one, \hlink{hyp:WL}{(WL$_\ell$)} is false for every $\ell>0$ and all constants.
 \end{theorem}
 \begin{proof}
 For $R=T=\lceil\ell/a\rceil a$ the hypothesis asks for a lower bound $c_{\rm wl}e^{-3C_{\rm wl}-o(1)}>0$. By Lemma~\ref{rd:bare} the loop tends to $0$.
 \end{proof}
 \noindent The cause is the self-energy of the bare loop, of order $\frac{R+T}{a\beta}$; the hypothesis allowed only $\frac{R+T}\ell$. So Proposition~\ref{prop:conditional-o7}, axiom $(\mathfrak S)$ and the upper half of Theorem~\ref{core:thmII}(iii) for $\sigma$ are correct implications with a hypothesis that is never satisfied there. The repair is a difference in which the self-energy cancels.
-\begin{proposition}[Tension and force]\label{rd:force}\emph{(PROVED)}
+\begin{proposition}[Tension and force]\label{rd:force}
 In a reflection positive limit state with the hypercubic symmetry, and $\beta>0$: $-\log\langle W_{R\times T}\rangle$ is concave in $R$ and in $T$ and vanishes at $0$. Hence $V(R)=\lim_T-\frac1T\log\langle W_{R\times T}\rangle$ exists and is concave,
 \[
 \sigma_-=\sigma_+=\sigma=\inf_{R,T}\frac{-\log\langle W_{R\times T}\rangle}{RT},\qquad \sigma\le\frac{V(2r)-V(r)}r\ \text{ for every }r\ge1 .
@@ -117,7 +117,7 @@ In a reflection positive limit state with the hypercubic symmetry, and $\beta>0$
 \begin{proof}
 Reflection positivity in planes through sites and through midpoints of links gives $\langle W_{R\times T}\rangle^2\le\langle W_{(R-1)\times T}\rangle\langle W_{(R+1)\times T}\rangle$, and the same in $T$, with $W=1$ for $R=0$. As $\langle W_{1\times1}\rangle>0$, all are positive. A concave function that vanishes at $0$ has a nonincreasing quotient by its argument, so $\frac{-\log\langle W\rangle}{RT}$ is nonincreasing in $R$ and in $T$ and tends to its infimum. The slopes of $V$ decrease to $\lim V(R)/R=\sigma$.
 \end{proof}
-\begin{corollary}[Repaired scaling relations]\label{rd:o7}\emph{(PROVED implication)}
+\begin{corollary}[Repaired scaling relations]\label{rd:o7}
 Replace \textup{(WL$_\ell$)} by
 \[
 (\mathrm{Fo}_\ell)\qquad\frac{V_a(2r)-V_a(r)}{r}\le\frac{C_{\rm fo}}{\ell^2}\ \text{ for one }r=r(a)\text{ and every }a\le a_*
@@ -130,14 +130,14 @@ Replace \textup{(WL$_\ell$)} by
 \noindent $(\mathrm{Fo}_\ell)$ is one number, the static force at one distance. It is finite in perturbation theory. It is OPEN here.
 
 \paragraph{5. The continuum, as propositions.}
-\begin{proposition}\label{rd:cont}\emph{(CONDITIONAL on $(\mathrm Q)$)}
+\begin{proposition}\label{rd:cont}\emph{(Under $(\mathrm Q)$.)}
 Let $N$ be prime and $\beta_j\to\infty$, lengths in units of $L_*(\beta_j)$. In every subsequential limit of Proposition~\ref{w:prop:limits}(a), taken with ground states of symmetric tori with sides in $\ell\mathbb N$ that tend to infinity, $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ on $\mathscr H^\tau$, with $m_*>0$ of Theorem~\ref{rd:int}.
 \end{proposition}
 \begin{proof}
 Theorem~\ref{rd:int}(iii) and Proposition~\ref{w:prop:limits}(b).
 \end{proof}
 \noindent \emph{What this does not say.} It does not say that the limit is nontrivial ($\mathscr H^\tau\ne\C\Omega$). $(\mathrm S)$ provides states of bounded energy at each $\beta$, but not that flowed observables see them in the limit. It does not give $O(4)$ invariance, local fields or the Wightman axioms, and it does not identify the limit with the asymptotically free theory. All of these are part of the Millennium problem.
-\begin{proposition}\label{rd:conf}\emph{(CONDITIONAL on $(\mathrm Q)$ and $(\mathrm V_3)$, with $\log\mathsf K_0<12$)}
+\begin{proposition}\label{rd:conf}\emph{(Under $(\mathrm Q)$ and $(\mathrm V_3)$, with $\log\mathsf K_0<12$.)}
 On symmetric tori with sides $2^h\cdot2L_*(\beta)$ and in their limits the string tension in units of $L_*$ is at least $\frac14\big(2\log\frac{45}{0.52}-\frac23\log\mathsf K_0\big)>0$, uniformly in $\beta$. (By Corollary~\ref{ow:Q} $(\mathrm V_3)$ can be dropped.)
 \end{proposition}
 \begin{proof}

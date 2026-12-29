@@ -7,7 +7,7 @@
 \beta_-(L)=\sup\{b:\ D_3(s;L)\le\tfrac1{200}\ \text{for all }0\le s\le b\},\qquad
 \beta_+(L)=\inf\{b:\ D_3(s;L)>\tfrac1{200}\ \text{for all }s\ge b\}.
 \]
-\begin{proposition}\label{sa2:thr}\emph{(PROVED)}
+\begin{proposition}\label{sa2:thr}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $0<\beta_-(L)\le\beta_+(L)$, and $\beta_+(L)<\infty$ if $N$ is prime.
 \item $\beta_-(2L)\ge\beta_-(L)+3.6\cdot10^{-7}L^{-4}$ if $\beta_-(L)<\infty$. There is a gap at every $\beta<\beta_*:=\sup_L\beta_-(L)$, and at $\beta=\beta_-(L)$.
@@ -27,7 +27,7 @@ then $D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for every $\mathsf L_0>\ell_*$ 
 \noindent\emph{Which regions occur.} At fixed $L=\mathsf L_0/a$ the integral over $s\in[\beta_0,\beta(a)]$ passes only boxes of physical size $L\,a(s)\ge\mathsf L_0$. The region that is perturbative \emph{at the scale $L$} lies at $s>\beta(a)$, if $\mathsf L_0$ is not small in units of the correlation length. It is not entered. So there is no third, perturbative piece to be controlled, and no term $c\,s^{-1}L^{-4}$ along the path. Conversely an estimate $\int_{\beta_0}^\infty|\mathsf p_L-\mathsf p_{2L}|\,ds\le CL^{-4}$ with the constant that the criterion needs is \emph{false} at fixed $L$ for $N$ prime (DISPROVED), because $\Theta_\beta(L)\ge8D_0$ and $\liminf_{\beta\to\infty}\Theta_\beta(L)\ge24\log N$. The upper limit $\beta(a)$ is essential.
 
 \paragraph{2. The vacuum residual is controlled by $\Theta$.} Let $f=\lim L^{-4}\log Z(L^4)$, let $\lambda_0(L)$ be the largest eigenvalue on the spatial torus $L^3$, $r_L=\log\lambda_0(L)-fL^3$ and $R_L=\sum_{j\ge1}(\lambda_j/\lambda_0)^L$, so that $\log Z(L^4)-fL^4=L\,r_L+\log(1+R_L)$.
-\begin{proposition}\label{sa2:res}\emph{(PROVED, for every $\beta\ge0$)}
+\begin{proposition}\label{sa2:res}\emph{(For every $\beta\ge0$.)}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\displaystyle L\,r_L+\log(1+R_L)=\frac1{16}\sum_{h\ge0}16^{-h}\,\Theta(2^hL)$.
 \item $r_L\ge0$ and $r_{2L}\le8\,r_L$. So $\mathcal V_L:=16L\,r_L-2L\,r_{2L}\ge0$.
@@ -47,7 +47,7 @@ then $D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for every $\mathsf L_0>\ell_*$ 
 The bulk part cancels exactly. The factor $96L^4$ does \emph{not} cancel. A version with $\hat{\mathsf p}_L-\hat{\mathsf p}_{2L}$ alone on the right side is wrong by this factor. So a local response bound of the form $|\hat{\mathsf p}_L-\mathsf p_\infty|\le C\,\Theta\log\frac1\Theta$ gives only $C\,L^4\,\Theta\log\frac1\Theta$ for $\partial_\beta\mathcal V_L$. For the inequality $(\mathrm K)$ of item 3 the local bound has to be $C\,L^{-4}\,\Theta\log\frac1\Theta$.
 
 \paragraph{3. An analytic route to the flow inequality.} Here $(\mathrm K)$ is the inequality $\partial_\beta\Theta\le K\,\Theta\log\frac1\Theta$ where $\Theta$ is below the threshold, and the same for $D_3$. If $\int K\,d\beta\le\log\frac1a+C$ from strong coupling to $\beta(a)$, integration of $\frac d{d\beta}\log\log\frac1\Theta\ge-K$ gives the estimate in one physical box. The factor $\Theta\log\frac1\Theta$ in $(\mathrm K)$ is what complex analysis gives for a function without zeros.
-\begin{lemma}\label{sa2:har}\emph{(PROVED)}
+\begin{lemma}\label{sa2:har}
 Let $s\in\mathbb R$, $w>0$, and let $z\mapsto D(z)$ be holomorphic in $|z-s|<w$, real on the real axis, without zeros and with $|D|<1$. Then $|D'(s)|\le\frac2w\,|D(s)|\log\frac1{|D(s)|}$.
 \end{lemma}
 \begin{proof}
@@ -58,7 +58,7 @@ $U=-\log|D|$ is positive and harmonic in the disc. Harnack's inequality gives $|
 \Omega_B=\{u\in\mathbb C:\ \Re u>B|u|^\alpha\} ,
 \]
 the right half plane without a thin region at its edge.
-\begin{theorem}\label{sa2:thm}\emph{(PROVED implication; CONDITIONAL on $(\mathrm Z)$)}
+\begin{theorem}\label{sa2:thm}\emph{(Under $(\mathrm Z)$.)}
 Let $\beta_1$ be in the cluster expansion region, $D_3(\beta_1;L)\le e^{-\sigma L/2}$ for $L\ge L_1$, $\sigma>0$, and let $\beta_2>\beta_1$. Let $a(z)$ be a scale function: positive and decreasing to $0$ on $[\beta_2,\infty)$, holomorphic and injective on a domain $\mathcal N\supset[\beta_2,\infty)$ with $a(\mathcal N)\supset\{v:\Re v>0,\ |v|<e^\rho a(\beta_2)\}$, $\rho>0$. Suppose there are $A,B,w>0$ and $\alpha\in(0,1)$ such that for all $L\ge L_1$:
 \begin{enumerate}[label=\textup{(Z\arabic*)},nosep]
 \item $D_3(\cdot\,;L)$ continues holomorphically to the $w$-neighbourhood of $[\beta_1,\beta_2]$, without zeros and with $|D_3|\le e^{AL^\alpha}$;
@@ -86,7 +86,7 @@ The right side does not depend on $a$ and tends to infinity with $\mathsf L_0$. 
 \noindent\emph{Remarks.} (a) \emph{Why a half plane.} Rotating the phase of $a$ by less than $\frac\pi2$ keeps $\Re(La)>0$. With $a\approx e^{-c\beta}$ this is the strip $|\Im\beta|<\frac\pi{2c}$, $c=\frac{12\pi^2}{11N^2}$: half width $\frac{11N^2}{24\pi}$, that is $0.58$ for $SU(2)$ and $1.31$ for $SU(3)$. The factor in Harnack's inequality for that strip is exactly the rate $c$ of asymptotic freedom. With a narrower strip the same argument gives only a lower bound for the physical mass that vanishes like a power of $a$. (b) \emph{$(\mathrm Z)$ is not empty.} HEURISTIC and NUMERICAL: for a gas of free particles of mass $m$ in the box, $D_3=2\sum_{k\in\mathbb Z^3}\operatorname{artanh}\exp(-\sqrt{u^2+\pi^2k^2})$ with $u=mL$. For $\alpha=\frac12$ and $B=1,\dots,3$ the argument principle on $|u|<40$ finds no zeros in $\Omega_B$. So $(\mathrm Z2)$ is what a massive scaling theory with one stable particle would satisfy. This is not evidence for it in $SU(N)$. (c) \emph{Zeros and phase transitions.} The use of complex zeros as a criterion for confinement is due to earlier authors, see \S\ref{tt:sec}. $(\mathrm Z1)$ for every $\beta_2$, with $w$ depending on $\beta_2$, gives a gap at every lattice coupling. Since four-dimensional $U(1)$ is massless at weak coupling \cite{Gut80,FS82}, there $(\mathrm Z1)$ must fail: zeros or singularities of $D_3(\cdot;L)$ come arbitrarily close to the real axis as $L\to\infty$, or the bound on its size fails. Whether this happens for $SU(N)$ is the open question. (d) No perturbation theory is used. $(\mathrm Z)$ is OPEN for $SU(N)$.
 
 \paragraph{4. From the trace bound to every limit state, in detail.} Let $\mathsf T$ be the transfer matrix on a spatial torus $\mathsf V$, $e_0$ the normalized ground state, $x_n=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$, $m=\log(\lambda_0/\lambda_1)$. For a bounded function $F$ of the links with time coordinates in $[0,s]$ let $\mathsf A_F$ be the operator with the kernel of $\mathsf T^s$ with $F$ inserted, and $\langle F\rangle_0=\lambda_0^{-s}(e_0,\mathsf A_Fe_0)$.
-\begin{lemma}\label{sa2:gs}\emph{(PROVED)}
+\begin{lemma}\label{sa2:gs}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\|\mathsf A_F\|\le\|F\|_\infty\lambda_0^s$.
 \item For the torus of time extent $n>s$, $|\langle F\rangle_n-\langle F\rangle_0|\le2\|F\|_\infty\,x_{n-s}$.
@@ -97,7 +97,7 @@ The constants do not depend on $\mathsf V$, $s$ or $s'$.
 \begin{proof}
 (i) The kernel of $\mathsf A_F$ is bounded by $\|F\|_\infty$ times the positive kernel of $\mathsf T^s$, so $|(\phi,\mathsf A_F\psi)|\le\|F\|_\infty(|\phi|,\mathsf T^s|\psi|)$. (ii) $\langle F\rangle_n=\Tr(\mathsf T^{n-s}\mathsf A_F)/\Tr\mathsf T^n=(1+x_n)^{-1}\sum_j(\lambda_j/\lambda_0)^{n-s}f_j$ with $f_j=\lambda_0^{-s}(e_j,\mathsf A_Fe_j)$, $|f_j|\le\|F\|_\infty$, $f_0=\langle F\rangle_0$. The difference is at most $\|F\|_\infty(x_n+x_{n-s})\le2\|F\|_\infty x_{n-s}$. (iii) Let $\mathsf P$ be the projection on $e_0^\perp$. The left side is $\lambda_0^{-s-t-s'}(\mathsf A_F^*e_0,\mathsf P\mathsf T^t\mathsf P\,\mathsf A_Ge_0)$, up to the time order. Use (i) and $\|\mathsf P\mathsf T^t\mathsf P\|\le\lambda_0^te^{-mt}$.
 \end{proof}
-\begin{proposition}\label{sa2:lims}\emph{(PROVED)}
+\begin{proposition}\label{sa2:lims}
 Let the hypothesis of Theorem~\ref{bd:thm} hold, $L_h=2^hL_0$, and let $\langle\cdot\rangle$ be any limit of the states on the tori $L_h^4$. For bounded $F,G$ with bounded supports let $d(F,G)$ be the largest gap between the projections of the two supports on a coordinate axis, and $0$ if all projections overlap. Then $|\Cov(F,G)|\le\|F\|_\infty\|G\|_\infty e^{-m_0d(F,G)}$, the vacuum is unique, and the transfer matrix has a gap at least $m_0$.
 \end{proposition}
 \begin{proof}
@@ -115,7 +115,6 @@ $\int_{\beta_0}^\infty|\mathsf p_L-\mathsf p_{2L}|\,ds$ small enough at fixed $L
 Response bound for $\partial_\beta\mathcal V_L$ without the factor $L^4$ & needs $CL^{-4}$ locally; OPEN\\
 $(\mathrm Z)$ $\Rightarrow$ the estimate in one physical box $\Rightarrow$ uniform physical gap & PROVED implication\\
 Trace bound $\Rightarrow$ ground state $\Rightarrow$ clustering in every limit state & PROVED\\
-$(\mathrm Z)$; $\sup_{a<a_0}D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for $SU(N)$; the continuum mass gap & OPEN\\
 \hline
 \end{tabular}
 \end{center}

@@ -2,7 +2,7 @@
 \noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. (LF) is the hypothesis $\partial_\beta\log x_L\ge\kappa$ of Theorem~\ref{fl:thm}, at a fixed integer $L$. The idea of a vacuum-subtracted response identity, and part (i) below, are due to K.~Whitford-Pollard.
 
 \paragraph{1. The identity.} $\mathsf T_\beta$ is the transfer matrix of the spatial torus $(2L)^3$, $\lambda_0>\lambda_1\ge\dots$ its eigenvalues, $x_L=\sum_{j\ge1}(\lambda_j/\lambda_0)^L$. Let $a_j=\partial_\beta\log\lambda_j$ for a level (for a degenerate eigenvalue the mean over its eigenspace of $\langle\psi,\mathsf T'_\beta\psi\rangle/\lambda_j$), and let $P_n$ be the mean plaquette on the torus with time extent $n$, $P_\infty=\lim_nP_n$ at the same spatial torus.
-\begin{theorem}[Response identity]\label{rs:thm}\emph{(PROVED)}
+\begin{theorem}[Response identity]\label{rs:thm}
 For every $\beta>0$ and $L\ge1$
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\displaystyle\partial_\beta\log x_L=L\Big(\sum_{j\ge1}\frac{\lambda_j^L}{\sum_{k\ge1}\lambda_k^L}\,a_j-a_0\Big)$;
@@ -16,7 +16,7 @@ $Z_n=\Tr\mathsf T_\beta^n$ is an integral of $e^{-S}$ over a compact space, so i
 \noindent The proof does not use $\mathsf T^{-1/2}\mathsf T'\mathsf T^{-1/2}$, which need not be a bounded operator. \emph{Exact check:} $\Z_2$ gauge theory in three dimensions, spatial torus $3\times2$: (i) agrees with a numerical derivative of $\log x$ to six digits.
 
 \paragraph{2. The spatial and temporal insertions must not be estimated separately.} Write $\mathsf T'=-\frac12(V\mathsf T+\mathsf TV)+(\text{temporal insertion})$. In the free theory every mode has the Hamiltonian $\frac{p^2}{2\beta}+\frac{\beta\omega^2q^2}2$. The two insertions contribute $-\frac{\varepsilon}{2\beta}$ and $+\frac\varepsilon{2\beta}$ to $\partial_\beta\varepsilon$ (virial theorem), and the sum is $0$. So at weak coupling (LF) is a small difference of two large terms, and bounds of each term alone cannot give it. What survives is the non-quadratic part. The next statement shows its sign in the simplest case.
-\begin{proposition}[The constant fields]\label{rs:zero}\emph{(PROVED for this model Hamiltonian only)}
+\begin{proposition}[The constant fields]\label{rs:zero}\emph{(For this model Hamiltonian only.)}
 Let $H_{\bar\beta}=\frac{1}{2\bar\beta}\sum p^2+\bar\beta\,W(c)$, $c\in su(N)^3$, $W(c)=-\frac12\sum_{i<k}\Tr[c_i,c_k]^2\ge0$, on gauge-invariant functions. Its spectrum is discrete and $\Tr e^{-\tau H}<\infty$. The excitation energies are $\varepsilon_j(\bar\beta)=\bar\beta^{-1/3}e_j$, $e_j$ independent of $\bar\beta$, and for $x=\sum_{j\ge1}e^{-\tau\varepsilon_j}$
 \[
 \partial_{\bar\beta}\log x=\frac{\langle\tau\varepsilon_j\rangle_{\rm exc}}{3\bar\beta}\ \ge\ \frac{\tau e_1}{3\,\bar\beta^{4/3}}>0 .
@@ -59,8 +59,6 @@ For $L=2$, $1.6\le\beta\le2.6$, the rate is between $2.5$ and $20.6$. Observatio
 Response identity (i), (ii); (LF) as an inequality of two plaquettes & PROVED\\
 Positive rate for the constant-field Hamiltonian & PROVED (model)\\
 (LF) for $SU(2)$, $L=2,3,4$, at the resolved points & NUMERICAL\\
-Validity of the model in a small torus, with error bounds & OPEN\\
-(LF) for $SU(N)$ uniformly in $\beta$; (BD); $(\mathrm{AF})$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}

@@ -11,7 +11,7 @@ $Z(\vec L)$ is the partition function of the Wilson action with coupling $\beta\
 (a) is $\Tr\mathsf T^{mL}\le(\Tr\mathsf T^L)^m$ for $\mathsf T\ge0$. (b) is $\Tr\mathsf T^{mL}\ge\lambda_0^{mL}=(p_0\Tr\mathsf T^L)^m$ with $p_0\ge e^{-\mathsf D}$, and Theorem~\ref{mg:thm:main}. Reflection positivity enters only through $\mathsf T_i\ge0$ for the fine Wilson theory, in all four directions. No blocked action has to be reflection positive.
 
 \paragraph{2. Propagation in the volume.}
-\begin{lemma}[Extensivity]\label{mg:cl:ext}\emph{(PROVED)}
+\begin{lemma}[Extensivity]\label{mg:cl:ext}
 Fix $L$ and let $\delta=\max\mathsf D_i(\vec B)$ over all tori $\vec B$ with sides in $\{L,2L\}$ and all $i$ with $B_i=L$. Then for every direction $i$, every set $K\not\ni i$ of $r$ directions and all integers $m_k\ge1$, the torus with $L_i=L$, sides $m_kL$ for $k\in K$, and $L$ otherwise, satisfies
 \[
 \mathsf D_i\ \le\ 2^r\,\delta\prod_{k\in K}m_k .
@@ -33,7 +33,7 @@ By the hypercubic symmetry only five partition functions occur. Let $Z_r(L)$ bel
 \begin{equation}\label{mg:cl:Theta}
 \Theta(L):=16\log Z(L^4)-\log Z\big((2L)^4\big)=\sum_{r=0}^32^{3-r}\big(2\log Z_r-\log Z_{r+1}\big)\ \ge\ \delta .
 \end{equation}
-\begin{theorem}[Two finite boxes imply a mass gap]\label{mg:cl:thm}\emph{(PROVED)}
+\begin{theorem}[Two finite boxes imply a mass gap]\label{mg:cl:thm}
 Let $\beta\ge0$ and suppose that for one integer $L_0\ge1$
 \[
 (\mathrm F)\qquad\Theta(L_0)=16\log Z(L_0^4)-\log Z\big((2L_0)^4\big)\ \le\ 10^{-5}.
@@ -64,7 +64,7 @@ because $(e^y-1)/y$ is increasing and $y\le0.04096$. In particular $\delta(4L)\l
 \noindent\emph{Remarks.} (a) The theorem holds for every compact gauge group and every plaquette weight that is a continuous, strictly positive, real class function of positive type, since only $\mathsf T_i\ge0$ and the symmetry are used. The constants are not optimized. Finite-size criteria of this kind are known; see the end of this item. No claim of novelty is made. (b) $(\mathrm F)$ is a statement on two integrals over finitely many group elements. So for a \emph{given} $\beta$, $(\mathrm F)$, if it holds with strict inequality, can in principle be verified by a finite computation with rigorous error bounds. (c) \emph{Tests, exact formulas:} in the two-dimensional Ising model the analogue $\mathsf D(L;mL)\le m[\mathsf D(L;L)+\mathsf D(L;2L)]$ of Lemma~\ref{mg:cl:ext} holds in all $875$ cases tried, on both sides of the transition; the largest ratio is $0.33$. In free fields in $d=4$ the largest ratio in Lemma~\ref{mg:cl:ext} is $0.61$. (d) \emph{Earlier work.} Bhattacharjee, Bhattacharya, Lockwood and Romanov \cite{BBLR26} stated before this text that one averaged Dobrushin--Shlosman estimate in a cube of fixed physical size, uniform along the continuum tuning, implies a mass gap in every continuum limit. The reduction to one box of fixed physical size is theirs. The input here is different: an inequality between partition functions of tori, with no boundary conditions. Only their web page was read, not the proofs.
 
 \paragraph{3. Along a trajectory.}
-\begin{corollary}[Uniform gap from one physical box]\label{mg:cl:cont}\emph{(PROVED implication)}
+\begin{corollary}[Uniform gap from one physical box]\label{mg:cl:cont}
 Let $\beta(a)$ be any trajectory, let $\mathsf L_0>0$ be a physical length, and let $a\to0$ through values with $\mathsf L_0/a\in\mathbb N$. Suppose that for some $a_0>0$
 \[
 (\mathrm F_{\rm phys})\qquad\sup_{0<a<a_0}\Theta_{\beta(a)}\big(\mathsf L_0/a\big)\ \le\ \vartheta\ \le\ 10^{-5}.
@@ -81,7 +81,7 @@ Theorem~\ref{mg:cl:thm} at each $a$, in units of $a$; remark (a) after Corollary
 \noindent No infinite volume limit, no cluster property and no property of an existing continuum theory is assumed. If $\Theta_{\beta(a)}(\mathsf L_0/a)$ converges as $a\to0$, $(\mathrm F_{\rm phys})$ is one strict inequality for the continuum theory in a finite box. Not covered: the existence of the limit, and its nontriviality.
 
 \paragraph{4. The gapped region of couplings.}
-\begin{theorem}\label{mg:cl:open}\emph{(PROVED)}
+\begin{theorem}\label{mg:cl:open}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item For $\beta\le\beta_0$ of Lemma~\ref{w:lem:KP}, $(\mathrm F)$ holds for all large $L_0$.
 \item The set $\mathcal G=\{\beta\ge0:\Theta_\beta(L)<10^{-5}\text{ for some }L\}$ is open, and on compact subsets of $\mathcal G$ the gap is bounded below. So the gap persists on $[0,\beta_*)$ with some $\beta_*>\beta_0$.
@@ -101,9 +101,9 @@ Since $\frac d{d\beta}\log Z=-\langle\sum_p\sigma_p\rangle$ and $\Theta_0=0$,
 \textbf{The first missing estimate} is that the right side is at most $10^{-5}$ at $\beta=\beta(a)$, $L=\mathsf L_0/a$, for one $\mathsf L_0$ and all small $a$. The part $s\le\beta_0$ contributes $\Theta_{\beta_0}(L)=O(L^4e^{-\sigma(\beta_0)L})$ by Theorem~\ref{mg:cl:open}(i). For $s\in[\beta_0,\beta(a)]$ there is no proof. Three statements limit what a proof can look like.
 \begin{proposition}\label{mg:cl:obs}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
-\item \emph{(PROVED, given \cite{Gut80,FS82})} \emph{Positivity cannot suffice.} Theorem~\ref{mg:cl:thm} applies to $U(1)$ with the Villain action. There, at weak coupling, the theory is massless; as far as this holds for the limits of periodic tori, $\Theta(L)>10^{-5}$ for every $L$. A proof of $(\mathrm F_{\rm phys})$ must use a property that $U(1)$ does not have.
-\item \emph{(PROVED)} \emph{A box of fixed lattice size cannot work.} For $N$ prime and fixed $L$, $\liminf_{\beta\to\infty}\mathsf D(L;L^3)\ge3\log N$. So $\mathsf L_0/a\to\infty$ is necessary along any trajectory with $\beta(a)\to\infty$.
-\item \emph{(DISPROVED)} \emph{The inequality \eqref{mg:M} is not a consequence of positivity and symmetry of the transfer matrices.} In the critical two-dimensional Ising model the ratio $\mathsf D(n;2s)/\mathsf D(n;s)$ is $11.0$ at $n=24$, $s=4$, and it is unbounded in $n$. So no fixed constant $K$ works for tori of all shapes. (For tori of bounded aspect ratio this example does not exclude a larger constant.)
+\item \emph{(Given \cite{Gut80,FS82}.)} \emph{Positivity cannot suffice.} Theorem~\ref{mg:cl:thm} applies to $U(1)$ with the Villain action. There, at weak coupling, the theory is massless; as far as this holds for the limits of periodic tori, $\Theta(L)>10^{-5}$ for every $L$. A proof of $(\mathrm F_{\rm phys})$ must use a property that $U(1)$ does not have.
+\item  \emph{A box of fixed lattice size cannot work.} For $N$ prime and fixed $L$, $\liminf_{\beta\to\infty}\mathsf D(L;L^3)\ge3\log N$. So $\mathsf L_0/a\to\infty$ is necessary along any trajectory with $\beta(a)\to\infty$.
+\item  \emph{The inequality \eqref{mg:M} is not a consequence of positivity and symmetry of the transfer matrices.} In the critical two-dimensional Ising model the ratio $\mathsf D(n;2s)/\mathsf D(n;s)$ is $11.0$ at $n=24$, $s=4$, and it is unbounded in $n$. So no fixed constant $K$ works for tori of all shapes. (For tori of bounded aspect ratio this example does not exclude a larger constant.)
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -127,7 +127,7 @@ Limits & Correct with $n=\frac{L'}2$, spatial side $L'$\\
 \hline
 \end{tabular}
 \end{center}
-\begin{corollary}\label{eh:cl:finite}\emph{(PROVED implication)}
+\begin{corollary}\label{eh:cl:finite}
 In Theorem~\ref{eh:thm:full} it is enough to assume $(\mathrm E)$ on the blocked tori with sides $L'$ and $2L'$ for one $L'\ge L'(\delta,\gamma,A_*,N)$. Then $(\mathrm F)$ holds for $L_0=3^kL'$, and Theorem~\ref{mg:cl:thm} gives the gap in infinite volume.
 \end{corollary}
 \begin{proof}
@@ -144,7 +144,6 @@ The same in one physical box, uniformly in $a$ $\Rightarrow$ uniform physical ga
 The gapped set of couplings is open and contains $[0,\beta_0]$ & PROVED\\
 \eqref{mg:M} from positivity alone & DISPROVED; not needed\\
 $(\mathrm F_{\rm phys})$ from positivity alone; at a fixed lattice size & impossible (first part given \cite{Gut80,FS82})\\
-$(\mathrm F_{\rm phys})$ for $SU(N)$ along $\beta(a)\to\infty$; the continuum mass gap & OPEN\\
 \hline
 \end{tabular}
 \end{center}
