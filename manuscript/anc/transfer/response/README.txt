@@ -4,3 +4,4 @@ jobs, out.txt, jobs2, out2.txt   parameters and raw output (Ns Nt beta plaquette
 an.py       analysis of out.txt
 z2.py, z2r.py   exact Z2 checks;  on.py, lf.py   O(N) saddle point;  audit.py   interval arithmetic for the box size
 Run each program in this directory. Simulations are numerical evidence, not proofs.
+jobsA, jobsB, outA.txt, outB.txt, an6.py   L = 2 at large beta and L = 6 (release r31);  free.py   free lattice gluons;  u1.py   free photon benchmark

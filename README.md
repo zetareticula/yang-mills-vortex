@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r30 (2026-12-29) · 870 pages · [PDF](release/yang-mills-v35-r30.pdf) · [single-file LaTeX](release/yang-mills-v35-r30-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r31 (2026-12-29) · 875 pages · [PDF](release/yang-mills-v35-r31.pdf) · [single-file LaTeX](release/yang-mills-v35-r31-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The statement
 
@@ -20,7 +20,9 @@ It contains an interval [0, β_N) for every N ≥ 2, and [0, 0.428] for SU(2).
 3. **For all couplings (Theorem 20.296, proved).** With x_L the weight of the excited states in the box, ∂_β log x_L = ((1 + x_L)/x_L) · 48 L⁴ (P_L − P_∞), an identity between the response of the spectrum and two mean plaquettes. An identity is not a gap: it also holds for U(1).
 4. **With conditions (Theorem 20.297, implication proved, conditions open).** If (BD) x_L is bounded in one small physical box, and (LF) ∂_β log x_L ≥ κ > 0 until x_L ≤ 1/90, uniformly for large β, then the gap and the string tension are bounded below in physical units, uniformly in the lattice spacing.
 
-**Theorems to follow (open, not claimed):** (BD); (LF) in small boxes; (LF) in intermediate boxes, which is the hard step; convergence to a nontrivial continuum theory.
+5. **A second route, with one number (Theorems 20.301 and 20.302, implications proved).** Suppose the weight x of the excited states in a box of physical size ℓ has a limit X(ℓ) as the lattice spacing goes to zero. If X(ℓ₂) < 1/90 at one size ℓ₂, the gap and the area law hold uniformly in the lattice spacing. Given the limit, this is also necessary. The limit and the inequality are open. This route does not need (LF).
+
+**Theorems to follow (open, not claimed):** existence of X(ℓ) and X(ℓ₂) < 1/90 at one size; or (BD); (LF) in small boxes; (LF) in intermediate boxes, which is the hard step; convergence to a nontrivial continuum theory.
 
 **What this is not.** It is not a proof of the mass gap or of confinement in the continuum. The continuum limit is β → ∞, and it is not known that the regime contains large β. The explicit range is strong coupling, where both properties were known before by other methods. These sections were checked only by the AI system that drafted them. **Independent checking is invited**, above all of Theorems 20.230, 20.274 and 20.287.
 
@@ -37,13 +39,22 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 - **For SU(2) and β ≤ 0.428** this inequality is proved on the smallest box (Theorem 20.241). This is strong coupling.
 - **Still to be shown.** That for SU(N) such a box exists at *every* β, and that its size follows the asymptotically free length. Without this, neither the gap nor confinement is proved toward the continuum limit. The continuum axioms and a nontrivial limit are separate open questions.
 
+## New in r31
+
+- **Correction.** Release r30 reported that the simulated rate in (LF) is nearly the same at two lattice spacings (L = 3 and 4) at equal x. New runs at L = 6 do not follow that curve in small boxes: at x ≈ 54 the rates are 18.9, 18.5 and 5.5. The earlier agreement is no evidence that the rate is independent of the spacing there. A discretization error is a possible reason, which is not established. In the smallest boxes the signal at L = 6 is only 1 to 3 standard errors from zero, so (LF) is neither confirmed nor excluded.
+- **Section 20.49. Is (LF) true?** At a fixed number of sites the rate goes to zero at weak coupling, as constant gauge fields predict. This does not contradict (LF), which is a statement at fixed physical size. A rate that decays like 1/β would not be enough for the argument. The new principal route needs one inequality at one size, Theorem 20.301.
+- **Section 20.50. The half-scale certificate.** x ≤ 1/90 at one physical size, uniformly in the spacing, gives the gap in all volumes and the area law. Free photons never satisfy it.
+- **Status.** Unchanged for the continuum: the mass gap and confinement remain open for SU(N) toward the continuum limit.
+
+Sections 20.49 and 20.50 were checked only by the AI system that drafted them. No independent expert has verified them.
+
 ## New in r30
 
 - **Section 20.48.** The statement above.
 - **Section 20.44. The physical size of the box.** A gap in a finite box together with a bound on its excited states bounds the size of the box. The two together are equivalent to a box of bounded physical size. A gap alone is not enough.
 - **Section 20.45. Annealing and projectors.** A twist free energy that grows with the area is not a sign of confinement; it has to go to zero. The mismatch of projectors in the fundamental representation does not see the centre.
 - **Section 20.46. The flow criterion.** (BD) and (LF) imply a box of bounded physical size. Asymptotic freedom and the doubling recursion alone do not imply it; a counterexample is given.
-- **Section 20.47. The response identity**, and a first SU(2) simulation on small, coarse lattices (L = 2, 3, 4). The rate in (LF) is positive wherever the signal was resolved, and nearly the same at two spacings for equal x_L. This is numerical evidence and not a proof. Programs and raw data: `manuscript/anc/transfer/response`.
+- **Section 20.47. The response identity**, and a first SU(2) simulation on small, coarse lattices (L = 2, 3, 4). The rate in (LF) is positive wherever the signal was resolved. (The statement here about two spacings is corrected in r31.) This is numerical evidence and not a proof. Programs and raw data: `manuscript/anc/transfer/response`.
 - **Credit.** Two more earlier works are cited: Bhattacharjee et al., Preprints.org 202611.1282, who derive a gap for SU(2) from a bound on the pressure of one box of fixed physical size and leave that bound as a hypothesis; and Ursachi, Research Square rs-11440706, for the two-dimensional O(3) model. Only abstracts and summaries of these two were read. No priority is claimed for the one-box criterion.
 - **Status.** Unchanged for the continuum: the mass gap and confinement remain open for SU(N) toward the continuum limit.
 

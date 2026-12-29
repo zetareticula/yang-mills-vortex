@@ -1,0 +1,61 @@
+\subsection{The half-scale certificate}\label{hs:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. The half-scale condition (HT), the bound $x\ge e^{-n\Delta}$ in this form and the request for a $U(1)$ benchmark are due to K.~Whitford-Pollard.
+
+\paragraph{1. The condition.} On a trajectory $\beta_k\to\infty$, $a_k\to0$, let $n_k=\lfloor\frac{\ell}{2a_k}\rfloor$. The spatial torus has the sides $2n_k$ (physical size $\ell$ up to $2a_k$), and the time is $n_k$ (at most $\frac\ell2$). With $x_k=\sum_{j\ge1}(\lambda_j/\lambda_0)^{n_k}$ on this torus,
+\[
+(\mathrm{HT}_\delta)\qquad \sup_{k\ge k_0}x_k\le\delta .
+\]
+Because $x_k\ge(\lambda_1/\lambda_0)^{n_k}$, the gap on \emph{this} torus is at least $\frac2\ell\log\frac1\delta$ in physical units, for every $\delta<1$. No multiplicity factor enters. (PROVED; compare Theorem \ref{an:thm}(i).)
+
+\paragraph{2. For $\delta=\frac1{90}$ it is the one-box condition.} For general $\delta<1$ it is not shown that $(\mathrm{HT}_\delta)$ at one fixed $\ell$ controls infinite volume. For $\delta\le\frac1{90}$ it is a theorem.
+\begin{theorem}\label{hs:thm}\emph{(PROVED implication; the hypothesis is open)}
+Let $N\ge2$ and let $(\mathrm{HT}_{1/90})$ hold at some $\ell$. Then for all $k\ge k_0$, in physical units,
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the gap is at least $\frac2\ell\log\frac{45}{43}$ on \emph{all} spatial tori with sides $2^{k_i}\cdot2n_k$, uniformly in the volume;
+\item Wilson loops of nonzero $N$-ality have an area law in the limit states of the tori $(2^h\cdot2n_k)^4$, with string tension at least $\frac{0.0055}{\mathsf k_N^2\ell^2}$, $\mathsf k_N=11+\frac23\log(120N^2)$.
+\end{enumerate}
+Moreover $(\mathrm{HT}_{1/90})$ holds at some $\ell$ if and only if $(\mathrm{AF})$ holds, $\limsup_k a_kL_*(\beta_k)<\infty$.
+\end{theorem}
+\begin{proof}
+The torus and the time are those of $D_3(\beta;n)=2\log(1+x_n)-\log(1+x_{2n})$ with $n=n_k$. So $D_3(\beta_k;n_k)\le2\log(1+\tfrac1{90})=0.02210<\tfrac1{45}$. Theorem \ref{vo:thm}(i) gives the gap $\frac1{a_kn_k}\log\frac1{43D_3}\ge\frac2\ell\log\frac{45}{43}$. Theorem \ref{ow:thm} with the value in Proposition \ref{sz:cert} gives a tension at least $\frac{0.67}{\mathsf k_N^2}\cdot\frac{(0.0454)^2}{(a_kn_k)^2}$, and $a_kn_k\le\frac\ell2$. Also $L_*\le n_k$, so $a_kL_*\le\frac\ell2$. Conversely let $a_kL_*\le\bar\ell$ for large $k$, and $\ell=257\bar\ell$. Then $n_k\ge2^7L_*$ for large $k$, Corollary \ref{rd:lb} gives $D_3(\beta_k;n_k)\le10^{-3}$, and $x_k\le e^{D_3}-1<\frac1{90}$, since $D_3\ge\log(1+x_k)$ (proof of Theorem~\ref{lt:route}).
+\end{proof}
+\noindent So a separate twisted-sector hypothesis is not needed for confinement: a sufficiently small half-scale trace gives both. The reason is that $x$ contains the states with electric flux.
+
+\paragraph{3. The sign of the twist condition.} A natural companion condition, $F^T=-\log(Z^T/Z)\ge\sigma_-A-o(A)$, is not the confinement condition. By Theorem \ref{an:thm}, for a twist in a plane containing the time direction
+\[
+0\le F^T\le\log\frac{1+x}{1-x},
+\]
+which is at most $0.0223$ if $x\le\frac1{90}$, and by Theorem \ref{vo:thm} it tends to $0$ as the box grows. So for growing areas this condition \emph{contradicts} $(\mathrm{HT}_{1/90})$. The twist ratio $Z^T/Z\to1$ is the sign of confinement and not of deconfinement. The quantity that has to grow like $\sigma A$ is the free energy of \emph{electric} flux, $-\log(Z_e/Z_{e=0})\ge\log\frac1x$.
+
+\paragraph{4. The benchmark: free photons.} Free Maxwell theory with compact gauge group, on a spatial torus of side $\ell$ at time $\ell/2$, continuum. The energies are $\frac{2\pi|n|}\ell$ for photons (two polarizations), $\frac{e^2m^2}{2\ell}$ for electric and $\frac{2\pi^2m^2}{e^2\ell}$ for magnetic flux, in each of three directions. So
+\[
+1+x=\prod_{n\in\mathbb Z^3\setminus0}\big(1-e^{-\pi|n|}\big)^{-2}\ \vartheta\big(\tfrac{e^2}4\big)^3\,\vartheta\big(\tfrac{\pi^2}{e^2}\big)^3,\qquad \vartheta(u)=\sum_{m\in\mathbb Z}e^{-um^2}.
+\]
+\begin{proposition}\label{hs:u1}\emph{(PROVED formula; numerical evaluation)}
+$x$ does not depend on $\ell$. The photons alone give $x=1.68$. With the flux sectors the minimum over all charges is $x=20.9$, at $e^2=2\pi$.
+\end{proposition}
+\noindent So $(\mathrm{HT}_\delta)$ fails for free photons for \emph{every} $\delta<1$, every charge and every $\ell$: at this shape of the box the certificate does separate a massless photon theory from a massive one.
+
+\paragraph{5. Three points that are easy to get wrong.}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{Fixed $L$, $\beta\to\infty$.} $48L^4(P_L-P_\infty)=O(1/\beta)$, but $x_L$ does not tend to $0$. It \emph{grows}: $\log(1+x_L)\sim\frac{N^2-1}2\log\beta$ (HEURISTIC; in the simulation $x\approx6\cdot10^3$ at $L=2$, $\beta=2.6$). So $\frac{x_L}{1+x_L}\to1$, the inequality $48L^4(P_L-P_\infty)\ge\kappa\frac{x_L}{1+x_L}$ fails at fixed $L$ for every $\kappa>0$ and large $\beta$, and $(\mathrm{HT})$ fails there as well. Neither is claimed at fixed $L$.
+\item \emph{No remainder in the bridge.} $P_\infty$ is the plaquette at infinite \emph{time} on the \emph{same} spatial torus. So there is no drift of the ground state, and $\partial_\beta\log x_L=\frac{1+x_L}{x_L}48L^4(P_L-P_\infty)$ holds exactly, with $6(2L)^3L=48L^4$ plaquettes (Theorem \ref{rs:thm}). No remainder term is needed.
+\item \emph{The matching direction.} The step from the inequality to a gap is Theorem \ref{fl:thm}: integration of $\partial_\beta\log x_L\ge\kappa$ brings $x_L$ from $C_0$ below $\frac1{90}$, which is $(\mathrm{HT}_{1/90})$. The bound $x_L\le C_0$ in a small box is still a separate hypothesis.
+\end{enumerate}
+\noindent A bound $x\le Me^{-n\Delta}$ with a multiplicity factor $M$ bounds the gap from above only.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+$(\mathrm{HT}_\delta)$, $\delta<1$ $\Rightarrow$ gap on the same torus & PROVED\\
+$(\mathrm{HT}_{1/90})$ at one $\ell$ $\Rightarrow$ gap in all volumes and area law, uniform in $a$ & PROVED\\
+$(\mathrm{HT}_{1/90})$ at some $\ell$ $\Leftrightarrow$ $(\mathrm{AF})$ & PROVED\\
+$(\mathrm{HT}_\delta)$, $\frac1{90}<\delta<1$ $\Rightarrow$ gap in infinite volume & not shown\\
+Free photons violate $(\mathrm{HT}_\delta)$ for all $\delta<1$ & PROVED formula, NUMERICAL value\\
+$F^T\ge\sigma_-A-o(A)$ together with $(\mathrm{HT}_{1/90})$ & contradictory\\
+$(\mathrm{HT}_{1/90})$ for $SU(N)$ on the trajectory & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+\noindent If $x_k$ converges, $(\mathrm{HT}_{1/90})$ follows from $X(\ell)<\frac1{90}$ at one $\ell$ (Theorem~\ref{lt:route}). A continuum theory needs in addition convergence and a nontrivial limit.

@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r30, December 29, 2026\thanks{Release r30 adds \S\S\ref{sz:sec}--\ref{st:sec}. Release r29 added \S\S\ref{av:sec}--\ref{ow:sec}, corrected a coefficient in the proof of Theorem~\ref{bd:thm}, and withdrew Hypothesis~\ref{hyp:WL}, which is false. Release r28 credits earlier work on one-cube criteria and adds \S\S\ref{oc:sec}--\ref{cb:sec}. Release r27 had a new abstract and added \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r31, December 29, 2026\thanks{Release r31 adds \S\S\ref{lt:sec}--\ref{hs:sec} and corrects a statement about simulation data in \S\ref{rs:sec}. Release r30 added \S\S\ref{sz:sec}--\ref{st:sec}. Release r29 added \S\S\ref{av:sec}--\ref{ow:sec}, corrected a coefficient in the proof of Theorem~\ref{bd:thm}, and withdrew Hypothesis~\ref{hyp:WL}, which is false. Release r28 credits earlier work on one-cube criteria and adds \S\S\ref{oc:sec}--\ref{cb:sec}. Release r27 had a new abstract and added \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -23786,11 +23786,11 @@ $2.7$ & $677$ & $2.7(0.2)$ & & & \\
 \hline
 \end{tabular}
 \end{center}
-For $L=2$, $1.6\le\beta\le2.6$, the rate is between $2.5$ and $20.6$. Observations: (a) the rate is positive at all points where the signal was resolved; (b) at equal $x$ the rates for $L=3$ and $L=4$ agree within the statistical errors combined with the uncertainty of $x$ stated below (the statistical errors alone do not cover the point $x\approx280$), although the spacings differ; (c) the shift between them is $\Delta\beta\approx0.1$, and the one-loop value is $4Nb_0\log\frac43=0.107$; (d) the rate decreases in small boxes (large $x$), as expected from Proposition~\ref{rs:zero}.
+For $L=2$, $1.6\le\beta\le2.6$, the rate is between $2.5$ and $20.6$. Observations: (a) the rate is positive at all points where the signal was resolved; (b) at equal $x$ the rates for $L=3$ and $L=4$ are close (at $x\approx280$ the statistical errors alone do not cover the difference). \textbf{Correction (release r31):} runs at $L=6$ do not follow this common curve in small boxes, $x\gtrsim20$; see \S\ref{lt:sec}. So (b) is no evidence that the rate is independent of the spacing there; (c) the shift between them is $\Delta\beta\approx0.1$, and the one-loop value is $4Nb_0\log\frac43=0.107$; (d) the rate decreases in small boxes (large $x$), as expected from Proposition~\ref{rs:zero}.
 
 \emph{Unresolved points.} At $17$ further points, all at smaller $\beta$ where $x$ is small, the signal $48L^4(P_L-P_{8L})$ was below four standard deviations. One of them, $L=3$, $\beta=1.7$, came out as $-0.97(0.27)$. It was repeated with four new seeds and more sweeps, with the result $0.005(0.109)$. So there is no evidence of a negative rate, and the statistical errors may be somewhat too small.
 
-\emph{Limits.} Two coarse spacings only; $L=2$ has large lattice effects and does not follow the common curve. The region $\frac1{90}\le x\lesssim0.3$ is not resolved for $L=3,4$, so the end of the window has not been seen. The integral starts at the first resolved point with an estimated exponential tail, which gives a systematic error of $\log(1+x)$ of the order $0.1$ to $0.3$ ($x$ is uncertain by up to about $30\%$; the rate at large $x$ is not affected). The time extent $8L$ replaces $\infty$, which matters in small boxes with nearly degenerate levels. The agreement in (b) has to be tested at $L=6,8$. A simulation proves nothing about all $\beta$.
+\emph{Limits.} Two coarse spacings only; $L=2$ has large lattice effects and does not follow the common curve. The region $\frac1{90}\le x\lesssim0.3$ is not resolved for $L=3,4$, so the end of the window has not been seen. The integral starts at the first resolved point with an estimated exponential tail, which gives a systematic error of $\log(1+x)$ of the order $0.1$ to $0.3$ ($x$ is uncertain by up to about $30\%$; the rate at large $x$ is not affected). The time extent $8L$ replaces $\infty$, which matters in small boxes with nearly degenerate levels. The test at $L=6$ is in \S\ref{lt:sec}. A simulation proves nothing about all $\beta$.
 
 \paragraph{Status.}
 \begin{center}\small
@@ -23862,16 +23862,176 @@ on the tori of Theorems~\ref{vo:thm}(i) and~\ref{ow:thm}, uniformly in $a$. If i
 Theorem~\ref{fl:thm} gives $\limsup a L_*<\bar\ell$. The box $L_*$ certifies $\Delta\ge\frac{\log(45/43)}{aL_*}$. Proposition~\ref{sz:cert} gives the tension at least $\frac{0.67}{\mathsf k_N^2}\min(\Delta^2,\frac\Delta{aL_*})$ for a certified gap $\Delta$. With $\Delta$ replaced by $\frac{\log(45/43)}{aL_*}$ this is $\frac{0.67\,(0.0454)^2}{\mathsf k_N^2(aL_*)^2}$. The last sentence is Proposition~\ref{prop:contgap}.
 \end{proof}
 
+\paragraph{A second route, with one number.} If $x_{\lceil\ell/a\rceil}$ has a limit $X(\ell)$ as $a\to0$, then $X(\ell_2)<\frac1{90}$ at \emph{one} size $\ell_2$ is enough for the conclusions of Theorem~\ref{st:B} on the lattice, and it is also necessary (Theorems~\ref{lt:route} and~\ref{hs:thm}). This does not need (LF). Existence of the limit and the inequality are OPEN.
+
 \paragraph{Theorems to follow.} These are targets. None of them is proved, and none is claimed.
 \begin{enumerate}[label=\textup{T\arabic*.},leftmargin=*,nosep]
 \item \emph{Small box, size.} (BD) for $SU(N)$. OPEN.
 \item \emph{Small box, response.} (LF) at weak coupling, from the commutator term of the constant fields (Proposition~\ref{rs:zero} is the model case). OPEN.
-\item \emph{Intermediate boxes, response.} (LF) at couplings of order one, uniformly in $a$. OPEN; this is the hard step. First simulation data for $SU(2)$ have the right sign and nearly the same rate at two spacings (\S\ref{rs:sec}).
+\item \emph{Intermediate boxes, response.} (LF) at couplings of order one, uniformly in $a$. OPEN; this is the hard step. First simulation data for $SU(2)$ have the right sign where the signal is resolved, but in small boxes the rate depends on the spacing and is not resolved at $L=6$ (\S\ref{lt:sec}).
 \item \emph{Continuum.} Convergence of the correlation functions to a nontrivial theory that satisfies the axioms. OPEN.
 \end{enumerate}
 T1 to T3 together with Theorem~\ref{st:B} would give the gap and confinement on the lattice, uniformly in the spacing. T4 is needed in addition for the continuum theory.
 
 \paragraph{Earlier work.} One-box criteria for the gap were stated before by D.~Bhattacharjee and coauthors \cite{BBLR26,BhaFT26}; the second paper derives a gap for $SU(2)$ from a bound on the pressure of one box of fixed physical size, uniform in the spacing, and leaves this bound as a hypothesis. A.-S.~Ursachi \cite{Urs26} has a criterion from the free-energy defect of doubling a torus for the two-dimensional $O(3)$ model. Of \cite{BhaFT26,Urs26} only abstracts and summaries were read. Area laws from twist free energies: \cite{TY85,Kan08}; from decay of correlations: \cite{Cha21}. No priority is claimed for the one-box criterion.
+
+\subsection{Is (LF) true? The zero-mode test}\label{lt:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. Notation of the flow criterion: $x_L(\beta)$ on the spatial torus $(2L)^3$ at time $L$, $G=\log(1+x_L)$, $b=4Nb_0$. K.~Whitford-Pollard proposed the following test. At weak coupling the constant gauge fields dominate and $1+x_L\sim C_Lg^{-p}$, so $\partial_\beta\log x_L\sim\frac p{2\beta}\to0$. Does this contradict $\partial_\beta\log x_L\ge\kappa$?
+
+\paragraph{1. The premise holds at fixed $L$.} Count powers of $\beta$ in $Z$ at fixed $L$, $d=N^2-1$, $V$ sites. Each quadratic mode gives $\beta^{-1/2}$ and each quartic mode $\beta^{-1/4}$. Near the trivial flat connection there are $3d(V-1)$ quadratic and $4d$ quartic modes, so $Z\sim\beta^{-3dV/2+d/2}$. For $SU(2)$ in four dimensions the other flat connections have the same power, which gives a factor $\log\beta$. (These powers are in the literature: \cite{GJK81,AN23}.) The vacuum energy per unit time contributes $\beta^{-3d/2}$ per site and no power from the constant modes, so
+\[
+G\sim\tfrac d2\log\beta,\qquad p=N^2-1,\qquad \beta\,\partial_\beta\log x_L\to\tfrac{N^2-1}2\quad(L\text{ fixed}),
+\]
+up to corrections in $1/\log\beta$ for $SU(2)$. (HEURISTIC: the vacuum energy and the derivative are not controlled rigorously.) Simulation, $SU(2)$, $L=2$, time $16$ in place of $\infty$ (NUMERICAL):
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\hline
+$\beta$ & $2.6$ & $4$ & $8$ & $16$ & $32$\\
+$\beta\,\partial_\beta G$ & $6.58(24)$ & $3.16(7)$ & $1.96(9)$ & $1.67(7)$ & $1.52(6)$\\
+\hline
+\end{tabular}
+\end{center}
+The expected limit is near $\frac32$. So at fixed $L$ no constant $\kappa>0$ is possible.
+
+\paragraph{2. It does not contradict (LF).} (LF) is asserted at $L=\lceil\ell_1/a(\beta)\rceil$, which grows like $e^{\beta/b}$, and not at fixed $L$.
+\begin{proposition}\label{lt:quant}\emph{(PROVED)}
+Fixed-$L$ asymptotics do not decide \textup{(LF)}. The family $1+x_L(\beta)=(\beta-b\log L)^{p/2}$, for $B:=\beta-b\log L\ge2$, satisfies \[\partial_\beta\log(1+x_L)=\frac p{2B},\qquad \partial_\beta\log x_L=\frac p{2B}\,\frac{B^{p/2}}{B^{p/2}-1}.\] For every fixed $L$ both are $\frac p{2\beta}(1+o(1))$. With $a(\beta)=\Lambda^{-1}e^{-\beta/b}$ and $L=\ell_1/a(\beta)$ the number $B=b\log\frac1{\ell_1\Lambda}$ is constant, so both are positive constants, for all $\beta$.
+\end{proposition}
+\begin{proof}
+Differentiate at fixed $L$ and insert.
+\end{proof}
+\noindent This is a model. It does not show that (LF) holds for the Wilson theory.
+
+\noindent In one-loop perturbation theory this family is the expected form: $\bar\beta=\beta-b\log L+c=2N/g^2(\ell)$ is the inverse running coupling at the box size, and $\partial\bar\beta/\partial\beta=1$ at fixed $L$. The rate is $\frac{N^2-1}{2\bar\beta(\ell)}$: it depends on the physical size and not on $\beta$. A constant $\kappa$ is possible for a \emph{fixed} $\ell_1$, and $\kappa\to0$ if $\ell_1\to0$. The no-go would need the fixed-$L$ asymptotics uniformly up to $L\sim e^{\beta/b}$. The data exclude this in the measured range: at $\beta=2.5$ the rate is $3.0$, $5.5$, $10.9$, $22$ for $L=2,3,4,6$, and $\frac3{2\beta}=0.6$.
+
+\paragraph{3. What weakening $\kappa$ would cost.}
+\begin{proposition}\label{lt:weak}\emph{(PROVED)}
+If \textup{(LF)} is replaced by $\partial_{\beta'}\log x_L(\beta')\ge\frac c{\beta'}$, $c>0$, the argument of the flow criterion gives a window $s=\theta\beta$, $\theta=1-(90C_0)^{-1/c}$, and only
+\[
+aL_*\ \lesssim\ \ell_1\,(a\Lambda)^{-\theta/(1-\theta)}\longrightarrow\infty .
+\]
+\end{proposition}
+\begin{proof}
+The integral over $[\beta-s,\beta]$ is $c\log\frac\beta{\beta-s}$, and it has to be $\log(90C_0)$. The target is $\beta_{\rm t}=(1-\theta)\beta$, so $s=\frac\theta{1-\theta}\beta_{\rm t}$, and $\frac{a(\beta_{\rm t})}{a(\beta)}\approx e^{s/b}=(a(\beta_{\rm t})\Lambda)^{-\theta/(1-\theta)}$.
+\end{proof}
+\noindent So a rate that decays in the \emph{bare} coupling is useless for this argument, and $\kappa$ must not be weakened in this way. The proposition is about the flow argument only. It does not say that $(\mathrm{AF})$ is false if the rate is of order $\frac c\beta$.
+
+\paragraph{4. (LF) in the continuum.}
+\begin{proposition}\label{lt:cont}\emph{(PROVED)}
+Assume that $x_{\lceil\ell/a(\beta)\rceil}(\beta)\to X(\ell)$, and that $\partial_\beta\log x_L$ at $L=\lceil\ell/a(\beta)\rceil$ converges to $R(\ell)$, both locally uniformly in $\ell>0$ as $\beta\to\infty$, $X>0$. Then $X$ is $C^1$ and
+\[
+R(\ell)=-\frac1{4Nb_0}\,\frac{d\log X}{d\log\ell}.
+\]
+Let $\ell_1$ be such that $X<\frac1{90}$ somewhere beyond $\ell_1$, and $\ell_2$ a point with $X(\ell_2)<\frac1{90}$ and $X\ge\frac1{90}$ on $[\ell_1,\ell_2')$ for some $\ell_2'<\ell_2$. If $X'<0$ on $[\ell_1,\ell_2]$, \textup{(LF)} holds in the form needed (from $\ell_1$ until $x_L<\frac1{90}$), with any $\kappa<\min_{[\ell_1,\ell_2]}R$; if $X'(\ell)\ge0$ at some $\ell$ in $(\ell_1,\ell_2')$, it fails for every $\kappa>0$.
+\end{proposition}
+\begin{proof}
+At fixed $L=\lceil\ell/a(\beta)\rceil$, $\log x_L(\beta)-\log x_L(\beta-s)=\int_0^s\partial_\beta\log x_L(\beta-s')ds'$, and $a(\beta-s')L\to\ell e^{s'/b}$ uniformly for bounded $s'$. \emph{$R$ is continuous.} For fixed $\beta$ the function $\ell\mapsto\partial_\beta\log x_{\lceil\ell/a(\beta)\rceil}(\beta)$ is a step function, and its uniform convergence alone would not give continuity. Use instead the variable $\beta'$ at fixed $L$. The function $h_L(\beta')=\partial_{\beta'}\log x_L(\beta')$ is continuous, and at the size $\ell'=a(\beta')L$ there is no rounding: $\lceil\ell'/a(\beta')\rceil=L$. So for every compact interval $I$ and $\epsilon>0$, if $L$ is large, $|h_L(\beta')-R(a(\beta')L)|\le\epsilon$ whenever $a(\beta')L\in I$. Since $a$ is continuous and strictly decreasing, $\beta'\mapsto a(\beta')L$ is a homeomorphism onto a set that contains $I$, and $R$ is within $\epsilon$ of a continuous function on $I$. As $\epsilon$ is arbitrary, $R$ is continuous. The same argument applies to $X$. In the limit $\log X(\ell)-\log X(\ell e^{s/b})=\int_0^sR(\ell e^{s'/b})ds'$. Differentiate in $s$. The last statement is compactness and convergence.
+\end{proof}
+\noindent So the question ``is (LF) true?'' is: \emph{is the excited weight $X(\ell)$ of the continuum theory in a box strictly decreasing in the size of the box?} That is the statement to test.
+
+\paragraph{5. A test at $L=6$, and a correction.} New runs at $L=6$ (NUMERICAL). Rates $\partial_\beta G$, $G=\log(1+x)$, at equal physical size, aligned with the published deconfinement couplings $\beta_c=2.1768,\,2.2986,\,2.4265$ at time extent $3,4,6$ (interpolated; \cite{FHK93,CCTV93}):
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{}}
+\hline
+$\beta-\beta_c$ & $L=3$ & $L=4$ & $L=6$ & $\beta-\beta_c$ & $L=3$ & $L=4$ & $L=6$\\
+\hline
+$0$ & $15.7(5)$ & $18.6(1.2)$ & $18.0(2.5)$ & $0.15$ & $20.1(3)$ & $17.3(7)$ & $11.5(1.6)$\\
+$0.03$ & $19.8(5)$ & $20.2(1.1)$ & $25.8(2.3)$ & $0.20$ & $14.0(3)$ & $11.0(7)$ & $6.7(1.6)$\\
+$0.06$ & $21.0(4)$ & $21.6(1.0)$ & $21.7(2.1)$ & $0.25$ & $9.6(2)$ & $7.7(6)$ & $3.6(1.4)$\\
+$0.10$ & $22.5(4)$ & $23.4(8)$ & $17.4(1.7)$ & $0.30$ & $6.8(2)$ & $4.6(5)$ & $1.9(1.3)$\\
+\hline
+\end{tabular}
+\end{center}
+The rate in (LF) is $\partial_\beta\log x=\frac{1+x}x\partial_\beta G$; the factor is below $1.05$ for $x>20$ and does not explain the differences. Near $\beta_c$ the three spacings agree within about two standard errors. In smaller boxes (right half) the rate \emph{falls} with $L$. In particular the agreement of $L=3$ and $L=4$ at equal $x$, reported in release r30, does \emph{not} continue to $L=6$ for $x\gtrsim20$: at $x\approx54$ the rates $\partial_\beta\log x$ are $18.9$, $18.5$ and $5.5$. That agreement is therefore no evidence for a rate that is independent of the spacing in small boxes. A possible reason (HEURISTIC, not established) is the known discretization error of the Wilson action at small time extent. The nonzero modes of free lattice gluons give $G_{\rm free}=6.62,\ 4.96,\ 3.66$ at $L=3,4,6$ and $2.96$ in the continuum, and the measured rise of $G$ through this region is $5.8,\ 5.6,\ 4.3$. So the data are \emph{compatible} with a positive limit, because the integrated rise has the free value and the zero-mode term as its expected size, but at $\beta-\beta_c\ge0.25$ the values at $L=6$ are only $1$ to $3$ standard errors from $0$. (LF) is neither confirmed nor excluded there. Runs at $L=8$, or an improved action, are needed.
+
+\paragraph{6. A route that does not need (LF).}
+\begin{theorem}[One size is enough]\label{lt:route}\emph{(PROVED, given the convergence)}
+Assume $x_{\lceil\ell/a(\beta)\rceil}(\beta)\to X(\ell)$ for each $\ell$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]\item If $X(\ell_2)<\frac1{90}$ for \emph{one} $\ell_2$, then \textup{(AF)} holds, with $\limsup aL_*\le\ell_2$.
+\item Conversely, if \textup{(AF)} holds, then $X(\ell)<\frac1{90}$ for all large $\ell$.\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) For small $a$, $x_{\lceil\ell_2/a\rceil}<\frac1{90}$, so $D_3\le2\log(1+\frac1{90})<\frac1{45}$ there and $L_*\le\lceil\ell_2/a\rceil$. (ii) Two facts are used. \emph{First}, $x\le e^{D_3}-1$ always: write $x_L=\sum r_j$ and $x_{2L}=\sum r_j^2$ with $r_j=(\lambda_j/\lambda_0)^L$, counted with multiplicity. Every $r_j\le1$, so $x_{2L}\le x_L$, and $D_3=2\log(1+x_L)-\log(1+x_{2L})\ge\log(1+x_L)$. \emph{Second}, if $aL_*\le\bar\ell$ for small $a$, Corollary~\ref{rd:lb} gives $D_3\le10^{-3}$ for every $L\ge2^7L_*$. So $x_{\lceil\ell/a\rceil}\le e^{0.001}-1<0.0011$ for $\ell\ge2^7\bar\ell$.
+\end{proof}
+\noindent \emph{On small $D_3$ and large $x$.} The formula $2\log(1+x)-\log(1+x^2)$ for one excited state tends to $0$ as $x\to\infty$, but for one state $x=r\le1$, and there it is at least $\log(1+x)$. With many states $x$ can be large, but then $x_{2L}\le x_L$ and $D_3\ge\log(1+x_L)$ is large too. So a small $D_3$ excludes a large $x$.
+
+\noindent \emph{This is now the principal route to $(\mathrm{AF})$}, in place of (LF). It splits the problem into an ultraviolet part (two finite-volume partition functions have a continuum limit) and one inequality for the limit theory at one size. (LF) is one way to prove the inequality, by monotonicity from a small box. If $X$ turned out not to be monotone, this route would remain.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+Rate $\sim\frac{N^2-1}{2\beta}$ at fixed $L$ & HEURISTIC, NUMERICAL\\
+Fixed-$L$ asymptotics refute (LF) & DISPROVED\\
+A rate $c/\beta$ would give a bounded physical box by this argument & DISPROVED\\
+(LF) in the scaling limit is $X'(\ell)<0$ & PROVED (given convergence)\\
+One size with $X<\frac1{90}$ $\Rightarrow$ (AF), and the converse & PROVED (given convergence)\\
+$X'<0$ on the whole window; convergence; $X(\ell_2)<\frac1{90}$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{The half-scale certificate}\label{hs:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. The half-scale condition (HT), the bound $x\ge e^{-n\Delta}$ in this form and the request for a $U(1)$ benchmark are due to K.~Whitford-Pollard.
+
+\paragraph{1. The condition.} On a trajectory $\beta_k\to\infty$, $a_k\to0$, let $n_k=\lfloor\frac{\ell}{2a_k}\rfloor$. The spatial torus has the sides $2n_k$ (physical size $\ell$ up to $2a_k$), and the time is $n_k$ (at most $\frac\ell2$). With $x_k=\sum_{j\ge1}(\lambda_j/\lambda_0)^{n_k}$ on this torus,
+\[
+(\mathrm{HT}_\delta)\qquad \sup_{k\ge k_0}x_k\le\delta .
+\]
+Because $x_k\ge(\lambda_1/\lambda_0)^{n_k}$, the gap on \emph{this} torus is at least $\frac2\ell\log\frac1\delta$ in physical units, for every $\delta<1$. No multiplicity factor enters. (PROVED; compare Theorem \ref{an:thm}(i).)
+
+\paragraph{2. For $\delta=\frac1{90}$ it is the one-box condition.} For general $\delta<1$ it is not shown that $(\mathrm{HT}_\delta)$ at one fixed $\ell$ controls infinite volume. For $\delta\le\frac1{90}$ it is a theorem.
+\begin{theorem}\label{hs:thm}\emph{(PROVED implication; the hypothesis is open)}
+Let $N\ge2$ and let $(\mathrm{HT}_{1/90})$ hold at some $\ell$. Then for all $k\ge k_0$, in physical units,
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the gap is at least $\frac2\ell\log\frac{45}{43}$ on \emph{all} spatial tori with sides $2^{k_i}\cdot2n_k$, uniformly in the volume;
+\item Wilson loops of nonzero $N$-ality have an area law in the limit states of the tori $(2^h\cdot2n_k)^4$, with string tension at least $\frac{0.0055}{\mathsf k_N^2\ell^2}$, $\mathsf k_N=11+\frac23\log(120N^2)$.
+\end{enumerate}
+Moreover $(\mathrm{HT}_{1/90})$ holds at some $\ell$ if and only if $(\mathrm{AF})$ holds, $\limsup_k a_kL_*(\beta_k)<\infty$.
+\end{theorem}
+\begin{proof}
+The torus and the time are those of $D_3(\beta;n)=2\log(1+x_n)-\log(1+x_{2n})$ with $n=n_k$. So $D_3(\beta_k;n_k)\le2\log(1+\tfrac1{90})=0.02210<\tfrac1{45}$. Theorem \ref{vo:thm}(i) gives the gap $\frac1{a_kn_k}\log\frac1{43D_3}\ge\frac2\ell\log\frac{45}{43}$. Theorem \ref{ow:thm} with the value in Proposition \ref{sz:cert} gives a tension at least $\frac{0.67}{\mathsf k_N^2}\cdot\frac{(0.0454)^2}{(a_kn_k)^2}$, and $a_kn_k\le\frac\ell2$. Also $L_*\le n_k$, so $a_kL_*\le\frac\ell2$. Conversely let $a_kL_*\le\bar\ell$ for large $k$, and $\ell=257\bar\ell$. Then $n_k\ge2^7L_*$ for large $k$, Corollary \ref{rd:lb} gives $D_3(\beta_k;n_k)\le10^{-3}$, and $x_k\le e^{D_3}-1<\frac1{90}$, since $D_3\ge\log(1+x_k)$ (proof of Theorem~\ref{lt:route}).
+\end{proof}
+\noindent So a separate twisted-sector hypothesis is not needed for confinement: a sufficiently small half-scale trace gives both. The reason is that $x$ contains the states with electric flux.
+
+\paragraph{3. The sign of the twist condition.} A natural companion condition, $F^T=-\log(Z^T/Z)\ge\sigma_-A-o(A)$, is not the confinement condition. By Theorem \ref{an:thm}, for a twist in a plane containing the time direction
+\[
+0\le F^T\le\log\frac{1+x}{1-x},
+\]
+which is at most $0.0223$ if $x\le\frac1{90}$, and by Theorem \ref{vo:thm} it tends to $0$ as the box grows. So for growing areas this condition \emph{contradicts} $(\mathrm{HT}_{1/90})$. The twist ratio $Z^T/Z\to1$ is the sign of confinement and not of deconfinement. The quantity that has to grow like $\sigma A$ is the free energy of \emph{electric} flux, $-\log(Z_e/Z_{e=0})\ge\log\frac1x$.
+
+\paragraph{4. The benchmark: free photons.} Free Maxwell theory with compact gauge group, on a spatial torus of side $\ell$ at time $\ell/2$, continuum. The energies are $\frac{2\pi|n|}\ell$ for photons (two polarizations), $\frac{e^2m^2}{2\ell}$ for electric and $\frac{2\pi^2m^2}{e^2\ell}$ for magnetic flux, in each of three directions. So
+\[
+1+x=\prod_{n\in\mathbb Z^3\setminus0}\big(1-e^{-\pi|n|}\big)^{-2}\ \vartheta\big(\tfrac{e^2}4\big)^3\,\vartheta\big(\tfrac{\pi^2}{e^2}\big)^3,\qquad \vartheta(u)=\sum_{m\in\mathbb Z}e^{-um^2}.
+\]
+\begin{proposition}\label{hs:u1}\emph{(PROVED formula; numerical evaluation)}
+$x$ does not depend on $\ell$. The photons alone give $x=1.68$. With the flux sectors the minimum over all charges is $x=20.9$, at $e^2=2\pi$.
+\end{proposition}
+\noindent So $(\mathrm{HT}_\delta)$ fails for free photons for \emph{every} $\delta<1$, every charge and every $\ell$: at this shape of the box the certificate does separate a massless photon theory from a massive one.
+
+\paragraph{5. Three points that are easy to get wrong.}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{Fixed $L$, $\beta\to\infty$.} $48L^4(P_L-P_\infty)=O(1/\beta)$, but $x_L$ does not tend to $0$. It \emph{grows}: $\log(1+x_L)\sim\frac{N^2-1}2\log\beta$ (HEURISTIC; in the simulation $x\approx6\cdot10^3$ at $L=2$, $\beta=2.6$). So $\frac{x_L}{1+x_L}\to1$, the inequality $48L^4(P_L-P_\infty)\ge\kappa\frac{x_L}{1+x_L}$ fails at fixed $L$ for every $\kappa>0$ and large $\beta$, and $(\mathrm{HT})$ fails there as well. Neither is claimed at fixed $L$.
+\item \emph{No remainder in the bridge.} $P_\infty$ is the plaquette at infinite \emph{time} on the \emph{same} spatial torus. So there is no drift of the ground state, and $\partial_\beta\log x_L=\frac{1+x_L}{x_L}48L^4(P_L-P_\infty)$ holds exactly, with $6(2L)^3L=48L^4$ plaquettes (Theorem \ref{rs:thm}). No remainder term is needed.
+\item \emph{The matching direction.} The step from the inequality to a gap is Theorem \ref{fl:thm}: integration of $\partial_\beta\log x_L\ge\kappa$ brings $x_L$ from $C_0$ below $\frac1{90}$, which is $(\mathrm{HT}_{1/90})$. The bound $x_L\le C_0$ in a small box is still a separate hypothesis.
+\end{enumerate}
+\noindent A bound $x\le Me^{-n\Delta}$ with a multiplicity factor $M$ bounds the gap from above only.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+$(\mathrm{HT}_\delta)$, $\delta<1$ $\Rightarrow$ gap on the same torus & PROVED\\
+$(\mathrm{HT}_{1/90})$ at one $\ell$ $\Rightarrow$ gap in all volumes and area law, uniform in $a$ & PROVED\\
+$(\mathrm{HT}_{1/90})$ at some $\ell$ $\Leftrightarrow$ $(\mathrm{AF})$ & PROVED\\
+$(\mathrm{HT}_\delta)$, $\frac1{90}<\delta<1$ $\Rightarrow$ gap in infinite volume & not shown\\
+Free photons violate $(\mathrm{HT}_\delta)$ for all $\delta<1$ & PROVED formula, NUMERICAL value\\
+$F^T\ge\sigma_-A-o(A)$ together with $(\mathrm{HT}_{1/90})$ & contradictory\\
+$(\mathrm{HT}_{1/90})$ for $SU(N)$ on the trajectory & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+\noindent If $x_k$ converges, $(\mathrm{HT}_{1/90})$ follows from $X(\ell)<\frac1{90}$ at one $\ell$ (Theorem~\ref{lt:route}). A continuum theory needs in addition convergence and a nontrivial limit.
 
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
@@ -24681,6 +24841,14 @@ K.~R.~Ito, Permanent quark confinement in four-dimensional hierarchical lattice 
 \bibitem{Urs26} A.-S.~Ursachi, The two-dimensional $O(3)$ sigma model: a volume-uniform mass-gap certificate and the one inequality that remains, Research Square rs-11440706, October 2026. Only the abstract page was read.
 
 \bibitem{Sim83} B.~Simon, Some quantum operators with discrete spectrum but classically continuous spectrum, \emph{Ann.\ Phys.} \textbf{146} (1983) 209--220.
+
+\bibitem{GJK81} J.~Groeneveld, J.~Jurkiewicz, C.~P.~Korthals Altes, \emph{Phys.\ Scr.} \textbf{23} (1981) 1022.
+
+\bibitem{AN23} Y.~Asano, J.~Nishimura, The dynamics of zero modes in lattice gauge theory --- difference between $SU(2)$ and $SU(3)$ in 4D, \emph{JHEP} \textbf{11} (2023) 204; arXiv:2303.01008.
+
+\bibitem{FHK93} J.~Fingberg, U.~Heller, F.~Karsch, Scaling and asymptotic scaling in the $SU(2)$ gauge theory, \emph{Nucl.\ Phys.\ B} \textbf{392} (1993) 493--517; arXiv:hep-lat/9208012.
+
+\bibitem{CCTV93} Scaling, asymptotic scaling and Symanzik improvement. Deconfinement temperature in $SU(2)$ pure gauge theory, arXiv:hep-lat/9306011.
 
 \bibitem{Coh26} A.~R.~Cohen, The exact threshold of the total-variation Dobrushin criterion for $SU(2)$ lattice Yang--Mills theory in dimensions three and higher, preprint, December 2026. Read in part; it states that no person reviewed its proofs.
 
