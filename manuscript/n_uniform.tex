@@ -1,0 +1,114 @@
+\subsection{A strategy for the bound at one physical size, uniformly in $a$}\label{fl:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. This section proves a reduction and proposes a program. It does \emph{not} prove the uniform bound.
+
+\paragraph{1. The idea.} Do not estimate $D_3$ at large $\beta$ in a large box. Start in a \emph{small} physical box, where asymptotic freedom gives control, keep the number of sites fixed, and lower $\beta$. The box then grows in physical units. The question is how fast the excitations die out. Let $x_L(\beta)=\sum_{j\ge1}e^{-L\varepsilon_j}$ on the spatial torus $(2L)^3$, $\varepsilon_j=\log\frac{\lambda_0}{\lambda_j}$, all for the same transfer matrix. Differentiation gives the exact identity
+\begin{equation}\label{fl:id}
+\partial_\beta\log x_L=\big\langle-\partial_\beta(L\varepsilon_j)\big\rangle_{\rm exc},\qquad \langle u_j\rangle_{\rm exc}=\frac1{x_L}\sum_{j\ge1}u_j\,e^{-L\varepsilon_j},
+\end{equation}
+(for degenerate levels take the sum over the level). $L\varepsilon_j=\ell E_j$ is the energy of the level in units of the inverse box size. So the right side says how fast $\ell E_j$ grows when the box grows.
+
+\paragraph{2. The reduction.} Let $a(\beta)$ be the asymptotically free trajectory, $\frac{a(\beta-s)}{a(\beta)}\to e^{s/(4Nb_0)}$, $4Nb_0=\frac{11N^2}{12\pi^2}$ (with $\beta=2N/g^2$; $0.372$ for $N=2$, $0.836$ for $N=3$).
+\begin{theorem}[Flow criterion]\label{fl:thm}\emph{(PROVED implication)}
+Assume that there are $\ell_1,C_0,\kappa>0$, $90C_0>1$, such that for all large $\beta$, with $L=\lceil\ell_1/a(\beta)\rceil$ and $s=\frac1\kappa\log(90C_0)$,
+\begin{align*}
+(\mathrm{BD})\quad& x_L(\beta)\le C_0 &&\text{(one small physical box)},\\
+(\mathrm{LF})\quad& \partial_{\beta'}\log x_L(\beta')\ge\kappa\ \text{ for }\beta-s\le\beta'\le\beta\text{ as long as }x_L(\beta')\ge\tfrac1{90} &&\text{(levels rise)}.
+\end{align*}
+Here $L$ is chosen once, at the upper end $\beta$, and this one integer is used in $x_L(\beta')$ for \emph{all} $\beta'$ in the interval. It is not $\lceil\ell_1/a(\beta')\rceil$.
+Then $(\mathrm{AF})$ holds, with $\limsup a(\beta)L_*(\beta)\le\ell_1\,e^{s/(4Nb_0)}=\ell_1(90C_0)^{1/(4Nb_0\kappa)}$.
+\end{theorem}
+\begin{proof}
+\emph{The target coupling is fixed first.} Let $\beta_{\rm t}$ be any large coupling. We bound $L_*(\beta_{\rm t})$. Put $\beta=\beta_{\rm t}+s$, a \emph{finer} lattice, and $L=\lceil\ell_1/a(\beta)\rceil$, and apply (BD) at $\beta$ and (LF) on $[\beta_{\rm t},\beta]$, all with this $L$.
+
+If $x_L>\frac1{90}$ on all of $[\beta_{\rm t},\beta]$, then $\log x_L(\beta_{\rm t})\le\log C_0-\kappa s=\log\frac1{90}$, a contradiction. So $x_L(\beta')\le\frac1{90}$ for some $\beta'$ in the interval. By (LF) the derivative in $\beta'$ is positive wherever $x_L=\frac1{90}$, so $x_L$ cannot exceed $\frac1{90}$ again when $\beta'$ is lowered to $\beta_{\rm t}$. Hence $D_3(\beta_{\rm t};L)\le2\log(1+\frac1{90})<\frac1{45}$. This is the defect of the theory at the target coupling, on the lattice $L$, so $L_*(\beta_{\rm t})\le L$ by the definition of $L_*$. Its physical size is measured with the spacing of the same theory:
+\[
+a(\beta_{\rm t})L_*(\beta_{\rm t})\le a(\beta_{\rm t})L\le\frac{a(\beta_{\rm t})}{a(\beta_{\rm t}+s)}\big(\ell_1+a(\beta_{\rm t}+s)\big)\longrightarrow\ell_1e^{s/(4Nb_0)}.\qedhere
+\]
+\end{proof}
+\noindent \emph{Parity of $L$.} No evenness is needed in this section: the spatial sides are $2L$, the time extents $L$ and $2L$ are powers of the one-step matrix $\mathsf T\ge0$, and Theorem~\ref{vo:thm}, Corollary~\ref{rd:lb} and Proposition~\ref{cu:prop:plaq}(i) hold for every integer $L\ge1$ (in \ref{rd:lb}, $L\ge2^7L_*$). Only Theorem~\ref{sz:conv}, which uses the time $\frac L2$, needs even $L$ and has its own rounding.
+
+\noindent \emph{No comparison of two theories is used.} The proof does not say that $x$ is small at $\beta_{\rm t}+s$ in the box $L$, and it does not need a relation between $x_{L'}(\beta)$ and $x_L(\beta-s)$. The finer theory is only the start of the path, and the conclusion is about its end. $(\mathrm{AF})$ is a statement about all large couplings, and every large coupling is the end of such a path. The price is in the hypotheses: (BD) and (LF) are needed for \emph{all} large $\beta$ with the same constants. This uniformity is where control of the renormalization group is needed.
+\begin{proposition}[Integrated endpoint characterization]\label{fl:iff}\emph{(PROVED)}
+$(\mathrm{AF})$ holds if and only if for some $\ell_1$ and $s$ and all large $\beta$, with $L=\lceil\ell_1/a(\beta)\rceil$,
+\[
+96\,L^4\int_{\beta-s}^{\beta}\big(P_L-P_{2L}\big)(\beta')\,d\beta'\ \ge\ D_3(\beta;L)-\tfrac1{45}.
+\]
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{cu:prop:plaq}(i) the left side is $D_3(\beta;L)-D_3(\beta-s;L)$, so the condition is $D_3(\beta-s;L)\le\frac1{45}$. ``If'' is then as above. ``Only if'': let $a(\beta')L_*(\beta')\le\bar\ell$ for large $\beta'$. For any $\ell_1$ take $s$ with $e^{s/(4Nb_0)}\ge2^8\bar\ell/\ell_1$. Then $L\ge2^7L_*(\beta-s)$ for large $\beta$, and Corollary~\ref{rd:lb} gives $D_3(\beta-s;L)\le10^{-3}$.
+\end{proof}
+\noindent The proposition is the fundamental theorem of calculus for the endpoint, together with Corollary~\ref{rd:lb}. It is an equivalence of $(\mathrm{AF})$ with a defect condition at the end of a window of fixed length, and not an equivalence of $(\mathrm{AF})$ with (LF). It is a reformulation and no progress by itself. The pointwise condition (LF) is sufficient; it is not claimed to be necessary.
+
+\noindent So the open problem has been moved to a window of \emph{fixed} length $s$ in $\beta$, that is, a fixed number of doublings, $s/(4Nb_0\log2)$. Uniformity in $a$ is needed for two statements about boxes of bounded physical size, and not for a limit of infinitely many scales.
+
+\paragraph{Asymptotic freedom and the recursion are not enough.}
+\begin{proposition}[Counterexample to the inference; proposed by K.~Whitford-Pollard]\label{fl:cex}\emph{(PROVED)}
+Let $\beta(a)=b\log\frac1{a\Lambda}$, $c>0$, $\xi(\beta)=e^{c\beta}$ and $D(\beta;L)=\frac1{43}e^{-L/\xi(\beta)}$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $D(\beta;2L)=43D(\beta;L)^2$, and $L_*(\beta)=\lceil\xi(\beta)\log\frac{45}{43}\rceil<\infty$ for every $\beta$. If $cb>1$, then $aL_*(\beta(a))\to\infty$. So $(\mathrm{AF})$ does not follow from $\beta(a)\to\infty$, the recursion, and $L_*<\infty$.
+\item The same holds for a defect that comes from a positive transfer matrix: one excited level $\varepsilon=1/\xi(\beta)$, $r=e^{-L/\xi}$, $D=2\log(1+r)-\log(1+r^2)$, which satisfies $D(2L)\le43D(L)^2$ when $D(L)\le\frac1{45}$.
+\item The condition $D(\beta-s;L)\le\frac1{45}$, $L=\lceil\ell_1/a(\beta)\rceil$, for some fixed $\ell_1,s$ and all large $\beta$, holds for the family in \textup{(i)} if and only if $cb\le1$, that is, if and only if $\limsup aL_*<\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Direct; $a\,\xi(\beta(a))=a(a\Lambda)^{-cb}$. (ii) $r\le e^D-1\le1.02D$ by Lemma~\ref{vo:X}, and $D(2L)\le2r^2\le2.1D(L)^2$. The threshold is again a constant times $\xi$. (iii) $\frac L{\xi(\beta-s)}=e^{cs}\frac L{\xi(\beta)}$, and $\frac L{\xi(\beta)}=\ell_1\Lambda(a\Lambda)^{cb-1}(1+o(1))$. For $cb>1$ this tends to $0$ for every fixed $\ell_1,s$. For $cb\le1$ it is bounded below, and a fixed $s$ is enough.
+\end{proof}
+\noindent In this family $\partial_\beta\log D=cL/\xi(\beta)$. For $cb>1$ it tends to $0$ in every box of fixed physical size, so (LF) fails exactly where $(\mathrm{AF})$ fails. The example is an abstract family and not the Wilson theory. It shows what has to be excluded there: a correlation length that grows faster than $1/a$ on the trajectory.
+
+\paragraph{3. Why (LF) is the right place for the non-abelian input.}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{Free photons.} $\ell E_j$ does not depend on $\beta$, so $\kappa=0$. (LF) fails for non-compact $U(1)$, as it must.
+\item \emph{Small box, $SU(N)$ (HEURISTIC).} The lowest levels come from the constant fields, and in L\"uscher's effective Hamiltonian $\ell E_j\approx c_j\,g(\ell)^{2/3}$. As $g(\ell)$ grows with $\ell$, $\ell E_j$ rises. The rate is of order $g(\ell)^2$, so $\kappa$ is positive at fixed $\ell_1$ and tends to $0$ as $\ell_1\to0$.
+\item \emph{Large box (HEURISTIC).} $\ell E_j\approx\ell m$, and the rate is $\ell m$ itself.
+\item \emph{No general inequality.} The sign cannot come from positivity alone. In $\Z_2$ gauge theory (three dimensions, spatial torus $3\times2$, time extent $1$, exact) $\partial_K\log x=-0.67$ at $K=0.85$, and $P_n-P_{2n}<0$ at $K=0.8$. For $n=2,3,4$ it is positive at the couplings tested but tends to $0$ in the ordered phase. A proof has to use asymptotic freedom or the group.
+\end{enumerate}
+
+\paragraph{4. Test in a solvable asymptotically free theory} (NUMERICAL). The two-dimensional $O(N)$ model on $L\times2L$, with the saddle point of $N\to\infty$ solved to machine precision; $m$ is the infinite-volume mass and $\beta$ is normalized per component. The saddle point gives $G=\lim\frac1N\log(1+x_L)$. (LF) is about $\log x_L$ and not about $\log\log(1+x_L)$. The two are related by
+\begin{equation}\label{fl:conv}
+\partial_\beta\log x_L=\frac{(1+x_L)\log(1+x_L)}{x_L}\ \partial_\beta\log\log(1+x_L)\ \ge\ \partial_\beta\log\log(1+x_L)\quad\text{if the right side is }\ge0,
+\end{equation}
+because $\log(1+x)\ge\frac x{1+x}$. So $\partial_\beta\log G$ is a lower bound of the rate, and the rate itself is $NG'/(1-e^{-NG})$ to leading order in $\frac1N$:
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\hline
+$mL$ & $L$ & $\partial_\beta\log G$ & $\partial_\beta\log x_L$, $N=3$ & $N=10$ & $x_L$, $N=3$\\
+\hline
+$0.3$ & $16$ & $1.793$ & $3.730$ & $10.20$ & $4.47$\\
+ & $128$ & $1.800$ & $3.738$ & $10.21$ & $4.45$\\
+$1$ & $16$ & $4.412$ & $6.960$ & $15.16$ & $1.70$\\
+ & $128$ & $4.446$ & $7.000$ & $15.22$ & $1.69$\\
+$2$ & $16$ & $9.361$ & $11.80$ & $18.83$ & $0.620$\\
+ & $128$ & $9.510$ & $11.97$ & $19.04$ & $0.614$\\
+$5$ & $16$ & $26.66$ & $27.19$ & $28.45$ & $0.0402$\\
+ & $128$ & $28.28$ & $28.82$ & $30.11$ & $0.0389$\\
+\hline
+\end{tabular}
+\end{center}
+The rate of (LF) is positive, increases with the box, and converges as $a\to0$ at fixed physical size. \emph{Limits of this test.} The columns for $N=3$ and $N=10$ insert finite $N$ into the leading term of the $\frac1N$ expansion. They are not results for the $O(3)$ or $O(10)$ model, whose corrections are not estimated. (With the coupling of the full action, $N\beta$, the rates are divided by $N$.) The test says nothing about $SU(N)$.
+
+\paragraph{5. The program.}
+\begin{enumerate}[label=\textup{Step \arabic*.},leftmargin=*,nosep]
+\item \emph{Measure.} Simulate $x_L$, or $D_3$ by the plaquette integral, at three spacings for boxes $\ell\sqrt\sigma$ from $0.7$ to $2.5$. If the rate in (LF) is not positive and stable in $a$, the strategy is wrong.
+\item \emph{Model.} Prove (BD) and (LF) with complete proofs for the $N\to\infty$ model of 4, then for large finite $N$.
+\item \emph{(BD) for $SU(N)$.} This involves partition functions only, no observables. The tori $L\times(2L)^3$ (twice) and $(2L)^4$ have the same total volume, so the vacuum energy per site cancels in $D_3$, and block averaging leaves $D_3$ unchanged. What is needed is the effective density at a fixed physical scale, small and large fields, with errors that are bounded for a bounded number of blocks. Ba{\l}aban's papers \cite{Bal87,Bal88b,Bal89a,Bal89b} are of this type. Whether they give (BD) as stated, with the constant fields of the torus, has not been checked here: OPEN.
+\item \emph{(LF) at the small end.} Derive the effective Hamiltonian of the constant fields from the density of Step 3 and prove (b) with error bounds. This is a weak-coupling problem at fixed $\ell_1$.
+\item \emph{(LF) in the middle.} A bounded range of physical sizes, with coupling of order one. If Step 3 gives convergence of the effective density as $a\to0$, both sides of (LF) converge, and (LF) becomes a strict inequality for one limit object on a compact range of $\ell$. It can then in principle be checked by a computer-assisted proof at finitely many $\ell$, with a modulus of continuity. This is the hard step, and no method that does it with rigorous errors is known here.
+\item \emph{Finish.} Theorem~\ref{fl:thm}, then Theorems~\ref{vo:thm} and~\ref{ow:thm}, give a uniform gap and area law on the lattice. The continuum theory needs convergence and nontriviality as separate statements.
+\end{enumerate}
+\emph{Routes not recommended.} Perturbation theory alone (it does not reach $x\le\frac1{90}$); compactness in $a$ alone (it gives a limit, not a value below the threshold); a bound at each fixed $\beta$ (no uniformity).
+
+\paragraph{6. Related work.} That the gap for $SU(2)$ follows from a bound on the pressure of one box of fixed physical size, uniform in the spacing, is stated in \cite{BhaFT26}, where this bound is a hypothesis; a one-cube criterion is in \cite{BBLR26}. A volume-uniform gap from the free-energy defect of doubling a small torus, with a dichotomy, is in \cite{Urs26} for the two-dimensional $O(3)$ model. Of \cite{BhaFT26,Urs26} only abstracts and summaries were read. No priority is claimed for the one-box criterion.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+(BD) and (LF) $\Rightarrow$ $(\mathrm{AF})$; $(\mathrm{AF})$ $\Leftrightarrow$ integrated endpoint condition & PROVED\\
+$\beta(a)\to\infty$, recursion and $L_*<\infty$ $\Rightarrow$ $(\mathrm{AF})$ & DISPROVED\\
+(LF) as a consequence of positivity alone, for all gauge groups and time extents & DISPROVED ($\Z_2$)\\
+(LF) and convergence of its rate in the $O(N)$ model, leading order in $\frac1N$ & NUMERICAL\\
+(LF) for $SU(N)$ in small and in large boxes & HEURISTIC\\
+(BD); (LF) for $SU(N)$ on the trajectory; $(\mathrm{AF})$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}

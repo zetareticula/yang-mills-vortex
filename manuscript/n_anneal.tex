@@ -1,0 +1,109 @@
+\subsection{Annealing, projectors and the two certificates}\label{an:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. The proposal examined: activate the bonds or plaquettes gradually, control the geometry by projectors $P_x$ and a Dobrushin condition, and derive confinement and the gap from this one mechanism.
+
+\paragraph{1. The sign of the confinement certificate.} Let $\mathsf T\ge0$ be the transfer matrix of a spatial torus, $\lambda_0$ its largest eigenvalue, $x_n=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$, and $\Omega$ a centre transformation, $\Omega^N=1$, $\Omega e_0=e_0$. (The kernel of $\mathsf T$ is strictly positive on gauge-invariant functions, so $\lambda_0$ is simple and $e_0>0$; $\Omega$ commutes with $\mathsf T$ and preserves positivity.) The twist by $\tau=k$ in a plane that contains the time direction is $Z^\tau=\Tr\mathsf T^n\Omega^k$; $Z_e$ is the trace over the flux sector $\Omega=e^{2\pi ie/N}$.
+\begin{theorem}[One number, three certificates]\label{an:thm}\emph{(PROVED)}
+If $x=x_n<1$, then
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the gap is at least $\frac1n\log\frac1x$;
+\item the \emph{electric flux} free energy is large: $-\log\frac{Z_e}{Z_{e=0}}\ge\log\frac1x$ for $e\ne0$;
+\item the \emph{twist} free energy is small: $0\le F_\tau=-\log\frac{\Re Z^\tau}{Z^0}\le\log\frac{1+x}{1-x}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $(\lambda_1/\lambda_0)^n\le x$. (ii) $e_0$ has $e=0$, so $Z_e\le\lambda_0^nx$ and $Z_{e=0}\ge\lambda_0^n$. (iii) $\Omega$ commutes with $\mathsf T$, so $\Re Z^\tau=\lambda_0^n(1+\sum_{j\ge1}c_j(\lambda_j/\lambda_0)^n)$ with $|c_j|\le1$. This is at most $Z^0$ and at least $\lambda_0^n(1-x)$.
+\end{proof}
+\noindent The theorem is an implication and not an equivalence of the three certificates: a gap alone does not make $x$ small, a bound on the number of states is needed as well.
+
+\begin{corollary}\label{an:sign}\emph{(PROVED)}
+If $D_3(\beta;L)\le\frac1{45}$ for one $L$, then $F_\tau\to0$ on the tori $(2^h\cdot2L)^4$, $h\to\infty$. So a bound $F_\tau\ge\sigma_*|A|$, $\sigma_*>0$, on large tori excludes the box criterion.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{an:thm} does not give this limit. It comes from the proof of Theorem~\ref{vo:thm}: with $n=\lambda=2^hL$ and $M=(2\lambda)^3$, $x_n(M)\le43\delta_h\le(43D_3(\beta;L))^{2^h}\to0$, and $x_{2n}\le x_n^2$ for the time extent $2\lambda$ of the symmetric torus.
+\end{proof}
+\noindent So $F_\tau\ge\sigma_*|A|$ is not a confinement certificate. A twist cost that grows with the area transverse to the twist is the sign of the ordered phase, with a perimeter law (Remark~\ref{w:rem:dilute}); an area term in the twist surface itself is impossible (Corollary~\ref{w:cor:noarea}). The two correct forms are
+\[
+F_\tau\le C\,e^{-\sigma_*|A|}\qquad\text{or}\qquad -\log\frac{Z_e}{Z_{e=0}}\ \ge\ \sigma_*|A|-C ,
+\]
+$A$ the plane of the twist. They are related by the Fourier transform over $\Z_N$.
+
+\paragraph{2. The activation polynomial is exact for the Wilson weight.} Let $w_p=e^{\frac\beta N\Re\Tr U_p-\beta}$, and $w_p^\tau$ the twisted weight. For $t\in[0,1]^{\text{plaquettes}}$ put $Z^\tau(t)=\int\prod_p(1-t_p+t_pw^\tau_p)\,dU$ and $g_p=\frac{w_p-1}{1-t_p+t_pw_p}$.
+\begin{proposition}\label{an:id}\emph{(PROVED)}
+$Z^\tau(t)$ is affine in each $t_p$, equal to $1$ at $t=0$ and to the Wilson partition function (up to the constant $e^{-\beta}$ per plaquette) at $t=1$. It is the mean over independent sets $\omega$ of active plaquettes of $Z^\tau_\omega$. Moreover
+\[
+\partial_{t_p}F_\tau=\langle g_p\rangle_{0,t}-\langle g_p^\tau\rangle_{\tau,t},\qquad
+\partial_{t_p}\langle O;O'\rangle_t=\langle O;O';g_p\rangle_t ,
+\]
+the last being the third joint cumulant. For $\Z_2$ all $\partial_{t_p}F_\tau\ge0$.
+\end{proposition}
+\begin{lemma}[Comparison of the twisted and the untwisted system]\label{an:grif}\emph{(PROVED; the duplication proof of Griffiths' and Ginibre's inequalities)}
+Let $s_q=\prod_{l\in\partial q}\sigma_l$, $\sigma_l=\pm1$, $K_q\ge0$ and $z_q=\pm1$. Let $\langle\cdot\rangle_0$ have the weight $e^{\sum K_qs_q}$ and $\langle\cdot\rangle_\tau$ the weight $e^{\sum z_qK_qs_q}$, on the same finite lattice. Then $|\langle s_p\rangle_\tau|\le\langle s_p\rangle_0$ for every $p$.
+\end{lemma}
+\begin{proof}
+Take a copy $\sigma'$ with the weight of $\langle\cdot\rangle_\tau$, and put $\sigma'_l=\sigma_lu_l$, so $s'_q=s_qu_q$ with $u_q=\prod_{l\in\partial q}u_l$. Then
+\[
+Z^0Z^\tau\big(\langle s_p\rangle_0\mp\langle s_p\rangle_\tau\big)=\sum_u(1\mp u_p)\sum_\sigma s_p\,\exp\Big\{\sum_qK_q(1+z_qu_q)\,s_q\Big\}.
+\]
+All $K_q(1+z_qu_q)\ge0$, so every sum over $\sigma$ is $\ge0$ (expand the exponential; a product of $\sigma$'s has sum $\ge0$), and $1\mp u_p\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{an:id}]
+Expand the product, and differentiate the logarithm; $g_p=\partial_{t_p}\log(1-t_p+t_pw_p)$. For $\Z_2$, $w=a+bs$, $a,b\ge0$, and the weight is a multiple of $e^{Ks}$ with $\tanh K=\frac{tb}{1-t+ta}$ increasing in $t$. The twisted weight has $z_pK_p$ with $z_p=\pm1$ in place of $K_p$, so $\partial_{K_p}F_\tau=\langle s_p\rangle_0-z_p\langle s_p\rangle_\tau\ge\langle s_p\rangle_0-|\langle s_p\rangle_\tau|\ge0$ by Lemma~\ref{an:grif}. The factors $1-t+ta$ do not depend on the twist and cancel in $F_\tau$.
+\end{proof}
+\noindent So no additional expansion is needed for the polynomial. The sign shows again what the twist response measures: activation \emph{raises} $F_\tau$ from $0$, and confinement is the statement that the integrated response stays small. For $SU(N)$ the sign of $\partial_{t_p}F_\tau$ is OPEN here.
+
+\paragraph{3. What the projectors see.} Let $\mathcal E_{xy}=\|P_x-U_{xy}P_yU_{xy}^{-1}\|_{\rm HS}^2$, $P_x$ of rank $r$, $0<r<N$, in the fundamental fibre.
+\begin{proposition}\label{an:proj}\emph{(PROVED)}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\mathcal E_{xy}$ does not change if $U_{xy}$ is multiplied by a centre element.
+\item For a loop $\gamma$ at $x$ with holonomy $H_\gamma$ and length $|\gamma|$, $\|[H_\gamma,P_x]\|_{\rm HS}^2\le|\gamma|\sum_{e\in\gamma}\mathcal E_e$.
+\item If the joint law of the holonomies of two loops of length at most $\ell$ at $x$ is within $\varepsilon$ in total variation of $\Haar\otimes\Haar$, then for every choice of the projectors, also depending on $U$,
+\[
+\E\sum_{e\in\gamma_1\cup\gamma_2}\mathcal E_e\ \ge\ \frac{c_{N,r}-4r\varepsilon}{2\ell},\qquad c_{N,r}=\E_{\Haar^2}\min_P\sum_{i=1,2}\|[H_i,P]\|^2_{\rm HS}>0 .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Conjugation. (ii) Triangle inequality along $\gamma$, then Cauchy--Schwarz. (iii) Total variation is $\sup_A|\mu(A)-\nu(A)|$. For each configuration the commutator sum at the chosen $P_x(U)$ is at least its minimum over all $P$, and this minimum is a continuous function of $(H_1,H_2)$ only; so the bound holds for every measurable choice of $P_x$ that depends on $U$. By (ii) the sum over $i$ of the commutator terms is at most $\ell\cdot2\sum_e\mathcal E_e$. The minimum is a function of $(H_1,H_2)$ with values in $[0,4r]$, since $\|HPH^{-1}-P\|^2\le2r$. It is positive if $H_1,H_2$ have no common invariant subspace, which holds for almost every pair, and the Grassmannian is compact.
+\end{proof}
+\noindent By (i) the mismatch energy cannot detect a centre twist, so it gives no lower bound for the twist response. (A fibre with parts of different $N$-ality would see the centre.) By (iii) coherence is the wrong target: if holonomies are disordered, as confinement requires of large loops, the accumulated mismatch is at least a constant for each disjoint pair of loops. It then grows with the volume and is not bounded. Small mismatch along a connected cluster makes all its holonomies nearly block diagonal, which is order of Higgs type. The useful role of $\mathcal E$ is the opposite one, as a measure of disorder.
+
+\paragraph{4. The proposed theorem.} (a) Its hypotheses (4) and (5) are the two conclusions, so as stated it is a tautology. (b) By Corollary~\ref{an:sign}, (4) contradicts what (3) is meant to give. (c) If the contraction holds at $s=1$, the decay of correlations follows at $s=1$ and the path is not used; the area law does not follow from contraction alone (Theorem~\ref{dz:thm:no}). (d) A bound of the cumulant $\langle O;O';g_p\rangle$ that is strong enough to be integrated is itself a clustering bound along the whole path.
+
+\paragraph{5. What replaces it.} The common mechanism exists: by Theorem~\ref{an:thm} it is the smallness of $x$, and by Theorems~\ref{vo:thm} and~\ref{ow:thm} one box is enough for the gap and the area law. Annealing in $\beta$ gives an exact formula for the quantity that has to be small. By Proposition~\ref{cu:prop:plaq}(i), on the spatial torus $(2L)^3$,
+\begin{equation}\label{an:target}
+D_3(\beta;L)=96\,L^4\int_0^\beta\big(P_L-P_{2L}\big)(\beta')\,d\beta',\qquad\text{criterion:}\quad \int_0^\beta(P_L-P_{2L})\,d\beta'\ \le\ \frac1{4320\,L^4},
+\end{equation}
+$P_n$ the mean plaquette at time extent $n$. The integrand is a response summed over the box, as in the proposal, and it can be measured with standard simulations. In terms of the pressure $p$ at the temperature $T=\frac1{aL}$, in the box with $VT^3=8$, vacuum subtracted,
+\[
+D_3=16\Big[\frac{p(T)}{T^4}-\frac1{16}\,\frac{p(T/2)}{(T/2)^4}\Big].
+\]
+(Here $\frac1{16}\frac{p(T/2)}{(T/2)^4}=\frac{p(T/2)}{T^4}$. The factor $\frac1{16}$ is needed: for $p=cT^4$ the bracket is $\frac{15}{16}c$ and not $0$.) The criterion is a bound for the bracket, but the second term is controlled by the first without any assumption:
+\begin{proposition}\label{an:press}\emph{(PROVED)}
+In this box $8\frac{p(T)}{T^4}\le D_3\le16\frac{p(T)}{T^4}$. Moreover
+\[
+\frac{p(T)}{T^4}\le\frac1{720}\ \Longrightarrow\ D_3\le\frac1{45}\ \Longrightarrow\ \frac{p(T)}{T^4}\le\frac1{715}.
+\]
+\end{proposition}
+\begin{proof}
+With the vacuum energy of the same box subtracted, $\log(1+x_L)=\frac{Vp(T)}T=8\frac{p(T)}{T^4}$. Now $D_3=2\log(1+x_L)-\log(1+x_{2L})$ with $0\le x_{2L}\le x_L$ gives the first line and the first implication. By Lemma~\ref{vo:X}, $D_3\le\frac1{45}$ gives $8\frac p{T^4}\le\log(1+X(\frac1{45}))\le\frac8{715}$.
+\end{proof}
+\noindent So up to one percent the criterion \emph{is} $p(T)/T^4\le\frac1{720}$, $p$ the pressure of this finite box, not of infinite volume. In the deconfined phase $p/T^4$ is of order one, so the box has to be larger than the inverse deconfinement temperature (HEURISTIC, as this uses the known phase structure). The uniform lemma to prove is therefore: \emph{\eqref{an:target} holds at one physical size $aL=\ell$ for all small $a$.} This is $(\mathrm{AF})$, and it is OPEN.
+
+\paragraph{Exact check.} $\Z_2$ gauge theory in three dimensions, spatial torus $3\times2$, layers activated uniformly, $6$ activations, $K=0.2,0.5,0.8,1.2$, $n\le12$: Theorem~\ref{an:thm}(ii), (iii) and the monotonicity of $F_\tau$ show no violation in $144$ cases ((iii) is tested where $x<1$). At $K=0.5$, $n=12$: $F_\tau=2.7\cdot10^{-9}$ and flux free energy $20.4$.  Lemma~\ref{an:grif}: $2000$ random choices of $K$ and $z$ on a lattice with $20$ links and $11$ plaquettes, no violation. These are tests and not proofs.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+$x$ small $\Rightarrow$ gap, flux cost large, twist cost small & PROVED\\
+$F_\tau\ge\sigma_*|A|$ as a certificate of confinement & DISPROVED\\
+Activation polynomial for the Wilson weight; response identities & PROVED\\
+Projector mismatch bounds the twist response from below (fundamental fibre) & DISPROVED\\
+Bounded accumulated mismatch when large holonomies are disordered & DISPROVED\\
+$\partial_{t_p}F_\tau\ge0$ for $\Z_2$; $D_3\le\frac1{45}$ is $p/T^4\le\frac1{720}$ up to one percent & PROVED\\
+Sign of $\partial_{t_p}F_\tau$ for $SU(N)$ & OPEN\\
+\eqref{an:target} at one physical size, uniformly in $a$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}

@@ -1,0 +1,78 @@
+\subsection{The physical size of the box}\label{sz:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. Along a trajectory $\beta(a)$ let $\ell_*(a)=a\,L_*(\beta(a))$, $L_*$ the smallest $L$ with $D_3(\beta;L)\le\frac1{45}$. The box condition is $(\mathrm{AF})$: $\limsup_{a\to0}\ell_*(a)<\infty$. Question: does a uniform gap bound $\ell_*$?
+
+\paragraph{1. From the box to the gap.}
+\begin{proposition}\label{sz:cert}\emph{(PROVED)}
+Let
+\[
+\Delta_{\rm cert}(a)=\sup\Big\{\frac1{aL}\log\frac1{43D_3(\beta(a);L)}\ :\ D_3(\beta(a);L)\le\tfrac1{45}\Big\}.
+\]
+The infinite-volume lattice theory has a physical gap at least $\Delta_{\rm cert}(a)\ge\frac{\log(45/43)}{\ell_*(a)}$, $\log\frac{45}{43}=0.0454\dots$ If a box of physical size $\ell=aL$ certifies the gap $\Delta$, the string tension is at least $c_N'\min\big(\Delta^2,\frac\Delta\ell\big)$, $c'_N>0$ depending on $N$ only.
+\end{proposition}
+\begin{proof}
+The gap is Theorem~\ref{vo:thm}(i) at each $L$. The supremum is over boxes that satisfy the criterion; for $\frac1{45}<D_3<\frac1{43}$ the logarithm is positive but Theorem~\ref{vo:thm} says nothing.
+
+\emph{Tension.} Substitution: $m_0=a\Delta$ and $L=\ell/a$. Let $\ell_0$ (in lattice units) be the smallest $2^h\cdot2L$, $h\ge0$, with $y:=m_0\ell_0\ge\mathsf k_N=11+\frac23c_N$. In the proof of Theorem~\ref{ow:thm} the lattice tension is at least $\ell_0^{-2}\big(U_0-\frac{c_N}3\big)$, $U_0=\frac y2-2\log8$. The function $\frac y2-2\log8-\frac{c_N}3$ is at least $1.34$ at $y=\mathsf k_N$, and it is linear in $y$ with a negative value at $0$, so it is at least $1.34\,\frac y{\mathsf k_N}$ for $y\ge\mathsf k_N$. So the lattice tension is at least $\frac{1.34}{\mathsf k_N}\frac{m_0}{\ell_0}$. \emph{Case $\ell_0=2L$}: the physical tension is at least $\frac1{a^2}\cdot\frac{1.34}{\mathsf k_N}\cdot\frac{a\Delta}{2\ell/a}=\frac{0.67}{\mathsf k_N}\frac\Delta\ell$. \emph{Case $\ell_0>2L$}: by minimality $\frac12m_0\ell_0<\mathsf k_N$, so $\frac{m_0}{\ell_0}>\frac{m_0^2}{2\mathsf k_N}$ and the physical tension is at least $\frac{0.67}{\mathsf k_N^2}\Delta^2$. So $c'_N=\frac{0.67}{\mathsf k_N^2}$ is possible.
+\end{proof}
+\noindent So $\liminf_{a\to0}\Delta_{\rm cert}(a)>0$ is enough for a uniform gap, and it allows $\ell\to\infty$. It is not enough for a uniform string tension by this argument: for that the size of the box has to stay bounded.
+
+\paragraph{2. From a gap to the box.}
+\begin{theorem}[Size of the box]\label{sz:conv}\emph{(PROVED)}
+Fix $a$ and an even $L$, let $\ell=aL$, and let $\mathsf T$ be the transfer matrix in the direction $0$ on the periodic spatial torus $(2L)^3$, of physical side $2\ell$. All quantities below belong to this one $\mathsf T$: $D_3(\beta;L)=2\log\Tr\mathsf T^L-\log\Tr\mathsf T^{2L}$, the physical gap $\Delta$, and $x(t)=\sum_{j\ge1}e^{-tE_j}$ its excited partition function at the physical time $t$, $E_j$ the excitation energies. If
+\begin{equation}\label{sz:cond}
+x(\tfrac\ell2)\le C\qquad\text{and}\qquad \Delta\,\ell\ \ge\ 2\log(90\,C),
+\end{equation}
+then $\ell_*(a)\le\ell$.
+\end{theorem}
+\begin{proof}
+$x(\ell)\le e^{-\Delta\ell/2}x(\frac\ell2)\le\frac1{90}$, and $D_3\le2\log(1+x(\ell))\le\frac2{90}=\frac1{45}$.
+\end{proof}
+\begin{corollary}\label{sz:iff}\emph{(PROVED)}
+$(\mathrm{AF})$ holds if and only if there are fixed numbers $\ell>0$ and $C\ge1$ such that for all small $a$ \emph{both} parts of \eqref{sz:cond} hold on the spatial torus of side $2\ell$: the finite-volume gap condition $\Delta\ell\ge2\log(90C)$, $\Delta$ the gap of \emph{that} torus, and the bound $x(\frac\ell2)\le C$ for the \emph{same} torus. (Rounding: $L=2\lceil\frac\ell{2a}\rceil$, so $\ell\le aL<\ell+2a$, and \eqref{sz:cond} is read with $aL$ in place of $\ell$.)
+\end{corollary}
+\begin{proof}
+``If'': the theorem gives $\ell_*(a)\le aL<\ell+2a$. ``Only if'': let $\ell_*(a)\le\bar\ell$ for small $a$, and take $\ell=400\,\bar\ell$. As $L$ is rounded up, $L\ge\ell/a\ge400L_*$ holds exactly. (The margin: $368L_*$ would be enough for the gap condition below, and $256L_*$ for $h\ge7$.) Let $\lambda=2^hL_*$ be the largest such number with $\lambda\le\frac L2$; then $h\ge7$ and $L<4\lambda$. Let $m_0\ge\frac1{L_*}\log\frac{45}{43}$ be as in Theorem~\ref{vo:thm}. Since $m_0\lambda\ge128\cdot0.0454>2.3$, part (ii) of that theorem gives on the torus of side $2L$ a gap at least $m_0-\frac{2.2}\lambda\ge\frac1{L_*}\big(0.0454-\frac{2.2}{128}\big)>\frac{0.028}{L_*}$, in lattice units, so $\Delta\,aL\ge0.028\cdot400=11.2>10.39>2\log180$. The density estimate in its proof, with time $\frac L2\ge\lambda$ and sides $2L\ge2\lambda$, gives
+\[
+\log\big(1+x(\tfrac\ell2)\big)\le\frac L2(2L)^3\cdot\frac{1.12\,D_3(\beta;\lambda)}{16\lambda^4}\le72\,D_3(\beta;\lambda)\le\frac{72}{43}\Big(\frac{43}{45}\Big)^{128}<0.01 .
+\]
+So \eqref{sz:cond} holds with $C=2$.
+\end{proof}
+\noindent So the answer to the question is: \emph{yes, with one more input}. A gap $\Delta$ on the spatial box and a bound $C$ on the number of thermally excited states at half the time give $\ell_*\le\frac2\Delta\log(90C)$, if this is a consistent $\ell$. What is \emph{not} enough is a gap in infinite volume, or a gap of the continuum limit:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \eqref{sz:cond} is about a finite box, whose lowest states can be lower than those in infinite volume (states with electric flux in a small box).
+\item $C$ is an ultraviolet bound. A gap says nothing about the number of states above it.
+\end{enumerate}
+Input (b) is a bound of the type of $(\mathrm S)$, uniform in $a$. Input (a) is the nonperturbative one. Both are OPEN on the asymptotically free trajectory.
+
+\paragraph{Audit of the two source-dependent steps.} Notation of Theorem~\ref{vo:thm}, applied at $L_*$, $d=D_3(\beta;L_*)\le\frac1{45}$.
+
+\emph{(A) The dyadic step} $D_3(\beta;2^hL_*)\le\frac1{43}e^{-m_0\cdot2^hL_*}=\frac1{43}(43d)^{2^h}$. In case (i) of that proof $\delta_k$ is the supremum of $\mathsf D(n_k;M)$, $n_k=2^kL_*$, over spatial tori $M$ with sides $2^j\cdot2L_*\le2^{k+1}L_*$. The torus $(2n_k)^3$ is one of them, and $\mathsf D(n_k;(2n_k)^3)=D_3(\beta;2^kL_*)$ is the same quantity, with the same periodic boundary conditions. The recursion $\delta_{k+1}\le43\delta_k^2$ gives $43\delta_h\le(43d)^{2^h}$, and $(43d)^{2^h}=e^{-m_0\cdot2^hL_*}$ by the definition of $m_0$. With $43d\le\frac{43}{45}$ and $h\ge7$ this is the exponent $128$. So the decay does follow from the single inequality $D_3(\beta;L_*)\le\frac1{45}$, but only through this induction.
+
+\emph{(B) The density constant.} $f(\vec B)=\log Z(\vec B)/|\vec B|$ does not increase with any side, $\varphi$ is its limit on $(2^jL_*)^4$. For $n\ge\lambda$ and sides of $M$ at least $2\lambda$, $\log(1+x_n(M))\le n|M|\big(f(\lambda\times(2\lambda)^3)-\varphi\big)$. The doubling of the first side costs $\frac{D_3(\beta;\lambda)}{2\cdot8\lambda^4}$, and all later doublings together the factor $1+\eta$, $\eta$ as in Theorem~\ref{vo:thm}. Here $n=\frac L2\ge\lambda$ and the sides are $2L\ge4\lambda$, so
+\[
+\log\big(1+x(\tfrac\ell2)\big)\le\frac L2\,(2L)^3\,\frac{(1+\eta)D_3(\beta;\lambda)}{16\lambda^4}=\frac{1+\eta}4\Big(\frac L\lambda\Big)^4D_3(\beta;\lambda).
+\]
+The prefactor is $0.28\,(L/\lambda)^4<71.68$ with the constant $1.12$.
+
+\emph{Recomputation} (interval arithmetic, a program separate from \texttt{verify.py}): $G(d)/d^2\le42.67$ at $d=\frac1{45}$; $D_3(\beta;\lambda)\le6.908\cdot10^{-5}$ from the closed form, and $5.4\cdot10^{-7}$ if the recursion is iterated directly; $1+\eta\le1.0003$ at this value of $D_3$ and $\le1.009$ in the whole range used by Theorem~\ref{vo:thm}(ii), so $1.12$ is not sharp; $x(\frac\ell2)\le0.0045$; $\Delta\ell\ge11.30>10.39>2\log180$. This audit was made by the same AI system that wrote the proof. It is not an independent verification.
+
+\paragraph{3. The expected size.} \emph{(HEURISTIC.)} If the light states in the box are the glueballs $0^{++}$, $2^{++}$ and winding flux tubes, all free, with masses in units of $\sqrt\sigma$ of about $3.8$, $5.5$ for $SU(2)$ and $3.4$, $4.9$ for $SU(3)$, then $D_3=\frac1{45}$ at $L\sqrt\sigma\approx2.1$ and $2.2$. With $\sqrt\sigma=440$ MeV this is $\ell_*\approx0.9$ to $1.0$ fm, a spatial box of side $2\ell_*\approx1.9$ to $2.0$ fm. A simulation that tests the argument has to measure the gap in the box \emph{and} $x(\frac\ell2)$, or directly $D_3$; the lightest glueball mass alone is not enough. Glueballs and flux tubes contribute comparable amounts (about $1:1$ for $SU(2)$, $2:1$ for $SU(3)$). Beyond this size $D_3$ falls by a factor of about $10$ for each increase of $L\sqrt\sigma$ by $0.5$. So $(\mathrm{AF})$ is expected to hold with an ordinary hadronic size. This is an estimate from spectra found in simulations. It proves nothing.
+
+\paragraph{4. The passage to the continuum.} That a uniform lattice gap passes to the limit is Propositions~\ref{w:prop:limits}(b) and~\ref{prop:contgap}, given convergence of the correlation functions. Two remarks on the hypotheses. (i) A uniform bound of the norms $\|O_a\Omega_a\|$ must not be assumed: for local fields the norm is the two-point function at separation $0$, and it diverges as $a\to0$. It is not needed. For $t\ge t_0>0$,
+\[
+C_a(t)\le e^{-\Delta_*(t-t_0)}\,C_a(t_0),
+\]
+and $C_a(t_0)$ converges. (ii) The limit has to be nontrivial, and this is a separate statement: if all $C_a(t_0)\to0$, the bound holds and says nothing.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+Box $\Rightarrow$ gap $\Delta_{\rm cert}$, tension $c'_N\min(\Delta^2,\Delta/\ell)$ & PROVED\\
+Finite-volume gap and bound of $x(\frac\ell2)$, both on one torus of fixed physical side $2\ell$ $\Leftrightarrow$ $(\mathrm{AF})$ & PROVED\\
+Gap in infinite volume alone $\Rightarrow$ $(\mathrm{AF})$ & not shown\\
+$\ell_*\approx1$ fm & HEURISTIC\\
+\eqref{sz:cond} uniformly as $a\to0$; $(\mathrm{AF})$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}

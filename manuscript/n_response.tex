@@ -1,0 +1,66 @@
+\subsection{The response identity behind (LF)}\label{rs:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. (LF) is the hypothesis $\partial_\beta\log x_L\ge\kappa$ of Theorem~\ref{fl:thm}, at a fixed integer $L$. The idea of a vacuum-subtracted response identity, and part (i) below, are due to K.~Whitford-Pollard.
+
+\paragraph{1. The identity.} $\mathsf T_\beta$ is the transfer matrix of the spatial torus $(2L)^3$, $\lambda_0>\lambda_1\ge\dots$ its eigenvalues, $x_L=\sum_{j\ge1}(\lambda_j/\lambda_0)^L$. Let $a_j=\partial_\beta\log\lambda_j$ for a level (for a degenerate eigenvalue the mean over its eigenspace of $\langle\psi,\mathsf T'_\beta\psi\rangle/\lambda_j$), and let $P_n$ be the mean plaquette on the torus with time extent $n$, $P_\infty=\lim_nP_n$ at the same spatial torus.
+\begin{theorem}[Response identity]\label{rs:thm}\emph{(PROVED)}
+For every $\beta>0$ and $L\ge1$
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\displaystyle\partial_\beta\log x_L=L\Big(\sum_{j\ge1}\frac{\lambda_j^L}{\sum_{k\ge1}\lambda_k^L}\,a_j-a_0\Big)$;
+\item $\displaystyle\partial_\beta\log x_L=\frac{1+x_L}{x_L}\;48\,L^4\,\big(P_L-P_\infty\big)$.
+\end{enumerate}
+So \textup{(LF)} is the inequality $48L^4(P_L-P_\infty)\ge\kappa\,\frac{x_L}{1+x_L}$ between two mean plaquettes.
+\end{theorem}
+\begin{proof}
+$Z_n=\Tr\mathsf T_\beta^n$ is an integral of $e^{-S}$ over a compact space, so it is smooth in $\beta$, and $\partial_\beta\log Z_n=48L^3n\,(P_n-1)$ for $S=\beta\sum_p(1-\frac1N\Re\Tr U_p)$, since there are $6(2L)^3n$ plaquettes. The top eigenvalue is simple and isolated, so $\lambda_0$ is differentiable in $\beta$, and $\partial_\beta\log\lambda_0=\lim_n\frac1n\partial_\beta\log Z_n=48L^3(P_\infty-1)$. Now $\log(1+x_L)=\log Z_L-L\log\lambda_0$ gives $\partial_\beta\log(1+x_L)=48L^4(P_L-P_\infty)$, and $\partial_\beta\log x_L=\frac{1+x_L}{x_L}\partial_\beta\log(1+x_L)$. This is (ii). For (i), $\partial_\beta\Tr\mathsf T^L=L\Tr\mathsf T^{L-1}\mathsf T'=L\sum_j\lambda_j^La_j$; subtract $L a_0$ and separate the term $j=0$.
+\end{proof}
+\noindent The proof does not use $\mathsf T^{-1/2}\mathsf T'\mathsf T^{-1/2}$, which need not be a bounded operator. \emph{Exact check:} $\Z_2$ gauge theory in three dimensions, spatial torus $3\times2$: (i) agrees with a numerical derivative of $\log x$ to six digits.
+
+\paragraph{2. The spatial and temporal insertions must not be estimated separately.} Write $\mathsf T'=-\frac12(V\mathsf T+\mathsf TV)+(\text{temporal insertion})$. In the free theory every mode has the Hamiltonian $\frac{p^2}{2\beta}+\frac{\beta\omega^2q^2}2$. The two insertions contribute $-\frac{\varepsilon}{2\beta}$ and $+\frac\varepsilon{2\beta}$ to $\partial_\beta\varepsilon$ (virial theorem), and the sum is $0$. So at weak coupling (LF) is a small difference of two large terms, and bounds of each term alone cannot give it. What survives is the non-quadratic part. The next statement shows its sign in the simplest case.
+\begin{proposition}[The constant fields]\label{rs:zero}\emph{(PROVED for this model Hamiltonian only)}
+Let $H_{\bar\beta}=\frac{1}{2\bar\beta}\sum p^2+\bar\beta\,W(c)$, $c\in su(N)^3$, $W(c)=-\frac12\sum_{i<k}\Tr[c_i,c_k]^2\ge0$, on gauge-invariant functions. Its spectrum is discrete and $\Tr e^{-\tau H}<\infty$. The excitation energies are $\varepsilon_j(\bar\beta)=\bar\beta^{-1/3}e_j$, $e_j$ independent of $\bar\beta$, and for $x=\sum_{j\ge1}e^{-\tau\varepsilon_j}$
+\[
+\partial_{\bar\beta}\log x=\frac{\langle\tau\varepsilon_j\rangle_{\rm exc}}{3\bar\beta}\ \ge\ \frac{\tau e_1}{3\,\bar\beta^{4/3}}>0 .
+\]
+\end{proposition}
+\begin{proof}
+Discreteness and the trace are B.~Simon's theorem on Hamiltonians whose potential has flat directions \cite{Sim83}. $W$ is homogeneous of degree $4$. The unitary dilation $c\to\bar\beta^{-1/3}c$ gives $\frac{\bar\beta^{2/3}}{\bar\beta}$ for the first and $\bar\beta\,\bar\beta^{-4/3}$ for the second term, both $\bar\beta^{-1/3}$. Differentiate. The lowest state is simple.
+\end{proof}
+\noindent In general, for a potential homogeneous of degree $d$, $-\bar\beta\,\partial_{\bar\beta}\varepsilon=\frac{d-2}{d+2}\,\varepsilon$: zero for the quadratic and positive for the quartic term, which is the commutator term of the non-abelian field. In perturbation theory the constant fields of a small torus have this Hamiltonian with $\bar\beta\approx\frac{2N}{g(\ell)^2}$, and $\partial\bar\beta/\partial\beta\approx1$ (HEURISTIC). The remaining degrees of freedom, the other flat connections and the tunnelling between them are not in the model.
+
+\paragraph{3. How to use the identity.} Theorem~\ref{rs:thm} should be applied \emph{after} the short-distance fields have been integrated out. If $\rho_k(V)$ is the exact density of the block field after $k$ steps, $Z=\int\rho_k$, and so $\partial_\beta\log Z=\langle\partial_\beta\log\rho_k\rangle_k$ on both tori. The part of $\partial_\beta\log\rho_k$ that is constant per block cancels in $L\cdot$(time $L$ minus time $\infty$). What has to be shown is $\partial_\beta\log\rho_k=-(1+o(1))\,\sigma(V)+$ (terms with small coefficients), where $\sigma(V)$ is the block plaquette action, with errors smaller than the main term of Proposition~\ref{rs:zero}. This is OPEN. It is a statement at a fixed physical scale with small coupling, and it covers the small end of the window only.
+
+\paragraph{4. A first simulation} (NUMERICAL). $SU(2)$, Wilson action, $\beta=4/g^2$, heat bath with two overrelaxation sweeps; time extents $L$ and $8L$, the second in place of $\infty$. $\log(1+x_L)$ is the integral of $48L^4(P_L-P_{8L})$ over $\beta$. Errors are statistical, from $40$ blocks.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\hline
+\multicolumn{3}{c}{$L=3$} & \multicolumn{3}{c}{$L=4$}\\
+$\beta$ & $x_L$ & $\partial_\beta\log x_L$ & $\beta$ & $x_L$ & $\partial_\beta\log x_L$\\
+\hline
+$2.1$ & $0.31$ & $13.7(1.6)$ & & & \\
+$2.2$ & $2.3$ & $28.2(0.7)$ & $2.3$ & $2.2$ & $27.2(1.8)$\\
+$2.3$ & $27$ & $24.3(0.4)$ & $2.4$ & $26$ & $24.4(0.9)$\\
+$2.4$ & $143$ & $11.2(0.3)$ & $2.5$ & $136$ & $10.9(0.7)$\\
+$2.5$ & $319$ & $5.5(0.2)$ & $2.6$ & $280$ & $4.5(0.5)$\\
+$2.6$ & $498$ & $3.5(0.2)$ & $2.7$ & $412$ & $3.3(0.5)$\\
+$2.7$ & $677$ & $2.7(0.2)$ & & & \\
+\hline
+\end{tabular}
+\end{center}
+For $L=2$, $1.6\le\beta\le2.6$, the rate is between $2.5$ and $20.6$. Observations: (a) the rate is positive at all points where the signal was resolved; (b) at equal $x$ the rates for $L=3$ and $L=4$ agree within the statistical errors combined with the uncertainty of $x$ stated below (the statistical errors alone do not cover the point $x\approx280$), although the spacings differ; (c) the shift between them is $\Delta\beta\approx0.1$, and the one-loop value is $4Nb_0\log\frac43=0.107$; (d) the rate decreases in small boxes (large $x$), as expected from Proposition~\ref{rs:zero}.
+
+\emph{Unresolved points.} At $17$ further points, all at smaller $\beta$ where $x$ is small, the signal $48L^4(P_L-P_{8L})$ was below four standard deviations. One of them, $L=3$, $\beta=1.7$, came out as $-0.97(0.27)$. It was repeated with four new seeds and more sweeps, with the result $0.005(0.109)$. So there is no evidence of a negative rate, and the statistical errors may be somewhat too small.
+
+\emph{Limits.} Two coarse spacings only; $L=2$ has large lattice effects and does not follow the common curve. The region $\frac1{90}\le x\lesssim0.3$ is not resolved for $L=3,4$, so the end of the window has not been seen. The integral starts at the first resolved point with an estimated exponential tail, which gives a systematic error of $\log(1+x)$ of the order $0.1$ to $0.3$ ($x$ is uncertain by up to about $30\%$; the rate at large $x$ is not affected). The time extent $8L$ replaces $\infty$, which matters in small boxes with nearly degenerate levels. The agreement in (b) has to be tested at $L=6,8$. A simulation proves nothing about all $\beta$.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+Response identity (i), (ii); (LF) as an inequality of two plaquettes & PROVED\\
+Positive rate for the constant-field Hamiltonian & PROVED (model)\\
+(LF) for $SU(2)$, $L=2,3,4$, at the resolved points & NUMERICAL\\
+Validity of the model in a small torus, with error bounds & OPEN\\
+(LF) for $SU(N)$ uniformly in $\beta$; (BD); $(\mathrm{AF})$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}

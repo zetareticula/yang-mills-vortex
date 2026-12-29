@@ -3,7 +3,26 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r29 (2026-12-28) · 856 pages · [PDF](release/yang-mills-v35-r29.pdf) · [single-file LaTeX](release/yang-mills-v35-r29-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r30 (2026-12-29) · 870 pages · [PDF](release/yang-mills-v35-r30.pdf) · [single-file LaTeX](release/yang-mills-v35-r30-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+
+## The statement
+
+Full text with proofs and conditions: Section 20.48. Z is the partition function of the four-dimensional SU(N) Wilson lattice theory on a periodic box.
+
+**The restricted regime.** R_N is the set of couplings β for which one box size L satisfies
+
+> 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/45.
+
+It contains an interval [0, β_N) for every N ≥ 2, and [0, 0.428] for SU(2).
+
+1. **Mass gap in the regime (Theorem 20.294, proved).** For every β in R_N the transfer matrix has a gap, with an explicit lower bound that does not depend on the volume.
+2. **Confinement in the regime (Theorem 20.295, proved).** The same box gives an area law for Wilson loops, with an explicit string tension.
+3. **For all couplings (Theorem 20.296, proved).** With x_L the weight of the excited states in the box, ∂_β log x_L = ((1 + x_L)/x_L) · 48 L⁴ (P_L − P_∞), an identity between the response of the spectrum and two mean plaquettes. An identity is not a gap: it also holds for U(1).
+4. **With conditions (Theorem 20.297, implication proved, conditions open).** If (BD) x_L is bounded in one small physical box, and (LF) ∂_β log x_L ≥ κ > 0 until x_L ≤ 1/90, uniformly for large β, then the gap and the string tension are bounded below in physical units, uniformly in the lattice spacing.
+
+**Theorems to follow (open, not claimed):** (BD); (LF) in small boxes; (LF) in intermediate boxes, which is the hard step; convergence to a nontrivial continuum theory.
+
+**What this is not.** It is not a proof of the mass gap or of confinement in the continuum. The continuum limit is β → ∞, and it is not known that the regime contains large β. The explicit range is strong coupling, where both properties were known before by other methods. These sections were checked only by the AI system that drafted them. **Independent checking is invited**, above all of Theorems 20.230, 20.274 and 20.287.
 
 ## Abstract
 
@@ -17,6 +36,18 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 - **Yes, given one inequality in a finite box.** If 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/45 for one box size L, the infinite-volume lattice theory has a mass gap on all large spatial tori, of any shape (Theorem 20.230), and an area law for Wilson loops (Theorem 20.274). A reduction of the gap to one cube of fixed physical size was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)). These implications are proved.
 - **For SU(2) and β ≤ 0.428** this inequality is proved on the smallest box (Theorem 20.241). This is strong coupling.
 - **Still to be shown.** That for SU(N) such a box exists at *every* β, and that its size follows the asymptotically free length. Without this, neither the gap nor confinement is proved toward the continuum limit. The continuum axioms and a nontrivial limit are separate open questions.
+
+## New in r30
+
+- **Section 20.48.** The statement above.
+- **Section 20.44. The physical size of the box.** A gap in a finite box together with a bound on its excited states bounds the size of the box. The two together are equivalent to a box of bounded physical size. A gap alone is not enough.
+- **Section 20.45. Annealing and projectors.** A twist free energy that grows with the area is not a sign of confinement; it has to go to zero. The mismatch of projectors in the fundamental representation does not see the centre.
+- **Section 20.46. The flow criterion.** (BD) and (LF) imply a box of bounded physical size. Asymptotic freedom and the doubling recursion alone do not imply it; a counterexample is given.
+- **Section 20.47. The response identity**, and a first SU(2) simulation on small, coarse lattices (L = 2, 3, 4). The rate in (LF) is positive wherever the signal was resolved, and nearly the same at two spacings for equal x_L. This is numerical evidence and not a proof. Programs and raw data: `manuscript/anc/transfer/response`.
+- **Credit.** Two more earlier works are cited: Bhattacharjee et al., Preprints.org 202611.1282, who derive a gap for SU(2) from a bound on the pressure of one box of fixed physical size and leave that bound as a hypothesis; and Ursachi, Research Square rs-11440706, for the two-dimensional O(3) model. Only abstracts and summaries of these two were read. No priority is claimed for the one-box criterion.
+- **Status.** Unchanged for the continuum: the mass gap and confinement remain open for SU(N) toward the continuum limit.
+
+Sections 20.44 to 20.48 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r29
 
