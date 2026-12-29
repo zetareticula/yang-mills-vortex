@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r35, December 29, 2026\thanks{Release r35 has a new abstract, which follows the four statements of the first one, and adds \S\ref{fst:sec}. Release r34 added \S\ref{rt2:sec}. Release r33 opens with the unconditional theorems, adds \S\S\ref{su:sec}--\ref{lc2:sec}, simplifies the headings and collects the open problems in one place; no earlier theorem is changed. Release r32 added \S\S\ref{oa:sec}--\ref{cl:sec}. Release r31 added \S\S\ref{lt:sec}--\ref{hs:sec} and corrected a statement about simulation data in \S\ref{rs:sec}. Release r30 added \S\S\ref{sz:sec}--\ref{st:sec}. Release r29 added \S\S\ref{av:sec}--\ref{ow:sec}, corrected a coefficient in the proof of Theorem~\ref{bd:thm}, and withdrew Hypothesis~\ref{hyp:WL}, which is false. Release r28 credits earlier work on one-cube criteria and adds \S\S\ref{oc:sec}--\ref{cb:sec}. Release r27 had a new abstract and added \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r35, December 29, 2026\thanks{Release r35 has a new abstract, which follows the four statements of the first one, and adds \S\S\ref{fst:sec}--\ref{eg:sec}. Release r34 added \S\ref{rt2:sec}. Release r33 opens with the unconditional theorems, adds \S\S\ref{su:sec}--\ref{lc2:sec}, simplifies the headings and collects the open problems in one place; no earlier theorem is changed. Release r32 added \S\S\ref{oa:sec}--\ref{cl:sec}. Release r31 added \S\S\ref{lt:sec}--\ref{hs:sec} and corrected a statement about simulation data in \S\ref{rs:sec}. Release r30 added \S\S\ref{sz:sec}--\ref{st:sec}. Release r29 added \S\S\ref{av:sec}--\ref{ow:sec}, corrected a coefficient in the proof of Theorem~\ref{bd:thm}, and withdrew Hypothesis~\ref{hyp:WL}, which is false. Release r28 credits earlier work on one-cube criteria and adds \S\S\ref{oc:sec}--\ref{cb:sec}. Release r27 had a new abstract and added \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -92,6 +92,7 @@ Frames & \hyperref[fr:sec]{Frame geometry of the 19-path average}: XNOR spread i
 Weak coupling & \hyperref[bk:sec]{The 19-path blocking step at weak coupling}: fibre inequality, Theorem~\ref{pf:thm:main}; relative coercivity, Theorem~\ref{rc2:thm:main}; no volume-uniform margin, Theorem~\ref{cq:thm:soft}\\
 Persistence & \hyperref[tj:sec]{Trajectories, persistence of the gap, and localization}: the ladder of gap statements, \S\ref{ps:sec}; two boxes as a cursor, \S\ref{cu:sec}\\
 Minimum viable model & two sequences of numbers: Theorems~\ref{rt2:thm}, \ref{rt2:mvm}; unconditional at strong coupling: Theorem~\ref{cu:thm:mvm}\\
+Toward $\R^4$ & \hyperref[rf:sec]{One axiom}, and Theorem~\ref{rf:thm}\\
 Problems for the reader & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref[sec:map]{dependency map}; \hyperref[sec:uniformity]{uniformity checklist}\\
 \end{tabular}
 \end{minipage}}\end{center}
@@ -24622,6 +24623,158 @@ First abstract & Now\\
 \end{center}
 \noindent So the renormalization group enters this argument through what it leaves \emph{exactly invariant}, and not through estimates of what it changes. The relation of the unit to the asymptotically free length is problem 1 of \S\ref{lc2:sec}.
 
+\subsection{One axiom for $\R^4$: the constants partitioned, and a M\"obius inversion over multiples of the box}\label{rf:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard proposed to separate all constants that affect the trajectory, to keep what is a martingale or is fixed by the box, to state what is left as one axiom, and to use a M\"obius inversion over the multiples of the box. This section carries that out. Notation of Theorem~\ref{rt2:thm}: $N$ prime, couplings $\beta_k$, spacing $2^{-k}$ in units of the box, $D_3(\beta_k;2^k)=\frac1{45}$.
+
+\paragraph{1. The partition.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.24\textwidth}p{0.68\textwidth}@{}}
+\hline
+Class & Members\\
+\hline
+A. Exactly preserved by blocking & the twist ratios $Z^\tau/Z^0$, as the constant mean of a reverse martingale (Theorem~\ref{thm:exact}); $D_3$ (Proposition~\ref{rt2:inv})\\
+B. Fixed by the box & the unit; $D_3=\frac1{45}$; $Z^\tau/Z^0\ge0.977$ (Theorem~\ref{fst:thm}); the one-particle weight $\mathsf z_k(1)$ of no.~2\\
+C. Bounded uniformly, proved & gap, clustering, area law, flux energy, all volumes of the families named (Theorems~\ref{rt2:thm}, \ref{fst:thm})\\
+D. Residual & the coupling steps $\beta_{k+1}-\beta_k$; continuity of the observables under small motions; the anisotropy at one angle; the energy of one state\\
+\hline
+\end{tabular}
+\end{center}
+\noindent Nothing in A, B or C depends on D.
+
+\paragraph{2. M\"obius inversion.} Let $\mathsf T_k$ be the transfer matrix of the spatial torus of side $2$, $\lambda_0>\lambda_1\ge\dots$ its eigenvalues, and for $n\in\mathbb N$, in units of the box,
+\[
+\mathsf L_k(n)=\log\sum_j\Big(\frac{\lambda_j}{\lambda_0}\Big)^{n2^k},\qquad
+\mathsf z_k(n)=\sum_{w\ge1}\frac{\mu(w)}w\,\mathsf L_k(wn),
+\]
+$\mu$ the M\"obius function.
+\begin{proposition}[One-particle function]\label{rf:mob}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Both $\mathsf z_k(n)$ and $\sum_w\frac1w\mathsf z_k(wn)$ converge absolutely, and $\mathsf L_k(n)=\sum_{w\ge1}\frac1w\mathsf z_k(wn)$.
+\item $0.01104\le\mathsf z_k(1)\le0.01118$ for every $k$.
+\item If $\mathsf T_k$ is, up to a factor, the second quantization of a one-particle operator on a bosonic Fock space, with one-particle energies $E_p>0$, then $\mathsf z_k(n)=\sum_pe^{-nE_p}$. In particular $\mathsf z_k(n)\ge0$ and $\mathsf z_k(n)\mathsf z_k(n+2)\ge\mathsf z_k(n+1)^2$ for all $n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Put $x=x_{2^k}$. Then $\mathsf L_k(m)\le x^m$, and $x\le X(\frac1{45})\le0.01124$ (Lemma~\ref{vo:X}). This gives the convergence, and $\sum_w\frac1w\sum_v\frac{\mu(v)}v\mathsf L_k(vwn)=\sum_m\frac{\mathsf L_k(mn)}m\sum_{v|m}\mu(v)=\mathsf L_k(n)$. (ii) $\frac1{45}=D_3\le2\mathsf L_k(1)$ gives $\mathsf L_k(1)\ge\frac1{90}$, and $\mathsf L_k(1)\le\log1.01124\le0.01118$. The terms with $\mu(w)=-1$ sum to at most $\frac12x^2+\frac13x^3+x^5\le6.4\cdot10^{-5}$ in modulus, those with $\mu(w)=1$, $w\ge6$, to at most $x^6$. (iii) $\Tr\mathsf T_k^{n2^k}/\lambda_0^{n2^k}=\prod_p(1-e^{-nE_p})^{-1}$, so $\mathsf L_k(n)=\sum_{w}\frac1w\sum_pe^{-wnE_p}$. The inversion is unique by (i). The last inequality is the Cauchy--Schwarz inequality.
+\end{proof}
+\noindent So the weight of the excitations at the scale of the box is known to about one percent, for every spacing, and does not vanish in any limit. (iii) turns ``the limit is not free'' into inequalities between numbers: one violation in the limit excludes every free bosonic theory on this torus.
+\begin{proposition}[Finite energy, forward form]\label{rf:energy}
+The lowest excitation on the spatial torus of side $2$ has energy $E_1\le\log\frac{0.01124}{x_{2\cdot2^k}}$ in units of the box. Hence $E_1$ is bounded along the trajectory if $\inf_k\mathsf L_k(2)>0$. Equivalently, since $D_3=\frac1{45}$, if $\inf_k\big(\mathsf L_k(1)-\frac1{90}\big)>0$.
+\end{proposition}
+\begin{proof}
+$x_{2\cdot2^k}\le e^{-E_1}x_{2^k}$, and $\mathsf L_k(2)=2\mathsf L_k(1)-\frac1{45}$.
+\end{proof}
+
+\paragraph{3. The axiom.} Let $\mathcal L$ be a set of labels $f$ on which the Euclidean group acts, closed under products and conjugation of observables, and for each $f$ and $k$ let $F_f^{(k)}$ be a gauge-invariant function of the lattice field at $\beta_k$, with $\|F^{(k)}_f\|_\infty\le C_f$, that depends on the links in a fixed compact set $K_f$, $K_{gf}=gK_f$. The hypercubic motions and the translations by $2^{-k}\mathbb Z^4$ act on the $F^{(k)}_f$ as on the lattice. (Examples: averages of Wilson loops with weights given by test functions.) $\langle\cdot\rangle_k$ is a limit state at $\beta_k$ in infinite volume, from tori with sides in $2^{12}\mathbb N$.
+\begin{hypothesis}[Axiom $(\mathfrak C)$]\label{rf:ax}
+\begin{enumerate}[label=\textup{($\mathfrak C$\arabic*)},nosep]
+\item \emph{Steps.} $\displaystyle\sup_k\sum_{j<k}\big(4Nb_0\log2-(\beta_{j+1}-\beta_j)\big)<\infty$.
+\item \emph{Continuity.} For each $f$, $\displaystyle\lim_{g\to1}\limsup_k\big\langle|F^{(k)}_{gf}-F^{(k)}_f|^2\big\rangle_k=0$, $g$ in the Euclidean group.
+\item \emph{One angle.} For the rotation $R$ of the $(x_0,x_1)$ plane with $\cos\theta=\frac35$, and all $f_1,\dots,f_n$: $\big\langle\prod_iF^{(k)}_{Rf_i}\big\rangle_k-\big\langle\prod_iF^{(k)}_{f_i}\big\rangle_k\to0$.
+\item \emph{One state.} For some $f$ with $K_f$ in $\{x_0>0\}$: $\displaystyle\inf_k\Big(\big\langle\theta\bar F^{(k)}_f\,F^{(k)}_f\big\rangle_k-\big|\langle F^{(k)}_f\rangle_k\big|^2\Big)>0$.
+\end{enumerate}
+\end{hypothesis}
+\begin{theorem}[From the axiom to $\R^4$]\label{rf:thm}
+Let $N$ be prime. Assume $(\mathfrak C2)$ to $(\mathfrak C4)$. Along a subsequence the expectations of all products of the $F_f$ converge, and the limit $S$ defines, by the Osterwalder--Schrader construction, a Hilbert space $\mathscr H$ with a vacuum $\Omega$ and a Hamiltonian $H\ge0$, such that
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $S$ is invariant under all rotations and translations of $\R^4$, and reflection positive in every hyperplane;
+\item $\Spec(H)\subset\{0\}\cup[m_*,\infty)$, $m_*>0$, and $\Omega$ is the only invariant vector;
+\item $\mathscr H\ne\C\Omega$, and there are states of finite energy.
+\end{enumerate}
+The Wilson loops at the couplings $\beta_k$ obey the area law of Theorem~\ref{fst:thm}(iii). Under $(\mathfrak C1)$, moreover, $\beta_k\to\infty$, and in units of the asymptotically free length the gap is at least $m_*/\bar\ell$ and the string tension at least $\sigma_*/\bar\ell^2$, $\bar\ell=\sup_k2^ka(\beta_k)<\infty$.
+\end{theorem}
+\begin{proof}
+\emph{Convergence.} By $(\mathfrak C2)$ and boundedness it is enough to treat, for each of countably many products, the images under a countable dense subgroup $\Gamma$ of the Euclidean group. Choose $\Gamma$ generated by the dyadic translations, the hypercubic group and $R$, and a diagonal subsequence. (For uncountable $\mathcal L$ take a subnet; the rest of the proof is the same.)
+
+\emph{(i)} $S$ is invariant under dyadic translations and the hypercubic group, because these act exactly for large $k$, and under $R$ by $(\mathfrak C3)$. $\theta/\pi$ is irrational (Corollary~\ref{w:cor:onerot}), so the powers of $R$ are dense in the rotations of its plane; conjugation by permutations of the axes gives all coordinate planes, and these generate $SO(4)$. So $\Gamma$ is dense. For $g_n\to g$, $g_n\in\Gamma$, the telescoping estimate of Lemma~\ref{w:lem:transmod}(ii) and $(\mathfrak C2)$ give $S(\prod F_{g_nf_i})\to S(\prod F_{gf_i})$. Hence invariance under the whole group. Reflection positivity in the hyperplanes $x_0=c$, $c$ dyadic, holds at each large $k$ for observables with support at positive distance and is a closed condition. By invariance it holds in every hyperplane.
+
+\emph{(ii)} Time translations act on the positive-time vectors as contractions $e^{-tH}$, strongly continuous by $(\mathfrak C2)$. For dyadic $t$ the bound $\|e^{-tH}|_{\Omega^\perp}\|\le e^{-m_*t}$ passes to the limit from the uniform gap of Theorem~\ref{rt2:thm}(ii), as in Proposition~\ref{w:prop:limits}(b), and by continuity it holds for all $t$.
+
+\emph{(iii)} The quantity in $(\mathfrak C4)$ is $\|P^\perp[F_f]\|^2$ in the limit, so $\mathscr H\ne\C\Omega$. $e^{-tH}$ is strongly continuous at $t=0$ on $\mathscr H$, so $H$ is densely defined and has states of finite energy orthogonal to $\Omega$.
+
+The last sentence is Theorem~\ref{rt2:mvm}(iii), with $m_*$ for the infinite-volume gap.
+\end{proof}
+\noindent What the theorem uses without the axiom is the content of classes A to C: a uniform gap, uniqueness of the vacuum, and the area law. What it takes from the axiom is class D. Whether the Wilson theory satisfies $(\mathfrak C)$ is the open problem that is left, in one place. $(\mathfrak C1)$ is the only part that has to use that the group is not abelian.
+
+\paragraph{4. Why not less.}
+\begin{proposition}[Independence]\label{rf:indep}
+A uniform gap and uniform clustering in all volumes do not imply $(\mathfrak C2)$ together with $(\mathfrak C4)$: there is a sequence of Wilson lattice theories with spacing $2^{-k}$ that has both, and for which $(\mathfrak C2)$ and $(\mathfrak C4)$ cannot hold together for any choice of observables.
+\end{proposition}
+\begin{proof}
+Take the Wilson theory at one fixed small coupling $\beta$, with spacing $2^{-k}$ by definition. In units of the spacing the gap is at least a constant $c>0$ (Theorem~\ref{cu:thm:mvm}), so in the units used here it is at least $c2^k\ge c$. For $t>0$ the time evolution on $\Omega^\perp$ is at most $e^{-c2^kt}\to0$. If $(\mathfrak C2)$ holds, $e^{-tH}$ is strongly continuous at $0$ and vanishes on $\Omega^\perp$ for $t>0$, so $\Omega^\perp=0$, which contradicts $(\mathfrak C4)$.
+\end{proof}
+\noindent So a uniform gap by itself does not produce a continuum. A state of finite energy has to be shown to exist, and Proposition~\ref{rf:energy} and $\Sigma_k$ of Theorem~\ref{rt2:thm} are the two numbers that measure it.
+
+\paragraph{5. The next steps, in order.} (a) $\inf_k\mathsf L_k(2)>0$: one number, equivalent to a bounded effective multiplicity (Proposition~\ref{eg:mult}). As $2\mathsf L_k(2)\ge2\log Z(2\times2^3)-\log Z(4\times2^3)$, a lower bound of this difference on two tori, with sides in units of the box, is enough. (b) $(\mathfrak C2)$ for one class of observables, an ultraviolet bound at the scale of the box. (c) $(\mathfrak C3)$, one angle. (d) $(\mathfrak C1)$.
+
+\subsection{Entropy against gap: where the multiplicity sits}\label{eg:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard asked how the decay rate obtained from a two-box input competes with the entropy of connected clusters and with the multiplicity of the excited states, and whether a uniform bound can survive $a\to0$. This section gives the balance for the finite box. Notation of \S\ref{rf:sec}; $q=\Tr\mathsf T^{2n}/(\Tr\mathsf T^n)^2=e^{-\mathsf D(n)}$.
+
+\paragraph{1. The rate.} For $q>\frac12$ put
+\[
+b(q)=\log\frac{q+\sqrt{2q-1}}{1-q} .
+\]
+This is $2\operatorname{artanh}\sqrt{2q-1}$, the rate of Theorem~\ref{cu:thm:G}, and also $\log\frac1{X(\mathsf D)}$ with $X$ of Lemma~\ref{vo:X}. It bounds the whole excited weight, $x_n\le e^{-b(q)}$.
+\begin{theorem}[The balance is won at the box, and by any factor in larger boxes]\label{eg:thm}
+Let $D_3(\beta;L)\le\frac1{45}$. On the spatial torus of side $2\cdot2^mL$, over the time $2^mL$,
+\[
+b_m\ \ge\ 4.443+0.0454\cdot2^m,\qquad m\ge0 .
+\]
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Already for $m=0$: $q\ge0.978$, $b_0\ge4.488$ and $e^{b_0}\ge88.9$. So $e^{-b_0}$ beats an entropy factor $2r\mu_{\rm c}$ if $2r\mu_{\rm c}<88.9$.
+\item For any $\mu_{\rm c},r$ the inequality $b_m>\log(2r\mu_{\rm c})$ holds as soon as $0.0454\cdot2^m\ge\log(2r\mu_{\rm c})-4.443$. In terms of $q$: every threshold $\frac{\mu_{\rm c}}{1+\mu_{\rm c}}<1$ is passed after finitely many doublings, and the number of doublings does not depend on the spacing.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By \eqref{vo:rec}, $d_m=D_3(\beta;2^mL)\le\frac1{43}\big(\frac{43}{45}\big)^{2^m}$. $X(d)/d$ increases with $d$ and is at most $0.5057$ at $d=\frac1{45}$. So $b_m\ge\log\frac{43}{0.5057}+2^m\log\frac{45}{43}$. (i) is the case $m=0$; (ii) is a rearrangement, with $\log\frac q{1-q}\le b(q)$ and $q=e^{-d_m}\to1$.
+\end{proof}
+\noindent\emph{The gap does not need the subtraction.} $x_n=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$ counts every excited state with its multiplicity. A bound of $x_n$ bounds each term, so the gap is at least $b/n$ with nothing subtracted for $r$ or for $\mu_{\rm c}$. This is why the box argument passes by the norm and the cluster sum: the entropy of clusters is needed to \emph{bound} a partition function by an expansion, and here two partition functions are compared exactly. The balance matters again if one wants the bound (TD-SD$_{\rm c}$) for the free-boundary activities. That bound does not follow from Theorem~\ref{eg:thm}, which says nothing about single activities. For the gap, clustering and the area law it is not needed.
+
+\paragraph{2. Does the multiplicity diverge as $a\to0$?} The number of lattice modes in a box of fixed physical size grows like $a^{-3}$. The excited weight does not grow with it, because a mode of energy $E$ enters with $e^{-nE}$, and because the bulk energy cancels between $\Tr\mathsf T^{2n}$ and $(\Tr\mathsf T^n)^2$.
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\hline
+sites $n$ in the box length & $2$ & $4$ & $8$ & $16$ & $32$ & $48$\\
+number of modes & $63$ & $511$ & $4095$ & $32767$ & $262143$ & $884735$\\
+$\log(1+x)$ & $1.422$ & $0.826$ & $0.551$ & $0.506$ & $0.496$ & $0.494$\\
+\hline
+\end{tabular}
+\end{center}
+\noindent (Free massless scalar field without its zero mode, spatial torus $(2n)^3$, time $n$; NUMERICAL evaluation of the exact formula. For free photons see Proposition~\ref{hs:u1}.) What does diverge is the weight at a \emph{fixed number of sites} as $\beta\to\infty$ (Proposition~\ref{pc:loop}): there the physical size of the box shrinks to zero. On the trajectory $\beta_k$ neither happens: $q=e^{-1/45}=0.978$ exactly, for every spacing. So a uniform bound does survive $a\to0$, by the choice of the trajectory. That $q$ stays at a value strictly between $0$ and $1$ is the sense in which it signals something nontrivial: the finite-size function has a limit that is not identically $0$ and not infinite.
+
+\paragraph{3. Where the multiplicity does sit.} Let $x_1,x_2$ be the excited weight at the times $1$ and $2$, in units of the box, on the spatial torus of side $2$, and
+\[
+g_k=\frac{x_1^2}{x_2}\ \ge\ 1 ,
+\]
+the effective number of excited states. (For $r$ states of equal energy $g_k=r$.)
+\begin{proposition}[Two-sided balance]\label{eg:mult}
+Along the trajectory the lowest excitation on this torus has
+\[
+4.488\ \le\ \log\frac1{x_1}\ \le\ E_1\ \le\ \log\frac1{x_1}+\log g_k\ \le\ 4.5+\log g_k .
+\]
+So $E_1$ is bounded along the trajectory if $g_k$ is, and $g_k$ is bounded if and only if $\inf_k\mathsf L_k(2)>0$.
+\end{proposition}
+\begin{proof}
+$e^{-E_1}\le x_1\le X(\frac1{45})$, and $x_2\le e^{-E_1}x_1$. $x_1\ge e^{1/90}-1>e^{-4.5}$. $x_1$ lies between two positive constants, so $g_k$ is bounded exactly if $x_2$ is bounded below. $x_2\le x_1^2$ gives $g_k\ge1$.
+\end{proof}
+\noindent So in any proof of a half-scale trace bound $(\mathrm{HT})$ the multiplicity is already inside the trace, and it costs nothing for the \emph{lower} bound of the energy. It is the whole question for the \emph{upper} bound: a state of finite energy exists on the box if the effective number of excited states stays finite.
+
+\paragraph{4. The part of the twist.} The weight splits by electric flux. With the twists $\tau\in\Z_N^3$ in the planes that contain the time direction, the charged part of $1+x_1$ is exactly
+\[
+x_1^{\rm ch}=(1+x_1)\Big(1-N^{-3}\sum_\tau\frac{Z^\tau}{Z^0}\Big),\qquad x_1=x_1^{\rm neu}+x_1^{\rm ch},
+\]
+because the bracket is the total weight of the sectors $e\ne0$ (Theorem~\ref{thm:fluxmeasure}). So the twist ratios measure one part of the excited weight, and by Theorem~\ref{fst:thm}(i) this part is at most $0.0112$. The neutral part, which contains the glueballs, is not seen by any twist.
+
+\paragraph{5. Looking back.} Earlier questions of this work and where they are answered:
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+\item \emph{Is $q>\frac12$ enough?} For a gap on one torus, yes (Theorem~\ref{cu:thm:G}). For all volumes $q\ge0.978$ at the shape $1\times2^3$ is enough (Theorem~\ref{vo:thm}).
+\item \emph{Must a cluster expansion win against its entropy at the crossover?} Not for the gap, clustering and the area law.
+\item \emph{Should the cost of a twist grow with the area?} No. It has to vanish (Theorem~\ref{an:thm}); the energy of electric flux grows.
+\item \emph{What is a physical scale without a trajectory?} The box itself (Theorem~\ref{rt2:thm}).
+\item \emph{What did the first abstract mean by a lower bound at the physical scale?} $Z^\tau/Z^0\ge0.977$ at the box (Theorem~\ref{fst:thm}).
+\item \emph{Where is the multiplicity?} In $g_k$, no.~3. Whether it is bounded is open, and it is the first of the next steps in \S\ref{rf:sec}.
+\end{enumerate}
+
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
@@ -24684,7 +24837,7 @@ Input A, A$_{\mathbb R}$ & Hyp.~\ref{w:hyp:inputA}, \ref{w:hyp:inputAR}, p.~\pag
 \end{tabular}}
 
 \medskip
-\paragraph{Problems for the reader.}\label{idx:problems} These statements are open for $SU(N)$ along $\beta\to\infty$. Each one is stated in the section named, with the theorem that it would complete. The obligations (O1)--(O7) are in the Roadmap. \S\ref{lc2:sec} reduces them, with (P1$'$), (P2) and (J1)--(J5), to five problems. \S\ref{rt2:sec} states the first two for two sequences of numbers, and adds four conjectures and tests.
+\paragraph{Problems for the reader.}\label{idx:problems} These statements are open for $SU(N)$ along $\beta\to\infty$. Each one is stated in the section named, with the theorem that it would complete. The obligations (O1)--(O7) are in the Roadmap. \S\ref{lc2:sec} reduces them, with (P1$'$), (P2) and (J1)--(J5), to five problems. \S\ref{rt2:sec} states the first two for two sequences of numbers, and adds four conjectures and tests. \S\ref{rf:sec} collects what is needed for a theory on $\R^4$ in one axiom $(\mathfrak C)$, and \S\ref{eg:sec} reduces the energy question on the box to an effective number of states.
 \begin{itemize}[leftmargin=1.6em,itemsep=0pt]\small
 \item The conditions $(\mathrm Q)$, $(\mathrm{AF})$, $(\mathrm{BD})$, $(\mathrm{LF})$, $(\mathrm{HT}_\delta)$, $(\mathrm{Fo}_\ell)$, $(\mathrm{R1})$ and $(\mathrm{R2}')$ of the table above.
 \item \S\ref{vo:sec}: $D_3\le\frac1{45}$ in one physical box as $a\to0$, $SU(N)$; $(\mathrm V_3)$, and with it (T) on all tori.

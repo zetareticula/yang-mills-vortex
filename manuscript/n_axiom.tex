@@ -1,0 +1,83 @@
+\subsection{One axiom for $\R^4$: the constants partitioned, and a M\"obius inversion over multiples of the box}\label{rf:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard proposed to separate all constants that affect the trajectory, to keep what is a martingale or is fixed by the box, to state what is left as one axiom, and to use a M\"obius inversion over the multiples of the box. This section carries that out. Notation of Theorem~\ref{rt2:thm}: $N$ prime, couplings $\beta_k$, spacing $2^{-k}$ in units of the box, $D_3(\beta_k;2^k)=\frac1{45}$.
+
+\paragraph{1. The partition.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.24\textwidth}p{0.68\textwidth}@{}}
+\hline
+Class & Members\\
+\hline
+A. Exactly preserved by blocking & the twist ratios $Z^\tau/Z^0$, as the constant mean of a reverse martingale (Theorem~\ref{thm:exact}); $D_3$ (Proposition~\ref{rt2:inv})\\
+B. Fixed by the box & the unit; $D_3=\frac1{45}$; $Z^\tau/Z^0\ge0.977$ (Theorem~\ref{fst:thm}); the one-particle weight $\mathsf z_k(1)$ of no.~2\\
+C. Bounded uniformly, proved & gap, clustering, area law, flux energy, all volumes of the families named (Theorems~\ref{rt2:thm}, \ref{fst:thm})\\
+D. Residual & the coupling steps $\beta_{k+1}-\beta_k$; continuity of the observables under small motions; the anisotropy at one angle; the energy of one state\\
+\hline
+\end{tabular}
+\end{center}
+\noindent Nothing in A, B or C depends on D.
+
+\paragraph{2. M\"obius inversion.} Let $\mathsf T_k$ be the transfer matrix of the spatial torus of side $2$, $\lambda_0>\lambda_1\ge\dots$ its eigenvalues, and for $n\in\mathbb N$, in units of the box,
+\[
+\mathsf L_k(n)=\log\sum_j\Big(\frac{\lambda_j}{\lambda_0}\Big)^{n2^k},\qquad
+\mathsf z_k(n)=\sum_{w\ge1}\frac{\mu(w)}w\,\mathsf L_k(wn),
+\]
+$\mu$ the M\"obius function.
+\begin{proposition}[One-particle function]\label{rf:mob}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Both $\mathsf z_k(n)$ and $\sum_w\frac1w\mathsf z_k(wn)$ converge absolutely, and $\mathsf L_k(n)=\sum_{w\ge1}\frac1w\mathsf z_k(wn)$.
+\item $0.01104\le\mathsf z_k(1)\le0.01118$ for every $k$.
+\item If $\mathsf T_k$ is, up to a factor, the second quantization of a one-particle operator on a bosonic Fock space, with one-particle energies $E_p>0$, then $\mathsf z_k(n)=\sum_pe^{-nE_p}$. In particular $\mathsf z_k(n)\ge0$ and $\mathsf z_k(n)\mathsf z_k(n+2)\ge\mathsf z_k(n+1)^2$ for all $n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Put $x=x_{2^k}$. Then $\mathsf L_k(m)\le x^m$, and $x\le X(\frac1{45})\le0.01124$ (Lemma~\ref{vo:X}). This gives the convergence, and $\sum_w\frac1w\sum_v\frac{\mu(v)}v\mathsf L_k(vwn)=\sum_m\frac{\mathsf L_k(mn)}m\sum_{v|m}\mu(v)=\mathsf L_k(n)$. (ii) $\frac1{45}=D_3\le2\mathsf L_k(1)$ gives $\mathsf L_k(1)\ge\frac1{90}$, and $\mathsf L_k(1)\le\log1.01124\le0.01118$. The terms with $\mu(w)=-1$ sum to at most $\frac12x^2+\frac13x^3+x^5\le6.4\cdot10^{-5}$ in modulus, those with $\mu(w)=1$, $w\ge6$, to at most $x^6$. (iii) $\Tr\mathsf T_k^{n2^k}/\lambda_0^{n2^k}=\prod_p(1-e^{-nE_p})^{-1}$, so $\mathsf L_k(n)=\sum_{w}\frac1w\sum_pe^{-wnE_p}$. The inversion is unique by (i). The last inequality is the Cauchy--Schwarz inequality.
+\end{proof}
+\noindent So the weight of the excitations at the scale of the box is known to about one percent, for every spacing, and does not vanish in any limit. (iii) turns ``the limit is not free'' into inequalities between numbers: one violation in the limit excludes every free bosonic theory on this torus.
+\begin{proposition}[Finite energy, forward form]\label{rf:energy}
+The lowest excitation on the spatial torus of side $2$ has energy $E_1\le\log\frac{0.01124}{x_{2\cdot2^k}}$ in units of the box. Hence $E_1$ is bounded along the trajectory if $\inf_k\mathsf L_k(2)>0$. Equivalently, since $D_3=\frac1{45}$, if $\inf_k\big(\mathsf L_k(1)-\frac1{90}\big)>0$.
+\end{proposition}
+\begin{proof}
+$x_{2\cdot2^k}\le e^{-E_1}x_{2^k}$, and $\mathsf L_k(2)=2\mathsf L_k(1)-\frac1{45}$.
+\end{proof}
+
+\paragraph{3. The axiom.} Let $\mathcal L$ be a set of labels $f$ on which the Euclidean group acts, closed under products and conjugation of observables, and for each $f$ and $k$ let $F_f^{(k)}$ be a gauge-invariant function of the lattice field at $\beta_k$, with $\|F^{(k)}_f\|_\infty\le C_f$, that depends on the links in a fixed compact set $K_f$, $K_{gf}=gK_f$. The hypercubic motions and the translations by $2^{-k}\mathbb Z^4$ act on the $F^{(k)}_f$ as on the lattice. (Examples: averages of Wilson loops with weights given by test functions.) $\langle\cdot\rangle_k$ is a limit state at $\beta_k$ in infinite volume, from tori with sides in $2^{12}\mathbb N$.
+\begin{hypothesis}[Axiom $(\mathfrak C)$]\label{rf:ax}
+\begin{enumerate}[label=\textup{($\mathfrak C$\arabic*)},nosep]
+\item \emph{Steps.} $\displaystyle\sup_k\sum_{j<k}\big(4Nb_0\log2-(\beta_{j+1}-\beta_j)\big)<\infty$.
+\item \emph{Continuity.} For each $f$, $\displaystyle\lim_{g\to1}\limsup_k\big\langle|F^{(k)}_{gf}-F^{(k)}_f|^2\big\rangle_k=0$, $g$ in the Euclidean group.
+\item \emph{One angle.} For the rotation $R$ of the $(x_0,x_1)$ plane with $\cos\theta=\frac35$, and all $f_1,\dots,f_n$: $\big\langle\prod_iF^{(k)}_{Rf_i}\big\rangle_k-\big\langle\prod_iF^{(k)}_{f_i}\big\rangle_k\to0$.
+\item \emph{One state.} For some $f$ with $K_f$ in $\{x_0>0\}$: $\displaystyle\inf_k\Big(\big\langle\theta\bar F^{(k)}_f\,F^{(k)}_f\big\rangle_k-\big|\langle F^{(k)}_f\rangle_k\big|^2\Big)>0$.
+\end{enumerate}
+\end{hypothesis}
+\begin{theorem}[From the axiom to $\R^4$]\label{rf:thm}
+Let $N$ be prime. Assume $(\mathfrak C2)$ to $(\mathfrak C4)$. Along a subsequence the expectations of all products of the $F_f$ converge, and the limit $S$ defines, by the Osterwalder--Schrader construction, a Hilbert space $\mathscr H$ with a vacuum $\Omega$ and a Hamiltonian $H\ge0$, such that
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $S$ is invariant under all rotations and translations of $\R^4$, and reflection positive in every hyperplane;
+\item $\Spec(H)\subset\{0\}\cup[m_*,\infty)$, $m_*>0$, and $\Omega$ is the only invariant vector;
+\item $\mathscr H\ne\C\Omega$, and there are states of finite energy.
+\end{enumerate}
+The Wilson loops at the couplings $\beta_k$ obey the area law of Theorem~\ref{fst:thm}(iii). Under $(\mathfrak C1)$, moreover, $\beta_k\to\infty$, and in units of the asymptotically free length the gap is at least $m_*/\bar\ell$ and the string tension at least $\sigma_*/\bar\ell^2$, $\bar\ell=\sup_k2^ka(\beta_k)<\infty$.
+\end{theorem}
+\begin{proof}
+\emph{Convergence.} By $(\mathfrak C2)$ and boundedness it is enough to treat, for each of countably many products, the images under a countable dense subgroup $\Gamma$ of the Euclidean group. Choose $\Gamma$ generated by the dyadic translations, the hypercubic group and $R$, and a diagonal subsequence. (For uncountable $\mathcal L$ take a subnet; the rest of the proof is the same.)
+
+\emph{(i)} $S$ is invariant under dyadic translations and the hypercubic group, because these act exactly for large $k$, and under $R$ by $(\mathfrak C3)$. $\theta/\pi$ is irrational (Corollary~\ref{w:cor:onerot}), so the powers of $R$ are dense in the rotations of its plane; conjugation by permutations of the axes gives all coordinate planes, and these generate $SO(4)$. So $\Gamma$ is dense. For $g_n\to g$, $g_n\in\Gamma$, the telescoping estimate of Lemma~\ref{w:lem:transmod}(ii) and $(\mathfrak C2)$ give $S(\prod F_{g_nf_i})\to S(\prod F_{gf_i})$. Hence invariance under the whole group. Reflection positivity in the hyperplanes $x_0=c$, $c$ dyadic, holds at each large $k$ for observables with support at positive distance and is a closed condition. By invariance it holds in every hyperplane.
+
+\emph{(ii)} Time translations act on the positive-time vectors as contractions $e^{-tH}$, strongly continuous by $(\mathfrak C2)$. For dyadic $t$ the bound $\|e^{-tH}|_{\Omega^\perp}\|\le e^{-m_*t}$ passes to the limit from the uniform gap of Theorem~\ref{rt2:thm}(ii), as in Proposition~\ref{w:prop:limits}(b), and by continuity it holds for all $t$.
+
+\emph{(iii)} The quantity in $(\mathfrak C4)$ is $\|P^\perp[F_f]\|^2$ in the limit, so $\mathscr H\ne\C\Omega$. $e^{-tH}$ is strongly continuous at $t=0$ on $\mathscr H$, so $H$ is densely defined and has states of finite energy orthogonal to $\Omega$.
+
+The last sentence is Theorem~\ref{rt2:mvm}(iii), with $m_*$ for the infinite-volume gap.
+\end{proof}
+\noindent What the theorem uses without the axiom is the content of classes A to C: a uniform gap, uniqueness of the vacuum, and the area law. What it takes from the axiom is class D. Whether the Wilson theory satisfies $(\mathfrak C)$ is the open problem that is left, in one place. $(\mathfrak C1)$ is the only part that has to use that the group is not abelian.
+
+\paragraph{4. Why not less.}
+\begin{proposition}[Independence]\label{rf:indep}
+A uniform gap and uniform clustering in all volumes do not imply $(\mathfrak C2)$ together with $(\mathfrak C4)$: there is a sequence of Wilson lattice theories with spacing $2^{-k}$ that has both, and for which $(\mathfrak C2)$ and $(\mathfrak C4)$ cannot hold together for any choice of observables.
+\end{proposition}
+\begin{proof}
+Take the Wilson theory at one fixed small coupling $\beta$, with spacing $2^{-k}$ by definition. In units of the spacing the gap is at least a constant $c>0$ (Theorem~\ref{cu:thm:mvm}), so in the units used here it is at least $c2^k\ge c$. For $t>0$ the time evolution on $\Omega^\perp$ is at most $e^{-c2^kt}\to0$. If $(\mathfrak C2)$ holds, $e^{-tH}$ is strongly continuous at $0$ and vanishes on $\Omega^\perp$ for $t>0$, so $\Omega^\perp=0$, which contradicts $(\mathfrak C4)$.
+\end{proof}
+\noindent So a uniform gap by itself does not produce a continuum. A state of finite energy has to be shown to exist, and Proposition~\ref{rf:energy} and $\Sigma_k$ of Theorem~\ref{rt2:thm} are the two numbers that measure it.
+
+\paragraph{5. The next steps, in order.} (a) $\inf_k\mathsf L_k(2)>0$: one number, equivalent to a bounded effective multiplicity (Proposition~\ref{eg:mult}). As $2\mathsf L_k(2)\ge2\log Z(2\times2^3)-\log Z(4\times2^3)$, a lower bound of this difference on two tori, with sides in units of the box, is enough. (b) $(\mathfrak C2)$ for one class of observables, an ultraviolet bound at the scale of the box. (c) $(\mathfrak C3)$, one angle. (d) $(\mathfrak C1)$.

@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r35 (2026-12-29) · 894 pages · [PDF](release/yang-mills-v35-r35.pdf) · [single-file LaTeX](release/yang-mills-v35-r35-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r35 (2026-12-29) · 899 pages · [PDF](release/yang-mills-v35-r35.pdf) · [single-file LaTeX](release/yang-mills-v35-r35-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The four statements
 
@@ -43,7 +43,7 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.57 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.59 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
@@ -53,10 +53,12 @@ We present a self-contained synthesis of a program on compact non-abelian lattic
 
 - **New abstract**, in the shape of the first one: twist ratios, isolation of the vacuum, the area law, existence of the limit. Each statement is given in the form in which it is proved.
 - **Section 20.57. The four statements of the first abstract.** Theorem 20.325 collects them, with a table of what has been learned about each phrase.
+- **Section 20.58. One axiom for R⁴.** The constants are sorted into those that blocking preserves exactly, those the box fixes, those bounded uniformly, and four that are left. The last four form one axiom. From it a theorem gives a theory on R⁴ with full Euclidean invariance, a gap and states of finite energy. Whether the Wilson theory satisfies the axiom is open.
+- **Section 20.59. Entropy against gap.** The box inequality counts multiplicities, so no cluster entropy has to be beaten for the gap. The effective number of excited states decides whether the energy stays finite.
 - Repeated remarks on scope are removed. Each theorem states its range, and the open problems are in one place.
 - No earlier theorem, proof or number is changed.
 
-Section 20.57 was checked only by the AI system that drafted it. No independent expert has verified it.
+Sections 20.57 to 20.59 were checked only by the AI system that drafted them. No independent expert has verified it.
 
 ## New in r34
 

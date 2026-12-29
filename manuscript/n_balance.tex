@@ -1,0 +1,67 @@
+\subsection{Entropy against gap: where the multiplicity sits}\label{eg:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard asked how the decay rate obtained from a two-box input competes with the entropy of connected clusters and with the multiplicity of the excited states, and whether a uniform bound can survive $a\to0$. This section gives the balance for the finite box. Notation of \S\ref{rf:sec}; $q=\Tr\mathsf T^{2n}/(\Tr\mathsf T^n)^2=e^{-\mathsf D(n)}$.
+
+\paragraph{1. The rate.} For $q>\frac12$ put
+\[
+b(q)=\log\frac{q+\sqrt{2q-1}}{1-q} .
+\]
+This is $2\operatorname{artanh}\sqrt{2q-1}$, the rate of Theorem~\ref{cu:thm:G}, and also $\log\frac1{X(\mathsf D)}$ with $X$ of Lemma~\ref{vo:X}. It bounds the whole excited weight, $x_n\le e^{-b(q)}$.
+\begin{theorem}[The balance is won at the box, and by any factor in larger boxes]\label{eg:thm}
+Let $D_3(\beta;L)\le\frac1{45}$. On the spatial torus of side $2\cdot2^mL$, over the time $2^mL$,
+\[
+b_m\ \ge\ 4.443+0.0454\cdot2^m,\qquad m\ge0 .
+\]
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Already for $m=0$: $q\ge0.978$, $b_0\ge4.488$ and $e^{b_0}\ge88.9$. So $e^{-b_0}$ beats an entropy factor $2r\mu_{\rm c}$ if $2r\mu_{\rm c}<88.9$.
+\item For any $\mu_{\rm c},r$ the inequality $b_m>\log(2r\mu_{\rm c})$ holds as soon as $0.0454\cdot2^m\ge\log(2r\mu_{\rm c})-4.443$. In terms of $q$: every threshold $\frac{\mu_{\rm c}}{1+\mu_{\rm c}}<1$ is passed after finitely many doublings, and the number of doublings does not depend on the spacing.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By \eqref{vo:rec}, $d_m=D_3(\beta;2^mL)\le\frac1{43}\big(\frac{43}{45}\big)^{2^m}$. $X(d)/d$ increases with $d$ and is at most $0.5057$ at $d=\frac1{45}$. So $b_m\ge\log\frac{43}{0.5057}+2^m\log\frac{45}{43}$. (i) is the case $m=0$; (ii) is a rearrangement, with $\log\frac q{1-q}\le b(q)$ and $q=e^{-d_m}\to1$.
+\end{proof}
+\noindent\emph{The gap does not need the subtraction.} $x_n=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$ counts every excited state with its multiplicity. A bound of $x_n$ bounds each term, so the gap is at least $b/n$ with nothing subtracted for $r$ or for $\mu_{\rm c}$. This is why the box argument passes by the norm and the cluster sum: the entropy of clusters is needed to \emph{bound} a partition function by an expansion, and here two partition functions are compared exactly. The balance matters again if one wants the bound (TD-SD$_{\rm c}$) for the free-boundary activities. That bound does not follow from Theorem~\ref{eg:thm}, which says nothing about single activities. For the gap, clustering and the area law it is not needed.
+
+\paragraph{2. Does the multiplicity diverge as $a\to0$?} The number of lattice modes in a box of fixed physical size grows like $a^{-3}$. The excited weight does not grow with it, because a mode of energy $E$ enters with $e^{-nE}$, and because the bulk energy cancels between $\Tr\mathsf T^{2n}$ and $(\Tr\mathsf T^n)^2$.
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\hline
+sites $n$ in the box length & $2$ & $4$ & $8$ & $16$ & $32$ & $48$\\
+number of modes & $63$ & $511$ & $4095$ & $32767$ & $262143$ & $884735$\\
+$\log(1+x)$ & $1.422$ & $0.826$ & $0.551$ & $0.506$ & $0.496$ & $0.494$\\
+\hline
+\end{tabular}
+\end{center}
+\noindent (Free massless scalar field without its zero mode, spatial torus $(2n)^3$, time $n$; NUMERICAL evaluation of the exact formula. For free photons see Proposition~\ref{hs:u1}.) What does diverge is the weight at a \emph{fixed number of sites} as $\beta\to\infty$ (Proposition~\ref{pc:loop}): there the physical size of the box shrinks to zero. On the trajectory $\beta_k$ neither happens: $q=e^{-1/45}=0.978$ exactly, for every spacing. So a uniform bound does survive $a\to0$, by the choice of the trajectory. That $q$ stays at a value strictly between $0$ and $1$ is the sense in which it signals something nontrivial: the finite-size function has a limit that is not identically $0$ and not infinite.
+
+\paragraph{3. Where the multiplicity does sit.} Let $x_1,x_2$ be the excited weight at the times $1$ and $2$, in units of the box, on the spatial torus of side $2$, and
+\[
+g_k=\frac{x_1^2}{x_2}\ \ge\ 1 ,
+\]
+the effective number of excited states. (For $r$ states of equal energy $g_k=r$.)
+\begin{proposition}[Two-sided balance]\label{eg:mult}
+Along the trajectory the lowest excitation on this torus has
+\[
+4.488\ \le\ \log\frac1{x_1}\ \le\ E_1\ \le\ \log\frac1{x_1}+\log g_k\ \le\ 4.5+\log g_k .
+\]
+So $E_1$ is bounded along the trajectory if $g_k$ is, and $g_k$ is bounded if and only if $\inf_k\mathsf L_k(2)>0$.
+\end{proposition}
+\begin{proof}
+$e^{-E_1}\le x_1\le X(\frac1{45})$, and $x_2\le e^{-E_1}x_1$. $x_1\ge e^{1/90}-1>e^{-4.5}$. $x_1$ lies between two positive constants, so $g_k$ is bounded exactly if $x_2$ is bounded below. $x_2\le x_1^2$ gives $g_k\ge1$.
+\end{proof}
+\noindent So in any proof of a half-scale trace bound $(\mathrm{HT})$ the multiplicity is already inside the trace, and it costs nothing for the \emph{lower} bound of the energy. It is the whole question for the \emph{upper} bound: a state of finite energy exists on the box if the effective number of excited states stays finite.
+
+\paragraph{4. The part of the twist.} The weight splits by electric flux. With the twists $\tau\in\Z_N^3$ in the planes that contain the time direction, the charged part of $1+x_1$ is exactly
+\[
+x_1^{\rm ch}=(1+x_1)\Big(1-N^{-3}\sum_\tau\frac{Z^\tau}{Z^0}\Big),\qquad x_1=x_1^{\rm neu}+x_1^{\rm ch},
+\]
+because the bracket is the total weight of the sectors $e\ne0$ (Theorem~\ref{thm:fluxmeasure}). So the twist ratios measure one part of the excited weight, and by Theorem~\ref{fst:thm}(i) this part is at most $0.0112$. The neutral part, which contains the glueballs, is not seen by any twist.
+
+\paragraph{5. Looking back.} Earlier questions of this work and where they are answered:
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+\item \emph{Is $q>\frac12$ enough?} For a gap on one torus, yes (Theorem~\ref{cu:thm:G}). For all volumes $q\ge0.978$ at the shape $1\times2^3$ is enough (Theorem~\ref{vo:thm}).
+\item \emph{Must a cluster expansion win against its entropy at the crossover?} Not for the gap, clustering and the area law.
+\item \emph{Should the cost of a twist grow with the area?} No. It has to vanish (Theorem~\ref{an:thm}); the energy of electric flux grows.
+\item \emph{What is a physical scale without a trajectory?} The box itself (Theorem~\ref{rt2:thm}).
+\item \emph{What did the first abstract mean by a lower bound at the physical scale?} $Z^\tau/Z^0\ge0.977$ at the box (Theorem~\ref{fst:thm}).
+\item \emph{Where is the multiplicity?} In $g_k$, no.~3. Whether it is bounded is open, and it is the first of the next steps in \S\ref{rf:sec}.
+\end{enumerate}
