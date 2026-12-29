@@ -1,0 +1,49 @@
+% Labels oc:*.
+\subsection{Curvature from the gauge orbits}\label{oc:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. The setting is that of \S\ref{w:sec:curv}: the metric $\langle X,Y\rangle=-\Tr XY$ on each link, $d\mu\propto e^{-H}\prod d\Haar$, $H=\beta\sum_p\sigma(U_p)$, and the Langevin generator $\mathcal L f=\Delta f-\langle\nabla H,\nabla f\rangle$. The law $\rho_t$ of this process solves the master (Fokker--Planck) equation $\partial_t\rho=\Delta\rho+\operatorname{div}(\rho\nabla H)$. The Christoffel symbols of the link space are $\nabla_XY=\frac12[X,Y]$ for left-invariant fields, and also for right-invariant ones. They give $\mathrm{Ric}=\frac N2$ and Corollary~\ref{w:cor:curvwilson}, that is a spectral gap for $\beta<N^2/48$ in four dimensions. For gauge-invariant functions there is more: the directions of the gauge orbits, those of the Faddeev--Popov ghosts, contribute to the Hessian term of Bochner's formula.
+\begin{theorem}\label{oc:thm}\emph{(PROVED)}
+Let the $d$-dimensional torus have even sides, and let $f$ be smooth and gauge invariant. Then at every configuration
+\begin{equation}\label{oc:hess}
+|\mathrm{Hess}f|^2\ \ge\ \frac1d\,\mathrm{Ric}(\nabla f,\nabla f)=\frac N{2d}\,|\nabla f|^2 .
+\end{equation}
+Hence, with
+\[
+\kappa=\frac N2\Big(1+\frac1d\Big)-\frac{8(d-1)\beta}N ,
+\]
+if $\kappa>0$ then $\Var_\mu f\le\frac1\kappa\int|\nabla f|^2d\mu$ and $\Ent_\mu(f^2)\le\frac2\kappa\int|\nabla f|^2d\mu$ for all gauge-invariant $f$, uniformly in the volume. In four dimensions the condition is
+\[
+\beta<\frac{5N^2}{192}=\frac54\cdot\frac{N^2}{48}\qquad(0.104\text{ for }N=2,\ 0.234\text{ for }N=3).
+\]
+\end{theorem}
+\begin{proof}
+Let $x$ be a site and $\xi\in\mathfrak{su}(N)$, and let $K_{x,\xi}$ be the vector field of the gauge transformations $e^{t\xi}$ at $x$. It lives on the $2d$ links at $x$. On an outgoing link it is right-invariant, on an incoming one left-invariant, of length $|\xi|$ on each. So for an orthonormal basis $(\xi_i)$ the vectors $K_{x,\xi_i}/\sqrt{2d}$ are orthonormal at every configuration. For different \emph{even} sites $x$ the links are disjoint. So the family $\mathsf W$ of all these vectors, $x$ even, is orthonormal.
+
+Since $K f=0$, for every field $Y$
+\[
+\mathrm{Hess}f(Y,K)=Y(Kf)-(\nabla_YK)f=-\langle\nabla_YK,\nabla f\rangle .
+\]
+On a link $e$ at $x$, $\nabla_YK=\pm\frac12[Y_e,K_e]$ in the corresponding trivialization, so by invariance of the metric $|\langle\nabla_YK,\nabla f\rangle|$ on $e$ is $\frac12|\langle Y_e,[K_e,\nabla_ef]\rangle|$. Sum over an orthonormal basis of all $Y$ and over $\mathsf W$. Every link has exactly one even end, so
+\[
+\sum_{Y}\sum_{K\in\mathsf W}\mathrm{Hess}f(Y,K)^2=\frac1{2d}\sum_e\sum_i\frac14\big|[\xi_i,\nabla_ef]\big|^2=\frac1{2d}\,\mathrm{Ric}(\nabla f,\nabla f)
+\]
+(on each link $\nabla_ef$ is read in the trivialization of its even end). For two members of $\mathsf W$ the Hessian vanishes: at different sites they live on different links, and at the same site $\nabla_{K_\xi}K_\eta=\frac12[K_\xi,K_\eta]=\pm\frac12K_{[\xi,\eta]}$, which annihilates $f$. So the sum above comes only from pairs with $Y\perp\mathsf W$, and by symmetry of the Hessian each occurs twice in $|\mathrm{Hess}f|^2$. This is \eqref{oc:hess}.
+
+Bochner's formula is $\Gamma_2(f)=|\mathrm{Hess}f|^2+(\mathrm{Ric}+\mathrm{Hess}H)(\nabla f,\nabla f)$. With \eqref{oc:hess} and Lemma~\ref{w:lem:plaqhess}, $\Gamma_2(f)\ge\kappa\,\Gamma(f)$ for gauge-invariant $f$. The semigroup $P_t=e^{t\mathcal L}$ commutes with gauge transformations. The Bakry--\'Emery argument uses the inequality only for functions of $P_tf$, so it holds on the gauge-invariant functions.
+\end{proof}
+\begin{corollary}[Mass gap in lattice units]\label{oc:cor}\emph{(PROVED)}
+For $d=4$ and $\beta<\frac{5N^2}{192}$ the $SU(N)$ Wilson theory has exponential clustering of gauge-invariant local observables, uniformly on all tori with even sides, and every infinite-volume limit of symmetric even tori has a unique vacuum and a transfer matrix with a gap $m'>0$ in lattice units. With $\gamma_\nu$ of \S\ref{w:sec:langevin}, $m'=\min(\kappa\nu/(2\gamma_\nu),\nu/4)$ for any $\nu>0$.
+\end{corollary}
+\begin{proof}
+In the proof of Proposition~\ref{w:prop:PIgradcov} the Poincar\'e inequality is used only for $P_sG$ with the observable $G$. For gauge-invariant $G$ all $P_sG$ are gauge invariant, so Theorem~\ref{oc:thm} suffices. $\gamma_\nu<\infty$, because the interaction has finite range. The bound passes to the limit and is uniform under translations. $C^1$ gauge-invariant local functions are dense, so Theorem~\ref{w:thm:gapclus} gives the gap.
+\end{proof}
+\noindent\emph{Exact test} of \eqref{oc:hess}: $SU(2)$, random combinations of plaquettes and of loops around the torus and their squares, exact derivatives, on $2^2$, $4\times2$ and $2^3$, $201$ cases. The smallest ratio of the left to the right side is $4.9$. So \eqref{oc:hess} is far from sharp in these cases.
+
+\paragraph{What this does and does not say.}
+(a) \emph{The gap is not in the classical Lagrangian.} If $A_\mu$ takes values in one fixed direction of the Lie algebra, the Yang--Mills equations reduce to Maxwell's, and plane waves of light-like momentum are exact solutions. The classical theory has massless waves, and no mass parameter. The gap of Theorem~\ref{oc:thm} comes from the measure: from the curvature of the space of links and of the gauge orbits.
+(b) \emph{It is non-abelian.} For $U(1)$ all brackets vanish and $\kappa\le0$ (Proposition~\ref{w:prop:curvU1}).
+(c) \emph{It does not reach the continuum.} $\kappa$ decreases linearly in $\beta$ and is negative beyond $\frac{5N^2}{192}$, while the continuum limit is at $\beta\to\infty$. The bound is in lattice units.
+(d) \emph{Blocking does not repair this.} One step of the $19$-path map replaces the constant by at least $\kappa/C_L$ (Remark~\ref{w:rem:onestep}), and after $k$ steps by $\kappa C_L^{-k}$. To iterate, a step would have to improve the constant. The gain in \eqref{oc:hess} is a fixed factor and does not accumulate over steps.
+(e) \emph{Confinement.} The theorem gives no area law. For area laws at bounded coupling see \S\ref{ua:sec}.
+(f) \emph{Relation to known results.} The curvature method and the range $\beta<\frac{N^2}{48}$ are due to Shen, Zhu and Zhu \cite{SZZ23}. The idea of using the curvature of the orbit space for the mass gap is older, and several authors have pursued it. The range of Corollary~\ref{oc:cor} is not the largest known for the gap: Bhattacharjee, Bhattacharya, Lockwood and Romanov \cite{BBLR26} (Hexagon 2610.00341, not refereed) state a transfer-matrix gap for $SU(2)$ up to $0.345$ and for $SU(3)$ up to $0.76$, by a Dobrushin--Shlosman criterion. The inequality \eqref{oc:hess} was not found in the literature in one search; no claim of novelty is made.
+
+\noindent The same paper \cite{BBLR26} states, before the present text, that an averaged Dobrushin--Shlosman estimate in one cube of fixed physical size, uniform along the continuum tuning, implies a mass gap in every continuum limit, and it says that this estimate is open. (Only its web page was read here, not the proofs.) The one-box reductions of \S\S\ref{mg:cl:sec}--\ref{bd:sec} have the same logical form. Their input is different, one inequality between partition functions of two tori, without boundary conditions. The priority for a reduction to one box of fixed physical size is theirs.

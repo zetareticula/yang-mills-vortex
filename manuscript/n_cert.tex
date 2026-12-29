@@ -1,0 +1,64 @@
+% Labels cb:*. Uses bd:*, bx:*, mg:cl:*.
+\subsection{One box certified: the mass gap of the \texorpdfstring{$SU(2)$}{SU(2)} lattice theory for \texorpdfstring{$\beta\le0.27$}{beta up to 0.27}}\label{cb:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here; the constants use interval arithmetic.
+
+\paragraph{1. Values, not derivatives.} For the continuum only one value is needed.
+\begin{proposition}\label{cb:val}\emph{(PROVED implication)}
+If for one physical length $\ell_0$, along $a\to0$ with $\ell_0/a\in\mathbb N$, $\vartheta:=\limsup D_3(\beta(a);\ell_0/a)<\frac1{200}$, then for all small $a$ the infinite-volume theory has a physical gap at least $m(a)$ with $\liminf_{a\to0}m(a)\ge\frac1{\ell_0}\log\frac1{155\vartheta}$ ($=+\infty$ if $\vartheta=0$).
+\end{proposition}
+\begin{proof}
+Theorem~\ref{bd:thm} at each $a$, in units of $a$.
+\end{proof}
+\noindent Neither convergence of $D_3$ nor any bound on its derivative in $\beta$ is used. The smallness of the upper limit is OPEN for $SU(N)$. Here the inequality is proved on the smallest box for $SU(2)$ at bounded lattice coupling.
+
+\paragraph{2. The theorem.}
+\begin{theorem}\label{cb:thm}\emph{(PROVED, computer-assisted constants)}
+For $SU(2)$ with the Wilson action in four dimensions and $0\le\beta\le0.27$,
+\[
+D_3(\beta;2)=2\log Z(2\times4^3)-\log Z(4^4)\ \le\ 0.00496\ <\ \tfrac1{200}.
+\]
+Hence for every such $\beta$ the infinite-volume lattice theory has a unique vacuum, exponential clustering, and a transfer matrix with a gap at least $m_0=\frac12\log\frac1{155D_3}$ in lattice units: $m_0\ge1.37$ for $\beta\le0.2$, $m_0\ge0.45$ for $\beta\le0.25$ and $m_0\ge0.13$ for $\beta\le0.27$.
+\end{theorem}
+\noindent The bound on $D_3$ rests on a bound for one kernel. Let $\Lambda=\mathbb Z_4^3$, with $32$ even and $32$ odd sites, and for link fields $a,b$ on $\Lambda$ let
+\[
+\mathsf K(a,b)=\int\prod_{x\in\Lambda}dg_x\ \exp\Big(\frac\beta2\sum_{l=(x,y)}\Tr\big(a_l\,g_y\,b_l^{-1}g_x^{-1}\big)\Big).
+\]
+Up to a constant this is the integral of the time-like plaquettes over the time-like links between two time slices.
+\begin{lemma}\label{cb:lem}\emph{(PROVED)}
+Let $\varphi(t)=\log\Phi(t)$, $\Phi(t)=\sum_{k\ge0}\frac{(t/4)^k}{k!(k+1)!}$, $t_0=6\beta^2$, $\gamma=2\beta^2\varphi'(t_0)$, and let $\mathsf A_2$ be the matrix on the even sites that counts the paths of two steps between different sites. If $30\gamma<4$, then for all $a,b$
+\[
+24\beta^2-\tfrac{17}4\beta^4\ \le\ \log\mathsf K(a,b)\ \le\ 32\,\varphi(t_0)-2\log\det\big(1-\tfrac\gamma4\mathsf A_2\big).
+\]
+\end{lemma}
+\begin{proof}
+Write $g_x\in SU(2)$ as a unit vector $s_x\in S^3$. Then $\frac12\Tr(a_lg_yb_l^{-1}g_x^{-1})=s_x\cdot\mathsf R_ls_y$ with $\mathsf R_l\in SO(4)$, and $\int_{S^3}e^{s\cdot J}ds=\frac{2I_1(|J|)}{|J|}=\Phi(|J|^2)$. $\Lambda$ is bipartite. Integrate the odd sites: with $h_y=\sum_{x\sim y}\mathsf R s_x$, a sum of six unit vectors,
+\[
+\mathsf K(a,b)=\E\prod_{y\ \rm odd}\Phi\big(\beta^2|h_y|^2\big),
+\]
+where $\E$ is over independent uniform $s_x$, $x$ even. The zeros of $\Phi$ are $-j_k^2$ with the zeros $j_k$ of the Bessel function $J_1$, so $\varphi(t)=\sum_k\log(1+t/j_k^2)$. It is concave, and $\varphi(t)\ge\frac t8-\frac{t^2}{384}$ for $t\ge0$, because $\log(1+x)\ge x-\frac{x^2}2$ and these are the first two Taylor coefficients.
+
+\emph{Lower bound.} By Jensen's inequality $\log\mathsf K\ge\sum_y\E\varphi(\beta^2|h_y|^2)$. The six neighbours of $y$ are different sites, so $\E|h_y|^2=6$ and $\E|h_y|^4=36+4\cdot15\cdot\frac14=51$. This gives $32(\frac{6\beta^2}8-\frac{51\beta^4}{384})$.
+
+\emph{Upper bound.} $\beta^2|h_y|^2=t_0+2\beta^2\sum_{x<x'}\mathsf Rs_x\cdot\mathsf R's_{x'}$. By concavity $\varphi(\beta^2|h_y|^2)\le\varphi(t_0)+\gamma\sum_{x<x'}\mathsf Rs_x\cdot\mathsf R's_{x'}$. So
+\[
+\mathsf K\le e^{32\varphi(t_0)}\ \E\exp\Big(\gamma\sum_e s_{x_e}\cdot\mathsf R_es_{x'_e}\Big),
+\]
+$e$ over the pairs of paths, $\mathsf R_e$ orthogonal. Expand the exponential. A monomial in which $s_x$ has the total degree $d_x$ has a mean that is $0$ if some $d_x$ is odd. Otherwise compare with independent Gaussian vectors $\phi_x\in\mathbb R^4$ of covariance $\frac14$: since $\phi_x/|\phi_x|$ is uniform and independent of $|\phi_x|$, the Gaussian mean is the spherical mean times $\prod_x\E|\phi_x|^{d_x}\ge1$. By Wick's theorem the Gaussian mean is a sum of products of traces of orthogonal matrices with positive coefficients, so its absolute value is at most the one for $\mathsf R_e=1$. Summing, $\E\exp(\dots)\le\E_{\rm Gauss}\exp(\frac\gamma2\phi\cdot\mathsf A_2\phi)=\det(1-\frac\gamma4\mathsf A_2)^{-2}$. The largest eigenvalue of $\mathsf A_2$ is $30$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{cb:thm}]
+The kernel of the transfer matrix on $4^3$ is $e^{-V(a)/2}\mathsf K(a,b)e^{-V(b)/2}$ up to a constant, with $V$ the action of the spatial plaquettes. In \eqref{bx:id} with $n=2$ the factors with $V$ cancel, and
+\[
+1-e^{-D_3}=\tfrac12\E\big[(1-e^{-\mathsf D^{(1)}})(1-e^{-\mathsf D^{(2)}})\big],\qquad |\mathsf D^{(i)}|\le s:=2\,(\sup\log\mathsf K-\inf\log\mathsf K).
+\]
+So $1-e^{-D_3}\le\frac12(e^s-1)^2$. The eigenvalues of $\mathsf A_2$ are $\lambda^2-6$, $\lambda=\sum_{i=1}^32\cos k_i$, $k_i\in\frac\pi2\mathbb Z_4$, each counted with half its multiplicity on $\Lambda$. The bounds of Lemma~\ref{cb:lem} give at $\beta=0.27$ $\ s\le0.0949$ and $D_3\le0.00496$, by interval arithmetic with $40$ digits (\texttt{anc/transfer/certified-box.py}). The difference of the two bounds is increasing in $\beta$ on $[0,0.27]$ (Lemma~\ref{cb:mono}). Now apply Theorem~\ref{bd:thm} with $L_0=2$.
+\end{proof}
+\begin{lemma}\label{cb:mono}\emph{(PROVED)}
+$\beta\mapsto32\varphi(6\beta^2)-2\log\det(1-\frac\gamma4\mathsf A_2)-24\beta^2+\frac{17}4\beta^4$ is increasing on $[0,0.27]$.
+\end{lemma}
+\begin{proof}
+By the partial fractions, $\varphi'(t)\ge\frac18-\frac t{192}$ and $\varphi'\le\frac18$. So the derivative of $32\varphi(6\beta^2)$ is at least $48\beta-12\beta^3$, and that of the last two terms is $-48\beta+17\beta^3$. $\gamma=2\beta^2\varphi'(6\beta^2)$ has $\gamma'=4\beta\varphi'+24\beta^3\varphi''\ge4\beta(\frac18-\frac{\beta^2}{32})-\frac{\beta^3}8>0$, as $|\varphi''|\le\frac1{192}$. $-\log\det(1-\frac\gamma4\mathsf A_2)=\sum_{n\ge2}\frac1n(\frac\gamma4)^n\Tr\mathsf A_2^n$ has nonnegative coefficients, so it increases with $\gamma$. The sum is at least $5\beta^3\ge0$.
+\end{proof}
+
+\noindent\emph{Remarks.} (a) No character is cut off, so there is no tail to estimate: the odd time-like links are integrated exactly, and all orders are kept. (b) \emph{The first sectors.} At small $\beta$, $D_3=480\,u^8(1+O(\beta^2))$, $u=I_2(\beta)/I_1(\beta)$, from $192$ plaquettes and $48$ straight loops of the $4^3$ torus, see \S\ref{bd:sec}. The theorem gives $\frac12(17.5\,\beta^4)^2$ at leading order, which is larger by a factor of about $2\cdot10^4$. The loss comes from the supremum over the boundary fields in place of a mean. By simulation the inequality $D_3\le\frac1{200}$ holds up to $\beta\approx1.0$, so there is room. (c) The spatial plaquettes do not enter the bound on the cross ratio. (d) \emph{Tests.} On a cycle of four links, where $\mathsf K$ is known exactly, the same argument gives bounds that contain the exact range at $\beta=0.3$, $0.6$, $1$. On $4^3$ the bounds of the lemma hold in a Monte Carlo test for trivial, random and frustrated fields. (e) \emph{Comparison.} In lattice units and for $SU(2)$ this goes beyond Corollary~\ref{oc:cor} ($0.104$) and the cluster expansion used in this paper. It is not the largest range claimed: the web page of \cite{BBLR26} states a gap up to $0.345$, by another method. (f) It is a strong-coupling result and says nothing about $\beta\to\infty$.
+
+\paragraph{3. Two remarks on the source of the gap.} (a) \emph{Expectation values.} On a finite box, if the first excited state is not degenerate, $\partial_\beta E_1=\langle S_1\rangle_1-\langle S_1\rangle_0$, the difference of the mean action of one time layer in the first excited state and in the vacuum. This is the formula of Feynman and Hellmann. So a nonzero vacuum expectation value alone gives no gap (lattice $U(1)$ has one and is massless at weak coupling); the difference matters. If $\langle S_1\rangle_0-\langle S_1\rangle_1\le K(\beta)E_1$ with $K$ independent of the box, then $E_1(\beta)\ge E_1(\beta_1)e^{-\int_{\beta_1}^\beta K}$. This is OPEN. (b) \emph{Floer homology.} (HEURISTIC.) In a twisted box with $N$ prime the flat connections are isolated, because the covariant groups $H^0$, $H^1$ vanish (Proposition~\ref{mg:cl:obs}(ii)). This is the nondegeneracy that instanton Floer homology uses. But Floer groups do not depend on the metric, while a mass scales like an inverse length. So they cannot determine or bound the gap.

@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r27 (2026-12-28) · 829 pages · [PDF](release/yang-mills-v35-r27.pdf) · [single-file LaTeX](release/yang-mills-v35-r27-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r28 (2026-12-28) · 833 pages · [PDF](release/yang-mills-v35-r28.pdf) · [single-file LaTeX](release/yang-mills-v35-r28-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
@@ -14,8 +14,17 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 - **Yes, at strong coupling.** The lattice theory has a mass gap, uniformly in the volume (Theorem 0.5).
 - **Yes, in every finite box.** The gap is positive at every coupling, with an explicit lower bound that vanishes as the box grows (Section 20.24).
 - **Yes, given one estimate.** If the blocked theory satisfies a uniform Dobrushin condition at one bounded physical scale, the full lattice Hamiltonian has a gap uniform in the volume and the lattice spacing (Theorem 20.195). This implication is proved.
-- **Yes, given one inequality in a finite box.** If 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/200 for one box size L, the infinite-volume lattice theory has a mass gap, with an explicit lower bound (Theorem 20.207). If this holds in one box of fixed physical size for all small lattice spacings, the gap is uniform in the spacing (Section 20.30, remark (d)). These implications are proved.
+- **Yes, given one inequality in a finite box.** If 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/200 for one box size L, the infinite-volume lattice theory has a mass gap, with an explicit lower bound (Theorem 20.207). If this holds in one box of fixed physical size for all small lattice spacings, the gap is uniform in the spacing (Section 20.30, remark (d)). A reduction to one cube of fixed physical size was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)). These implications are proved.
 - **Still to be shown.** One of these two estimates, for SU(N) toward the continuum limit. Without it, a mass gap in the continuum is not proved.
+
+## New in r28
+
+- **Credit.** "One Cube Estimate Implies the Yang–Mills Mass Gap" (hexagon:2610.00341, October 2026) stated a one-cube criterion before Sections 20.28 and 20.30. It is now cited. Earlier releases did not mention it.
+- **Section 20.35.** For SU(2) and 0 ≤ β ≤ 0.27 the inequality of Section 20.30 is proved on the smallest box, so the lattice theory has a mass gap with explicit constants. The constants use interval arithmetic. This is strong coupling, not the continuum. The paper cited above claims a larger range, by another method.
+- **Section 20.34.** The gauge-orbit directions add curvature for gauge-invariant functions. The curvature method then gives a gap for β < 5N²/192 instead of N²/48.
+- **Status.** Unchanged for the continuum: the mass gap remains open for SU(N) toward the continuum limit.
+
+Sections 20.34 and 20.35 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r27
 
@@ -27,7 +36,7 @@ Sections 20.32 and 20.33 were checked only by the AI system that drafted them. N
 
 ### Progress, December 26 to 28
 
-- The mass gap was reduced to one inequality in one finite box (20.28), with the threshold raised from 10⁻⁵ to 1/200 (20.30).
+- The mass gap was reduced to one inequality in one finite box (20.28), with the threshold raised from 10⁻⁵ to 1/200 (20.30). The idea of a reduction to one cube is not new; see the credit above.
 - The same inequality gives (P1′) (20.32).
 - Numerically, SU(2) satisfies the inequality on small boxes up to β = 0.9. This is strong coupling.
 - Still open: the inequality in a box of fixed physical size as the lattice spacing goes to zero. This is the continuum mass gap problem in finite-volume form.

@@ -1,4 +1,4 @@
-Programs for Sections 20.17-20.33. They are tests, not proofs.
+Programs for Sections 20.17-20.35. They are tests, not proofs.
 - ir.py: exact test of the infrared bound on a chain, SU(2) and U(1).
 - avg.c: SU(2) slab between two slices of a 4D simulation, two replicas. Usage: avg L beta n thermalization slices sweeps seed. Numerical, small lattices.
 - exitchk.py: exact test of the doubled percolation bound on small Z_2 models.
@@ -25,3 +25,5 @@ Programs for Sections 20.17-20.33. They are tests, not proofs.
 - winding-ratio-test.py: vacuum part against thermal part of the finite-size effect, 2D Ising.
 - action-samples-su2.c, complex-zeros.py: samples of the SU(2) action and search for zeros at complex beta. Usage: action-samples-su2 L n beta seed seconds > file; complex-zeros.py file,beta,label. Numerical; zeros marked [noise] are not significant.
 - frustum-test.py: response of a free field across a lattice frustum, massless and massive.
+- certified-box.py: interval-arithmetic bound D_3(2) < 1/200 for SU(2), beta up to 0.27 (needs mpmath). certified-box-tests.py: exact and Monte Carlo checks of the two bounds behind it.
+- orbit-curvature-test.py: exact test of the Hessian inequality for gauge-invariant functions, SU(2).
