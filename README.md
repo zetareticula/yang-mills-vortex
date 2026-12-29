@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r31 (2026-12-29) · 875 pages · [PDF](release/yang-mills-v35-r31.pdf) · [single-file LaTeX](release/yang-mills-v35-r31-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r32 (2026-12-29) · 885 pages · [PDF](release/yang-mills-v35-r32.pdf) · [single-file LaTeX](release/yang-mills-v35-r32-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The statement
 
@@ -16,13 +16,14 @@ Full text with proofs and conditions: Section 20.48. Z is the partition function
 It contains an interval [0, β_N) for every N ≥ 2, and [0, 0.428] for SU(2).
 
 1. **Mass gap in the regime (Theorem 20.294, proved).** For every β in R_N the transfer matrix has a gap, with an explicit lower bound that does not depend on the volume.
-2. **Confinement in the regime (Theorem 20.295, proved).** The same box gives an area law for Wilson loops, with an explicit string tension.
+2. **Confinement in the regime (Theorem 20.295, proved).** The same box gives an area law for Wilson loops, with an explicit string tension: 0 ≤ ⟨W⟩ ≤ exp(−σ·RT) for loops of every size, without a perimeter factor (Theorem 20.307).
 3. **For all couplings (Theorem 20.296, proved).** With x_L the weight of the excited states in the box, ∂_β log x_L = ((1 + x_L)/x_L) · 48 L⁴ (P_L − P_∞), an identity between the response of the spectrum and two mean plaquettes. An identity is not a gap: it also holds for U(1).
 4. **With conditions (Theorem 20.297, implication proved, conditions open).** If (BD) x_L is bounded in one small physical box, and (LF) ∂_β log x_L ≥ κ > 0 until x_L ≤ 1/90, uniformly for large β, then the gap and the string tension are bounded below in physical units, uniformly in the lattice spacing.
 
-5. **A second route, with one number (Theorems 20.301 and 20.302, implications proved).** Suppose the weight x of the excited states in a box of physical size ℓ has a limit X(ℓ) as the lattice spacing goes to zero. If X(ℓ₂) < 1/90 at one size ℓ₂, the gap and the area law hold uniformly in the lattice spacing. Given the limit, this is also necessary. The limit and the inequality are open. This route does not need (LF).
+5. **A second route, with one number (Theorems 20.301 and 20.302, implications proved).** Suppose the weight x of the excited states in a box of physical size ℓ has a limit X(ℓ) as the lattice spacing goes to zero. If X(ℓ₂) < 1/90 at one size ℓ₂, the gap and the area law hold uniformly in the lattice spacing. Given the limit, this is also necessary. The limit and the inequality are open. This route does not need (LF). An upper limit is enough; the existence of X is not needed (Proposition 20.309).
+6. **The same problem as one number per scale (Theorem 20.315, equivalence proved).** Suppose a box of finite size exists at every coupling. Then its size follows the asymptotically free length if and only if the coupling grows by 4N·b₀·log 2 at each doubling of the box, with a total deficit that stays bounded. The bound is open.
 
-**Theorems to follow (open, not claimed):** existence of X(ℓ) and X(ℓ₂) < 1/90 at one size; or (BD); (LF) in small boxes; (LF) in intermediate boxes, which is the hard step; convergence to a nontrivial continuum theory.
+**Theorems to follow (open, not claimed):** X(ℓ₂) < 1/90 at one size, for the upper limit; or (BD); (LF) in small boxes; (LF) in intermediate boxes, which is the hard step; convergence to a nontrivial continuum theory.
 
 **What this is not.** It is not a proof of the mass gap or of confinement in the continuum. The continuum limit is β → ∞, and it is not known that the regime contains large β. The explicit range is strong coupling, where both properties were known before by other methods. These sections were checked only by the AI system that drafted them. **Independent checking is invited**, above all of Theorems 20.230, 20.274 and 20.287.
 
@@ -38,6 +39,17 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 - **Yes, given one inequality in a finite box.** If 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/45 for one box size L, the infinite-volume lattice theory has a mass gap on all large spatial tori, of any shape (Theorem 20.230), and an area law for Wilson loops (Theorem 20.274). A reduction of the gap to one cube of fixed physical size was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)). These implications are proved.
 - **For SU(2) and β ≤ 0.428** this inequality is proved on the smallest box (Theorem 20.241). This is strong coupling.
 - **Still to be shown.** That for SU(N) such a box exists at *every* β, and that its size follows the asymptotically free length. Without this, neither the gap nor confinement is proved toward the continuum limit. The continuum axioms and a nontrivial limit are separate open questions.
+
+## New in r32
+
+- **Section 20.51. The area law through both limits.** The one-box inequality gives an area law without a perimeter factor, for every representation of nonzero N-ality. If the box keeps a bounded physical size, the static force is bounded below uniformly in the lattice spacing and the volume. This is an implication; its hypothesis is open.
+- **Section 20.52. The comparison estimate.** An exact identity for the change of the box quantity between two actions. A one-sided estimate is too weak by a factor of about 100 in an example. A simulation for SU(2) finds that the smallest box passes the test up to β = 1.27(2). This is numerical evidence and strong coupling. Rigorously it is known for β ≤ 0.428.
+- **Section 20.53. Which parts of the increment programme can be closed.** Finite-size sensitivity and winding terms are bounded in the Dobrushin region of the blocked action. Entry into that region at bounded physical size, summable increments after tuning, and the budget (R2′) are open for SU(N). A passed base certificate and summable increments alone are not enough (counterexample in an abstract family).
+- **Records.** The index lists the open conditions of Section 20 by name. The register has two new entries on arguments that were proposed and are not established.
+- **Scripts.** Added: `cert.py`, which Section 19 names and which was missing; `anc/transfer/comparison`; and six further tests from Sections 20.37 to 20.46.
+- **Status.** Unchanged for the continuum: the mass gap and confinement remain open for SU(N) toward the continuum limit.
+
+Sections 20.51 to 20.53 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r31
 

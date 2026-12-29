@@ -1,0 +1,109 @@
+\subsection{The comparison estimate: where to compare, and with what}\label{rg:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. Aim: a bound of $D_3$ in one box of fixed physical size for all small $a$. K.~Whitford-Pollard asked for a rigorous renormalization-group comparison of the excited trace between spacings, and noted that a numerical value of $x$ is no proof without a tail bound. This section proves a comparison inequality and shows at which scale it can be used. The estimate that it needs is OPEN. Programs and raw data: \texttt{anc/transfer/comparison}.
+
+\paragraph{1. Use $D_3$ and not $x$.} The criterion is $D_3(\beta;L)=2\log Z(\mathbb T_1)-\log Z(\mathbb T_2)\le\frac1{45}$ with $\mathbb T_1=L\times(2L)^3$, $\mathbb T_2=(2L)^4$. These are two integrals over finitely many group elements. So three of the four difficulties of a comparison of traces do not occur: there is no truncation of a spectrum and no tail, no change of multiplicities to control, and no vacuum subtraction, because $2|\mathbb T_1|=|\mathbb T_2|$ and every constant energy per site cancels. A base certificate is a rigorous upper bound for $D_3$ of one action on one finite lattice, as was done for $SU(2)$, $\beta\le0.428$, $L=2$. Uniformity in the volume is not needed either: one box of fixed physical size is enough (Theorem~\ref{vo:thm} does the rest).
+
+\paragraph{2. The inequality.} Let $\mathsf P(V|U)$ be a blocking kernel with scale factor $2$, $\int\mathsf P(V|U)\,dV=1$, given by the same local rule on every torus. For a fine torus of sides $2^ks_\mu$ let $e^{-S_k}$ be the density of the field after $k$ steps, on the torus with sides $s_\mu$. Then $\int e^{-S_k}=Z$ exactly. So
+\[
+D_3(\beta;2^kL)=2\log\int_{\mathbb T_1}e^{-S_k^{(1)}}-\log\int_{\mathbb T_2}e^{-S_k^{(2)}},
+\]
+an identity on the fixed coarse lattices $\mathbb T_1,\mathbb T_2$. Here $S_k^{(i)}$ contains the terms that wind around $\mathbb T_i$.
+\begin{theorem}[One-sided comparison]\label{rg:thm}\emph{(PROVED)}
+Let $S$ be any reference action on $\mathbb T_1$ and $\mathbb T_2$, $D[S]$ its value of $2\log\int_{\mathbb T_1}e^{-S}-\log\int_{\mathbb T_2}e^{-S}$, $\langle\cdot\rangle_i$ its means, and $\Delta_i=S_k^{(i)}-S$ on $\mathbb T_i$, with $\langle|\Delta_2|\rangle_2<\infty$. Then
+\[
+D_3(\beta;2^kL)\ \le\ D[S]+\mathcal E,\qquad \mathcal E=2\log\big\langle e^{-\Delta_1}\big\rangle_1+\big\langle\Delta_2\big\rangle_2 .
+\]
+$\mathcal E$ does not change if $\Delta_i$ is replaced by $\Delta_i+e\,|\mathbb T_i|$, $e\in\mathbb R$. If $|\Delta_i-e|\mathbb T_i||\le\varepsilon|\mathbb T_i|$, then $\mathcal E\le32\,L^4\varepsilon$.
+\end{theorem}
+\begin{proof}
+$\int_{\mathbb T_1}e^{-S_k}=\int_{\mathbb T_1}e^{-S}\,\langle e^{-\Delta_1}\rangle_1$, and by Jensen's inequality $\log\int_{\mathbb T_2}e^{-S_k}\ge\log\int_{\mathbb T_2}e^{-S}-\langle\Delta_2\rangle_2$. A constant $e$ per site contributes $-2e|\mathbb T_1|+e|\mathbb T_2|=0$. The last bound: $2\varepsilon|\mathbb T_1|+\varepsilon|\mathbb T_2|=2\varepsilon\cdot16L^4$.
+\end{proof}
+\noindent Only means in the \emph{reference} measure on a \emph{fixed finite} lattice occur. $\Delta$ need not be bounded: large fields enter through $\langle e^{-\Delta_1}\rangle_1$, which is small-probability information about the reference action, and through a mean.
+\begin{corollary}\label{rg:cor}\emph{(PROVED implication; hypothesis open)}
+Let $a(\beta)$ be the trajectory, $a_*>0$, $L\ge1$. Suppose that for every large $\beta$, with $k$ such that $2^ka(\beta)\in[a_*,2a_*)$, there is a reference action $S$ with $D[S]+\mathcal E\le\frac1{45}$. Then $(\mathrm{AF})$ holds with $\limsup aL_*\le2a_*L$. So the lattice gap and the area law hold uniformly in $a$ (Theorems~\ref{vo:thm} and~\ref{ow:thm}).
+\end{corollary}
+\begin{proof}
+$L_*(\beta)\le2^kL$ and $a(\beta)2^kL<2a_*L$.
+\end{proof}
+\noindent No sum over scales occurs in the statement. It would occur in the proof of the hypothesis.
+
+\paragraph{3. Neighbouring spacings must not be compared directly.} A natural plan is to bound $D_3(\beta(a_{k+1});2L_k)-D_3(\beta(a_k);L_k)$ by comparing the action after \emph{one} blocking step with the Wilson action at spacing $a_k$. The difference of the two actions is of order one per site at \emph{every} $k$: it does not become small as $\beta\to\infty$, because the fluctuations of size $\beta^{-1/2}$ compensate the factor $\beta$. The box has $16L_k^4\propto16^k$ sites. So every bound that adds up local errors grows like $16^k$, although the true change of $D_3$ is expected to be small. The comparison has to be made after blocking to a \emph{fixed} coarse scale. There the number of sites is fixed, and the errors made at short distance have been contracted.
+
+\noindent\emph{Exact test for free fields} (NUMERICAL evaluation of exact formulas). Massless scalar field, $d=4$, per-site limit of a large volume (momenta on a grid that avoids $p=0$; on a finite torus the zero mode would have to be treated in the same way at every step), block average over $2^4$ sites, overall normalization matched. Relative entropy per coarse site:
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\hline
+number $m$ of blockings & $1$ & $2$ & $3$ & $4$\\
+$m$ blockings against the nearest-neighbour action & $0.0034$ & $0.0114$ & $0.0171$ & $0.0193$\\
+$m$ against $m-1$ blockings & & $2.2\cdot10^{-3}$ & $6.0\cdot10^{-4}$ & $7.1\cdot10^{-5}$\\
+\hline
+\end{tabular}
+\end{center}
+The first row does not tend to $0$: the unblocked action is a bad reference at every scale. The second row tends to $0$ (asymptotically by a factor $16$ per step is expected): successive blocked actions converge. This is evidence for the design. Convergence of a relative entropy is not by itself a bound of $\mathcal E$; the exact relation is in 5. So the reference action has to be close to the \emph{limit} of the blocked actions, not to the Wilson action.
+
+\paragraph{4. The base certificate, tested} (NUMERICAL). $SU(2)$, Wilson action, $L=2$: $D_3(\beta;2)=\int_0^\beta1536\,(P_2-P_4)$ from $1.6$ to $3.2$ million sweeps per point; $\sqrt\sigma$ from the Creutz ratio $\chi(2,2)$ on $8^4$.
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\hline
+$\beta$ & $1.0$ & $1.1$ & $1.2$ & $1.25$ & $1.3$ & $1.4$\\
+$D_3(\beta;2)$ & $0.002(1)$ & $0.005(1)$ & $0.013(2)$ & $0.019(3)$ & $0.028(4)$ & $0.059(6)$\\
+margin $\frac1{45}-D_3$ & $0.020$ & $0.017$ & $0.009$ & $0.003$ & $<0$ & $<0$\\
+$2a\sqrt\sigma$ & $2.36$ & $2.29$ & $2.22$ & $2.19$ & $2.15$ & $2.07$\\
+\hline
+\end{tabular}
+\end{center}
+(Errors are statistical, with a power law for the integrand, $\chi^2=6.5$ for $4$ degrees of freedom.) The threshold is at $\beta=1.27(2)$, at the size $L_*a\sqrt\sigma\approx2.17$; the free-gas estimate in the continuum was about $2.06$. A box that is about $9\%$ larger than the threshold has already nearly the full margin $\frac1{45}$. So the base certificate is not the bottleneck: one can choose a slightly larger box, and the coarse coupling is then stronger. A rigorous certificate exists only for $\beta\le0.428$.
+
+\paragraph{5. The exact identity, and why the one-sided bound is too weak.} Interpolate, $S_t^{(i)}=S+t\Delta_i$ on $\mathbb T_i$, with means $\langle\cdot\rangle_{i,t}$.
+\begin{theorem}[Two-geometry identity]\label{rg:id}\emph{(PROVED)}
+If $\Delta_i$ has the first two moments along the path, then
+\begin{align*}
+D_3(\beta;2^kL)-D[S]&=\int_0^1\big(\langle\Delta_2\rangle_{2,t}-2\langle\Delta_1\rangle_{1,t}\big)\,dt\\
+&=\langle\Delta_2\rangle_{2,0}-2\langle\Delta_1\rangle_{1,0}+\int_0^1(1-t)\big(2\operatorname{Var}_{1,t}\Delta_1-\operatorname{Var}_{2,t}\Delta_2\big)\,dt .
+\end{align*}
+The one-sided error is $\mathcal E=\langle\Delta_2\rangle_{2,0}-2\langle\Delta_1\rangle_{1,0}+2\int_0^1(1-t)\operatorname{Var}_{1,t}\Delta_1\,dt$. The two variance terms equal $2H_1$ and $H_2$, with $H_i$ the relative entropy of the reference measure with respect to the blocked one on $\mathbb T_i$.
+
+If $\Delta_i=e|\mathbb T_i|+\sum_{x\in\mathbb T_i}\tau_xd+\omega_i$, with the same local $d$ on both tori and winding terms $\omega_i$, then
+\[
+D_3(\beta;2^kL)-D[S]=16L^4\int_0^1\big(\langle d\rangle_{2,t}-\langle d\rangle_{1,t}\big)dt+\int_0^1\big(\langle\omega_2\rangle_{2,t}-2\langle\omega_1\rangle_{1,t}\big)dt .
+\]
+\end{theorem}
+\begin{proof}
+$\frac d{dt}\log\int_{\mathbb T_i}e^{-S_t}=-\langle\Delta_i\rangle_{i,t}$ and $\frac d{dt}\langle\Delta_i\rangle_{i,t}=-\operatorname{Var}_{i,t}\Delta_i$; integrate once and twice. $H_i=\langle\Delta_i\rangle_{i,0}+\log\langle e^{-\Delta_i}\rangle_{i,0}$. For the last formula use translation invariance and $2|\mathbb T_1|=|\mathbb T_2|=16L^4$.
+\end{proof}
+\noindent (The formula for $\mathcal E$ with the variance was found independently by K.~Whitford-Pollard, who also proposed to use the cancellation between the two geometries.) Each variance is extensive. In $\mathcal E$ the first one stands alone; in the identity they cancel up to finite-size effects. Jensen's inequality throws the cancellation away.
+
+\noindent\emph{How much is lost} (NUMERICAL). $S$ the Wilson action at $\beta=1.2$, and in place of the blocked action the Wilson action at $1.3$, $L=2$: the true change of $D_3$ is $0.016$, while $\mathcal E=1.84$, of which $1.83$ is the fluctuation term. So $\mathcal E\le0.01$ allows only $\Delta\beta\approx0.007$, and the true change allows about $0.07$. The condition $\mathcal E\le\delta$ is sufficient, but it is not the right target.
+
+\paragraph{6. The increments, with winding terms.} Let $\beta_k$ be couplings on the trajectory with $a(\beta_k)=2^{-k}a_*$, $S_k^{(i)}$ the action on $\mathbb T_i$ after $k$ exact steps from $\beta_k$, and $\delta_k^{(i)}=S_{k+1}^{(i)}-S_k^{(i)}$. Theorem~\ref{rg:id} with $S=S_k$ gives, for $K<M$,
+\[
+D_3(\beta_M;2^ML)=D_3(\beta_K;2^KL)+\sum_{k=K}^{M-1}\int_0^1\big(\langle\delta_k^{(2)}\rangle_{2,t}-2\langle\delta_k^{(1)}\rangle_{1,t}\big)dt .
+\]
+With $\delta_k^{(i)}=e_k|\mathbb T_i|+\sum_x\tau_xd_k+\omega_k^{(i)}$ each term is a finite-size difference of the \emph{local} increment plus the winding part. A sufficient condition for $(\mathrm{AF})$ (for all base spacings in one factor $2$) is therefore
+\[
+(\mathrm{R2}')\qquad D_3(\beta_K;2^KL)+\sum_{k\ge K}\big(16L^4\,\theta_k\,\|d_k\|+\varpi_k\big)\le\tfrac1{45},
+\]
+$\theta_k$ a bound for the finite-size sensitivity, $|\langle d_k\rangle_{2,t}-\langle d_k\rangle_{1,t}|\le\theta_k\|d_k\|$ for $0\le t\le1$, and $\varpi_k$ a bound for the winding part. This is PROVED as an implication. In the example of 5 the sensitivity is small: the two mean plaquettes differ by $9\cdot10^{-5}$ at $\beta=1.2$.
+
+\noindent\emph{A caution.} With the exact functional the reference action drops out: $D[S]$ plus the exact error \emph{is} $D_3$ of the fine theory. So convergence of the exact error as $k\to\infty$ is the same statement as convergence of $D_3$ at fixed physical size, and by itself no progress. The content of $(\mathrm{R2}')$ is that $d_k$, $\theta_k$, $\varpi_k$ are quantities for which there are methods: contraction of irrelevant terms for $\|d_k\|$, decay of correlations on a fixed finite lattice for $\theta_k$ and $\varpi_k$.
+
+\paragraph{7. What has to be shown for $SU(N)$.}
+\begin{enumerate}[label=\textup{(R\arabic*)},nosep]
+\item \emph{Base certificate:} a rigorous bound of $D$ for one explicit action, or for the blocked action after $K$ steps, with a margin. By 4 a margin close to $\frac1{45}$ is available.
+\item \emph{Increments:} $(\mathrm{R2}')$, with the marginal coupling followed along the trajectory. For weak coupling this is the domain of Ba{\l}aban's method. But the coarse scale $a_*$ has coupling of order one, and a bounded number of steps at couplings of order one lies between. There no expansion parameter is small. This is the central open step. The number of steps, the lattices and the accuracy are fixed numbers, independent of $a$.
+\end{enumerate}
+
+\paragraph{Remarks on the earlier formulation.} Proposition~\ref{oa:ss} remains correct as an implication. By 3 its hypothesis should not be attacked by local errors at the running scale. Also $g_K$ should be read as a \emph{base-scale certificate}: with $D_3$ in place of $\log(1+x)$ it is a bound of two finite-dimensional integrals.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+One-sided comparison; two-geometry identity; reduction to one fixed finite lattice & PROVED\\
+$\mathcal E$ is too large by a factor of order $100$ in an example; Wilson action has a margin for $\beta\lesssim1.25$, $L=2$ & NUMERICAL\\
+Unblocked action as reference: cost per site does not vanish; blocked actions converge & NUMERICAL (free fields)\\
+Local comparison at the running scale fails for $SU(N)$ & HEURISTIC\\
+(R1), $(\mathrm{R2}')$ for $SU(N)$ on the trajectory; $(\mathrm{AF})$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}

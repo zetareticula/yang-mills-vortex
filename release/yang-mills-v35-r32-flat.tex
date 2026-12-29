@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r31, December 29, 2026\thanks{Release r31 adds \S\S\ref{lt:sec}--\ref{hs:sec} and corrects a statement about simulation data in \S\ref{rs:sec}. Release r30 added \S\S\ref{sz:sec}--\ref{st:sec}. Release r29 added \S\S\ref{av:sec}--\ref{ow:sec}, corrected a coefficient in the proof of Theorem~\ref{bd:thm}, and withdrew Hypothesis~\ref{hyp:WL}, which is false. Release r28 credits earlier work on one-cube criteria and adds \S\S\ref{oc:sec}--\ref{cb:sec}. Release r27 had a new abstract and added \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r32, December 29, 2026\thanks{Release r32 adds \S\S\ref{oa:sec}--\ref{cl:sec}. Release r31 added \S\S\ref{lt:sec}--\ref{hs:sec} and corrected a statement about simulation data in \S\ref{rs:sec}. Release r30 added \S\S\ref{sz:sec}--\ref{st:sec}. Release r29 added \S\S\ref{av:sec}--\ref{ow:sec}, corrected a coefficient in the proof of Theorem~\ref{bd:thm}, and withdrew Hypothesis~\ref{hyp:WL}, which is false. Release r28 credits earlier work on one-cube criteria and adds \S\S\ref{oc:sec}--\ref{cb:sec}. Release r27 had a new abstract and added \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -886,7 +886,7 @@ Conclusion & Theorem & Hypotheses & Routes\\
 
 \paragraph{A$'$. Two programmes.} The rows A2 and A3 can be pursued separately. The gap (A2) has conditional routes through block-level mixing or mixed-source activities that avoid \hlink{w:hyp:P1}{(P1$'$)} and the area law (\S\ref{rt:sec}). The headline estimate \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} closes both rows at once and contains the area law, so the gap obtained from it passes through confinement (Corollary~\ref{rt:cor:import}); nothing here shows that the gap requires it. A proof of the gap alone would leave A3 untouched. Both programmes remain open along the trajectory.
 
-\paragraph{B. The final obligations.} \emph{(r29.)} \S\ref{rd:sec} reduces this list. For the gap and the area law of the lattice theory, uniformly in units of an intrinsic length, one statement suffices: for every $\beta$ some finite box satisfies $D_3\le\frac1{45}$ (Theorem~\ref{rd:int}, Corollary~\ref{ow:Q}; $N$ prime). It is OPEN. The obligations are kept below as they were stated.
+\paragraph{B. The final obligations.} \emph{(r29.)} \S\ref{rd:sec} reduces this list. For the gap and the area law of the lattice theory, uniformly in units of an intrinsic length, one statement suffices: for every $\beta$ some finite box satisfies $D_3\le\frac1{45}$ (Theorem~\ref{rd:int}, Corollary~\ref{ow:Q}; $N$ prime). It is OPEN. \emph{(r32.)} For a box that follows the asymptotically free length one needs in addition a bounded total deficit of the coupling steps (Theorem~\ref{cl:marg}), or the budget $(\mathrm{R2}'')$ of \S\ref{cl:sec}. Both are OPEN. The obligations are kept below as they were stated.
 \begin{enumerate}[label=\textup{(O\arabic*)},leftmargin=2.6em,itemsep=3pt]
 \item \emph{Ultraviolet recursion.} A convergent small-field multiscale expansion for $k<k_*$, along the trajectory, with running effective coupling $\beta_k$. Its proved components are:
 \begin{itemize}[leftmargin=*,itemsep=0pt]
@@ -23834,6 +23834,8 @@ for all $R\times T$ rectangles $C$ and all representations $R'$ of nonzero $N$-a
 \begin{proof}
 Theorem~\ref{ow:thm}, with the value from the proof of Proposition~\ref{sz:cert}. The steps are: (1) the box inequality gives the gap $m_0$ and a bound for the number of excited states in all larger boxes (Theorem~\ref{vo:thm}); (2) so the excited partition function $x$ is exponentially small in large boxes, and the twist free energy satisfies $F_\tau\le\log\frac{1+x}{1-x}$ (Theorem~\ref{an:thm}); (3) doubling the plane of the twist turns this into $F_\tau\le Ce^{-\sigma|A|}$ (proof of Theorem~\ref{ow:thm}); (4) a twist free energy of this size gives the area law (Theorem~\ref{vq:thm:main}).
 \end{proof}
+\noindent The bound can be sharpened to $0\le\langle W\rangle\le e^{-\sigma RT}$ for Wilson loops of all sizes, with no perimeter factor (Theorem~\ref{oa:thm}). Under $(\mathrm{AF})$ it gives a static force that is bounded below uniformly in the spacing (Theorem~\ref{oa:cont}).
+
 \noindent The gap alone is not enough for (2) and (3): the box inequality also bounds the number of states. This is why both conclusions come from the box and not one from the other.
 
 \noindent\textbf{What the regime does not contain.} The continuum limit is $\beta\to\infty$. It is not known that $\mathcal R_N$ contains large $\beta$. What is proved for explicit numbers, $\beta\le0.428$ for $SU(2)$, is strong coupling, where a gap and confinement were known before by other methods.
@@ -23862,7 +23864,9 @@ on the tori of Theorems~\ref{vo:thm}(i) and~\ref{ow:thm}, uniformly in $a$. If i
 Theorem~\ref{fl:thm} gives $\limsup a L_*<\bar\ell$. The box $L_*$ certifies $\Delta\ge\frac{\log(45/43)}{aL_*}$. Proposition~\ref{sz:cert} gives the tension at least $\frac{0.67}{\mathsf k_N^2}\min(\Delta^2,\frac\Delta{aL_*})$ for a certified gap $\Delta$. With $\Delta$ replaced by $\frac{\log(45/43)}{aL_*}$ this is $\frac{0.67\,(0.0454)^2}{\mathsf k_N^2(aL_*)^2}$. The last sentence is Proposition~\ref{prop:contgap}.
 \end{proof}
 
-\paragraph{A second route, with one number.} If $x_{\lceil\ell/a\rceil}$ has a limit $X(\ell)$ as $a\to0$, then $X(\ell_2)<\frac1{90}$ at \emph{one} size $\ell_2$ is enough for the conclusions of Theorem~\ref{st:B} on the lattice, and it is also necessary (Theorems~\ref{lt:route} and~\ref{hs:thm}). This does not need (LF). Existence of the limit and the inequality are OPEN.
+\paragraph{A second route, with one number.} If $x_{\lceil\ell/a\rceil}$ has a limit $X(\ell)$ as $a\to0$, then $X(\ell_2)<\frac1{90}$ at \emph{one} size $\ell_2$ is enough for the conclusions of Theorem~\ref{st:B} on the lattice, and it is also necessary (Theorems~\ref{lt:route} and~\ref{hs:thm}). This does not need (LF). Existence of the limit and the inequality are OPEN. For the lattice conclusions the upper limit is enough and the existence of the limit is not needed (Proposition~\ref{oa:limsup}).
+
+\paragraph{The same problem as one number per scale.} If a box of finite size exists at every coupling, then the box follows the asymptotically free length if and only if the coupling grows by $4Nb_0\log2$ at each doubling of the box, with a total deficit that stays bounded (Theorem~\ref{cl:marg}). The equivalence is PROVED; the bound is OPEN.
 
 \paragraph{Theorems to follow.} These are targets. None of them is proved, and none is claimed.
 \begin{enumerate}[label=\textup{T\arabic*.},leftmargin=*,nosep]
@@ -24033,6 +24037,304 @@ $(\mathrm{HT}_{1/90})$ for $SU(N)$ on the trajectory & OPEN\\
 \end{center}
 \noindent If $x_k$ converges, $(\mathrm{HT}_{1/90})$ follows from $X(\ell)<\frac1{90}$ at one $\ell$ (Theorem~\ref{lt:route}). A continuum theory needs in addition convergence and a nontrivial limit.
 
+\subsection{The area law through both limits}\label{oa:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard asked whether the certificate $D_3\le\frac1{45}$ gives an area law that is uniform after the infinite-volume and the continuum limit. The answer has three parts: the proof of Theorem~\ref{ow:thm} was re-derived and stands; its bound is too weak for the continuum as it is written; it can be sharpened so that it is uniform. Convergence as $a\to0$ is a separate, open statement.
+
+\paragraph{1. Audit of Theorem~\ref{ow:thm}.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.31\textwidth}p{0.62\textwidth}@{}}
+\hline
+Step & Result of the check\\
+\hline
+Lemma~\ref{ow:A}, constants & $\frac{1.1125}{43}=0.0259\le0.026$; $\ell/2=2^hL$ is a scale of Theorem~\ref{vo:thm}(i)\\
+Lemma~\ref{ow:B} & uses $F_\tau$ small at \emph{two} lengths, from direction $1$ as time; correct\\
+Claim, step (a) & two doublings: $\nu\to\nu^4e^{6X}$, $6X\le0.078$, $e^{0.078}\le1.1$\\
+Claim, step (b) & $F\to4(4F'+8\varepsilon)+8\varepsilon=16F'+40\varepsilon$; $16\cdot4\cdot1.1=70.4$; $(70.4+40)(N-1)^2\le120N^2$\\
+Start & $U_0-\frac{c_N}3\ge\frac{11}2-2\log8=1.34$\\
+Loop bound, Theorem~\ref{vq:thm:main} & exponents $a$, $1-a-p$, $1-p$ are all at least $a$ under the stated condition\\
+Order of limits & the loop is fixed, the tori grow, then all loops are allowed; no condition links loop and box in the limit state\\
+Size of the box & $\ell_0\le\max(2L,2\mathsf k_N/m_0)$; $\mathsf k_N$ depends on $N$ only, not on $\beta$; constant in Lemma~\ref{oa:const}\\
+Perimeter factor & $D_{R'}^{2(R+T)}$: \textbf{not uniform}, see 2\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{2. The defect.} Let a loop have the fixed physical sides $r,t$, so $R=\frac ra$, $T=\frac ta$. The bound of Theorem~\ref{ow:thm} is $N\exp\{\frac{2(r+t)}a\log D_{R'}-\sigma_{\rm phys}\,rt\}$, which tends to $\infty$ as $a\to0$. At every fixed $a$ it gives the string tension, but it says nothing about a loop of fixed physical size in the limit.
+
+\paragraph{3. Three lemmas.} Let $R'$ be a unitary representation of dimension $D$, $W=\frac1D\Tr R'(U_C)$, and $w(R,T)=\langle W_{R\times T}\rangle$, $w(0,T)=w(R,0)=1$, in a limit state of the tori $(2^h\cdot2L)^4$.
+\begin{lemma}[Reflection positivity for rectangles]\label{oa:rp}\emph{(PROVED, for every unitary representation)}
+$w(R,T)$ is real, $w(R,T)\ge0$, and
+\[
+w(p+q,T)^2\le w(2p,T)\,w(2q,T)\qquad p,q\in\tfrac12\mathbb N_0,\ p-q\in\mathbb Z .
+\]
+The same holds in $T$. In particular $w(R,T)^2\le w(R-1,T)\,w(R+1,T)$.
+\end{lemma}
+\begin{proof}
+On a finite torus let $\theta$ be a reflection of direction $1$, in the planes $x_1\in\{0,\frac{s}2\}$ (sites) or in planes through midpoints of links, and $\Theta F(U)=\overline{F(\theta U)}$. For the Wilson weight $\langle F\,\Theta F\rangle\ge0$ for all $F$ that depend on one half only. \emph{Sites:} given the links in the planes, the two halves are independent mirror images. \emph{Links:} the crossing links are set to $\mathbf 1$ by a gauge transformation on one side; a crossing plaquette then has the weight $\exp\{\frac{\beta}{2N}\sum_{ab}(U_{ab}\overline{(\theta U)_{ab}}+\text{c.c.})\}$, which is a sum of terms $F\,\Theta F$ with coefficients $\ge0$. Let the loop have the horizontal extent $[-p,q]$ and let $A_q$ be the holonomy of its part in the right half, from height $0$ to height $T$ in the plane. The left part, run from height $T$ to height $0$, is $(\theta A_p)^{-1}$. As $R'$ is unitary,
+\[
+W=\frac1D\Tr\big(R'(A_q)\,R'(\theta A_p)^{*}\big)=\frac1D\sum_{a,b=1}^{D}F^q_{ab}\;\Theta F^p_{ab},\qquad F^q_{ab}=R'(A_q)_{ab}.
+\]
+The form $(F,G)=\frac1D\sum_{ab}\langle F_{ab}\,\Theta G_{ab}\rangle$ is a sum of $D^2$ positive semidefinite forms, so it is one. Hence $w(2q,T)=(F^q,F^q)\ge0$, which covers all widths (site planes for even, link planes for odd ones), and the Cauchy--Schwarz inequality gives the claim. For $p=0$ the loop has width $0$ and $W=1$. Limits of tori keep all inequalities. The $N$-ality plays no role.
+\end{proof}
+\begin{lemma}[Strict positivity]\label{oa:pos}\emph{(PROVED)}
+Either $w(R,T)>0$ for all $R,T$, or $w(R,T)=0$ for all $R,T\ge1$. For the fundamental representation and $\beta>0$ the first case holds.
+\end{lemma}
+\begin{proof}
+Let $w(R_0,T_0)=0$. From $w(R-1,T_0)^2\le w(R-2,T_0)w(R,T_0)$ one gets $w=0$ at $R_0-1,\dots,1$, and then in $T$ down to $w(1,1)=0$. From $w(2,1)^2\le w(1,1)w(3,1)$, and so on, one gets $w=0$ for all larger $R$ and $T$. For the fundamental representation $w(1,1)$ is the mean plaquette. On every torus it does not decrease with $\beta$, because $\log Z$ is convex. For small $\beta_0>0$ it is at least $c(\beta_0)>0$ uniformly in the torus, by the strong coupling expansion. So it is at least $c(\min(\beta,\beta_0))>0$ in the limit.
+\end{proof}
+\begin{lemma}[The constant]\label{oa:const}\emph{(PROVED)}
+Let $D_3(\beta;L)\le\frac1{45}$, and $m_0$, $\ell_0$, $c_N$, $\mathsf k_N$ as in Theorem~\ref{ow:thm}. The bound of that theorem holds with
+\[
+\sigma_L=\frac1{\ell_0^2}\Big(\frac{m_0\ell_0}2-2\log8-\frac{c_N}3\Big)\ \ge\ \frac{0.67}{\mathsf k_N^2}\min\Big(m_0^2,\frac{m_0}L\Big).
+\]
+For $L=L_*(\beta)$: $\sigma_L\ge\dfrac{0.0013}{\mathsf k_N^2L_*^2}$.
+\end{lemma}
+\begin{proof}
+The proof of Theorem~\ref{ow:thm} gives $\nu_*(B_j)\le e^{-U_j}$ with $U_j\ge4^j(U_0-\frac{c_N}3)$, $U_0=\frac12m_0\ell_0-2\log8$, on a plane of area $4^j\ell_0^2$. This is the exponent $\sigma_L$; the theorem states only the weaker $\ell_0^{-2}$. It is available for every loop to which the theorem applies: the loop enters only through Theorem~\ref{vq:thm:main}, $|\langle W\rangle|\le ND^{2(R+T)}\nu_*(B_j)^{RT/(4^j\ell_0^2)}$, for every representation of nonzero $N$-ality and every $j$ with $2RT+2(R+T)\le4^j\ell_0^2$, and $\nu_*(B_j)^{1/(4^j\ell_0^2)}\le e^{-\sigma_L}$ for every $j$. With $y=m_0\ell_0\ge\mathsf k_N$ the bracket is at least $1.34\,\frac y{\mathsf k_N}$, since it is linear in $y$, negative at $0$, and at least $1.34$ at $\mathsf k_N$. So $\sigma_L\ge\frac{1.34}{\mathsf k_N}\frac{m_0}{\ell_0}$. If $\ell_0=2L$, this is $\frac{0.67}{\mathsf k_N}\frac{m_0}L$. If $\ell_0>2L$, minimality gives $\ell_0<\frac{2\mathsf k_N}{m_0}$ and $\sigma_L\ge\frac{0.67}{\mathsf k_N^2}m_0^2$. For $L_*$, $m_0L_*\ge\log\frac{45}{43}>0.0454$, and $0.67\cdot0.0454^2=0.00138$. No rounding enters: $L_*$ is an integer, and $\ell_0$ is defined by integers. (With $\ell_0^{-2}$ alone the last constant would be false; for $SU(2)$ one gets only $0.00087$. An earlier draft of this section had this error. The two bounds were also compared numerically for $N=2,3,5,10,50$.)
+\end{proof}
+
+\paragraph{4. The repair.}
+\begin{theorem}[Area law without a prefactor]\label{oa:thm}\emph{(PROVED)}
+Let $N\ge2$, $\beta>0$ and $D_3(\beta;L)\le\frac1{45}$ for one $L$. In every limit state of the tori $(2^h\cdot2L)^4$, for every representation of nonzero $N$-ality and \emph{all} $R,T\ge1$,
+\[
+0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}.
+\]
+In the fundamental representation the left inequality is strict. In a general representation $w$ is either positive for all $R,T$ or identically zero. If $w>0$, the static potential \[V(R)=\lim_{T\to\infty}-\tfrac1T\log w(R,T)\] exists, is concave, and
+\[
+V(R_2)-V(R_1)\ \ge\ \sigma_L\,(R_2-R_1)\qquad\text{for all }0\le R_1<R_2 .
+\]
+\end{theorem}
+\begin{proof}
+If $w=0$ there is nothing to prove. Let $w>0$, $\phi=-\log w$. By Lemma~\ref{oa:rp} $\phi$ is concave in $R$ and in $T$, and it vanishes at $0$. So $\frac{\phi(R,T)}{RT}\ge\frac{\phi(R'',T'')}{R''T''}$ for $R''\ge R$, $T''\ge T$, and by Theorem~\ref{ow:thm} with Lemma~\ref{oa:const} the right side is at least $\sigma_L-\frac{\log N}{R''T''}-2\log D\big(\frac1{R''}+\frac1{T''}\big)$. Let $R'',T''\to\infty$. \emph{Potential:} $\frac{\phi(R,T)}T$ does not increase in $T$ and is at least $\sigma_LR$, so the limit exists; no transfer matrix with sources is needed. $V$ is concave as a limit of concave functions, $V(0)=0$, $V(R)\ge\sigma_LR$. For a concave function $\frac{V(R_2)-V(R_1)}{R_2-R_1}\ge\lim_R\frac{V(R)}R\ge\sigma_L$.
+\end{proof}
+
+\paragraph{5. Both limits.}
+\begin{theorem}[Uniform static force]\label{oa:cont}\emph{(PROVED implication; hypotheses open)}
+Let $\beta(a)$ be a trajectory with $\limsup_{a\to0}aL_*(\beta(a))<\bar\ell$ (that is $(\mathrm{AF})$; equivalently $\overline X(\ell_2)<\frac1{90}$ for one $\ell_2$, Proposition~\ref{oa:limsup}). Let $V_a(r)$ be the static potential in physical units in the limit states of Theorem~\ref{oa:thm}, and $\sigma_*=\frac{0.0013}{\mathsf k_N^2\bar\ell^2}$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For all small $a$ and \emph{all} $r_1<r_2$ in $a\mathbb N$: $V_a(r_2)-V_a(r_1)\ge\sigma_*(r_2-r_1)$. The constant does not depend on $a$, on the volume or on $r_1,r_2$.
+\item If in addition the force is bounded at one distance, $\frac{V_a(2r_a)-V_a(r_a)}{r_a}\le C$ for small $a$, with $r_a=a\lceil\frac{r_0}a\rceil$ (this is $(\mathrm{Fo}_\ell)$ of Corollary~\ref{rd:o7}), let $V_a$ also denote the piecewise linear interpolation. Then a subsequence of $V_a(r)-V_a(2r_a)$ converges, uniformly on compact subsets of $(2r_0,\infty)$, to a concave function $V$ with
+\[
+\sigma_*\,(r_2-r_1)\ \le\ V(r_2)-V(r_1)\ \le\ C\,(r_2-r_1),\qquad 2r_0<r_1<r_2 .
+\]
+So the limit potential rises linearly, with a string tension in $[\sigma_*,C]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Apply Theorem~\ref{oa:thm} at $\beta(a)$ with $L=L_*$, for which $\sigma_La^{-2}\ge\frac{0.0013}{\mathsf k_N^2(aL_*)^2}\ge\sigma_*$ (Lemma~\ref{oa:const}), and $V_a(r)=a^{-1}V(\frac ra)$. (ii) By concavity all slopes to the right of $2r_a$ are at most $C$, and by (i) at least $\sigma_*$. The interpolation is concave with the same bounds for its slopes. So the functions are uniformly Lipschitz there and vanish at $2r_a\to2r_0$. Use the theorem of Arzel\`a and Ascoli; concavity and the two bounds pass to the limit.
+\end{proof}
+\noindent So the answer to the question is \emph{yes, for the lattice theories uniformly in $a$, in the order: volume first, then $a\to0$}. The potential of the limit is confining if the limit exists in the sense of (ii). What is not shown: $(\mathrm{AF})$ itself; the upper bound $(\mathrm{Fo}_\ell)$; that $V$ is the potential of a continuum theory constructed from local fields, with $a\to0$ taken at fixed volume first. This exchange of limits is the condition (OL) of Remark~\ref{rem:OLaudit}, which the mass gap needs as well.
+
+\paragraph{6. Two remarks on the plan.} (a) \emph{Infinite volume is not a further step.} The gap at one box is not the final bound: Theorem~\ref{vo:thm} transports it to all larger tori with the \emph{same} constant $m_0$. So $\liminf_{\ell}\liminf_a$ of the gap is at least $\frac{\log(45/43)}{\bar\ell}$. (b) \emph{A twist cost that grows with the area is not an independent route.} It contradicts the certificate, which forces $F_\tau\to0$ (Theorem~\ref{an:thm}); the proof in 1 uses exactly this.
+
+\paragraph{7. The existence of the limit $X(\ell)$ is not needed.} For the lattice conclusions only an upper limit matters.
+\begin{proposition}\label{oa:limsup}\emph{(PROVED)}
+Let $\overline X(\ell)=\limsup_{a\to0}x_{\lceil\ell/a\rceil}(\beta(a))\in[0,\infty]$. (The extended-real upper limit always exists; it may be $+\infty$.) Then $(\mathrm{AF})$ holds if and only if $\overline X(\ell_2)<\frac1{90}$ for one $\ell_2$. If this fails, then $\overline X(\ell)\ge\frac1{90}$ for \emph{every} $\ell$.
+\end{proposition}
+\begin{proof}
+If $\overline X(\ell_2)<\frac1{90}$, then $x_{\lceil\ell_2/a\rceil}<\frac1{90}$ for small $a$, so $D_3<\frac1{45}$ and $aL_*\le\ell_2+a$. If $(\mathrm{AF})$ holds, $x_{\lceil\ell/a\rceil}\le e^{0.001}-1$ for $\ell\ge2^7\bar\ell$ and small $a$ (proof of Theorem~\ref{lt:route}). The last sentence is the negation.
+\end{proof}
+\begin{proposition}[One lattice and a summable error]\label{oa:ss}\emph{(PROVED implication; hypothesis open)}
+Let $a_k=2^{-k}a_0$, $L_k=2^kL_0$, $g_k=\log(1+x_{L_k}(\beta(a_k)))$: the same physical box at finer and finer spacings. If $g_{k+1}\le g_k+\varepsilon_k$ for all $k\ge K$, and
+\[
+g_K+\sum_{k\ge K}\varepsilon_k<\log\tfrac{91}{90},
+\]
+then $x_{L_k}(\beta(a_k))<\frac1{90}$ for all $k\ge K$, uniformly.
+\end{proposition}
+\begin{proof}
+Sum the inequalities.
+\end{proof}
+\noindent So the problem can be split into one base-scale certificate, a rigorous bound of $g_K$ at one coupling, and one comparison of neighbouring spacings with \emph{summable, explicit} errors. The comparison is the place for the renormalization group: one blocking step turns $g_{k+1}$ into the same quantity for an effective action on the lattice of $g_k$, exactly. The error is the effect of the difference between this action and the Wilson action at $\beta(a_k)$. Perturbation theory suggests $\varepsilon_k$ of order $\frac1{k^2}$ from the scale and of order $4^{-k}$ from the action (HEURISTIC). A bound of this kind with constants is OPEN. It is the central missing estimate. (For other spacings than $2^{-k}a_0$ one needs it for all $a_0$ in $[\frac12,1]$ times a fixed value.)
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+$D_3\le\frac1{45}$ in one box $\Rightarrow$ $0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}$ for all loops, no prefactor & PROVED\\
+$(\mathrm{AF})$ $\Rightarrow$ static force at least $\sigma_*$ at all distances, uniformly in $a$ and the volume & PROVED\\
+$(\mathrm{AF})$ and $(\mathrm{Fo}_\ell)$ $\Rightarrow$ linearly rising limit potential along a subsequence & PROVED\\
+$\overline X(\ell_2)<\frac1{90}$ at one size $\Leftrightarrow$ $(\mathrm{AF})$; existence of a limit not needed & PROVED\\
+$\overline X(\ell_2)<\frac1{90}$; $(\mathrm{Fo}_\ell)$; (OL); nontrivial continuum theory & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{The comparison estimate: where to compare, and with what}\label{rg:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. Aim: a bound of $D_3$ in one box of fixed physical size for all small $a$. K.~Whitford-Pollard asked for a rigorous renormalization-group comparison of the excited trace between spacings, and noted that a numerical value of $x$ is no proof without a tail bound. This section proves a comparison inequality and shows at which scale it can be used. The estimate that it needs is OPEN. Programs and raw data: \texttt{anc/transfer/comparison}.
+
+\paragraph{1. Use $D_3$ and not $x$.} The criterion is $D_3(\beta;L)=2\log Z(\mathbb T_1)-\log Z(\mathbb T_2)\le\frac1{45}$ with $\mathbb T_1=L\times(2L)^3$, $\mathbb T_2=(2L)^4$. These are two integrals over finitely many group elements. So three of the four difficulties of a comparison of traces do not occur: there is no truncation of a spectrum and no tail, no change of multiplicities to control, and no vacuum subtraction, because $2|\mathbb T_1|=|\mathbb T_2|$ and every constant energy per site cancels. A base certificate is a rigorous upper bound for $D_3$ of one action on one finite lattice, as was done for $SU(2)$, $\beta\le0.428$, $L=2$. Uniformity in the volume is not needed either: one box of fixed physical size is enough (Theorem~\ref{vo:thm} does the rest).
+
+\paragraph{2. The inequality.} Let $\mathsf P(V|U)$ be a blocking kernel with scale factor $2$, $\int\mathsf P(V|U)\,dV=1$, given by the same local rule on every torus. For a fine torus of sides $2^ks_\mu$ let $e^{-S_k}$ be the density of the field after $k$ steps, on the torus with sides $s_\mu$. Then $\int e^{-S_k}=Z$ exactly. So
+\[
+D_3(\beta;2^kL)=2\log\int_{\mathbb T_1}e^{-S_k^{(1)}}-\log\int_{\mathbb T_2}e^{-S_k^{(2)}},
+\]
+an identity on the fixed coarse lattices $\mathbb T_1,\mathbb T_2$. Here $S_k^{(i)}$ contains the terms that wind around $\mathbb T_i$.
+\begin{theorem}[One-sided comparison]\label{rg:thm}\emph{(PROVED)}
+Let $S$ be any reference action on $\mathbb T_1$ and $\mathbb T_2$, $D[S]$ its value of $2\log\int_{\mathbb T_1}e^{-S}-\log\int_{\mathbb T_2}e^{-S}$, $\langle\cdot\rangle_i$ its means, and $\Delta_i=S_k^{(i)}-S$ on $\mathbb T_i$, with $\langle|\Delta_2|\rangle_2<\infty$. Then
+\[
+D_3(\beta;2^kL)\ \le\ D[S]+\mathcal E,\qquad \mathcal E=2\log\big\langle e^{-\Delta_1}\big\rangle_1+\big\langle\Delta_2\big\rangle_2 .
+\]
+$\mathcal E$ does not change if $\Delta_i$ is replaced by $\Delta_i+e\,|\mathbb T_i|$, $e\in\mathbb R$. If $|\Delta_i-e|\mathbb T_i||\le\varepsilon|\mathbb T_i|$, then $\mathcal E\le32\,L^4\varepsilon$.
+\end{theorem}
+\begin{proof}
+$\int_{\mathbb T_1}e^{-S_k}=\int_{\mathbb T_1}e^{-S}\,\langle e^{-\Delta_1}\rangle_1$, and by Jensen's inequality $\log\int_{\mathbb T_2}e^{-S_k}\ge\log\int_{\mathbb T_2}e^{-S}-\langle\Delta_2\rangle_2$. A constant $e$ per site contributes $-2e|\mathbb T_1|+e|\mathbb T_2|=0$. The last bound: $2\varepsilon|\mathbb T_1|+\varepsilon|\mathbb T_2|=2\varepsilon\cdot16L^4$.
+\end{proof}
+\noindent Only means in the \emph{reference} measure on a \emph{fixed finite} lattice occur. $\Delta$ need not be bounded: large fields enter through $\langle e^{-\Delta_1}\rangle_1$, which is small-probability information about the reference action, and through a mean.
+\begin{corollary}\label{rg:cor}\emph{(PROVED implication; hypothesis open)}
+Let $a(\beta)$ be the trajectory, $a_*>0$, $L\ge1$. Suppose that for every large $\beta$, with $k$ such that $2^ka(\beta)\in[a_*,2a_*)$, there is a reference action $S$ with $D[S]+\mathcal E\le\frac1{45}$. Then $(\mathrm{AF})$ holds with $\limsup aL_*\le2a_*L$. So the lattice gap and the area law hold uniformly in $a$ (Theorems~\ref{vo:thm} and~\ref{ow:thm}).
+\end{corollary}
+\begin{proof}
+$L_*(\beta)\le2^kL$ and $a(\beta)2^kL<2a_*L$.
+\end{proof}
+\noindent No sum over scales occurs in the statement. It would occur in the proof of the hypothesis.
+
+\paragraph{3. Neighbouring spacings must not be compared directly.} A natural plan is to bound $D_3(\beta(a_{k+1});2L_k)-D_3(\beta(a_k);L_k)$ by comparing the action after \emph{one} blocking step with the Wilson action at spacing $a_k$. The difference of the two actions is of order one per site at \emph{every} $k$: it does not become small as $\beta\to\infty$, because the fluctuations of size $\beta^{-1/2}$ compensate the factor $\beta$. The box has $16L_k^4\propto16^k$ sites. So every bound that adds up local errors grows like $16^k$, although the true change of $D_3$ is expected to be small. The comparison has to be made after blocking to a \emph{fixed} coarse scale. There the number of sites is fixed, and the errors made at short distance have been contracted.
+
+\noindent\emph{Exact test for free fields} (NUMERICAL evaluation of exact formulas). Massless scalar field, $d=4$, per-site limit of a large volume (momenta on a grid that avoids $p=0$; on a finite torus the zero mode would have to be treated in the same way at every step), block average over $2^4$ sites, overall normalization matched. Relative entropy per coarse site:
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\hline
+number $m$ of blockings & $1$ & $2$ & $3$ & $4$\\
+$m$ blockings against the nearest-neighbour action & $0.0034$ & $0.0114$ & $0.0171$ & $0.0193$\\
+$m$ against $m-1$ blockings & & $2.2\cdot10^{-3}$ & $6.0\cdot10^{-4}$ & $7.1\cdot10^{-5}$\\
+\hline
+\end{tabular}
+\end{center}
+The first row does not tend to $0$: the unblocked action is a bad reference at every scale. The second row tends to $0$ (asymptotically by a factor $16$ per step is expected): successive blocked actions converge. This is evidence for the design. Convergence of a relative entropy is not by itself a bound of $\mathcal E$; the exact relation is in 5. So the reference action has to be close to the \emph{limit} of the blocked actions, not to the Wilson action.
+
+\paragraph{4. The base certificate, tested} (NUMERICAL). $SU(2)$, Wilson action, $L=2$: $D_3(\beta;2)=\int_0^\beta1536\,(P_2-P_4)$ from $1.6$ to $3.2$ million sweeps per point; $\sqrt\sigma$ from the Creutz ratio $\chi(2,2)$ on $8^4$.
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\hline
+$\beta$ & $1.0$ & $1.1$ & $1.2$ & $1.25$ & $1.3$ & $1.4$\\
+$D_3(\beta;2)$ & $0.002(1)$ & $0.005(1)$ & $0.013(2)$ & $0.019(3)$ & $0.028(4)$ & $0.059(6)$\\
+margin $\frac1{45}-D_3$ & $0.020$ & $0.017$ & $0.009$ & $0.003$ & $<0$ & $<0$\\
+$2a\sqrt\sigma$ & $2.36$ & $2.29$ & $2.22$ & $2.19$ & $2.15$ & $2.07$\\
+\hline
+\end{tabular}
+\end{center}
+(Errors are statistical, with a power law for the integrand, $\chi^2=6.5$ for $4$ degrees of freedom.) The threshold is at $\beta=1.27(2)$, at the size $L_*a\sqrt\sigma\approx2.17$; the free-gas estimate in the continuum was about $2.06$. A box that is about $9\%$ larger than the threshold has already nearly the full margin $\frac1{45}$. So the base certificate is not the bottleneck: one can choose a slightly larger box, and the coarse coupling is then stronger. A rigorous certificate exists only for $\beta\le0.428$.
+
+\paragraph{5. The exact identity, and why the one-sided bound is too weak.} Interpolate, $S_t^{(i)}=S+t\Delta_i$ on $\mathbb T_i$, with means $\langle\cdot\rangle_{i,t}$.
+\begin{theorem}[Two-geometry identity]\label{rg:id}\emph{(PROVED)}
+If $\Delta_i$ has the first two moments along the path, then
+\begin{align*}
+D_3(\beta;2^kL)-D[S]&=\int_0^1\big(\langle\Delta_2\rangle_{2,t}-2\langle\Delta_1\rangle_{1,t}\big)\,dt\\
+&=\langle\Delta_2\rangle_{2,0}-2\langle\Delta_1\rangle_{1,0}+\int_0^1(1-t)\big(2\operatorname{Var}_{1,t}\Delta_1-\operatorname{Var}_{2,t}\Delta_2\big)\,dt .
+\end{align*}
+The one-sided error is $\mathcal E=\langle\Delta_2\rangle_{2,0}-2\langle\Delta_1\rangle_{1,0}+2\int_0^1(1-t)\operatorname{Var}_{1,t}\Delta_1\,dt$. The two variance terms equal $2H_1$ and $H_2$, with $H_i$ the relative entropy of the reference measure with respect to the blocked one on $\mathbb T_i$.
+
+If $\Delta_i=e|\mathbb T_i|+\sum_{x\in\mathbb T_i}\tau_xd+\omega_i$, with the same local $d$ on both tori and winding terms $\omega_i$, then
+\[
+D_3(\beta;2^kL)-D[S]=16L^4\int_0^1\big(\langle d\rangle_{2,t}-\langle d\rangle_{1,t}\big)dt+\int_0^1\big(\langle\omega_2\rangle_{2,t}-2\langle\omega_1\rangle_{1,t}\big)dt .
+\]
+\end{theorem}
+\begin{proof}
+$\frac d{dt}\log\int_{\mathbb T_i}e^{-S_t}=-\langle\Delta_i\rangle_{i,t}$ and $\frac d{dt}\langle\Delta_i\rangle_{i,t}=-\operatorname{Var}_{i,t}\Delta_i$; integrate once and twice. $H_i=\langle\Delta_i\rangle_{i,0}+\log\langle e^{-\Delta_i}\rangle_{i,0}$. For the last formula use translation invariance and $2|\mathbb T_1|=|\mathbb T_2|=16L^4$.
+\end{proof}
+\noindent (The formula for $\mathcal E$ with the variance was found independently by K.~Whitford-Pollard, who also proposed to use the cancellation between the two geometries.) Each variance is extensive. In $\mathcal E$ the first one stands alone; in the identity they cancel up to finite-size effects. Jensen's inequality throws the cancellation away.
+
+\noindent\emph{How much is lost} (NUMERICAL). $S$ the Wilson action at $\beta=1.2$, and in place of the blocked action the Wilson action at $1.3$, $L=2$: the true change of $D_3$ is $0.016$, while $\mathcal E=1.84$, of which $1.83$ is the fluctuation term. So $\mathcal E\le0.01$ allows only $\Delta\beta\approx0.007$, and the true change allows about $0.07$. The condition $\mathcal E\le\delta$ is sufficient, but it is not the right target.
+
+\paragraph{6. The increments, with winding terms.} Let $\beta_k$ be couplings on the trajectory with $a(\beta_k)=2^{-k}a_*$, $S_k^{(i)}$ the action on $\mathbb T_i$ after $k$ exact steps from $\beta_k$, and $\delta_k^{(i)}=S_{k+1}^{(i)}-S_k^{(i)}$. Theorem~\ref{rg:id} with $S=S_k$ gives, for $K<M$,
+\[
+D_3(\beta_M;2^ML)=D_3(\beta_K;2^KL)+\sum_{k=K}^{M-1}\int_0^1\big(\langle\delta_k^{(2)}\rangle_{2,t}-2\langle\delta_k^{(1)}\rangle_{1,t}\big)dt .
+\]
+With $\delta_k^{(i)}=e_k|\mathbb T_i|+\sum_x\tau_xd_k+\omega_k^{(i)}$ each term is a finite-size difference of the \emph{local} increment plus the winding part. A sufficient condition for $(\mathrm{AF})$ (for all base spacings in one factor $2$) is therefore
+\[
+(\mathrm{R2}')\qquad D_3(\beta_K;2^KL)+\sum_{k\ge K}\big(16L^4\,\theta_k\,\|d_k\|+\varpi_k\big)\le\tfrac1{45},
+\]
+$\theta_k$ a bound for the finite-size sensitivity, $|\langle d_k\rangle_{2,t}-\langle d_k\rangle_{1,t}|\le\theta_k\|d_k\|$ for $0\le t\le1$, and $\varpi_k$ a bound for the winding part. This is PROVED as an implication. In the example of 5 the sensitivity is small: the two mean plaquettes differ by $9\cdot10^{-5}$ at $\beta=1.2$.
+
+\noindent\emph{A caution.} With the exact functional the reference action drops out: $D[S]$ plus the exact error \emph{is} $D_3$ of the fine theory. So convergence of the exact error as $k\to\infty$ is the same statement as convergence of $D_3$ at fixed physical size, and by itself no progress. The content of $(\mathrm{R2}')$ is that $d_k$, $\theta_k$, $\varpi_k$ are quantities for which there are methods: contraction of irrelevant terms for $\|d_k\|$, decay of correlations on a fixed finite lattice for $\theta_k$ and $\varpi_k$.
+
+\paragraph{7. What has to be shown for $SU(N)$.}
+\begin{enumerate}[label=\textup{(R\arabic*)},nosep]
+\item \emph{Base certificate:} a rigorous bound of $D$ for one explicit action, or for the blocked action after $K$ steps, with a margin. By 4 a margin close to $\frac1{45}$ is available.
+\item \emph{Increments:} $(\mathrm{R2}')$, with the marginal coupling followed along the trajectory. For weak coupling this is the domain of Ba{\l}aban's method. But the coarse scale $a_*$ has coupling of order one, and a bounded number of steps at couplings of order one lies between. There no expansion parameter is small. This is the central open step. The number of steps, the lattices and the accuracy are fixed numbers, independent of $a$.
+\end{enumerate}
+
+\paragraph{Remarks on the earlier formulation.} Proposition~\ref{oa:ss} remains correct as an implication. By 3 its hypothesis should not be attacked by local errors at the running scale. Also $g_K$ should be read as a \emph{base-scale certificate}: with $D_3$ in place of $\log(1+x)$ it is a bound of two finite-dimensional integrals.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+One-sided comparison; two-geometry identity; reduction to one fixed finite lattice & PROVED\\
+$\mathcal E$ is too large by a factor of order $100$ in an example; Wilson action has a margin for $\beta\lesssim1.25$, $L=2$ & NUMERICAL\\
+Unblocked action as reference: cost per site does not vanish; blocked actions converge & NUMERICAL (free fields)\\
+Local comparison at the running scale fails for $SU(N)$ & HEURISTIC\\
+(R1), $(\mathrm{R2}')$ for $SU(N)$ on the trajectory; $(\mathrm{AF})$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Which parts of the increment programme can be closed}\label{cl:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard proposed to close four items: (1) summability of the local increments after tuning the marginal coupling, (2) uniform finite-size sensitivity, (3) summable winding terms, (4) the condition $(\mathrm{R2}')$ for $SU(N)$. Result: (2) and (3) are proved in the Dobrushin region of the blocked action, and there the increments are not needed at all. (1) and (4) are open. They cannot be closed by the arguments available so far, for the reasons in 1.
+
+\paragraph{1. Two obstructions to closing them in general.}
+\emph{(a) $U(1)$.} The two-geometry identity, the blocking identity and reflection positivity hold for lattice $U(1)$ word for word. That theory has no gap at weak coupling, so by Theorem~\ref{vo:thm} $D_3(\beta;L)>\frac1{45}$ for all $L$ there. A proof of (1)--(4) that nowhere uses that the group is non-abelian would be false.
+
+\emph{(b) Summable is not enough, also with asymptotic freedom.} In the family of K.~Whitford-Pollard, $D(\beta;L)=\frac1{43}e^{-L/\xi(\beta)}$, $\xi=e^{c\beta}$, take $\beta_k=b\,k\log2$ and $L_k=2^kL_0$. Then $D_k=\frac1{43}\exp(-L_02^{k(1-cb)})$. For $cb=1.2$, $L_0=0.3$ (in units in which $L$ need not be an integer) the base value is $0.0172<\frac1{45}$, the increments are positive and geometrically summable, and $D_k\to\frac1{43}>\frac1{45}$. This is an abstract family and not the Wilson theory. It shows that a passed base certificate and summable increments do not give the conclusion by themselves. The \emph{size} of the sum against the margin decides.
+
+\paragraph{2. The convention for local and winding terms.} Use the free-boundary terms $\Phi_{k,X}$ of \S\ref{ce:sec}: suppose that $S_k=\sum_X\Phi_{k,X}$ on every torus, up to a constant per site, where $\Phi_{k,X}$ depends only on the set $X$ and not on the torus as long as $\operatorname{diam}X<\frac L4$. (This is part of the hypotheses below. Sets that wind around the torus have a larger diameter.) Fix $r=\lfloor\frac L4\rfloor$. \emph{Local} are the terms with $\operatorname{diam}X<r$; they are identical on $\mathbb T_1$ and $\mathbb T_2$. \emph{All other terms} belong to $\omega$. The rule is the same for all $k$, both tori and all $t$. (That section blocks by a factor $3$; then $2^k$ is replaced by $3^k$ below.) Let $\|\Phi\|_\gamma=\sup_l\sum_{X\ni l}e^{\gamma\operatorname{diam}X}\|\Phi_X\|_\infty$, $l$ links.
+
+\paragraph{3. Items (2) and (3) in the Dobrushin region.} Say that an action is in the region $\mathcal D(\alpha,m,\gamma,A)$, $\alpha<1$, $0<m\le\gamma$, if it has such a representation with $\|\Phi\|_\gamma\le A$ and the bound $\alpha_m(\Phi)\le\alpha$ of Lemma~\ref{w:lem:dobcov} holds, uniformly for all tori. The region is convex and contains $0$.
+\begin{theorem}\label{cl:dob}\emph{(PROVED; the entry into the region is an hypothesis)}
+Let $S,S'\in\mathcal D(\alpha,m,\gamma,A)$, $\delta=S'-S$ and $L\ge8$. Then
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the winding part satisfies $\sup_t|\langle\omega^{(2)}\rangle_{2,t}-2\langle\omega^{(1)}\rangle_{1,t}|\le128\,L^4e^{-\gamma(L/4-1)}\|\delta\|_\gamma$;
+\item the local part satisfies $16L^4\sup_t|\langle d\rangle_{2,t}-\langle d\rangle_{1,t}|\le\frac{1024\,A}{1-\alpha}L^4e^{-m(L/4-1)}\|\delta\|_\gamma$;
+\item for every blocked action $S_k\in\mathcal D(\alpha,m,\gamma,A)$, without any increments,
+\[
+D_3(\beta;2^kL)\ \le\ \Big(\frac{1024A}{1-\alpha}+128\Big)A\;L^4\,e^{-m(L/4-1)} .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) On $\mathbb T_i$ there are $4|\mathbb T_i|$ links, and the terms with $\operatorname{diam}X\ge r\ge\frac L4-1$ have total norm at most $4|\mathbb T_i|e^{-\gamma r}\|\delta\|_\gamma$. Add $16L^4$ and $2\cdot8L^4$ sites.
+
+(ii) The path stays in the region by convexity. Let $x$ be a site and $\Lambda$ the ball about $x$ of radius $R=\lfloor\frac{L-1}2\rfloor$, which embeds in both tori. The observable $d$ (the local terms assigned to $x$) lives within distance $r$ of $x$, and the sum of its oscillations is at most $8\|\delta\|_\gamma$ ($4$ links per site). Condition both measures on arbitrary fields outside $\Lambda$. The one-link conditional laws at $l\in\Lambda$ then differ only through terms that leave $\Lambda$ or have diameter at least $r$; their total-variation distance is at most $b_l\le4A\big(e^{-\gamma\operatorname{dist}(l,\Lambda^c)}+e^{-\gamma r}\big)$. Dobrushin's comparison theorem with $\sum_{l'}D_{ll'}e^{m\,d(l,l')}\le\frac1{1-\alpha}$ gives a difference of the means of at most $8\|\delta\|_\gamma\cdot\frac{4A}{1-\alpha}\big(e^{-m(R-r)}+e^{-mr}\big)$, and $R-r$, $r\ge\frac L4-1$. Average over the outer fields and multiply by $16L^4$.
+
+(iii) Use Theorem~\ref{rg:id} with the reference action $S=0$, for which $D[0]=0$, and $\Delta=S_k$. The path $tS_k$ is in the region. Apply (i) and (ii) with $\|\delta\|_\gamma\le A$.
+\end{proof}
+\noindent So in this region (2) and (3) are proved, with constants that are uniform in $k$ and $t$. Part (iii) shows more: there one takes $L$ large, $D_3\le\frac1{45}$ follows at once, and items (1) and (4) are superfluous. This is another proof of the implication of Theorem~\ref{eh:thm:full}. The difficulty is therefore not in the sensitivity or the winding terms by themselves. It is that nobody has shown that $S_k$ \emph{enters} such a region at a depth $k$ with $2^ka$ bounded. Outside of it a uniform bound of $\theta_k$ is a statement about decay of correlations at coupling of order one, which is what one wants to prove. This is the circularity named in the proposal.
+
+\paragraph{4. The marginal component, isolated exactly.} Let $\beta_1$ be fixed, $a(\beta)$ continuous and decreasing on $[\beta_1,\infty)$, and
+\[
+\beta^*_k=\sup\{\beta\ge\beta_1:\ L_*(\beta')\le2^k\text{ for all }\beta'\in[\beta_1,\beta]\}.
+\]
+\begin{theorem}[One number per scale]\label{cl:marg}\emph{(PROVED)}
+Suppose $a(\beta)\to0$ as $\beta\to\infty$, $L_*$ is bounded on compact sets, and $\beta_k^*<\infty$ for all $k$. Let $k_0$ be such that $L_*(\beta_1)\le2^{k_0}$; all $k$ below are at least $k_0$. Then $(\mathrm{AF})$ holds if and only if $\sup_k2^k\,a(\beta_k^*)<\infty$. For $a(\beta)=\Lambda^{-1}e^{-\beta/b}$ this says that the total deficit is bounded:
+\[
+\sup_{k>k_0}\ \sum_{k_0\le j<k}\Big(b\log2-(\beta^*_{j+1}-\beta^*_j)\Big)<\infty,\qquad b=4Nb_0 .
+\]
+\end{theorem}
+\begin{proof}
+Since $L_*$ is bounded on compact sets, $\beta_k^*\to\infty$. If $(\mathrm{AF})$ holds, then $aL_*\le\bar\ell$ on $[\beta_1,\infty)$ for some $\bar\ell$, because $aL_*$ is bounded on compact sets. If $a(\beta)\ge2^{-k}\bar\ell$, then $L_*(\beta')\le2^k$ for all $\beta'\in[\beta_1,\beta]$, so $\beta_k^*\ge\beta$ and $a(\beta_k^*)\le2^{-k}\bar\ell$ (for large $k$). Conversely let $2^ka(\beta_k^*)\le\bar\ell$ for all $k$. For $\beta_k^*<\beta<\beta_{k+1}^*$ one has $L_*(\beta)\le2^{k+1}$ and $a(\beta)\le a(\beta_k^*)\le2^{-k}\bar\ell$, so $aL_*\le2\bar\ell$; at $\beta=\beta^*_{k+1}$ itself take $\beta'\uparrow\beta^*_{k+1}$: some fixed $L\le2^{k+1}$ has $D_3(\beta';L)\le\frac1{45}$ along a sequence, hence also at the limit, because $D_3(\cdot;L)$ is continuous. The last formula is $\log(2^ka(\beta^*_k))$ written as a telescoping sum.
+\end{proof}
+\noindent (That $L_*$ is finite and bounded on compact sets for all $\beta$ is itself open; it is condition $(\mathrm Q)$ of \S\ref{rd:sec}.) So the renormalization condition can be ``$D_3=\frac1{45}$'': with this tuning the box is fixed by definition and the whole problem sits in the marginal coordinate. The theorem says what has to be shown for it: \emph{when the box doubles, the bare coupling $\beta$ has to grow by the asymptotically free amount $b\log2$, up to errors with a bounded sum.} (With the two-loop formula for $a$ the statement is the same with the corresponding amounts.) In the family of 1(b) $\beta^*_{j+1}-\beta^*_j\to\frac{\log2}c$, and the condition is $cb\le1$. This is a step-scaling function, a quantity that simulations measure routinely.
+
+\paragraph{5. The condition with all quantifiers.} Let $s\in[0,1)$ be the offset, $a(\beta_{k,s})=2^{-k-s}a_*$, and $d_k=c_k\mathcal O+d_k^{\rm irr}$ with $\mathcal O$ the marginal operator (block plaquette action), $c_k$ fixed by a renormalization condition that is stated beforehand. There is no relevant local gauge-invariant operator besides the identity, which cancels. The budget is, uniformly in $s$,
+\[
+(\mathrm{R2}'')\quad \sum_{k\ge K}\Big[16L^4\big(\theta^{\mathcal O}_{k,s}|c_{k,s}|+\theta^{\rm irr}_{k,s}\|d^{\rm irr}_{k,s}\|\big)+\varpi_{k,s}\Big]\le\frac1{45}-D_3(\beta_{K,s};2^KL)-\eta,\qquad\eta>0,
+\]
+with $\theta,\varpi$ bounds for all $t\in[0,1]$. It implies $(\mathrm{AF})$ on the full trajectory (PROVED implication). A bound of the signed partial sums is enough. All four sequences are OPEN for $SU(N)$ on the trajectory.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+(2) sensitivity and (3) winding terms, blocked actions in $\mathcal D(\alpha,m,\gamma,A)$ & PROVED\\
+(2) and (3) for $SU(N)$ on the trajectory & OPEN (entry)\\
+(1) contraction of the irrelevant part, with constants, down to coupling of order one & OPEN\\
+(1) marginal part $\Leftrightarrow$ bounded total deficit of $\beta^*_{k+1}-\beta^*_k$ & equivalence PROVED, bound OPEN\\
+Base certificate and summable increments alone $\Rightarrow$ $(\mathrm{AF})$, as a general implication (abstract family, not the Wilson theory) & DISPROVED\\
+(4) $(\mathrm{R2}')$, $(\mathrm{R2}'')$ for $SU(N)$; $(\mathrm{AF})$; gap and confinement in the continuum & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
@@ -24083,6 +24385,14 @@ Name & Where & Content\\
 Input A, A$_{\mathbb R}$ & Hyp.~\ref{w:hyp:inputA}, \ref{w:hyp:inputAR}, p.~\pageref{w:hyp:inputA} & complex- and real-source finite-size inputs\\
 \hlink{w:hyp:CRK}{(C$_{R,K}$)} & Hyp.~\ref{w:hyp:CRK}, p.~\pageref{w:hyp:CRK} & one-box crossover condition\\
 (L1)--(L3) & Thm.~\ref{w:thm:condrecon}, p.~\pageref{w:thm:condrecon} & action density: off-diagonal bounds, uniform gap, $SO(4)$ invariance\\
+\hyperref[rd:sec]{$(\mathrm{Q})$} & \S\ref{rd:sec}, p.~\pageref{rd:sec} & for every $\beta$ some finite box has $D_3\le\frac1{45}$; OPEN\\
+\hyperref[fl:sec]{$(\mathrm{AF})$} & \S\ref{fl:sec}, p.~\pageref{fl:sec} & the size $aL_*$ of that box stays bounded as $a\to0$; OPEN\\
+\hyperref[fl:thm]{$(\mathrm{BD})$} & Thm.~\ref{fl:thm}, p.~\pageref{fl:thm} & excited weight bounded in one small physical box; OPEN\\
+\hyperref[fl:thm]{$(\mathrm{LF})$} & Thm.~\ref{fl:thm}, p.~\pageref{fl:thm} & lower bound of $\partial_\beta\log x_L$; OPEN\\
+\hyperref[hs:sec]{$(\mathrm{HT}_{\delta})$} & \S\ref{hs:sec}, p.~\pageref{hs:sec} & half-scale certificate; for $\delta=\frac1{90}$ equivalent to $(\mathrm{AF})$; OPEN\\
+\hyperref[rd:o7]{$(\mathrm{Fo}_{\ell})$} & Cor.~\ref{rd:o7}, p.~\pageref{rd:o7} & upper bound of the static force at one distance; OPEN\\
+\hyperref[rg:sec]{$(\mathrm{R1})$} & \S\ref{rg:sec}, p.~\pageref{rg:sec} & rigorous base certificate at the coarse scale; OPEN\\
+\hyperref[rg:sec]{$(\mathrm{R2}')$} & \S\ref{rg:sec}, p.~\pageref{rg:sec} & budget for the increments; with all quantifiers $(\mathrm{R2}'')$ in \S\ref{cl:sec}; OPEN\\
 \bottomrule
 \end{tabular}}
 
@@ -24266,6 +24576,8 @@ Proof: root $\tau$ at vertex 1, sum leaves inward with the edge incidence bound 
 \item \emph{Open-line identity and the Wilson-state threshold.} \textbf{Mixed: the identity and the spectral representation are proved; the static-source application is conditional; the lower bound is open.} Proposition~\ref{w:prop:openline} and Proposition~\ref{w:prop:wstate} are PROVED. Proposition~\ref{w:prop:wstatearea} is CONDITIONAL on $\|\psi_R\|=1$ and on control of the complementary time channel: the bound $-\log W_a(R,T)\ge\sigma RT-C(R+T)$ is equivalent to $V_\psi(R)\ge\sigma R-C$. The lower bound on $V_\psi(R)$ is open.
 \item \emph{Open items for the Wilson-state threshold and the flux sectors.} \textbf{Open.} Remark~\ref{w:rem:wstateOpen}: (1) a uniform linear lower bound on $V_\psi$; (2) a sector-restricted gap for $H_R$ in the sector of $\psi_R$, where it is not shown that $\psi_R$ lies in an excluded sector for $SU(N)$; (3) a uniform gap $E_e(L)-E_0(L)\ge\tau L$ for $e\ne0$; (4) the spanning-cost bound $F(\Sigma)\ge\sigma|\Sigma|-C(\partial\Sigma)$.
 \item \emph{Electric-flux Fourier identity over $H^2(T^4;\mathbb Z_N)$.} \textbf{Conditional.} The disorder ratio $Z_c/Z_0=\sum_ep_e\,\omega^{\langle c,e\rangle}$ for a closed twist class depends on the cocycle identification and on projective phases, which are not verified. The $\mathbb Z_N^3$ version is proved as \texttt{mainH}(a). The consequences $|Z_c|\le Z_0$ and $\sum_cZ_c/Z_0=|H^2|p_0$ inherit this conditionality. The identity does not bound $p$, and a lower bound on $p$ along the trajectory is open.
+\item \emph{Closing the increment programme for $SU(N)$.} \textbf{Open; two parts proved under a hypothesis.} The submitted claim was that four items are closed: summability of the local increments after tuning the marginal coupling, uniform finite-size sensitivity, summable winding terms, and $(\mathrm{R2}')$. The second and the third hold in the Dobrushin region of the blocked action (Theorem~\ref{cl:dob}), where they are no longer needed. \emph{Missing:} the entry of the blocked $SU(N)$ action into such a region at bounded physical size, and the first and the fourth item. See \S\ref{cl:sec}.
+\item \emph{A gap at weak coupling from compactness or positive curvature.} \textbf{Not established.} It was proposed that the compactness of the space and the curvature of the group (an Einstein manifold), together with the structure known at strong coupling and in $\mathbb{CP}^{N-1}$ models, extend the gap to all couplings. A compact box gives a gap at every coupling, but the lower bound vanishes as the box grows. The curvature of $SU(N)$ per link is fixed and the Hessian of the action grows with $\beta$, so the curvature method gives the gap only for $\beta<5N^2/192$ (Corollary~\ref{oc:cor}). \emph{Missing:} an argument at weak coupling that is uniform in the volume and that distinguishes $SU(N)$ from $U(1)$.
 \end{enumerate}
 
 \section{Uniformity checklist}\label{sec:uniformity}

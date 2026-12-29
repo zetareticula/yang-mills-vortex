@@ -27,6 +27,8 @@ for all $R\times T$ rectangles $C$ and all representations $R'$ of nonzero $N$-a
 \begin{proof}
 Theorem~\ref{ow:thm}, with the value from the proof of Proposition~\ref{sz:cert}. The steps are: (1) the box inequality gives the gap $m_0$ and a bound for the number of excited states in all larger boxes (Theorem~\ref{vo:thm}); (2) so the excited partition function $x$ is exponentially small in large boxes, and the twist free energy satisfies $F_\tau\le\log\frac{1+x}{1-x}$ (Theorem~\ref{an:thm}); (3) doubling the plane of the twist turns this into $F_\tau\le Ce^{-\sigma|A|}$ (proof of Theorem~\ref{ow:thm}); (4) a twist free energy of this size gives the area law (Theorem~\ref{vq:thm:main}).
 \end{proof}
+\noindent The bound can be sharpened to $0\le\langle W\rangle\le e^{-\sigma RT}$ for Wilson loops of all sizes, with no perimeter factor (Theorem~\ref{oa:thm}). Under $(\mathrm{AF})$ it gives a static force that is bounded below uniformly in the spacing (Theorem~\ref{oa:cont}).
+
 \noindent The gap alone is not enough for (2) and (3): the box inequality also bounds the number of states. This is why both conclusions come from the box and not one from the other.
 
 \noindent\textbf{What the regime does not contain.} The continuum limit is $\beta\to\infty$. It is not known that $\mathcal R_N$ contains large $\beta$. What is proved for explicit numbers, $\beta\le0.428$ for $SU(2)$, is strong coupling, where a gap and confinement were known before by other methods.
@@ -55,7 +57,9 @@ on the tori of Theorems~\ref{vo:thm}(i) and~\ref{ow:thm}, uniformly in $a$. If i
 Theorem~\ref{fl:thm} gives $\limsup a L_*<\bar\ell$. The box $L_*$ certifies $\Delta\ge\frac{\log(45/43)}{aL_*}$. Proposition~\ref{sz:cert} gives the tension at least $\frac{0.67}{\mathsf k_N^2}\min(\Delta^2,\frac\Delta{aL_*})$ for a certified gap $\Delta$. With $\Delta$ replaced by $\frac{\log(45/43)}{aL_*}$ this is $\frac{0.67\,(0.0454)^2}{\mathsf k_N^2(aL_*)^2}$. The last sentence is Proposition~\ref{prop:contgap}.
 \end{proof}
 
-\paragraph{A second route, with one number.} If $x_{\lceil\ell/a\rceil}$ has a limit $X(\ell)$ as $a\to0$, then $X(\ell_2)<\frac1{90}$ at \emph{one} size $\ell_2$ is enough for the conclusions of Theorem~\ref{st:B} on the lattice, and it is also necessary (Theorems~\ref{lt:route} and~\ref{hs:thm}). This does not need (LF). Existence of the limit and the inequality are OPEN.
+\paragraph{A second route, with one number.} If $x_{\lceil\ell/a\rceil}$ has a limit $X(\ell)$ as $a\to0$, then $X(\ell_2)<\frac1{90}$ at \emph{one} size $\ell_2$ is enough for the conclusions of Theorem~\ref{st:B} on the lattice, and it is also necessary (Theorems~\ref{lt:route} and~\ref{hs:thm}). This does not need (LF). Existence of the limit and the inequality are OPEN. For the lattice conclusions the upper limit is enough and the existence of the limit is not needed (Proposition~\ref{oa:limsup}).
+
+\paragraph{The same problem as one number per scale.} If a box of finite size exists at every coupling, then the box follows the asymptotically free length if and only if the coupling grows by $4Nb_0\log2$ at each doubling of the box, with a total deficit that stays bounded (Theorem~\ref{cl:marg}). The equivalence is PROVED; the bound is OPEN.
 
 \paragraph{Theorems to follow.} These are targets. None of them is proved, and none is claimed.
 \begin{enumerate}[label=\textup{T\arabic*.},leftmargin=*,nosep]

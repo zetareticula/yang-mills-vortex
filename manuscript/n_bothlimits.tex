@@ -1,0 +1,121 @@
+\subsection{The area law through both limits}\label{oa:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard asked whether the certificate $D_3\le\frac1{45}$ gives an area law that is uniform after the infinite-volume and the continuum limit. The answer has three parts: the proof of Theorem~\ref{ow:thm} was re-derived and stands; its bound is too weak for the continuum as it is written; it can be sharpened so that it is uniform. Convergence as $a\to0$ is a separate, open statement.
+
+\paragraph{1. Audit of Theorem~\ref{ow:thm}.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.31\textwidth}p{0.62\textwidth}@{}}
+\hline
+Step & Result of the check\\
+\hline
+Lemma~\ref{ow:A}, constants & $\frac{1.1125}{43}=0.0259\le0.026$; $\ell/2=2^hL$ is a scale of Theorem~\ref{vo:thm}(i)\\
+Lemma~\ref{ow:B} & uses $F_\tau$ small at \emph{two} lengths, from direction $1$ as time; correct\\
+Claim, step (a) & two doublings: $\nu\to\nu^4e^{6X}$, $6X\le0.078$, $e^{0.078}\le1.1$\\
+Claim, step (b) & $F\to4(4F'+8\varepsilon)+8\varepsilon=16F'+40\varepsilon$; $16\cdot4\cdot1.1=70.4$; $(70.4+40)(N-1)^2\le120N^2$\\
+Start & $U_0-\frac{c_N}3\ge\frac{11}2-2\log8=1.34$\\
+Loop bound, Theorem~\ref{vq:thm:main} & exponents $a$, $1-a-p$, $1-p$ are all at least $a$ under the stated condition\\
+Order of limits & the loop is fixed, the tori grow, then all loops are allowed; no condition links loop and box in the limit state\\
+Size of the box & $\ell_0\le\max(2L,2\mathsf k_N/m_0)$; $\mathsf k_N$ depends on $N$ only, not on $\beta$; constant in Lemma~\ref{oa:const}\\
+Perimeter factor & $D_{R'}^{2(R+T)}$: \textbf{not uniform}, see 2\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{2. The defect.} Let a loop have the fixed physical sides $r,t$, so $R=\frac ra$, $T=\frac ta$. The bound of Theorem~\ref{ow:thm} is $N\exp\{\frac{2(r+t)}a\log D_{R'}-\sigma_{\rm phys}\,rt\}$, which tends to $\infty$ as $a\to0$. At every fixed $a$ it gives the string tension, but it says nothing about a loop of fixed physical size in the limit.
+
+\paragraph{3. Three lemmas.} Let $R'$ be a unitary representation of dimension $D$, $W=\frac1D\Tr R'(U_C)$, and $w(R,T)=\langle W_{R\times T}\rangle$, $w(0,T)=w(R,0)=1$, in a limit state of the tori $(2^h\cdot2L)^4$.
+\begin{lemma}[Reflection positivity for rectangles]\label{oa:rp}\emph{(PROVED, for every unitary representation)}
+$w(R,T)$ is real, $w(R,T)\ge0$, and
+\[
+w(p+q,T)^2\le w(2p,T)\,w(2q,T)\qquad p,q\in\tfrac12\mathbb N_0,\ p-q\in\mathbb Z .
+\]
+The same holds in $T$. In particular $w(R,T)^2\le w(R-1,T)\,w(R+1,T)$.
+\end{lemma}
+\begin{proof}
+On a finite torus let $\theta$ be a reflection of direction $1$, in the planes $x_1\in\{0,\frac{s}2\}$ (sites) or in planes through midpoints of links, and $\Theta F(U)=\overline{F(\theta U)}$. For the Wilson weight $\langle F\,\Theta F\rangle\ge0$ for all $F$ that depend on one half only. \emph{Sites:} given the links in the planes, the two halves are independent mirror images. \emph{Links:} the crossing links are set to $\mathbf 1$ by a gauge transformation on one side; a crossing plaquette then has the weight $\exp\{\frac{\beta}{2N}\sum_{ab}(U_{ab}\overline{(\theta U)_{ab}}+\text{c.c.})\}$, which is a sum of terms $F\,\Theta F$ with coefficients $\ge0$. Let the loop have the horizontal extent $[-p,q]$ and let $A_q$ be the holonomy of its part in the right half, from height $0$ to height $T$ in the plane. The left part, run from height $T$ to height $0$, is $(\theta A_p)^{-1}$. As $R'$ is unitary,
+\[
+W=\frac1D\Tr\big(R'(A_q)\,R'(\theta A_p)^{*}\big)=\frac1D\sum_{a,b=1}^{D}F^q_{ab}\;\Theta F^p_{ab},\qquad F^q_{ab}=R'(A_q)_{ab}.
+\]
+The form $(F,G)=\frac1D\sum_{ab}\langle F_{ab}\,\Theta G_{ab}\rangle$ is a sum of $D^2$ positive semidefinite forms, so it is one. Hence $w(2q,T)=(F^q,F^q)\ge0$, which covers all widths (site planes for even, link planes for odd ones), and the Cauchy--Schwarz inequality gives the claim. For $p=0$ the loop has width $0$ and $W=1$. Limits of tori keep all inequalities. The $N$-ality plays no role.
+\end{proof}
+\begin{lemma}[Strict positivity]\label{oa:pos}\emph{(PROVED)}
+Either $w(R,T)>0$ for all $R,T$, or $w(R,T)=0$ for all $R,T\ge1$. For the fundamental representation and $\beta>0$ the first case holds.
+\end{lemma}
+\begin{proof}
+Let $w(R_0,T_0)=0$. From $w(R-1,T_0)^2\le w(R-2,T_0)w(R,T_0)$ one gets $w=0$ at $R_0-1,\dots,1$, and then in $T$ down to $w(1,1)=0$. From $w(2,1)^2\le w(1,1)w(3,1)$, and so on, one gets $w=0$ for all larger $R$ and $T$. For the fundamental representation $w(1,1)$ is the mean plaquette. On every torus it does not decrease with $\beta$, because $\log Z$ is convex. For small $\beta_0>0$ it is at least $c(\beta_0)>0$ uniformly in the torus, by the strong coupling expansion. So it is at least $c(\min(\beta,\beta_0))>0$ in the limit.
+\end{proof}
+\begin{lemma}[The constant]\label{oa:const}\emph{(PROVED)}
+Let $D_3(\beta;L)\le\frac1{45}$, and $m_0$, $\ell_0$, $c_N$, $\mathsf k_N$ as in Theorem~\ref{ow:thm}. The bound of that theorem holds with
+\[
+\sigma_L=\frac1{\ell_0^2}\Big(\frac{m_0\ell_0}2-2\log8-\frac{c_N}3\Big)\ \ge\ \frac{0.67}{\mathsf k_N^2}\min\Big(m_0^2,\frac{m_0}L\Big).
+\]
+For $L=L_*(\beta)$: $\sigma_L\ge\dfrac{0.0013}{\mathsf k_N^2L_*^2}$.
+\end{lemma}
+\begin{proof}
+The proof of Theorem~\ref{ow:thm} gives $\nu_*(B_j)\le e^{-U_j}$ with $U_j\ge4^j(U_0-\frac{c_N}3)$, $U_0=\frac12m_0\ell_0-2\log8$, on a plane of area $4^j\ell_0^2$. This is the exponent $\sigma_L$; the theorem states only the weaker $\ell_0^{-2}$. It is available for every loop to which the theorem applies: the loop enters only through Theorem~\ref{vq:thm:main}, $|\langle W\rangle|\le ND^{2(R+T)}\nu_*(B_j)^{RT/(4^j\ell_0^2)}$, for every representation of nonzero $N$-ality and every $j$ with $2RT+2(R+T)\le4^j\ell_0^2$, and $\nu_*(B_j)^{1/(4^j\ell_0^2)}\le e^{-\sigma_L}$ for every $j$. With $y=m_0\ell_0\ge\mathsf k_N$ the bracket is at least $1.34\,\frac y{\mathsf k_N}$, since it is linear in $y$, negative at $0$, and at least $1.34$ at $\mathsf k_N$. So $\sigma_L\ge\frac{1.34}{\mathsf k_N}\frac{m_0}{\ell_0}$. If $\ell_0=2L$, this is $\frac{0.67}{\mathsf k_N}\frac{m_0}L$. If $\ell_0>2L$, minimality gives $\ell_0<\frac{2\mathsf k_N}{m_0}$ and $\sigma_L\ge\frac{0.67}{\mathsf k_N^2}m_0^2$. For $L_*$, $m_0L_*\ge\log\frac{45}{43}>0.0454$, and $0.67\cdot0.0454^2=0.00138$. No rounding enters: $L_*$ is an integer, and $\ell_0$ is defined by integers. (With $\ell_0^{-2}$ alone the last constant would be false; for $SU(2)$ one gets only $0.00087$. An earlier draft of this section had this error. The two bounds were also compared numerically for $N=2,3,5,10,50$.)
+\end{proof}
+
+\paragraph{4. The repair.}
+\begin{theorem}[Area law without a prefactor]\label{oa:thm}\emph{(PROVED)}
+Let $N\ge2$, $\beta>0$ and $D_3(\beta;L)\le\frac1{45}$ for one $L$. In every limit state of the tori $(2^h\cdot2L)^4$, for every representation of nonzero $N$-ality and \emph{all} $R,T\ge1$,
+\[
+0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}.
+\]
+In the fundamental representation the left inequality is strict. In a general representation $w$ is either positive for all $R,T$ or identically zero. If $w>0$, the static potential \[V(R)=\lim_{T\to\infty}-\tfrac1T\log w(R,T)\] exists, is concave, and
+\[
+V(R_2)-V(R_1)\ \ge\ \sigma_L\,(R_2-R_1)\qquad\text{for all }0\le R_1<R_2 .
+\]
+\end{theorem}
+\begin{proof}
+If $w=0$ there is nothing to prove. Let $w>0$, $\phi=-\log w$. By Lemma~\ref{oa:rp} $\phi$ is concave in $R$ and in $T$, and it vanishes at $0$. So $\frac{\phi(R,T)}{RT}\ge\frac{\phi(R'',T'')}{R''T''}$ for $R''\ge R$, $T''\ge T$, and by Theorem~\ref{ow:thm} with Lemma~\ref{oa:const} the right side is at least $\sigma_L-\frac{\log N}{R''T''}-2\log D\big(\frac1{R''}+\frac1{T''}\big)$. Let $R'',T''\to\infty$. \emph{Potential:} $\frac{\phi(R,T)}T$ does not increase in $T$ and is at least $\sigma_LR$, so the limit exists; no transfer matrix with sources is needed. $V$ is concave as a limit of concave functions, $V(0)=0$, $V(R)\ge\sigma_LR$. For a concave function $\frac{V(R_2)-V(R_1)}{R_2-R_1}\ge\lim_R\frac{V(R)}R\ge\sigma_L$.
+\end{proof}
+
+\paragraph{5. Both limits.}
+\begin{theorem}[Uniform static force]\label{oa:cont}\emph{(PROVED implication; hypotheses open)}
+Let $\beta(a)$ be a trajectory with $\limsup_{a\to0}aL_*(\beta(a))<\bar\ell$ (that is $(\mathrm{AF})$; equivalently $\overline X(\ell_2)<\frac1{90}$ for one $\ell_2$, Proposition~\ref{oa:limsup}). Let $V_a(r)$ be the static potential in physical units in the limit states of Theorem~\ref{oa:thm}, and $\sigma_*=\frac{0.0013}{\mathsf k_N^2\bar\ell^2}$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For all small $a$ and \emph{all} $r_1<r_2$ in $a\mathbb N$: $V_a(r_2)-V_a(r_1)\ge\sigma_*(r_2-r_1)$. The constant does not depend on $a$, on the volume or on $r_1,r_2$.
+\item If in addition the force is bounded at one distance, $\frac{V_a(2r_a)-V_a(r_a)}{r_a}\le C$ for small $a$, with $r_a=a\lceil\frac{r_0}a\rceil$ (this is $(\mathrm{Fo}_\ell)$ of Corollary~\ref{rd:o7}), let $V_a$ also denote the piecewise linear interpolation. Then a subsequence of $V_a(r)-V_a(2r_a)$ converges, uniformly on compact subsets of $(2r_0,\infty)$, to a concave function $V$ with
+\[
+\sigma_*\,(r_2-r_1)\ \le\ V(r_2)-V(r_1)\ \le\ C\,(r_2-r_1),\qquad 2r_0<r_1<r_2 .
+\]
+So the limit potential rises linearly, with a string tension in $[\sigma_*,C]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Apply Theorem~\ref{oa:thm} at $\beta(a)$ with $L=L_*$, for which $\sigma_La^{-2}\ge\frac{0.0013}{\mathsf k_N^2(aL_*)^2}\ge\sigma_*$ (Lemma~\ref{oa:const}), and $V_a(r)=a^{-1}V(\frac ra)$. (ii) By concavity all slopes to the right of $2r_a$ are at most $C$, and by (i) at least $\sigma_*$. The interpolation is concave with the same bounds for its slopes. So the functions are uniformly Lipschitz there and vanish at $2r_a\to2r_0$. Use the theorem of Arzel\`a and Ascoli; concavity and the two bounds pass to the limit.
+\end{proof}
+\noindent So the answer to the question is \emph{yes, for the lattice theories uniformly in $a$, in the order: volume first, then $a\to0$}. The potential of the limit is confining if the limit exists in the sense of (ii). What is not shown: $(\mathrm{AF})$ itself; the upper bound $(\mathrm{Fo}_\ell)$; that $V$ is the potential of a continuum theory constructed from local fields, with $a\to0$ taken at fixed volume first. This exchange of limits is the condition (OL) of Remark~\ref{rem:OLaudit}, which the mass gap needs as well.
+
+\paragraph{6. Two remarks on the plan.} (a) \emph{Infinite volume is not a further step.} The gap at one box is not the final bound: Theorem~\ref{vo:thm} transports it to all larger tori with the \emph{same} constant $m_0$. So $\liminf_{\ell}\liminf_a$ of the gap is at least $\frac{\log(45/43)}{\bar\ell}$. (b) \emph{A twist cost that grows with the area is not an independent route.} It contradicts the certificate, which forces $F_\tau\to0$ (Theorem~\ref{an:thm}); the proof in 1 uses exactly this.
+
+\paragraph{7. The existence of the limit $X(\ell)$ is not needed.} For the lattice conclusions only an upper limit matters.
+\begin{proposition}\label{oa:limsup}\emph{(PROVED)}
+Let $\overline X(\ell)=\limsup_{a\to0}x_{\lceil\ell/a\rceil}(\beta(a))\in[0,\infty]$. (The extended-real upper limit always exists; it may be $+\infty$.) Then $(\mathrm{AF})$ holds if and only if $\overline X(\ell_2)<\frac1{90}$ for one $\ell_2$. If this fails, then $\overline X(\ell)\ge\frac1{90}$ for \emph{every} $\ell$.
+\end{proposition}
+\begin{proof}
+If $\overline X(\ell_2)<\frac1{90}$, then $x_{\lceil\ell_2/a\rceil}<\frac1{90}$ for small $a$, so $D_3<\frac1{45}$ and $aL_*\le\ell_2+a$. If $(\mathrm{AF})$ holds, $x_{\lceil\ell/a\rceil}\le e^{0.001}-1$ for $\ell\ge2^7\bar\ell$ and small $a$ (proof of Theorem~\ref{lt:route}). The last sentence is the negation.
+\end{proof}
+\begin{proposition}[One lattice and a summable error]\label{oa:ss}\emph{(PROVED implication; hypothesis open)}
+Let $a_k=2^{-k}a_0$, $L_k=2^kL_0$, $g_k=\log(1+x_{L_k}(\beta(a_k)))$: the same physical box at finer and finer spacings. If $g_{k+1}\le g_k+\varepsilon_k$ for all $k\ge K$, and
+\[
+g_K+\sum_{k\ge K}\varepsilon_k<\log\tfrac{91}{90},
+\]
+then $x_{L_k}(\beta(a_k))<\frac1{90}$ for all $k\ge K$, uniformly.
+\end{proposition}
+\begin{proof}
+Sum the inequalities.
+\end{proof}
+\noindent So the problem can be split into one base-scale certificate, a rigorous bound of $g_K$ at one coupling, and one comparison of neighbouring spacings with \emph{summable, explicit} errors. The comparison is the place for the renormalization group: one blocking step turns $g_{k+1}$ into the same quantity for an effective action on the lattice of $g_k$, exactly. The error is the effect of the difference between this action and the Wilson action at $\beta(a_k)$. Perturbation theory suggests $\varepsilon_k$ of order $\frac1{k^2}$ from the scale and of order $4^{-k}$ from the action (HEURISTIC). A bound of this kind with constants is OPEN. It is the central missing estimate. (For other spacings than $2^{-k}a_0$ one needs it for all $a_0$ in $[\frac12,1]$ times a fixed value.)
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+$D_3\le\frac1{45}$ in one box $\Rightarrow$ $0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}$ for all loops, no prefactor & PROVED\\
+$(\mathrm{AF})$ $\Rightarrow$ static force at least $\sigma_*$ at all distances, uniformly in $a$ and the volume & PROVED\\
+$(\mathrm{AF})$ and $(\mathrm{Fo}_\ell)$ $\Rightarrow$ linearly rising limit potential along a subsequence & PROVED\\
+$\overline X(\ell_2)<\frac1{90}$ at one size $\Leftrightarrow$ $(\mathrm{AF})$; existence of a limit not needed & PROVED\\
+$\overline X(\ell_2)<\frac1{90}$; $(\mathrm{Fo}_\ell)$; (OL); nontrivial continuum theory & OPEN\\
+\hline
+\end{tabular}
+\end{center}

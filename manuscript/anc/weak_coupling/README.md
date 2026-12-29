@@ -16,4 +16,6 @@ cd relative && g++ -O3 -march=native -ffp-contract=off -o rel_cert rel_cert.cpp 
 
 Each takes a few minutes on one core and ends with `PROVED`. Controls that must fail: `./fibre_cert 0.6 0 1` and `./rel_cert 1.3 4095 4096`. To use `xcheck.py` or `xrel.py`, first compile the program with `-DDUMP -o dump` in the same folder.
 
+`lifting/scripts/cert.py` (added in r32; about 15 seconds) covers three blocking levels of the linearized minimizer bound in Section 19. It uses floating point and no interval arithmetic. Run it in its own folder.
+
 The programs have not been reproduced independently.

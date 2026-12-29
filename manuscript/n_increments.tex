@@ -1,0 +1,65 @@
+\subsection{Which parts of the increment programme can be closed}\label{cl:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard proposed to close four items: (1) summability of the local increments after tuning the marginal coupling, (2) uniform finite-size sensitivity, (3) summable winding terms, (4) the condition $(\mathrm{R2}')$ for $SU(N)$. Result: (2) and (3) are proved in the Dobrushin region of the blocked action, and there the increments are not needed at all. (1) and (4) are open. They cannot be closed by the arguments available so far, for the reasons in 1.
+
+\paragraph{1. Two obstructions to closing them in general.}
+\emph{(a) $U(1)$.} The two-geometry identity, the blocking identity and reflection positivity hold for lattice $U(1)$ word for word. That theory has no gap at weak coupling, so by Theorem~\ref{vo:thm} $D_3(\beta;L)>\frac1{45}$ for all $L$ there. A proof of (1)--(4) that nowhere uses that the group is non-abelian would be false.
+
+\emph{(b) Summable is not enough, also with asymptotic freedom.} In the family of K.~Whitford-Pollard, $D(\beta;L)=\frac1{43}e^{-L/\xi(\beta)}$, $\xi=e^{c\beta}$, take $\beta_k=b\,k\log2$ and $L_k=2^kL_0$. Then $D_k=\frac1{43}\exp(-L_02^{k(1-cb)})$. For $cb=1.2$, $L_0=0.3$ (in units in which $L$ need not be an integer) the base value is $0.0172<\frac1{45}$, the increments are positive and geometrically summable, and $D_k\to\frac1{43}>\frac1{45}$. This is an abstract family and not the Wilson theory. It shows that a passed base certificate and summable increments do not give the conclusion by themselves. The \emph{size} of the sum against the margin decides.
+
+\paragraph{2. The convention for local and winding terms.} Use the free-boundary terms $\Phi_{k,X}$ of \S\ref{ce:sec}: suppose that $S_k=\sum_X\Phi_{k,X}$ on every torus, up to a constant per site, where $\Phi_{k,X}$ depends only on the set $X$ and not on the torus as long as $\operatorname{diam}X<\frac L4$. (This is part of the hypotheses below. Sets that wind around the torus have a larger diameter.) Fix $r=\lfloor\frac L4\rfloor$. \emph{Local} are the terms with $\operatorname{diam}X<r$; they are identical on $\mathbb T_1$ and $\mathbb T_2$. \emph{All other terms} belong to $\omega$. The rule is the same for all $k$, both tori and all $t$. (That section blocks by a factor $3$; then $2^k$ is replaced by $3^k$ below.) Let $\|\Phi\|_\gamma=\sup_l\sum_{X\ni l}e^{\gamma\operatorname{diam}X}\|\Phi_X\|_\infty$, $l$ links.
+
+\paragraph{3. Items (2) and (3) in the Dobrushin region.} Say that an action is in the region $\mathcal D(\alpha,m,\gamma,A)$, $\alpha<1$, $0<m\le\gamma$, if it has such a representation with $\|\Phi\|_\gamma\le A$ and the bound $\alpha_m(\Phi)\le\alpha$ of Lemma~\ref{w:lem:dobcov} holds, uniformly for all tori. The region is convex and contains $0$.
+\begin{theorem}\label{cl:dob}\emph{(PROVED; the entry into the region is an hypothesis)}
+Let $S,S'\in\mathcal D(\alpha,m,\gamma,A)$, $\delta=S'-S$ and $L\ge8$. Then
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the winding part satisfies $\sup_t|\langle\omega^{(2)}\rangle_{2,t}-2\langle\omega^{(1)}\rangle_{1,t}|\le128\,L^4e^{-\gamma(L/4-1)}\|\delta\|_\gamma$;
+\item the local part satisfies $16L^4\sup_t|\langle d\rangle_{2,t}-\langle d\rangle_{1,t}|\le\frac{1024\,A}{1-\alpha}L^4e^{-m(L/4-1)}\|\delta\|_\gamma$;
+\item for every blocked action $S_k\in\mathcal D(\alpha,m,\gamma,A)$, without any increments,
+\[
+D_3(\beta;2^kL)\ \le\ \Big(\frac{1024A}{1-\alpha}+128\Big)A\;L^4\,e^{-m(L/4-1)} .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) On $\mathbb T_i$ there are $4|\mathbb T_i|$ links, and the terms with $\operatorname{diam}X\ge r\ge\frac L4-1$ have total norm at most $4|\mathbb T_i|e^{-\gamma r}\|\delta\|_\gamma$. Add $16L^4$ and $2\cdot8L^4$ sites.
+
+(ii) The path stays in the region by convexity. Let $x$ be a site and $\Lambda$ the ball about $x$ of radius $R=\lfloor\frac{L-1}2\rfloor$, which embeds in both tori. The observable $d$ (the local terms assigned to $x$) lives within distance $r$ of $x$, and the sum of its oscillations is at most $8\|\delta\|_\gamma$ ($4$ links per site). Condition both measures on arbitrary fields outside $\Lambda$. The one-link conditional laws at $l\in\Lambda$ then differ only through terms that leave $\Lambda$ or have diameter at least $r$; their total-variation distance is at most $b_l\le4A\big(e^{-\gamma\operatorname{dist}(l,\Lambda^c)}+e^{-\gamma r}\big)$. Dobrushin's comparison theorem with $\sum_{l'}D_{ll'}e^{m\,d(l,l')}\le\frac1{1-\alpha}$ gives a difference of the means of at most $8\|\delta\|_\gamma\cdot\frac{4A}{1-\alpha}\big(e^{-m(R-r)}+e^{-mr}\big)$, and $R-r$, $r\ge\frac L4-1$. Average over the outer fields and multiply by $16L^4$.
+
+(iii) Use Theorem~\ref{rg:id} with the reference action $S=0$, for which $D[0]=0$, and $\Delta=S_k$. The path $tS_k$ is in the region. Apply (i) and (ii) with $\|\delta\|_\gamma\le A$.
+\end{proof}
+\noindent So in this region (2) and (3) are proved, with constants that are uniform in $k$ and $t$. Part (iii) shows more: there one takes $L$ large, $D_3\le\frac1{45}$ follows at once, and items (1) and (4) are superfluous. This is another proof of the implication of Theorem~\ref{eh:thm:full}. The difficulty is therefore not in the sensitivity or the winding terms by themselves. It is that nobody has shown that $S_k$ \emph{enters} such a region at a depth $k$ with $2^ka$ bounded. Outside of it a uniform bound of $\theta_k$ is a statement about decay of correlations at coupling of order one, which is what one wants to prove. This is the circularity named in the proposal.
+
+\paragraph{4. The marginal component, isolated exactly.} Let $\beta_1$ be fixed, $a(\beta)$ continuous and decreasing on $[\beta_1,\infty)$, and
+\[
+\beta^*_k=\sup\{\beta\ge\beta_1:\ L_*(\beta')\le2^k\text{ for all }\beta'\in[\beta_1,\beta]\}.
+\]
+\begin{theorem}[One number per scale]\label{cl:marg}\emph{(PROVED)}
+Suppose $a(\beta)\to0$ as $\beta\to\infty$, $L_*$ is bounded on compact sets, and $\beta_k^*<\infty$ for all $k$. Let $k_0$ be such that $L_*(\beta_1)\le2^{k_0}$; all $k$ below are at least $k_0$. Then $(\mathrm{AF})$ holds if and only if $\sup_k2^k\,a(\beta_k^*)<\infty$. For $a(\beta)=\Lambda^{-1}e^{-\beta/b}$ this says that the total deficit is bounded:
+\[
+\sup_{k>k_0}\ \sum_{k_0\le j<k}\Big(b\log2-(\beta^*_{j+1}-\beta^*_j)\Big)<\infty,\qquad b=4Nb_0 .
+\]
+\end{theorem}
+\begin{proof}
+Since $L_*$ is bounded on compact sets, $\beta_k^*\to\infty$. If $(\mathrm{AF})$ holds, then $aL_*\le\bar\ell$ on $[\beta_1,\infty)$ for some $\bar\ell$, because $aL_*$ is bounded on compact sets. If $a(\beta)\ge2^{-k}\bar\ell$, then $L_*(\beta')\le2^k$ for all $\beta'\in[\beta_1,\beta]$, so $\beta_k^*\ge\beta$ and $a(\beta_k^*)\le2^{-k}\bar\ell$ (for large $k$). Conversely let $2^ka(\beta_k^*)\le\bar\ell$ for all $k$. For $\beta_k^*<\beta<\beta_{k+1}^*$ one has $L_*(\beta)\le2^{k+1}$ and $a(\beta)\le a(\beta_k^*)\le2^{-k}\bar\ell$, so $aL_*\le2\bar\ell$; at $\beta=\beta^*_{k+1}$ itself take $\beta'\uparrow\beta^*_{k+1}$: some fixed $L\le2^{k+1}$ has $D_3(\beta';L)\le\frac1{45}$ along a sequence, hence also at the limit, because $D_3(\cdot;L)$ is continuous. The last formula is $\log(2^ka(\beta^*_k))$ written as a telescoping sum.
+\end{proof}
+\noindent (That $L_*$ is finite and bounded on compact sets for all $\beta$ is itself open; it is condition $(\mathrm Q)$ of \S\ref{rd:sec}.) So the renormalization condition can be ``$D_3=\frac1{45}$'': with this tuning the box is fixed by definition and the whole problem sits in the marginal coordinate. The theorem says what has to be shown for it: \emph{when the box doubles, the bare coupling $\beta$ has to grow by the asymptotically free amount $b\log2$, up to errors with a bounded sum.} (With the two-loop formula for $a$ the statement is the same with the corresponding amounts.) In the family of 1(b) $\beta^*_{j+1}-\beta^*_j\to\frac{\log2}c$, and the condition is $cb\le1$. This is a step-scaling function, a quantity that simulations measure routinely.
+
+\paragraph{5. The condition with all quantifiers.} Let $s\in[0,1)$ be the offset, $a(\beta_{k,s})=2^{-k-s}a_*$, and $d_k=c_k\mathcal O+d_k^{\rm irr}$ with $\mathcal O$ the marginal operator (block plaquette action), $c_k$ fixed by a renormalization condition that is stated beforehand. There is no relevant local gauge-invariant operator besides the identity, which cancels. The budget is, uniformly in $s$,
+\[
+(\mathrm{R2}'')\quad \sum_{k\ge K}\Big[16L^4\big(\theta^{\mathcal O}_{k,s}|c_{k,s}|+\theta^{\rm irr}_{k,s}\|d^{\rm irr}_{k,s}\|\big)+\varpi_{k,s}\Big]\le\frac1{45}-D_3(\beta_{K,s};2^KL)-\eta,\qquad\eta>0,
+\]
+with $\theta,\varpi$ bounds for all $t\in[0,1]$. It implies $(\mathrm{AF})$ on the full trajectory (PROVED implication). A bound of the signed partial sums is enough. All four sequences are OPEN for $SU(N)$ on the trajectory.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+(2) sensitivity and (3) winding terms, blocked actions in $\mathcal D(\alpha,m,\gamma,A)$ & PROVED\\
+(2) and (3) for $SU(N)$ on the trajectory & OPEN (entry)\\
+(1) contraction of the irrelevant part, with constants, down to coupling of order one & OPEN\\
+(1) marginal part $\Leftrightarrow$ bounded total deficit of $\beta^*_{k+1}-\beta^*_k$ & equivalence PROVED, bound OPEN\\
+Base certificate and summable increments alone $\Rightarrow$ $(\mathrm{AF})$, as a general implication (abstract family, not the Wilson theory) & DISPROVED\\
+(4) $(\mathrm{R2}')$, $(\mathrm{R2}'')$ for $SU(N)$; $(\mathrm{AF})$; gap and confinement in the continuum & OPEN\\
+\hline
+\end{tabular}
+\end{center}
