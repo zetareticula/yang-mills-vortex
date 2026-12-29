@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r33 (2026-12-29) · 886 pages · [PDF](release/yang-mills-v35-r33.pdf) · [single-file LaTeX](release/yang-mills-v35-r33-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r33 (2026-12-29) · 890 pages · [PDF](release/yang-mills-v35-r33.pdf) · [single-file LaTeX](release/yang-mills-v35-r33-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The unconditional theorems
 
@@ -24,24 +24,30 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 - The response of the excited spectrum to the coupling is a difference of two mean plaquettes (Theorem 20.290).
 - Flowed Wilson loops have subsequential reflection-positive continuum limits (Proposition 15.44).
 
+**A scaling limit with a gap and confinement (Theorems 20.316 and 20.319).** Measure lengths by the size of the good box, and let β approach β_c, the first coupling (possibly infinite) at which no box is good. For N prime the lattice spacing then tends to zero while the gap stays at least 0.045 and Wilson loops keep a uniform area law, with no hypothesis. In finite volume every limit has a Hilbert space larger than the vacuum. The value of β_c, a state of finite energy, and the relation to the asymptotically free length are open.
+
 **At strong coupling, with explicit constants.** A mass gap for β < 5N²/192 (Corollary 20.219) and string tension at least 4.7 for β ≤ 3×10⁻⁵ (Theorem 14.24).
 
 ## Toward the continuum
 
-The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. All open problems are listed in one place, Appendix A.1.
+The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.53 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.55 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
-We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. We prove unconditionally, at strong coupling and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ in lattice units for $\beta\le3\times10^{-5}$. We also prove unconditionally (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops, and (v) for every $N$ and every coupling, that a single inequality between the partition functions of two finite boxes gives both a mass gap uniform in the volume and an area law, with explicit constants. For $SU(2)$ the inequality is verified for $\beta\le0.428$. The machinery combines cluster expansions, reflection positivity, an exact renormalization-group blocking map that preserves the twist ratio, transfer-matrix and partition-function bounds on finite tori, and logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. The continuum limit is the goal of the program: there, both properties are reduced to the same inequality in one box of bounded physical size, which we pose as an open problem.
+We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. We prove unconditionally, at strong coupling and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ in lattice units for $\beta\le3\times10^{-5}$. We also prove unconditionally (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops, and (v) for every $N$ and every coupling, that a single inequality between the partition functions of two finite boxes gives both a mass gap uniform in the volume and an area law, with explicit constants. For $SU(2)$ the inequality is verified for $\beta\le0.428$. The machinery combines cluster expansions, reflection positivity, an exact renormalization-group blocking map that preserves the twist ratio, transfer-matrix and partition-function bounds on finite tori, and logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. For $N$ prime it follows, with no further hypothesis, that lattice theories exist whose spacing tends to zero in units of the box, with a uniform mass gap and a uniform area law. The continuum limit of Yang–Mills theory is the goal of the program: there, both properties are reduced to the same inequality in one box of bounded physical size, which we pose as an open problem.
 
 ## New in r33
 
-- The paper opens with its unconditional theorems, U1 to U11.
+- The paper opens with its unconditional theorems, U1 to U13.
 - Status labels are removed from theorem headings. A theorem that needs a hypothesis names it in its text.
 - The open problems are collected once, in Appendix A.1, instead of at the end of every section.
-- No theorem, proof or number is changed.
+- **Section 20.54.** A scaling limit with a uniform gap and a uniform area law, in units of the box, without the earlier hypothesis (Q). It holds in the same way for U(1), so it does not prove the continuum gap of Yang–Mills theory. The section also notes that (Q) is expected to fail for larger N, because of a first-order transition seen in simulations.
+- **Section 20.55.** The conditions (O1)–(O7), (P1′), (P2), (J1)–(J5) compared with all results: five problems are left.
+- No earlier theorem, proof or number is changed.
+
+Sections 20.54 and 20.55 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r32
 

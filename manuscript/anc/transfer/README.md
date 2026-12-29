@@ -30,6 +30,7 @@ Programs for Sections 20.17-20.43. They are tests, not proofs.
 - one-box-certificates/: SU(2) on the smallest box. verify.py with certificate.json (beta up to 0.387) and verify-averaged.py with certificate-averaged.json (beta up to 0.428) use only integers and fractions from the standard library. averaged-box.py with gauge-tree.txt: interval arithmetic (mpmath, numpy). make-certificate*.py: how the certificates were made; floating point only proposes the vector that is then checked. averaged-box-tests.py: exact tests on a cycle of four links.
 - all-volumes-tests.py: exact test (2D Ising) of the splitting inequality with unequal pieces.
 - averaged-gradient-test.py: exact test of the gradient bound with the odd sites integrated.
+- scaling/: tests for Sections 20.54 and 20.55; see the README there.
 - comparison/: programs and data for Sections 20.51 to 20.53; see the README there.
 - response/: programs and data for Sections 20.44 to 20.50; see README.txt there.
 - one-box-certificates/four-cycle-test.py, ising-test.py: two further exact tests of the bounds behind Sections 20.37 and 20.38.

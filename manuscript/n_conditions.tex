@@ -1,0 +1,68 @@
+\subsection{The conditions (O1)--(O7), (P1$'$), (P2), (J1)--(J5) after the finite-box theorem}\label{lc2:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. This section compares every named condition with the results of releases r17 to r33 and with \S\ref{su:sec}, and replaces the list of \S\ref{rd:sec}, no.~6. ``In box units'' means: along $\beta\uparrow\beta_{\rm c}$, with $a=1/\Lambda(\beta)\to0$, as in Theorem~\ref{su:thm}, where no hypothesis is left. ``On the trajectory'' means $\beta\to\infty$ with $a$ the asymptotically free spacing. $N$ is as in Theorem~\ref{su:thm}.
+
+\paragraph{1. The variance half of \textup{(O6)} closes in box units.} Theorem~\ref{ob:thm:var} needed one input in infinite volume, the decay of loops with the area. For bare loops the area law without prefactor supplies it. In finite volume the theorem needs nothing, and the gap is now uniform.
+\begin{theorem}[Limits with a gap that are not $\C\Omega$]\label{lc2:var}
+In box units, along every sequence $\beta_j\uparrow\beta_{\rm c}$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Finite volume, flowed loops.} Fix a spatial torus with sides $4\cdot2^{k_i}$ and $\tau>0$, and let the algebra contain the winding loops of Theorem~\ref{ob:thm:var}(ii). Every subsequential limit has $\mathscr H^\tau\ne\C\Omega$ and $\Spec(H)\subset\{0\}\cup[0.045,\infty)$. It is in class \textup{(c)} of Corollary~\ref{w:cor:classify}.
+\item \emph{Infinite volume, bare loops.} Let $n>N^2$ and let $r,t$ be dyadic. In the limit states of Theorem~\ref{su:thm}\textup{(iii)}, for one of the rectangles $R\times t$ with $R\in\{r,2r,\dots,(n-1)r\}$ in the fundamental representation,
+\[
+\operatorname{Var}W_{R\times t}\ \ge\ \frac{n-N^2}{N^2(n-1)}-e^{-2\sigma_*rt},
+\]
+uniformly in $\beta$. For $rt$ large this is positive, so the limits of the bare dyadic loops are not constant either.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By Theorem~\ref{ob:thm:var}(ii) one of finitely many winding loops has mean $0$ and variance at least $\frac1{N^2+N+1}$, at every $\beta$ and $\tau$. This passes to the limit and excludes $\C\Omega$. The gap on this torus is at least $0.045$ on the full Hilbert space, winding loops included (Theorem~\ref{su:thm}(i)), and passes to the limit by Proposition~\ref{w:prop:limits}(b).
+(ii) In a plane of the slice let $C_i$ start at a point $p$, run $ir$ in the first direction, $t$ in the second, and return along the opposite sides, the last one from $p+te_2$ to $p$. In $C_iC_j^{-1}$ the common side and the common part of the upper side are passed forth and back and cancel. What is left is, up to its starting point, the boundary of a rectangle $|i-j|r\times t$. By Theorem~\ref{su:thm}(iii) its mean is in $[0,e^{-\sigma_*rt}]$. Apply Theorem~\ref{ob:thm:var}(i) with $\tau=0$, average over the pairs, and subtract the square of the mean.
+\end{proof}
+\noindent\emph{Scope.} This excludes a constant limit. It does not exclude $T_t=0$ on $\Omega^\perp$ for $t>0$, a limit in which everything except the vacuum has infinite energy, as at $\beta=0$. That is the energy half, next.
+
+\paragraph{2. The energy half, and the upper bound of the mass, become one number.}
+\begin{proposition}[Upper bound of the gap from the finite-size function]\label{lc2:up}
+Let $\Lambda=\Lambda(\beta)\ge4$ and $h_\beta(\frac14)=D_3(\beta;\frac\Lambda4)$. The gap of the transfer matrix on the spatial torus $\Lambda^3$ is, in units of $\Lambda$, at most
+\[
+4\big(64\,h_\beta(\tfrac14)+4.5\big).
+\]
+Hence, if $h_\beta(\frac14)$ is bounded along a sequence $\beta_j\uparrow\beta_{\rm c}$, then \hlink{hyp:NT}{(NT$_\ell$)} holds along it in box units, and there is a state with energy bounded above.
+\end{proposition}
+\begin{proof}
+Put $q=\frac\Lambda4$, $d=D_3(\beta;q)$, and let $\alpha_s$ be the supremum of $\mathsf D(q;M)$ over tori $M$ with sides in $\{2q,4q\}$, at most $s$ of them $4q$. The splitting in the proof of Theorem~\ref{vo:thm}, used once, gives $\alpha_s\le2^sd+\sum_{t=1}^s2^tE_{s-t}$, where $E_j$ is the supremum of $\log(1+x_n)$ over $n\ge2q$ and the same tori with at most $j$ long sides. As $x_n$ decreases in $n$ and $\log(1+x_q)\le\mathsf D(q)$ (proof of Lemma~\ref{vo:X}; no smallness is used), $E_j\le\alpha_j$. So $\alpha_0=d$, $\alpha_1\le4d$, $\alpha_2\le16d$, $\alpha_3\le64d$, and $\log(1+x_q(\Lambda^3))\le64d$. By minimality of $\Lambda$, $D_3(\beta;2q)>\frac1{45}$, so $x_{2q}(\Lambda^3)>e^{1/90}-1>e^{-4.5}$. Lemma~\ref{rd:up} with $n=2q$, $n'=q$ gives $m\le\frac1q(64d+4.5)$. The last statement is the second part of that lemma.
+\end{proof}
+\noindent So $(\mathrm S)$ of Theorem~\ref{rd:two} can be replaced by: \emph{the box quantity one quarter of the way is bounded.} It is of the same kind as (BD). With it, the finite-size function $h_\beta$ controls the gap from both sides, on tori of different sizes: $h_\beta(1)\le\frac1{45}$ from below on sides $4\cdot2^{k_i}$, and $h_\beta(\frac14)\le C$ from above on sides $1$. It fails if the box quantity jumps from arbitrarily large values to $\frac1{45}$ within two doublings.
+
+\paragraph{3. \textup{(P1$'$)} and \textup{(P2)}.} (P1$'$) is uniform clustering (Theorem~\ref{w:thm:P1clus}), so in box units it is a theorem, on tori with sides in $2^{12}\mathbb N$. (P2) is not an estimate (Theorem~\ref{ca:eq}): its content is the charged area bound (AL). The finite-box theorem proves (AL) for planar rectangles. It does not prove (AL) for all charged observables and for products of two, for instance for two distant parallel loops with opposite orientation, where (AL) asks for decay with the area of the tube between them. So (P1$'$) and (P2) \emph{for one common family and all sources} remain unproved. They are no longer needed for their purpose: the conclusions (i)(a)--(c) of Theorem~\ref{thm:final} hold in box units directly, by Theorem~\ref{su:thm}, for planar rectangles in (c), and (i)(d) on the tori of Proposition~\ref{su:flux}.
+
+\paragraph{4. The ledger.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.09\textwidth}p{0.36\textwidth}p{0.47\textwidth}@{}}
+\hline
+Condition & In box units & On the trajectory\\
+\hline
+(P1$'$) & \textbf{closed}: Theorem~\ref{su:thm}(ii) & follows from $(\mathrm{AF})$ (Corollary~\ref{vo:G})\\
+(P2) & \textbf{closed} as a condition: Theorems~\ref{mk:thm:closed}, \ref{ca:eq} & the same\\
+(O1) & \textbf{not needed} & becomes $(\mathrm{AF})$: one number per scale (Theorem~\ref{cl:marg})\\
+(O2) & \textbf{not needed}: Theorem~\ref{su:thm} & becomes $(\mathrm{AF})$; along some $\beta_j\to\infty$, in box units, $\mathcal R_N$ unbounded is enough (Theorem~\ref{su:seq})\\
+(O3) & \textbf{closed}: Theorems~\ref{vo:thm}, \ref{oa:thm} & \textbf{closed}\\
+(O4) & \textbf{closed}: as (P2) & \textbf{closed}\\
+(O5) & clustering and a unique vacuum \textbf{closed} (Theorem~\ref{su:thm}(iv)); Euclidean invariance and local fields: problem & the same with $(\mathrm{AF})$\\
+(O6) & variance half \textbf{closed} (Theorem~\ref{lc2:var}); energy half: $h_\beta(\frac14)$ bounded & the same with $(\mathrm{AF})$\\
+(O7) & lower bounds \textbf{closed}; upper bound of the mass: $h_\beta(\frac14)$ bounded; of the tension: $(\mathrm{Fo}_\ell)$ & the same with $(\mathrm{AF})$\\
+(J1) & \textbf{not needed} & \textbf{not needed}; replaced by the budget $(\mathrm{R2}'')$ or $(\mathrm{AF})$\\
+(J2) & \textbf{not needed}: the gap holds on the full Hilbert space & \textbf{not needed}\\
+(J3) & \textbf{closed}: the scale is $\Lambda(\beta)$ & becomes $(\mathrm{AF})$\\
+(J4) & as (O6), (O7) & as (O6), (O7)\\
+(J5) & as (O5) & as (O5)\\
+\hline
+\end{tabular}
+\end{center}
+\noindent\emph{Count.} Fourteen named conditions have become five problems:
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+\item $(\mathrm{AF})$: the box follows the asymptotically free length. (It contains that $\mathcal R_N$ is unbounded.)
+\item $h_\beta(\frac14)$ bounded: a state of finite energy.
+\item $(\mathrm{Fo}_\ell)$: an upper bound of the static force at one distance.
+\item Euclidean invariance and local fields, (O5).
+\item That the limit is not a free or generalized free theory. The four problems above do not address this (Remark~\ref{ob:rem:map}(iv)).
+\end{enumerate}
+\noindent The statements in box units use nothing that distinguishes $SU(N)$ from $U(1)$ (\S\ref{su:sec}). The first problem is the one that does. So the ledger is shorter, and the hard step has not moved: it is $(\mathrm{AF})$.
