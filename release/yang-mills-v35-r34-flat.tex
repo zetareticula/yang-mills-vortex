@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r33, December 29, 2026\thanks{Release r33 opens with the unconditional theorems, adds \S\S\ref{su:sec}--\ref{lc2:sec}, simplifies the headings and collects the open problems in one place; no earlier theorem is changed. Release r32 added \S\S\ref{oa:sec}--\ref{cl:sec}. Release r31 added \S\S\ref{lt:sec}--\ref{hs:sec} and corrected a statement about simulation data in \S\ref{rs:sec}. Release r30 added \S\S\ref{sz:sec}--\ref{st:sec}. Release r29 added \S\S\ref{av:sec}--\ref{ow:sec}, corrected a coefficient in the proof of Theorem~\ref{bd:thm}, and withdrew Hypothesis~\ref{hyp:WL}, which is false. Release r28 credits earlier work on one-cube criteria and adds \S\S\ref{oc:sec}--\ref{cb:sec}. Release r27 had a new abstract and added \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
+\date{Version 5 --- December 14, 2026; release r34, December 29, 2026\thanks{Release r34 adds \S\ref{rt2:sec}. Release r33 opens with the unconditional theorems, adds \S\S\ref{su:sec}--\ref{lc2:sec}, simplifies the headings and collects the open problems in one place; no earlier theorem is changed. Release r32 added \S\S\ref{oa:sec}--\ref{cl:sec}. Release r31 added \S\S\ref{lt:sec}--\ref{hs:sec} and corrected a statement about simulation data in \S\ref{rs:sec}. Release r30 added \S\S\ref{sz:sec}--\ref{st:sec}. Release r29 added \S\S\ref{av:sec}--\ref{ow:sec}, corrected a coefficient in the proof of Theorem~\ref{bd:thm}, and withdrew Hypothesis~\ref{hyp:WL}, which is false. Release r28 credits earlier work on one-cube criteria and adds \S\S\ref{oc:sec}--\ref{cb:sec}. Release r27 had a new abstract and added \S\S\ref{pc:sec}--\ref{tt:sec}. Release r26 added \S\S\ref{bd:sec}--\ref{sa2:sec}. Release r25 added \S\S\ref{mg:cl:sec}--\ref{bx:sec}. Release r24 added \S\ref{iq:sec}. Release r23 added \S\S\ref{mgp:sec}--\ref{eh:sec}. Release r22 added \S\S\ref{mw:sec}--\ref{vq:entry}. Release r21 replaced \S\ref{sb:sec} by a corrected and extended text. Release r20 added \S\S\ref{ia:sec}--\ref{sa:sec}. Release r19 added \S\S\ref{dz:sec}--\ref{lc:sec}. Release r18 shortens the title, rewrites the abstract, and adds \S\ref{ol:sec} and \S\S\ref{cu:sec}--\ref{mc:sec}. Release r17 added Sections~\ref{bk:sec} and~\ref{tj:sec}. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version 1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -77,7 +77,7 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 \smallskip
 
 \begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
-Start here & \hyperref[lead:sec]{The unconditional theorems}, U1 to U13\\
+Start here & \hyperref[lead:sec]{The unconditional theorems}, U1 to U14\\
 Axioms & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$}, \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
 Headline estimate & \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}: one bound that gives both the gap and the area law; \hyperref[core:headline]{statement and status}\\
 The statement in brief & \hyperref[st:sec]{The statement}: the restricted regime, Definition~\ref{st:R}; mass gap there, Theorem~\ref{st:gap}; confinement there, Theorem~\ref{st:conf}; toward the continuum, Theorem~\ref{st:B}\\
@@ -90,12 +90,12 @@ Continuum & \hyperref[ct:sec]{The pivot to the continuum}: read-out, Theorem~\re
 Frames & \hyperref[fr:sec]{Frame geometry of the 19-path average}: XNOR spread identity, Theorem~\ref{fr:thm:spread}; frame collapse, Theorem~\ref{fr:thm:collapse}\\
 Weak coupling & \hyperref[bk:sec]{The 19-path blocking step at weak coupling}: fibre inequality, Theorem~\ref{pf:thm:main}; relative coercivity, Theorem~\ref{rc2:thm:main}; no volume-uniform margin, Theorem~\ref{cq:thm:soft}\\
 Persistence & \hyperref[tj:sec]{Trajectories, persistence of the gap, and localization}: the ladder of gap statements, \S\ref{ps:sec}; two boxes as a cursor, \S\ref{cu:sec}\\
-Minimum viable model & unconditional at strong coupling: Theorem~\ref{cu:thm:mvm}\\
+Minimum viable model & two sequences of numbers: Theorems~\ref{rt2:thm}, \ref{rt2:mvm}; unconditional at strong coupling: Theorem~\ref{cu:thm:mvm}\\
 Problems for the reader & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref[sec:map]{dependency map}; \hyperref[sec:uniformity]{uniformity checklist}\\
 \end{tabular}
 \end{minipage}}\end{center}
 \section*{The unconditional theorems}\addcontentsline{toc}{section}{The unconditional theorems}\label{lead:sec}
-These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U11 and the first statement of U12 are in the part of \S\ref{tj:sec} that has so far been checked only by the AI system that drafted it. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
+These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12 and the first statement of U13 are in the part of \S\ref{tj:sec} that has so far been checked only by the AI system that drafted it. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
 
 \paragraph{At every coupling and every spacing.}
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt]
@@ -117,6 +117,7 @@ These theorems use no hypothesis beyond the ranges written in them. The proofs b
 \paragraph{A scaling limit with a gap and confinement.} Let $\beta_{\rm c}\in(0,\infty]$ be the first coupling at which no box is good, and measure lengths by the size $\Lambda(\beta)$ of the good box, so that the lattice spacing is $1/\Lambda(\beta)$. Let $N$ be prime; if $\beta_{\rm c}<\infty$, any $N\ge2$.
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
 \item \emph{Uniform gap and area law at vanishing spacing.} As $\beta\uparrow\beta_{\rm c}$ the spacing tends to $0$, the gap stays at least $0.045$ on every spatial torus with sides $4\cdot2^{k_i}$, and $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ with a fixed $\sigma_*>0$ (Theorem~\ref{su:thm}).
+\item \emph{A renormalized trajectory.} Let $N$ be prime, and let $\beta_k$ be the largest coupling with $D_3(\beta_k;2^k)\le\frac1{45}$. Then $D_3(\beta_k;2^k)=\frac1{45}$ exactly, this number is invariant under exact blocking, $\beta_1<\beta_2<\cdots$, and with spacing $2^{-k}$ in units of the box the gap and the area law of U10 hold along the sequence (Theorem~\ref{rt2:thm}, Proposition~\ref{rt2:inv}). Whether $\beta_k\to\infty$ is open.
 \item \emph{The limits are more than the vacuum.} On every such torus each subsequential limit of the flowed loops, winding loops included, has the same gap and a Hilbert space larger than $\C\Omega$ (Theorem~\ref{lc2:var}). A state of finite energy, the value of $\beta_{\rm c}$ and the relation of $\Lambda$ to the asymptotically free length are among the problems of \S\ref{lc2:sec}.
 \end{enumerate}
 
@@ -1124,7 +1125,7 @@ Group by core size, core and excess. The sum is at most\[\sum_{k\ge k_{\min}}e^{
 \end{proof}
 \noindent The weight $e^{bk}$ of the core is why the condition is $\delta>h+b$. This is the charged half of the norm in \textup{\hlink{w:hyp:P1}{(P1$'$)}}. Its hypotheses are open on the trajectory, and the neutral activities are not covered.
 
-\paragraph{The minimum viable model.} The model keeps everything the paper proves and adds one axiom, which is behaviour (a) of item~(iii), made uniform.
+\paragraph{The minimum viable model.} The model keeps everything the paper proves and adds one axiom, which is behaviour (a) of item~(iii), made uniform. (A single model for confinement and the gap, with two sequences of numbers, is in \S\ref{rt2:sec}.)
 
 \begin{hypothesis}[(MVM) Uniform forgetting of the boundary twist]\label{vx:hyp:MVM}
 There is $\rho_*>0$ with ${\rhoT}(a;L_1,L_2,L_3)\ge\rho_*$ for every $a\le a_*$ on the trajectory and every spatial torus, in physical units. This is Axiom~\ref{core:T}.
@@ -24489,6 +24490,99 @@ Condition & In box units & On the trajectory\\
 \end{enumerate}
 \noindent The statements in box units use nothing that distinguishes $SU(N)$ from $U(1)$ (\S\ref{su:sec}). The first problem is the one that does. So the ledger is shorter, and the hard step has not moved: it is $(\mathrm{AF})$.
 
+\subsection{The renormalized trajectory, and a minimum viable model with two sequences of numbers}\label{rt2:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard proposed to claim a continuum limit in the sense of the lattice, on the ground that the box construction keeps its form under iteration, and to rebuild the minimum viable models on the finite-box theorem. This section states what can be claimed, and gives the model.
+
+\paragraph{1. The trajectory exists.} Fix the box quantity instead of the coupling. For $k\ge1$ let
+\[
+\beta_k=\max\{\beta\ge0:\ D_3(\beta;2^k)\le\tfrac1{45}\},\qquad a_k=2^{-k},\qquad \Sigma_k=D_3(\beta_k;2^{k-1}).
+\]
+\begin{theorem}[Renormalized trajectory]\label{rt2:thm}
+Let $N$ be prime.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\beta_k$ exists and is finite, $D_3(\beta_k;2^k)=\frac1{45}$ exactly, and $\beta_1<\beta_2<\cdots$.
+\item In units of the box, with spacing $a_k\to0$: the gap is at least $0.045$ on every spatial torus with sides $2\cdot2^{k_i}$; clustering, area law with $\sigma_*$, linear flux energy and the limits of flowed loops are as in Theorems~\ref{su:thm} and~\ref{lc2:var} and Proposition~\ref{su:flux}.
+\item On the spatial torus of side $2$ the gap is at most $2(64\,\Sigma_k+4.5)$.
+\item Let $\beta_\infty=\lim\beta_k\in(0,\infty]$. Then $\beta_\infty=\infty$ if and only if $\mathcal R_N$ is unbounded. If $\beta_\infty<\infty$, then $D_3(\beta;L)>\frac1{45}$ for all $\beta>\beta_\infty$ and all $L$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $D_3(0;L)=0$, $D_3(\cdot;L)$ is continuous, and $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N>\frac1{45}$ (Proposition~\ref{pc:loop}). So the set is closed, bounded and not empty, and at its maximum there is equality. $D_3(\beta_k;2^{k+1})\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and by continuity this holds slightly above $\beta_k$; so $\beta_{k+1}>\beta_k$.
+(ii) Theorem~\ref{vo:thm}(i) with $L=2^k$ gives $\log\frac{45}{43}>0.045$. The other statements are proved at each coupling separately and use only the box inequality.
+(iii) As in Proposition~\ref{lc2:up}, with $q=2^{k-1}$, spatial torus $(4q)^3$ and times $q$, $2q$: $\log(1+x_q)\le64\,\Sigma_k$, and $D_3(\beta_k;2q)=\frac1{45}$ gives $x_{2q}\ge e^{1/90}-1>e^{-4.5}$.
+(iv) If $\beta\in\mathcal R_N$, some $2^k$ is a good box for $\beta$ (Corollary~\ref{rd:lb}), so $\beta_k\ge\beta$. Conversely $\beta_k\in\mathcal R_N$. The last claim is the contrapositive of the first sentence.
+\end{proof}
+\noindent \emph{Why the last good coupling.} The coupling $\beta_{\rm c}$ of \S\ref{su:sec} stops at the first obstruction. For larger $N$ this is expected to be the bulk transition, an artefact of the action. $\beta_k$ is the \emph{last} coupling at which the box is good. It passes every such transition if the box becomes good again behind it.
+
+\begin{proposition}[Exact invariance under iteration]\label{rt2:inv}
+Let $S^{(j)}$ be the action after $j$ exact blocking steps of factor $2$ from the Wilson action at $\beta$. Then $D_3[S^{(j)};2^{k-j}]=D_3(\beta;2^k)$ for $0\le j\le k$. So along the trajectory the box quantity of the action blocked $k-1$ times, on the fixed lattices $2\times4^3$ and $4^4$, is exactly $\frac1{45}$ for every $k$.
+\end{proposition}
+\begin{proof}
+Exact blocking preserves each partition function (\S\ref{rg:sec}, no.~2).
+\end{proof}
+
+\paragraph{2. What can be claimed.} \emph{Proved:} for $SU(2)$ and $SU(3)$ there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition $D_3=\frac1{45}$, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. The condition is exactly invariant under blocking. This is a continuum limit \emph{in the units of the box}. \emph{Not proved:} that $\beta_k\to\infty$, which is what makes it the limit of the Yang--Mills theory; and that the invariant \emph{function} $s\mapsto D_3(\beta_k;s2^k)$ converges. Only its value at $s=1$ is fixed by the construction. Invariance of one number under iteration does not give invariance of the theory. The construction is also available for $U(1)$ in the form of Theorem~\ref{rt2:thm}(i), (iv) whenever the box quantity exceeds $\frac1{45}$ at large $\beta$; there $\beta_\infty$ is finite, as far as the cited results cover periodic tori.
+
+\paragraph{3. The minimum viable models, reviewed.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.20\textwidth}p{0.30\textwidth}p{0.42\textwidth}@{}}
+\hline
+Model & Its axiom & After the finite-box theorem\\
+\hline
+(MVM), confinement, Theorem~\ref{vx:thm:mvm} & the boundary twist is forgotten at a uniform rate & its conclusion, the area law, is a theorem on the trajectory; the axiom is one on the tori of Proposition~\ref{su:flux}\\
+(MVM-G), gap, Theorem~\ref{mg:thm:mvmg} & uniform clustering & a theorem on the trajectory, on tori with sides in $2^{12}\mathbb N$ boxes\\
+Strong coupling, Theorem~\ref{cu:thm:mvm} & none, $\beta\le9\cdot10^{-5}$ & contained in $\mathcal R_N$; for $SU(2)$ up to $0.428$\\
+\hline
+\end{tabular}
+\end{center}
+\noindent The two axioms concerned infinitely many observables, and neither was known to imply the other (Remark~\ref{mg:rem:mvmg}(iii)). The box inequality implies both conclusions. So one model can replace the two.
+
+\paragraph{4. The model (MVM-B).} \emph{Data:} the two sequences $\beta_k$ and $\Sigma_k$. Each term is determined by finitely many finite-dimensional integrals.
+\begin{hypothesis}[(MVM-B)]\label{rt2:hyp}
+\textup{(B1)} $\beta_k\to\infty$. \quad \textup{(B2)} $\sup_k\Sigma_k<\infty$. \quad \textup{(B3)} $\displaystyle\sup_k\sum_{j<k}\big(4Nb_0\log2-(\beta_{j+1}-\beta_j)\big)<\infty$.
+\end{hypothesis}
+\begin{theorem}[The gap and confinement in the model]\label{rt2:mvm}
+Let $N$ be prime. Without any axiom, Theorem~\ref{rt2:thm} holds.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Under \textup{(B1)} the sequence of theories has $\beta_k\to\infty$: a uniform gap and a uniform area law, in units of the box, on the way to the continuum.
+\item Under \textup{(B2)} the gap on the spatial torus of side $2$ is bounded above and below, $0.045\le m\le2(64\sup_k\Sigma_k+4.5)$. So there is a state of finite energy at every spacing, and \hlink{hyp:NT}{(NT$_\ell$)} holds in these units.
+\item \textup{(B3)} implies \textup{(B1)}. With the one-loop spacing $a(\beta)=\Lambda_0^{-1}e^{-\beta/(4Nb_0)}$, \textup{(B3)} says $\bar\ell:=\sup_k2^ka(\beta_k)<\infty$. Then in physical units the gap is at least $\frac{0.045}{\bar\ell}$ and the string tension at least $\frac{\sigma_*}{\bar\ell^2}$ along the trajectory.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Theorem~\ref{rt2:thm}(ii). (ii) Theorem~\ref{rt2:thm}(ii), (iii) and Lemma~\ref{rd:up}. (iii) $\log\big(2^ka(\beta_k)\big)$ is, up to a constant, $\frac1{4Nb_0}$ times the sum in \textup{(B3)}, and bounded sums force $\beta_k\to\infty$. Divide the bounds in box units by $2^ka(\beta_k)$ and its square.
+\end{proof}
+\noindent (B1) to (B3) are open. They are the first two of the five problems of \S\ref{lc2:sec}, along the trajectory: (B3) is weaker than $(\mathrm{AF})$, which asks for a good box at \emph{every} large $\beta$, and it is enough for a continuum sequence.
+
+\paragraph{5. The reduction, as questions.}
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+\item \emph{What must be uniform?} Not every observable: one number per spacing, $D_3$.
+\item \emph{Which spacing?} The one the theory defines, by $D_3=\frac1{45}$. No renormalization group is needed to define it.
+\item \emph{What is then left of the gap and of confinement?} Nothing, in those units.
+\item \emph{What makes it Yang--Mills?} That the coupling does not stop, (B1), and moves at the rate of asymptotic freedom, (B3).
+\item \emph{What makes it a theory with particles?} That something has finite energy, (B2).
+\item \emph{What distinguishes $SU(N)$ from $U(1)$?} Only question 4. So this is where the non-abelian structure must enter.
+\end{enumerate}
+
+\paragraph{6. Possibilities suggested by the open problems.} These are conjectures and instruments. None is proved.
+\begin{enumerate}[label=\textup{(C\arabic*)},nosep]
+\item \emph{Scaling.} $\beta_{k+1}-\beta_k\to4Nb_0\log2$ with bounded total error ($0.258$ for $SU(2)$, $0.579$ for $SU(3)$), and $\Sigma_k$ converges. This is the precise form of ``the approximation scales and stays invariant under iteration''. It can be tested by simulation, with one number for each doubling. The first point for $SU(2)$ is $\beta_1=1.27(2)$ (NUMERICAL, \S\ref{rg:sec}, no.~4; far from the scaling region). The existing data do not settle it: rates at equal $x$ agree for $L=3$ and $4$ and differ at $L=6$ in small boxes (\S\ref{lt:sec}).
+\item \emph{Force.} A third sequence, the static force at the distance of one box, for problem 3. Boundedness gives the upper half of the relation for the tension (Corollary~\ref{rd:o7}).
+\item \emph{Tilted boxes.} For problem 4: replace a square face of side $5n$ by the one spanned by $(3n,4n)$ and $(-4n,3n)$, which has the same shape and the same number of sites. In a rotation invariant limit the box quantity of the tilted torus agrees with that of the straight one. The difference along $\beta_k$ is one number per spacing that has to tend to $0$. This is a necessary test, at the angle that Corollary~\ref{w:cor:onerot} singles out.
+\item \emph{Not free.} For problem 5: in a free theory the function $s\mapsto D_3(\beta_k;s2^k)$ is determined by the one-particle spectrum. A limit function that no such spectrum reproduces would exclude a free limit.
+\end{enumerate}
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.74\textwidth}p{0.18\textwidth}@{}}
+\hline
+Renormalized trajectory with a uniform gap and area law in box units; exact invariance of $D_3$ & proved\\
+(MVM-B) $\Rightarrow$ two-sided gap; gap and tension in physical units along $\beta_k$ & proved\\
+(B1), (B2), (B3); (C1)--(C4) & problems\\
+\hline
+\end{tabular}
+\end{center}
+
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
@@ -24551,7 +24645,7 @@ Input A, A$_{\mathbb R}$ & Hyp.~\ref{w:hyp:inputA}, \ref{w:hyp:inputAR}, p.~\pag
 \end{tabular}}
 
 \medskip
-\paragraph{Problems for the reader.}\label{idx:problems} These statements are open for $SU(N)$ along $\beta\to\infty$. Each one is stated in the section named, with the theorem that it would complete. The obligations (O1)--(O7) are in the Roadmap. \S\ref{lc2:sec} reduces them, with (P1$'$), (P2) and (J1)--(J5), to five problems.
+\paragraph{Problems for the reader.}\label{idx:problems} These statements are open for $SU(N)$ along $\beta\to\infty$. Each one is stated in the section named, with the theorem that it would complete. The obligations (O1)--(O7) are in the Roadmap. \S\ref{lc2:sec} reduces them, with (P1$'$), (P2) and (J1)--(J5), to five problems. \S\ref{rt2:sec} states the first two for two sequences of numbers, and adds four conjectures and tests.
 \begin{itemize}[leftmargin=1.6em,itemsep=0pt]\small
 \item The conditions $(\mathrm Q)$, $(\mathrm{AF})$, $(\mathrm{BD})$, $(\mathrm{LF})$, $(\mathrm{HT}_\delta)$, $(\mathrm{Fo}_\ell)$, $(\mathrm{R1})$ and $(\mathrm{R2}')$ of the table above.
 \item \S\ref{vo:sec}: $D_3\le\frac1{45}$ in one physical box as $a\to0$, $SU(N)$; $(\mathrm V_3)$, and with it (T) on all tori.

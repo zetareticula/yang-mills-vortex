@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r33 (2026-12-29) · 890 pages · [PDF](release/yang-mills-v35-r33.pdf) · [single-file LaTeX](release/yang-mills-v35-r33-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r34 (2026-12-29) · 893 pages · [PDF](release/yang-mills-v35-r34.pdf) · [single-file LaTeX](release/yang-mills-v35-r34-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The unconditional theorems
 
@@ -24,7 +24,7 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 - The response of the excited spectrum to the coupling is a difference of two mean plaquettes (Theorem 20.290).
 - Flowed Wilson loops have subsequential reflection-positive continuum limits (Proposition 15.44).
 
-**A scaling limit with a gap and confinement (Theorems 20.316 and 20.319).** Measure lengths by the size of the good box, and let β approach β_c, the first coupling (possibly infinite) at which no box is good. For N prime the lattice spacing then tends to zero while the gap stays at least 0.045 and Wilson loops keep a uniform area law, with no hypothesis. In finite volume every limit has a Hilbert space larger than the vacuum. The value of β_c, a state of finite energy, and the relation to the asymptotically free length are open.
+**A scaling limit with a gap and confinement (Theorems 20.316, 20.319 and 20.321).** Measure lengths by the size of the good box, and let β approach β_c, the first coupling (possibly infinite) at which no box is good. For N prime the lattice spacing then tends to zero while the gap stays at least 0.045 and Wilson loops keep a uniform area law, with no hypothesis. In finite volume every limit has a Hilbert space larger than the vacuum. The same holds along a renormalized trajectory: for each box size L = 2^k take the largest coupling β_k that satisfies the inequality; there the left side is exactly 1/45, and this number is invariant under exact blocking (Theorem 20.321). Whether β_k → ∞ is open. The value of β_c, a state of finite energy, and the relation to the asymptotically free length are open.
 
 **At strong coupling, with explicit constants.** A mass gap for β < 5N²/192 (Corollary 20.219) and string tension at least 4.7 for β ≤ 3×10⁻⁵ (Theorem 14.24).
 
@@ -32,11 +32,20 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.55 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.56 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
 We present a self-contained synthesis of a program on the mass gap and confinement for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. We prove unconditionally, at strong coupling and uniformly in the volume: (i) positivity of the electric-flux tension $\rho_2^T$, with twisted-to-untwisted partition-function ratios tending to one on large tori; (ii) the mass gap, that is, isolation of the vacuum; and (iii) confinement, as an area law for Wilson loops, with string tension $\sigma\ge4.7$ in lattice units for $\beta\le3\times10^{-5}$. We also prove unconditionally (iv) existence of subsequential reflection-positive continuum limits of flowed Wilson loops, and (v) for every $N$ and every coupling, that a single inequality between the partition functions of two finite boxes gives both a mass gap uniform in the volume and an area law, with explicit constants. For $SU(2)$ the inequality is verified for $\beta\le0.428$. The machinery combines cluster expansions, reflection positivity, an exact renormalization-group blocking map that preserves the twist ratio, transfer-matrix and partition-function bounds on finite tori, and logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. For $N$ prime it follows, with no further hypothesis, that lattice theories exist whose spacing tends to zero in units of the box, with a uniform mass gap and a uniform area law. The continuum limit of Yang–Mills theory is the goal of the program: there, both properties are reduced to the same inequality in one box of bounded physical size, which we pose as an open problem.
+
+## New in r34
+
+- **Section 20.56. The renormalized trajectory.** For N prime there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition D₃ = 1/45, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. That this sequence reaches β = ∞, which would make it the Yang–Mills continuum limit, is open.
+- **One minimum viable model instead of two.** It has two sequences of numbers, the couplings β_k and the box quantity at half the box.
+- **Conjectures and tests** for the open problems: scaling of β_k (0.258 for each doubling for SU(2)), the static force, tilted boxes for rotation invariance, and a test against free theories.
+- No earlier theorem, proof or number is changed.
+
+Section 20.56 was checked only by the AI system that drafted it. No independent expert has verified it.
 
 ## New in r33
 

@@ -1,0 +1,92 @@
+\subsection{The renormalized trajectory, and a minimum viable model with two sequences of numbers}\label{rt2:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard proposed to claim a continuum limit in the sense of the lattice, on the ground that the box construction keeps its form under iteration, and to rebuild the minimum viable models on the finite-box theorem. This section states what can be claimed, and gives the model.
+
+\paragraph{1. The trajectory exists.} Fix the box quantity instead of the coupling. For $k\ge1$ let
+\[
+\beta_k=\max\{\beta\ge0:\ D_3(\beta;2^k)\le\tfrac1{45}\},\qquad a_k=2^{-k},\qquad \Sigma_k=D_3(\beta_k;2^{k-1}).
+\]
+\begin{theorem}[Renormalized trajectory]\label{rt2:thm}
+Let $N$ be prime.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\beta_k$ exists and is finite, $D_3(\beta_k;2^k)=\frac1{45}$ exactly, and $\beta_1<\beta_2<\cdots$.
+\item In units of the box, with spacing $a_k\to0$: the gap is at least $0.045$ on every spatial torus with sides $2\cdot2^{k_i}$; clustering, area law with $\sigma_*$, linear flux energy and the limits of flowed loops are as in Theorems~\ref{su:thm} and~\ref{lc2:var} and Proposition~\ref{su:flux}.
+\item On the spatial torus of side $2$ the gap is at most $2(64\,\Sigma_k+4.5)$.
+\item Let $\beta_\infty=\lim\beta_k\in(0,\infty]$. Then $\beta_\infty=\infty$ if and only if $\mathcal R_N$ is unbounded. If $\beta_\infty<\infty$, then $D_3(\beta;L)>\frac1{45}$ for all $\beta>\beta_\infty$ and all $L$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $D_3(0;L)=0$, $D_3(\cdot;L)$ is continuous, and $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N>\frac1{45}$ (Proposition~\ref{pc:loop}). So the set is closed, bounded and not empty, and at its maximum there is equality. $D_3(\beta_k;2^{k+1})\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and by continuity this holds slightly above $\beta_k$; so $\beta_{k+1}>\beta_k$.
+(ii) Theorem~\ref{vo:thm}(i) with $L=2^k$ gives $\log\frac{45}{43}>0.045$. The other statements are proved at each coupling separately and use only the box inequality.
+(iii) As in Proposition~\ref{lc2:up}, with $q=2^{k-1}$, spatial torus $(4q)^3$ and times $q$, $2q$: $\log(1+x_q)\le64\,\Sigma_k$, and $D_3(\beta_k;2q)=\frac1{45}$ gives $x_{2q}\ge e^{1/90}-1>e^{-4.5}$.
+(iv) If $\beta\in\mathcal R_N$, some $2^k$ is a good box for $\beta$ (Corollary~\ref{rd:lb}), so $\beta_k\ge\beta$. Conversely $\beta_k\in\mathcal R_N$. The last claim is the contrapositive of the first sentence.
+\end{proof}
+\noindent \emph{Why the last good coupling.} The coupling $\beta_{\rm c}$ of \S\ref{su:sec} stops at the first obstruction. For larger $N$ this is expected to be the bulk transition, an artefact of the action. $\beta_k$ is the \emph{last} coupling at which the box is good. It passes every such transition if the box becomes good again behind it.
+
+\begin{proposition}[Exact invariance under iteration]\label{rt2:inv}
+Let $S^{(j)}$ be the action after $j$ exact blocking steps of factor $2$ from the Wilson action at $\beta$. Then $D_3[S^{(j)};2^{k-j}]=D_3(\beta;2^k)$ for $0\le j\le k$. So along the trajectory the box quantity of the action blocked $k-1$ times, on the fixed lattices $2\times4^3$ and $4^4$, is exactly $\frac1{45}$ for every $k$.
+\end{proposition}
+\begin{proof}
+Exact blocking preserves each partition function (\S\ref{rg:sec}, no.~2).
+\end{proof}
+
+\paragraph{2. What can be claimed.} \emph{Proved:} for $SU(2)$ and $SU(3)$ there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition $D_3=\frac1{45}$, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. The condition is exactly invariant under blocking. This is a continuum limit \emph{in the units of the box}. \emph{Not proved:} that $\beta_k\to\infty$, which is what makes it the limit of the Yang--Mills theory; and that the invariant \emph{function} $s\mapsto D_3(\beta_k;s2^k)$ converges. Only its value at $s=1$ is fixed by the construction. Invariance of one number under iteration does not give invariance of the theory. The construction is also available for $U(1)$ in the form of Theorem~\ref{rt2:thm}(i), (iv) whenever the box quantity exceeds $\frac1{45}$ at large $\beta$; there $\beta_\infty$ is finite, as far as the cited results cover periodic tori.
+
+\paragraph{3. The minimum viable models, reviewed.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.20\textwidth}p{0.30\textwidth}p{0.42\textwidth}@{}}
+\hline
+Model & Its axiom & After the finite-box theorem\\
+\hline
+(MVM), confinement, Theorem~\ref{vx:thm:mvm} & the boundary twist is forgotten at a uniform rate & its conclusion, the area law, is a theorem on the trajectory; the axiom is one on the tori of Proposition~\ref{su:flux}\\
+(MVM-G), gap, Theorem~\ref{mg:thm:mvmg} & uniform clustering & a theorem on the trajectory, on tori with sides in $2^{12}\mathbb N$ boxes\\
+Strong coupling, Theorem~\ref{cu:thm:mvm} & none, $\beta\le9\cdot10^{-5}$ & contained in $\mathcal R_N$; for $SU(2)$ up to $0.428$\\
+\hline
+\end{tabular}
+\end{center}
+\noindent The two axioms concerned infinitely many observables, and neither was known to imply the other (Remark~\ref{mg:rem:mvmg}(iii)). The box inequality implies both conclusions. So one model can replace the two.
+
+\paragraph{4. The model (MVM-B).} \emph{Data:} the two sequences $\beta_k$ and $\Sigma_k$. Each term is determined by finitely many finite-dimensional integrals.
+\begin{hypothesis}[(MVM-B)]\label{rt2:hyp}
+\textup{(B1)} $\beta_k\to\infty$. \quad \textup{(B2)} $\sup_k\Sigma_k<\infty$. \quad \textup{(B3)} $\displaystyle\sup_k\sum_{j<k}\big(4Nb_0\log2-(\beta_{j+1}-\beta_j)\big)<\infty$.
+\end{hypothesis}
+\begin{theorem}[The gap and confinement in the model]\label{rt2:mvm}
+Let $N$ be prime. Without any axiom, Theorem~\ref{rt2:thm} holds.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Under \textup{(B1)} the sequence of theories has $\beta_k\to\infty$: a uniform gap and a uniform area law, in units of the box, on the way to the continuum.
+\item Under \textup{(B2)} the gap on the spatial torus of side $2$ is bounded above and below, $0.045\le m\le2(64\sup_k\Sigma_k+4.5)$. So there is a state of finite energy at every spacing, and \hlink{hyp:NT}{(NT$_\ell$)} holds in these units.
+\item \textup{(B3)} implies \textup{(B1)}. With the one-loop spacing $a(\beta)=\Lambda_0^{-1}e^{-\beta/(4Nb_0)}$, \textup{(B3)} says $\bar\ell:=\sup_k2^ka(\beta_k)<\infty$. Then in physical units the gap is at least $\frac{0.045}{\bar\ell}$ and the string tension at least $\frac{\sigma_*}{\bar\ell^2}$ along the trajectory.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Theorem~\ref{rt2:thm}(ii). (ii) Theorem~\ref{rt2:thm}(ii), (iii) and Lemma~\ref{rd:up}. (iii) $\log\big(2^ka(\beta_k)\big)$ is, up to a constant, $\frac1{4Nb_0}$ times the sum in \textup{(B3)}, and bounded sums force $\beta_k\to\infty$. Divide the bounds in box units by $2^ka(\beta_k)$ and its square.
+\end{proof}
+\noindent (B1) to (B3) are open. They are the first two of the five problems of \S\ref{lc2:sec}, along the trajectory: (B3) is weaker than $(\mathrm{AF})$, which asks for a good box at \emph{every} large $\beta$, and it is enough for a continuum sequence.
+
+\paragraph{5. The reduction, as questions.}
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+\item \emph{What must be uniform?} Not every observable: one number per spacing, $D_3$.
+\item \emph{Which spacing?} The one the theory defines, by $D_3=\frac1{45}$. No renormalization group is needed to define it.
+\item \emph{What is then left of the gap and of confinement?} Nothing, in those units.
+\item \emph{What makes it Yang--Mills?} That the coupling does not stop, (B1), and moves at the rate of asymptotic freedom, (B3).
+\item \emph{What makes it a theory with particles?} That something has finite energy, (B2).
+\item \emph{What distinguishes $SU(N)$ from $U(1)$?} Only question 4. So this is where the non-abelian structure must enter.
+\end{enumerate}
+
+\paragraph{6. Possibilities suggested by the open problems.} These are conjectures and instruments. None is proved.
+\begin{enumerate}[label=\textup{(C\arabic*)},nosep]
+\item \emph{Scaling.} $\beta_{k+1}-\beta_k\to4Nb_0\log2$ with bounded total error ($0.258$ for $SU(2)$, $0.579$ for $SU(3)$), and $\Sigma_k$ converges. This is the precise form of ``the approximation scales and stays invariant under iteration''. It can be tested by simulation, with one number for each doubling. The first point for $SU(2)$ is $\beta_1=1.27(2)$ (NUMERICAL, \S\ref{rg:sec}, no.~4; far from the scaling region). The existing data do not settle it: rates at equal $x$ agree for $L=3$ and $4$ and differ at $L=6$ in small boxes (\S\ref{lt:sec}).
+\item \emph{Force.} A third sequence, the static force at the distance of one box, for problem 3. Boundedness gives the upper half of the relation for the tension (Corollary~\ref{rd:o7}).
+\item \emph{Tilted boxes.} For problem 4: replace a square face of side $5n$ by the one spanned by $(3n,4n)$ and $(-4n,3n)$, which has the same shape and the same number of sites. In a rotation invariant limit the box quantity of the tilted torus agrees with that of the straight one. The difference along $\beta_k$ is one number per spacing that has to tend to $0$. This is a necessary test, at the angle that Corollary~\ref{w:cor:onerot} singles out.
+\item \emph{Not free.} For problem 5: in a free theory the function $s\mapsto D_3(\beta_k;s2^k)$ is determined by the one-particle spectrum. A limit function that no such spectrum reproduces would exclude a free limit.
+\end{enumerate}
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.74\textwidth}p{0.18\textwidth}@{}}
+\hline
+Renormalized trajectory with a uniform gap and area law in box units; exact invariance of $D_3$ & proved\\
+(MVM-B) $\Rightarrow$ two-sided gap; gap and tension in physical units along $\beta_k$ & proved\\
+(B1), (B2), (B3); (C1)--(C4) & problems\\
+\hline
+\end{tabular}
+\end{center}
