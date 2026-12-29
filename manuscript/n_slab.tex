@@ -1,0 +1,61 @@
+\subsection{The slab-response bound: what is true and what is false}\label{sr:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. Notation of \S\ref{gl:sec}. The proposed bound was: there are $A_1,A_2$, independent of $\beta$ and of the sides, with $\E_{\pi_0}r_1^2\le A_1\nu(n)^2$ and $\E_{\pi_0}r_2^2\le A_2$, where $\nu(2n)=\E_{\pi_0}[r_1r_2]$. On a torus nothing is conditioned: the seam fields $h_-,h_+$ are integrated with Haar measure, so no class of admissible boundary fields is needed.
+
+\paragraph{1. The definitions, for $SU(2)$.} $K^0,K^1$ are the kernels of the untwisted and the twisted slab of thickness $n$. Put $K_\pm=\frac12(K^0\pm K^1)$, the parts with electric flux $0$ and $1$. $K_+>0$; $K_-$ has no sign.
+\begin{lemma}\label{sr:id}\emph{(PROVED)}
+With $d\pi_+\propto K_+^2\,dh_-dh_+$ and $\varrho=K_-/K_+$,
+\[
+\nu(n)=\frac{\int K_-(h,h)\,dh}{\int K_+(h,h)\,dh},\qquad
+\nu(2n)=\frac{2\int K_+K_-}{\int(K_+^2+K_-^2)}=\frac{2\,\E_{\pi_+}\varrho}{1+\E_{\pi_+}\varrho^2}.
+\]
+\end{lemma}
+\begin{proof}
+$\nu=\frac{Z^0-Z^1}{Z^0+Z^1}$, $Z^j(n)=\int K^j(h,h)dh$, $Z^j(2n)=\int(K^j)^2$, and $K^0=K_++K_-$, $K^1=K_+-K_-$.
+\end{proof}
+\noindent So for $\nu$ the factors are $r_1=2\varrho$ and $r_2=1$ (up to the denominator), and $A_2=1$ is trivial. All the content is in $\varrho$. If one takes instead $r_1=r_2=K^1/K^0$, the formula is one for the twist ratio $R$, and where $R\ge0.977$ the bound is true with $A_1=1.05$ and says nothing about $\nu\approx\frac{1-R}2$.
+
+\paragraph{2. The second moment is of the wrong size.}
+\begin{theorem}\label{sr:false}\emph{(DISPROVED: the uniform slab-response bound)}
+Let $G=SU(2)$, all sides at least $3$, and $L_4$ the fourth side. The $(1,2)$-plaquettes in a seam slice belong to both slabs with half their action, as in $\mathsf T=e^{-V/2}\mathsf Ke^{-V/2}$. As $\beta\to0$, with $u=I_2(\beta)/I_1(\beta)$,
+\[
+\E_{\pi_+}\varrho^2=2L_4\,u^2+O(u^4),\qquad \nu(n)=O\big(u^{L_1L_2}\big).
+\]
+So $\E_{\pi_+}\varrho^2/\nu(n)^2\to\infty$, at least like $u^{2-2L_1L_2}$. There is no $A_1$ that is uniform in $\beta$, and none that is uniform in $L_1L_2$ at small fixed $\beta$.
+\end{theorem}
+\begin{proof}
+$\int K_-^2=\frac14\big(Z^0(2n)+Z^1(2n)-2Z^{\rm mix}\big)$, $Z^{\rm mix}=\int K^0K^1$: one slab twisted, the other not. In $Z^{\rm mix}$ the $2L_4$ seam plaquettes at the position of the twist have the weight $e^{\frac\beta4\Tr U}e^{-\frac\beta4\Tr U}=1$ in place of $e^{\frac\beta2\Tr U}$. In the character expansion a plaquette that is not excited contributes $c_0=\frac{2I_1(\beta)}\beta=1+\frac{\beta^2}8+O(\beta^4)$ to $Z^0$, and $1$ if its action is absent. All other differences come from closed surfaces of at least $6$ plaquettes. So $Z^{\rm mix}/Z^0(2n)=c_0^{-2L_4}(1+O(u^6))=1-4L_4u^2+O(u^4)$, as $\frac{\beta^2}8=2u^2+O(u^4)$. The twist of $Z^1$ is closed. The plaquettes with half-integer spin form a set that is closed modulo $2$, and the smallest one that sees the twist winds around the $(1,2)$-torus: $1-Z^1/Z^0=O(u^{L_1L_2})$, $L_1L_2\ge9$. So $\int K_-^2=2L_4u^2Z^0(2n)(1+O(u^2))$ and $\int K_+^2=Z^0(2n)(1+O(u^2))$. At fixed small $\beta$ the first two terms are uniform in $L_1,L_2$ by the convergent expansion, while $\nu(n)\le2L_3L_4e^{-\sigma(\beta)L_1L_2}$ (Theorem~\ref{w:thm:TY}).
+\end{proof}
+\noindent \emph{Remainders.} For a fixed box all quantities are quotients of absolutely convergent power series in $\beta$, so the $O(\cdot)$ have constants that depend on the box. This is enough to exclude an $A_1$ that is uniform in $\beta$. For fixed small $\beta$ and $L_1L_2\to\infty$ one needs only a lower bound for $\E\varrho^2$ that does not depend on $L_1,L_2$: in the convergent expansion $\log\frac{Z^{\rm mix}}{Z^0(2n)}+2L_4\log c_0$ is a sum over clusters that touch the $2L_4$ seam positions, at most $CL_4u^6$ in modulus, so $1-Z^{\rm mix}/Z^0(2n)\ge1-e^{-cL_4u^2}$ with $c>0$ absolute.
+
+\noindent \emph{Other cuts.} If the seam plaquettes are given to one slab only, the sheet ends in the cubes next to the seam. Closed surfaces of single cubes then change sign, and the cost is of order $L_4u^6$ in place of $L_4u^2$. The conclusion is the same.
+
+\noindent \emph{Exact check of the mechanism.} $\Z_2$ gauge theory on $3\times3\times2$ (three dimensions, $n=1$), exact summation, $t=\tanh\beta$: for $t=0.050$, $0.100$, $0.197$, $\nu(1)=1.9\cdot10^{-12}$, $9.7\cdot10^{-10}$, $4.5\cdot10^{-7}$, which is $t^9$, and $\E\varrho^2=0.00125$, $0.0050$, $0.0199$, which is $\frac12t^2$. The ratio $\E\varrho^2/\nu^2$ is between $10^{11}$ and $10^{20}$.
+
+\noindent In words. A vortex sheet that ends on a seam has an edge, a magnetic monopole line. The edge costs a \emph{local} amount, whatever the size of the $(1,2)$-plane. The square $\varrho^2$ sees this cost. The flux weight $\nu$ is exponentially small in the area, and this comes from \emph{cancellations} in $\E\varrho$. Cauchy's inequality destroys them. So no choice of gauge, of boundary class or of polymer expansion can repair the statement: in the region where the polymer expansion converges, the statement is false.
+\begin{corollary}\label{sr:kp}\emph{(PROVED)}
+The implication ``uniform Koteck\'y--Preiss bound at the seam $\Rightarrow\E r_1^2\le A_1\nu^2$'' is false. In the decomposition $r_1=\nu(n)(1+\xi)$ the variable $\xi$ is not bounded in $L^2$ by a constant.
+\end{corollary}
+\begin{proof}
+For small $\beta$ the hypothesis holds with every $\varepsilon_0$, and the conclusion fails by Theorem~\ref{sr:false}.
+\end{proof}
+
+\paragraph{3. The form that is left.} $(\mathrm V_3^{\rm w})$ for $SU(2)$ is implied by a comparison of \emph{first} moments,
+\begin{equation}\label{sr:first}
+\E_{\pi_+}[\varrho]\ \le\ \tfrac12\,e^{\kappa(\Lambda)}\ \frac{\int K_-(h,h)\,dh}{\int K_+(h,h)\,dh},\qquad\kappa(\Lambda)=o(\Lambda).
+\end{equation}
+The same signed function $K_-$ is averaged with the weight $K_+$ over the pairs $(h_-,h_+)$ on the left, and over the diagonal on the right. An estimate has to keep the sign of $K_-$. In \S\ref{ow:sec} the comparison is avoided.
+
+\paragraph{4. The gauge lemma.} On a torus, setting the links of a spanning forest to $1$ is exact for Haar measure: the Jacobian is $1$. There is no Faddeev--Popov factor, no Gribov horizon and no constant $c_\pm$. The remaining global gauge transformations act by conjugation and need not be fixed. The claim that two boundary fields $\eta^+$, $\theta\eta^-$ agree up to a central cocycle does not follow from Schur's lemma; for general fields it is false, and it is not needed, because the seam fields are integrated.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.74\textwidth}p{0.18\textwidth}@{}}
+\hline
+The identity for $\nu(2n)$ and $\varrho$ & PROVED\\
+Uniform slab-response bound, for $\nu$ & DISPROVED\\
+The same for the twist ratio $R$ where $R\ge0.977$ & trivial, no use\\
+Forest gauge with Jacobian $1$ & PROVED\\
+The first-moment comparison \eqref{sr:first}; $(\mathrm V_3^{\rm w})$ & not needed, \S\ref{ow:sec}\\
+\hline
+\end{tabular}
+\end{center}

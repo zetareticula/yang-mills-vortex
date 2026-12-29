@@ -20,7 +20,7 @@ Put $L_h=2^hL_0$ and $m_0=\frac1{L_0}\log\frac1{155\,d_0}>0$. Then
 \begin{proof}
 \emph{One step.} Let $d=D_3(L)$ and let $e_r=D_r(2L)$: time extent $2L$, $r$ transverse sides $4L$, the others $2L$. Let $\vec B$ be the torus with $B_i=L$ and all other sides $2L$, $\vec B'=2_i\vec B=(2L)^4$, $K=\{k_1,\dots,k_r\}\not\ni i$ and $K_t=\{k_{t+1},\dots,k_r\}$. By definition $\log Z(2_k\vec X)=2\log Z(\vec X)-\mathsf D_k(\vec X)$ for every torus $\vec X$. Used for the directions $k_1,k_2,\dots$ one after the other, this gives the identity
 \[
-\log Z(2_K\vec B')=2^r\log Z(\vec B')-\sum_{t=1}^r2^t\,\mathsf D_{k_t}(2_{K_t}\vec B') .
+\log Z(2_K\vec B')=2^r\log Z(\vec B')-\sum_{t=1}^r2^{t-1}\,\mathsf D_{k_t}(2_{K_t}\vec B') .
 \]
 In $2_{K_t}\vec B'$ the side $k_t$ is $2L$, $r-t$ sides are $4L$ and the others are $2L$. So $\mathsf D_{k_t}(2_{K_t}\vec B')=e_{r-t}$ by the hypercubic symmetry. Also $\log Z(2_K\vec B)\le2^r\log Z(\vec B)$. Hence
 \begin{equation}\label{bd:a}
@@ -30,6 +30,7 @@ $2_K\vec B$ has time extent $L$. The torus with the same transverse sides and ti
 \begin{equation}\label{bd:e}
 e_r\ \le\ 2\log\big(1+(e^{a_r}-1)^2\big).
 \end{equation}
+(The sum in $a_r$ is larger than necessary by a factor $2$. Releases r26 to r28 had $2^t$ also in the identity, which was wrong; the theorem is not affected. A sharper form is Theorem~\ref{vo:thm}, with the threshold $\frac1{45}$.)
 \eqref{bd:a} and \eqref{bd:e} determine bounds for $e_0,e_1,e_2,e_3$ in this order, starting from $d$ alone; $a_r$ contains only $e_0,\dots,e_{r-1}$. Replace $2\log(1+u)$ by the larger $2u$, and let $G(d)$ be the resulting bound for $e_3=D_3(2L)$. By induction in $r$ all $a_r/d$ and all bounds for $e_r/d^2$ are increasing in $d$, because $(e^a-1)/a$ is. At $d=\frac1{200}$ the bounds are $e_0\le5.03\cdot10^{-5}$, $e_1\le2.07\cdot10^{-4}$, $e_2\le8.68\cdot10^{-4}$, $e_3\le3.855\cdot10^{-3}=154.2\,d^2$. So $G(d)\le155\,d^2$ for $d\le\frac1{200}$. So
 \[
 D_3(2L)\le155\,D_3(L)^2\qquad\text{if }D_3(L)\le\tfrac1{200},

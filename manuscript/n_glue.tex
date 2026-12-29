@@ -1,0 +1,84 @@
+\subsection{Gluing across a transverse side, and a weaker form of \texorpdfstring{$(\mathrm V_3)$}{(V3)}}\label{gl:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. The twist is in the $(1,2)$-plane, direction $3$ is transverse, $n=L_3$. $Z^\tau(n)$ is the twisted partition function, $R(n)=Z^\tau(n)/Z^0(n)\le1$, $F=-\log R$, and $\nu(m)=\sum_\tau z^{m\tau}Z^\tau/\sum_\tau Z^\tau$. The quantity in $(\mathrm V_3)$ is $\nu(m)$, $m\ne0$, the weight of an electric flux. It is not $R$. For $N=2$, $\nu=\frac{1-R}{1+R}=\tanh\frac F2$. When $R$ is near $1$, an upper bound of $R(2n)$ by $R(n)$ is trivial; $(\mathrm V_3)$ bounds $1-R$.
+
+\paragraph{1. The exact identity.} The twist runs through both slabs, because it extends in direction $3$. Let $\mathsf T^\tau\ge0$ be the transfer matrix in direction $3$ on the twisted cross-section and $K^\tau=(\mathsf T^\tau)^n$ its kernel in the boundary fields $h_-,h_+$.
+\begin{proposition}\label{gl:id}\emph{(PROVED)}
+Let $r=K^\tau/K^0$ and $d\pi\propto(K^0)^2dh_-dh_+$. Then
+\[
+R(2n)=\int r^2\,d\pi,\qquad F(2n)=2F(n)+\mathsf D^\tau(n)-\mathsf D^0(n),\quad \mathsf D^\tau(n)=2\log Z^\tau(n)-\log Z^\tau(2n).
+\]
+Hence a condition $\int r_1^2d\pi\le A\,R(n)^2$ on the slab ratio of the first half is, word for word, the inequality $R(2n)\le A\,R(n)^2$. It is a restatement and not an input.
+\end{proposition}
+\begin{proof}
+A reflection in direction $3$ does not change a twist in the $(1,2)$-plane, so the two slab kernels are the same symmetric function, $r_1=r_2$. $Z^\tau(2n)=\Tr(\mathsf T^\tau)^{2n}=\int(K^\tau)^2$.
+\end{proof}
+\begin{corollary}\label{gl:iff}\emph{(PROVED)}
+For $N=2$ and $\mathsf K_0\ge2$, $(\mathrm V_3)$ holds at $n$ if $\ \mathsf D^\tau(n)-\mathsf D^0(n)\le(\mathsf K_0-2)\,F(n)$.
+\end{corollary}
+\begin{proof}
+Then $F(2n)\le\mathsf K_0F(n)$, and $\tanh(\mathsf K_0x)\le\mathsf K_0\tanh x$ for $x\ge0$.
+\end{proof}
+\begin{proposition}\label{gl:no}\emph{(PROVED)}
+$(\mathrm V_3)$ does not follow from positivity of the transfer matrices, $R\le1$ and the smallness of $F(n)$, with any constant.
+\end{proposition}
+\begin{proof}
+Let $\mathsf T^0$ have the spectrum $\{1\}$ and $\mathsf T^\tau$ the spectrum $\{s,s\}$, $2s^n=1-\epsilon$. Then $R(k)=2s^k\le1$ for $k\ge n$, $F(n)\to0$ as $\epsilon\to0$, but $R(2n)=\frac12(1-\epsilon)^2$.
+\end{proof}
+\noindent So the missing information is that the twisted cross-section has no nearly degenerate ground states. This is information about the twisted theory, and it is not a consequence of a gap in the untwisted one.
+
+\paragraph{2. A constant is not needed.}
+\begin{theorem}[Weak form suffices]\label{gl:weak}\emph{(PROVED implication)}
+Let $D_3(\beta;L)=d\le\frac1{45}$, and suppose that on the tori that occur, with largest side $\Lambda$, doubling a side transverse to the twisted plane gives
+\[
+(\mathrm V_3^{\rm w})\qquad \nu(m;2_3\vec L)\le e^{\kappa(\Lambda)}\,\nu(m;\vec L),\qquad\kappa\ \text{nondecreasing},\ \kappa(\Lambda)=o(\Lambda).
+\]
+Then on the symmetric tori $(2^h\cdot2L)^4$ and in their limits the area law holds with a string tension $\sigma>0$ that depends only on $L$, $d$ and $\kappa$.
+\end{theorem}
+\begin{proof}
+Let $L_j=2^jL$ and $d_j=D_3(\beta;L_j)$. By Theorem~\ref{vo:thm}, $43d_j\le(43d)^{2^j}$. Start the proof of Proposition~\ref{vo:slab} on $(2L_j)^4$. There $-\log r_m\ge2\log\frac1{0.506\,d_j}\ge2m_0L_j$, $m_0=\frac1L\log\frac1{43d}$. Doubling the two sides of the plane multiplies $-\log r_m$ and the area by $4$ up to a total loss of at most $0.0224$, in units of the start. Doubling the two transverse sides at the size $2^hL_{j+1}$ costs at most $2\kappa(2^{h+1}L_{j+1})$ while the area is $4^h(2L_j)^2$. Hence
+\[
+\sigma\ \ge\ \frac1{4L_j^2}\Big[2m_0L_j-0.0224-\sum_{h\ge1}4^{-h}\,2\kappa(2^{h+2}L_j)\Big].
+\]
+As $\kappa(\Lambda)=o(\Lambda)$, the sum is $o(L_j)$, because $\sum4^{-h}2^h<\infty$. For $j$ large the bracket is positive. Conclude with Theorem~\ref{vq:thm:main}.
+\end{proof}
+\noindent In particular \emph{every} constant $\mathsf K_0<\infty$ suffices, without the restriction of Proposition~\ref{rd:conf}. Even $\kappa(\Lambda)=c\Lambda$ suffices if $c<\frac{m_0}4$. The factor allowed in one doubling is almost as large as the exponential of the gap times the side. If $(\mathrm Q)$ holds and $\kappa$ is a fixed function of $\Lambda/L_*(\beta)$, the tension is bounded below uniformly in $\beta$, in units of $L_*$.
+
+\paragraph{3. Boxes cut open do not see a twist.}
+\begin{proposition}\label{gl:open}\emph{(PROVED)}
+Let $Z_{\rm free}^k$ be the partition function of a cube of side $L$ that contains only the plaquettes inside the cube, with a closed central twist $k$. Then $Z^k_{\rm free}=Z^0_{\rm free}$.
+\end{proposition}
+\begin{proof}
+The second cohomology of a cube vanishes, so $k=\delta m$, and $U\mapsto z^{-m}U$ removes the twist.
+\end{proof}
+\noindent So if the box of side $2L$ is divided into $16$ cubes by switching off the plaquettes between them, the cubes are \emph{free}, not periodic, and carry no information on the twist. The decoupled partition function is $Z_{\rm free}^{16}$ and not $Z(L)^{16}$, and a sum over the ways to route the flux through the cubes has equal terms. The whole twist cost is in the boundary term. A decomposition $F(2L)=F(L)-\log4+\Delta F$ is then a definition of $\Delta F$. It cannot hold with a small $\Delta F$ when $F(L)<\log4$, since $F(2L)\ge0$.
+
+\noindent\emph{The size of the twist cost.} For fixed $L$ and $N$ prime, as $\beta\to\infty$,
+\[
+\tfrac32(N-1)\log\beta-C_L\ \le\ F\ \le\ 2(N^2-1)L^4\log(\beta+2)+C_L
+\]
+(Proposition~\ref{pc:loop}, Theorem~\ref{tq:cost}) (PROVED). So $F$ grows like $\log\beta=\log g^{-2}+$ const. It is not $c_1g^2+O(g^4)$; its derivative with respect to $\log g^{-2}$ is what a one-loop calculation gives.
+
+\paragraph{4. Two remarks on $(\mathrm Q)$.}
+\begin{proposition}\label{gl:dich}\emph{(PROVED)}
+For every $\beta$, $\inf_LD_3(\beta;L)\in\{0\}\cup[\frac1{45},\infty)$. $(\mathrm Q)$ says that it is $0$ for every $\beta$. If $D_3(\beta;L)\le\frac1{45}$ for one $L$, then $D_3(\beta;2L)\le0.0213$, and $D_3(\beta;L')\le10^{-3}$ for all $L'\ge2^7L$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{vo:thm}, \eqref{vo:rec}, Corollary~\ref{rd:lb}.
+\end{proof}
+\noindent So the margin below $\frac1{45}$ is automatic. What $(\mathrm Q)$ does not give is a bound for $L_*(\beta)$ by the asymptotically free length; that is $(\mathrm{AF})$.
+
+\noindent\emph{The spectral form.} With $x=\sum_{j\ge1}(\lambda_j/\lambda_0)^L$ one has $D_3=2\log(1+x)-\log(1+x_{2L})$, which is $2x$ to first order. So the sufficient condition is $2\log(1+x)\le\frac1{45}$, that is $x\le e^{1/90}-1=0.01117$, and not $x\le e^{1/45}-1$. And $R\ge0.977$ does \emph{not} imply $D_3\le\frac1{45}$: the implication goes from $D_3$ to $R$ (Theorem~\ref{tq:opp}). If all low excited states have zero electric flux, $R$ is near $1$ while $D_3$ can be large.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.72\textwidth}p{0.20\textwidth}@{}}
+\hline
+Gluing identity $R(2n)=\int r^2d\pi$ & PROVED\\
+The quadratic condition on slab ratios as an input & CIRCULAR\\
+$(\mathrm V_3)$ from positivity alone & DISPROVED\\
+One box and $(\mathrm V_3^{\rm w})$, $\kappa=o(\Lambda)$ $\Rightarrow$ area law & PROVED implication\\
+$(\mathrm V_3^{\rm w})$ & not needed, \S\ref{ow:sec}\\
+$(\mathrm Q)$; $(\mathrm{AF})$ & OPEN\\
+\hline
+\end{tabular}
+\end{center}

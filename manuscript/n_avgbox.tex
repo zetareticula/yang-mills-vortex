@@ -1,0 +1,84 @@
+\subsection{The spectral tail as a variance: \texorpdfstring{$SU(2)$}{SU(2)} for \texorpdfstring{$\beta\le0.361$}{beta up to 0.361}}\label{av:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here; the constants use exact rational and interval arithmetic. This improves Theorem~\ref{cb:thm}.
+
+\paragraph{1. Transfer matrix and coefficients.} $\Lambda=\mathbb Z_4^3$, $a,b\in SU(2)^{192}$ are the spatial links of two time slices, $V(a)=-\frac\beta2\sum_P\Tr a_P$ over the $192$ spatial plaquettes,
+\[
+T(a,b)=e^{-V(a)/2}\,\mathsf K(a,b)\,e^{-V(b)/2},\qquad \mathsf K(a,b)=\int\prod_xdg_x\,\exp\Big(\frac\beta2\sum_{l=(x,y)}\Tr(a_lg_yb_l^{-1}g_x^{-1})\Big).
+\]
+The integral over $g$ is the Gauss projection: $T$ vanishes on the complement of the gauge-invariant functions. $T\ge0$ is of trace class, $Z(n\times4^3)=\Tr T^n$ up to a factor that cancels in $D:=2\log\Tr T^2-\log\Tr T^4=D_3(\beta;2)$. With $r_j=\lambda_j/\lambda_0$, $x_n=\sum_{j\ge1}r_j^n$,
+\[
+D=2\log(1+x_2)-\log(1+x_4)\le2\log(1+x_2).
+\]
+\emph{No gain from $x_4$ (PROVED).} Since $0\le x_4\le x_2^2$, $D\ge2\log(1+x_2)-\log(1+x_2^2)$, so $D\le\frac1{200}$ forces $x_2\le0.002507$. The sufficient condition $x_2\le e^{1/400}-1=0.002503$ is necessary up to $0.2\%$. The characters: $e^{\frac\beta2\Tr U}=c_0\sum_jd_ju_j\chi_j(U)$, $d_j=2j+1$, $c_0=\frac{2I_1(\beta)}\beta$, $u_j=\frac{I_{2j+1}(\beta)}{I_1(\beta)}$, $u:=u_{1/2}=\frac\beta4+O(\beta^3)$, $u_1=\frac23u^2+O(u^4)$.
+
+\paragraph{2. The first sectors.}
+\begin{proposition}\label{av:sc}\emph{(PROVED, for the fixed box, as $\beta\to0$)}
+The vacuum is $1+O(\beta)$. The first excited states are $\chi_{1/2}$ of the $192$ plaquettes and of the $48$ straight closed lines of $\mathbb Z_4^3$, all with $r=u^4(1+O(u^2))$. So $x_4=240\,u^{16}(1+O(u^2))$, and
+\[
+x_2=240\,u^8-768\,u^{10}+O(u^{12}),\qquad D=480\,u^8-1536\,u^{10}+O(u^{12}).
+\]
+On a spatial torus of side $L\ge5$ the straight lines are of higher order, and $x_2=3L^3u^8(1-4u^2+O(u^4))$, with a remainder that is not uniform in $L$.
+\end{proposition}
+\begin{proof}
+Expand $\mathsf K/c_0^{192}$ in characters and integrate over $g$. A site of degree one gives $0$, so the first terms are closed loops of four links, $u^4\chi_{1/2}(a_C)\chi_{1/2}(b_C)$ (each link gives $2u$, each site $\frac12$, and the trace $\chi\chi$ remains). There are $192+48$. They are orthonormal in $L^2(\Haar)$. In $T$ the spatial weight enters: for one plaquette, with respect to the density $1+2u\chi_{1/2}+3u_1\chi_1+\dots$, $\chi_{1/2}$ has mean $2u$ and second moment $1+3u_1=1+2u^2$, so its variance is $1-2u^2+O(u^4)$. The covariance of two different ones is of higher order. $x_2$ is the squared Hilbert--Schmidt norm of the doubly centred kernel to this order, that is $u^8\sum_C\Var(\chi_C)^2=u^8(192(1-4u^2)+48)$. Check by partition functions: per plaquette $2\log\Tr T^2$ contains $2u^8(1+4u^2)$, from the tube and the two ways to put spin $1$ on one of its cross-sections, and $\log\Tr T^4$ contains the four boxes of $10$ plaquettes and height two, $4\cdot4u^{10}$, which have no counterpart at time extent two. The difference is $2u^8-8u^{10}$.
+\end{proof}
+\noindent The ratio $3:1$ of vacuum and thermal parts belongs to the cubic torus and $L\ge5$, and is proved, for fixed $L$ and $\beta\to0$, in Proposition~\ref{tt:tube}. It is not uniform in $L$.
+
+\paragraph{3. A tail bound without truncation.} Let $\nu$ be the probability measure on $SU(2)^{192}$ with density proportional to $e^{-V}$: the three-dimensional $SU(2)$ lattice gauge theory on $\Lambda$.
+\begin{lemma}\label{av:ey}\emph{(PROVED)}
+If $\E_{a\sim\nu}\big[(\mathsf K(a,b)-\E_\nu\mathsf K(\cdot,b))^2\big]\le q\,\E_\nu[\mathsf K(\cdot,b)^2]$ for all $b$, with $q<1$, then $\sum_{j\ge1}r_j^2\le\frac q{1-q}$ and $D\le-2\log(1-q)$.
+\end{lemma}
+\begin{proof}
+By the theorem of Schmidt, Eckart and Young, $\sum_{j\ge1}\lambda_j^2\le\|T-R\|_{\rm HS}^2$ for every kernel $R$ of rank one. Take $R(a,b)=e^{-V(a)/2}\,\E_\nu[\mathsf K(\cdot,b)]\,e^{-V(b)/2}$. With $W=\int e^{-V}$ the right side is $W^2\,\E_{b\sim\nu}\Var_{a\sim\nu}\mathsf K(a,b)\le q\,W^2\E_{\nu\otimes\nu}\mathsf K^2=q\Tr T^2=q\lambda_0^2(1+x_2)$. So $x_2\le q(1+x_2)$.
+\end{proof}
+\noindent All representations, multiplicities, winding sectors and the coupling between sectors are contained in $\mathsf K$. So this is the bound $\mathcal R_J$ with nothing omitted.
+
+\paragraph{4. The gradient of $\mathsf K$.} Let $u_0=\frac\beta4$, $\mathsf A$ the adjacency matrix of $\Lambda$, $x,y$ neighbours, and
+\[
+P=\big[(1-u_0\mathsf A)^{-1}\big]_{xy}-\frac{r}{1-6u_0r},\qquad r=\frac{1-\sqrt{1-20u_0^2}}{10u_0},\qquad
+g=\beta\,P\,\frac{\det(1-u_0\mathsf A)^{-2}}{\exp(24\beta^2-\frac{17}4\beta^4)} .
+\]
+\begin{lemma}\label{av:grad}\emph{(PROVED)}
+For $6u_0<1$, all $a,b$ and every link $l$: $|\nabla_{a_l}\mathsf K(a,b)|\le g\,\mathsf K(a,b)$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{cb:lem}, $\mathsf K=\E\exp(\beta\sum_ls_x\cdot\mathsf R_ls_y)$ with $\mathsf R_ls=a_ls\,b_l^{-1}$ (quaternions). For a unit tangent vector $e\perp a_l$ the derivative is $\beta\,\E[(s_x\cdot\mathsf R_es_y)\exp(\dots)]$, $\mathsf R_es=e\,s\,b_l^{-1}$. Expand the exponential. As in that proof each monomial has a spherical mean equal to the Gaussian one, with covariance $\frac14$, divided by a number $\ge1$. By Wick's theorem the Gaussian mean is a sum over pairings, that is over sets of closed walks on $\Lambda$ with a trace of an orthogonal matrix for each. One walk contains the factor $\mathsf R_e$ once; the rest of it is a walk $w$ from $x$ to $y$. If $w$ reduces to the single step $l$ after cancelling backtrackings, its matrix is $\mathsf R_l$, and the trace is $\Tr(\mathsf R_e^T\mathsf R_l)=4\,e\cdot a_l=0$. These terms vanish. All others are bounded by the values for trivial $\mathsf R$, where every trace is $4$. Summing over the walks $w$ and over the other closed walks gives $\beta\,(P)\det(1-u_0\mathsf A)^{-2}$: $[(1-u_0\mathsf A)^{-1}]_{xy}$ counts all walks from $x$ to $y$ with weight $u_0$ per step, and $\frac r{1-6u_0r}$ counts those that reduce to one step, by the generating functions of the tree of degree $6$ (the universal cover). Divide by the lower bound for $\mathsf K$ in Lemma~\ref{cb:lem}.
+\end{proof}
+
+\paragraph{5. The variance under $\nu$.} $\mathsf K(\cdot,b)$ and $\nu$ are gauge invariant. Fix a spanning tree of $\Lambda$ and set its $63$ links to $1$; $129$ links remain. For these let $\mathsf N_{lm}$ be the number of spatial plaquettes that contain $l$ and $m$, $l\ne m$, and $\mathsf M=3-\beta\mathsf N$.
+\begin{lemma}\label{av:pi}\emph{(PROVED)}
+If there is a vector $y>0$ with $\mathsf My\ge1$ in every component, then for gauge-invariant $f$ with $\|\nabla_lf\|_{L^2(\nu)}\le G$ for all $l$: $\Var_\nu f\le G^2\sum_ly_l$.
+\end{lemma}
+\begin{proof}
+On the $129$ links let $L=\sum_lL_l$ be the generator of the Langevin dynamics of $\nu$, and $-L\phi=f-\E f$. Then $\Var f=\sum_l\int\langle\nabla_lf,\nabla_l\phi\rangle$. For each $l$,
+\[
+\int\langle\nabla_lf,\nabla_l\phi\rangle=\int(L_l\phi)^2+\sum_{m\ne l}\int L_l\phi\,L_m\phi ,
+\]
+$\int(L_l\phi)^2\ge3\int|\nabla_l\phi|^2$, because the conditional law of one link has a density $\propto e^{h\cdot a}$ on $S^3$, with spectral gap at least $3$ (Lemma~\ref{ua:gap}), and for $m\ne l$ integration by parts gives $\int L_l\phi L_m\phi=\int|\nabla_l\nabla_m\phi|^2+\int\nabla_l\nabla_mV(\nabla_l\phi,\nabla_m\phi)\ge-\beta\mathsf N_{lm}\|\nabla_l\phi\|\,\|\nabla_m\phi\|$, since one plaquette has a mixed second derivative of norm at most $\beta$. With $t_l=\|\nabla_l\phi\|$ this is $\mathsf Mt\le(\|\nabla_lf\|)_l\le G$ (where $t_l=0$ it is trivial). $\mathsf M$ has nonpositive entries off the diagonal and $\mathsf My>0$, so it is a nonsingular M-matrix, $\mathsf M^{-1}\ge0$ and $t\le G\,\mathsf M^{-1}1\le Gy$. So $\Var f\le G\sum_lt_l\le G^2\sum y_l$.
+\end{proof}
+\begin{theorem}\label{av:thm}\emph{(PROVED, computer-assisted constants)}
+For $SU(2)$ and $0\le\beta\le0.361$, $\ \sum_{j\ge1}r_j^2\le\frac q{1-q}$ with $q=g^2\sum_ly_l$, and
+\[
+D_3(\beta;2)\le-2\log(1-q)\le0.00478<\tfrac1{200}.
+\]
+So the infinite-volume lattice theory has a unique vacuum, exponential clustering and a transfer matrix with a gap at least $m_0=\frac12\log\frac1{155D_3}$ in lattice units:
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\hline
+$\beta\le$ & 0.1 & 0.2 & 0.3 & 0.33 & 0.35 & 0.361\\
+$D_3\le$ & $7.4\cdot10^{-9}$ & $3.5\cdot10^{-6}$ & $0.00029$ & $0.00107$ & $0.00274$ & $0.00478$\\
+$m_0\ge$ & 6.8 & 3.7 & 1.5 & 0.90 & 0.42 & 0.15\\
+\hline
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{av:grad} gives $\|\nabla_l\mathsf K(\cdot,b)\|_{L^2(\nu)}\le g\,\|\mathsf K(\cdot,b)\|_{L^2(\nu)}$. Lemma~\ref{av:pi} gives the hypothesis of Lemma~\ref{av:ey} with $q=g^2\sum y_l$. At $\beta=0.361$ the program \texttt{averaged-box.py} gives a spanning tree and a rational vector $y$ for which $\mathsf My\ge1$ is checked exactly, and $q\le0.00239$. For smaller $\beta$ the same $y$ works, because $\mathsf N\ge0$. $g$ is increasing: $P$ is a power series in $\beta$ with nonnegative coefficients, and $\log\det(1-u_0\mathsf A)^{-2}-24\beta^2+\frac{17}4\beta^4=2\sum_{n\ge3}\frac{u_0^n}n\Tr\mathsf A^n+\frac{17}4\beta^4$, since $\Tr\mathsf A^2=384$. The table is evaluated in the same way. Theorem~\ref{bd:thm} with $L_0=2$ gives the gap.
+\end{proof}
+
+\paragraph{6. What stops the bound, and what it does not show.}
+(a) \emph{The obstruction.} At $\beta=0.361$ two losses meet. $\mathsf M$ stops being positive at $\beta=3/7.17=0.418$, so with this input no $\beta$ beyond that can be reached. And $g$ is a supremum over all fields; a mean square would be smaller. By simulation $D_3(\beta;2)\le\frac1{200}$ holds up to $\beta\approx1.0$ (\S\ref{bd:sec}, NUMERICAL), and the first term $480u^8$ gives the same value. So the range up to $0.9$ is not excluded; it is OPEN.
+(b) \emph{Tests.} On a cycle of four links $\mathsf K$ is known exactly. At $\beta=0.36$, $0.7$, $1$ the exact largest gradient is below $g$, and the exact $x_2$ is below $\frac q{1-q}$.
+(c) \emph{Two routes.} The character expansion (item 2) and the operator bound (items 3 to 5) agree: at $\beta=0.1$ the first term is $480u^8=7.3\cdot10^{-11}$, below the bound $7.4\cdot10^{-9}$.
+(d) \emph{Comparison.} The web page of \cite{BBLR26} states a gap for $SU(2)$ up to $\beta_W=0.345$. If $\beta_W$ is the $\beta=4/g_0^2$ used here, the range above is slightly larger. Later versions of that work and other papers were not checked, so no record is claimed.
+(e) \emph{Not the continuum.} This is a statement in lattice units at strong coupling. No mass gap, clustering or uniform logarithmic Sobolev inequality is assumed. For the continuum the inequality is needed in a box of fixed physical size as $\beta\to\infty$ (Proposition~\ref{cb:val}), which is OPEN.

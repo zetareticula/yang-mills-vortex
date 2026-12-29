@@ -1,0 +1,105 @@
+\subsection{One box gives the area law}\label{ow:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. This subsection makes $(\mathrm V_3)$ unnecessary. The idea: by the one-box criterion the twisted and the untwisted partition function almost agree for \emph{every} length of a transverse side. Then the two transverse transfer matrices have almost the same spectrum in the sense of traces. So the twisted one has a simple ground state with a gap, and a transverse side can be made long without loss.
+
+\noindent\emph{Remark on the pairing.} $\int K_+K_-=\frac14\int\big((K^0)^2-(K^1)^2\big)=\frac14\big(Z^0(2n)-Z^1(2n)\big)$. So the first moment of \S\ref{sr:sec} depends on eigenvalues only. $K_\pm$ are half the sum and difference of the powers of two \emph{different} operators, for two different twists of the cross-section. They are not projections of one operator.
+
+\paragraph{1. Setting.} $G=SU(N)$, $N\ge2$, Wilson action, $D_3(\beta;L)=d\le\frac1{45}$, $m_0=\frac1L\log\frac1{43d}>0$. The torus has the sides $s_1,\dots,s_4$, volume $V$. $\tau\ne0$ is a twist in the $(1,2)$-plane, $R_\tau=Z^\tau/Z^0\in(0,1]$, $F_\tau=-\log R_\tau\ge0$, $\nu_*=\max_{m\ne0}\nu(m)$. For an untwisted transverse torus $x(n)=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$. For $\ell=2^h\cdot2L$, $h\ge0$, put
+\[
+\Omega=\Omega_\ell(s)=\frac V{\ell^4}\,e^{-m_0\ell/2}.
+\]
+\begin{lemma}[All lengths]\label{ow:A}\emph{(PROVED)}
+Let all $s_i\ge\ell$ and $\Omega\le1$. For each direction $i$ as time, $\log(1+x(s_i))\le0.026\,\Omega$, and $x(s_i)\le0.027\,\Omega$. For every $\tau$, $0\le F_\tau\le0.11\,\Omega$. For $m\ne0$, $\nu(m)\le0.027\,\Omega$.
+\end{lemma}
+\begin{proof}
+The first bound is the density estimate in the proof of Theorem~\ref{vo:thm}(ii), with $\ell/2$ in place of $\ell$: for time extent $n\ge\frac\ell2$ and transverse sides at least $\ell$, $\log(1+x(n))\le V\cdot\frac{(1+\eta)D_3(\beta;\ell/2)}{16(\ell/2)^4}$, $1+\eta\le1.1125$, and $D_3(\beta;\ell/2)\le\frac1{43}e^{-m_0\ell/2}$. Take direction $1$ as time. $Z^\tau=\Tr(\Omega_\tau\mathsf T^{s_1})$, $\Omega_\tau$ unitary, commuting with $\mathsf T$ and equal to $1$ on the ground state, which is positive. So $1-R_\tau\le2x(s_1)$ and $F_\tau\le4x(s_1)$. $\nu(m)=\Tr(P_m\mathsf T^{s_1})/\Tr(P_0\mathsf T^{s_1})\le x(s_1)$ for $m\ne0$, because the ground state has $m=0$.
+\end{proof}
+\begin{lemma}[The twisted sector has a simple ground state and a gap]\label{ow:B}\emph{(PROVED)}
+Fix $s_1,s_2,s_4\ge\ell$ and let $\mathsf T_\tau\ge0$ be the transfer matrix in direction $3$ on the twisted cross-section, $\mathsf T_0$ the untwisted one, $\lambda_0$ the largest eigenvalue of $\mathsf T_0$. Let $\mu_0\ge\mu_1\ge\dots$ be the eigenvalues of $\mathsf T_\tau/\lambda_0$, $\delta=-\log\mu_0$, $x_\tau(n)=\sum_{j\ge1}(\mu_j/\mu_0)^n$, and $\Omega_1$ the value of $\Omega$ at $s_3=\ell$. If $\Omega_1\le\frac12$, then
+\[
+0\le\ell\delta\le0.25\,\Omega_1,\qquad x_\tau(n)\le\big(\tfrac12\Omega_1\big)^{n/\ell}\ \text{ and }\ x(n)\le\big(\tfrac12\Omega_1\big)^{n/\ell}\quad(n\ge\ell).
+\]
+In particular $\mathsf T_\tau$ has a gap at least $\frac1\ell\log\frac2{\Omega_1}$.
+\end{lemma}
+\begin{proof}
+A twist in the $(1,2)$-plane changes only the potential of the slices, so $\mathsf T_\tau=e^{-V_\tau/2}\mathsf Ke^{-V_\tau/2}\ge0$ and $Z^\tau(n)=\Tr\mathsf T_\tau^n$ for $s_3=n$. Let $g(n)=\sum_j\mu_j^n=(1+x(n))R_\tau(n)$. As $g(n)\le1+x(n)$ is bounded for $n\to\infty$, $\mu_0\le1$. Since $\mu_j\le\mu_0$, $g(2\ell)\le\mu_0^{\ell}g(\ell)$. Hence
+\[
+e^{-\ell\delta}\ \ge\ \frac{g(2\ell)}{g(\ell)}\ \ge\ \frac{e^{-F_\tau(2\ell)}}{1+x(\ell)},\qquad \ell\delta\le F_\tau(2\ell)+x(\ell)\le0.22\,\Omega_1+0.027\,\Omega_1 ,
+\]
+by Lemma~\ref{ow:A} for $s_3=2\ell$ and $s_3=\ell$. Then
+\[
+\sum_{j\ge1}\mu_j^\ell=g(\ell)-\mu_0^\ell\le1+x(\ell)-e^{-\ell\delta}\le x(\ell)+\ell\delta\le0.28\,\Omega_1 .
+\]
+Divide by $\mu_0^\ell\ge1-\ell\delta\ge0.87$: $x_\tau(\ell)\le\frac12\Omega_1$. Finally $\sum_jy_j^{n}\le(\sum_jy_j^\ell)^{n/\ell}$ for $n\ge\ell$, $y_j\ge0$.
+\end{proof}
+\noindent This is the non-degeneracy that was missing. In the example of Proposition~\ref{gl:no} it fails because there $F$ is small only at one length.
+\noindent\emph{Separate defect bounds do not suffice.} With $q_n=R_\tau(n)$, $q_{2n}=q_n^2e^{\mathsf D^0(n)-\mathsf D^\tau(n)}$ exactly. Bounds of $\mathsf D^0(n)$ and $\mathsf D^\tau(n)$ at one $n$ do not control $1-q_{2n}$ by $1-q_n$: take $\mathsf T_0=\mathrm{diag}(1,a)$, $\mathsf T_\tau=c\,\mathrm{diag}(1,b)$, $a=0.01$, $b=0.011$, $c=\frac{1+a}{1+b}$. Then both defects are below $\frac1{45}$ and $q_1=1$, but $q_2<1$. The proof above does not use such bounds. It uses that $F_\tau(n)$ is small \emph{for all} $n\ge\ell$ in the relevant range, which Lemma~\ref{ow:A} takes from the transfer matrix in direction $1$, that is, from the hypercubic symmetry. In the example this fails: $\delta=-\log c>0$ does not depend on any box, and $F(n)\to\infty$. What remains is an additive error $e^{-c\,n}$ in Lemma~\ref{ow:C}, not a multiple of $F_\tau(n)$. It is harmless because the transverse side $n$ is chosen longer than a multiple of the area.
+\begin{lemma}[A long transverse side]\label{ow:C}\emph{(PROVED)}
+In the situation of Lemma~\ref{ow:B}, for $n\ge\ell$ and $k\in\mathbb N$,
+\[
+F_\tau(kn)\ \le\ k\,F_\tau(n)+2k\big(\tfrac12\Omega_1\big)^{n/\ell}.
+\]
+\end{lemma}
+\begin{proof}
+$F_\tau(n)=n\delta+\log(1+x(n))-\log(1+x_\tau(n))$ for every $n$. So $F_\tau(kn)\le kn\delta+x(kn)$ and $n\delta\le F_\tau(n)+x_\tau(n)$.
+\end{proof}
+
+\paragraph{2. The theorem.}
+\begin{theorem}[One box gives confinement]\label{ow:thm}\emph{(PROVED)}
+Let $D_3(\beta;L)\le\frac1{45}$ for one $L$. There is $\sigma>0$ such that in every limit state of the symmetric tori $(2^h\cdot2L)^4$, for all $R\times T$ rectangles and all representations $R'$ of nonzero $N$-ality,
+\[
+|\langle W(C)\rangle|\ \le\ N\,D_{R'}^{\,2(R+T)}\,e^{-\sigma RT}.
+\]
+One can take $\sigma=\ell_0^{-2}$, where $\ell_0$ is the smallest number $2^h\cdot2L$ with $m_0\ell_0\ge\mathsf k_N:=11+\frac23c_N$, $c_N=\log(120N^2)$. If $2m_0L\le\mathsf k_N$, then $\sigma\ge\frac{m_0^2}{4\mathsf k_N^2}$.
+\end{theorem}
+\begin{proof}
+\emph{The tori.} Let $\ell_j=2^j\ell_0$, $q_j=8\cdot2^j$, and $B_j$ the torus with the sides $\ell_j,\ell_j,n_j,n_j$, $n_j=q_j\ell_j$. So $\ell_{j+1}=2\ell_j$ and $n_{j+1}=4n_j$. Note that $c_N\ge6.1$, so $m_0\ell_0\ge15$. The bounds for $\Omega$ and $\Omega_1$ that are needed are stated where they are used.
+
+\emph{Claim.} $\nu_*(B_j)\le e^{-U_j}$ with $U_0=\frac12m_0\ell_0-2\log8$, $U_{j+1}=4U_j-c_N$.
+
+$j=0$: Lemma~\ref{ow:A} with $\ell=\ell_0$, $V/\ell_0^4=q_0^2=64$, $\Omega=64e^{-m_0\ell_0/2}<\frac12$.
+
+\emph{(a) The plane.} Double the sides $1$ and $2$ of $B_j$. As in the proof of Proposition~\ref{vo:slab}, $\nu(m)$ goes to at most $\nu(m)^4e^{6X}$, $X=\sup\log(1+x)\le0.026\,\Omega$ with $\ell=\ell_j$ and $\Omega\le2q_j^2e^{-m_0\ell_j/2}\le128\cdot4^je^{-7.5\cdot2^j}\le\frac12$. So $\nu'_*\le1.1\,e^{-4U_j}$. By $1-R_\tau\le2\sum_{m\ne0}\nu(m)$, $F'_\tau\le4(N-1)\nu'_*$.
+
+\emph{(b) The transverse sides.} Multiply side $3$ and then side $4$ by $4$. Lemma~\ref{ow:C} with $\ell=\ell_{j+1}$, $n=n_j=\frac{q_j}2\ell$, $k=4$, and cross-section sides $\ell,\ell,b$ with $b\le n_{j+1}=q_{j+1}\ell$: $\Omega_1\le q_{j+1}e^{-m_0\ell_j}\le16\cdot2^je^{-15\cdot2^j}\le\frac12$. The error is $8\varepsilon$ in each step with
+\[
+\varepsilon=\big(\tfrac12\Omega_1\big)^{q_j/2}\le e^{-\frac{q_j}2(m_0\ell_j-\log q_j)}\le e^{-\frac{q_j}4m_0\ell_j}=e^{-2\cdot4^jm_0\ell_0}\le e^{-4U_j},
+\]
+because $\log q_j\le\frac12m_0\ell_j$ and $U_j\le4^jU_0\le\frac124^jm_0\ell_0$. So on $B_{j+1}$, $F_\tau\le16F'_\tau+40\varepsilon\le(70.4+40)(N-1)e^{-4U_j}$, and $\nu_*\le\sum_{\tau\ne0}(1-R_\tau)\le(N-1)\max_\tau F_\tau\le120N^2e^{-4U_j}$. This is the claim for $j+1$.
+
+\emph{Area law.} $U_j=4^j\big(U_0-\frac{c_N}3\big)+\frac{c_N}3$, and $U_0-\frac{c_N}3\ge\frac{11}2+\frac{c_N}3-4.16-\frac{c_N}3>1$. The area of the $(1,2)$-torus of $B_j$ is $4^j\ell_0^2$, so $\nu_*(B_j)\le e^{-\ell_j^2/\ell_0^2}$. Theorem~\ref{vq:thm:main} gives the bound with $\sigma=\ell_0^{-2}$ on $B_j$ for loops with $2RT+2(R+T)\le\ell_j^2$.
+
+\emph{Symmetric tori.} Let $O$ be a loop observable of fixed support. With direction $3$ as time, the mean of $O$ on a torus with $s_3\ge\ell_j$ differs from the one in the ground state of the untwisted $\mathsf T_0$ by at most $2x(s_3-s)$, $s$ the extent of the support (Corollary~\ref{mg:cor:unif}). This tends to $0$ by the density estimate, uniformly for the cross-sections used. So side $3$ can be changed from $n_j$ to $\ell_j$, and then side $4$, and the means on $B_j$ and on $(\ell_j)^4$ have the same limits. By symmetry all planes are covered.
+
+\emph{The value.} If $2m_0L\le\mathsf k_N$, then $\ell_0\le2\mathsf k_N/m_0$.
+\end{proof}
+\noindent\emph{Exact check of the chain.} $\Z_2$ gauge theory in three dimensions, cross-section $3\times3$, full spectra of $\mathsf T_0$ and $\mathsf T_\tau$, eight couplings $\beta=0.05,\dots,0.7$, $n\le12$: the inequalities $\ell\delta\le F(2\ell)+x(\ell)$, $x_\tau\le(x+n\delta)e^{n\delta}$, Lemma~\ref{ow:C} and $1-R\le2x$ hold in all $488$ cases. $\delta$ is of the order of the area term, $\delta=1.9\cdot10^{-9}$ at $\beta=0.1$ where $2\tanh^9\beta=1.9\cdot10^{-9}$, and the gap of $\mathsf T_\tau$ is at least that of $\mathsf T_0$ in all cases. This is a test and not a proof.
+
+\paragraph{3. Consequences.}
+\begin{corollary}\label{ow:sc}\emph{(PROVED)}
+$SU(2)$, $0\le\beta\le0.428$: uniform gap and area law, both from the single inequality $D_3(\beta;2)\le\frac1{45}$. (The area law in this range is known, Theorem~\ref{ua:main}.)
+\end{corollary}
+\begin{corollary}\label{ow:Q}\emph{(PROVED implication)}
+Let $N$ be prime and assume $(\mathrm Q)$: $L_*(\beta)<\infty$ for every $\beta$. Then in units of $L_*(\beta)$ the theory has, uniformly in $\beta$, a mass gap \emph{and} a string tension $\sigma\ge\sigma_*>0$, $\sigma_*$ depending on $N$ only.
+\end{corollary}
+\begin{proof}
+At $2L_*$, $d\le43\cdot45^{-2}$, so $m_0\ge\frac{\log(45^2/43^2)}{2L_*}\ge\frac{0.045}{L_*}$. Use Theorems~\ref{rd:int} and \ref{ow:thm}.
+\end{proof}
+\begin{corollary}\label{ow:eq}\emph{(PROVED)}
+If for some $\beta$ the Wilson loops have no area law in the limits of the symmetric tori, then $L_*(\beta)=\infty$: no box satisfies the criterion. So in the class of models of this paper with a nearest-neighbour plaquette action a one-box gap and a perimeter law exclude each other.
+\end{corollary}
+\noindent\emph{Why this does not contradict earlier no-go statements.} Theorem~\ref{dz:thm:no} has exponential decay without an area law for an interaction with terms of arbitrary range. Such an interaction has no transfer matrix between neighbouring slices, and Lemmas~\ref{ow:A} to \ref{ow:C} do not apply. The $\Z_2$ theory at large $\beta$ and $U(1)$ at large $\beta$ violate the hypothesis. A gap for \emph{local} observables alone is not enough either: $D_3$ counts all states of the periodic box, also those with electric flux.
+
+\paragraph{4. What is left.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.16\textwidth}@{}}
+\hline
+Twisted-sector non-degeneracy, Lemma~\ref{ow:B} & PROVED\\
+One box $D_3\le\frac1{45}$ $\Rightarrow$ gap and area law & PROVED\\
+$(\mathrm V_3)$, $(\mathrm V_3^{\rm w})$, first-moment comparison & not needed\\
+$(\mathrm Q)$: such a box exists for every $\beta$ & OPEN\\
+$(\mathrm{AF})$: its size follows the asymptotically free length & OPEN\\
+Continuum limit: axioms, nontriviality & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+\noindent\emph{Earlier work.} That a small twist free energy implies an area law is due to Tomboulis and Yaffe \cite{TY85} for $SU(2)$ and Kanazawa \cite{Kan08} for $SU(N)$. Kanazawa also stresses that insensitivity of a box to its boundary conditions gives a mass gap. Chatterjee \cite{Cha21} proved that exponential decay of correlations under \emph{arbitrary} boundary conditions implies the area law, for a compact connected group with a nontrivial centre. That theorem and Theorem~\ref{ow:thm} have the same conclusion from different hypotheses: here only periodic boxes occur and the hypothesis is one inequality in one box, but it counts the states with electric flux. Neither hypothesis is shown to imply the other. A long preprint of A.~Mihajlovic on criteria for $SU(2)$ (arXiv:2611.11534, November 2026) was read only in part. No criterion of this kind was found in that part. No priority is claimed.

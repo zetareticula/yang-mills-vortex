@@ -1,0 +1,145 @@
+\subsection{From one box to every volume; what follows for the two hypotheses}\label{vo:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited.
+
+\paragraph{1. Which defect is used.} $D_3(L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$. With the transfer matrix $\mathsf T$ of the spatial torus $(2L)^3$ this is $2\log\Tr\mathsf T^{L}-\log\Tr\mathsf T^{2L}$. For $L=2$ it is $2\log\Tr\mathsf T_{4^3}^2-\log\Tr\mathsf T_{4^3}^4$, the quantity bounded in Theorem~\ref{av:thm}. It is not $\Theta(L)=16\log Z(L^4)-\log Z((2L)^4)$, and $\Theta$ is not used. The hypothesis of Theorem~\ref{bd:thm} is $D_3$. A gap on one torus $4^3$ would say nothing about larger volumes. The larger volumes come from the hypercubic symmetry: a spatial side can be taken as time, so doubling it costs a defect of the same kind.
+
+\emph{Correction.} In the proof of Theorem~\ref{bd:thm} the displayed identity for $\log Z(2_K\vec B')$ had the coefficient $2^t$ in releases r26 to r28; the correct one is $2^{t-1}$ (take $r=1$). As $\mathsf D_k\ge0$, the inequality \eqref{bd:a} and the theorem remained true. With the correct coefficient and Lemma~\ref{vo:X} the threshold $\frac1{200}$ becomes $\frac1{45}$.
+\begin{lemma}\label{vo:X}\emph{(PROVED)}
+Let $x_n=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$ and $\mathsf D(n)=2\log\Tr\mathsf T^n-\log\Tr\mathsf T^{2n}$. If $\mathsf D(n)\le a<\log2$, then $x_n\le X(a):=\dfrac{c}{1+\sqrt{1-c^2}}$, $c=e^a-1$, and $x_{2n}\le X(a)^2$.
+\end{lemma}
+\begin{proof}
+$e^{\mathsf D}=\frac{(1+x_n)^2}{1+x_{2n}}$. As $x_{2n}\le x_n$, $e^{\mathsf D}\ge1+x_n$, so $x_n<1$. As $x_{2n}\le x_n^2$, $e^{\mathsf D}-1\ge\frac{2x_n}{1+x_n^2}$, which is increasing on $[0,1]$.
+\end{proof}
+
+\paragraph{2. The recursion for all shapes.} For $d\ge0$ let $e_0,\dots,e_3$ be defined by
+\begin{equation}\label{vo:rec}
+a_r=2^rd+\sum_{t=1}^r2^{t-1}e_{r-t},\qquad e_r=2\log\big(1+X(a_r)^2\big),\qquad G(d)=e_3 .
+\end{equation}
+All $e_r/d^2$ increase with $d$, and $G(d)\le43\,d^2$ for $d\le\frac1{45}$ (exact rational arithmetic, \texttt{verify.py}).
+\begin{theorem}[One box controls all volumes]\label{vo:thm}\emph{(PROVED)}
+Let $\beta\ge0$, $L\ge1$ and $d=D_3(\beta;L)\le\frac1{45}$. Put $m_0=\frac1L\log\frac1{43d}>0$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item On every spatial torus with sides $2^{k_i}\cdot2L$, $k_1,k_2,k_3\ge0$, of any aspect ratio, the transfer matrix has a gap at least $m_0$.
+\item Let $\ell=2^hL$ with $m_0\ell\ge2.3$. On \emph{every} spatial torus with integer sides $\ge2\ell$, of any aspect ratio, the gap is at least $m_0-\frac{2.2}\ell>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Induction.} Let $n_k=2^k\ell$ and let $\mathcal C_k$ be a family of spatial tori. Write $\delta_k=\sup\mathsf D(n_k;M)$ over $M\in\mathcal C_k$. In case (i) put $\ell=L$, $\mathcal C_k$ the sides $2^j\cdot2L\le2^{k+1}L$; then $\mathcal C_0=\{(2L)^3\}$ and $\delta_0=d$. In case (ii) $\mathcal C_k$ has all integer sides in $[2\ell,2^{k+2}\ell]$. Let $S_k$ be the upper limit of the sides. A side in $(S_k,S_{k+1}]$ is called long. It is the sum of two sides allowed in $\mathcal C_k$, each at least $n_{k+1}$: two halves, in case (ii) rounded down and up.
+
+Let $M\in\mathcal C_{k+1}$ have $r$ long sides, and let $F(n;M)=\log\Tr\mathsf T_M^n=\log Z(n\times M)$. For a side $s=s'+s''$ and $X=\log(1+x)$, taken for the transfer matrix \emph{in the direction of} $s$,
+\[
+\log Z(s')+\log Z(s'')-X(s')-X(s'')\le\log Z(s)\le\log Z(s')+\log Z(s'').
+\]
+Split the $r$ long sides one after the other, using the right side for time extent $n_k$ and the left side for $2n_k=n_{k+1}$. This gives $2^r$ tori of $\mathcal C_k$, and
+\[
+\mathsf D(n_k;M)=2F(n_k;M)-F(2n_k;M)\le2^r\delta_k+\sum_{t=1}^r2^{t-1}\cdot2E_{r-t}.
+\]
+$E_s$ is the supremum of $\log(1+x_n)$ over $n\ge n_{k+1}$ and transverse tori in $\mathcal C_{k+1}$ with at most $s$ long sides. Indeed, the $t$-th splitting is applied to $2^{t-1}$ tori. The transverse torus of the split side consists of $n_{k+1}$, which is an allowed side and not long, and of two others, of which at most $r-t$ are long. By Lemma~\ref{vo:X} with this bound, $E_r\le\log(1+X(\cdot)^2)$. So $2E_r\le e_r$ of \eqref{vo:rec} with $d=\delta_k$, in the order $r=0,1,2,3$, and $\delta_{k+1}\le2E_3\le G(\delta_k)\le43\,\delta_k^2$. Hence $43\delta_k\le(43\delta_0)^{2^k}$. Every torus of the theorem is in $\mathcal C_k$ for all large $k$, and $e^{-n_km}\le x_{n_k}\le X(\delta_k)\le43\delta_k\le(43\delta_0)^{2^k}$, so $m\ge\frac1\ell\log\frac1{43\delta_0}$. This is (i).
+
+\emph{The start for (ii).} For each side $s$, $\frac1s\log Z$ does not increase with $s$, because $(\Tr\mathsf T^s)^{1/s}$ does not. So $f(\vec B)=\log Z(\vec B)/|\vec B|$ is monotone in each side. Let $\varphi$ be its limit on the tori $(2^jL)^4$. Then $f\ge\varphi$ for all tori, and $f(n,M)\le f(\ell\times(2\ell)^3)$ if $n\ge\ell$ and all sides of $M$ are at least $2\ell$. So
+\[
+\log(1+x_n(M))=\log Z(n,M)-n\lim_{s\to\infty}\tfrac1s\log Z(s,M)\le n|M|\big(f(\ell\times(2\ell)^3)-\varphi\big).
+\]
+One doubling lowers $f$ by $\mathsf D/(2|\vec B|)$. With $d_h=D_3(\ell)\le\frac1{43}e^{-m_0\ell}$ from (i), and $e_r$ from \eqref{vo:rec} at $d_h$, the bracket is at most $\frac{d_h(1+\eta)}{16\ell^4}$, where $\eta$ collects $\frac{e_0}2+\frac{e_1}4+\frac{e_2}8+\frac{e_3}{16}$ and the later levels, and $8(1+\eta)\le8.9$ (\texttt{verify.py}). For $n=\ell$ and sides at most $4\ell$ this gives $\log(1+x_\ell)\le4(1+\eta)d_h$ and $\delta_0\le2\log(1+x_\ell)\le8.9\,d_h$. So $43\delta_0\le8.9\,e^{-m_0\ell}\le8.9\,e^{-2.3}<\frac{43}{45}$, the induction applies, and $\frac1\ell\log\frac1{43\delta_0}\ge m_0-\frac{\log8.9}\ell$, $\log8.9<2.2$.
+\end{proof}
+\noindent\emph{Exact tests} (two-dimensional Ising model, one transverse direction, unequal pieces): the splitting inequality in $560$ cases and Lemma~\ref{vo:X} in $119$ cases, no violation. They are tests, not proofs.
+\begin{theorem}\label{vo:su2}\emph{(PROVED, computer-assisted constants)}
+For $SU(2)$ and $0\le\beta\le0.387$: $D_3(\beta;2)\le0.02216<\frac1{45}$. So Theorem~\ref{vo:thm} holds with $L=2$ and $m_0=\frac12\log\frac1{43D_3}$:
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\hline
+$\beta\le$ & 0.1 & 0.2 & 0.3 & 0.35 & 0.38 & 0.387\\
+$D_3\le$ & $7.4\cdot10^{-9}$ & $3.5\cdot10^{-6}$ & 0.00029 & 0.00274 & 0.0140 & 0.02216\\
+$m_0\ge$ & 7.4 & 4.4 & 2.1 & 1.0 & 0.25 & 0.024\\
+\hline
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+The proof of Theorem~\ref{av:thm} with the certificate at $\beta=0.387$: $g\le0.0044053$, $\sum y_l\le564.69$, $q\le0.010959$, $D_3\le\frac{2q}{1-q}$. The spanning tree, the $129$ free links, $\mathsf N$ and $y$ are in \texttt{certificate.json} in \texttt{anc/transfer/one-box-certificates}. \texttt{verify.py} rebuilds the geometry and checks everything with integers and fractions; it uses no numerical library.
+\end{proof}
+
+\paragraph{3. The inputs of the variance bound, with proofs.}
+\begin{lemma}[One link]\label{vo:one}\emph{(PROVED, for every $h$)}
+For $h\in\mathbb R^4$ let $\rho_h\propto e^{h\cdot a}$ on $S^3$ and $L=\Delta+\nabla(h\cdot a)\cdot\nabla$. The gap of $-L$ is at least $3$, so $\int(L\phi)^2d\rho_h\ge3\int|\nabla\phi|^2d\rho_h$.
+\end{lemma}
+\begin{proof}
+Let $s=|h|$, $t=a\cdot h/s$. On functions $k(t)Y_l$, $Y_l$ a harmonic polynomial of degree $l$ in the part of $a$ orthogonal to $h$, $L$ acts as $(1-t^2)k''+(s(1-t^2)-(2l+3)t)k'-(l(l+2)+lst)k$. For $l\ge1$ Barta's inequality with $e^{-ct}$, $c=\frac{ls}{2l+3}$, bounds the bottom of $-L$ below by $\inf_t\{l(l+2)+c(s-c)(1-t^2)\}\ge3$; the terms linear in $t$ cancel. For $l=0$ and $-Lk=\lambda k$, $k'$ solves $-(1-t^2)k'''-(s(1-t^2)-5t)k''+(3+2st)k'=\lambda k'$, and $c=\frac{2s}5$ gives $\lambda\ge3$ in the same way. The last claim: if $\phi=\sum c_j\phi_j$ in eigenfunctions, the two sides are $\sum\lambda_j^2c_j^2$ and $3\sum\lambda_jc_j^2$.
+\end{proof}
+\begin{lemma}[Two links]\label{vo:two}\emph{(PROVED)}
+In the unit round metric on each $S^3$: $\int L_l\phi\,L_m\phi\,d\nu=\int|\nabla_l\nabla_m\phi|^2d\nu+\int\nabla_l\nabla_mV(\nabla_l\phi,\nabla_m\phi)\,d\nu$ for $l\ne m$, and $\|\nabla_l\nabla_mV\|\le\beta\mathsf N_{lm}$.
+\end{lemma}
+\begin{proof}
+$L_l=\Delta_l-\nabla_lV\cdot\nabla_l$ is symmetric for $\nu$. $\int L_l\phi L_m\phi=-\int\langle\nabla_l\phi,\nabla_lL_m\phi\rangle$. On a product manifold $\nabla_l$ commutes with $\Delta_m$ and $\nabla_m$, so $\nabla_lL_m\phi=L_m\nabla_l\phi-(\nabla_l\nabla_mV)\nabla_m\phi$, and one more integration by parts in $m$ gives the identity. A plaquette contributes $-\beta\Re(a_lpa_mq)$ to $V$, $p,q$ unit quaternions, or the same with inverses. Its mixed derivative in unit directions $e\perp a_l$, $f\perp a_m$ is $-\beta\Re(epfq)$, at most $\beta$ in modulus.
+\end{proof}
+\noindent In Lemma~\ref{av:pi} the tree links are constants, so $\nu$ is a measure on $(S^3)^{129}$, and the conditional law of a free link is $\rho_h$ with $|h|\le4\beta$. The variance of a gauge-invariant function is unchanged.
+
+\emph{The gradient bound, in full.} Claim: for $6u_0<1$, $u_0=\beta/4$,
+\begin{equation}\label{vo:grad}
+\frac{|\nabla_{a_l}\mathsf K|}{\mathsf K}\le\beta\Big([(1-u_0\mathsf A)^{-1}]_{xy}-\frac r{1-6u_0r}\Big)\frac{\det(1-u_0\mathsf A)^{-2}}{e^{24\beta^2-\frac{17}4\beta^4}}.
+\end{equation}
+\emph{Step 1: exact expansion.} For $e\perp a_l$, $|e|=1$,
+\[
+\partial_e\mathsf K=\beta\sum_{k\ge0}\frac{\beta^k}{k!}\sum_{l_1,\dots,l_k}\E_{\rm sph}\Big[(s_x\cdot\mathsf R_es_y)\prod_{i=1}^k(s_{x_i}\cdot\mathsf R_{l_i}s_{y_i})\Big],
+\]
+absolutely convergent. Let $d_v$ be the number of times $s_v$ occurs in the term $\mathbf l=(l_1,\dots,l_k)$. With independent Gaussian $\phi_v\in\mathbb R^4$ of covariance $\frac14$, $\phi_v/|\phi_v|$ is uniform and independent of $|\phi_v|$, so $\E_{\rm sph}[\cdot]=\E_{\rm G}[\cdot]/\gamma_{\mathbf l}$ with $\gamma_{\mathbf l}=\prod_v\E|\phi_v|^{d_v}\ge1$, since $\E|\phi_v|^2=1$ and $d_v$ is even (otherwise both sides vanish). The denominator depends on $\mathbf l$ only, not on the pairing.
+\emph{Step 2: pairings.} By Wick's theorem $\E_{\rm G}[\cdot]=\sum_\pi4^{-\#\pi}\prod_{c\in\pi}\Tr(\mathsf R_c)$, $\pi$ over all pairings of equal sites, $\#\pi$ the number of pairs, $c$ the closed walks formed, $\mathsf R_c$ the ordered product of the matrices (transposed when a link is passed backwards). All are orthogonal, so $|\Tr\mathsf R_c|\le4$, with equality for trivial fields.
+\emph{Step 3: the terms that vanish.} One walk $c$ contains $\mathsf R_e$ once; the rest is a walk $w$ on $\Lambda$ from $x$ to $y$. If $w$ is reducible, that is, it becomes the single link $l$ after cancelling immediate backtrackings, then $\mathsf R_w=\mathsf R_l$ exactly, as $\mathsf R\mathsf R^T=1$, and the trace is $\Tr(\mathsf R_e^T\mathsf R_l)=4\,\Re(\bar ea_l)=0$. So each pairing with a reducible $w$ is \emph{individually} zero, and no other pairing is removed. This holds before the division by $\gamma_{\mathbf l}$, which is common to all pairings of $\mathbf l$.
+\emph{Step 4: the bound.} Take absolute values of the remaining pairings and use $\gamma_{\mathbf l}\ge1$. The result is the sum over the nonreducible pairings for trivial fields, without denominators. There, each term with a given $w$ of length $j$ arises from $\binom kjj!$ choices of the indices, which cancels against $k!$; so the sum factorizes as $\big(\sum_wu_0^{|w|}\big)\,\E_{\rm G}e^{\beta\sum\phi\cdot\phi}$. The weight is $4\cdot4^{-(j+1)}\beta^j=u_0^j$. The second factor is $\det(1-u_0\mathsf A)^{-2}$.
+\emph{Step 5: counting.} $\sum_{w:x\to y}u_0^{|w|}=[(1-u_0\mathsf A)^{-1}]_{xy}$. The torus $\Lambda$ has side $4$, so its graph is simple and $6$-regular with the $6$-regular tree as universal cover. $w$ is reducible if and only if its lift ends at the neighbour reached through $l$. The generating function of these is $\frac r{1-6u_0r}$, with $r=u_0+5u_0r^2$ that of the first passage to a given neighbour. Division by the lower bound of $\mathsf K$ (Jensen, Lemma~\ref{cb:lem}) gives \eqref{vo:grad}. The bound is for a sum of absolute values, so no cancellation between other terms is assumed.\hfill$\square$
+
+\paragraph{4. Hypothesis \textup{(G)}.}
+\begin{corollary}\label{vo:G}\emph{(PROVED implication)}
+Let $D_3(\beta(a);\mathsf L_0/a)\le\frac1{45}$ for one physical length $\mathsf L_0$ and all $a\le a_*$ with $\mathsf L_0/a\in\mathbb N$. Then with $\ell=2^{11}\mathsf L_0$ and $m_*=0.036/\ell$, on every spatial torus with sides in $\ell\mathbb N$, in the state with infinite time,
+\[
+|\Cov(F,G)|\le C\,K^n\|F\|_\infty\|G\|_\infty\,e^{-m_*d_\infty(F,G)}
+\]
+for box-supported $F,G$. $C,K$ are absolute, and $n$ is the number of blocks of side $\ell$ that meet the supports. They do not depend on $a$, on the torus or on the positions.
+\end{corollary}
+\begin{proof}
+$43D_3(2^6L)\le(\frac{43}{45})^{64}<\frac{43}{200}$, so $D_3\le\frac1{200}$ at $2^6\mathsf L_0$. Theorem~\ref{pc:thm}(i) gives the bound on all tori with four sides in $\ell\mathbb N$, $\ell=32\cdot2^6\mathsf L_0$, for the separation along any axis, with constants independent of the torus. Let the time extent tend to infinity: at fixed spatial torus the means converge to those in the ground state.
+\end{proof}
+\noindent So the three gaps in this step are closed: all shapes of the spatial torus; all directions, because every axis is used as time; and a prefactor that is uniform in $a$. What is left of (G) is its hypothesis, and the restriction to sides that are not small in physical units. The second is harmless: small tori are not used for the infinite volume, and there the hypothesis is false at weak coupling (Proposition~\ref{pc:loop}). $(\mathfrak G)$ as written, for \emph{every} spatial torus, should be restricted in this way.
+
+\paragraph{5. Hypothesis \textup{(T)}.}
+\begin{proposition}\label{vo:slab}\emph{(PROVED implication, $SU(N)$, $N\ge2$)}
+Let $d=D_3(\beta;L)\le\frac1{45}$. On tori $L_1\times L_2\times(2L)^2$, $L_1=L_2=2^{h}\cdot2L$, and in their limits $h\to\infty$, all $R\times T$ loops in the $(1,2)$-plane in representations $R'$ of nonzero $N$-ality satisfy
+\[
+|\langle W(C)\rangle|\le N\,D_{R'}^{2(R+T)}e^{-\sigma RT},\qquad\sigma=\frac1{2L^2}\log\frac1{0.52\,d}.
+\]
+The electric-flux tension of Definition~\ref{w:def:rho2} is at least $\sigma$ on every spatial torus $2L\times2L\times L_3$, $L_3\in2^{\mathbb N}\cdot2L$.
+\end{proposition}
+\begin{proof}
+Let $Z_m=\frac1N\sum_\tau z^{m\tau}Z^\tau$ for twists in the $(1,2)$-plane, and $r_m=Z_m/Z_0=\nu(m)$. With direction $1$ as time, $Z_m=\Tr(P_m\mathsf T^{L_1})$, $P_m$ the projection on a flux in direction $2$, and the ground state has $m=0$. So $Z_m(2L_1)\le Z_m(L_1)^2$, $Z_0(2L_1)\ge\lambda_0^{2L_1}\ge Z_0(L_1)^2(1+x_{L_1})^{-2}$ and
+\[
+r_m(2L_1)\le r_m(L_1)^2(1+x_{L_1})^2 .
+\]
+The same holds for direction $2$. So $-\frac1{L_1L_2}\log r_m$ decreases in one doubling by at most $\frac{\log(1+x)}{L_1L_2}$. If the sides are doubled in turn, the shorter one first, all tori are in the families of Theorem~\ref{vo:thm}(i), $\log(1+x)\le0.0112$, and the total loss is at most $2\cdot0.0112/(2L)^2$. At the start $r_m\le x_{2L}\le X(d)^2\le(0.506\,d)^2$ on $(2L)^4$. So $r_m\le e^{-\sigma L_1L_2}$. Theorem~\ref{vq:thm:main} gives the loops. For the last claim double both sides up to $L_3$ and then the time alone, and use Theorem~\ref{w:thm:rho2}.
+\end{proof}
+\noindent In physical units, with $L=\mathsf L_0/a$, the tension is at least $\frac1{2\mathsf L_0^2}\log\frac1{0.52d}$, uniformly in $a$: (T) holds for the transverse size $2\mathsf L_0$. For a transverse size $2^{i+1}L$ the same proof gives a tension that falls like $m_0/(2^{i+1}L)$. So the infimum over all tori is \emph{not} bounded below by this argument. A gap alone gives no tension. The missing step is one inequality for doubling a side \emph{transverse} to the twisted plane:
+\begin{equation}\label{vo:V3}
+(\mathrm V_3)\qquad\nu(m;2_3\vec L)\ \le\ \mathsf K_0\;\nu(m;\vec L),\qquad\mathsf K_0\ \text{independent of the torus and of }a .
+\end{equation}
+\begin{corollary}\label{vo:T}\emph{(PROVED implication)}
+If $D_3(\beta;L)=d\le\frac1{45}$ and $(\mathrm V_3)$ holds on the tori that occur, then on all symmetric tori $(2^h\cdot2L)^4$ and in their limits the area law holds with $\sigma\ge\frac1{4L^2}\big(2\log\frac1{0.52d}-\frac23\log\mathsf K_0\big)$.
+\end{corollary}
+\begin{proof}
+Double the sides $1,2$ as before. Doubling $3$ and $4$ costs $2\log\mathsf K_0$ in $-\log r_m$ at area $4^{h}(2L)^2$, $h\ge1$. The sum is $\frac23\log\mathsf K_0/(2L)^2$.
+\end{proof}
+\noindent $\mathsf K_0\approx2$ is what a dilute picture suggests, as a flux string has twice the room (HEURISTIC). $(\mathrm V_3)$ is OPEN. In terms of twists, $F_\tau(2_3\vec L)=2F_\tau(\vec L)+\mathsf D_3^\tau-\mathsf D_3^0$, and the difference of the two defects has to be small like $e^{-\sigma L_1L_2}$. The gap only gives $e^{-mL_3}$.
+
+\paragraph{Status.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.76\textwidth}p{0.17\textwidth}@{}}
+\hline
+$D_3\le\frac1{45}$ in one box $\Rightarrow$ gap on all large spatial tori, any shape & PROVED\\
+$SU(2)$, $\beta\le0.387$: this holds with $L=2$ & PROVED\\
+$D_3\le\frac1{45}$ in one physical box as $a\to0$ $\Rightarrow$ (G) on tori with sides in $\ell\mathbb N$ & PROVED implication\\
+The same $\Rightarrow$ (T) and an area law at transverse size $2\mathsf L_0$ & PROVED implication\\
+The same and $(\mathrm V_3)$ $\Rightarrow$ area law on symmetric tori & PROVED implication\\
+$D_3\le\frac1{45}$ in one physical box as $a\to0$, $SU(N)$ & OPEN\\
+$(\mathrm V_3)$, and with it (T) on all tori & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+\noindent For the area law $(\mathrm V_3)$ is not needed after all: Theorem~\ref{ow:thm}.

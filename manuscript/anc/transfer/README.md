@@ -1,4 +1,4 @@
-Programs for Sections 20.17-20.35. They are tests, not proofs.
+Programs for Sections 20.17-20.43. They are tests, not proofs.
 - ir.py: exact test of the infrared bound on a chain, SU(2) and U(1).
 - avg.c: SU(2) slab between two slices of a 4D simulation, two replicas. Usage: avg L beta n thermalization slices sweeps seed. Numerical, small lattices.
 - exitchk.py: exact test of the doubled percolation bound on small Z_2 models.
@@ -27,3 +27,7 @@ Programs for Sections 20.17-20.35. They are tests, not proofs.
 - frustum-test.py: response of a free field across a lattice frustum, massless and massive.
 - certified-box.py: interval-arithmetic bound D_3(2) < 1/200 for SU(2), beta up to 0.27 (needs mpmath). certified-box-tests.py: exact and Monte Carlo checks of the two bounds behind it.
 - orbit-curvature-test.py: exact test of the Hessian inequality for gauge-invariant functions, SU(2).
+- one-box-certificates/: SU(2) on the smallest box. verify.py with certificate.json (beta up to 0.387) and verify-averaged.py with certificate-averaged.json (beta up to 0.428) use only integers and fractions from the standard library. averaged-box.py with gauge-tree.txt: interval arithmetic (mpmath, numpy). make-certificate*.py: how the certificates were made; floating point only proposes the vector that is then checked. averaged-box-tests.py: exact tests on a cycle of four links.
+- all-volumes-tests.py: exact test (2D Ising) of the splitting inequality with unequal pieces.
+- averaged-gradient-test.py: exact test of the gradient bound with the odd sites integrated.
+- twisted-sector-tests.py: exact spectra of the twisted and untwisted transfer matrices, Z_2 gauge theory in three dimensions, and the inequalities behind the area law from one box.

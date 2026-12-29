@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r28 (2026-12-28) · 833 pages · [PDF](release/yang-mills-v35-r28.pdf) · [single-file LaTeX](release/yang-mills-v35-r28-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r29 (2026-12-28) · 856 pages · [PDF](release/yang-mills-v35-r29.pdf) · [single-file LaTeX](release/yang-mills-v35-r29-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## Abstract
 
@@ -14,8 +14,21 @@ We present a self-contained synthesis of a program on the mass gap and confineme
 - **Yes, at strong coupling.** The lattice theory has a mass gap, uniformly in the volume (Theorem 0.5).
 - **Yes, in every finite box.** The gap is positive at every coupling, with an explicit lower bound that vanishes as the box grows (Section 20.24).
 - **Yes, given one estimate.** If the blocked theory satisfies a uniform Dobrushin condition at one bounded physical scale, the full lattice Hamiltonian has a gap uniform in the volume and the lattice spacing (Theorem 20.195). This implication is proved.
-- **Yes, given one inequality in a finite box.** If 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/200 for one box size L, the infinite-volume lattice theory has a mass gap, with an explicit lower bound (Theorem 20.207). If this holds in one box of fixed physical size for all small lattice spacings, the gap is uniform in the spacing (Section 20.30, remark (d)). A reduction to one cube of fixed physical size was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)). These implications are proved.
-- **Still to be shown.** One of these two estimates, for SU(N) toward the continuum limit. Without it, a mass gap in the continuum is not proved.
+- **Yes, given one inequality in a finite box.** If 2 log Z(L × (2L)³) − log Z((2L)⁴) ≤ 1/45 for one box size L, the infinite-volume lattice theory has a mass gap on all large spatial tori, of any shape (Theorem 20.230), and an area law for Wilson loops (Theorem 20.274). A reduction of the gap to one cube of fixed physical size was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)). These implications are proved.
+- **For SU(2) and β ≤ 0.428** this inequality is proved on the smallest box (Theorem 20.241). This is strong coupling.
+- **Still to be shown.** That for SU(N) such a box exists at *every* β, and that its size follows the asymptotically free length. Without this, neither the gap nor confinement is proved toward the continuum limit. The continuum axioms and a nontrivial limit are separate open questions.
+
+## New in r29
+
+- **Section 20.43. One box gives the area law.** The inequality in one periodic box that gives the mass gap also gives an area law, for every SU(N). Earlier results of this type are due to Tomboulis and Yaffe, Kanazawa, and Chatterjee, with other hypotheses; they are cited. No priority is claimed.
+- **Section 20.37. All volumes.** The threshold is now 1/45 instead of 1/200, and the gap holds on large spatial tori of every shape.
+- **Sections 20.36 and 20.38. SU(2) for β ≤ 0.428**, instead of 0.27. The certificates can be checked with exact fractions and no numerical library: `manuscript/anc/transfer/one-box-certificates`. Theorem 20.221 (β ≤ 0.27) is unchanged and has its own proof.
+- **Section 20.39. The open list, reduced.** For the lattice gap and the area law, uniformly in units of an intrinsic length, one statement is enough (N prime): for every β some finite box satisfies the inequality. It is open.
+- **Sections 20.40 to 20.42. What does not work.** A uniform bound on the cost of a central insertion is false. The exact place where U(1) and SU(N) differ in the classical cost of a twist. A second-moment bound on slab ratios is false.
+- **Corrections.** (1) The hypothesis (WL_ℓ), used for the upper bounds in the scaling relations, is false on asymptotically free trajectories, because bare Wilson loops of fixed physical size tend to zero (Theorem 20.252). The implications that used it were correct but empty there. A repaired form is given. (2) A coefficient in an identity in the proof of Theorem 20.207 was wrong in r26 to r28. The theorem is not affected.
+- **Status.** Unchanged for the continuum: the mass gap and confinement remain open for SU(N) toward the continuum limit.
+
+Sections 20.36 to 20.43 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r28
 

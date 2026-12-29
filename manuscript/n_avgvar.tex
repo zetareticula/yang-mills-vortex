@@ -1,0 +1,89 @@
+\subsection{The averaged variance inequality: \texorpdfstring{$SU(2)$}{SU(2)} for \texorpdfstring{$\beta\le0.428$}{beta up to 0.428}}\label{aw:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here or at the place cited. Theorem~\ref{cb:thm} ($\beta\le0.27$) is not changed and does not depend on this subsection.
+
+\paragraph{1. The target.} Notation of \S\ref{av:sec}: $\nu\propto e^{-V}$ on $SU(2)^{192}$, $\|\cdot\|$ the norm of $L^2(\nu\otimes\nu)$, and
+\[
+q_{\rm av}=\frac{\E_{b}\Var_{a}\mathsf K(a,b)}{\E_{\nu\otimes\nu}\mathsf K^2}.
+\]
+Both expectations are taken separately, as in the proof of Lemma~\ref{av:ey}, which only uses this ratio: $D_3\le-2\log(1-q_{\rm av})$. No expectation of a ratio occurs. The geometry is that of $D_3(\beta;2)$: spatial torus $4^3$, time extents $2$ and $4$. By Theorem~\ref{vo:thm} it is enough that $D_3\le\frac1{45}$.
+\begin{lemma}[The exact mean from below]\label{aw:mean}\emph{(PROVED)}
+$\E_{\nu\otimes\nu}\mathsf K\ge N_0:=c_0^{192}$, $c_0=2I_1(\beta)/\beta$. So $\E_{\nu\otimes\nu}\mathsf K^2\ge N_0^2$.
+\end{lemma}
+\begin{proof}
+Expand each link factor in characters:
+\[
+\mathsf K=N_0\sum_{\mathbf j}\prod_ld_{j_l}u_{j_l}\,\mathsf K_{\mathbf j},\qquad \mathsf K_{\mathbf j}(a,b)=\int dg\prod_l\chi_{j_l}(a_lg_yb_l^{-1}g_x^{-1}).
+\]
+The kernel $\prod_l\chi_{j_l}(a_lb_l^{-1})$ is a positive multiple of an orthogonal projection that commutes with gauge transformations, and the integral over $g$ is the projection on gauge invariant functions. So $\mathsf K_{\mathbf j}$ is a positive operator and $\int\!\!\int e^{-V(a)}\mathsf K_{\mathbf j}(a,b)e^{-V(b)}\ge0$. The term $\mathbf j=0$ is $N_0$, and $u_j\ge0$.
+\end{proof}
+
+\paragraph{2. A short proof without gradients.}
+\begin{proposition}\label{aw:short}\emph{(PROVED, computer-assisted constants)}
+If $m\le\mathsf K\le M$, then
+\[q_{\rm av}\le\tanh^2\big(\tfrac12\log\tfrac Mm\big).\]
+With the bounds of Lemma~\ref{cb:lem} this gives $D_3(\beta;2)\le0.0183<\frac1{45}$ for $\beta\le0.38$.
+\end{proposition}
+\begin{proof}
+For a random variable $X\in[m,M]$ with mean $\mu$, $\Var X\le(M-\mu)(\mu-m)$, so $\Var X/\E X^2\le(M-\mu)(\mu-m)/(\mu^2+(M-\mu)(\mu-m))$. The largest value over $\mu$ is $\big(\frac{M-m}{M+m}\big)^2$, at $\mu=\frac{2Mm}{M+m}$. Apply this for each $b$. The difference of the two bounds of Lemma~\ref{cb:lem} increases with $\beta$ (the proof of Lemma~\ref{cb:mono} holds as long as $30\gamma<4$, because it uses only $\beta\le1$ in the signs).
+\end{proof}
+\noindent It uses no Poincar\'e inequality, no gauge fixing and no gradient. So the range up to $0.38$ has two independent proofs.
+
+\paragraph{3. A better variance inequality.}
+\begin{lemma}\label{aw:var}\emph{(PROVED)}
+On the $129$ free links let $v>0$, $\mathsf Nv\le\lambda v$, and $\rho=\frac{\beta\lambda}{2\sqrt3}<1$. Then $\Var_\nu f\le\dfrac1{3(1-\rho)}\sum_l\|\nabla_lf\|_{L^2(\nu)}^2$.
+\end{lemma}
+\begin{proof}
+Let $P_l$ be the conditional expectation over the link $l$, $P=\frac1n\sum_lP_l$, $n=129$, and $\delta_m(f)$ the Lipschitz constant in the link $m$. If $a_m$ moves by a distance $\epsilon$, the field $h$ of the link $l$ moves by at most $\beta\mathsf N_{lm}\epsilon$, so by Lemma~\ref{ua:inf} the conditional law moves by at most $C_{lm}\epsilon$ in the Wasserstein distance, $C=\frac\beta{2\sqrt3}\mathsf N$. Hence $\delta_m(P_lf)\le\delta_m(f)+C_{lm}\delta_l(f)$ for $m\ne l$, and $\delta_l(P_lf)=0$. With $\|f\|_v=\sum_mv_m\delta_m(f)$ and $Cv\le\rho v$: $\|Pf\|_v\le(1-\frac{1-\rho}n)\|f\|_v$. So for Lipschitz $f$ of mean $0$, $\langle f,P^kf\rangle\le c_f(1-\frac{1-\rho}n)^k$. $P\ge0$ is self-adjoint in $L^2(\nu)$ and Lipschitz functions are dense, so its spectrum on functions of mean $0$ lies below $1-\frac{1-\rho}n$. That is $(1-\rho)\Var f\le\sum_l\E\Var_lf$, and $\Var_lf\le\frac13\E_l|\nabla_lf|^2$ by Lemma~\ref{vo:one}.
+\end{proof}
+\noindent With $\lambda=7.1708$ this is finite up to $\beta=0.483$. Lemma~\ref{av:pi} stops at $0.418$.
+
+\paragraph{4. Exact integration of half the time-like links.}
+\begin{lemma}\label{aw:maj}\emph{(PROVED)}
+Let $u=\frac\beta4$, $\mathsf A_2$ the matrix of two-step paths between different even sites, $30u^2<1$,
+\[
+\mathsf S(u)=\mathsf P(u)\det(1-u^2\mathsf A_2)^{-2},\qquad \mathsf P=\frac u{1+6u^2}\Big[\frac{\Delta H_{xy}}v-\Delta H_{xx}\Big],\quad v=\frac u{\sqrt{1+6u^2}},
+\]
+$\Delta H$ the difference of $(1-v\mathsf A)^{-1}$ on $\Lambda$ and on the $6$-regular tree, $x,y$ neighbours. Then $|\nabla_{a_l}\mathsf K|\le\beta\,e^{24\beta^2}\mathsf S(u)$ for all $a,b$.
+\end{lemma}
+\begin{proof}
+Integrate the odd sites exactly: $\mathsf K=\E\prod_{y\,\rm odd}\Phi(\beta^2|h_y|^2)$ as in Lemma~\ref{cb:lem}. Since $(k+1)!\ge2^k$, the coefficients of $\Phi(t)=\sum\frac{(t/4)^k}{k!(k+1)!}$ are at most those of $e^{t/8}$. For unit vectors $|h_y|^2=6+2\sum_{x<x'}\mathsf Rs_x\cdot\mathsf R's_{x'}$. So, coefficient by coefficient in the monomials of these products, $\mathsf K$ is dominated by $e^{24\beta^2}\E\exp\big(\frac{\beta^2}4\sum_e s_{x_e}\cdot\mathsf R_es_{x_e'}\big)$, and the same holds for the derivatives. Now argue as for \eqref{vo:grad}, Steps 1 to 5, on the even sites: the spherical mean is the Gaussian one divided by a number $\ge1$ that depends only on the monomial; every pairing in which the walk through $l$ is reducible vanishes by itself, because the matrix product is $\mathsf R_l$; the others are bounded by their value for trivial fields. A pair of two-step paths has the weight $u^2$. The walks are those on $\Lambda$ without backtracking at odd sites. On $\Lambda$ and on the tree $\mathsf A_2=\mathsf A^2-6$, so $(1-u^2\mathsf A_2)^{-1}=\frac1{1+6u^2}(1-v^2\mathsf A^2)^{-1}$, and the sum over the second endpoint $x'\sim y$, $x'\ne x$, gives $\mathsf P$.
+\end{proof}
+
+\noindent\emph{Exact test.} On a cycle of four links at $\beta=0.42$, $0.7$, $1$ the exact largest value of $|\nabla\mathsf K|$ is $0.97$, $0.91$, $0.80$ of the bound.
+
+\paragraph{5. Result.}
+\begin{theorem}\label{aw:thm}\emph{(PROVED, computer-assisted constants)}
+If $\rho<1$, then
+\[
+q_{\rm av}(\beta)\ \le\ \frac{43}{1-\rho}\Big(\beta\,\frac{e^{24\beta^2}}{c_0^{192}}\,\mathsf S(u)\Big)^2 .
+\]
+For $SU(2)$ and $0\le\beta\le0.428$: $q_{\rm av}\le0.01069$ and $D_3(\beta;2)\le0.0217<\frac1{45}$. So the lattice theory has a gap on all large spatial tori, uniformly in the volume (Theorem~\ref{vo:thm}), and at least $m_0=\frac12\log\frac1{43D_3}$ on tori with sides $4\cdot2^{k_i}$:
+\begin{center}\small
+\begin{tabular}{@{}lllllllll@{}}
+\hline
+$\beta\le$ & 0.1 & 0.2 & 0.3 & 0.35 & 0.4 & 0.41 & 0.42 & 0.428\\
+$D_3\le$ & $6.9\cdot10^{-9}$ & $2.8\cdot10^{-6}$ & $1.5\cdot10^{-4}$ & $9.2\cdot10^{-4}$ & 0.0063 & 0.0096 & 0.0149 & 0.0217\\
+$m_0\ge$ & 7.51 & 4.52 & 2.52 & 1.61 & 0.65 & 0.44 & 0.22 & 0.03\\
+\hline
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+For fixed $b$ fix the $63$ tree links and apply Lemma~\ref{aw:var} to $\mathsf K(\cdot,b)$; then take the mean over $b$. By Lemma~\ref{aw:maj} the numerator of $q_{\rm av}$ is at most $\frac{129}{3(1-\rho)}(\beta e^{24\beta^2}\mathsf S)^2$. Divide by $N_0^2$, Lemma~\ref{aw:mean}. The bound increases with $\beta$: $\mathsf S$ is a power series with nonnegative coefficients, and $\frac{d}{d\beta}(24\beta^2-192\log c_0)=48\beta-192\frac{I_2}{I_1}\ge0$. The value at $\beta=0.428$ is checked with fractions only (\texttt{verify-averaged.py}, \texttt{certificate-averaged.json}). At $0.43$ the bound fails.
+\end{proof}
+\noindent\emph{What is averaged, and what is not.} The denominator is the true mean, no longer the smallest value of $\mathsf K$. The variance inequality is an $L^2(\nu)$ statement. The numerator is still a supremum. Its lowest order is $5u^3$, from five loops through each link, while under the Haar measure their mean square is $\frac{15}{16}u^6$ instead of $25u^6$. To use this one has to separate these five loops \emph{together with all their dressings by backtracking parts}, and one needs a lower bound for the dressed coefficient relative to $N_0$. This is not done here (OPEN; it would move the range to about $0.44$, HEURISTIC). The limit of Lemma~\ref{aw:var} is $0.483$. By simulation $D_3(\beta;2)\le\frac1{45}$ holds beyond $\beta=1.0$ (\S\ref{bd:sec}, NUMERICAL).
+
+\paragraph{6. The twist target $Z^\tau\ge\rho_*Z^0$.}
+\begin{proposition}\label{aw:twist}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{(PROVED)} A twist $\tau$ in the planes of time and one spatial direction replaces $\mathsf K(a,b)$ in one time layer by $\mathsf K(a,b^\tau)$, $b^\tau$ with some links multiplied by a central element. The integration of the odd time-like links stays exact, with the same normalization $N_0$. The bounds $m\le\mathsf K\le M$ hold for all fields, so also for the twisted ones, and $Z^\tau\ge\frac mM\,Z^0$.
+\item \emph{(PROVED)} $\log\frac Mm$ in \textup{(i)} is proportional to the spatial volume, so \textup{(i)} is not uniform in the volume.
+\item \emph{(PROVED implication)} If $D_3(\beta;L)\le\frac1{45}$, then $Z^\tau\ge0.977\,Z^0$ for every such twist and all tori with time extent $2^kL$ and spatial sides $2^{j_i}\cdot2L\le2^{k+1}L$, uniformly in $k$ and $a$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\mathsf R_l$ becomes $\pm\mathsf R_l\in SO(4)$, and Jensen's inequality and the Gaussian comparison hold for all $\mathsf R_l\in SO(4)$, with constants that do not depend on them. The weight $e^{-V}$ is invariant. (ii) The two bounds are sums of $32$ equal site terms and a determinant over the sites. (iii) $Z^\tau=\Tr(\Omega_\tau\mathsf T^n)$, $\Omega_\tau$ unitary, commuting with $\mathsf T$, and equal to $1$ on the ground state. So $Z^\tau/Z^0\ge\frac{1-x_n}{1+x_n}\ge1-2x_n$, and $x_n\le X(\frac1{45})\le0.0113$ by the proof of Theorem~\ref{vo:thm}.
+\end{proof}
+\noindent\emph{This target is weaker than \textup{(T)}.} A constant lower bound for $Z^\tau/Z^0$ does not give a tension. In the free Maxwell theory $1-z_T\sim\frac{\beta\alpha^2}2\frac{L_1L_2}{L_0L_3}$ (Corollary~\ref{w:cor:rho2}(c)), so the ratio is bounded below on symmetric tori, uniformly in the volume, and the theory is massless and has no tension. (T) needs $1-Z^\tau/Z^0\le Pe^{-\rho L_0L_3}$. The missing step is still $(\mathrm V_3)$ of \eqref{vo:V3}.
+
+\paragraph{7. The upper limit.} If $\limsup_{a\to0}D_3(\beta(a);\mathsf L_0/a)<\frac1{45}$, there are $a_0$, $\epsilon>0$ with $D_3\le\frac1{45}-\epsilon$ for $a<a_0$, and Theorem~\ref{vo:thm} applies at each such $a$ with the same $\mathsf L_0$. The hypothesis of that theorem is this $D_3$, with spatial torus $(2\mathsf L_0/a)^3$ and time extents $\mathsf L_0/a$ and $2\mathsf L_0/a$. Neither convergence nor a derivative is needed. The inequality itself is OPEN for $SU(N)$ as $a\to0$.
