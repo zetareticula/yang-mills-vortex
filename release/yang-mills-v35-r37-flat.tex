@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{ct2:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{cs:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -25221,7 +25221,7 @@ The inner integral is continuous in $\mathbf p$ and positive at $\mathbf p=0$. S
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{The coupling trajectory, on its own}\label{ct2:sec}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The comparison of lattices (\S\S\ref{co:sec}, \ref{uq:sec}, \ref{sc2:sec}) says nothing about how fast the coupling moves. This section proves that the two questions are separate, proves what is known about the trajectory without any comparison, and derives the two-loop law from three stated premises. For $SU(N)$ asymptotic freedom of the trajectory is OPEN.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The comparison of lattices (\S\S\ref{co:sec}, \ref{uq:sec}, \ref{sc2:sec}) says nothing about how fast the coupling moves. This section proves that the first does not imply the second in general, proves what is known about the trajectory without any comparison, and derives the two-loop law from three stated premises. For $SU(N)$ asymptotic freedom of the trajectory is OPEN.
 
 \paragraph{1. Definitions.} $N$ is prime. $\beta(L)$ is the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$ (\S\ref{uq:sec}, (D2)), and $\beta_k=\beta(2^k)$. For $\beta>0$ let $\kappa(\beta)\in\mathbb N_0\cup\{\infty\}$ be the least $k$ with $D_3(\beta;2^k)\le\frac1{45}$. Since $D_3(\beta;2L)\le43D_3(\beta;L)^2$ by \eqref{vo:rec}, a box that is good stays good when it is doubled. So
 \begin{equation}\label{ct2:inv}
@@ -25231,12 +25231,12 @@ $b_0=\frac{11N}{48\pi^2}$, $b_1=\frac{34N^2}{3(16\pi^2)^2}$.
 
 \paragraph{2. Separation.}
 \begin{proposition}\label{ct2:sep}
-The hypothesis $(\mathfrak U)$, summable steps, and a non-trivial limit do not imply that the coupling moves. If $(\mathfrak U)$ holds along $\beta_k$, nothing follows about $\lim\beta_k$ from the statements of \S\S\ref{co:sec}--\ref{sc2:sec} alone.
+The hypothesis $(\mathfrak U)$, summable steps, and a non-trivial limit do not imply that the coupling moves.
 \end{proposition}
 \begin{proof}
-For the free gauge field all three hold, with $g'=g$ (Theorem~\ref{uq:free}, Proposition~\ref{sc2:free}), and the coupling is constant. Those statements contain $\beta_k$ only as a label of the theories: they are unchanged if $\beta_k$ is replaced by $\varphi(\beta_k)$ for any strictly increasing $\varphi$, for instance a bounded one. The limit $\lim\beta_k=\infty$ is not unchanged.
+For the free gauge field all three hold, with $g'=g$ (Theorem~\ref{uq:free}, Proposition~\ref{sc2:free}), and the coupling is constant.
 \end{proof}
-\noindent\emph{Used:} Theorem~\ref{uq:free}, Proposition~\ref{sc2:free}.
+\noindent\emph{Used:} Theorem~\ref{uq:free}, Proposition~\ref{sc2:free}. \emph{Remark.} The example is not $SU(N)$, so this excludes the general implication only.
 
 \paragraph{3. What is proved for $SU(N)$ without a comparison.}
 \begin{theorem}[An upper bound of the trajectory]\label{ct2:upper}
@@ -25292,6 +25292,92 @@ The one-sided step gives $z_i\ge z_{i-1}+B+\frac E{z_i}-\frac C{z_i^2}$ for $i\g
 \noindent\emph{Used:} the proof of Theorem~\ref{ct2:two}. This is $(\mathfrak C1')$, the condition for a gap and a string tension bounded below in units of $\Lambda$.
 
 \paragraph{6. Ledger.} \emph{Proved:} Proposition~\ref{ct2:sep}; Theorem~\ref{ct2:upper}, for $SU(N)$, from the area law of the box; Theorem~\ref{ct2:two} and Corollary~\ref{ct2:one} from their premises. \emph{Open:} (R2), (R3), hence $\beta_k\to\infty$ and the two-loop law. \emph{Reported only:} the values of $b_0,b_1$, and the measured steps of \S\ref{co:sec}, no.~5.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{Two turned refinements of one lattice: the missing estimate for rotations}\label{cs:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked to pursue the comparison of rotated refinements first. Here the comparison is made between two fine lattices of the \emph{same} spacing and the \emph{same} coupling, which share a sublattice. No coupling has to be matched. The error is an exact formula with two terms, and the terms of dimension at most $5$ that could spoil rotations are excluded by symmetry. The estimate that is left for $SU(N)$ is $(\mathfrak V)$ below. It is OPEN.
+
+\paragraph{1. Definitions.} $\R^4=\C^2$ with coordinates $(z_1,z_2)$; $M$ is multiplication by $2+i$ in both planes, $M=\sqrt5\varrho$; $\sigma(z_1,z_2)=(\bar z_1,\bar z_2)$. For $a=2^{-k}$ put
+\[
+\Gamma=a\Z^4,\qquad C=M\Gamma\subset\Gamma\ \text{(index }25),\qquad s=\varrho\sigma\varrho^{-1},\qquad R=\varrho^2 .
+\]
+$E_k$ is the state of \S\ref{cp:sec}, no.~1, for the Wilson theory on $\Gamma$ at a coupling $\beta_k$; any sequence $\beta_k$ with a good box in units $2^k$ is allowed. The theory on $R\Gamma$ at the same coupling has the expectations $f\mapsto E_k(R^{-1}f)$, with $f=(f_1,\dots,f_n)$, $f_i\in C_c(G)$, and the observables $F_f$ of Theorem~\ref{xr:cont}. Its difference from the first is
+\[
+\Delta_k(f)=E_k(f)-E_k(R^{-1}f).
+\]
+\begin{lemma}[Common sublattice]\label{cs:geo}
+$s$ is a symmetry of $C$, $s\Gamma=R\Gamma$, and $C\subset\Gamma\cap R\Gamma$. $R$ is the turn by $2\phi$, $\cos2\phi=\frac35$, in both planes. The group $H$ of order $32$ generated by $z_1\mapsto iz_1$, $z_2\mapsto iz_2$ and $(z_1,z_2)\mapsto(z_2,z_1)$ consists of symmetries of both $\Gamma$ and $C$, and $-1\in H$.
+\end{lemma}
+\begin{proof}
+$\sigma\Gamma=\Gamma$, so $sC=\varrho\sigma\varrho^{-1}\sqrt5\varrho\Gamma=C$. $\sigma\varrho^{-1}=\varrho\sigma$ gives $s=\varrho^2\sigma$ and $s\Gamma=R\Gamma$. $C=sC\subset s\Gamma$. $\varrho$ is multiplication by $\frac{2+i}{\sqrt5}$ and $(\frac{2+i}{\sqrt5})^2=\frac{3+4i}5$. The three generators preserve $\Gamma$ and commute with $M$, so they preserve $C$. The first two generate a group of order $16$, normalized by the third, which contains $-1$.
+\end{proof}
+\noindent\emph{Used:} (D1) of \S\ref{uq:sec}.
+
+\paragraph{2. One coupling is enough.}
+\begin{theorem}\label{cs:equiv}
+The following are equivalent: \textup{(a)} $\Delta_k(f)\to0$ for all $f$; \textup{(b)} $(\mathfrak C3)$; \textup{(c)} every subsequential limit of the $E_k$ is invariant under all motions of $\R^4$. $(\mathfrak U)$, Hypothesis~\ref{co:U}, implies them.
+\end{theorem}
+\begin{proof}
+By (P2) of \S\ref{uq:sec} and a diagonal choice over a countable dense set of families, every sequence of $k$ has a subsequence along which $E_k(f)\to S(f)$ for all $f$. $S$ is continuous, and invariant under translations and the hypercubic group.
+(a)$\Rightarrow$(c): $S$ is invariant under $R$. Let $P$ be $(z_1,z_2)\mapsto(z_1,\bar z_2)$, which is hypercubic. $R\,PRP$ is the turn by $4\phi$ in the first plane and the identity in the second. $\phi/\pi$ is irrational (Corollary~\ref{w:cor:onerot}), so its powers are dense in the turns of this plane. The permutations of the axes give the other planes. By continuity $S$ is invariant under $SO(4)$, and so under all motions.
+(b)$\Rightarrow$(c) is the same argument (Theorem~\ref{rf:thm}(i)).
+(c)$\Rightarrow$(a),(b): if $E_k(f)-E_k(g^{-1}f)$ did not tend to $0$ for some $f$ and some rotation $g$, a subsequence would stay away from $0$, and a further one would converge to $S(f)-S(g^{-1}f)=0$.
+$(\mathfrak U)$ implies $(\mathfrak C3)$ by Theorem~\ref{co:rot}.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{cs:geo}, (P2), Corollary~\ref{w:cor:onerot}, Theorem~\ref{co:rot}. \emph{Compared with $(\mathfrak U)$:} the second sequence of couplings and the uniqueness of the limit are no longer in the premise. By Theorem~\ref{uq:equiv}, $(\mathfrak U)$ for all sequences contains both.
+
+\paragraph{3. The error as an exact formula.} Work on the torus $\R^4/mC$, $m\in\mathbb N$, which carries $\Gamma$, $R\Gamma$ and $C$, and which $s$ maps to itself. $\mu$ and $\mu^R$ are the Wilson measures on $\Gamma$ and $R\Gamma$ at coupling $\beta$. \emph{Blocking.} For a link $e$ of $C$ choose at random, with equal probability and independently, one of the shortest paths in $\Gamma$ between its ends (there are three, of length $3$), and let $W_e$ be the product along it. Let $h>0$ be a smooth central function on $SU(N)$ with $h(g)=h(g^{-1})$, $\int h=1$. Given $W$, let the $V_e$ be independent with densities $h(V_eW_e^{-1})$. The law $\nu$ of $V$ has a smooth positive density $e^{-A}$ with respect to the product Haar measure on the links of $C$. For a bounded observable $F$ of $\mu$ let $G(V)=\E[F\mid V]$. On $R\Gamma$ do the same, with $\nu^R=e^{-A^R}$, and with $F^R$, $G^R$ the corresponding observable (for $F=\prod F_{f_i}$, the same $f$ on $R\Gamma$). Put
+\[
+A_\pm=\tfrac12(A\pm A\circ s),\quad \nu_t=\tfrac1{Z_t}e^{-A_+-tA_-},\quad G_t=\tfrac{1+t}2G+\tfrac{1-t}2G^R,\qquad -1\le t\le1 .
+\]
+\begin{theorem}\label{cs:formula}
+$A^R=A\circ s$. $A$ is gauge invariant and invariant under $H$ and the translations of $C$. For every $\beta$, $m$ and $F$
+\[
+\langle F\rangle_\mu-\langle F^R\rangle_{\mu^R}=\frac12\int_{-1}^1\nu_t\big(G-G^R\big)\,dt-\int_{-1}^1\Cov_{\nu_t}\big(G_t,A_-\big)\,dt .
+\]
+\end{theorem}
+\begin{proof}
+$s$ maps $\Gamma$ to $R\Gamma$ and $C$ to $C$ (Lemma~\ref{cs:geo}). It maps plaquettes to plaquettes and shortest paths to shortest paths, and $h$ does not see the orientation. So it carries $\mu$ to $\mu^R$ and $\nu$ to $\nu^R$, and since $s^2=1$ and Haar measure is invariant, $A^R=A\circ s$. The same argument with an element of $H$ or a translation of $C$, which preserve $\Gamma$ and $C$, gives the invariance of $A$. A gauge transformation of $C$ extends to one of $\Gamma$, and $h$ is central. Now $\nu_1=\nu$, $\nu_{-1}=\nu^R$, $G_1=G$, $G_{-1}=G^R$, so the left side is $\nu_1(G_1)-\nu_{-1}(G_{-1})=\int_{-1}^1\frac d{dt}\nu_t(G_t)dt$. $A_-$ is bounded and smooth on a compact space, and $\frac d{dt}\nu_t(G_t)=\nu_t(\frac{G-G^R}2)-\Cov_{\nu_t}(G_t,A_-)$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{cs:geo}, invariance of the Haar measure. So the failure of rotations has exactly two sources: the part of the block action that is \emph{odd} under the reflection $s$ of the common lattice, and the difference of two readings, on $\Gamma$ and on $R\Gamma$, of the same block field.
+
+\paragraph{4. What symmetry excludes.} Local terms are polynomials in the curvature $F_{\mu\nu}(x)\in\mathfrak{su}(N)$ and its covariant derivatives, under a trace or a product of traces; the dimension counts $2$ for $F$ and $1$ for $D$.
+\begin{theorem}[No odd term up to dimension five]\label{cs:dim}
+Every local term of dimension at most $5$ that is invariant under $H$ is invariant under $s$. In dimension $6$ this is false: the $H$-invariant $O_6=\sum_{\mu,\nu}\operatorname{tr}(D_\mu F_{\mu\nu})^2$, in the axes of $\Gamma$, is not invariant under $s$.
+\end{theorem}
+\begin{proof}
+A term of dimension $d$ has $d$ vector indices. For odd $d$ it changes sign under $-1\in H$, so it is $0$. In dimension $2$, $\operatorname{tr}F=0$. In dimension $4$, $\operatorname{tr}D_\mu D_\nu F=\partial_\mu\partial_\nu\operatorname{tr}F=0$, and products of traces vanish in the same way. There remain the $\operatorname{tr}F_{\mu\nu}F_{\rho\lambda}$, a symmetric form in $F$. Take $F$ in the basis
+\[
+f_1=F(\partial_{x_1},\partial_{y_1}),\quad f_2=F(\partial_{x_2},\partial_{y_2}),\quad u=F(\partial_{z_1},\partial_{z_2}),\quad v=F(\partial_{z_1},\partial_{\bar z_2}),
+\]
+with the conjugates $\bar u,\bar v$. Under $(i^p,i^q)\in H$, $f_1,f_2$ are fixed, $u$ is multiplied by $i^{p+q}$ and $v$ by $i^{p-q}$. So $f_ju$, $f_jv$ are not invariant. $u^2$ and $v^2$ are multiplied by $(-1)^{p+q}$, $uv$ by $(-1)^p$, $u\bar v$ by $(-1)^q$, and they are not invariant; the same holds for the conjugates. The exchange of the planes takes $f_1^2-f_2^2$ to its negative. So the invariant terms are the combinations of
+\[
+\operatorname{tr}(f_1^2+f_2^2),\quad\operatorname{tr}f_1f_2,\quad\operatorname{tr}u\bar u,\quad\operatorname{tr}v\bar v .
+\]
+$s$ is $z_j\mapsto\alpha\bar z_j$ with $|\alpha|=1$ in both planes. It takes $f_j$ to $-f_j$, $u$ to $\bar u$ and $v$ to $\bar v$, up to factors of modulus $1$. So it fixes all four.
+
+\emph{Dimension $6$.} $O_6$ is invariant under all symmetries of $\Gamma$. Since $\sigma$ is one of them and $s=R\sigma$, $O_6\circ s=O_6$ would give $O_6\circ R=O_6$. Take an abelian field at the origin with $\partial_1F_{13}=1$ and all other derivatives zero ($A_3=\frac12x_1^2$, axes $x_1,y_1,x_2,y_2$ numbered $1$ to $4$). Then $O_6=1$ in units of the trace. The turned field is $F=(n\cdot x)\,n\wedge n'$, with $n=(\frac35,\frac45,0,0)$, $n'=(0,0,\frac35,\frac45)$. So $\partial_\mu F_{\mu\nu}=n_\mu^2n'_\nu$ for each $\mu$, and $O_6=n_1^4+n_2^4=\frac{337}{625}\ne1$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{cs:geo}. This is a statement on polynomials. It does \emph{not} say that $A_-$ is small. It says which terms $A_-$ could contain if $A$ has a local expansion: none that is relevant or marginal, and the first one is suppressed by $a^2$. In particular no coefficient has to be tuned. (\texttt{common-sublattice-test.py} guards the counts: $4$ invariants $FF$, none odd.)
+
+\paragraph{5. The missing estimate.}
+\begin{hypothesis}[$(\mathfrak V)$]\label{cs:V}
+$\langle\cdot\rangle$ on $\R^4/mC$ tends to $E_k$ for $m\to\infty$, and the same for $R\Gamma$. For all $f$ there are $W_f<\infty$ and $\kappa_k(f)\to0$, and for each $k$ and all large $m$ a decomposition $A_-=\sum_{x\in C/mC}q_x$ and weights $w_x\ge0$ with $a^4\sum_xw_x\le W_f$, such that for $|t|\le1$
+\[
+\textup{(V1)}\ \ |\Cov_{\nu_t}(G_t,q_x)|\le\kappa_k(f)\,a^4w_x,\qquad \textup{(V2)}\ \ |\nu_t(G-G^R)|\le\kappa_k(f).
+\]
+\end{hypothesis}
+\begin{theorem}\label{cs:cond}
+$(\mathfrak V)$ gives $|\Delta_k(f)|\le(2W_f+1)\kappa_k(f)$, and so $(\mathfrak C3)$. With $(\mathfrak C4)$ the conclusions of Theorem~\ref{rf:thm} hold for the observables of Theorem~\ref{xr:cont}.
+\end{theorem}
+\begin{proof}
+In Theorem~\ref{cs:formula} the first term is at most $\kappa_k$ and the second at most $2\sum_x\kappa_ka^4w_x\le2W_f\kappa_k$. Let $m\to\infty$. Then use Theorem~\ref{cs:equiv}, and Theorems~\ref{rf:thm}, \ref{xr:cont}.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{cs:equiv}, \ref{cs:formula}, \ref{rf:thm}, \ref{xr:cont}. \emph{Reading.} There are about $a^{-4}$ sites in a fixed box, so (V1) with $\kappa_k$ only bounded is the marginal case, and any gain suffices. Theorem~\ref{cs:dim} suggests $\kappa_k\sim a^2$ up to logarithms, which is far more than is needed. For the free field the gain $a^2$ of $\Delta_k$ is a theorem (Theorem~\ref{uq:free}).
+
+\paragraph{6. What stands in the way for $SU(N)$.} (i) That $A_-$ is a sum of local terms with decaying tails, uniformly in $k$. This is a statement on \emph{one} block step of ratio $\sqrt5$, but at the coupling $\beta_k$ and for all fields, large ones included. For fixed $m$ and $\beta\to\infty$ it is an expansion around flat fields; uniformity in $m$ is what is not known. (ii) One step reaches the scale $\sqrt5a$ only. The covariance in (V1) is between $q_x$ at that scale and $G_t$ at scale $1$, under $\nu_t$. That it scales like the dimension of $q_x$ is the ultraviolet problem, in the form of one insertion. (iii) $\nu_t$ for $|t|<1$ is not a Wilson measure, and the clustering of Theorem~\ref{vo:thm} is known for $\nu_{\pm1}$ only. (iv) The first sentence of $(\mathfrak V)$: the torus $\R^4/mC$ is turned against $\Gamma$, and \S\ref{cp:sec}, no.~1, treats the straight ones. Example~(b) of \S\ref{co:sec}, no.~3, shows that these points are needed: there an odd term of dimension $4$ exists, because the fields carry an index that the group permutes.
+
+\paragraph{7. Ledger.} \emph{Proved:} Lemma~\ref{cs:geo}; Theorems~\ref{cs:equiv}, \ref{cs:formula}, \ref{cs:dim}, for $SU(N)$ and without an open premise; Theorem~\ref{cs:cond} from $(\mathfrak V)$. \emph{Open:} $(\mathfrak V)$, points (i) to (iv). \emph{Reported only:} $\kappa_k\sim a^2$. \emph{Strengthened:} Theorem~\ref{co:rot}, since one coupling suffices.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix

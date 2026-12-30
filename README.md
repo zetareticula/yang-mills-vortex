@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Gauge Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r37 (2026-12-29) · 832 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r37 (2026-12-29) · 835 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The four statements
 
@@ -44,7 +44,7 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.67 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.68 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
@@ -58,10 +58,11 @@ We present a self-contained synthesis of a program establishing, for compact non
 - **Section 20.65. The refinement hypothesis.** With matched couplings it is equivalent to uniqueness and Euclidean invariance of the limit (Theorem 20.350). It is proved for the free gauge field with rate a² (Theorem 20.351), and it does not follow from matching and the box properties (Theorem 20.352). For SU(N) it is open.
 - **Section 20.66. Rotation and non-triviality put together.** One theorem from three stated premises (Theorem 20.353), the explicit error of the finite computation, and the certificate carried out for the free gauge field. For SU(N) the premises are open.
 - **Section 20.67. The coupling trajectory, on its own.** The comparison of lattices does not determine it (Proposition 20.357). Proved: β(L) is at most a constant times L² log L (Theorem 20.358). The two-loop law follows from three stated premises (Theorem 20.359), two of which are open.
+- **Section 20.68. Two turned refinements of one lattice.** Rotation invariance is a comparison at one spacing and one coupling, with an exact error formula. Symmetry excludes every odd local term up to dimension 5. The remaining estimate (V) is open.
 - **Abstract.** The first abstract is back. It now leads with the mass gap and confinement, and its four statements say what is proved.
 - **Readability.** The working notes that were Appendix F are now a [separate supplement](release/yang-mills-v35-r37-working-notes.pdf). The contents list is shorter. One note replaces 43 repeated ones. Tables and figures are referred to in the text, wide formulas are fitted to the page, and references to source files are replaced by links to sections. No theorem number has changed.
 
-Sections 20.62 to 20.67 were checked only by the AI system that drafted them. No independent expert has verified it.
+Sections 20.62 to 20.68 were checked only by the AI system that drafted them. No independent expert has verified it.
 
 ## New in r36
 

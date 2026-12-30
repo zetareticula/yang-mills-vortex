@@ -11,3 +11,4 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - one-link-test.py, projection-test.py: the one-link Poincare condition, and an exact check of the slice bound for loops of several shapes (Section 20.63).
 - dichotomy-test.py: guards the inequalities of Section 20.64.
 - refinement-test.py: guards the formulas of Section 20.65.
+- common-sublattice-test.py: guards the algebra of Section 20.68.
