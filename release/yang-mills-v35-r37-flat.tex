@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{mt:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{fc:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26590,6 +26590,81 @@ For a shift $y=se_j$, $s\in2^{-k}\Z$, $\int|1-e^{isp_j}|^2d\widehat\nu_k\le\|\ta
 \end{enumerate}
 
 \paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime, in units of the box:} Lemma~\ref{mt:lem}, Theorem~\ref{mt:thm}, Corollary~\ref{mt:mom}, on the premises of Theorem~\ref{rt2:thm}; (v) if $N(A)>0$. \emph{Open:} $N(A)>0$ for one $A$; an upper bound of the string tension in units of the box; $\beta_k\to\infty$. \emph{Reported only:} nothing.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{The spectral mass computed in the continuum}\label{fc:sec}
+\hdl{iii, iv}{The leading continuum value of the spectral mass is computed. It is positive and the same at every scale. The exact mass is this number times the square of a coupling that is defined in the continuum.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked that the mass $N(A)$ of \S\ref{mt:sec} be computed in the continuum and not on the lattice. No lattice occurs in nos.~1 and~2. The computation is exact in leading order, that is, for free gluons. No.~3 shows that the axioms alone cannot fix the number, and no.~4 states what the full theory adds. Notation of \S\S\ref{cr:sec}, \ref{mt:sec}.
+
+\paragraph{1. The leading term.} Let $A^a_\mu$, $a\le N^2-1$, be independent free Maxwell fields on $\R^4$ with $\langle A^a_\mu(x)A^b_\nu(y)\rangle=\frac{\delta_{ab}\delta_{\mu\nu}}{4\pi^2|x-y|^2}$ on closed currents, and $T_a$ generators with $\Tr T_aT_b=\frac12\delta_{ab}$. For a piecewise smooth loop $C$ let $X_C=\sum_aT_a\oint_CA^a$. The loop $\frac1N\Tr P\exp(ig\oint_CA)$ has the first nonconstant term $\Phi^{(2)}_C=-\frac{g^2}{2N}\Tr X_C^2$. For disjoint loops put
+\[
+\mathsf G(C,C')=\oint_C\oint_{C'}\frac{dx\cdot dy}{4\pi^2|x-y|^2},\qquad c_N=\frac{N^2-1}{8N^2} .
+\]
+\begin{theorem}[Continuum value in leading order]\label{fc:free}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\Cov\big(\Phi^{(2)}_C,\Phi^{(2)}_{C'}\big)=c_N\,g^4\,\mathsf G(C,C')^2$. For two small parallel loops of area $S$ at distance $t$ orthogonal to their plane, $\mathsf G=\frac{S^2}{\pi^2t^4}\big(1+O(S/t^2)\big)$.
+\item For $0\le f\in C_c(G)$, $f\ne0$, with $K_f\subset\{x_0>0\}$ and a rectangular loop, the averaged loop has the spectral mass $c_Ng^4\,\mathcal N_0(f)$ with
+\[
+\mathcal N_0(f)=\iint f(g)f(g')\,\mathsf G(\theta gC,g'C)^2\,dg\,dg'\ >\ 0 .
+\]
+\item \emph{No scale.} If $f_\ell$ is $f$ with all lengths multiplied by $\ell$, loop included, and with the same integral, then $\mathcal N_0(f_\ell)=\mathcal N_0(f)$.
+\item \emph{Energies.} The spectral measure $\nu_0$ of this vector is carried by the energies $|p|+|q|$ of two gluons. Its support begins at $0$, and $\nu_0([0,m])\le C_f\,m^8$. For the small loops in \textup{(i)} it is proportional to $E^7e^{-tE}dE$, and the share of the mass below $m$ is less than $\frac{(mt)^8}{8!}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\Tr X_C^2=\frac12\sum_aX_a^2$ with $X_a=\oint_CA^a$. For jointly Gaussian variables $\Cov(X_a^2,Y_a^2)=2\langle X_aY_a\rangle^2=2\mathsf G^2$. So the covariance is $\frac{g^4}{4N^2}\cdot\frac14\cdot2(N^2-1)\mathsf G^2$. For small loops in the $(x_1,x_2)$ plane $\mathsf G=S^2\langle F_{12}F_{12}\rangle(1+\dots)$ and $\langle F_{12}(0)F_{12}(te_0)\rangle=-(\partial_1^2+\partial_2^2)\frac1{4\pi^2|x|^2}=\frac4{4\pi^2t^4}$.
+
+(ii) For $g$ with $gC\subset\{x_0>0\}$ let $a_g(p)\in\C^2$, $p\in\R^3$, be the part orthogonal to $p$ of $\int_{gC}e^{-|p|x_0-ip\cdot\mathbf x}d\mathbf x$. Since the current is closed,
+\[
+\mathsf G(\theta gC,g'C)=\int\frac{d^3p}{(2\pi)^32|p|}\ \overline{a_g(p)}\cdot a_{g'}(p) .
+\]
+With $\psi(p,q)=\int f(g)\,a_g(p)\otimes a_g(q)\,dg$ the double integral of $\mathsf G^2$ is the integral of $|\psi(p,q)|^2$ over both variables with this measure, hence it is not negative. $\psi$ is continuous for $p,q\ne0$. The current is real, so $a_g(-p)=\overline{a_g(p)}$, and the trace of $\psi(p,-p)$ is $\int f(g)|a_g(p)|^2dg$. For small $p$, $a_g(p)$ is the flux of a plane wave through the rectangle, which is not $0$ for generic directions of $p$. So the trace is positive for some $p$, and $\psi\ne0$ on an open set.
+
+(iii) $\mathsf G$ does not change if both loops are scaled together.
+(iv) The translation by $t$ multiplies $\psi(p,q)$ by $e^{-t(|p|+|q|)}$. A closed current gives $|a_g(p)|\le C|p|$, and $\int_{|p|+|q|\le m}|p||q|\,d^3p\,d^3q\le Cm^8$. $\mathsf G^2\propto t^{-8}=\frac1{7!}\int_0^\infty E^7e^{-tE}dE$, and for loops at distance $t$ the density is $\frac{t^8E^7}{7!}e^{-tE}$ after normalization; bound $e^{-tE}$ by $1$ on $[0,m]$.
+\end{proof}
+\noindent\emph{Used:} Gaussian integration, the Fourier representation of the propagator.
+
+\paragraph{2. Numbers.} Two parallel unit squares at distance $t$. $\mathsf G$ was computed from the double line integral and, independently, from the integral over $p$. The two agree to all digits shown (\texttt{continuum-loop-covariance.py}). Here $c_2=\frac3{32}$ and $c_3=\frac19$.
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$t$ & $\mathsf G$ & $\mathsf G\cdot\pi^2t^4$ & $SU(2)$: $\Cov/g^4$ & $SU(3)$: $\Cov/g^4$\\
+\midrule
+$2$ & $4.7305\cdot10^{-3}$ & $0.747$ & $2.098\cdot10^{-6}$ & $2.486\cdot10^{-6}$\\
+$4$ & $3.6523\cdot10^{-4}$ & $0.923$ & $1.251\cdot10^{-8}$ & $1.482\cdot10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent By (iv) a threshold $m_*$ and this leading term do not contradict each other at short distance: at $m_*t=\frac12$ the free gluons have only a share $6.2\cdot10^{-8}$ of the mass below $m_*$.
+
+\paragraph{3. The axioms do not determine the number.}
+\begin{proposition}\label{fc:const}
+The point measure at a constant field $\Phi_j\equiv c_j\in[-1,1]$ satisfies \textup{(A1)} to \textup{(A5)} of Theorem~\ref{cr:thm} with every $m_*$, full Euclidean invariance, and all statements of Theorem~\ref{mt:thm}. It has $N(A)=0$ for all $A$.
+\end{proposition}
+\begin{proof}
+All covariances vanish, $\overline{\theta A}A=|A|^2\ge0$, and a constant is invariant.
+\end{proof}
+\noindent So $N(A)>0$ cannot be derived from what is proved about $\mu$ in \S\S\ref{cr:sec} and \ref{mt:sec}. A computation has to use the Yang--Mills interaction in the limit, not only its axioms.
+
+\paragraph{4. The exact mass, and a coupling defined in the continuum.} Fix $f\in C_c^1(G)$ as in (ii), let $\ell>0$ be rational, and let $A_\ell=F_{f_\ell}$. For the measure $\mu$ of Theorem~\ref{cr:thm} define $\lambda_\ell\ge0$ by
+\begin{equation}\label{fc:lam}
+N(A_\ell)=c_N\,\lambda_\ell^2\,\mathcal N_0(f) .
+\end{equation}
+\begin{theorem}\label{fc:lamthm}
+$\lambda_\ell$ is a function of the limit alone, and $\lambda_\ell^2=\lim_kN_k(A_\ell)/(c_N\mathcal N_0(f))$ along the subsequence. If $\lambda_\ell>0$ for one $\ell$, then $\mathscr H\ne\C\Omega$, and $H$ has spectrum in
+\[
+\Big[\,m_*,\ \frac{D}{\ell\,\lambda_\ell\sqrt{c_N\mathcal N_0(f)}}\,\Big],
+\]
+$D=D_{A_1}$. If $\mathscr H\neq\C\Omega$, then a function of this kind is positive for some product of averaged loops in place of $F_f$. For all $\ell>0$, $c_N\mathcal N_0(f)\lambda_\ell^2\le\|f\|_1^2e^{-2m_*\delta\ell}$, $\delta$ the distance of $K_f$ from the hyperplane.
+\end{theorem}
+\begin{proof}
+The limit is Theorem~\ref{mt:thm}(ii), and $\mathcal N_0(f_\ell)=\mathcal N_0(f)$. $\partial_0f_\ell$ has $\frac1\ell$ times the norm of $\partial_0f$, so $D_{A_\ell}=D/\ell$; use Theorem~\ref{mt:thm}(v). The next statement is Theorem~\ref{cr:triv} and the density of these vectors. The last is (A5), as the supports of $A_\ell$ and $\theta A_\ell$ are separated by a slab of width $2\delta\ell$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{cr:triv}, \ref{mt:thm}, \ref{fc:free}. \emph{Reading.} In perturbation theory $\lambda_\ell=g^2(\ell)\,(1+O(g^2(\ell)))$, the running coupling at the length $\ell$. This is \emph{reported}, not proved for $\mu$. So a state besides the vacuum exists as soon as the renormalized coupling of the limit, read off from one averaged loop, is not zero. The free computation supplies the constant $c_N\mathcal N_0(f)>0$ and shows that it does not shrink with the scale. It cannot supply $\lambda_\ell$: at fixed $\ell$ there are $2^k\ell$ lattice steps, and $\lambda_\ell$ contains the effect of all scales between $2^{-k}$ and $\ell$. A bound $\inf_k\lambda_\ell(k)>0$ for one $\ell$ is a bound on that whole flow.
+
+\paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{fc:free}, for the leading term; Proposition~\ref{fc:const}. \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Theorem~\ref{fc:lamthm}. \emph{Computed:} no.~2. \emph{Open:} $\lambda_\ell>0$ for one $\ell$. \emph{Reported only:} $\lambda_\ell\approx g^2(\ell)$.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
