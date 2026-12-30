@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{fc:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{np:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26665,6 +26665,79 @@ The limit is Theorem~\ref{mt:thm}(ii), and $\mathcal N_0(f_\ell)=\mathcal N_0(f)
 \noindent\emph{Used:} Theorems~\ref{cr:triv}, \ref{mt:thm}, \ref{fc:free}. \emph{Reading.} In perturbation theory $\lambda_\ell=g^2(\ell)\,(1+O(g^2(\ell)))$, the running coupling at the length $\ell$. This is \emph{reported}, not proved for $\mu$. So a state besides the vacuum exists as soon as the renormalized coupling of the limit, read off from one averaged loop, is not zero. The free computation supplies the constant $c_N\mathcal N_0(f)>0$ and shows that it does not shrink with the scale. It cannot supply $\lambda_\ell$: at fixed $\ell$ there are $2^k\ell$ lattice steps, and $\lambda_\ell$ contains the effect of all scales between $2^{-k}$ and $\ell$. A bound $\inf_k\lambda_\ell(k)>0$ for one $\ell$ is a bound on that whole flow.
 
 \paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{fc:free}, for the leading term; Proposition~\ref{fc:const}. \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Theorem~\ref{fc:lamthm}. \emph{Computed:} no.~2. \emph{Open:} $\lambda_\ell>0$ for one $\ell$. \emph{Reported only:} $\lambda_\ell\approx g^2(\ell)$.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{The simple cases, in which the mass is not zero}\label{np:sec}
+\hdl{iii, iv}{The spectral mass is positive at every spacing for $SU(N)$ in four dimensions, and in the continuum for $SU(N)$ in two dimensions and for $U(1)$ in four.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a proof in the simple case that the mass, and with it the coupling $\lambda_\ell$ of \S\ref{fc:sec}, is not zero. There are three simple cases. Each has two of the three features of the full problem (non-abelian group, four dimensions, spacing sent to $0$), and in each the mass is not zero. The case with all three is not proved.
+
+\paragraph{1. $SU(N)$, four dimensions, every spacing.}
+\begin{theorem}\label{np:lattice}
+Let $\Lambda$ be a finite spatial torus, $0<\beta<\infty$, $N\ge2$, and $B$ a real gauge-invariant continuous function of the links of one time slice that is not constant. Let $A=\sum_{s=1}^nw_s\tau_sB$ with $w_s\ge0$, not all $0$. In the state of infinite time extent
+\[
+\int\overline{\theta A}\,A\,d\mu-\Big|\int A\,d\mu\Big|^2>0 .
+\]
+In particular this holds for every $k$ at $\beta=\beta_k$, for the averaged plaquettes, and the coupling defined from it as in \eqref{fc:lam} is positive at every spacing.
+\end{theorem}
+\begin{proof}
+Let $\mathsf T$ be the transfer matrix with largest eigenvalue $1$ and positive ground state $\Omega$. It is $\mathsf T=e^{V/2}\mathsf Ke^{V/2}$ on the gauge-invariant functions, $V$ a bounded function and $\mathsf K$ the convolution on each spatial link with $e^{\frac\beta N\Re\Tr u}$. All character coefficients of this function are strictly positive, because every irreducible representation occurs in some power of the sum of the fundamental representation and its conjugate. So $\mathsf K$ is positive and injective, and so is $\mathsf T$. Let $v=B\Omega-\langle\Omega,B\Omega\rangle\Omega$. $v\ne0$, since $\Omega>0$ and $B$ is not constant. The quantity is $\|u\|^2$ with $u=\sum_sw_s\mathsf T^sv$, and $\langle v,u\rangle=\sum_sw_s\|\mathsf T^{s/2}v\|^2>0$. The sum of the traces of the plaquettes in one plane is not constant.
+\end{proof}
+\noindent\emph{Used:} the transfer matrix of the Wilson action \cite{Lus77}, positivity of the character coefficients. So $\lambda_\ell(k)>0$ for each $k$. The proof gives no lower bound that is uniform in $k$, and no.~2 shows that uniformity is a real condition.
+
+\paragraph{2. $SU(N)$, two dimensions, in the continuum.} Take the Wilson action on a circle of length $s$ with infinite time, spacing $a=2^{-k}$, $s,t$ dyadic, and let $P$ be $\frac1N$ times the trace of the product of the links once around the circle.
+\begin{theorem}[A non-abelian continuum limit with positive mass and a gap]\label{np:two}
+Let $u_R(\beta)=\frac{1}{d_R}\frac{\int\chi_R(U)\,e^{\frac\beta N\Re\Tr U}dU}{\int e^{\frac\beta N\Re\Tr U}dU}$. At every $\beta$
+\begin{equation}\label{np:exact}
+\langle P(0)\overline{P(t)}\rangle=\frac1{N^2}\,u_F(\beta)^{st/a^2},\qquad\langle P\rangle=0 .
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For $\beta_k=\frac{2N}{g^2a^2}=\frac{2N}{g^2}4^k$ the limit $k\to\infty$ is $\frac1{N^2}e^{-tE_F}$ with $E_F=\frac{g^2}2C_Fs>0$, $C_F=\frac{N^2-1}{2N}$. The spectral mass of $P$ is positive, no part of it is lost, and it sits at the single energy $E_F$. The whole spectrum is $\{\frac{g^2}2C_Rs\}$, and the gap is $E_F$.
+\item For every sequence $\beta_k\to\infty$ the quantity \eqref{np:exact} is positive for every $k$. Its lower limit for $t>0$ is positive if and only if $\inf_k4^{-k}\beta_k>0$. If $4^{-k}\beta_k\to0$, it tends to $0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Integrate the links in the time direction. One time step acts on class functions of the holonomy around the circle as the convolution with $s/a$ plaquette weights, so $\chi_R$ is an eigenfunction with the eigenvalue $u_R^{s/a}$ relative to the trivial representation, whose function $1$ is the ground state. $P=\frac1N\chi_F$ and $t/a$ steps give \eqref{np:exact}.
+
+For $\beta\to\infty$ write $U=e^{iX}$, $X=\sum_aX_aT_a$. The weight is $e^{-\frac\beta{4N}\sum X_a^2}$ up to a factor $1+O(\beta|X|^4)$ and the smooth Haar density, so $\langle X_aX_b\rangle=\frac{2N}\beta\delta_{ab}+O(\beta^{-2})$, and odd terms in $X$ have mean $0$, because the weight and the Haar measure are invariant under $U\mapsto U^{-1}$. Hence
+\[
+u_R(\beta)=1-\frac12\cdot\frac{2N}\beta\,C_R+O(\beta^{-2})=1-\frac{NC_R}\beta+O(\beta^{-2}) .
+\]
+(i) $\big(1-\frac{g^2a^2C_R}2+O(a^4)\big)^{st/a^2}\to e^{-\frac{g^2}2C_Rst}$. $C_F$ is the smallest nonzero Casimir number. The mass is the value at $t=0$, which is $\frac1{N^2}$ for every $k$ and in the limit. (ii) $u_F>0$ by the proof of Theorem~\ref{np:lattice}, and $-\log\big(u_F^{4^kst}\big)=NC_Fst\,\frac{4^k}{\beta_k}(1+o(1))$.
+\end{proof}
+\noindent\emph{Used:} character expansion, Laplace's method. Compare Theorems~\ref{w:thm:2dconv}, \ref{w:thm:2dlimit}. For $SU(2)$, $g=s=t=1$ the exact values of $u_F^{4^k}$ for $k=0,2,4,6$ are $0.65805$, $0.68527$, $0.68716$, $0.68728$, with the limit $e^{-3/8}=0.68729$. With $\beta_k=4\cdot2^k$ in place of $4\cdot4^k$ they are positive and fall to $3.6\cdot10^{-11}$ at $k=6$ (\texttt{two-dim-continuum-mass.py}).
+
+\emph{Reading.} This is the question of \S\ref{fc:sec} in a case where the whole flow is known. A product of $4^k$ factors, each close to $1$, stays away from $0$ exactly when the coupling follows its law. So positivity at every $k$ does not give positivity in the limit, and in two dimensions the \emph{coupling law is the condition}. \emph{Caution.} The loop winds around the circle. On the infinite plane, gauge-invariant functions on the two sides of a line are independent in two dimensions, so contractible loops have mass $0$ there. There are no gluons in two dimensions.
+
+\paragraph{3. $U(1)$, four dimensions, in the continuum.} Let $A$ be the free Maxwell field on $\R^4$, $e>0$, $\eta\ge0$ a smooth radial function of integral $1$ with support in a small ball, $j_g$ the current of the loop $gC$ convolved with $\eta$, and $X_g=e\int j_g\cdot A$. The smoothed loop is $\cos X_g$, the real part of $e^{iX_g}$.
+\begin{theorem}[All orders]\label{np:abel}
+For $0\le f\in C_c(G)$, $f\ne0$, a rectangular loop and supports in $\{x_0>0\}$, the spectral mass of $\int f\cos X_g\,dg$ is
+\[
+e^{-K}\iint f(g)f(g')\big(\cosh\big(e^2\mathsf G(\theta gC,g'C)\big)-1\big)\,dg\,dg'\ \ge\ \tfrac12e^4e^{-K}\,\mathcal N_0(f)\ >\ 0,
+\]
+$K=\langle X_g^2\rangle<\infty$. It is unchanged if all lengths, including the radius of $\eta$, are scaled together.
+\end{theorem}
+\begin{proof}
+For jointly Gaussian $X,Y$ of variance $K$: $\langle\cos X\cos Y\rangle=e^{-K}\cosh\langle XY\rangle$ and $\langle\cos X\rangle=e^{-K/2}$. $K$ is the same for all $g$ because $\eta$ is radial, and finite because $j_g$ is smooth. For disjoint supports $|x|^{-2}$ is harmonic in the differences that occur, so by the mean value property the convolution with $\eta$ does not change $\mathsf G$. Now $\cosh x-1\ge\frac{x^2}2$ and Theorem~\ref{fc:free}(ii). $\mathsf G$ and $K$ have no scale.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{fc:free}. So the leading term of \S\ref{fc:sec} is a rigorous lower bound here, up to the factor $e^{-K}$, at every coupling and scale. This theory is invariant under rotations and has states besides the vacuum. It has \emph{no} gap, because its photons are massless.
+
+\paragraph{4. What the full case still needs.}
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & non-abelian & $d=4$ & spacing $\to0$ & mass $>0$ & gap\\
+\midrule
+Theorem~\ref{np:lattice} & yes & yes & no & \textbf{proved} & at $\beta_k$, Theorem~\ref{rt2:thm}\\
+Theorem~\ref{np:two} & yes & no & yes & \textbf{proved} & \textbf{proved}\\
+Theorem~\ref{np:abel} & no & yes & yes & \textbf{proved} & none\\
+$SU(N)$ on $\R^4$ & yes & yes & yes & \textbf{open} & \textbf{proved}, empty if the mass is $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent For $SU(N)$ in four dimensions one quantity is known to stay positive along the whole sequence, by the definition of $\beta_k$: the thermal weight of the excited states in the finite box, whose limit lies in $[0.0111,0.0113]$ (Theorem~\ref{ak:dich}). There the only possible failure is that all of this weight moves to infinite energy, which is case (II) of that theorem. The estimate \eqref{mt:key} excludes it for averaged observables, but the thermal trace is not one. No contradiction to case (II) is known here.
+
+\paragraph{5. Ledger.} \emph{Proved, no open premise:} Theorems~\ref{np:lattice}, \ref{np:two}, \ref{np:abel}. \emph{Open:} $\inf_k\lambda_\ell(k)>0$ for $SU(N)$ in four dimensions; case (II) of Theorem~\ref{ak:dich}. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
