@@ -1,0 +1,83 @@
+\subsection{An independent coupling: it cannot vanish, and what is open is an upper bound}\label{ff:sec}
+\hdl{iii, iv}{The coupling of the static force is bounded below at every physical distance, uniformly in the spacing. If it is also finite at one distance, a flux state of finite energy exists on a fixed torus.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote An audit supplied by K.~Whitford-Pollard observes, correctly, that $\lambda_\ell$ of \S\ref{fc:sec} is only another name for the spectral mass, and asks for a gauge-invariant coupling that is defined without the mass, its convergence, and a positive lower bound uniform in $k$. This section takes the coupling of the static force. The lower bound is proved. It turns out that a lower bound is not the obstacle: a coupling can be bounded below and the spectral mass can still vanish. What is needed is an upper bound, and it is shown to be sufficient for a state of finite energy on a fixed torus. $N$ is prime, $\beta_k$ as in Theorem~\ref{rt2:thm}, lengths in units of the box, $C_F=\frac{N^2-1}{2N}$.
+
+\paragraph{1. The coupling.} Let $w_k(R,T)$ be the mean of the $R\times T$ Wilson loop in the infinite-volume state at $\beta_k$, $V_k$ the static potential of Theorem~\ref{oa:thm} in units of the box, and for dyadic $r$
+\[
+F_k(r)=\frac{V_k(2r)-V_k(r)}r,\qquad g_k^2(r)=\frac{4\pi}{C_F}\,r^2F_k(r) .
+\]
+The normalization is that of the one-gluon potential $-\frac{C_Fg^2}{4\pi r}$ up to a fixed factor $2$ from the difference quotient. The perimeter part of $V_k$ cancels. $g_k^2(r)$ contains no spectral mass of a local observable.
+\begin{theorem}[Lower bound and convergence]\label{ff:low}
+For all $k$ and all dyadic $r\ge2^{-k}$
+\[
+g_k^2(r)\ \ge\ \frac{4\pi\sigma_*}{C_F}\,r^2\ >0 ,
+\]
+and $F_k(2r)\le F_k(r)$. Along a subsequence $g_k^2(r)$ converges in $(0,\infty]$ for every dyadic $r$. The set of $r$ at which the limit is finite is empty or of the form $\{r\ge r_0\}$ or all dyadic $r$. The infinite-volume string tension $\sigma_k=\lim_{R}V_k(R)/R$ satisfies $\sigma_*\le\sigma_k\le F_k(r)$ for every $r$.
+\end{theorem}
+\begin{proof}
+$V_k$ is concave with increments at least $\sigma_*$ per unit length, by Theorem~\ref{oa:thm} with Lemma~\ref{oa:const}. Concavity gives $F_k(2r)\le F_k(r)$ and $\sigma_k=\lim F_k(r)\le F_k(r)$. $[\frac{4\pi\sigma_*}{C_F}r^2,\infty]$ is compact; take a diagonal subsequence. If the limit is finite at $r$, it is so at $2r$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{oa:thm}, Lemma~\ref{oa:const}.
+
+\paragraph{2. A lower bound does not give spectral mass.}
+\begin{proposition}\label{ff:no}
+There is a sequence of $SU(N)$ Wilson theories with spacings $2^{-k}\to0$ in a fixed unit for which $g^2(r)\to\infty$ at every fixed $r$, while $\mathfrak M_k(A)\to0$ for every averaged loop $A$ of \S\ref{cr:sec} whose support has positive distance from the hyperplane.
+\end{proposition}
+\begin{proof}
+Take a fixed small $\beta>0$ and call the lattice spacing $2^{-k}$. The lattice string tension $\sigma>0$ does not depend on $k$ (Theorem~\ref{ua:main}), and the force is at least $4^k\sigma$. The lattice gap $m>0$ does not depend on $k$ either, and at distance $2\delta$ in the fixed unit there are $2\delta\,2^k$ lattice steps. So $\mathfrak M_k(A)\le\|A\|_\infty^2e^{-2\delta2^km}\to0$.
+\end{proof}
+\noindent So the implication ``coupling bounded below, hence spectral mass positive'' is \textbf{disproved} for a general renormalized coupling. For $\lambda_\ell$ it holds only because $\lambda_\ell$ \emph{is} the mass. In a confining theory triviality is not a coupling that goes to $0$. It is a coupling that goes to \emph{infinity} at every fixed distance: complete disorder.
+
+\paragraph{3. An upper bound gives a state of finite energy.}
+\begin{theorem}[Finite tension, finite energy]\label{ff:up}
+Let $\sigma_k\le S$ for some $k$. There are dyadic $\ell$, $Q$ that depend only on $N$ and $S$ such that on the spatial torus with the sides $\ell,Q\ell,Q\ell$, in units of the box, there is a state with nonzero electric flux along the side $\ell$ and an energy $E$ above the vacuum with
+\begin{equation}\label{ff:E}
+0.045\ \le\ E\ \le\ 2S\ell+\frac{2c_N}{3\ell},\qquad c_N=\log(120N^2).
+\end{equation}
+In particular this holds with $S=F_k(r)$ for any $r$. If $\liminf_kg_k^2(r)<\infty$ for one $r$, then along a subsequence \eqref{ff:E} holds with one $\ell$, one $Q$ and one $S$, uniformly in the spacing.
+\end{theorem}
+\begin{proof}
+\emph{The tori.} Here $m=\log\frac{45}{43}$ is $m_0$ in units of the box, because $D_3(\beta_k;2^k)=\frac1{45}$. Choose $Q\ge\frac{16}m(S\ell+c_N)$ and $m\ell\ge4\log(4Q)$, both dyadic. This is possible: with $Q$ proportional to $\ell$ the second condition holds for large $\ell$. Let $\ell_j=2^j\ell$, $q_j=2^jQ$, and $B_j$ the torus with sides $\ell_j,\ell_j,q_j\ell_j,q_j\ell_j$. The proof of Theorem~\ref{ow:thm} uses of its tori only the three conditions
+\[
+2q_j^2e^{-m\ell_j/2}\le\tfrac12,\qquad q_{j+1}e^{-m\ell_j}\le\tfrac12,\qquad \log q_j\le\tfrac12m\ell_j ,
+\]
+and they hold here for all $j\ge0$, since $e^{-m\ell_j}\le(4Q)^{-4\cdot2^j}$.
+
+\emph{The recursion with exact values.} Let $u_j=-\log\nu_*(B_j)$. Steps (a) and (b) of that proof, with $u_j$ in place of its lower bound $U_j$, give
+\[
+\nu_*(B_{j+1})\le(N-1)^2\,70.4\,e^{-4u_j}+40(N-1)\,\varepsilon_j,\qquad\varepsilon_j\le e^{-\frac{q_j}4m\ell_j}=e^{-4^jK},\quad K=\tfrac14Qm\ell .
+\]
+So $u_{j+1}\ge\min(4u_j,4^jK)-c_N$. Put $a_j=\min(u_j,4^{j-1}K)$. Then $u_{j+1}\ge4a_j-c_N$ and $4^jK\ge4a_j$, so $a_{j+1}\ge4a_j-c_N$, and
+\begin{equation}\label{ff:rec}
+u_j\ \ge\ a_j\ \ge\ 4^j\Big(\min\big(u_0,\tfrac K4\big)-\frac{c_N}3\Big).
+\end{equation}
+
+\emph{Reading the area law backwards.} The area of the plane of $B_j$ is $4^j\ell^2$. By Theorem~\ref{vq:thm:main} and the passage to symmetric tori in the proof of Theorem~\ref{ow:thm}, \eqref{ff:rec} gives for every fixed loop
+\[
+w_k(R,T)\le N\cdot N^{2(R+T)2^k}e^{-\rho RT},\qquad\rho=\frac1{\ell^2}\Big(\min\big(u_0,\tfrac K4\big)-\frac{c_N}3\Big).
+\]
+For $R=T\to\infty$ at fixed $k$ the perimeter factor does not matter, so $\rho\le\sigma_k\le S$, that is $\min(u_0,\frac K4)\le S\ell^2+\frac{c_N}3$. By the choice of $Q$, $\frac K4=\frac{Qm\ell}{16}\ge S\ell^2+c_N\ell>S\ell^2+\frac{c_N}3$. So
+\[
+u_0\le S\ell^2+\frac{c_N}3 .
+\]
+
+\emph{The state.} For some $n\ne0$, with direction $1$ of $B_0$ as time,
+\[
+e^{-u_0}=\frac{\Tr(P_n\mathsf T^\ell)}{\Tr(P_0\mathsf T^\ell)}\le\lambda_0^{-\ell}\Tr(P_n\mathsf T^\ell)\le e^{-E\ell/2}\,x(\tfrac\ell2),
+\]
+$E$ the lowest energy of flux $n$, and $x(\frac\ell2)\le1$ by the density estimate in the proof of Lemma~\ref{ow:A}. So $E\le\frac{2u_0}\ell$. The lower bound is the gap on tori with dyadic sides, Theorem~\ref{rt2:thm}(ii), as the vacuum has flux $0$. The last two sentences: $\sigma_k\le F_k(r)$, and a finite lower limit gives a common $S$ along a subsequence.
+\end{proof}
+\noindent\emph{Used:} the proofs of Theorems~\ref{ow:thm} and \ref{vq:thm:main}, Lemmas~\ref{ow:A} to \ref{ow:C}, Theorem~\ref{ff:low}. \emph{Not used:} $\beta_k\ge\beta_w(N)$, smoothing, asymptotic freedom. \emph{Against \S\ref{sv:sec}:} there one smoothed loop with mean at least $\frac12$ was needed and one large coupling. Here the unsmoothed static force at one distance is enough.
+
+For orientation: with $N=2,3$ and $S\le100$ the choice $\ell=2^{11}$ boxes is admissible (\texttt{colour-and-flux-constants.py}). The torus is large, but it is fixed.
+
+\paragraph{4. What it means, and what it does not give.} One condition is left for a finite-energy state in finite volume:
+\[
+(\mathrm{Fo})\qquad\liminf_k\,g_k^2(r)<\infty\quad\text{for one physical distance }r .
+\]
+This is $(\mathrm{Fo}_\ell)$ of Corollary~\ref{rd:o7}. Asymptotic freedom predicts it; it is \textbf{open}. It is also what makes the coupling converge to a number and not to $\infty$, so ingredients A and B of the audit are: B proved, A equivalent to (Fo) along subsequences.
+
+The state in \eqref{ff:E} is a closed flux string on a torus. It is not a state on $\R^4$, and it is not created by the averaged contractible loops of \S\ref{cr:sec}. So $\mathfrak M(A)>0$ does not follow from (Fo) by this theorem.
+
+\paragraph{5. Ledger.} \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Theorem~\ref{ff:low}. \emph{Proved:} Theorem~\ref{ff:up}, an implication. \emph{Disproved:} ``a renormalized coupling bounded below implies positive spectral mass'' (Proposition~\ref{ff:no}). \emph{Open:} (Fo); $\mathfrak M(A)>0$ on $\R^4$. \emph{Reported only:} that asymptotic freedom predicts (Fo).
+\renewcommand{\qedsymbol}{\openbox}

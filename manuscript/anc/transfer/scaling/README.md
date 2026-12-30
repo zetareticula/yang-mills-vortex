@@ -16,3 +16,4 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - free-rotation-defect.py: exact a^2 coefficients of the free theory and a numerical check, Section 20.76.
 - continuum-loop-covariance.py: leading covariance of two square loops in the continuum, in position space and by the spectral formula, Section 20.87.
 - two-dim-continuum-mass.py: spectral mass of the winding loop of SU(2) in two dimensions along two coupling laws, Section 20.88.
+- colour-and-flux-constants.py: the constant c_N from explicit generators, and the admissible sizes in Theorem 20.444, Sections 20.87 and 20.89.

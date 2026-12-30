@@ -1,8 +1,8 @@
 \subsection{The spectral mass computed in the continuum}\label{fc:sec}
 \hdl{iii, iv}{The leading continuum value of the spectral mass is computed. It is positive and the same at every scale. The exact mass is this number times the square of a coupling that is defined in the continuum.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked that the mass $N(A)$ of \S\ref{mt:sec} be computed in the continuum and not on the lattice. No lattice occurs in nos.~1 and~2. The computation is exact in leading order, that is, for free gluons. No.~3 shows that the axioms alone cannot fix the number, and no.~4 states what the full theory adds. Notation of \S\S\ref{cr:sec}, \ref{mt:sec}.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked that the mass $\mathfrak M(A)$ of \S\ref{mt:sec} be computed in the continuum and not on the lattice. No lattice occurs in nos.~1 and~2. The computation is exact in leading order, that is, for free gluons. No.~3 shows that the axioms alone cannot fix the number, and no.~4 states what the full theory adds. Notation of \S\S\ref{cr:sec}, \ref{mt:sec}.
 
-\paragraph{1. The leading term.} Let $A^a_\mu$, $a\le N^2-1$, be independent free Maxwell fields on $\R^4$ with $\langle A^a_\mu(x)A^b_\nu(y)\rangle=\frac{\delta_{ab}\delta_{\mu\nu}}{4\pi^2|x-y|^2}$ on closed currents, and $T_a$ generators with $\Tr T_aT_b=\frac12\delta_{ab}$. For a piecewise smooth loop $C$ let $X_C=\sum_aT_a\oint_CA^a$. The loop $\frac1N\Tr P\exp(ig\oint_CA)$ has the first nonconstant term $\Phi^{(2)}_C=-\frac{g^2}{2N}\Tr X_C^2$. For disjoint loops put
+\paragraph{1. The leading term.} Let $A^a_\mu$, $a\le N^2-1$, be independent free Maxwell fields on $\R^4$ with $\langle A^a_\mu(x)A^b_\nu(y)\rangle=\frac{\delta_{ab}\delta_{\mu\nu}}{4\pi^2|x-y|^2}$ on closed currents, and $T_a$ generators with $\Tr T_aT_b=\frac12\delta_{ab}$. For a piecewise smooth loop $C$ let $X_C=\sum_aT_a\oint_CA^a$. The loop $\frac1N\Tr P\exp(ig\oint_CA)$ has the first nonconstant term $\Phi^{(2)}_C=-\frac{g^2}{2N}\Tr X_C^2$. (Path ordering plays no role in this order: $\Tr(T_aT_b)=\Tr(T_bT_a)$, so the ordered double integral of $\Tr AA$ is half of the full one. The term of first order vanishes because $\Tr T_a=0$, and the orientation enters squared. Hence $\Phi^{(2)}_C$ gives the whole covariance at order $g^4$.) For disjoint loops put
 \[
 \mathsf G(C,C')=\oint_C\oint_{C'}\frac{dx\cdot dy}{4\pi^2|x-y|^2},\qquad c_N=\frac{N^2-1}{8N^2} .
 \]
@@ -18,16 +18,16 @@
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) $\Tr X_C^2=\frac12\sum_aX_a^2$ with $X_a=\oint_CA^a$. For jointly Gaussian variables $\Cov(X_a^2,Y_a^2)=2\langle X_aY_a\rangle^2=2\mathsf G^2$. So the covariance is $\frac{g^4}{4N^2}\cdot\frac14\cdot2(N^2-1)\mathsf G^2$. For small loops in the $(x_1,x_2)$ plane $\mathsf G=S^2\langle F_{12}F_{12}\rangle(1+\dots)$ and $\langle F_{12}(0)F_{12}(te_0)\rangle=-(\partial_1^2+\partial_2^2)\frac1{4\pi^2|x|^2}=\frac4{4\pi^2t^4}$.
+(i) $\Tr X_C^2=\frac12\sum_aX_a^2$ with $X_a=\oint_CA^a$. For jointly Gaussian variables $\Cov(X_a^2,Y_a^2)=2\langle X_aY_a\rangle^2=2\mathsf G^2$. So the covariance is $\frac{g^4}{4N^2}\cdot\frac14\cdot2(N^2-1)\mathsf G^2$: the factor $\frac14$ is $(\Tr T_aT_a)^2$, the factor $2$ is that of Wick, and $N^2-1$ counts the generators. (Checked with explicit generators for $N=2,3,4$, \texttt{colour-and-flux-constants.py}.) For small loops in the $(x_1,x_2)$ plane $\mathsf G=S^2\langle F_{12}F_{12}\rangle(1+\dots)$ and $\langle F_{12}(0)F_{12}(te_0)\rangle=-(\partial_1^2+\partial_2^2)\frac1{4\pi^2|x|^2}=\frac4{4\pi^2t^4}$.
 
 (ii) For $g$ with $gC\subset\{x_0>0\}$ let $a_g(p)\in\C^2$, $p\in\R^3$, be the part orthogonal to $p$ of $\int_{gC}e^{-|p|x_0-ip\cdot\mathbf x}d\mathbf x$. Since the current is closed,
 \[
 \mathsf G(\theta gC,g'C)=\int\frac{d^3p}{(2\pi)^32|p|}\ \overline{a_g(p)}\cdot a_{g'}(p) .
 \]
-With $\psi(p,q)=\int f(g)\,a_g(p)\otimes a_g(q)\,dg$ the double integral of $\mathsf G^2$ is the integral of $|\psi(p,q)|^2$ over both variables with this measure, hence it is not negative. $\psi$ is continuous for $p,q\ne0$. The current is real, so $a_g(-p)=\overline{a_g(p)}$, and the trace of $\psi(p,-p)$ is $\int f(g)|a_g(p)|^2dg$. For small $p$, $a_g(p)$ is the flux of a plane wave through the rectangle, which is not $0$ for generic directions of $p$. So the trace is positive for some $p$, and $\psi\ne0$ on an open set.
+With $\psi(p,q)=\int f(g)\,a_g(p)\otimes a_g(q)\,dg$ the double integral of $\mathsf G^2$ is the integral of $|\psi(p,q)|^2$ over both variables with this measure, hence it is not negative. $\psi$ is continuous for $p,q\ne0$. The current is real, so $a_g(-p)=\overline{a_g(p)}$, and the trace of $\psi(p,-p)$ is $\int f(g)|a_g(p)|^2dg$. For small $p$, $a_g(p)$ is the flux of a plane wave through the rectangle, which is not $0$ for generic directions of $p$. So the trace is positive for some $p_0\ne0$, and $\psi(p_0,-p_0)\ne0$. The set $q=-p$ itself has measure $0$ and would not be enough. But $\psi$ is continuous at $(p_0,-p_0)$, so $|\psi|$ is bounded below on a neighbourhood of this point, which has positive measure. Hence $\int|\psi|^2>0$.
 
 (iii) $\mathsf G$ does not change if both loops are scaled together.
-(iv) The translation by $t$ multiplies $\psi(p,q)$ by $e^{-t(|p|+|q|)}$. A closed current gives $|a_g(p)|\le C|p|$, and $\int_{|p|+|q|\le m}|p||q|\,d^3p\,d^3q\le Cm^8$. $\mathsf G^2\propto t^{-8}=\frac1{7!}\int_0^\infty E^7e^{-tE}dE$, and for loops at distance $t$ the density is $\frac{t^8E^7}{7!}e^{-tE}$ after normalization; bound $e^{-tE}$ by $1$ on $[0,m]$.
+(iv) The translation by $t$ multiplies $\psi(p,q)$ by $e^{-t(|p|+|q|)}$. A closed current gives $|a_g(p)|\le C|p|$, and $\int_{|p|+|q|\le m}|p||q|\,d^3p\,d^3q\le Cm^8$. $\mathsf G^2\propto t^{-8}=\frac1{7!}\int_0^\infty E^7e^{-tE}dE$, and a measure on $[0,\infty)$ is determined by its Laplace transform, so for pointlike loops this density is exact at every $E$; no asymptotic argument is used. For loops at distance $t$ the density is $\frac{t^8E^7}{7!}e^{-tE}$ after normalization; bound $e^{-tE}$ by $1$ on $[0,m]$. For two parallel rectangles of finite size in planes $x_0=\mathrm{const}$ the amplitude is the pointlike one times two factors $\frac{\sin z}z$ of modulus at most $1$. So the mass below $m$ is at most the pointlike one, and the share is at most $\big(\frac{S^2}{\pi^2t^4\mathsf G}\big)^2\frac{(mt)^8}{8!}$; for unit squares at $t=2$ the additional factor is $1.79$.
 \end{proof}
 \noindent\emph{Used:} Gaussian integration, the Fourier representation of the propagator.
 
@@ -43,23 +43,23 @@ $4$ & $3.6523\cdot10^{-4}$ & $0.923$ & $1.251\cdot10^{-8}$ & $1.482\cdot10^{-8}$
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent By (iv) a threshold $m_*$ and this leading term do not contradict each other at short distance: at $m_*t=\frac12$ the free gluons have only a share $6.2\cdot10^{-8}$ of the mass below $m_*$.
+\noindent By (iv) a threshold $m_*$ and this leading term do not contradict each other at short distance: at $m_*t=\frac12$ free gluons emitted by pointlike loops have only a share $6.2\cdot10^{-8}$ of the mass below $m_*$. This is consistency only. It does not show that the interaction removes this share.
 
 \paragraph{3. The axioms do not determine the number.}
 \begin{proposition}\label{fc:const}
-The point measure at a constant field $\Phi_j\equiv c_j\in[-1,1]$ satisfies \textup{(A1)} to \textup{(A5)} of Theorem~\ref{cr:thm} with every $m_*$, full Euclidean invariance, and all statements of Theorem~\ref{mt:thm}. It has $N(A)=0$ for all $A$.
+The point measure at a constant field $\Phi_j\equiv c_j\in[-1,1]$ satisfies \textup{(A1)} to \textup{(A5)} of Theorem~\ref{cr:thm} with every $m_*$, full Euclidean invariance, and all statements of Theorem~\ref{mt:thm}. It has $\mathfrak M(A)=0$ for all $A$.
 \end{proposition}
 \begin{proof}
 All covariances vanish, $\overline{\theta A}A=|A|^2\ge0$, and a constant is invariant.
 \end{proof}
-\noindent So $N(A)>0$ cannot be derived from what is proved about $\mu$ in \S\S\ref{cr:sec} and \ref{mt:sec}. A computation has to use the Yang--Mills interaction in the limit, not only its axioms.
+\noindent So $\mathfrak M(A)>0$ cannot be derived from what is proved about $\mu$ in \S\S\ref{cr:sec} and \ref{mt:sec}. A computation has to use the Yang--Mills interaction in the limit, not only its axioms.
 
 \paragraph{4. The exact mass, and a coupling defined in the continuum.} Fix $f\in C_c^1(G)$ as in (ii), let $\ell>0$ be rational, and let $A_\ell=F_{f_\ell}$. For the measure $\mu$ of Theorem~\ref{cr:thm} define $\lambda_\ell\ge0$ by
 \begin{equation}\label{fc:lam}
-N(A_\ell)=c_N\,\lambda_\ell^2\,\mathcal N_0(f) .
+\mathfrak M(A_\ell)=c_N\,\lambda_\ell^2\,\mathcal N_0(f) .
 \end{equation}
 \begin{theorem}\label{fc:lamthm}
-$\lambda_\ell$ is a function of the limit alone, and $\lambda_\ell^2=\lim_kN_k(A_\ell)/(c_N\mathcal N_0(f))$ along the subsequence. If $\lambda_\ell>0$ for one $\ell$, then $\mathscr H\ne\C\Omega$, and $H$ has spectrum in
+$\lambda_\ell$ is a function of the limit alone, and $\lambda_\ell^2=\lim_k\mathfrak M_k(A_\ell)/(c_N\mathcal N_0(f))$ along the subsequence. If $\lambda_\ell>0$ for one $\ell$, then $\mathscr H\ne\C\Omega$, and $H$ has spectrum in
 \[
 \Big[\,m_*,\ \frac{D}{\ell\,\lambda_\ell\sqrt{c_N\mathcal N_0(f)}}\,\Big],
 \]
@@ -68,7 +68,7 @@ $D=D_{A_1}$. If $\mathscr H\neq\C\Omega$, then a function of this kind is positi
 \begin{proof}
 The limit is Theorem~\ref{mt:thm}(ii), and $\mathcal N_0(f_\ell)=\mathcal N_0(f)$. $\partial_0f_\ell$ has $\frac1\ell$ times the norm of $\partial_0f$, so $D_{A_\ell}=D/\ell$; use Theorem~\ref{mt:thm}(v). The next statement is Theorem~\ref{cr:triv} and the density of these vectors. The last is (A5), as the supports of $A_\ell$ and $\theta A_\ell$ are separated by a slab of width $2\delta\ell$.
 \end{proof}
-\noindent\emph{Used:} Theorems~\ref{cr:triv}, \ref{mt:thm}, \ref{fc:free}. \emph{Reading.} In perturbation theory $\lambda_\ell=g^2(\ell)\,(1+O(g^2(\ell)))$, the running coupling at the length $\ell$. This is \emph{reported}, not proved for $\mu$. So a state besides the vacuum exists as soon as the renormalized coupling of the limit, read off from one averaged loop, is not zero. The free computation supplies the constant $c_N\mathcal N_0(f)>0$ and shows that it does not shrink with the scale. It cannot supply $\lambda_\ell$: at fixed $\ell$ there are $2^k\ell$ lattice steps, and $\lambda_\ell$ contains the effect of all scales between $2^{-k}$ and $\ell$. A bound $\inf_k\lambda_\ell(k)>0$ for one $\ell$ is a bound on that whole flow.
+\noindent\emph{Used:} Theorems~\ref{cr:triv}, \ref{mt:thm}, \ref{fc:free}. \emph{A parameter, not an independent coupling.} By definition $\lambda_\ell>0$ if and only if $\mathfrak M(A_\ell)>0$. So \eqref{fc:lam} restates the question and does not answer it. A coupling that is defined without the mass is studied in \S\ref{ff:sec}. \emph{Reading.} In perturbation theory $\lambda_\ell=g^2(\ell)\,(1+O(g^2(\ell)))$, the running coupling at the length $\ell$. This is \emph{reported}, not proved for $\mu$. So a state besides the vacuum exists as soon as the renormalized coupling of the limit, read off from one averaged loop, is not zero. The free computation supplies the constant $c_N\mathcal N_0(f)>0$ and shows that it does not shrink with the scale. It cannot supply $\lambda_\ell$: at fixed $\ell$ there are $2^k\ell$ lattice steps, and $\lambda_\ell$ contains the effect of all scales between $2^{-k}$ and $\ell$. A bound $\inf_k\lambda_\ell(k)>0$ for one $\ell$ is a bound on that whole flow.
 
 \paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{fc:free}, for the leading term; Proposition~\ref{fc:const}. \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Theorem~\ref{fc:lamthm}. \emph{Computed:} no.~2. \emph{Open:} $\lambda_\ell>0$ for one $\ell$. \emph{Reported only:} $\lambda_\ell\approx g^2(\ell)$.
 \renewcommand{\qedsymbol}{\openbox}

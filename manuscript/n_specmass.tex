@@ -8,9 +8,9 @@ H_k=-2^k\log\mathsf T_k,\qquad\text{with values in }[0,\infty].
 \]
 $e^{-tH_k}$ is the translation by the \emph{physical} time $t\in2^{-k}\mathbb N$. The gap per lattice step is only known to be at least $m_*2^{-k}$, which tends to $0$. The gap of $H_k$ is at least $m_*$, for every $k$ (Theorem~\ref{rt2:thm}(ii)). For $A\in\mathcal A$ with $K_A\subset\{x_0>0\}$ let $v_k$ be the vector of $A$ minus its vacuum part, and
 \[
-\nu_k(J)=\langle v_k,\mathbf 1_J(H_k)v_k\rangle,\qquad \nu_k([0,\infty])=N_k(A)=\int\overline{\theta A}\,A\,d\mu_k-\Big|\int A\,d\mu_k\Big|^2 .
+\nu_k(J)=\langle v_k,\mathbf 1_J(H_k)v_k\rangle,\qquad \nu_k([0,\infty])=\mathfrak M_k(A)=\int\overline{\theta A}\,A\,d\mu_k-\Big|\int A\,d\mu_k\Big|^2 .
 \]
-Let $\nu$, $N(A)$ be the same objects for $\mu$ and $H$.
+Let $\nu$, $\mathfrak M(A)$ be the same objects for $\mu$ and $H$.
 
 \paragraph{2. Where mass can go.}
 \begin{lemma}[Mass at infinite energy]\label{mt:lem}
@@ -35,14 +35,14 @@ Let $A$ be as above with $K_A\subset\{x_0>0\}$. Along the subsequence:
 \item \emph{Uniform tail.} For $1\le\Lambda\le2^k$, $\ \nu_k\big([\Lambda,\infty]\big)\le\dfrac{10.1\,D_A^2}{\Lambda^2}$.
 \item \emph{Mass.} $\nu_k\to\nu$ weakly, $\nu(\{\infty\})=0$, and
 \[
-\nu\big([m_*,\infty)\big)=N(A)=\lim_kN_k(A).
+\nu\big([m_*,\infty)\big)=\mathfrak M(A)=\lim_k\mathfrak M_k(A).
 \]
 Moreover $\int E^2\,d\nu\le D_A^2$.
 \item \emph{Physical exclusion.} $\nu_k((0,m_*))=0$ for every $k$ and $\nu((0,m_*))=0$. On the whole space, $\Spec(H)\subset\{0\}\cup[m_*,\infty)$, and $0$ is a simple eigenvalue.
 \item \emph{No level is invented and none disappears.} For an open interval $I$ and a compact interval $J$ in $(0,\infty)$, $\nu(I)\le\liminf_k\nu_k(I)$ and $\nu(J)\ge\limsup_k\nu_k(J)$. If $E\in\Spec(H)$, then for each $\epsilon>0$ the spectrum of $H_k$ meets $(E-\epsilon,E+\epsilon)$ for all large $k$ of the subsequence.
-\item \emph{Two-sided bound.} If $N(A)>0$, then $H$ has spectrum in
+\item \emph{Two-sided bound.} If $\mathfrak M(A)>0$, then $H$ has spectrum in
 \[
-\Big[\,m_*,\ \frac{D_A}{\sqrt{N(A)}}\,\Big].
+\Big[\,m_*,\ \frac{D_A}{\sqrt{\mathfrak M(A)}}\,\Big].
 \]
 \end{enumerate}
 \end{theorem}
@@ -59,7 +59,7 @@ Take the power of two $t\in[\frac1\Lambda,\frac2\Lambda)$; it is a multiple of $
 
 (iv) The two inequalities are the portmanteau theorem. If $E\in\Spec(H)$, $E>0$, and $I=(E-\epsilon,E+\epsilon)\cap(0,\infty)$, then $\mathbf 1_I(H)\ne0$, so $\nu(I)>0$ for some $A$ of the dense family, and $\nu_k(I)>0$ for large $k$. For $E=0$ the vacuum serves.
 
-(v) If $\nu$ vanished on $[m_*,D_A/\sqrt{N(A)}]$, then $\int E^2d\nu>\frac{D_A^2}{N(A)}\,N(A)=D_A^2$, against (ii).
+(v) If $\nu$ vanished on $[m_*,D_A/\sqrt{\mathfrak M(A)}]$, then $\int E^2d\nu>\frac{D_A^2}{\mathfrak M(A)}\,\mathfrak M(A)=D_A^2$, against (ii).
 \end{proof}
 \noindent\emph{Used:} Theorems~\ref{rt2:thm}(ii), \ref{cr:thm}, Lemma~\ref{mt:lem}, reflection positivity and positivity of the transfer matrix. \emph{Reading.} The estimate \eqref{mt:key} is the content. An average over a time interval of fixed physical length cannot excite energies far above the inverse of that length, whatever the spacing is. The bound is in terms of the function $f$ alone.
 
@@ -75,9 +75,9 @@ For a shift $y=se_j$, $s\in2^{-k}\Z$, $\int|1-e^{isp_j}|^2d\widehat\nu_k\le\|\ta
 \paragraph{5. What ``physical'' means here, and what is preserved.}
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
 \item \emph{Another unit.} If $\ell_k$ is another length, measured in units of the box, the gap in units of $1/\ell_k$ is at least $m_*\ell_k$. So the exclusion is uniform in every unit with $\inf_k\ell_k>0$. For the length made from the string tension this needs an \emph{upper} bound of the tension in units of the box. Such a bound is open; $\liminf_kr_k<\infty$ of \S\ref{sv:sec} is of this kind.
-\item \emph{Preserved, not created.} The theorem says $N(A)=\lim N_k(A)$. It does not say that this limit is positive. If $N_k(A)\to0$ for all $A$, then $\mathscr H=\C\Omega$ and (iii) is true and empty. By (v), $\limsup_kN_k(A)>0$ along the subsequence, for one $A$, gives a spectrum that is bounded away from $0$ \emph{and} from $\infty$. This is $(\mathfrak C4)$ in the form of Theorem~\ref{cr:triv}, and it is open.
+\item \emph{Preserved, not created.} The theorem says $\mathfrak M(A)=\lim \mathfrak M_k(A)$. It does not say that this limit is positive. If $\mathfrak M_k(A)\to0$ for all $A$, then $\mathscr H=\C\Omega$ and (iii) is true and empty. By (v), $\limsup_k\mathfrak M_k(A)>0$ along the subsequence, for one $A$, gives a spectrum that is bounded away from $0$ \emph{and} from $\infty$. This is $(\mathfrak C4)$ in the form of Theorem~\ref{cr:triv}, and it is open.
 \item \emph{Sharp observables.} For an observable that is not averaged in time the constant $D_A$ is of order $2^k$, \eqref{mt:key} is empty, and mass can be lost. The one-time loops of Theorem~\ref{nx:var} are of this type. Lemma~\ref{mt:lem} gives the exact amount that is lost.
 \end{enumerate}
 
-\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime, in units of the box:} Lemma~\ref{mt:lem}, Theorem~\ref{mt:thm}, Corollary~\ref{mt:mom}, on the premises of Theorem~\ref{rt2:thm}; (v) if $N(A)>0$. \emph{Open:} $N(A)>0$ for one $A$; an upper bound of the string tension in units of the box; $\beta_k\to\infty$. \emph{Reported only:} nothing.
+\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime, in units of the box:} Lemma~\ref{mt:lem}, Theorem~\ref{mt:thm}, Corollary~\ref{mt:mom}, on the premises of Theorem~\ref{rt2:thm}; (v) if $\mathfrak M(A)>0$. \emph{Open:} $\mathfrak M(A)>0$ for one $A$; an upper bound of the string tension in units of the box; $\beta_k\to\infty$. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}

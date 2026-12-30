@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{np:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{ff:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26518,9 +26518,9 @@ H_k=-2^k\log\mathsf T_k,\qquad\text{with values in }[0,\infty].
 \]
 $e^{-tH_k}$ is the translation by the \emph{physical} time $t\in2^{-k}\mathbb N$. The gap per lattice step is only known to be at least $m_*2^{-k}$, which tends to $0$. The gap of $H_k$ is at least $m_*$, for every $k$ (Theorem~\ref{rt2:thm}(ii)). For $A\in\mathcal A$ with $K_A\subset\{x_0>0\}$ let $v_k$ be the vector of $A$ minus its vacuum part, and
 \[
-\nu_k(J)=\langle v_k,\mathbf 1_J(H_k)v_k\rangle,\qquad \nu_k([0,\infty])=N_k(A)=\int\overline{\theta A}\,A\,d\mu_k-\Big|\int A\,d\mu_k\Big|^2 .
+\nu_k(J)=\langle v_k,\mathbf 1_J(H_k)v_k\rangle,\qquad \nu_k([0,\infty])=\mathfrak M_k(A)=\int\overline{\theta A}\,A\,d\mu_k-\Big|\int A\,d\mu_k\Big|^2 .
 \]
-Let $\nu$, $N(A)$ be the same objects for $\mu$ and $H$.
+Let $\nu$, $\mathfrak M(A)$ be the same objects for $\mu$ and $H$.
 
 \paragraph{2. Where mass can go.}
 \begin{lemma}[Mass at infinite energy]\label{mt:lem}
@@ -26545,14 +26545,14 @@ Let $A$ be as above with $K_A\subset\{x_0>0\}$. Along the subsequence:
 \item \emph{Uniform tail.} For $1\le\Lambda\le2^k$, $\ \nu_k\big([\Lambda,\infty]\big)\le\dfrac{10.1\,D_A^2}{\Lambda^2}$.
 \item \emph{Mass.} $\nu_k\to\nu$ weakly, $\nu(\{\infty\})=0$, and
 \[
-\nu\big([m_*,\infty)\big)=N(A)=\lim_kN_k(A).
+\nu\big([m_*,\infty)\big)=\mathfrak M(A)=\lim_k\mathfrak M_k(A).
 \]
 Moreover $\int E^2\,d\nu\le D_A^2$.
 \item \emph{Physical exclusion.} $\nu_k((0,m_*))=0$ for every $k$ and $\nu((0,m_*))=0$. On the whole space, $\Spec(H)\subset\{0\}\cup[m_*,\infty)$, and $0$ is a simple eigenvalue.
 \item \emph{No level is invented and none disappears.} For an open interval $I$ and a compact interval $J$ in $(0,\infty)$, $\nu(I)\le\liminf_k\nu_k(I)$ and $\nu(J)\ge\limsup_k\nu_k(J)$. If $E\in\Spec(H)$, then for each $\epsilon>0$ the spectrum of $H_k$ meets $(E-\epsilon,E+\epsilon)$ for all large $k$ of the subsequence.
-\item \emph{Two-sided bound.} If $N(A)>0$, then $H$ has spectrum in
+\item \emph{Two-sided bound.} If $\mathfrak M(A)>0$, then $H$ has spectrum in
 \[
-\Big[\,m_*,\ \frac{D_A}{\sqrt{N(A)}}\,\Big].
+\Big[\,m_*,\ \frac{D_A}{\sqrt{\mathfrak M(A)}}\,\Big].
 \]
 \end{enumerate}
 \end{theorem}
@@ -26569,7 +26569,7 @@ Take the power of two $t\in[\frac1\Lambda,\frac2\Lambda)$; it is a multiple of $
 
 (iv) The two inequalities are the portmanteau theorem. If $E\in\Spec(H)$, $E>0$, and $I=(E-\epsilon,E+\epsilon)\cap(0,\infty)$, then $\mathbf 1_I(H)\ne0$, so $\nu(I)>0$ for some $A$ of the dense family, and $\nu_k(I)>0$ for large $k$. For $E=0$ the vacuum serves.
 
-(v) If $\nu$ vanished on $[m_*,D_A/\sqrt{N(A)}]$, then $\int E^2d\nu>\frac{D_A^2}{N(A)}\,N(A)=D_A^2$, against (ii).
+(v) If $\nu$ vanished on $[m_*,D_A/\sqrt{\mathfrak M(A)}]$, then $\int E^2d\nu>\frac{D_A^2}{\mathfrak M(A)}\,\mathfrak M(A)=D_A^2$, against (ii).
 \end{proof}
 \noindent\emph{Used:} Theorems~\ref{rt2:thm}(ii), \ref{cr:thm}, Lemma~\ref{mt:lem}, reflection positivity and positivity of the transfer matrix. \emph{Reading.} The estimate \eqref{mt:key} is the content. An average over a time interval of fixed physical length cannot excite energies far above the inverse of that length, whatever the spacing is. The bound is in terms of the function $f$ alone.
 
@@ -26585,18 +26585,18 @@ For a shift $y=se_j$, $s\in2^{-k}\Z$, $\int|1-e^{isp_j}|^2d\widehat\nu_k\le\|\ta
 \paragraph{5. What ``physical'' means here, and what is preserved.}
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
 \item \emph{Another unit.} If $\ell_k$ is another length, measured in units of the box, the gap in units of $1/\ell_k$ is at least $m_*\ell_k$. So the exclusion is uniform in every unit with $\inf_k\ell_k>0$. For the length made from the string tension this needs an \emph{upper} bound of the tension in units of the box. Such a bound is open; $\liminf_kr_k<\infty$ of \S\ref{sv:sec} is of this kind.
-\item \emph{Preserved, not created.} The theorem says $N(A)=\lim N_k(A)$. It does not say that this limit is positive. If $N_k(A)\to0$ for all $A$, then $\mathscr H=\C\Omega$ and (iii) is true and empty. By (v), $\limsup_kN_k(A)>0$ along the subsequence, for one $A$, gives a spectrum that is bounded away from $0$ \emph{and} from $\infty$. This is $(\mathfrak C4)$ in the form of Theorem~\ref{cr:triv}, and it is open.
+\item \emph{Preserved, not created.} The theorem says $\mathfrak M(A)=\lim \mathfrak M_k(A)$. It does not say that this limit is positive. If $\mathfrak M_k(A)\to0$ for all $A$, then $\mathscr H=\C\Omega$ and (iii) is true and empty. By (v), $\limsup_k\mathfrak M_k(A)>0$ along the subsequence, for one $A$, gives a spectrum that is bounded away from $0$ \emph{and} from $\infty$. This is $(\mathfrak C4)$ in the form of Theorem~\ref{cr:triv}, and it is open.
 \item \emph{Sharp observables.} For an observable that is not averaged in time the constant $D_A$ is of order $2^k$, \eqref{mt:key} is empty, and mass can be lost. The one-time loops of Theorem~\ref{nx:var} are of this type. Lemma~\ref{mt:lem} gives the exact amount that is lost.
 \end{enumerate}
 
-\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime, in units of the box:} Lemma~\ref{mt:lem}, Theorem~\ref{mt:thm}, Corollary~\ref{mt:mom}, on the premises of Theorem~\ref{rt2:thm}; (v) if $N(A)>0$. \emph{Open:} $N(A)>0$ for one $A$; an upper bound of the string tension in units of the box; $\beta_k\to\infty$. \emph{Reported only:} nothing.
+\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime, in units of the box:} Lemma~\ref{mt:lem}, Theorem~\ref{mt:thm}, Corollary~\ref{mt:mom}, on the premises of Theorem~\ref{rt2:thm}; (v) if $\mathfrak M(A)>0$. \emph{Open:} $\mathfrak M(A)>0$ for one $A$; an upper bound of the string tension in units of the box; $\beta_k\to\infty$. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{The spectral mass computed in the continuum}\label{fc:sec}
 \hdl{iii, iv}{The leading continuum value of the spectral mass is computed. It is positive and the same at every scale. The exact mass is this number times the square of a coupling that is defined in the continuum.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked that the mass $N(A)$ of \S\ref{mt:sec} be computed in the continuum and not on the lattice. No lattice occurs in nos.~1 and~2. The computation is exact in leading order, that is, for free gluons. No.~3 shows that the axioms alone cannot fix the number, and no.~4 states what the full theory adds. Notation of \S\S\ref{cr:sec}, \ref{mt:sec}.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked that the mass $\mathfrak M(A)$ of \S\ref{mt:sec} be computed in the continuum and not on the lattice. No lattice occurs in nos.~1 and~2. The computation is exact in leading order, that is, for free gluons. No.~3 shows that the axioms alone cannot fix the number, and no.~4 states what the full theory adds. Notation of \S\S\ref{cr:sec}, \ref{mt:sec}.
 
-\paragraph{1. The leading term.} Let $A^a_\mu$, $a\le N^2-1$, be independent free Maxwell fields on $\R^4$ with $\langle A^a_\mu(x)A^b_\nu(y)\rangle=\frac{\delta_{ab}\delta_{\mu\nu}}{4\pi^2|x-y|^2}$ on closed currents, and $T_a$ generators with $\Tr T_aT_b=\frac12\delta_{ab}$. For a piecewise smooth loop $C$ let $X_C=\sum_aT_a\oint_CA^a$. The loop $\frac1N\Tr P\exp(ig\oint_CA)$ has the first nonconstant term $\Phi^{(2)}_C=-\frac{g^2}{2N}\Tr X_C^2$. For disjoint loops put
+\paragraph{1. The leading term.} Let $A^a_\mu$, $a\le N^2-1$, be independent free Maxwell fields on $\R^4$ with $\langle A^a_\mu(x)A^b_\nu(y)\rangle=\frac{\delta_{ab}\delta_{\mu\nu}}{4\pi^2|x-y|^2}$ on closed currents, and $T_a$ generators with $\Tr T_aT_b=\frac12\delta_{ab}$. For a piecewise smooth loop $C$ let $X_C=\sum_aT_a\oint_CA^a$. The loop $\frac1N\Tr P\exp(ig\oint_CA)$ has the first nonconstant term $\Phi^{(2)}_C=-\frac{g^2}{2N}\Tr X_C^2$. (Path ordering plays no role in this order: $\Tr(T_aT_b)=\Tr(T_bT_a)$, so the ordered double integral of $\Tr AA$ is half of the full one. The term of first order vanishes because $\Tr T_a=0$, and the orientation enters squared. Hence $\Phi^{(2)}_C$ gives the whole covariance at order $g^4$.) For disjoint loops put
 \[
 \mathsf G(C,C')=\oint_C\oint_{C'}\frac{dx\cdot dy}{4\pi^2|x-y|^2},\qquad c_N=\frac{N^2-1}{8N^2} .
 \]
@@ -26612,16 +26612,16 @@ For a shift $y=se_j$, $s\in2^{-k}\Z$, $\int|1-e^{isp_j}|^2d\widehat\nu_k\le\|\ta
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) $\Tr X_C^2=\frac12\sum_aX_a^2$ with $X_a=\oint_CA^a$. For jointly Gaussian variables $\Cov(X_a^2,Y_a^2)=2\langle X_aY_a\rangle^2=2\mathsf G^2$. So the covariance is $\frac{g^4}{4N^2}\cdot\frac14\cdot2(N^2-1)\mathsf G^2$. For small loops in the $(x_1,x_2)$ plane $\mathsf G=S^2\langle F_{12}F_{12}\rangle(1+\dots)$ and $\langle F_{12}(0)F_{12}(te_0)\rangle=-(\partial_1^2+\partial_2^2)\frac1{4\pi^2|x|^2}=\frac4{4\pi^2t^4}$.
+(i) $\Tr X_C^2=\frac12\sum_aX_a^2$ with $X_a=\oint_CA^a$. For jointly Gaussian variables $\Cov(X_a^2,Y_a^2)=2\langle X_aY_a\rangle^2=2\mathsf G^2$. So the covariance is $\frac{g^4}{4N^2}\cdot\frac14\cdot2(N^2-1)\mathsf G^2$: the factor $\frac14$ is $(\Tr T_aT_a)^2$, the factor $2$ is that of Wick, and $N^2-1$ counts the generators. (Checked with explicit generators for $N=2,3,4$, \texttt{colour-and-flux-constants.py}.) For small loops in the $(x_1,x_2)$ plane $\mathsf G=S^2\langle F_{12}F_{12}\rangle(1+\dots)$ and $\langle F_{12}(0)F_{12}(te_0)\rangle=-(\partial_1^2+\partial_2^2)\frac1{4\pi^2|x|^2}=\frac4{4\pi^2t^4}$.
 
 (ii) For $g$ with $gC\subset\{x_0>0\}$ let $a_g(p)\in\C^2$, $p\in\R^3$, be the part orthogonal to $p$ of $\int_{gC}e^{-|p|x_0-ip\cdot\mathbf x}d\mathbf x$. Since the current is closed,
 \[
 \mathsf G(\theta gC,g'C)=\int\frac{d^3p}{(2\pi)^32|p|}\ \overline{a_g(p)}\cdot a_{g'}(p) .
 \]
-With $\psi(p,q)=\int f(g)\,a_g(p)\otimes a_g(q)\,dg$ the double integral of $\mathsf G^2$ is the integral of $|\psi(p,q)|^2$ over both variables with this measure, hence it is not negative. $\psi$ is continuous for $p,q\ne0$. The current is real, so $a_g(-p)=\overline{a_g(p)}$, and the trace of $\psi(p,-p)$ is $\int f(g)|a_g(p)|^2dg$. For small $p$, $a_g(p)$ is the flux of a plane wave through the rectangle, which is not $0$ for generic directions of $p$. So the trace is positive for some $p$, and $\psi\ne0$ on an open set.
+With $\psi(p,q)=\int f(g)\,a_g(p)\otimes a_g(q)\,dg$ the double integral of $\mathsf G^2$ is the integral of $|\psi(p,q)|^2$ over both variables with this measure, hence it is not negative. $\psi$ is continuous for $p,q\ne0$. The current is real, so $a_g(-p)=\overline{a_g(p)}$, and the trace of $\psi(p,-p)$ is $\int f(g)|a_g(p)|^2dg$. For small $p$, $a_g(p)$ is the flux of a plane wave through the rectangle, which is not $0$ for generic directions of $p$. So the trace is positive for some $p_0\ne0$, and $\psi(p_0,-p_0)\ne0$. The set $q=-p$ itself has measure $0$ and would not be enough. But $\psi$ is continuous at $(p_0,-p_0)$, so $|\psi|$ is bounded below on a neighbourhood of this point, which has positive measure. Hence $\int|\psi|^2>0$.
 
 (iii) $\mathsf G$ does not change if both loops are scaled together.
-(iv) The translation by $t$ multiplies $\psi(p,q)$ by $e^{-t(|p|+|q|)}$. A closed current gives $|a_g(p)|\le C|p|$, and $\int_{|p|+|q|\le m}|p||q|\,d^3p\,d^3q\le Cm^8$. $\mathsf G^2\propto t^{-8}=\frac1{7!}\int_0^\infty E^7e^{-tE}dE$, and for loops at distance $t$ the density is $\frac{t^8E^7}{7!}e^{-tE}$ after normalization; bound $e^{-tE}$ by $1$ on $[0,m]$.
+(iv) The translation by $t$ multiplies $\psi(p,q)$ by $e^{-t(|p|+|q|)}$. A closed current gives $|a_g(p)|\le C|p|$, and $\int_{|p|+|q|\le m}|p||q|\,d^3p\,d^3q\le Cm^8$. $\mathsf G^2\propto t^{-8}=\frac1{7!}\int_0^\infty E^7e^{-tE}dE$, and a measure on $[0,\infty)$ is determined by its Laplace transform, so for pointlike loops this density is exact at every $E$; no asymptotic argument is used. For loops at distance $t$ the density is $\frac{t^8E^7}{7!}e^{-tE}$ after normalization; bound $e^{-tE}$ by $1$ on $[0,m]$. For two parallel rectangles of finite size in planes $x_0=\mathrm{const}$ the amplitude is the pointlike one times two factors $\frac{\sin z}z$ of modulus at most $1$. So the mass below $m$ is at most the pointlike one, and the share is at most $\big(\frac{S^2}{\pi^2t^4\mathsf G}\big)^2\frac{(mt)^8}{8!}$; for unit squares at $t=2$ the additional factor is $1.79$.
 \end{proof}
 \noindent\emph{Used:} Gaussian integration, the Fourier representation of the propagator.
 
@@ -26637,23 +26637,23 @@ $4$ & $3.6523\cdot10^{-4}$ & $0.923$ & $1.251\cdot10^{-8}$ & $1.482\cdot10^{-8}$
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent By (iv) a threshold $m_*$ and this leading term do not contradict each other at short distance: at $m_*t=\frac12$ the free gluons have only a share $6.2\cdot10^{-8}$ of the mass below $m_*$.
+\noindent By (iv) a threshold $m_*$ and this leading term do not contradict each other at short distance: at $m_*t=\frac12$ free gluons emitted by pointlike loops have only a share $6.2\cdot10^{-8}$ of the mass below $m_*$. This is consistency only. It does not show that the interaction removes this share.
 
 \paragraph{3. The axioms do not determine the number.}
 \begin{proposition}\label{fc:const}
-The point measure at a constant field $\Phi_j\equiv c_j\in[-1,1]$ satisfies \textup{(A1)} to \textup{(A5)} of Theorem~\ref{cr:thm} with every $m_*$, full Euclidean invariance, and all statements of Theorem~\ref{mt:thm}. It has $N(A)=0$ for all $A$.
+The point measure at a constant field $\Phi_j\equiv c_j\in[-1,1]$ satisfies \textup{(A1)} to \textup{(A5)} of Theorem~\ref{cr:thm} with every $m_*$, full Euclidean invariance, and all statements of Theorem~\ref{mt:thm}. It has $\mathfrak M(A)=0$ for all $A$.
 \end{proposition}
 \begin{proof}
 All covariances vanish, $\overline{\theta A}A=|A|^2\ge0$, and a constant is invariant.
 \end{proof}
-\noindent So $N(A)>0$ cannot be derived from what is proved about $\mu$ in \S\S\ref{cr:sec} and \ref{mt:sec}. A computation has to use the Yang--Mills interaction in the limit, not only its axioms.
+\noindent So $\mathfrak M(A)>0$ cannot be derived from what is proved about $\mu$ in \S\S\ref{cr:sec} and \ref{mt:sec}. A computation has to use the Yang--Mills interaction in the limit, not only its axioms.
 
 \paragraph{4. The exact mass, and a coupling defined in the continuum.} Fix $f\in C_c^1(G)$ as in (ii), let $\ell>0$ be rational, and let $A_\ell=F_{f_\ell}$. For the measure $\mu$ of Theorem~\ref{cr:thm} define $\lambda_\ell\ge0$ by
 \begin{equation}\label{fc:lam}
-N(A_\ell)=c_N\,\lambda_\ell^2\,\mathcal N_0(f) .
+\mathfrak M(A_\ell)=c_N\,\lambda_\ell^2\,\mathcal N_0(f) .
 \end{equation}
 \begin{theorem}\label{fc:lamthm}
-$\lambda_\ell$ is a function of the limit alone, and $\lambda_\ell^2=\lim_kN_k(A_\ell)/(c_N\mathcal N_0(f))$ along the subsequence. If $\lambda_\ell>0$ for one $\ell$, then $\mathscr H\ne\C\Omega$, and $H$ has spectrum in
+$\lambda_\ell$ is a function of the limit alone, and $\lambda_\ell^2=\lim_k\mathfrak M_k(A_\ell)/(c_N\mathcal N_0(f))$ along the subsequence. If $\lambda_\ell>0$ for one $\ell$, then $\mathscr H\ne\C\Omega$, and $H$ has spectrum in
 \[
 \Big[\,m_*,\ \frac{D}{\ell\,\lambda_\ell\sqrt{c_N\mathcal N_0(f)}}\,\Big],
 \]
@@ -26662,7 +26662,7 @@ $D=D_{A_1}$. If $\mathscr H\neq\C\Omega$, then a function of this kind is positi
 \begin{proof}
 The limit is Theorem~\ref{mt:thm}(ii), and $\mathcal N_0(f_\ell)=\mathcal N_0(f)$. $\partial_0f_\ell$ has $\frac1\ell$ times the norm of $\partial_0f$, so $D_{A_\ell}=D/\ell$; use Theorem~\ref{mt:thm}(v). The next statement is Theorem~\ref{cr:triv} and the density of these vectors. The last is (A5), as the supports of $A_\ell$ and $\theta A_\ell$ are separated by a slab of width $2\delta\ell$.
 \end{proof}
-\noindent\emph{Used:} Theorems~\ref{cr:triv}, \ref{mt:thm}, \ref{fc:free}. \emph{Reading.} In perturbation theory $\lambda_\ell=g^2(\ell)\,(1+O(g^2(\ell)))$, the running coupling at the length $\ell$. This is \emph{reported}, not proved for $\mu$. So a state besides the vacuum exists as soon as the renormalized coupling of the limit, read off from one averaged loop, is not zero. The free computation supplies the constant $c_N\mathcal N_0(f)>0$ and shows that it does not shrink with the scale. It cannot supply $\lambda_\ell$: at fixed $\ell$ there are $2^k\ell$ lattice steps, and $\lambda_\ell$ contains the effect of all scales between $2^{-k}$ and $\ell$. A bound $\inf_k\lambda_\ell(k)>0$ for one $\ell$ is a bound on that whole flow.
+\noindent\emph{Used:} Theorems~\ref{cr:triv}, \ref{mt:thm}, \ref{fc:free}. \emph{A parameter, not an independent coupling.} By definition $\lambda_\ell>0$ if and only if $\mathfrak M(A_\ell)>0$. So \eqref{fc:lam} restates the question and does not answer it. A coupling that is defined without the mass is studied in \S\ref{ff:sec}. \emph{Reading.} In perturbation theory $\lambda_\ell=g^2(\ell)\,(1+O(g^2(\ell)))$, the running coupling at the length $\ell$. This is \emph{reported}, not proved for $\mu$. So a state besides the vacuum exists as soon as the renormalized coupling of the limit, read off from one averaged loop, is not zero. The free computation supplies the constant $c_N\mathcal N_0(f)>0$ and shows that it does not shrink with the scale. It cannot supply $\lambda_\ell$: at fixed $\ell$ there are $2^k\ell$ lattice steps, and $\lambda_\ell$ contains the effect of all scales between $2^{-k}$ and $\ell$. A bound $\inf_k\lambda_\ell(k)>0$ for one $\ell$ is a bound on that whole flow.
 
 \paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{fc:free}, for the leading term; Proposition~\ref{fc:const}. \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Theorem~\ref{fc:lamthm}. \emph{Computed:} no.~2. \emph{Open:} $\lambda_\ell>0$ for one $\ell$. \emph{Reported only:} $\lambda_\ell\approx g^2(\ell)$.
 \renewcommand{\qedsymbol}{\openbox}
@@ -26738,6 +26738,90 @@ $SU(N)$ on $\R^4$ & yes & yes & yes & \textbf{open} & \textbf{proved}, empty if 
 \noindent For $SU(N)$ in four dimensions one quantity is known to stay positive along the whole sequence, by the definition of $\beta_k$: the thermal weight of the excited states in the finite box, whose limit lies in $[0.0111,0.0113]$ (Theorem~\ref{ak:dich}). There the only possible failure is that all of this weight moves to infinite energy, which is case (II) of that theorem. The estimate \eqref{mt:key} excludes it for averaged observables, but the thermal trace is not one. No contradiction to case (II) is known here.
 
 \paragraph{5. Ledger.} \emph{Proved, no open premise:} Theorems~\ref{np:lattice}, \ref{np:two}, \ref{np:abel}. \emph{Open:} $\inf_k\lambda_\ell(k)>0$ for $SU(N)$ in four dimensions; case (II) of Theorem~\ref{ak:dich}. \emph{Reported only:} nothing.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{An independent coupling: it cannot vanish, and what is open is an upper bound}\label{ff:sec}
+\hdl{iii, iv}{The coupling of the static force is bounded below at every physical distance, uniformly in the spacing. If it is also finite at one distance, a flux state of finite energy exists on a fixed torus.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote An audit supplied by K.~Whitford-Pollard observes, correctly, that $\lambda_\ell$ of \S\ref{fc:sec} is only another name for the spectral mass, and asks for a gauge-invariant coupling that is defined without the mass, its convergence, and a positive lower bound uniform in $k$. This section takes the coupling of the static force. The lower bound is proved. It turns out that a lower bound is not the obstacle: a coupling can be bounded below and the spectral mass can still vanish. What is needed is an upper bound, and it is shown to be sufficient for a state of finite energy on a fixed torus. $N$ is prime, $\beta_k$ as in Theorem~\ref{rt2:thm}, lengths in units of the box, $C_F=\frac{N^2-1}{2N}$.
+
+\paragraph{1. The coupling.} Let $w_k(R,T)$ be the mean of the $R\times T$ Wilson loop in the infinite-volume state at $\beta_k$, $V_k$ the static potential of Theorem~\ref{oa:thm} in units of the box, and for dyadic $r$
+\[
+F_k(r)=\frac{V_k(2r)-V_k(r)}r,\qquad g_k^2(r)=\frac{4\pi}{C_F}\,r^2F_k(r) .
+\]
+The normalization is that of the one-gluon potential $-\frac{C_Fg^2}{4\pi r}$ up to a fixed factor $2$ from the difference quotient. The perimeter part of $V_k$ cancels. $g_k^2(r)$ contains no spectral mass of a local observable.
+\begin{theorem}[Lower bound and convergence]\label{ff:low}
+For all $k$ and all dyadic $r\ge2^{-k}$
+\[
+g_k^2(r)\ \ge\ \frac{4\pi\sigma_*}{C_F}\,r^2\ >0 ,
+\]
+and $F_k(2r)\le F_k(r)$. Along a subsequence $g_k^2(r)$ converges in $(0,\infty]$ for every dyadic $r$. The set of $r$ at which the limit is finite is empty or of the form $\{r\ge r_0\}$ or all dyadic $r$. The infinite-volume string tension $\sigma_k=\lim_{R}V_k(R)/R$ satisfies $\sigma_*\le\sigma_k\le F_k(r)$ for every $r$.
+\end{theorem}
+\begin{proof}
+$V_k$ is concave with increments at least $\sigma_*$ per unit length, by Theorem~\ref{oa:thm} with Lemma~\ref{oa:const}. Concavity gives $F_k(2r)\le F_k(r)$ and $\sigma_k=\lim F_k(r)\le F_k(r)$. $[\frac{4\pi\sigma_*}{C_F}r^2,\infty]$ is compact; take a diagonal subsequence. If the limit is finite at $r$, it is so at $2r$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{oa:thm}, Lemma~\ref{oa:const}.
+
+\paragraph{2. A lower bound does not give spectral mass.}
+\begin{proposition}\label{ff:no}
+There is a sequence of $SU(N)$ Wilson theories with spacings $2^{-k}\to0$ in a fixed unit for which $g^2(r)\to\infty$ at every fixed $r$, while $\mathfrak M_k(A)\to0$ for every averaged loop $A$ of \S\ref{cr:sec} whose support has positive distance from the hyperplane.
+\end{proposition}
+\begin{proof}
+Take a fixed small $\beta>0$ and call the lattice spacing $2^{-k}$. The lattice string tension $\sigma>0$ does not depend on $k$ (Theorem~\ref{ua:main}), and the force is at least $4^k\sigma$. The lattice gap $m>0$ does not depend on $k$ either, and at distance $2\delta$ in the fixed unit there are $2\delta\,2^k$ lattice steps. So $\mathfrak M_k(A)\le\|A\|_\infty^2e^{-2\delta2^km}\to0$.
+\end{proof}
+\noindent So the implication ``coupling bounded below, hence spectral mass positive'' is \textbf{disproved} for a general renormalized coupling. For $\lambda_\ell$ it holds only because $\lambda_\ell$ \emph{is} the mass. In a confining theory triviality is not a coupling that goes to $0$. It is a coupling that goes to \emph{infinity} at every fixed distance: complete disorder.
+
+\paragraph{3. An upper bound gives a state of finite energy.}
+\begin{theorem}[Finite tension, finite energy]\label{ff:up}
+Let $\sigma_k\le S$ for some $k$. There are dyadic $\ell$, $Q$ that depend only on $N$ and $S$ such that on the spatial torus with the sides $\ell,Q\ell,Q\ell$, in units of the box, there is a state with nonzero electric flux along the side $\ell$ and an energy $E$ above the vacuum with
+\begin{equation}\label{ff:E}
+0.045\ \le\ E\ \le\ 2S\ell+\frac{2c_N}{3\ell},\qquad c_N=\log(120N^2).
+\end{equation}
+In particular this holds with $S=F_k(r)$ for any $r$. If $\liminf_kg_k^2(r)<\infty$ for one $r$, then along a subsequence \eqref{ff:E} holds with one $\ell$, one $Q$ and one $S$, uniformly in the spacing.
+\end{theorem}
+\begin{proof}
+\emph{The tori.} Here $m=\log\frac{45}{43}$ is $m_0$ in units of the box, because $D_3(\beta_k;2^k)=\frac1{45}$. Choose $Q\ge\frac{16}m(S\ell+c_N)$ and $m\ell\ge4\log(4Q)$, both dyadic. This is possible: with $Q$ proportional to $\ell$ the second condition holds for large $\ell$. Let $\ell_j=2^j\ell$, $q_j=2^jQ$, and $B_j$ the torus with sides $\ell_j,\ell_j,q_j\ell_j,q_j\ell_j$. The proof of Theorem~\ref{ow:thm} uses of its tori only the three conditions
+\[
+2q_j^2e^{-m\ell_j/2}\le\tfrac12,\qquad q_{j+1}e^{-m\ell_j}\le\tfrac12,\qquad \log q_j\le\tfrac12m\ell_j ,
+\]
+and they hold here for all $j\ge0$, since $e^{-m\ell_j}\le(4Q)^{-4\cdot2^j}$.
+
+\emph{The recursion with exact values.} Let $u_j=-\log\nu_*(B_j)$. Steps (a) and (b) of that proof, with $u_j$ in place of its lower bound $U_j$, give
+\[
+\nu_*(B_{j+1})\le(N-1)^2\,70.4\,e^{-4u_j}+40(N-1)\,\varepsilon_j,\qquad\varepsilon_j\le e^{-\frac{q_j}4m\ell_j}=e^{-4^jK},\quad K=\tfrac14Qm\ell .
+\]
+So $u_{j+1}\ge\min(4u_j,4^jK)-c_N$. Put $a_j=\min(u_j,4^{j-1}K)$. Then $u_{j+1}\ge4a_j-c_N$ and $4^jK\ge4a_j$, so $a_{j+1}\ge4a_j-c_N$, and
+\begin{equation}\label{ff:rec}
+u_j\ \ge\ a_j\ \ge\ 4^j\Big(\min\big(u_0,\tfrac K4\big)-\frac{c_N}3\Big).
+\end{equation}
+
+\emph{Reading the area law backwards.} The area of the plane of $B_j$ is $4^j\ell^2$. By Theorem~\ref{vq:thm:main} and the passage to symmetric tori in the proof of Theorem~\ref{ow:thm}, \eqref{ff:rec} gives for every fixed loop
+\[
+w_k(R,T)\le N\cdot N^{2(R+T)2^k}e^{-\rho RT},\qquad\rho=\frac1{\ell^2}\Big(\min\big(u_0,\tfrac K4\big)-\frac{c_N}3\Big).
+\]
+For $R=T\to\infty$ at fixed $k$ the perimeter factor does not matter, so $\rho\le\sigma_k\le S$, that is $\min(u_0,\frac K4)\le S\ell^2+\frac{c_N}3$. By the choice of $Q$, $\frac K4=\frac{Qm\ell}{16}\ge S\ell^2+c_N\ell>S\ell^2+\frac{c_N}3$. So
+\[
+u_0\le S\ell^2+\frac{c_N}3 .
+\]
+
+\emph{The state.} For some $n\ne0$, with direction $1$ of $B_0$ as time,
+\[
+e^{-u_0}=\frac{\Tr(P_n\mathsf T^\ell)}{\Tr(P_0\mathsf T^\ell)}\le\lambda_0^{-\ell}\Tr(P_n\mathsf T^\ell)\le e^{-E\ell/2}\,x(\tfrac\ell2),
+\]
+$E$ the lowest energy of flux $n$, and $x(\frac\ell2)\le1$ by the density estimate in the proof of Lemma~\ref{ow:A}. So $E\le\frac{2u_0}\ell$. The lower bound is the gap on tori with dyadic sides, Theorem~\ref{rt2:thm}(ii), as the vacuum has flux $0$. The last two sentences: $\sigma_k\le F_k(r)$, and a finite lower limit gives a common $S$ along a subsequence.
+\end{proof}
+\noindent\emph{Used:} the proofs of Theorems~\ref{ow:thm} and \ref{vq:thm:main}, Lemmas~\ref{ow:A} to \ref{ow:C}, Theorem~\ref{ff:low}. \emph{Not used:} $\beta_k\ge\beta_w(N)$, smoothing, asymptotic freedom. \emph{Against \S\ref{sv:sec}:} there one smoothed loop with mean at least $\frac12$ was needed and one large coupling. Here the unsmoothed static force at one distance is enough.
+
+For orientation: with $N=2,3$ and $S\le100$ the choice $\ell=2^{11}$ boxes is admissible (\texttt{colour-and-flux-constants.py}). The torus is large, but it is fixed.
+
+\paragraph{4. What it means, and what it does not give.} One condition is left for a finite-energy state in finite volume:
+\[
+(\mathrm{Fo})\qquad\liminf_k\,g_k^2(r)<\infty\quad\text{for one physical distance }r .
+\]
+This is $(\mathrm{Fo}_\ell)$ of Corollary~\ref{rd:o7}. Asymptotic freedom predicts it; it is \textbf{open}. It is also what makes the coupling converge to a number and not to $\infty$, so ingredients A and B of the audit are: B proved, A equivalent to (Fo) along subsequences.
+
+The state in \eqref{ff:E} is a closed flux string on a torus. It is not a state on $\R^4$, and it is not created by the averaged contractible loops of \S\ref{cr:sec}. So $\mathfrak M(A)>0$ does not follow from (Fo) by this theorem.
+
+\paragraph{5. Ledger.} \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Theorem~\ref{ff:low}. \emph{Proved:} Theorem~\ref{ff:up}, an implication. \emph{Disproved:} ``a renormalized coupling bounded below implies positive spectral mass'' (Proposition~\ref{ff:no}). \emph{Open:} (Fo); $\mathfrak M(A)>0$ on $\R^4$. \emph{Reported only:} that asymptotic freedom predicts (Fo).
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
