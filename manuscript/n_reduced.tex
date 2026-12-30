@@ -1,0 +1,52 @@
+\subsection{The axiom reduced}\label{xr:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard proposed separate statements for the finite energy, the half-scale bound, the continuity and the visible state. This section proves what can be proved of them. Two of the hypotheses can be dropped. Notation of \S\S\ref{rf:sec}, \ref{eg:sec}: units of the box, $N$ prime, couplings $\beta_k$, $x_n$ the excited weight on the spatial torus of side $2$, $r_k=x_1^2/x_2$.
+
+\paragraph{1. Finite energy.} Let $R_k=\frac{Z_k(2\times2^3)^2}{Z_k(4\times2^3)}=\frac{(1+x_2)^2}{1+x_4}$ and $S_k=\frac{Z_k(\frac12\times2^3)^2}{Z_k(1\times2^3)}$.
+\begin{proposition}\label{xr:energy}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\sqrt{R_k}-1\le x_2\le R_k-1$. So $\inf_kR_k>1$ if and only if $\inf_kx_2>0$, if and only if $r_k$ is bounded.
+\item $x_{1/2}\le S_k-1$, $r_k\le x_{1/2}^2/x_1\le90\,x_{1/2}^2$, and $E_1\le2\log(x_{1/2}/x_1)\le2\log\big(90(S_k-1)\big)$. So if $S_k\le C$ for all $k$, with any finite $C$, all statements of \textup{(i)} hold.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $R_k\le(1+x_2)^2$, and $R_k-1-x_2=\frac{(1+x_2)(x_2-x_4)}{1+x_4}\ge0$. $x_1$ lies between two positive constants. (ii) $(1+x_{1/2})^2=S_k(1+x_1)\le S_k(1+x_{1/2})$. H\"older's inequality with $1=\frac23\cdot\frac12+\frac13\cdot2$ gives $x_1\le x_{1/2}^{2/3}x_2^{1/3}$, so $x_1^2/x_2\le x_{1/2}^2/x_1$; and $x_1\ge e^{1/90}-1>\frac1{90}$. Last, $x_1\le e^{-E_1/2}x_{1/2}$.
+\end{proof}
+\noindent The implication $R_k\ge1+\delta\Rightarrow x_2\ge\delta$ is false: for one level with $x_2=\frac12$, $R_k-1=0.8$. The correct bound is $x_2\ge\sqrt{1+\delta}-1$.
+
+\paragraph{2. The continuity $(\mathfrak C2)$ is a choice of observables.} Let $G$ be the Euclidean group of $\R^4$ with reflections, $dg$ its Haar measure, $\Gamma_k\subset G$ the symmetry group of $2^{-k}\Z^4$, and $\mathcal C$ a loop in the ball of radius $\rho$ about $0$. For $g\in G$ let $\Phi^{(k)}(g)$ be the normalized trace of a lattice approximation of the loop $g\mathcal C$, taken in the links smoothed by the Wilson flow up to a fixed time in box units, where the flow acts only in the ball of radius $2\rho$ about $g0$ and all links outside are frozen. $\Phi^{(k)}(g)$ is gauge invariant, $|\Phi^{(k)}|\le1$, and it depends on the links in the ball of radius $3\rho$ about $g0$. $\Gamma_k$ acts freely on $G$ from the left; choose the approximations on a measurable fundamental domain and transport them, so that $\Phi^{(k)}(\gamma g)=\gamma\Phi^{(k)}(g)$ for $\gamma\in\Gamma_k$. For $f\in C_c(G)$ put
+\[
+F_f^{(k)}=\int_Gf(g)\,\Phi^{(k)}(g)\,dg,\qquad (hf)(g)=f(h^{-1}g).
+\]
+\begin{theorem}[Continuity without a hypothesis]\label{xr:cont}
+The finite products of the $F^{(k)}_f$ satisfy the requirements on observables in \S\ref{rf:sec}, no.~3, and $(\mathfrak C2)$, at every sequence of couplings. Hence Theorem~\ref{rf:thm} holds for them under $(\mathfrak C3)$ and $(\mathfrak C4)$ only.
+\end{theorem}
+\begin{proof}
+$\|F_f\|_\infty\le\|f\|_1$; the support is the closed $3\rho$-neighbourhood of $\{g0:g\in\operatorname{supp}f\}$, which moves with $f$; and $\gamma F_f=F_{\gamma f}$ for $\gamma\in\Gamma_k$ by the invariance of $dg$. $\|F^{(k)}_{hf}-F^{(k)}_f\|_\infty\le\int|f(h^{-1}g)-f(g)|\,dg\to0$ for $h\to1$, uniformly in $k$. Products follow by telescoping.
+\end{proof}
+\noindent The theorem does not create a continuum from nothing. If the fluctuations of the fields live only at the scale of the lattice, the averages $F_f$ become constant and $(\mathfrak C4)$ fails, in agreement with Proposition~\ref{rf:indep}. What was in $(\mathfrak C2)$ is now in $(\mathfrak C4)$. A bound $|C_k(z)|\le M|z|^{-\alpha}$, $\alpha<4$, on a two-point function is not needed, and is not expected for the renormalized action density, of dimension $4$, whose two-point function behaves like $|z|^{-8}$ up to logarithms.
+
+\paragraph{3. The visible state $(\mathfrak C4)$ from one susceptibility.} Let $f$ be real with $K_f\subset\{0<x_0<\rho_0\}\times[-\rho_0,\rho_0]^3$, $F=F^{(k)}_f$, $\|F\|_\infty\le C_f$, and with $t\in2^{-k}\mathbb N_0$, $y\in2^{-k}\Z^3$
+\[
+\chi_k=2^{-4k}\sum_{t,y}\Cov_k\big(\theta F,\tau_{(t,y)}F\big).
+\]
+\begin{proposition}\label{xr:chi}
+If $\inf_k\chi_k>0$ for one such $f$, then $(\mathfrak C4)$ holds. No bound on the tail has to be assumed.
+\end{proposition}
+\begin{proof}
+Let $m_*$ be the uniform gap in infinite volume. With $V=P^\perp[F]$ the covariance is $\langle V,e^{-tH}U(y)V\rangle$, of modulus at most $\|V\|^2e^{-m_*t}$. The transfer matrix in the direction of the largest component of $y$ has the same gap, so the modulus is also at most $C_f^2e^{-m_*(|y|_\infty-2\rho_0)}$ for $|y|_\infty\ge2\rho_0$. The geometric mean of the two bounds sums, over $|y|_\infty>R$, to at most $C\,\|V\|e^{-m_*R/4}$, and the sum over $|y|_\infty\le R$ is at most $(2R+1)^3(1+\frac1{m_*})\|V\|^2$; $C,R$ do not depend on $k$. $\|V\|\le C_f$. So $\chi_k\le C'\|V\|$, and $\|V\|^2$ is the quantity in $(\mathfrak C4)$.
+\end{proof}
+\noindent The sums run over physical distances. A correlation at a fixed number of lattice steps says nothing about the limit, because that distance shrinks to $0$; and $\max_{|x|\le R}|C_k|\ge\eta/2N_R$ is empty if $N_R$ counts lattice sites, since $N_R\to\infty$.
+
+\paragraph{4. The coupling rate needs two loops.} Perturbation theory gives
+\[ a\Lambda=e^{-\beta/(4Nb_0)}\big(\frac{\beta}{2Nb_0}\big)^{b_1/(2b_0^2)}(1+o(1)). \]
+So along spacings $2^{-k}$ the expected law is
+\[
+\beta_k=4Nb_0\,k\log2+\frac{2Nb_1}{b_0}\log k+O(1),
+\]
+with $\frac{2Nb_1}{b_0}=0.157$ for $SU(2)$ and $0.352$ for $SU(3)$. The two-sided bound $|\beta_k-4Nb_0k\log2|=O(1)$ is therefore not expected. $(\mathfrak C1)$ and (B3) are one-sided and allow the logarithm, but they fix the box only in units of the \emph{one-loop} length. In units of $\Lambda^{-1}$ the box is bounded if
+\[
+(\mathfrak C1')\qquad\inf_k\Big(\beta_k-4Nb_0\,k\log2-\frac{2Nb_1}{b_0}\log k\Big)>-\infty .
+\]
+The bounds in physical units of Theorems~\ref{rt2:mvm}(iii) and \ref{rf:thm} should be read with $(\mathfrak C1')$.
+
+\paragraph{5. What is left.} For a theory on $\R^4$ with full Euclidean invariance, a gap and states of finite energy: $(\mathfrak C3)$, one angle, and $\inf_k\chi_k>0$, one number. For its identification with the asymptotically free theory: $(\mathfrak C1')$. The bound $S_k\le C$ gives finite energy on the box. It is a step toward $\inf_k\chi_k>0$ and does not imply it.

@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r35 (2026-12-29) · 899 pages · [PDF](release/yang-mills-v35-r35.pdf) · [single-file LaTeX](release/yang-mills-v35-r35-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r36 (2026-12-29) · 902 pages · [PDF](release/yang-mills-v35-r36.pdf) · [single-file LaTeX](release/yang-mills-v35-r36-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The four statements
 
@@ -43,11 +43,19 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.59 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.61 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
 We present a self-contained synthesis of a program on compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. For $N$ prime, which includes $SU(2)$ and $SU(3)$, we construct a sequence of lattice theories whose spacing tends to zero in units of a finite box that the theory itself defines. We prove for it, uniformly in the spacing: (i) a lower bound $0.977$ on twisted-to-untwisted partition-function ratios at the scale of the box, and an electric-flux energy that grows linearly with the length on a family of larger tori; (ii) isolation of the vacuum, uniformly in the volume and in every limit reconstructed from flowed Wilson loops; (iii) the area law for Wilson loops of every size, without a perimeter factor; and (iv) existence of these limits along subsequences, with reflection positivity. The argument passes from exact renormalization-group invariance, which preserves both the twist ratio and the quantity that defines the box, through one finite box in place of the nonperturbative crossover: for every $N\ge2$ and every coupling, one inequality between the partition functions of two finite tori gives the mass gap and the area law with explicit constants. For $SU(2)$ the inequality is verified for $\beta\le0.428$. Logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$, a second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. We pose as open problems the relation of the box to the asymptotically free length, the upper bounds in the scaling relations $m_A^2\sim\rho_2$ and $m_A\sim\sqrt\sigma$, and invariance under all translations and rotations of $\mathbb{R}^4$.
+
+## New in r36
+
+- **Section 20.60. The axiom reduced.** The continuity condition holds without a hypothesis for averaged, smoothed Wilson loops (Theorem 20.334). The visible state follows from one susceptibility in physical units. The equivalence of the finite-energy criteria is proved with its constants.
+- **Section 20.61. Do the remaining inputs collapse into one?** Full rotation invariance follows if the limit does not notice one change of the lattice, a refinement by √5 (Theorem 20.337). The susceptibility then becomes a finite check at one spacing. The coupling rate stays separate. A Monte Carlo test for SU(2) is included. It is a test, not a proof.
+- **Corrections.** The bounds "in physical units" in Theorems 20.324(iii) and 20.329 are in units of the one-loop length; for the two-loop length a stronger rate is needed. The sentence in Section 20.59 that the constant value of q signals something nontrivial is replaced by an example that shows what q does not detect.
+
+Sections 20.60 and 20.61 were checked only by the AI system that drafted them. No independent expert has verified them.
 
 ## New in r35
 

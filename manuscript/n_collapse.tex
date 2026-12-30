@@ -1,0 +1,58 @@
+\subsection{Do the remaining inputs collapse into one?}\label{co:sec}
+\noindent Checked only by the AI system that drafted it; no independent expert has verified it. K.~Whitford-Pollard asked whether the three nonperturbative inputs that are left after \S\ref{xr:sec}, the rotation $(\mathfrak C3)$, the susceptibility, and the coupling rate $(\mathfrak C1')$, are one, and to test this on the Wilson theory. Answer: the rotation follows from a comparison of two lattices, the susceptibility then becomes a finite computation, and the coupling rate stays apart. It is not needed for the theory on $\R^4$. Notation of \S\ref{xr:sec}.
+
+\paragraph{1. The rotation from one refinement.} Identify $\R^4$ with $\C^2$ and let $M$ be the multiplication by $2+i$ in both planes. $M$ has integer entries and $M^{\mathsf T}M=5$. So $\Lambda'_k=M^{-1}2^{-k}\Z^4$ is a hypercubic lattice of spacing $2^{-k}/\sqrt5$, turned against $\Lambda_k=2^{-k}\Z^4$, and $\Lambda_k\subset\Lambda'_k$. Let $\langle\cdot\rangle'_k$ be an infinite-volume state of the Wilson theory on $\Lambda'_k$ at some coupling $\beta'_k$, from cubic tori, so that it is invariant under the symmetry group $\Gamma'_k$ of $\Lambda'_k$. The observables $F_f$ of \S\ref{xr:sec}, no.~2, are defined on $\Lambda'_k$ by the same rule.
+\begin{hypothesis}[$(\mathfrak U)$, one refinement]\label{co:U}
+There are couplings $\beta'_k$ such that for all $f_1,\dots,f_n\in C_c(G)$
+\[
+\delta_k(f_1,\dots,f_n)=\Big|\Big\langle\prod_iF_{f_i}\Big\rangle_k-\Big\langle\prod_iF_{f_i}\Big\rangle'_k\Big|\longrightarrow0 .
+\]
+\end{hypothesis}
+\begin{theorem}\label{co:rot}
+$(\mathfrak U)$ implies $(\mathfrak C3)$. Hence Theorem~\ref{rf:thm} holds for the observables of Theorem~\ref{xr:cont} under $(\mathfrak U)$ and $(\mathfrak C4)$.
+\end{theorem}
+\begin{proof}
+Let $P$ be the reflection $x_1\mapsto-x_1$. $P$ is a symmetry of $\Lambda_k$, and $P'=M^{-1}PM$ is one of $\Lambda'_k$. On the first plane $P'P$ is the rotation by an angle $\theta$ with $\cos\theta=\frac{2^2-1}{2^2+1}=\frac35$, and on the second it is the identity. So $R=P'P$ is the rotation of $(\mathfrak C3)$ or its inverse, which is enough. Write $E_k(f)$, $E'_k(f)$ for the two expectations, $f=(f_1,\dots,f_n)$. Then
+\[
+E_k(P'Pf)\approx E'_k(P'Pf)=E'_k(Pf)\approx E_k(Pf)=E_k(f),
+\]
+with total error at most $\delta_k(P'Pf)+\delta_k(Pf)\to0$.
+\end{proof}
+\noindent So full rotation invariance need not be put in as a statement about operators and their insertions. It is enough that the limit does not notice one change of the lattice. The ratio $\sqrt5$ matters: for the ratios $\sqrt2$ (with $1+i$ in both planes) and $2$ (with the quaternion $1+i+j+k$) the two symmetry groups generate only the finite group of the $24$-cell, of order $1152$ (\texttt{group-test.py}).
+
+\paragraph{2. The susceptibility from one lattice.} Let $N_k=\big\langle\theta\bar F_fF_f\big\rangle_k-|\langle F_f\rangle_k|^2\ge0$ be the number in $(\mathfrak C4)$.
+\begin{proposition}\label{co:finite}
+Let $|N_{k+1}-N_k|\le\epsilon_k$ for $k\ge k_0$. If $N_{k_0}>\sum_{k\ge k_0}\epsilon_k$, then $(\mathfrak C4)$ holds along $k\ge k_0$.
+\end{proposition}
+\begin{proof}
+$N_k\ge N_{k_0}-\sum_{j\ge k_0}\epsilon_j>0$.
+\end{proof}
+\noindent With a comparison like $(\mathfrak U)$ between $\beta_k$ and $\beta_{k+1}$ and an explicit summable error, $(\mathfrak C4)$ is therefore one computation at one spacing. (The perturbative expectation is $\epsilon_k\sim4^{-k}$ up to logarithms.) So for the theory on $\R^4$ the inputs collapse to one kind of estimate, \emph{the limit does not depend on the lattice}, together with one finite check.
+
+\paragraph{3. What does not collapse.}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{$(\mathfrak U)$ does not give $(\mathfrak C4)$ without the finite check.} At one fixed small coupling, with spacing $2^{-k}$ by definition, the averages $F_f$ become constant, by clustering at the scale of the lattice. $(\mathfrak U)$ holds, and $N_k\to0$.
+\item \emph{A gap, reflection positivity and $(\mathfrak C4)$ do not give $(\mathfrak C3)$.} Take four independent free massive lattice fields $\phi_\nu$ with the actions $\sum_\mu c_{\mu\nu}(\partial_\mu\phi_\nu)^2+m^2\phi_\nu^2$, $c_{\nu\nu}=c\ne1$ and $c_{\mu\nu}=1$ for $\mu\ne\nu$, and let the hypercubic group also permute the fields. This theory is reflection positive and hypercubic invariant, and it has a uniform gap and a nontrivial limit. The two-point function of $\sum_\nu\phi_\nu$ has the limit $\sum_\nu(p^2+(c-1)p_\nu^2+m^2)^{-1}$ in momentum space, which is not invariant under rotations.
+\item \emph{The coupling rate is separate.} $(\mathfrak U)$ and $(\mathfrak C4)$ compare expectations at the scale of the box. They contain no statement on $\beta_k$, and nothing here excludes that they hold along a sequence with $\beta_k\to\beta_\infty<\infty$. $(\mathfrak C1')$ is needed to say \emph{which} theory the limit is, not that it exists, is invariant, or has a gap.
+\end{enumerate}
+
+\paragraph{4. Two cautions on certificates.} (i) A susceptibility summed over lattice points in lattice units, $\sum_{x\in\Z^4}C_k(x)$, is not a certificate: for a theory without correlations beyond the lattice scale it equals $\operatorname{Var}O>0$. The sum has to be taken in physical units, over times at which the supports are separated, as in Proposition~\ref{xr:chi}. (ii) Let $\nu_k$ be the spectral measure of $F$ at zero momentum, with $\nu_k(\R)\le B$ and support in $[m_*,\infty)$. Then $\int\frac1Ed\nu_k\ge\eta$ and ``$\nu_k([m_*,E_+])\ge\eta'$ for some fixed $E_+,\eta'>0$'' are equivalent: one direction is $\frac1E\ge\frac1{E_+}$; for the other take $E_+=\frac{2B}\eta$, $\eta'=\frac{m_*\eta}2$. So the spectral form is the same condition in other words.
+
+\paragraph{5. A test on the Wilson theory.} NUMERICAL, not a proof. $SU(2)$, Wilson action, heat bath with overrelaxation. The observable is the clover energy density $E$ at flow time $t_0$, defined by $t_0^2\langle E\rangle=0.1$ and used as the physical length, $\rho=\sqrt{8t_0}$. (The box of $D_3$ is too expensive to measure at these spacings.) In each row $r=1.2\rho$ and the torus has side $4r$. $c(r)$ is the correlation of the spatial sums at time distance $r$ and $\chi$ the full susceptibility, both in units of $t_0$. $A=1-C(x')/C(x)$ compares two separations of equal length $r$, one along an axis and one not.
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\hline
+$\beta$ & torus & configurations & $r/a$ & $\chi$ & $c(r)$ & $A$, with $x'/a$\\
+\hline
+$2.36$ & $12^4$ & $1500$ & $3$ & $1.14(5)$ & $0.030(4)$ & $0.033(6)$, $(2,2,1,0)$\\
+$2.4565$ & $16^4$ & $1000$ & $4$ & $1.32(6)$ & $0.037(5)$ & $0.043(9)$, $(2,2,2,2)$\\
+$2.58$ & $24^4$ & $243$ & $6$ & $1.41(16)$ & $0.039(12)$ & $0.039(12)$, $(4,4,2,0)$\\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Susceptibility.} $\chi$ and $c(r)$ show no decrease while the spacing is halved. This is what $\inf_k\chi_k>0$ predicts. The flow has Gaussian tails, so the supports at distance $r$ are separated only approximately.
+\item \emph{Rotation: not resolved.} The anisotropy is a few percent and a decrease is \emph{not} seen. A correction of order $a^2$ would bring $0.044$ at $r/a=3$ to about $0.011$ at $r/a=6$; the value found is $2.3$ standard deviations higher. The torus is not the explanation: at $\beta=2.36$, $A=0.033(6),0.041(3),0.044(4)$ on $12^4$, $16^4$, $20^4$. The program agrees with free gluons at $\beta=60$ on $12^4$, $A=-0.035(3)$ against $-0.035$, when the constant holonomies are averaged. More statistics at $r/a\ge6$ are needed. This test neither supports nor excludes $(\mathfrak C3)$.
+\item \emph{Coupling rate.} From $t_0/a^2=0.571$, $0.974$, $1.82$, $3.57$ at $\beta=2.3$, $2.4$, $2.5$, $2.6$ the step of $\beta$ per halving of the spacing is $0.26$, $0.22$, $0.21$, against $0.275$ from two loops. The order of magnitude is right, and the asymptotic rate is not reached at these couplings.
+\end{enumerate}
+The programs and the results are in \texttt{anc/transfer/scaling/}.

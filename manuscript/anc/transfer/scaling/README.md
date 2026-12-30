@@ -1,6 +1,9 @@
-Tests for Sections 20.54 to 20.59 (releases r33 to r35). They are tests, not proofs.
+Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not proofs.
 
 - ising-scaling-test.py: the box and the exact mass of the two-dimensional Ising model near its critical point (Kaufman's formula, with a brute-force check).
 - loop-variance-test.py: the loop identity and the pathwise inequality behind Theorem 20.319 for random SU(2) and SU(3) links, and the constants of Proposition 20.320.
 - moebius-test.py: the inversion of Section 20.58 for a free boson spectrum, and its constants.
 - balance-test.py: the rate b(q), the excited weight of a free lattice field as the lattice is refined, and the multiplicity bounds of Section 20.59 for random spectra.
+- positivity-test.py, review-test.py: the inequalities of Section 20.60 and the example in 20.59, on random spectra.
+- group-test.py: exact check of the rotation in Theorem 20.337 and of the group orders.
+- wilson-su2.c: SU(2) Wilson theory with gradient flow (gcc -O3 -march=native -ffast-math -o w wilson-su2.c -lm). run2.sh gives the parameters. matched.py, volume.py and analyse.py read its output; step-check.py and tree.py need no data. su2-results.txt holds the results of Section 20.61. The raw runs are not included. The rotation test is inconclusive.
