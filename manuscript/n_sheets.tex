@@ -1,0 +1,42 @@
+\subsection{Thin vortex sheets and rotations}\label{vs2:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard pointed out that a vortex sheet can leave an odd contribution that Theorem~\ref{cs:dim} does not see, because it is not a polynomial in $F$, and that a bound on such sheets has to control their number as well as their cost. Both points are right. This section computes the effect of the lattice on a thin sheet, and bounds the probability of coherent sheets in the Wilson measure. Notation of \S\ref{cs:sec}. The axes are $e_1,e_2$ in the plane of $z_1$ and $e_3,e_4$ in the plane of $z_2$.
+
+\paragraph{1. The quantized part is even.}
+\begin{proposition}\label{vs2:even}
+The free energy of a flux sector, $\mathcal F(k)=-\log Z^k$, satisfies $\mathcal F(k)=\mathcal F(\epsilon k)$, so it has no part that is odd under $s$.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{ro:sector}.
+\end{proof}
+\noindent\emph{Used:} Proposition~\ref{ro:sector}. This says nothing about the action of a sheet at a given place.
+
+\paragraph{2. The number of plaquettes depends on the direction.} $R$ preserves the planes $e_1e_2$ and $e_3e_4$. It moves the four mixed coordinate planes. For $e_1e_3$, $Re_1=\frac35e_1+\frac45e_2$, $Re_3=\frac35e_3+\frac45e_4$, and $B=Re_1\wedge Re_3$ has $B_{13}=\frac9{25}$, $B_{14}=B_{23}=\frac{12}{25}$, $B_{24}=\frac{16}{25}$.
+\begin{proposition}\label{vs2:count}
+Let $K\in\mathbb N$, $a=1$. For the square with sides $5Ke_1$, $5Ke_3$ the least number of plaquettes of a lattice surface with this boundary is $25K^2$. The square with sides $5KRe_1=K(3,4,0,0)$, $5KRe_3=K(0,0,3,4)$ has the same area. Let $\gamma_1,\gamma_2$ be monotone lattice paths along its sides, and $\partial$ the boundary of $\gamma_1\times\gamma_2$, a lattice loop; the paths can be chosen within distance $1$ of the lines. The least number of plaquettes with boundary $\partial$ is exactly $49K^2$. Both hold for surfaces with coefficients in $\Z$ and in $\Z_N$, $N\ge2$. The same ratio $\frac{49}{25}$ holds for the planes $e_1e_4$, $e_2e_3$, $e_2e_4$, and the ratio is $1$ for $e_1e_2$ and $e_3e_4$.
+\end{proposition}
+\begin{proof}
+\emph{Upper bound.} $\gamma_1$ and $\gamma_2$ have $7K$ links each, and $\gamma_1\times\gamma_2$ has $49K^2$ plaquettes.
+\emph{Lower bound.} Let $\mu\in\{1,2\}$, $\nu\in\{3,4\}$. The projection of $\gamma_1\times\gamma_2$ to the $(\mu,\nu)$ plane covers a rectangle once, with sides $3K$ or $4K$ in each direction. So $\partial$ projects to a loop with winding number $\pm1$ around each unit square of the rectangle. Every surface with boundary $\partial$ projects with the same degree, in $\Z$ or in $\Z_N$, so it has at least one $(\mu,\nu)$ plaquette over each of these squares. The rectangles have $9K^2$, $12K^2$, $12K^2$, $16K^2$ squares, and different $(\mu,\nu)$ belong to different plaquettes. The sum is $49K^2$. For $e_1e_3$ there is one rectangle, with $25K^2$ squares. The other mixed planes have, up to signs, the same components; the planes $e_1e_2$, $e_3e_4$ are preserved by $R$, with $B$ unchanged.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{cs:geo}. There is no error term: the count is exact for every $K$. On the dual lattice, where the surfaces of center flux live, the count is the same. If each plaquette of the sheet costs $c$, two sheets of area $\mathcal A$ that differ by the turn $R$ differ in action by $\frac{24}{25}\,c\,\mathcal A/a^2$. This grows for $a\to0$. So a coherent thin sheet would break rotations at leading order, and Theorem~\ref{cs:dim} does not exclude it.
+
+\paragraph{3. Coherent thin sheets are improbable, with their number counted.} Let $\eta_N=\frac12\sin^2\frac\pi N$. If $\|U_p-\omega^j\|_{HS}<\sqrt N\sin\frac\pi N$ for some $j\ne0$, then $\|1-U_p\|_{HS}>\sqrt N\sin\frac\pi N$ and $\sigma(U_p)>\eta_N$. Call $p$ \emph{marked} if $\sigma(U_p)>\eta_N$. So all plaquettes that are near a nontrivial center element are marked. Two plaquettes are \emph{adjacent} if they share a link or lie in a common $3$-cube; the second is adjacency of surfaces on the dual lattice. A \emph{sheet} is a connected set of marked plaquettes.
+\begin{theorem}\label{vs2:peierls}
+Let $\varepsilon_\beta$ be the constant of Proposition~\ref{w:prop:CB} for $\eta=\eta_N$, and $q_\beta=40e\,\varepsilon_\beta$. On every torus with even sides, for $\beta\ge1$, the probability that a sheet with at least $n$ plaquettes meets a given set of $M$ plaquettes is at most $M\,q_\beta^{\,n}$. The same holds in the limits of the tori.
+\end{theorem}
+\begin{proof}
+Such a sheet contains a connected set of exactly $n$ marked plaquettes through one of the $M$. A plaquette has at most $4\cdot5$ neighbours by links and $4\cdot5$ by $3$-cubes. The number of connected sets of $n$ vertices through a given vertex in a graph of degree at most $40$ is at most $(40e)^n$. By Proposition~\ref{w:prop:CB} each of them is marked with probability at most $\varepsilon_\beta^{\,n}$. The event depends on finitely many links for each finite set, so it passes to the limit.
+\end{proof}
+\noindent\emph{Used:} Proposition~\ref{w:prop:CB}. The entropy of the surfaces is the factor $(40e)^n$, and the action is in $\varepsilon_\beta^{\,n}$. That the bound is for \emph{sets} of plaquettes is essential. The mean plaquette energy (Lemma~\ref{w:lem:plaqenergy}) would not be enough.
+\begin{corollary}\label{vs2:none}
+Let $\beta_1(N)$ be such that $q_\beta\le\frac12$ for $\beta\ge\beta_1(N)$. If $\beta_{k_0}\ge\beta_1(N)$ for one $k_0$, then for all $\ell,\mathsf R>0$ the probability in $E_k$ that a sheet of diameter at least $\ell$ meets the ball of radius $\mathsf R$, in units of the box, is at most $C\,(1+\mathsf R\,2^k)^4\,2^{-c\,\ell\,2^k}$ for $k\ge k_0$, with numbers $c,C>0$. It tends to $0$.
+\end{corollary}
+\begin{proof}
+$\beta_k$ increases (Theorem~\ref{rt2:thm}(i)), so $q_{\beta_k}\le\frac12$ for $k\ge k_0$. A sheet of diameter $\ell$ has at least $c\,\ell\,2^k$ plaquettes. The ball meets at most $C(1+\mathsf R2^k)^4$ plaquettes. The sides of the tori are even.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{vs2:peierls}, \ref{rt2:thm}. The premise is much weaker than asymptotic freedom, and weaker than $\beta_k\to\infty$: it asks for one good box at one coupling. It is not proved. For $SU(2)$ these constants give $\beta_1\approx760$, far outside the reach of a computation. If the premise fails, then $\beta_\infty\le\beta_1(N)$.
+
+\paragraph{4. What is left.} (i) The corollary is a statement in the Wilson measure. (V1$'$) is a covariance under $\nu_t$, $|t|<1$, where reflection positivity and the chessboard estimate are not available. (ii) Small sheets, of bounded size in lattice units, remain with a small density. They are local, so they belong to the $q_x$ of (V1$'$); they are not polynomials in $F$, and Theorem~\ref{cs:dim} does not classify them. (iii) Thick vortices, whose flux is spread over a physical distance, have no marked plaquettes and are not bounded here. They are not lattice artefacts.
+
+\paragraph{5. Ledger.} \emph{Proved, for $SU(N)$ and without an open premise:} Propositions~\ref{vs2:even}, \ref{vs2:count}, Theorem~\ref{vs2:peierls}. \emph{Proved from a premise:} Corollary~\ref{vs2:none}, if $\beta_{k_0}\ge\beta_1(N)$ for one $k_0$. \emph{Open:} this premise; (V1$'$), (V2$'$). \emph{Corrected:} the reading of Theorem~\ref{cs:dim}, which concerns polynomials in $F$ only.
+\renewcommand{\qedsymbol}{\openbox}
