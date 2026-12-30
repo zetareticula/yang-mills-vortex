@@ -1,0 +1,70 @@
+\subsection{Smoothed loops are not constant; weights of small clusters; the free rotation defect}\label{nx:sec}
+\hdl{iii, iv}{Loops of a field smoothed at a fixed physical scale obey an area law, and they do not become constant in any limit.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked whether the limit can be shown to be trivial or not, and whether the physical thick vortices, which mark no plaquette, are the residual that carries the continuum. This section proves one half: in units of the box, loops of a field that is smoothed at a \emph{fixed physical scale} keep a variance of order $\frac1{N^2}$ in every limit. So the smoothed field does not become a constant. It also decides for which weights small clusters disappear, and computes the free rotation defect. Notation of \S\S\ref{cp:sec}, \ref{vw:sec}; $D_3(\beta;L)\le\frac1{45}$, and along $\beta_k$ all constants are uniform in units of the box.
+
+\paragraph{1. Smoothed links.} Fix a length $b$, a power of $2$ times a unit of the box, a width $h$, and two directions $\mu\ne\nu$. A \emph{smoothing map} assigns to a finite set of coarse links $e$ of length $b$ in the $(\mu,\nu)$ plane variables $V_e\in SU(N)$ with: (S1) $V_e$ is a measurable function of the fine links and transforms like a link under gauge transformations; (S2) $V_e$ depends on links at distance at most $h$ from $e$ in $\nu$ and the other transverse directions; for $e$ in direction $\mu$ only on links in the closed slab between the two hyperplanes through its ends, and for $e$ in direction $\nu$ on links at distance at most $b$ in $\mu$; (S3) if the links in direction $\mu$ that cross one hyperplane are multiplied by a central $z$, each $V_e$, $e$ in direction $\mu$, that crosses it is multiplied by $z$. \emph{Example:} $V_e=\Pi$ of the mean of the products over any fixed family of monotone fine paths from end to end in this region, $\Pi$ as in Lemma~\ref{w:lem:polar}. The family may grow as $a\to0$, with $b$ and $h$ fixed.
+\begin{theorem}[Area law for smoothed loops]\label{nx:area}
+Let $w(\mathsf R\times\mathsf T)=\frac1N\Tr V_C$ for the coarse rectangle $C$ with sides $\mathsf R>2h$ in $\nu$ and $\mathsf T>2b$ in $\mu$. Then in the infinite-volume state
+\[
+|\langle w(\mathsf R\times\mathsf T)\rangle|\ \le\ e^{-\sigma_L(\mathsf R-2h)(\mathsf T-2b)} .
+\]
+\end{theorem}
+\begin{proof}
+We follow Theorem~\ref{cp:area} with slabs in place of slices. Take $\mu$ as time on the torus $(n_j)^4$. For the slab between two coarse hyperplanes let $\mathsf B$ be the operator on $L^2\otimes\C^N\otimes\C^N$ whose kernel is the Wilson weight of the slab, integrated over its interior links, with the matrix $V_e\otimes\overline{V_{e'}}$ inserted, $e,e'$ the two vertical coarse links of $C$ in the slab. By (S2) the integrand is a function of the links in the closed slab, so $\langle w\rangle$ is a trace of a product of such operators, for the slabs that do not meet the regions of the horizontal sides. There are $(\mathsf T-2b)/b$ of them. The two outer parts contain the horizontal sides. Their kernels are at most the free kernel times a matrix with the Hilbert--Schmidt norm $\sqrt N$, and together with the factor $\frac1N$ they give at most $1$. So $|\langle w\rangle|\le(1+o(1))\prod\lambda_0^{-b}\|\mathsf B\|$.
+
+\emph{The norm.} $\|\mathsf B\|^{2m}=\|(\mathsf B^*\mathsf B)^m\|\le\Tr(\mathsf B^*\mathsf B)^m=Z\,\langle X\overline{X'}\rangle$ on the torus with the side $\ell_j=2mb$ in direction $\mu$, where $X$, $X'$ are the traces of the products of $V$ and its time reflections along two closed lines in direction $\mu$, at $\nu$-distance $\mathsf R$. $X$ and $X'$ are functions of the links at distance at most $h$ from their lines, and $|X|,|X'|\le N$. By (S3) both are multiplied by $z$ if all $\mu$-links across one hyperplane are multiplied by $z$. So $X$ changes the electric flux along $\mu$ by one unit, and $\overline{X'}$ changes it back. Take $\nu$ as time. The steps between the two supports are $\mathsf R-2h$ in number and free of insertions, and the flux there is not $0$ if it is $0$ outside; if it is not $0$ outside, the outer steps give more. As in part (b) of the proof of Theorem~\ref{cp:area}, $\langle X\overline{X'}\rangle\le2N\cdot N^2e^{-\sigma_L\ell_j(\mathsf R-2h)}$ and $Z\le2\lambda_0^{\ell_j}$ for large $j$. Take the $2m$-th root and let $j\to\infty$: $\|\mathsf B\|\le\lambda_0^be^{-\sigma_Lb(\mathsf R-2h)}$.
+\end{proof}
+\noindent\emph{Used:} proof of Theorem~\ref{cp:area}, Lemma~\ref{ow:A}, Proposition~\ref{su:flux}. The only change is that charges have a width $h$.
+
+\paragraph{2. The smoothed field is not constant.}
+\begin{theorem}[Smoothed loops fluctuate]\label{nx:var}
+Let $M=2N^2$, and let $\gamma_1,\dots,\gamma_M$ be the coarse paths from $0$ to $\mathsf Te_\mu$ that go $i\mathsf R$ along $\nu$, then $\mathsf T$ along $\mu$, then back along $\nu$. Let $w_{ij}=\frac1N\Tr V_{\gamma_i}V_{\gamma_j}^{-1}$, the loop of a rectangle with sides $|i-j|\mathsf R$ and $\mathsf T$. For at least one pair $i\ne j$
+\[
+\langle|w_{ij}|^2\rangle-|\langle w_{ij}\rangle|^2\ \ge\ \frac1{2N^2-1}-e^{-2\sigma_L(\mathsf R-2h)(\mathsf T-2b)} .
+\]
+For large $\mathsf R,\mathsf T$ this is positive, uniformly along $\beta_k$. The law of the finitely many $V_e$ has limit points for $k\to\infty$, and the bound holds in each of them. So in no limit is the smoothed field on $\R^4$ concentrated on one gauge orbit. In particular it is not a pure gauge.
+\end{theorem}
+\begin{proof}
+For $g_i=V_{\gamma_i}\in SU(N)$ the matrix $G_{ij}=\frac1N\Tr g_ig_j^{-1}$ has rank at most $N^2$ and trace $M$, so the mean of $|G_{ij}|^2$ over $i\ne j$ is at least $\frac{M-N^2}{N^2(M-1)}=\frac1{2N^2-1}$ (step (1) of Theorem~\ref{ak:hol}). Take the expectation and choose a pair for which it is attained or exceeded. The common horizontal parts cancel in $V_{\gamma_i}V_{\gamma_j}^{-1}$, so Theorem~\ref{nx:area} bounds $|\langle w_{ij}\rangle|$. $SU(N)$ is compact, $w_{ij}$ is continuous in the $V_e$, and there are finitely many pairs. On one gauge orbit $w_{ij}$ is constant.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{nx:area}, \ref{ak:hol}(1), compactness. \emph{What is new:} the loops of Theorem~\ref{ak:hol} wind around a finite torus. These are contractible loops on $\R^4$, and confinement is what makes them fluctuate. \emph{Reading.} Constant smoothed loops and the area law exclude each other, because $SU(N)$ matrices have room for at most $N^2$ mutually orthogonal elements. Under the premise of Theorem~\ref{vw:dec} there is no large marked cluster, so this disorder is not carried by thin sheets. If center flux carries it, it is the flux of thick vortices.
+
+\emph{What it does not say.} This is not $(\mathfrak C4)$. $(\mathfrak C4)$ asks for correlation over a physical time, that is, for a state of finite energy. A field whose smoothed holonomies are independent at different places has the variance of the theorem and no such state. So triviality in the strong sense, a constant smoothed field, is excluded; triviality in the sense of $(\mathfrak C4)$ is open.
+
+\paragraph{3. Weights of small clusters.} Let $g$ be bounded with support in $\mathsf B$ and $\mathcal Z_s(g)=a^s\sum_pg(p)\mathbf 1\{p\text{ marked}\}$, $a=2^{-k}$. The weight $s=2$ is an area, $s=4$ a density per volume.
+\begin{theorem}\label{nx:weight}
+On all tori with even sides and in their limits, for $\beta\ge1$, with $C$ depending on $\mathsf B$ only,
+\[
+\langle|\mathcal Z_s(g)|\rangle\le C\|g\|_\infty\,a^{s-4}\varepsilon_\beta,\qquad\operatorname{Var}\mathcal Z_s(g)\le C\|g\|_\infty^2\big(a^{2s-4}\varepsilon_\beta+a^{2s-8}\varepsilon_\beta^2\big).
+\]
+So for $s\ge4$ both tend to $0$ if $\beta_k\to\infty$. For $s=2$ and $N=2,3$ the first moment for $g=1$ diverges at the rate of asymptotic freedom.
+\end{theorem}
+\begin{proof}
+There are at most $Ca^{-4}$ plaquettes in $\mathsf B$, $\mathbb P(p\text{ marked})\le\varepsilon_\beta$ and $\mathbb P(p,p'\text{ marked})\le\varepsilon_\beta^2$ for $p\ne p'$ (Proposition~\ref{w:prop:CB}). The variance is at most the second moment. The last statement is Theorem~\ref{vw:small}(iii).
+\end{proof}
+\noindent\emph{Used:} Proposition~\ref{w:prop:CB}, Theorem~\ref{vw:small}. So the estimate of the total \emph{area} of small clusters that was asked for is false for $SU(2)$ and $SU(3)$ at the expected rate, and the estimate for a \emph{volume density} is true. That a smooth observable reacts to small clusters like a volume density is not proved.
+
+\paragraph{4. The free rotation defect, exactly.} Take the free lattice gauge field, one color, action $\frac12\sum_p(dA)_p^2$, and for a unit bivector $B$ the gauge-invariant field $F_B=\sum_{\mu<\nu}B_{\mu\nu}F_{\mu\nu}$. As a specified quadratic observable take $F_B(x)F_B(0)$, integrated with a smooth function of $x$ supported away from $0$.
+\begin{theorem}\label{nx:free}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item The propagator is, for $x\ne0$ fixed and $a\to0$,
+\[
+G_a(x)=\frac1{4\pi^2x^2}+\frac{a^2}{2\pi^2}\,\frac{\sum_\mu x_\mu^4-\frac12(x^2)^2}{(x^2)^4}+O(a^4).
+\]
+\item The term of order $a^0$ of $\langle F_B(x)F_B(0)\rangle$ is invariant under the simultaneous turn $R$ of $B$ and $x$. With $\mathcal A_0(B,x)$ the coefficient of $a^2$ minus the one for $(RB,Rx)$, and $|x|=1$,
+\[
+\mathcal A_0(e_1\wedge e_3,e_1)=-\frac{3168}{625\,\pi^2},\qquad\mathcal A_0(e_1\wedge e_2,e_1)=-\frac{2304}{625\,\pi^2},
+\]
+and in general it scales like $|x|^{-6}$.
+\item For the full trace $\sum_{\mu<\nu}F_{\mu\nu}(x)F_{\mu\nu}(0)$ the correlation is $0$ for $x\ne0$ at every $a$, so $\mathcal A_0=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\frac1{\hat k^2}=\frac1{k^2}+\frac{a^2}{12}\frac{\sum k_\mu^4}{(k^2)^2}+O(a^4k^2)$; tested with a smooth function supported away from $0$ the remainder is $O(a^4)$. $\frac1{(k^2)^2}$ is, for $x\ne0$, the transform of $-\frac1{16\pi^2}\log x^2$ up to a constant, so the second term is $-\frac{a^2}{192\pi^2}\sum_\mu\partial_\mu^4\log x^2$. $\sum\partial_\mu^4\log x^2=-96\,\frac{\sum x_\mu^4-\frac12(x^2)^2}{(x^2)^4}$. (ii) $\langle F_BF_B\rangle$ has the kernel $\sum_{\mu\nu\rho}B_{\nu\mu}B_{\rho\mu}\hat k_\nu\hat k_\rho/\hat k^2$, with $\hat k_\nu\hat k_\rho=k_\nu k_\rho\big(1-\frac{a^2}{24}(k_\nu^2+k_\rho^2)\big)+O(a^4)$ for fields at the centers of the plaquettes. The derivatives of (i) are rational functions; their values are computed exactly (\texttt{free-rotation-defect.py}). (iii) The kernel is $3\hat k^2/\hat k^2=3$, a constant.
+\end{proof}
+\noindent\emph{Used:} Fourier transform. \emph{Check} (NUMERICAL): against the lattice Green function the coefficient of $a^2$ for $B=e_1\wedge e_3$, $x\parallel e_1$ is $-0.531$ and $-0.518$ at $|x|/a=14,20$, and $-\frac5{\pi^2}=-0.507$ is predicted. (iii) shows that the corrections of the numerator must be kept: with the propagator alone one would find a spurious defect for the full trace.
+
+\paragraph{5. The first interacting coefficient.} It is not computed here. Three facts fix what such a computation can give. (a) An expansion $a^2\mathcal A_0+g_0^2a^2\mathcal A_1$ with $\mathcal A_1$ independent of $a$ does not hold in general: one-loop terms carry $\log(a^2k^2)$, so the first correction has the form $g_0^2a^2(\mathcal A_1\log\frac1a+\mathcal A_1')$. (b) On the lattice the one-loop terms are not all proportional to $N$; the expansion of the plaquette and of the Haar measure also gives a part proportional to $\frac1N$, as in the known ratio of the $\Lambda$ parameters (A.~Hasenfratz and P.~Hasenfratz, Phys.\ Lett.\ B \textbf{93} (1980) 165). (c) \emph{Range.} For distances fixed in units of the box, $g_0^2\log\frac1a$ does not tend to $0$ along an asymptotically free trajectory. So the expansion in $g_0^2$ describes distances that are small in units of the box, and no finite number of its coefficients decides $\Delta_k(f)\to0$.
+
+\paragraph{6. Ledger.} \emph{Proved, no open premise:} Theorems~\ref{nx:area}, \ref{nx:var}, along $\beta_k$; \ref{nx:weight}, the bounds; \ref{nx:free}, for the free field. \emph{Proved with a premise on the rate of $\beta_k$:} the divergence in Theorem~\ref{nx:weight}. \emph{Disproved:} a constant smoothed field in a limit; a small total area of small clusters, at that rate. \emph{Open for $SU(N)$:} $(\mathfrak C4)$; the signed mean of Theorem~\ref{vw:dec}; the first interacting coefficient. \emph{Reported only:} (a), (b) of no.~5.
+\renewcommand{\qedsymbol}{\openbox}

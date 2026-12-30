@@ -13,3 +13,4 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - refinement-test.py: guards the formulas of Section 20.65.
 - common-sublattice-test.py: guards the algebra of Section 20.68.
 - turned-torus-test.py: guards the shift lemma of Section 20.70 in the Ising model.
+- free-rotation-defect.py: exact a^2 coefficients of the free theory and a numerical check, Section 20.76.
