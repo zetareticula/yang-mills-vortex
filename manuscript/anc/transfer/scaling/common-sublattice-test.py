@@ -24,3 +24,16 @@ t,c=odd(lambda g:s2(np.kron(g,L2(g))),H,sC);print('DF DF (before Bianchi): invar
 def O6(dF): return sum(dF[m,m,n]**2 for m in range(4) for n in range(4))
 dF=np.zeros((4,4,4));dF[0,0,2]=1;dF[0,2,0]=-1
 dR=np.einsum('ai,bj,ck,ijk',R,R,R,dF);print('O6 =',O6(dF),' turned:',O6(dR),' 337/625 =',337/625)
+# interpolation formula on a finite toy space with an involution
+rng=np.random.default_rng(1);n=40;pm=np.arange(n).reshape(-1,2)[:,::-1].ravel()
+A=rng.normal(size=n);Gf=rng.normal(size=n);GR=rng.normal(size=n);Ap=(A+A[pm])/2;Am=(A-A[pm])/2
+def nu(t): w=np.exp(-Ap-t*Am);return w/w.sum()
+x,w=np.polynomial.legendre.leggauss(40);I=0
+for t,c in zip(x,w):
+    p=nu(t);G_t=(1+t)/2*Gf+(1-t)/2*GR;I+=c*(p@(Gf-GR)/2-(p@(G_t*Am)-(p@G_t)*(p@Am)))
+print('formula 20.363, both sides:',nu(1)@Gf-nu(-1)@GR,I,' endpoint: nu(-1)=s nu(1):',np.allclose(nu(-1),nu(1)[pm]))
+# O_6 on shell: p^2=0, p.A=p.A'=0
+def B(p,A,Ap): 
+    f=np.outer(p,A)-np.outer(A,p);g=np.outer(p,Ap)-np.outer(Ap,p);return sum(p[m]**2*f[m,v]*g[m,v] for m in range(4) for v in range(4))
+p=np.array([1,0,1j,0]);e=np.array([0,1,0,0]);q=R@p;h=R@e
+print('on shell p^2, p.A:',p@p,p@e,' O6 =',B(p,e,e),' turned:',np.round(B(q,h,h),6),' 674/625 =',674/625)
