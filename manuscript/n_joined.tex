@@ -1,0 +1,45 @@
+\subsection{The cost of a turned sheet, its probability, and phase contraction}\label{js:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard separated two results of \S\ref{vs2:sec}: a \emph{prescribed} turned sheet has an exact excess of plaquettes, and large sheets are \emph{rare}. This section joins them, and examines his conditional area law from the contraction of sector phases. Notation of \S\ref{vs2:sec}.
+
+\paragraph{1. The count for a general patch.} Let $P$ be a mixed coordinate plane and $P'=RP$. Cut $P'$ into the squares of side $5a$ along $Re_\mu,Re_\nu$.
+\begin{proposition}\label{js:patch}
+For a finite union $D$ of these squares, with the boundary carried by periodic staircases, the least number of plaquettes is exactly $\frac{49}{25}\,\frac{|D|}{a^2}$. A bounded region of $P'$ with a rectifiable boundary of length $p$ differs from such a union by an area at most $C\,a\,(p+a)$. So with this approximation the count is $\frac{49}{25}\frac{\mathcal A}{a^2}+O\big(\frac{p}{a}+1\big)$.
+\end{proposition}
+\begin{proof}
+Let $\gamma_1,\gamma_2$ be the staircases of period $(3,4)$. The surface $\{\gamma_1(i)+\gamma_2(j)\}$ over $D$ has $49$ plaquettes per square. In each mixed $(\mu,\nu)$ projection different plaquettes of this orientation go to different unit squares, because $\gamma_1,\gamma_2$ are monotone. So the boundary projects with degree $\pm1$ on these squares, and the lower bound is that of Proposition~\ref{vs2:count}. The squares that meet the boundary cover an area of at most $C\,a(p+a)$.
+\end{proof}
+\noindent\emph{Used:} Proposition~\ref{vs2:count}.
+
+\paragraph{2. Cost times probability.}
+\begin{theorem}\label{js:joined}
+Let $\mathcal M_n$ be the number of plaquettes in a given set of $M$ that belong to sheets of at least $n$ marked plaquettes. Then $\langle\mathcal M_n\rangle\le M\,q_\beta^{\,n}$ on tori with even sides, $\beta\ge1$, and in their limits. If $\beta_{k_0}\ge\beta_1(N)$ for one $k_0$, then for all $\ell,\mathsf R>0$ the expected Wilson action of all plaquettes in the ball of radius $\mathsf R$ that lie in sheets of diameter at least $\ell$ tends to $0$, although a single such sheet costs at least a constant times $\beta_k\,\ell\,2^k$.
+\end{theorem}
+\begin{proof}
+For each plaquette Theorem~\ref{vs2:peierls} with $M=1$ gives the probability $q_\beta^{\,n}$; sum. A plaquette has action at most $2\beta_k$. So the mean is at most $2\beta_k\,C(1+\mathsf R2^k)^4\,2^{-c\ell2^k}$, and $\beta_k\le C_N4^k(k+1)$ by Theorem~\ref{ct2:upper}. A sheet of diameter $\ell$ has at least $c\ell2^k$ plaquettes of action at least $\beta_k\eta_N$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{vs2:peierls}, \ref{ct2:upper}, Corollary~\ref{vs2:none}. So the excess $\frac{24}{25}c\mathcal A/a^2$ of a prescribed sheet does not contradict rotation invariance in the limit: in the mean, sheets of physical size contribute nothing, for either direction. This is a statement in the Wilson measure, and it depends on the premise on $\beta_{k_0}$.
+
+\paragraph{3. Phase contraction.} Let $u_1,\dots,u_M$ be random variables with $|u_m|=1$ (for sector labels, $u_m=\chi_q(\sigma_{Q_m})$), $\mathcal F_0\subset\dots\subset\mathcal F_M$, $u_m$ measurable for $\mathcal F_m$, $T_m=\E[u_m\cdots u_M|\mathcal F_{m-1}]$, $T_{M+1}=1$, $b_m=\E|T_m|$. K.~Whitford-Pollard assumes $|T_m|\le(1-c_q)\E[|T_{m+1}|\,|\mathcal F_{m-1}]$ almost surely, (PC), and obtains $|\E\prod u_m|\le(1-c_q)^M$.
+\begin{theorem}\label{js:contr}
+$b_1\le b_2\le\dots\le b_{M+1}=1$ always. If $b_m\le(1-c_m)b_{m+1}$ with numbers $c_m\in[0,1]$, then
+\[
+\Big|\E\prod_mu_m\Big|\le b_1\le\prod_m(1-c_m)\le e^{-\sum_mc_m}.
+\]
+Conversely, if $b_1>0$, then with $c_m=1-b_m/b_{m+1}$ one has $b_1=\prod_m(1-c_m)$ exactly.
+\end{theorem}
+\begin{proof}
+$T_m=\E[u_mT_{m+1}|\mathcal F_{m-1}]$, so $|T_m|\le\E[|T_{m+1}|\,|\mathcal F_{m-1}]$ and $b_m\le b_{m+1}$. $|\E\prod u_m|=|\E T_1|\le b_1$. The product telescopes.
+\end{proof}
+\noindent\emph{Used:} conditional Jensen inequality. So (PC) is needed only in the mean, not almost surely, and with constants that may vanish on some blocks: $\sum_mc_m\ge\gamma\mathcal A/\ell^2$ is enough. In this form it is \emph{equivalent} to the decay of $b_1=\E\big|\E[\prod u_m|\mathcal F_0]\big|$. It is a reformulation of an area law for given exterior, and not a reduction to one block.
+\begin{proposition}\label{js:density}
+A density of twisted blocks does not give contraction, however large it is. For $M$ even there are labels in $\Z_N$ with $\mathbb P(\sigma_m\ne1)=1-\frac1N$ for each $m$ and $\E\prod_m\chi_q(\sigma_m)=1$. On the other hand, for every law $\mu$ on $U$ there are labels with the one-block laws of Definition~\ref{def:rho2} that are independent given $U$.
+\end{proposition}
+\begin{proof}
+Take $\sigma_1,\sigma_3,\dots$ independent and uniform, and $\sigma_{2j}=\sigma_{2j-1}^{-1}$. For the second, draw $\sigma_{Q_m}$ from $P(\cdot|\eta_{Q_m}(U))$, independently for given $U$.
+\end{proof}
+\noindent\emph{Used:} definitions. So the existence of a joint law with the right one-block marginals is no restriction. The content of the proposed bridge is in its second assumption, that the labels add up to the center flux through the spanning surface. This is not proved, and nothing gives it for the independent labels. In gauge theory the same warning is Proposition~\ref{w:prop:maxwell}: in Maxwell theory twist ratios are bounded below, without a gap.
+
+\paragraph{4. The area law does not wait for this bridge.} In units of the box it is Theorem~\ref{oa:thm}: $0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}$, from $D_3\le\frac1{45}$, uniformly along $\beta_k$. The proof uses the weights of the flux sectors on a torus, which are exact, and not a density of twisted blocks. Marked plaquettes are not the carriers either: by Theorem~\ref{js:joined} coherent thin sheets disappear at large $\beta$, while the area law stays. If center flux is the mechanism, its carriers are thick.
+
+\paragraph{5. Ledger.} \emph{Proved, no open premise:} Propositions~\ref{js:patch}, \ref{js:density}, Theorem~\ref{js:contr}, and the first statement of Theorem~\ref{js:joined}. \emph{Proved from a premise:} the second statement, if $\beta_{k_0}\ge\beta_1(N)$ for one $k_0$. \emph{Disproved:} that a lower bound on $\rho_2$ alone, as a statement on one-block marginals, implies (PC). \emph{Open:} the linking assumption for block labels; contraction in the mean for the Wilson measure; and, unchanged, (V1$'$), (V2$'$).
+\renewcommand{\qedsymbol}{\openbox}
