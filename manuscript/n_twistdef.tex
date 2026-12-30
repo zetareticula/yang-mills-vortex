@@ -1,0 +1,61 @@
+\subsection{The twisted box in formulas; how large $\beta$ has to be; what the trajectory needs}\label{td:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for the exact definitions behind Theorem~\ref{qt:quarter}, for a Laplace estimate with explicit dependence on $k$ and $\beta$, and for the decrement along the trajectory. This section gives the definitions with all constants, proves that $\beta\ge2^{Pk}$ is enough, and shows that the trajectory needs less than the bound $|c_{k+1}-c_k|\le C a_k^2$. Notation of \S\ref{qt:sec}.
+
+\paragraph{1. Definitions.} \emph{Box.} $P=m_0'C_1$ has the orthogonal basis $p_1=m_0'(2,1,0,0)$, $p_2=m_0'(-1,2,0,0)$, $p_3=m_0'(0,0,2,1)$, $p_4=m_0'(0,0,-1,2)$, all of length $\sqrt5\,m_0'$ in units of the box; $|T|=25\,m_0'^4$. $\Gamma=2^{-k}\Z^4$, and $R\Gamma$ is its turn. \emph{Momenta.} Let $\Omega_1\Omega_2=\omega\Omega_2\Omega_1$ and $\Gamma_e=\Omega_1^{e_1}\Omega_2^{e_2}$. Then $\Omega_1\Gamma_e\Omega_1^{-1}=\omega^{e_2}\Gamma_e$, $\Omega_2\Gamma_e\Omega_2^{-1}=\omega^{-e_1}\Gamma_e$, and $\Tr\Gamma_e\Gamma_{e'}^{*}=N\delta_{ee'}$. The component $e$ has the momenta
+\[
+\mathcal P_e=\Big\{\sum_{i=1}^4(n_i+\alpha_i)\frac{2\pi p_i}{5m_0'^2}:\ n\in\Z^4\Big\},\qquad\alpha=\tfrac1N(e_2,-e_1,0,0),
+\]
+up to the sign convention of the Fourier transform. So $|p|\ge\frac{2\pi}{\sqrt5\,N\,m_0'}$ for all $e\ne0$. \emph{Hessian.} With $U=e^{iX}U^{\rm flat}$, $X=\sum_ex_e\Gamma_e^*$, $x_{-e}$ determined by $x_e$, the quadratic part of the action $\beta\sum_p\sigma$ is $\frac\beta2\sum_{e\ne0}\sum_p|(dx_e)_p|^2$. In the gauge with the term $\frac\beta2|d^*x_e|^2$ its matrix is
+\[
+H(p)=\beta\,a^2\hat p^2\,\delta_{\mu\nu},\qquad a^2\hat p^2=4\sum_\mu\sin^2\frac{ap_\mu}2,
+\]
+$p_\mu$ in the axes of $\Gamma$ or of $R\Gamma$. \emph{Observable.} $\Theta_h=\sum_pa^2h(p)\frac1N\Tr[\Omega^eP_p(U_p-1)P_p^{-1}]$, $O_h=\beta|\Theta_h|^2$. \emph{Defect.} $\mathcal E(\beta;k)=\langle O_h\rangle_\Gamma-\langle O_h\rangle_{R\Gamma}$: the same $h$, $T$, $\beta$ and $k$, on two lattices. The factor $\frac14$ compares $k+1$ with $k$, and not $R\Gamma$ with $\Gamma$.
+\begin{proposition}\label{td:const}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item The zeros of the action are \emph{all} given by Lemma~\ref{qt:flat}, and the $N^2$ orbits have exactly equal weights at every $\beta$.
+\item With $J_\mu=\sum_\nu p_\nu\hat h_{\nu\mu}$, $K_\mu=\sum_\nu p_\nu^3\hat h_{\nu\mu}$ in the axes of the lattice,
+\[
+\lim_{\beta\to\infty}\langle O_h\rangle_\Gamma=\frac1{|T|}\sum_{p\in\mathcal P_e}\frac{|J|^2}{p^2}+\frac{a^2}{12|T|}\sum_{p\in\mathcal P_e}\Big[\frac{|J|^2\sum_\mu p_\mu^4}{(p^2)^2}-\frac{\Re\sum_\mu\overline{J_\mu}K_\mu}{p^2}\Big]+O(a^4),
+\]
+with the constant $1$ in front. $c_T(h)$ is the second sum, without $a^2$, for $\Gamma$ minus the one for $R\Gamma$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) If the action is $0$, every plaquette is $1$ up to its twist. So the transport along a contractible loop is $1$ up to the twist, and the field is determined, up to gauge, by its holonomies at one point. These satisfy the relations of the lemma. The multiplication of all links in the direction $p_3$, or $p_4$, across a hyperplane by $\omega$ is an exact symmetry of the action, and these $N^2$ symmetries permute the orbits transitively. (ii) $\frac1N\Tr[\Gamma_eX]=x_e$, and $\langle|x_e|^2\rangle=\frac1{\beta a^2\hat p^2}$ for each mode: for $e\ne-e$ the pair $\pm e$ gives $\beta|dx_e|^2$, and for $e=-e$ (only $N$ even) $x_e$ is real up to a phase, with $\frac\beta2|dx_e|^2$. The factors $\beta$ cancel in $O_h$. The expansion uses $\hat p_\nu=p_\nu(1-\frac{a^2p_\nu^2}{24}+\dots)$ and $\frac1{\hat p^2}=\frac1{p^2}+\frac{a^2}{12}\frac{\sum p_\mu^4}{(p^2)^2}+\dots$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{qt:flat}, Schur orthogonality. By (i) the determinants and Jacobians of the saddles need not be computed for the mean: they are equal, at every order in $\frac1\beta$.
+
+\paragraph{2. A Laplace estimate with explicit $k$.}
+\begin{theorem}\label{td:poly}
+There are $P$ and $C$, depending on $N$, $T$, $h$, with
+\[
+\big|\mathcal E(\beta;k)-\mathcal E(\infty;k)\big|\ \le\ C\,2^{Pk}\,\beta^{-1/2}\qquad\text{for all }\beta\ge1,\ k\ge k_h .
+\]
+So along every sequence with $\beta_k\ge2^{(2P+8)k}$ one has $\big|\mathcal E(\beta_{k+1};k+1)-\frac14\mathcal E(\beta_k;k)\big|\le C'16^{-k}$.
+\end{theorem}
+\begin{proof}
+In this proof ``polynomial'' means a bound by a fixed power of $2^k$. The number $n$ of links is polynomial. $|O_h|\le C\beta\,2^{4k}$, so the claim holds for $\beta\le2^{P_1k}$ with any fixed $P_1$, if $P$ is large. Let $\beta\ge2^{P_1k}$.
+
+\emph{Coercivity.} Let $\sum_p\sigma(\tilde U_p)=\eta$, $\tilde U_p$ the twisted plaquette. By the lattice form of Stokes' theorem the holonomy of each contractible loop differs from its flat value by a polynomial factor times $\sqrt\eta$. So the four holonomies satisfy the relations of Lemma~\ref{qt:flat} up to such an error. The solutions of these relations form nondegenerate orbits on a compact space that does not depend on $k$, so the holonomies are within a constant times the error of a solution. In a maximal tree gauge the configuration is then within a polynomial factor times $\sqrt\eta$ of a flat one. Hence the action is at least $\beta\,2^{-P_2k}\min(\operatorname{dist}^2,1)$.
+
+\emph{Large deviations.} The part of the integral at distance more than $r$, $r^2=2^{P_3k}\frac{\log\beta}\beta$, is at most $e^{-\beta2^{-P_2k}r^2}$. The partition function is at least $e^{-Cn\log\beta}$, by the volume of a ball of radius $\beta^{-1/2}$. For $P_3$ large the ratio, times $|O_h|$, is at most $\frac1\beta$.
+
+\emph{Small deviations.} Within $r$ use exponential coordinates transversal to the orbit, $x=\beta^{-1/2}y$. The quadratic form has eigenvalues at least $c\,2^{-2k}$. All derivatives of the action, of $\Theta_h$ and of the density of the Haar measure are polynomial. So the exponent differs from the quadratic one by $V$ with $|V|\le2^{P_4k}\beta^{-1/2}(1+|y|)^4$, and $|V|\le1$ in the region if $P_1$ is large. Then $|e^{-V}-1|\le3|V|$, the Gaussian moments of $|y|$ are polynomial, and $O_h$ differs from its quadratic part by a polynomial factor times $\beta^{-1/2}(1+|y|)^4$. The quotient differs from the Gaussian mean by at most a polynomial factor times $\beta^{-1/2}$. The second statement follows with Theorem~\ref{qt:quarter}.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{qt:flat}, Theorem~\ref{qt:quarter}. \emph{What remains:} the estimate needs a coupling that grows like a power of $\frac1a$, and asymptotic freedom gives $\beta_k\sim4Nb_0k\log2$. The proof bounds the $2^{4k}$ variables one by one, and it does not reach that rate. A multiscale treatment is needed, and none is given here.
+
+\paragraph{3. What the trajectory needs.} Write $\mathcal E_k=\mathcal E(\beta_k;k)=4^{-k}c_k$.
+\begin{proposition}\label{td:need}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\mathcal E_k\to0$ if and only if $c_k=o(4^k)$. A bound $|c_k|\le Ck^m$ is far more than enough.
+\item If $|\mathcal E_{k+1}|\le(\frac14+\varepsilon_k)|\mathcal E_k|+s_k$ with $\varepsilon_k\to0$ and $s_k\le C\vartheta^k$, $\vartheta<1$, then $\mathcal E_k\to0$ exponentially, at every rate slower than $\max(\frac14,\vartheta)^k$.
+\item Suppose $c_k=c_0+g_k^2\mathsf c+O(g_k^4)$, $g_k^2=\frac{1+o(1)}{2b_0k\log2}$, $\mathsf c\ne0$. Then no $C$ gives $|c_{k+1}-c_k|\le C4^{-k}$ for all $k$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is the definition. (ii) For $\varrho>\max(\frac14,\vartheta)$ and $k\ge k_1$ the factor is at most $\varrho'<\varrho$, and the recursion gives $|\mathcal E_k|\le C\varrho^k$. (iii) The bound would give that $c_k$ converges with an error $O(4^{-k})$. The limit is $c_0$, and $|c_k-c_0|\ge\frac{|\mathsf c|}{4b_0k\log2}$ for large $k$.
+\end{proof}
+\noindent\emph{Used:} geometric series. So the condition ``$C_c<\infty$'' is sufficient, but it fails as soon as the finite one-loop part $\mathsf c$ is not $0$, and it is not needed. The value of $\mathsf c$ does not matter for rotation invariance. The form to aim at is (ii), or $\mathcal E_k=a_k^2c_{\rm RG}(a_k)+O(a_k^4)$ with $c_{\rm RG}$ that varies slowly, as K.~Whitford-Pollard proposes at the end of his note.
+
+\paragraph{4. Ledger.} \emph{Proved, no open premise:} Propositions~\ref{td:const}, \ref{td:need}; Theorem~\ref{td:poly}, for $SU(N)$ in the twisted box. \emph{Not needed, and not computed:} the finite one-loop coefficient. \emph{Open:} a bound on $c_k$ along the asymptotically free rate in this box; and, separately, Hypothesis~\ref{ed:odd}, (W1), (W2), for the box of fixed physical size, where the coupling at the scale of the box is not small.
+\renewcommand{\qedsymbol}{\openbox}
