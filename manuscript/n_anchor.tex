@@ -1,0 +1,84 @@
+\subsection{The first version, spliced: one anchor closes, on non-triviality}\label{ak:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The first version of this paper (October 21, 2026, $16$ pages) is compared here with the present text. One of its ideas, compactness on $SU(N)^{O(1)}$ after blocking, closes a form of non-triviality on the box. A second statement reduces what is left of non-triviality to one alternative. In this section every statement is marked as definition, premise, lemma, theorem or open, and every proof ends with the list of what it uses.
+
+\paragraph{1. Anchors.} The passages below stand in both texts almost word for word, up to notation.
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.17\textwidth}p{0.39\textwidth}@{}}
+\hline
+First version & Present text & Status now\\
+\hline
+Rem.~1.2, a scalar recursion with additive loss is useless & Rem.~\ref{rem:mult} & replaced by an identity: no loss at all, Thm.~\ref{thm:exact}(i)\\
+\S1.2, after $k_c$ steps a block carries $O(1)$ variables in a compact space & \S1.2 & \textbf{closes}, Thm.~\ref{ak:hol} below\\
+(TC) $\Rightarrow$ (M) $\Rightarrow\rho_2>0$ & Cond.~\ref{cond:M}, Thm.~\ref{thm:avgdilute} & implications proved; (M) alone gives no area law\\
+\S3.1, decay from the mass $\frac1\ell$ & \S3.1 & the mass is chosen, not derived; Hypothesis~\ref{lem:31} is open and not used on the branch\\
+\S7.3, exact cancellation of the volume terms & \S10.3 & exact: the box quantity $D_3$ is built on it\\
+\S7.3, variance coefficient $v_0>0$ of one block & \S10.3 & \textbf{closes}, Thms.~\ref{ob:thm:var}, \ref{ak:hol}\\
+Thm.~8.1, log-Sobolev on $\mathbb{CP}^{N-1}$ with $\kappa\sim\rho_2$ & Thm.~\ref{thm:lsi} & corrected: the constant is $\frac2N$ and does not depend on $\rho_2$\\
+Thm.~12.1(i),(ii), gap and area law & Thms.~\ref{rt2:thm}, \ref{cp:area} & proved in units of the box, by another route\\
+Thm.~12.1(iii), the limit & Thm.~\ref{ub:real} & subsequences, translations\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{2. Premises.} \textbf{(A1)} $G=SU(N)$, the Wilson action, coupling $\beta\ge0$, periodic boundary conditions. \textbf{(A2)} The transfer matrix is self-adjoint, $\ge0$, of trace class, with a simple largest eigenvalue (Proposition~\ref{w:prop:TMfinite}). \textbf{(A3)} $N$ is prime and $D_3(\beta_k;2^k)=\frac1{45}$, lengths in units of the box (Theorem~\ref{rt2:thm}(i)). (A1) is a definition, (A2) and (A3) are proved in this paper. (A3) belongs to the part that no independent expert has verified.
+
+\paragraph{3. The block field on the box is never trivial.} \emph{Definition.} $\mathbb T$ is a fixed torus of coarse blocks, $Q$ maps a field $U$ with cutoff $a$ to coarse link variables $V=Q(U)\in SU(N)^m$, $m$ the fixed number of coarse links. $V_b$ is a function of path averages along $b$, $V_b=\Pi\big(\frac1{19}\sum_rP_{b,r}\big)$ for the $19$-path map; the number of blocking steps grows as $a\to0$. For a closed coarse path $C$ let $w(C)=\frac1N\Tr V_C$.
+\begin{theorem}[Non-trivial block holonomies]\label{ak:hol}
+For all couplings, all $a$ and all $N\ge2$: among $N^3(N^3-1)$ fixed winding coarse paths through one point there is one with
+\[
+\langle w(C)\rangle=0,\qquad\langle|w(C)|^2\rangle\ge\frac1{N^2+N+1} .
+\]
+As $a\to0$ along any sequence of couplings the laws of $V$ have weak limit points on $SU(N)^m$. In every limit point the same bounds hold. So no limit point is concentrated on one gauge orbit.
+\end{theorem}
+\begin{proof}
+\emph{(1) Pointwise bound.} Let $g_1,\dots,g_n\in SU(N)$, and $G_{ij}=\frac1N\Tr g_ig_j^{-1}$. $G$ is the Gram matrix of $n$ unit vectors in the $N^2$-dimensional space of matrices. So $\operatorname{rank}G\le N^2$, and $\sum_{ij}|G_{ij}|^2=\Tr G^2\ge\frac{(\Tr G)^2}{N^2}=\frac{n^2}{N^2}$ by the Cauchy--Schwarz inequality for the nonzero eigenvalues. The mean of $|G_{ij}|^2$ over $i\ne j$ is at least $\frac{n-N^2}{N^2(n-1)}$. For $n=N^3$ this is $\frac{N-1}{N^3-1}=\frac1{N^2+N+1}$.
+
+\emph{(2) The paths.} Let $A_1,A_2,A_3$ be the straight closed coarse paths through the point in three directions, and $g_{(a,b,c)}$ the holonomy of $A_1^aA_2^bA_3^c$, $0\le a,b,c<N$. For $i\ne j$, $g_ig_j^{-1}$ is the holonomy of a coarse path whose winding numbers are not all $0$ modulo $N$.
+
+\emph{(3) Mean zero.} Multiply by $z=e^{2\pi i/N}$ all fine links in direction $\mu$ that cross one hyperplane between blocks. The action and Haar measure do not change. All paths in the average of one coarse link cross the hyperplane the same net number of times, so $P_{b,r}\mapsto zP_{b,r}$ for all $r$ or for none; and $\Pi(zA)=z\Pi(A)$, since $z^N=1$ (definition of $\Pi$ in Lemma~\ref{w:lem:polar}). By induction this holds for every number of blocking steps. So $w(C)$ is multiplied by a nontrivial root of unity for some $\mu$, and its mean is $0$.
+
+\emph{(4)} By (1) the average of $\langle|w|^2\rangle$ over the $N^3(N^3-1)$ pairs is at least $\frac1{N^2+N+1}$, so it is for one pair.
+
+\emph{(5) Limit.} $SU(N)^m$ is compact, so limit points exist; $w(C)$ and $|w(C)|^2$ are continuous. There are finitely many paths, so one of them serves for infinitely many members of the sequence. On one gauge orbit $w(C)$ is constant, and a constant with mean $0$ has $|w|^2=0$.
+\end{proof}
+\noindent\emph{Used:} (A1), Lemma~\ref{w:lem:polar} (definition of $\Pi$), compactness, the Cauchy--Schwarz inequality. \emph{Not used:} (A3), any bound on the coupling. \emph{Scope.} The theorem also holds at $\beta=0$. It says that the block field fluctuates at the scale of the box. It says nothing about the energy of these fluctuations.
+
+\paragraph{4. The partition function on the box is not that of the vacuum.} \emph{Definition.} On the spatial torus of side $2$ let $E^{(k)}_1\le E^{(k)}_2\le\dots$ be the energies above the vacuum at $\beta_k$, and $x_k(s)=\sum_je^{-sE_j^{(k)}}$, $s>0$. So $Z_k(s\times2^3)=\lambda_0^{\,s}(1+x_k(s))$. Put $E_*=-\log X(\frac1{45})\ge4.488$ (Lemma~\ref{vo:X}) and $\mathsf K=[E_*,\infty]$, a compact interval, and
+\[
+\rho_k=\sum_je^{-E_j^{(k)}}\,\delta_{E_j^{(k)}} .
+\]
+\begin{lemma}\label{ak:lem}
+For every $k$: $e^{1/90}-1\le x_k(1)\le X(\frac1{45})$, and $\rho_k$ is a measure on $\mathsf K$ of total mass $x_k(1)$.
+\end{lemma}
+\begin{proof}
+By (A3) $\frac{(1+x_k(1))^2}{1+x_k(2)}=e^{1/45}$, so $1+x_k(1)\ge e^{1/90}$. The upper bound is Lemma~\ref{vo:X}. Each term gives $e^{-E_j}\le x_k(1)\le e^{-E_*}$.
+\end{proof}
+\noindent\emph{Used:} (A2), (A3), Lemma~\ref{vo:X}.
+\begin{theorem}[Dichotomy]\label{ak:dich}
+Along a subsequence $\rho_k\to\rho$ weakly on $\mathsf K$, with $\rho(\mathsf K)\in[0.0111,0.0113]$. Hence the limit of $Z_k(1\times2^3)/\lambda_0$ is at least $e^{1/90}>1$, while a theory whose only state is the vacuum has the value $1$. For $s>1$
+\[
+x_k(s)\to x(s)=\int_{[E_*,\infty)}e^{-(s-1)E}\,d\rho(E).
+\]
+Exactly one of two cases holds.
+\begin{enumerate}[label=\textup{(\Roman*)},nosep]
+\item $\rho([E_*,\infty))>0$. Then $x(s)>0$ for all $s\ge1$, and there is $M<\infty$ with $E_1^{(k)}\le M$ for all large $k$: on the box there are states of finite energy, with $4.488\le E_1\le M$.
+\item $\rho$ is a point mass at $E=\infty$. Then $x_k(s)\to0$ for \emph{every} $s>1$ and $x_k(s)\to\infty$ for \emph{every} $s<1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\mathsf K$ is compact and metrizable, so subsequences converge; the mass is tested with the constant $1$, and Lemma~\ref{ak:lem} bounds it. For $s>1$ the function $e^{-(s-1)E}$ is continuous on $\mathsf K$ with the value $0$ at $\infty$, and $x_k(s)=\int e^{-(s-1)E}d\rho_k$. This gives the formula. (I) There is $M$ with $\rho([E_*,M))>0$; this set is open in $\mathsf K$, so $\liminf\rho_k([E_*,M))>0$, and an eigenvalue lies there. (II) The formula gives $x(s)=0$ for $s>1$. For $s<1<u$ write $1=\theta s+(1-\theta)u$, $\theta=\frac{u-1}{u-s}$. H\"older's inequality gives $x_k(1)\le x_k(s)^\theta x_k(u)^{1-\theta}$. The left side is at least $0.0111$ and $x_k(u)\to0$, so $x_k(s)\to\infty$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{ak:lem}, weak compactness, H\"older's inequality.
+\begin{corollary}[Any time below the box is enough]\label{ak:cor}
+If $\liminf_kx_k(s)<\infty$ for one $s<1$, then along a subsequence case \textup{(I)} holds, with
+\[
+E_1^{(k)}\le\frac1{1-s}\log\frac{x_k(s)}{x_k(1)} .
+\]
+\end{corollary}
+\begin{proof}
+Case (II) is excluded on a subsequence where $x_k(s)$ is bounded. $x_k(1)=\sum e^{-(1-s)E_j}e^{-sE_j}\le e^{-(1-s)E_1}x_k(s)$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{ak:dich}. This strengthens Proposition~\ref{xr:energy}(ii) and Theorem~\ref{rt2:thm}(iii), which need $s=\frac12$. \emph{Open:} to exclude case (II). In case (II) the excited weight jumps from $\infty$ to $0$ at exactly the time $s=1$, in the limit. Reflection positivity does not exclude it (\S\ref{eg:sec}, no.~2). A bound of the energy density at one temperature above that of the box, uniform in $a$, does.
+
+\paragraph{5. Ledger.} \emph{Proved, from (A1)--(A3):} Theorems~\ref{ak:hol}, \ref{ak:dich}, Corollary~\ref{ak:cor}. \emph{Open:} case (II); whether the finite energy of the box is seen by local observables in infinite volume; $\beta_k\to\infty$; rotations. \emph{Reported only:} none is used. \texttt{dichotomy-test.py} guards the inequalities against slips and proves nothing.
+\renewcommand{\qedsymbol}{\openbox}
