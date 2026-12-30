@@ -1,0 +1,50 @@
+\subsection{The factor $\frac14$ for $SU(N)$ at weak coupling in a twisted box}\label{qt:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard proposed to test the decrement of the odd part (Hypothesis~\ref{ed:odd}) at weak coupling: the defect $\mathcal E$ at spacing $\frac a2$ should be a quarter of the defect at $a$, up to small terms. This section proves the test for $SU(N)$ in a small twisted box if $\beta\to\infty$ is taken before $a\to0$. It corrects the residual on a running trajectory, and it removes the source term from the target. Notation of \S\S\ref{cs:sec}, \ref{ip:sec}.
+
+\paragraph{1. No source term.} By Theorem~\ref{ip:one}, $A'_-=\frac12\int_{-1}^1\E_t[A_-|V']dt$. So $A_-=0$ gives $A'_-=0$: normalization, Jacobian and mixing do not create an odd part. In a target of the form $\|A'_-\|\le(\frac14+\varepsilon)\|A_-\|+r$ one may ask for $r=0$, or for $r=C\|A_-\|^3$ if the factor refers to the linear part $\E_0[\,\cdot\,|V']$.
+
+\paragraph{2. A twisted box.} $T$ is a torus $\R^4/P$ of fixed physical size, $P=m_0'C_1$, with basis $p_1,\dots,p_4$. It carries $\Gamma$ and $R\Gamma$ for all $a=2^{-k}$. Take the 't~Hooft flux $1$ through the $2$-torus of $p_1,p_2$ and $0$ through the others, on both lattices.
+\begin{lemma}\label{qt:flat}
+The twisted Wilson action on $\Gamma$ vanishes exactly on $N^2$ gauge orbits, those of flat fields with holonomies $\Omega_1\Omega_2=\omega\Omega_2\Omega_1$ and $\Omega_3,\Omega_4$ central. The stabilizer is the center. The second derivative of the action is positive definite transversally to each orbit.
+\end{lemma}
+\begin{proof}
+A zero of the action is a flat field up to the twist, given by four matrices with the stated commutation relations. $\Omega_1,\Omega_2$ are, up to conjugation, the clock and shift matrices, up to factors $\omega^j$ that conjugation removes, and act irreducibly on $\C^N$. So $\Omega_3,\Omega_4$, which commute with them, are central: $N^2$ choices. Decompose $\mathfrak{su}(N)$ in the matrices $\Gamma_e$ proportional to $\Omega_1^{e_1}\Omega_2^{e_2}$, $e\in\Z_N^2\setminus0$. On the component $e$ the fluctuations are scalar lattice $1$-forms whose momenta are shifted from the dual lattice of $P$ by a vector that is not in it. So no momentum is $0$. The second derivative is a constant times $\sum_p|(dA)_p|^2$, with kernel at momentum $p$ equal to the multiples of $\hat p$, which are the gauge directions.
+\end{proof}
+\noindent\emph{Used:} Schur's lemma, Fourier series.
+
+\paragraph{3. The observable.} A quadratic expression in $A$ is not gauge invariant for $SU(N)$. In the twisted box there is a gauge-invariant version. For $h$ a smooth $2$-form with support in a small ball of $T$, $x_0$ a base point, $P_p$ the transport along a chosen lattice path from $x_0$ to $p$ in the ball, and $\Omega^e$ the holonomy of a closed path at $x_0$ with winding numbers $e=(e_1,e_2)$ in the first two directions, not both $0$ modulo $N$, let
+\[
+\Theta_h=\sum_pa^2h(p)\,\tfrac1N\Tr\big[\Omega^e\,P_p\,(U_p-1)\,P_p^{-1}\big],\qquad O_h=\beta\,|\Theta_h|^2 .
+\]
+The support of $h$ avoids the plaquettes that carry the twist. Closed loops only: $O_h$ is gauge invariant and smooth, and $\Theta_h$ vanishes on the flat fields. Let $\mathcal E(\beta;k)=\langle O_h\rangle_{\Gamma}-\langle O_h\rangle_{R\Gamma}$, $a=2^{-k}$, the same $h$ and $T$ on both lattices.
+\begin{theorem}[The factor $\frac14$ at weak coupling]\label{qt:quarter}
+For every $N\ge2$ and $k$ large enough for the lattice to resolve the support of $h$, $\mathcal E(\infty;k)=\lim_{\beta\to\infty}\mathcal E(\beta;k)$ exists, and
+\[
+\mathcal E(\infty;k)=4^{-k}\,c_T(h)+O(16^{-k}),\qquad\Big|\mathcal E(\infty;k+1)-\tfrac14\mathcal E(\infty;k)\Big|\le C_h16^{-k} .
+\]
+$c_T(h)$ is a sum over the shifted momenta of the kernel in Theorem~\ref{nx:free}(ii). So for each $k$ and $\epsilon>0$ there is $\beta(k,\epsilon)$ such that for $\beta\ge\beta(k,\epsilon)$ the second inequality holds for $\mathcal E(\beta;\cdot)$ with the additional error $\epsilon$.
+\end{theorem}
+\begin{proof}
+At fixed $k$ the configuration space is compact, and by Lemma~\ref{qt:flat} Laplace's method applies at each of the $N^2$ nondegenerate critical orbits: for a smooth gauge-invariant $O$ that vanishes there to second order, $\beta\langle O\rangle\to$ the mean over the orbits of the Gaussian expectation of half its second derivative. Center multiplication of the links in the directions $3$ and $4$ permutes the orbits and does not change $|\Theta_h|$. To first order in $A$, $\Theta_h=\sum_pa^2h(p)\frac1N\Tr[\Gamma_e\,(dA)_p]$, because $U_p-1$ is already of first order, and the transports in the flat field are phases that belong to the shift of the momenta. Hence $\mathcal E$ on $\Gamma$ tends to a constant, equal for $\Gamma$ and $R\Gamma$, times
+\[
+\frac1{|T|}\sum_{p}\frac{\sum_\mu\big|\sum_\nu\hat p_\nu\hat h_{\nu\mu}(p)\big|^2}{\hat p^2},
+\]
+$p$ in the shifted dual lattice, $\hat p$ in the axes of $\Gamma$ or $R\Gamma$; the replacement of sums over plaquettes by integrals costs less than every power of $a$. The set of the $p$ is that of $T$ and is the same for both lattices. The term of order $a^0$ depends only on $p$ and $h$ and cancels. The terms of order $a^2$ and the remainder are bounded as in Theorem~\ref{lr:free}, since $\hat h$ decreases rapidly and $|p|$ is bounded from below.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{qt:flat}, Laplace's method, the proof of Theorem~\ref{lr:free}. \emph{What it is and is not.} It is a statement for the interacting $SU(N)$ theory with a gauge-invariant observable, and it confirms the free factor. The limits are taken in the order $\beta\to\infty$, then $k\to\infty$. On the trajectory both go together, and $\beta(k,\epsilon)$ is not controlled. The volume is fixed and small. So it does not prove Hypothesis~\ref{ed:odd}; it shows that nothing goes wrong at its weak-coupling end.
+
+\paragraph{4. The residual on a running trajectory.} Suppose that in a formal expansion the order $g_0^2$ of $a^{-2}\mathcal E$ is $g_0^2\big(\mathcal B_1\log(a^2\mu^2)+\mathcal A^{\rm fin}_1\big)$.
+\begin{proposition}\label{qt:running}
+Let $g_0^2(a)=\big(2b_0\log\frac1{a\mu}\big)^{-1}$. Then $g_0^2\,\mathcal B_1\log(a^2\mu^2)=-\mathcal B_1/b_0$ for every $a$. So the order $g_0^2$ of $4a^{-2}\big(\mathcal E(\frac a2)-\frac14\mathcal E(a)\big)$ is
+\[
+\mathcal A_1^{\rm fin}\Big(g_0^2(\tfrac a2)-g_0^2(a)\Big)=O(g_0^4),
+\]
+and not $-(\log4)\,\mathcal B_1g_0^2$.
+\end{proposition}
+\begin{proof}
+$\log(a^2\mu^2)=-2\log\frac1{a\mu}=-\frac1{b_0g_0^2}$. The change of the coupling in the step, $-2b_0\log2\,g_0^4$, multiplies $\mathcal B_1\log(a^2\mu^2)$, which is of order $g_0^{-2}$. This cancels the change of the logarithm.
+\end{proof}
+\noindent\emph{Used:} the definition of $g_0(a)$. In the same way $g_0^{2n}\log^n$ is of order $1$ for each $n$. So a remainder $O(g_0^4a^2)$ is not small against the terms that are kept, unless the leading logarithms are summed, and a term $a^2g_0^4\log^2a$ is no obstruction. If the sum is a power, $a^{-2}\mathcal E\sim c\,(g_0^2)^\gamma$, the ratio in one step is $\frac14\big(1-2\gamma b_0(\log2)g_0^2+\dots\big)\to\frac14$. This is a consistency check of the formal expansion at distances where it applies. At the distance of the box Theorem~\ref{lr:noexp} stands against it.
+
+\paragraph{5. Ledger.} \emph{Proved, no open premise:} no.~1; Lemma~\ref{qt:flat}; Theorem~\ref{qt:quarter}, for $SU(N)$, with $\beta\to\infty$ first; Proposition~\ref{qt:running}, as a statement on the formal order $g_0^2$. \emph{Open for $SU(N)$:} uniformity of $\beta(k,\epsilon)$ along $\beta_k$; Hypothesis~\ref{ed:odd}; (W1), (W2). \emph{Not computed:} $\mathcal B_1$, $\mathcal A_1^{\rm fin}$, $\gamma$.
+\renewcommand{\qedsymbol}{\openbox}
