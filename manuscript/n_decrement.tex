@@ -1,0 +1,61 @@
+\subsection{What can contract under blocking, and what cannot}\label{ed:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a uniform decrement of the full effective interaction in one blocking step, for all $t\in[-1,1]$ and all volumes, with summable errors. This section proves that the \emph{full} interaction cannot be driven to $0$ on the trajectory $\beta_k$. Only its part that is odd under $s$ can. For the free field it does, by a factor $\frac14$ for each halving of $a$. The section also places the endpoints $t=\pm1$, and settles what a positive twist density contributes to an observable. Notation of \S\ref{cs:sec}.
+
+\paragraph{1. The recursion as a criterion.}
+\begin{proposition}\label{ed:rec}
+Let $E_j\ge0$ and $0\le q<1$. There are $s_j\ge0$ with $E_{j+1}\le qE_j+s_j$ and $\sum_js_j<\infty$ if and only if $\sum_jE_j<\infty$. There are such $s_j$ with $s_j\to0$, and $E$ bounded, if and only if $E_j\to0$.
+\end{proposition}
+\begin{proof}
+If $\sum E_j<\infty$ or $E_j\to0$, take $s_j=E_{j+1}$. Conversely $E_j\le q^jE_0+\sum_{r<j}q^{j-1-r}s_r$. Summed over $j$ this gives $\sum E_j\le\frac{E_0+\sum s_r}{1-q}$, and it tends to $0$ if $s_r\to0$.
+\end{proof}
+\noindent So the abstract lemma is correct, and by itself it is a reformulation of the convergence. It becomes an argument only if the decrement comes from the structure of one step.
+
+\paragraph{2. The full interaction does not contract.} Let $\mathsf Q$ be an exact blocking to coarse blocks of side $1$, in units of the box, and let the effective action on each torus $\Lambda$ of $|\Lambda|$ blocks be written as
+\[
+-\log(\text{density of the block field})=-\mathsf c\,|\Lambda|+\Phi_\Lambda,\qquad\|\Phi_\Lambda\|_\infty\le\delta\,|\Lambda|,
+\]
+with the partition function kept, so that $Z(\Lambda)=\int e^{\mathsf c|\Lambda|-\Phi_\Lambda}dV$, and with one constant $\mathsf c$ for the tori with sides $1$ and $2$. $\delta$ is a bound for the interaction per block, in the weakest sense. Every norm that sums the terms at a block controls it.
+\begin{theorem}[A floor for the interaction]\label{ed:floor}
+At every $\beta_k$, $\delta\ge\frac1{1440}$. So there is no uniform one-step decrement of a norm of the full interaction, with a factor $q<1$, summable errors and a uniform initial bound, that holds for all steps from $a$ to the box as $k\to\infty$.
+\end{theorem}
+\begin{proof}
+$|\log Z(\Lambda)-\mathsf c|\Lambda||\le\delta|\Lambda|$, since $dV$ has mass $1$. The torus with one side $1$ and three sides $2$ has $8$ blocks, the torus $2^4$ has $16$. So the constants cancel in $D_3=2\log Z(1\times2^3)-\log Z(2^4)$ and $\frac1{45}=D_3\le2\cdot8\,\delta+16\,\delta=32\,\delta$ (Theorem~\ref{rt2:thm}(i)). A decrement as described would give $\delta\to0$ after $k\to\infty$ steps, by Proposition~\ref{ed:rec}.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{rt2:thm}, exactness of blocking. This is as it should be: the interaction at the scale of the box is what makes the gap and the string tension. A proof of rotation invariance must therefore split the interaction and contract the odd part $A_-$ alone. The even part, which contains the running coupling, must be carried along and not estimated away.
+
+\paragraph{3. The odd part contracts for the free field.}
+\begin{theorem}\label{ed:free}
+For the free lattice gauge field and $h$ smooth with compact support let $\mathcal E_k=|q_a(h)-q_a(Rh)|$, $a=2^{-k}$ (Theorem~\ref{lr:free}). There is $C_h$ with $\mathcal E_{k+1}\le\frac14\mathcal E_k+C_h16^{-k}$. The variance $q_a(h)$ itself does not contract: it tends to $q_0(h)$, which is not $0$ unless $d^*h=0$.
+\end{theorem}
+\begin{proof}
+$q_a(h)-q_a(Rh)=a^2(c_0(h)-c_0(Rh))+O(a^4)$. Replace $a$ by $\frac a2$ and subtract a quarter. $q_0(h)=\int|\hat J|^2/k^2$ with $J=d^*h$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{lr:free}. This is the form that an estimate for $SU(N)$ should have:
+\begin{hypothesis}[$(\mathfrak V^-)$: decrement of the odd part]\label{ed:odd}
+There are $q<1$, a norm $\|\cdot\|_-$ on odd block actions and numbers $s_{j}$ with $\sum s_j<\infty$, independent of $k$ and of the volume, such that the odd parts of the action on $C$ after $j$ further steps, with a blocking of $C$ that commutes with $s$, satisfy $\|A_-^{(j+1)}\|_-\le q\|A_-^{(j)}\|_-+s_j$, and such that $\|A^{(j)}_-\|_-\le\kappa$ gives (V1$'$) with this $\kappa$.
+\end{hypothesis}
+\noindent It is OPEN. The step acts on $A_-$ linearly, to first order, by a conditional expectation in the \emph{even} measure. So its proof needs control of the even measure at every scale, large fields included. For the curvature of the effective action no margin that is uniform in the volume exists (Theorem~\ref{cq:thm:soft}), so a bound of the Hessian from below cannot be the tool.
+
+\paragraph{4. The endpoints.}
+\begin{proposition}\label{ed:end}
+On a finite torus $t\mapsto\nu_t(G_t)$ and $t\mapsto\Cov_{\nu_t}(G_t,q_x)$ are real analytic on a neighbourhood of $[-1,1]$, so the suprema over $(-1,1)$ and $[-1,1]$ agree. At $t=\pm1$ clustering, with a rate uniform in $k$ and in the volume, and the bound for the influence of the volume hold for local observables of the block field.
+\end{proposition}
+\begin{proof}
+$A_\pm$ and $q_x$ are bounded on a compact space. $\nu_{\pm1}$ are the block laws of Wilson measures (Theorem~\ref{cs:formula}), so Theorems~\ref{vo:thm} and \ref{tu:torus} apply, because the mean of a local function of $V$ given $U$ is a local function of $U$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{cs:formula}, \ref{vo:thm}, \ref{tu:torus}. So the endpoints are the well-controlled measures, and also the ones where the chessboard estimate is available through $U$. What is not controlled is the \emph{interior}, $|t|<1$, where $\nu_t$ does not come from a Wilson measure.
+
+\paragraph{5. What a positive density gives.} Let $X_1,\dots,X_M$ be block characters, $|X_j|=1$, and $d_j=\E[1-\Re X_j]$.
+\begin{proposition}\label{ed:deficit}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For $X_{Q,q}=\chi_q(\sigma_Q)$, $\frac1{n_L}\sum_Q\sum_{q=1}^{N-1}\E[1-\Re X_{Q,q}]=N\theta_L$, and for $q$ prime to $N$, $\E[1-\Re X_{Q,q}]\ge(1-\cos\frac{2\pi}N)\,\mathbb P(\sigma_Q\ne1)$ (K.~Whitford-Pollard). On the periodic box of Proposition~\ref{oh:density} the inner sum is at least $0.977\,(N-1)$.
+\item If $|\E\prod_jX_j|\le\epsilon$, then $\sum_j\sqrt{2d_j}\ge1-\epsilon$. So decay of the product implies a positive deficit, and the converse is false (Proposition~\ref{js:density}).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\sum_{q=1}^{N-1}\omega^{qw}=-1$ for $w\ne0$, so the sum of $1-\Re\omega^{qw}$ is $N$. For $q$ prime to $N$ and $w\ne0$, $1-\cos\frac{2\pi qw}N\ge1-\cos\frac{2\pi}N$. The last number is $N\cdot0.977\frac{N-1}N$. (ii) $1-\epsilon\le\E|1-\prod X_j|\le\sum_j\E|1-X_j|\le\sum_j(\E|1-X_j|^2)^{1/2}$ and $|1-X_j|^2=2(1-\Re X_j)$.
+\end{proof}
+\noindent\emph{Used:} character sums, Proposition~\ref{oh:density}. In the proposed bridge ``$\rho_2>0$, (N1) identification, (N3) joint contraction imply a response of large loops'', (N1) and (N3) already give the conclusion, and by (ii) they imply a positive deficit. So $\rho_2>0$ is necessary and adds nothing to the premises. A response of large loops is proved without the bridge: Theorem~\ref{oa:thm} for thin loops, Theorems~\ref{nx:area} and \ref{nx:var} for smoothed ones. What is missing for $(\mathfrak C4)$ is correlation over a physical time, and no statement on block labels at one time gives it.
+
+\paragraph{6. Ledger.} \emph{Proved, no open premise:} Propositions~\ref{ed:rec}, \ref{ed:end}, \ref{ed:deficit}; Theorem~\ref{ed:floor}, along $\beta_k$; Theorem~\ref{ed:free}, for the free field. \emph{Disproved:} a uniform decrement of the full effective interaction down to the box. \emph{Open for $SU(N)$:} $(\mathfrak V^-)$, (V2$'$), the control of $\nu_t$ for $|t|<1$, $(\mathfrak C4)$.
+\renewcommand{\qedsymbol}{\openbox}
