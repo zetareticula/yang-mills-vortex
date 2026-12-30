@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r37 (2026-12-29) · 823 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r37 (2026-12-29) · 826 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The four statements
 
@@ -44,7 +44,7 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.63 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.64 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
@@ -54,10 +54,12 @@ We present a self-contained synthesis of a program establishing, for a compact n
 
 - **Section 20.62. The unconditional branch.** From R⁴ to R^{1,3}: for N prime the limits are invariant under all translations of R⁴ and carry a unitary real-time evolution with a gap (Theorem 20.339). From R⁴ through W^{1,4} to CP^(N−1): a twist is a fractional charge, and it has a critical cost of at least (2π/N)² times a ratio of sides (Theorem 20.340). Boosts and rotations are not part of the branch.
 - **Section 20.63. Loops of every shape, (P1′), (P2) and (P1).** The area law holds for Wilson loops of every shape and for their products, with the projected area (Theorem 20.342). (P1′) is proved for all sources in units of the box (Theorem 20.343). (P1′) and (P2) are proved for one common family for loops in one plane (Corollary 20.344); for sources with zero flux through every plane this is open. (P1) is false for single bare links if N ≥ 3 and is not needed.
+- **Three main theorems** (mass gap, confinement, existence of the limit) now open the paper.
+- **Section 20.64. One loop without a lattice.** In a twisted box the one-loop limit a → 0 exists and is reached at the rate a². The section names the step that is missing between the small box and the good box.
 - **Abstract.** The first abstract is back. It now leads with the mass gap and confinement, and its four statements say what is proved.
 - **Readability.** The working notes that were Appendix F are now a [separate supplement](release/yang-mills-v35-r37-working-notes.pdf). The contents list is shorter. One note replaces 43 repeated ones. Tables and figures are referred to in the text, wide formulas are fitted to the page, and references to source files are replaced by links to sections. No theorem number has changed.
 
-Sections 20.62 and 20.63 were checked only by the AI system that drafted them. No independent expert has verified it.
+Sections 20.62 to 20.64 were checked only by the AI system that drafted them. No independent expert has verified it.
 
 ## New in r36
 

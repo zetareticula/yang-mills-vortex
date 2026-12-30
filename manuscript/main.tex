@@ -24,6 +24,9 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \newtheorem{postulate}[theorem]{Postulate}
 \newtheorem*{mainA}{Theorem A (Area law, electric-flux tension and spectral isolation)}
+\newtheorem*{headone}{First main theorem (Mass gap)}
+\newtheorem*{headtwo}{Second main theorem (Confinement)}
+\newtheorem*{headthree}{Third main theorem (Existence of the limit)}
 \newtheorem*{mainC}{Theorem C (Obstructions)}
 \newtheorem*{mainD}{Theorem D (Reduction of the center-flux tension to relative holonomies)}
 \newtheorem*{mainG}{Theorem G (Mean root-plane curvature)}
@@ -60,7 +63,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Lattice Field Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 adds \S\S\ref{ub:sec} and \ref{cp:sec}, returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 opens with three main theorems, adds \S\S\ref{ub:sec}--\ref{ol2:sec}, returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -86,7 +89,7 @@ We present a self-contained synthesis of a program establishing, for a compact n
 
 \begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
 The four statements & Theorem~\ref{fst:thm}: twist ratios, isolation of the vacuum, area law, limits\\
-Start here & \hyperref[lead:sec]{The unconditional theorems}, U1 to U17; \hyperref[ub:sec]{the unconditional branch}, from $\R^4$ to $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$\\
+Start here & \hyperref[lead:three]{The three main theorems}; \hyperref[lead:sec]{the unconditional theorems}, U1 to U17; \hyperref[ub:sec]{the unconditional branch}, from $\R^4$ to $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$\\
 Axioms & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$}, \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
 Headline estimate & \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}: one bound that gives both the gap and the area law; \hyperref[core:headline]{statement and status}\\
 The statement in brief & \hyperref[st:sec]{The statement}: the restricted regime, Definition~\ref{st:R}; mass gap there, Theorem~\ref{st:gap}; confinement there, Theorem~\ref{st:conf}; toward the continuum, Theorem~\ref{st:B}\\
@@ -1416,6 +1419,7 @@ The mean effective twist action contracts at every step: by the area factor $\fr
 \input{n_collapse}
 \input{n_branch}
 \input{n_closeP}
+\input{n_oneloop}
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
@@ -1735,6 +1739,8 @@ K.~R.~Ito, Permanent quark confinement in four-dimensional hierarchical lattice 
 \bibitem{CCTV93} Scaling, asymptotic scaling and Symanzik improvement. Deconfinement temperature in $SU(2)$ pure gauge theory, arXiv:hep-lat/9306011.
 
 \bibitem{Coh26} A.~R.~Cohen, The exact threshold of the total-variation Dobrushin criterion for $SU(2)$ lattice Yang--Mills theory in dimensions three and higher, preprint, December 2026. Read in part; it states that no person reviewed its proofs.
+
+\bibitem{AT21} A.~Athenodorou, M.~Teper, $SU(N)$ gauge theories in $3+1$ dimensions: glueball spectrum, string tensions and topology, \emph{JHEP} \textbf{12} (2021) 082, arXiv:2106.00364.
 
 \bibitem{AT20} A.~Athenodorou and M.~Teper, The glueball spectrum of $SU(3)$ gauge theory in $3+1$ dimensions, arXiv:2007.06422 [hep-lat] (2020).
 
