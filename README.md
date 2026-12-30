@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r36 (2026-12-29) · 902 pages · [PDF](release/yang-mills-v35-r36.pdf) · [single-file LaTeX](release/yang-mills-v35-r36-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r37 (2026-12-29) · 820 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The four statements
 
@@ -34,6 +34,7 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 - The gap is positive in every finite box, with an explicit bound (Proposition 20.188).
 - The response of the excited spectrum to the coupling is a difference of two mean plaquettes (Theorem 20.290).
 - Flowed Wilson loops have subsequential reflection-positive continuum limits (Proposition 15.44).
+- A twist forces a scale-invariant cost on every CP^(N−1)-valued field of class W^{1,4} (Theorem 20.340).
 
 **A scaling limit with a gap and confinement (Theorems 20.316, 20.319 and 20.321).** Measure lengths by the size of the good box, and let β approach β_c, the first coupling (possibly infinite) at which no box is good. For N prime the lattice spacing then tends to zero while the gap stays at least 0.045 and Wilson loops keep a uniform area law, with no hypothesis. In finite volume every limit has a Hilbert space larger than the vacuum. The same holds along a renormalized trajectory: for each box size L = 2^k take the largest coupling β_k that satisfies the inequality; there the left side is exactly 1/45, and this number is invariant under exact blocking (Theorem 20.321). Whether β_k → ∞ is open. The value of β_c, a state of finite energy, and the relation to the asymptotically free length are open.
 
@@ -43,11 +44,18 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.61 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.62 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
 We present a self-contained synthesis of a program on compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions. For $N$ prime, which includes $SU(2)$ and $SU(3)$, we construct a sequence of lattice theories whose spacing tends to zero in units of a finite box that the theory itself defines. We prove for it, uniformly in the spacing: (i) a lower bound $0.977$ on twisted-to-untwisted partition-function ratios at the scale of the box, and an electric-flux energy that grows linearly with the length on a family of larger tori; (ii) isolation of the vacuum, uniformly in the volume and in every limit reconstructed from flowed Wilson loops; (iii) the area law for Wilson loops of every size, without a perimeter factor; and (iv) existence of these limits along subsequences, with reflection positivity. The argument passes from exact renormalization-group invariance, which preserves both the twist ratio and the quantity that defines the box, through one finite box in place of the nonperturbative crossover: for every $N\ge2$ and every coupling, one inequality between the partition functions of two finite tori gives the mass gap and the area law with explicit constants. For $SU(2)$ the inequality is verified for $\beta\le0.428$. Logarithmic Sobolev inequalities on the single-site fiber $\mathbb{CP}^{N-1}$, a second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. We pose as open problems the relation of the box to the asymptotically free length, the upper bounds in the scaling relations $m_A^2\sim\rho_2$ and $m_A\sim\sqrt\sigma$, and invariance under all translations and rotations of $\mathbb{R}^4$.
+
+## New in r37
+
+- **Section 20.62. The unconditional branch.** From R⁴ to R^{1,3}: for N prime the limits are invariant under all translations of R⁴ and carry a unitary real-time evolution with a gap (Theorem 20.339). From R⁴ through W^{1,4} to CP^(N−1): a twist is a fractional charge, and it has a critical cost of at least (2π/N)² times a ratio of sides (Theorem 20.340). Boosts and rotations are not part of the branch.
+- **Readability.** The working notes that were Appendix F are now a [separate supplement](release/yang-mills-v35-r37-working-notes.pdf). The contents list is shorter. One note replaces 43 repeated ones. Tables and figures are referred to in the text, wide formulas are fitted to the page, and references to source files are replaced by links to sections. No theorem number has changed.
+
+Section 20.62 was checked only by the AI system that drafted it. No independent expert has verified it.
 
 ## New in r36
 
@@ -277,3 +285,7 @@ Build the manuscript from `manuscript/` with three passes of `pdflatex main.tex`
 | `notebooks/explore_v35.ipynb` | Executed notebook that produces the figures |
 | `docs/img/` | The figures |
 | `release/` | Compiled PDF, single-file LaTeX, checksums |
+
+## Release history in brief
+
+Release r36 adds §§20.60 and 20.61 and corrects the unit of length in Theorems 20.324(iii) and 20.329. Release r35 has a new abstract, which follows the four statements of the first one, and adds §§20.57–20.59. Release r34 added §20.56. Release r33 opens with the unconditional theorems, adds §§20.54–20.55, simplifies the headings and collects the open problems in one place; no earlier theorem is changed. Release r32 added §§20.51–20.53. Release r31 added §§20.49–20.50 and corrected a statement about simulation data in §20.47. Release r30 added §§20.44–20.48. Release r29 added §§20.36–20.43, corrected a coefficient in the proof of Theorem 20.207, and withdrew Hypothesis 1.35, which is false. Release r28 credits earlier work on one-cube criteria and adds §§20.34–20.35. Release r27 had a new abstract and added §§20.32–20.33. Release r26 added §§20.30–20.31. Release r25 added §§20.28–20.29. Release r24 added §20.27. Release r23 added §§20.25–20.26. Release r22 added §§20.22–20.24. Release r21 replaced §20.21 by a corrected and extended text. Release r20 added §§20.17–20.21. Release r19 added §§20.13–20.16. Release r18 shortens the title, rewrites the abstract, and adds §19.12 and §§20.6–20.12. Release r17 added Sections 19 and 20.

@@ -1,5 +1,5 @@
 \section{Trajectories, persistence of the gap, and localization}\label{tj:sec}
-\noindent\emph{Status.} The results of this section date from 21--26 December 2026. The proofs were checked by the author, except those of \S\S\ref{cu:sec}--\ref{lc:sec}, which are new and have so far been checked only by the AI system that drafted them. No independent expert has verified any of them, and PROVED is to be read with this in mind. Steps marked computer-assisted rest on programs in \texttt{anc/weak\_coupling/}, which have not been reproduced independently. No statement here proves a mass gap, an area law, \hlink{w:hyp:P1}{(P1$'$)} or \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} along the trajectory.
+\noindent\phantomsection\label{ain:note}\emph{Status.} The results of this section date from 21--29 December 2026. The proofs of \S\S\ref{ps:sec} to the last one before \S\ref{cu:sec} were checked by the author. Everything from \S\ref{cu:sec} on is new, and it has so far been checked only by the AI system that drafted it. The mark \ainote at the head of a subsection repeats this. No independent expert has verified any result of this section. ``PROVED'' means that a complete proof is written out here or at the place cited, and it is to be read with this in mind. Steps marked computer-assisted rest on programs in \texttt{anc/}, which have not been reproduced independently. The gap and the area law are proved from one finite box, and along the couplings $\beta_k$ of \S\ref{rt2:sec}. Whether these couplings tend to infinity is open.
 
 \subsection{Persistence of the gap: what is proved and what is open}\label{ps:sec}
 Positivity of the transfer-matrix gap in a finite volume is proved. The missing theorem is that the first excited eigenvalue does not approach the vacuum eigenvalue as the volume grows, at weak coupling. Control in physical units is a further problem. This subsection keeps the levels apart. It proves no gap at weak coupling.
@@ -605,9 +605,7 @@ Let $w_n=\sum_{i\ge1}(\lambda_i/\lambda_0)^n=(1-p_0)/p_0$. (i) $w_n$ decreases i
 
 \begin{theorem}[A collision criterion for uniform clustering]\label{cu:thm:G}
 Fix a trajectory, $a\le a_*$, and let $\Lambda_s$ range over the cubic spatial tori. For $m>0$ consider
-\[
-(\mathrm Q_m)\qquad\text{for every }a\text{ and }\Lambda_s\text{ there is }n=n(a,\Lambda_s)\text{ with }q_n>\tfrac12\text{ and }\ \frac2{na}\operatorname{artanh}\sqrt{2q_n-1}\ \ge\ m .
-\]
+\fitd{(\mathrm Q_m)\qquad\text{for every }a\text{ and }\Lambda_s\text{ there is }n=n(a,\Lambda_s)\text{ with }q_n>\tfrac12\text{ and }\ \frac2{na}\operatorname{artanh}\sqrt{2q_n-1}\ \ge\ m .}
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
 \item $(\mathrm Q_m)$ implies $a^{-1}(E_1-E_0)\ge m$ on every $\Lambda_s$ and for every $a$. In the time-infinite state, for bounded gauge-invariant $F,G$ whose supports are separated by a time slab of physical width $t$,
 \[

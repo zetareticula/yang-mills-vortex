@@ -140,9 +140,7 @@ which is the lower bound. For the upper bound, by Lemma~\ref{w:lem:polar}(ii) an
 
 \begin{proposition}[Regular coarea off the polar singular set]\label{w:prop:globalrank}
 Let $\mathcal U_b=\{\det A_b\ne0\}$. This is an open set whose complement is a proper real-analytic subset of $SU(N)^{19}$, hence null for Haar measure and for every Wilson measure. On $\mathcal U_b$, the map $V_b=\Pi(A_b)$ is smooth as a map to $PSU(N)$, and locally as a map to $SU(N)$. Its derivative satisfies $\frac1{19}\le D_bD_b^*\le\frac1{19\,s_{\min}(A_b)^2}$. Consequently $Q$ is a submersion on $\bigcap_b\mathcal U_b$, and the coarea formula
-\[
-\int F\,d\Haar=\int\Big(\int_{Q^{-1}(V)}\frac{F}{J}\,d\mathcal H\Big)dV,\qquad J=\det(DQ\,DQ^*)^{1/2}\in\big[19^{-n_G|\mathscr B|/2},\ \textstyle\prod_b(19\,s_{\min}(A_b)^2)^{-n_G/2}\big],
-\]
+\fitd{\int F\,d\Haar=\int\Big(\int_{Q^{-1}(V)}\frac{F}{J}\,d\mathcal H\Big)dV,\qquad J=\det(DQ\,DQ^*)^{1/2}\in\big[19^{-n_G|\mathscr B|/2},\ \textstyle\prod_b(19\,s_{\min}(A_b)^2)^{-n_G/2}\big],}
 holds with no restriction to the good set.
 \end{proposition}
 \begin{proof}
@@ -477,7 +475,7 @@ On a symmetric torus in $d=4$, for every plaquette and every $\beta\ge1$,
 independently of the size of the torus.
 \end{lemma}
 \begin{proof}
-Let $H=\sum_p\sigma_p$, $\varphi(\beta)=\log\int e^{-\beta H}d\Haar\le0$, and $n_\ell$, $n_p$ the numbers of links and plaquettes, with $n_\ell/n_p=2/(d-1)$. By convexity, $\varphi(\beta/2)\ge\varphi(\beta)+\frac\beta2\langle H\rangle_\beta$, so $\frac\beta2\langle H\rangle_\beta\le-\varphi(\beta)$. The Ricci curvature of $SU(N)$ is $\frac N2>0$ (Lemma~\ref{w:lem:ricci}) and its diameter is at most $2\pi\sqrt N$, so Bishop--Gromov gives $\Haar(B_\varepsilon)\ge(\varepsilon/(2\pi\sqrt N))^{N^2-1}$. Restrict every link to $B_{\varepsilon}$ with $\varepsilon=\beta^{-1/2}$: then $d(U_p,\mathbf 1)\le4\varepsilon$ and $\sigma_p\le8\varepsilon^2/N$ by \eqref{w:eq:sigma}, so $\varphi(\beta)\ge-n_\ell(N^2-1)\big(\frac12\log\beta+\log(2\pi\sqrt N)\big)-8n_p/N$. All plaquettes are equivalent under the lattice symmetries, so $\langle\sigma_p\rangle=\langle H\rangle/n_p$.
+This is Lemma~\ref{w:lem:plaqenergy}, repeated for reference.
 \end{proof}
 
 \begin{lemma}[Site reflection positivity]\label{w:lem:siteRP}
@@ -923,6 +921,8 @@ By Bishop--Gromov ($\mathrm{Ric}\ge0$, $\operatorname{diam}SU(N)\le\pi\sqrt N\le
 \emph{Step 7.} Divide Step 3 by Step 6; $\beta\ge1$.
 \end{proof}
 
+\noindent Table~\ref{w:tab:fconaudit} goes through the steps of this proof.
+
 \begin{table}[ht]\centering\footnotesize
 \caption{Audit of the proof of Theorem~\ref{w:thm:Fcon}. Each inequality was also checked numerically (\S\ref{w:app:numerics}).}\label{w:tab:fconaudit}
 \begin{tabular}{@{}lll@{}}\toprule
@@ -1237,9 +1237,7 @@ Write $S=\sum_r(z^{\varphi_r}-1)$. If exactly one $\varphi_r\ne0$, then $|S|=|z^
 \]
 which is supported on $\operatorname{supp}\delta m\cap R$ and is multiplicative over disjoint regions. It equals $1$ if $\delta m=0$ on $R$. It carries no centre phase.
 \item \emph{First obstruction: a nonzero strip flux can change the marking.} Let $U$ be coincident at $b$, meaning all $g_{b,r}$ are equal, and let $\varphi\not\equiv0$. Then
-\[
-|A_b(U^m)-g_{b,0}(U^m)|=\frac{\sqrt N}{19}\Big|\sum_r(z^{\varphi_r}-1)\Big|\ \ge\ \frac{\sqrt N}{19}\,\Delta_N,\qquad\Delta_N=\min\Big\{2\sin\frac\pi N,\ 4\sin^2\frac\pi N\Big\},
-\]
+\fitd{|A_b(U^m)-g_{b,0}(U^m)|=\frac{\sqrt N}{19}\Big|\sum_r(z^{\varphi_r}-1)\Big|\ \ge\ \frac{\sqrt N}{19}\,\Delta_N,\qquad\Delta_N=\min\Big\{2\sin\frac\pi N,\ 4\sin^2\frac\pi N\Big\},}
 and $\Delta_N$ is the exact minimum over nonzero patterns (Lemma~\ref{w:lem:rootmin}). This exceeds $\delta_N=\frac1{4N}$ exactly for $2\le N\le68$. In that range $S_m$ maps every coincident good bond with $\varphi\not\equiv0$ to a bad bond, and no character and no positive weight represents this: the marked state $\widehat V_b$ changes from $SU(N)$ to $\star$. For a single nonzero flux the bound is $\frac{2\sqrt N}{19}\sin\frac\pi N>\delta_N$ for every $N\ge2$.
 \end{enumerate}
 \end{theorem}
@@ -1448,9 +1446,7 @@ The isometry and coarea statements are Theorem~\ref{w:thm:equivariance}(iii), si
 E\circ\psi(X)=\frac1{2N}\langle X,MX\rangle+E_4(X)+R_6(X),\qquad|R_6(X)|\le C_6|X|^6\ \ (|X|\le\rho_0),
 \]
 with
-\[
-E_4(X)=-\frac1{24N}\Big[\sum_{r\sim s}\big(|[X_r,X_s]|^2+\Tr(X_r-X_s)^4\big)+\sum_ra_r\Tr X_r^4\Big]-\frac1{6N}\Big\langle\sum_ra_rX_r,\Big(\frac1{19}\sum_sX_s^3\Big)_0\Big\rangle .
-\]
+\fitd{E_4(X)=-\frac1{24N}\Big[\sum_{r\sim s}\big(|[X_r,X_s]|^2+\Tr(X_r-X_s)^4\big)+\sum_ra_r\Tr X_r^4\Big]-\frac1{6N}\Big\langle\sum_ra_rX_r,\Big(\frac1{19}\sum_sX_s^3\Big)_0\Big\rangle .}
 There is no cubic term.
 \item \emph{Reference.} $\lambda_{\min}(M_T)=4$ (Lemma~\ref{w:lem:flatcoerc}) and $\operatorname{tr}M_T^{-1}=3.1155\ldots$ on the $18$-dimensional space. The Gaussian reference $\gamma_\beta$ on $T$ has covariance $\frac N\beta M_T^{-1}\otimes\mathbf 1_{\mathfrak{su}(N)}$ and normalization $(2\pi N/\beta)^{9n_G}\det(M_T)^{-n_G/2}$. The pulled-back fibre measure is $J_\psi(X)\,dX$, with $J_\psi$ even and analytic, $J_\psi(X)=J_\psi(0)(1+O(|X|^2))$. The minimizer $u\equiv\mathbf 1$ is the unique zero of $E$ on $\mathcal F$ and is nondegenerate.
 \item \emph{First activity beyond the reference.} The first nontrivial activity is $-\beta E_4$, supported on the whole block. Writing $\kappa_4=\sup_{X\in T,\,|X|=1}|E_4(X)|$,
@@ -1627,9 +1623,7 @@ with $\tau(X)$ the length of the shortest tree in the block graph spanning $X$, 
 \item \emph{Private layout.} If $L\ge6$ with parity-alternating heights, no plaquette contains two selected links (Lemma~\ref{w:lem:privfactor}(i)). Then $\mathcal C_\Lambda\equiv0$ and even $(\mathcal M_{\mathrm{diag}})_{bb}=6\cdot\mathbf 1$. The constrained covariance is exactly block diagonal, and the whole inter-block coupling resides in the environment measure $\mu_W$.
 \item \emph{Dynamic environment: exact zero modes.} If the links of $W$ near the blocks are also dynamic, the full Hessian on the fibre vanishes on $\{X=d\omega:\ \omega\in\mathfrak{su}(N)^{\text{sites}},\ \omega=0\text{ at coarse sites}\}$. Path holonomies between coarse sites, and hence the fibre, are invariant under such gauge transformations. This space has dimension $n_G\cdot\#\{\text{non-coarse sites}\}$, so the $19$-path constraints remove none of the interior gauge directions.
 \item \emph{Gauge fixing does not give decay.} Fixing the links of a maximal tree to $\mathbf 1$ is exact for Haar measure (Jacobian $1$) and removes the zero modes of (iii). The resulting flat quadratic form is the lattice Maxwell form on the cotree links, restricted by the linearized $19$-path constraints. Without the constraints its smallest eigenvalue on a box of side $R$ is at most $c/R^2$. To see this, take a smooth divergence-free test field $X$ and note that the tree-gauge representative $X+d\omega$ has the same energy and norm at least $|P_{\mathrm{coex}}X|$. So uniform coercivity of the dynamic-environment Gaussian must come from the constraints themselves, through a block Poincaré inequality
-\[
-\textup{(BP$_\ell$)}\qquad\sum_p|dX|_p^2\ \ge\ c_\ell\,|X|^2\quad\text{for coexact }X\text{ with vanishing linearized }19\text{-path averages},
-\]
+\fitd{\textup{(BP$_\ell$)}\qquad\sum_p|dX|_p^2\ \ge\ c_\ell\,|X|^2\quad\text{for coexact }X\text{ with vanishing linearized }19\text{-path averages},}
 with $c_\ell>0$ independent of the volume. Gauge integration does not supply (BP$_\ell$). It is the analogue, for $19$-path averages, of Ba\l{}aban's propagator bounds for averaged holonomies. Its linearized form, at and near the flat configuration, is proved below in Theorem~\ref{w:thm:BP} and Proposition~\ref{w:prop:BPnearflat}, with the gauge part handled nonlinearly by Theorem~\ref{w:thm:gaugeorbit}.
 \end{enumerate}
 \end{proposition}
@@ -1704,7 +1698,7 @@ By left equivariance of $\Pi$ (Lemma~\ref{w:lem:polar}(i)), $\Pi(\bar A(\psi(X))
 
 \emph{Gradient.} $|\partial_X\sigma_p|\le|U_p-\mathbf 1|/N$, and each line lies in $6$ plaquettes. Orthogonal projection onto $T$ does not increase the norm, so $\|\nabla F(0)\|_\infty\le G:=(6\sqrt{19}/N)\kappa$, with $\kappa=(2N\theta_1)^{1/2}$.
 
-\emph{Coercivity with no criticality assumed.} $D^2F(0)[Y,Y]=\mathrm{Hess}_{\mathrm{amb}}E[Y,Y]+\sum_r\langle\nabla_rE,D^2k(0)[Y,Y]\rangle$. Theorem~\ref{w:thm:envcov}(i)--(ii) hold at every point, so $N\,\mathrm{Hess}_{\mathrm{amb}}E\ge m_0-18\kappa$. With $\kappa_1=P_1/\sqrt{19}$ and $\kappa_2=(P_1+P_2)/19$, the second term is at most $\sqrt{19}|\nabla_bE|\kappa_2$. Hence $H:=N\,D^2F(0)\ge m:=m_0-(18+114\kappa_2)\kappa$. Its cross blocks satisfy $S\le2(1+3\kappa)$, by Theorem~\ref{w:thm:envcov}(iv), which does not use criticality.
+\begin{sloppypar}\emph{Coercivity with no criticality assumed.} $D^2F(0)[Y,Y]=\mathrm{Hess}_{\mathrm{amb}}E[Y,Y]+\sum_r\langle\nabla_rE,D^2k(0)[Y,Y]\rangle$. Theorem~\ref{w:thm:envcov}(i)--(ii) hold at every point, so $N\,\mathrm{Hess}_{\mathrm{amb}}E\ge m_0-18\kappa$. With $\kappa_1=P_1/\sqrt{19}$ and $\kappa_2=(P_1+P_2)/19$, the second term is at most $\sqrt{19}|\nabla_bE|\kappa_2$. Hence $H:=N\,D^2F(0)\ge m:=m_0-(18+114\kappa_2)\kappa$. Its cross blocks satisfy $S\le2(1+3\kappa)$, by Theorem~\ref{w:thm:envcov}(iv), which does not use criticality.\end{sloppypar}
 
 \emph{Inverse.} Theorem~\ref{w:thm:CT} with $\alpha'=0$ gives
 \[
@@ -1885,7 +1879,7 @@ Partition $\Lambda_n$ into cells $x_c+\{0,\dots,L-1\}^4$, with $x_c$ coarse. For
 \item if $y$ lies in the same cell, $(X-d\omega')(e)=\oint_{p_x\,e\,p_y^{-1}}X$;
 \item if $y$ lies in the cell of $y_c=x_c+L\hat\nu$, then $(X-d\omega')(e)=\int_{p_x}X+X_e-\int_{p_y}X$. Subtract $(DQX)_{(x_c,y_c)}=\frac1{19}\sum_r\int_{\gamma_r}X=0$. This gives $(X-d\omega')(e)=\frac1{19}\sum_r\oint_{\ell_{e,r}}X$, with $\ell_{e,r}=p_x\,e\,p_y^{-1}\gamma_r^{-1}$ closed.
 \end{itemize}
-Each closed loop bounds the explicit integer $2$-chain obtained as the cone from $x_c$ by axial ribbons, so $\oint_\ell X=\sum_p a_{\ell,p}(dX)_p$ by discrete Stokes. Let $\bar a_e$ be the $r$-average of the chains. By Cauchy--Schwarz, $|(X-d\omega')(e)|^2\le|\bar a_e|_1\sum_p|\bar a_{e,p}||dX_p|^2$. Summing over $e$ gives the bound with $c_L=\max_p\sum_e|\bar a_e|_1|\bar a_{e,p}|$. The chains live in the universal cover, so the argument holds for every $n\ge1$. By periodicity the maximum runs over plaquette classes mod $L$. It was computed exactly in rational arithmetic, after checking $\partial(\text{chain})=\text{loop}$ for all $2268$ ($L=3$) and $5632$ ($L=4$) loops (\texttt{stokes\_const.py}). The constant is exact; the computation is an enumeration, not a floating-point estimate.
+\begin{sloppypar}Each closed loop bounds the explicit integer $2$-chain obtained as the cone from $x_c$ by axial ribbons, so $\oint_\ell X=\sum_p a_{\ell,p}(dX)_p$ by discrete Stokes. Let $\bar a_e$ be the $r$-average of the chains. By Cauchy--Schwarz, $|(X-d\omega')(e)|^2\le|\bar a_e|_1\sum_p|\bar a_{e,p}||dX_p|^2$. Summing over $e$ gives the bound with $c_L=\max_p\sum_e|\bar a_e|_1|\bar a_{e,p}|$. The chains live in the universal cover, so the argument holds for every $n\ge1$. By periodicity the maximum runs over plaquette classes mod $L$. It was computed exactly in rational arithmetic, after checking $\partial(\text{chain})=\text{loop}$ for all $2268$ ($L=3$) and $5632$ ($L=4$) loops (\texttt{stokes\_const.py}). The constant is exact; the computation is an enumeration, not a floating-point estimate.\end{sloppypar}
 \end{proof}
 
 \begin{remark}[Numerical spectrum, not used in proofs]\label{w:rem:BPnum}
@@ -2003,8 +1997,8 @@ All the cited proofs are linear or use only Haar invariance and the polar map. F
 \paragraph{The nonlinear transverse inequality.} We now pass from the Hessian to the Wilson action itself, on the full nonlinear fibre $\{Q(U)=V\}$, with every link fluctuating. Notation:
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item $S_W(U)=\sum_p\sigma(U_p)$, where $|U_p-\mathbf 1|_{\mathrm{HS}}^2=2N\sigma(U_p)$. All norms are Hilbert--Schmidt.
-\item \emph{Gauge convention.} $(g\cdot U)_{xy}=g_xU_{xy}g_y^{-1}$. For a path $p=(x_0,\dots,x_m)$, $\operatorname{hol}(p)=U_{x_0x_1}\cdots U_{x_{m-1}x_m}$, so that $\operatorname{hol}_{g\cdot U}(p)=g_{x_0}\operatorname{hol}_U(p)g_{x_m}^{-1}$. By Lemma~\ref{w:lem:polar}(i), $Q_b(g\cdot U)=g_{x}Q_b(U)g_{x+L\hat\mu}^{-1}$, and $\det A_b$ is unchanged. So $g$ preserves the fibre $\{Q=V\}$ if and only if $g|_{\mathrm{coarse}}$ lies in $\operatorname{Stab}(V)=\{k:k_xV_bk_y^{-1}=V_b\ \forall b\}$. This group always contains $\mathcal G_0=\{g:g=\mathbf 1\text{ at coarse sites}\}$ and the constant central elements.
-\item \emph{Quotient distance.} $\operatorname{dist}_{\mathcal G_0}(U,F)=\min_{g\in\mathcal G_0}\big(\sum_e|(g\cdot U)_e-F_e|^2\big)^{1/2}$, the chordal distance. $\mathcal G_0$ acts by isometries and is compact, so the minimum is attained and equals the distance between the orbits $\mathcal G_0U$ and $\mathcal G_0F$. For $SU(2)$ the geodesic distance is at most $\frac\pi2$ times the chordal one.
+\item \begin{sloppypar}\noindent \emph{Gauge convention.} $(g\cdot U)_{xy}=g_xU_{xy}g_y^{-1}$. For a path $p=(x_0,\dots,x_m)$, $\operatorname{hol}(p)=U_{x_0x_1}\cdots U_{x_{m-1}x_m}$, so that $\operatorname{hol}_{g\cdot U}(p)=g_{x_0}\operatorname{hol}_U(p)g_{x_m}^{-1}$. By Lemma~\ref{w:lem:polar}(i), $Q_b(g\cdot U)=g_{x}Q_b(U)g_{x+L\hat\mu}^{-1}$, and $\det A_b$ is unchanged. So $g$ preserves the fibre $\{Q=V\}$ if and only if $g|_{\mathrm{coarse}}$ lies in $\operatorname{Stab}(V)=\{k:k_xV_bk_y^{-1}=V_b\ \forall b\}$. This group always contains $\mathcal G_0=\{g:g=\mathbf 1\text{ at coarse sites}\}$ and the constant central elements.\end{sloppypar}
+\item \begin{sloppypar}\noindent \emph{Quotient distance.} $\operatorname{dist}_{\mathcal G_0}(U,F)=\min_{g\in\mathcal G_0}\big(\sum_e|(g\cdot U)_e-F_e|^2\big)^{1/2}$, the chordal distance. $\mathcal G_0$ acts by isometries and is compact, so the minimum is attained and equals the distance between the orbits $\mathcal G_0U$ and $\mathcal G_0F$. For $SU(2)$ the geodesic distance is at most $\frac\pi2$ times the chordal one.\end{sloppypar}
 \item Cells $x_c+\{0,\dots,L-1\}^4$ are as in Theorem~\ref{w:thm:BP}. A link is \emph{intra-cell} if both ends lie in one cell. Otherwise it is \emph{crossing}, and it then joins the cell of $x_c$ to that of $x_c+L\hat\nu$; we assign it to the bond $b=(x_c,x_c+L\hat\nu)$.
 \item The \emph{cell-constant embedding} of $V$ is $F_V$: it is $\mathbf 1$ on intra-cell links and $V_b$ on every crossing link assigned to $b$. It is a comparison configuration and in general \emph{not} in the fibre. Of the $19$ paths of $b$, the $7$ with $r\in\{0,1\}^3$ have holonomy $V_b$ in $F_V$. Each of the other $12$ leaves the cell through a crossing link of a neighbouring bond, so its holonomy is a coarse path with the endpoints of $b$, with three factors for nine of them and five for the other three. Hence $Q_b(F_V)=\Pi\big(\frac1{19}(7V_b+\sum_{12}\mathrm{coarse\ paths})\big)$, which equals $V_b$ when $V$ is coarse-flat but not in general. With cells centred at the coarse sites all $19$ paths have holonomy $V_b$, and the embedding lies in the fibre for every $V$ (Lemma~\ref{pf:lem:ref}).
 \item $\mathcal M_{\mathrm{flat},V}$ is the set of flat configurations in the fibre over $V$.
@@ -2599,7 +2593,7 @@ Let the ordered event of a block be $\{\sigma(\widetilde W_C)\le\delta$ for all 
 \end{itemize}
 None of these supplies the entropy deficit of ordered configurations at the physical scale, which is what (FE$_\ell$) quantifies.
 \end{itemize}
-(FE$_\ell$) is therefore neither proved nor refuted. The precise missing estimate is a lower bound on the free-energy cost of imposing smoothed order at the physical scale, $-\frac1{n_{\mathrm{blocks}}}\log\mu(\text{all blocks ordered})\ge c>0$.
+\begin{sloppypar}(FE$_\ell$) is therefore neither proved nor refuted. The precise missing estimate is a lower bound on the free-energy cost of imposing smoothed order at the physical scale, $-\frac1{n_{\mathrm{blocks}}}\log\mu(\text{all blocks ordered})\ge c>0$.\end{sloppypar}
 \end{remark}
 
 \paragraph{\textup{(FE$_\ell$)} attacked directly: what makes a physical-scale free energy extensive.} Throughout, $L=3$, $N=2$ where numbers are given, and the torus has an even number of blocks at every scale used. Let $V^{(k)}$ be the $k$-fold $19$-path field, on the coarse lattice $3^k\Z^4$ with spacing $\ell=3^ka$.
@@ -2788,7 +2782,7 @@ Let $T$ be a finite set of \emph{distinct} fine plaquettes, $\varrho_p$ nontrivi
 \[
 \E[F_T\mid Q=W]\;=\;d_\varrho^{-2}\,|\rho_\varrho|^4\,\chi_\varrho\big(W_P^{\epsilon_T}\big),\qquad W_P=W_{b_1}W_{b_2}W_{b_3}^{-1}W_{b_4}^{-1},
 \]
-with $\epsilon_T=\pm1$ depending on the class. The number $s_{\mu\nu}$ of such strips attached to a coarse plaquette in the plane $(\mu,\nu)$ is $2,4,6,6,8,10$ for $(\mu,\nu)=(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)$ respectively.
+\begin{sloppypar}with $\epsilon_T=\pm1$ depending on the class. The number $s_{\mu\nu}$ of such strips attached to a coarse plaquette in the plane $(\mu,\nu)$ is $2,4,6,6,8,10$ for $(\mu,\nu)=(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)$ respectively.\end{sloppypar}
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -2922,7 +2916,7 @@ Theorem~\ref{w:thm:cumcancel}, Corollary~\ref{w:cor:cumulants} and Theorem~\ref{
 \hline
 \textbf{Layer} & \textbf{Hypotheses} & \textbf{Depends on} & \textbf{Status}\\\hline
 (A) Conditional-moment identities & Any $N\ge2$; the $19$-path map; no coupling constant enters & Haar invariance; Lemma~\ref{w:lem:condstruct} (private links, independence of the $R_b$, conjugation invariance, $\E\varrho(R_{b,r})=\rho_\varrho\mathbf1$) & proved\\
-(B) Combinatorial classification & Windowless exact model of the $19$-path map; triples of plaquettes meeting condition N1 & exhaustive search modulo $3\mathbb Z^4$ and symbolic Haar gluing, \texttt{numerics/character/certificate.py}; (i)--(iii) also have hand proofs & computer-assisted, finite, reproducible\\
+(B) Combinatorial classification & Windowless exact model of the $19$-path map; triples of plaquettes meeting condition N1 & exhaustive search modulo $3\mathbb Z^4$ and symbolic Haar gluing, \texttt{numerics/ character/ certificate.py}; (i)--(iii) also have hand proofs & computer-assisted, finite, reproducible\\
 (C) Taylor coefficients of the effective action & Formal series in $\beta$; $N\ge2$ & (A), (B); Corollary~\ref{w:cor:cumulants} & proved as an identity between cumulants; as an expansion it is as rigorous as (D)\\
 (D) Convergent first-step polymer expansion & $\beta\le5.99\times10^{-5}$ (for the explicit constants); one step & (A), (B), the finite counts $\Delta=1072$, $|P_b|=84$ (\texttt{degree.py}), Kotecký--Preiss & proved for one step; constants computer-assisted\\
 (E) One-step contraction & as (D) & (D) & proved for one step; \textbf{no iteration is claimed}\\\hline

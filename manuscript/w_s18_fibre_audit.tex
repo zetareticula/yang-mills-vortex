@@ -58,7 +58,7 @@ For the good set $r\ge\frac34$ of Remark~\ref{fa:rem:numerics} the condition rea
 
 \begin{proposition}[Coarea normalization]\label{fa:prop:coarea}
 For $f\ge0$ on $SU(2)^{19}$,
-$\int f\,dg=\int_{SU(2)}dV\int_{\mathcal F_V}f\,J_\Phi^{-1}\,d\sigma_V$, and $\int_{\mathcal F_V}J_\Phi^{-1}\,d\sigma_V=c$ for every $V$, where $c=\operatorname{vol}(SU(2))^{18}$ in the metric of the convention above. The fibre-conditioned law is $\nu_V=J_\Phi^{-1}\sigma_V/c$.
+\begin{sloppypar}$\int f\,dg=\int_{SU(2)}dV\int_{\mathcal F_V}f\,J_\Phi^{-1}\,d\sigma_V$, and $\int_{\mathcal F_V}J_\Phi^{-1}\,d\sigma_V=c$ for every $V$, where $c=\operatorname{vol}(SU(2))^{18}$ in the metric of the convention above. The fibre-conditioned law is $\nu_V=J_\Phi^{-1}\sigma_V/c$.\end{sloppypar}
 \end{proposition}
 \begin{proof}
 The first identity is the coarea formula. Left multiplication by $h\in SU(2)$ is an isometry with $\Phi(hg)=h\Phi(g)$ and $J_\Phi$ invariant; $SU(2)$ acts transitively, so the inner integral is independent of $V$. Taking $f=1$ gives $\operatorname{vol}(SU(2))\cdot c=\operatorname{vol}(SU(2))^{19}$.
@@ -114,16 +114,16 @@ The argument uses $\operatorname{Var}_\mu f\le(\sup d\mu/d\nu)\operatorname{Var}
 The following is the source text, with the quantifiers made explicit.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{\hlink{w:def:P1unif}{(P1$'_{\mathrm{unif}}$)}} (Definition~\ref{w:def:P1unif}; it was \hlink{w:hyp:P1}{(P1$'$)} when this audit was made). For $a\le a_*$ on the trajectory, every periodic $\Lambda$ with sides multiples of $\ell$, and every family of at most two $F_1,F_2\in\mathcal A$ with complex sources satisfying $\sum_{i:\,\mathrm{supp}F_i\cap R(v)\ne\varnothing}|J_i|\,\|F_i\|_\infty\le r$ for every block $v$: $\log Z(J)=E_\Lambda+\sum_X\Phi(X;J)$, where $X$ runs over connected sets of blocks of $\Lambda_\ell$, $E_\Lambda$ does not depend on $J$, $\Phi(X;\cdot)$ is analytic and depends only on the links of $R(X)$ and on the $J_i$ with $\mathrm{supp}F_i\cap R(X)\ne\varnothing$, and $\sup_J\sum_{X\ni v}|\Phi(X;J)|e^{b|X|}\le a_0$, the supremum over sources satisfying the budget. The constants $a_0,b,r$ are independent of $a$ and of the torus.
-\item \textbf{\hlink{w:hyp:P2}{(P2)}} (\texttt{w\_s9\_rg.tex}, lines 240--245). For every $X$ and every $m\in C^1(\Lambda;\mathbb Z_N)$ with $\delta m=0$ on all plaquettes of $R(X)$,
+\item \textbf{\hlink{w:hyp:P2}{(P2)}} (\S\ref{w:sec:rg}). For every $X$ and every $m\in C^1(\Lambda;\mathbb Z_N)$ with $\delta m=0$ on all plaquettes of $R(X)$,
 \[
 \Phi\big(X;(z^{q_i(m)}J_i)_i\big)=\Phi(X;J),\qquad q_i(m)=\text{phase exponent of }F_i\text{ under }U\mapsto z^mU .
 \]
-\item \textbf{Charged part} (\texttt{w\_s9\_rg.tex}, line 209).
+\item \textbf{Charged part} (\S\ref{w:sec:rg}).
 \[
 \Phi^{\mathrm{ch}}(X;J)=\Phi_{\mathrm{fr}}(X;J)-N^{-1}\sum_{s\in\mathbb Z_N}\Phi_{\mathrm{fr}}(X;z^sJ)=\sum_{j\not\equiv0}J^j\Phi_j(X).
 \] The neutral part is $\Phi_{\mathrm{fr}}-\Phi^{\mathrm{ch}}$ (not named in the source).
-\item \textbf{Block activity} (\texttt{w\_s13\_stencil.tex}, lines 1175--1182). $a'(V)=\int_{\mathcal F(V)}K(V,d\xi)\mathcal A(V,\xi)$; Ward identity $a'(V^m)=\kappa_\partial(m)\chi(m)a'(V)$ under (K1)--(K4). Corollary~\ref{w:cor:ward} verifies (K1)--(K3) with $\kappa_\partial\equiv1$ for the conditional block kernels given $W$ when all strip fluxes vanish; the lift to the activities of a connected expansion is not verified (Remark~\ref{fa:rem:lift}).
-\item \textbf{Activity norm (ES)} (\texttt{w\_s14\_P1.tex}, line 413). For finite families with $\|F_i\|_\infty\le1$ and $\sup_B\sum_{i:S(F_i)\ni B}|J_i|e^{\kappa|S(F_i)|}\le r$: $\log\int e^{-H_\Psi+\sum J_iF_i}=E_\Lambda+\sum_Y\Phi(Y;J)$ with $\sup_v\sum_{Y\ni v}\sup_J|\Phi(Y;J)|e^{b|Y|}\le a_0$. (ES) does not contain \hlink{w:hyp:P2}{(P2)}.
+\item \textbf{Block activity} (\S\ref{w:sec:stencil}). $a'(V)=\int_{\mathcal F(V)}K(V,d\xi)\mathcal A(V,\xi)$; Ward identity $a'(V^m)=\kappa_\partial(m)\chi(m)a'(V)$ under (K1)--(K4). Corollary~\ref{w:cor:ward} verifies (K1)--(K3) with $\kappa_\partial\equiv1$ for the conditional block kernels given $W$ when all strip fluxes vanish; the lift to the activities of a connected expansion is not verified (Remark~\ref{fa:rem:lift}).
+\item \begin{sloppypar}\noindent \textbf{Activity norm (ES)} (\S\ref{w:sec:FS}). For finite families with $\|F_i\|_\infty\le1$ and $\sup_B\sum_{i:S(F_i)\ni B}|J_i|e^{\kappa|S(F_i)|}\le r$: $\log\int e^{-H_\Psi+\sum J_iF_i}=E_\Lambda+\sum_Y\Phi(Y;J)$ with $\sup_v\sum_{Y\ni v}\sup_J|\Phi(Y;J)|e^{b|Y|}\le a_0$. (ES) does not contain \hlink{w:hyp:P2}{(P2)}.\end{sloppypar}
 \end{itemize}
 Source status: the names $N_{\ell,a,\Lambda}$ and $\mathrm{ChargedActivity}$ do not occur in the source. The statement of Theorem~\ref{w:thm:A} is reconstructed from its proof. The convention for ``plaquettes of $R(X)$'' is not stated in the hypothesis itself; Remark~\ref{fa:rem:convention} fixes it from the proofs that use it. \hlink{w:hyp:P2}{(P2)} is exact for the bare Wilson action; at physical scale $\ell$ it is an open hypothesis.
 \end{remark}
@@ -147,7 +147,7 @@ where $c$ bounds the number of blocks of side $\ell$ meeting a unit-length piece
 \noindent Under \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} the same steps give Theorem~A(c), with the same area rate and prefactor $r^{-1}a_0(K^2e^b)^{n_C}$.
 
 \begin{remark}[What the estimate controls]\label{fa:rem:controls}
-The argument controls: (i) each individual $\partial_J\Phi(X;0)$, which vanishes identically for non-spanning $X$; (ii) sums over families $\{X\ni v\}$, through the norm in \hlink{w:hyp:P1}{(P1$'$)}; (iii) the one-point function $\langle W_R(C)\rangle$. The exponential rate comes only from the norm summed over families. Individual terms carry no exponential decay in $A'$ on their own. Covariances are controlled by the same mechanism through the mixed derivative $\partial_{J_F}\partial_{J_G}\log Z$; this gives the flux bound of \texttt{w\_s10\_main.tex} (line 222) with $|\mathsf X|\ge L_3(t-a)/\ell^2$.
+The argument controls: (i) each individual $\partial_J\Phi(X;0)$, which vanishes identically for non-spanning $X$; (ii) sums over families $\{X\ni v\}$, through the norm in \hlink{w:hyp:P1}{(P1$'$)}; (iii) the one-point function $\langle W_R(C)\rangle$. The exponential rate comes only from the norm summed over families. Individual terms carry no exponential decay in $A'$ on their own. Covariances are controlled by the same mechanism through the mixed derivative $\partial_{J_F}\partial_{J_G}\log Z$; this gives the flux bound of \S\ref{w:sec:main} with $|\mathsf X|\ge L_3(t-a)/\ell^2$.
 \end{remark}
 
 \subsection{Support conventions, disk fillings and the marked field}
@@ -231,7 +231,7 @@ If \hlink{w:hyp:P2}{(P2)} holds with $R(X)$ replaced by $R^{d}(X)$, Step 2 of Pr
 \item \emph{Fixed from the source:} the plaquette convention and the connectedness amendment of \hlink{w:hyp:P2}{(P2)} (Remark~\ref{fa:rem:convention}); the relation between the two sets called $R_b$ (Remark~\ref{fa:rem:Rb}).
 \item \emph{Proved, conditional:} Proposition~\ref{fa:prop:coarse} (coarse influence $\tanh(\Delta/2)$) on hypotheses (a),(b); Proposition~\ref{fa:prop:spanning} on \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} at scale $\ell$; Remark~\ref{fa:rem:coverconseq} on \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} for $R^{d}(X)$.
 \item \emph{Computer-certified:} the minimization and sampling checks of the spectral bounds.
-\item \emph{Open:} \hlink{w:hyp:P2}{(P2)} at physical scale, equivalently the lift of Remark~\ref{fa:rem:lift}(iv); the Poincar\'e constant $C_P(\nu_V)$; fibre-internal mixing, which is not claimed; the plaquette-holonomy representation of the bad indicator (Remark~\ref{fa:rem:star}); the within-block conditioning question of Remark~\ref{fa:rem:relation}; hypotheses (a),(b) of Proposition~\ref{fa:prop:coarse} in the $\Omega_0$ form; the $SU(N)$ fibre Gram and coarea bounds; the constant $456$ in the covariance bound of \texttt{n\_geom.tex} (line 136), to be re-derived against $e^{\osc}$; the spanning-cost bound $F(\Sigma)\ge\sigma|\Sigma|-C(\partial\Sigma)$ (\texttt{n\_register.tex}, item 4).
+\item \emph{Open:} \hlink{w:hyp:P2}{(P2)} at physical scale, equivalently the lift of Remark~\ref{fa:rem:lift}(iv); the Poincar\'e constant $C_P(\nu_V)$; fibre-internal mixing, which is not claimed; the plaquette-holonomy representation of the bad indicator (Remark~\ref{fa:rem:star}); the within-block conditioning question of Remark~\ref{fa:rem:relation}; hypotheses (a),(b) of Proposition~\ref{fa:prop:coarse} in the $\Omega_0$ form; the $SU(N)$ fibre Gram and coarea bounds; the constant $456$ in the covariance bound of \S\ref{sec:geomstruct}, to be re-derived against $e^{\osc}$; the spanning-cost bound $F(\Sigma)\ge\sigma|\Sigma|-C(\partial\Sigma)$ (\S\ref{sec:register}).
 \end{itemize}
 \end{remark}
 

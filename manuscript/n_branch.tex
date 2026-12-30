@@ -1,0 +1,55 @@
+\subsection[The unconditional branch: from $\R^4$ to $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$]{The unconditional branch: from $\R^4$ to $\R^{1,3}$, and from $\R^4$ through $W^{1,4}$ to $\mathbb{CP}^{N-1}$}\label{ub:sec}
+\ainote K.~Whitford-Pollard asked for one branch of the paper that uses no hypothesis and leads from $\R^4$ to these spaces. It has two arms, and they start from the same object, the lattice theory with its twists.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,b/.style={draw,rounded corners=2pt,align=center,inner sep=4pt}]
+\node[b] (r4) at (0,0) {$\R^4$\\ limits along $\beta_k$};
+\node[b] (r13) at (6.6,0.9) {$\R^{1,3}$\\ real time, energy, gap};
+\node[b] (w) at (4.0,-1.1) {$W^{1,4}$\\ fields at critical scaling};
+\node[b] (cp) at (10.2,-1.1) {$\mathbb{CP}^{N-1}$\\ twist as a charge};
+\draw[->] (r4)--(r13) node[midway,above,sloped] {Thm.~\ref{ub:real}};
+\draw[->] (r4)--(w);
+\draw[->] (w)--(cp) node[midway,above] {Thm.~\ref{ub:cp}};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{1. From $\R^4$ to $\R^{1,3}$.} Let $N$ be prime and $\beta_k$ the couplings of Theorem~\ref{rt2:thm}, with lengths in units of the box. Let $S$ be a subsequential limit of the expectations of all finite products of the averaged loops $F_f$ of Theorem~\ref{xr:cont}, in the infinite-volume states of Theorem~\ref{rt2:thm}(ii).
+\begin{theorem}[Real time]\label{ub:real}
+Such limits exist. $S$ is invariant under all translations of $\R^4$ and under the hypercubic group, and it is reflection positive. On the reconstructed Hilbert space $\mathscr H$ there are commuting self-adjoint operators $H$ and $\mathbf P=(P_1,P_2,P_3)$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $U(t,\mathbf x)=e^{i(tH-\mathbf x\cdot\mathbf P)}$ is a strongly continuous unitary representation of the translations of $\R^{1,3}$, and the cubic group acts unitarily, commutes with $H$ and rotates $\mathbf P$;
+\item $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ with $m_*>0$, and the vacuum $\Omega$ is the only vector of energy $0$;
+\item for $A,B\in\mathscr H$ the function $t\mapsto\langle A,e^{itH}B\rangle$ is the boundary value of $z\mapsto\langle A,e^{izH}B\rangle$, analytic for $\operatorname{Im}z>0$, whose values at $z=is$ are the Euclidean correlations, and $|\langle A,e^{-sH}B\rangle-\langle A,\Omega\rangle\langle\Omega,B\rangle|\le\|A\|\,\|B\|\,e^{-m_*s}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Limits and symmetry.} The products are bounded, and $f\mapsto F_f$ is continuous from $L^1(G)$ to the sup norm, uniformly in $k$. $C_c(G)$ is separable in $L^1$, so a diagonal subsequence converges for all $f$. The state at $\beta_k$ is invariant under $2^{-k}\Z^4$ and the hypercubic group. For $h\in\R^4$ take $h_k\in2^{-k}\Z^4$, $h_k\to h$; $\|F_{hf}-F_{h_kf}\|_\infty\le\|hf-h_kf\|_1\to0$, so $S$ is invariant under $h$. Reflection positivity in $x_0=0$ for observables at positive distance is a closed condition.
+
+\emph{The operators.} Time translations by $s\ge0$ act on the classes of positive-time observables as symmetric contractions, a semigroup, strongly continuous because $\|F_{hf}-F_f\|_\infty\to0$ for $h\to0$. So they are $e^{-sH}$ with $H=H^*\ge0$. Spatial translations and the cubic group act isometrically and invertibly and commute with the reflection. They give unitary groups, strongly continuous for the same reason, and Stone's theorem gives $\mathbf P$. The translations commute, so the spectral families do. This is (i). (ii) $\|e^{-sH}|_{\Omega^\perp}\|\le e^{-m_*s}$ for dyadic $s$ passes to the limit from the uniform gap of Theorem~\ref{rt2:thm}(ii), as in Proposition~\ref{w:prop:limits}(b). (iii) is the spectral theorem.
+\end{proof}
+\noindent No comparison of lattices, no rate for $\beta_k$ and no bound on a susceptibility is used. The theorem holds also if $\mathscr H=\C\Omega$. That there is more is $(\mathfrak C4)$, and Proposition~\ref{co:finite} says how to check it. The boosts of $\R^{1,3}$ need the rotations of $\R^4$: if $(\mathfrak U)$ of \S\ref{co:sec} holds, $S$ is invariant under $SO(4)$, and the theorem of Fr\"ohlich, Osterwalder and Seiler \cite{FOS83} on virtual representations is the tool that continues them to the Poincar\'e group.
+
+\paragraph{2. From $\R^4$ through $W^{1,4}$ to $\mathbb{CP}^{N-1}$.} In four dimensions $\int|\nabla p|^4$ and $\int|F|^2$ do not change under a change of scale, so $W^{1,4}$ is the critical space for a field $p$ with values in a compact manifold. Let $\mathbb T$ be a flat torus with sides $\ell_1,\dots,\ell_4$ and $P$ a principal $PSU(N)$ bundle on it with 't~Hooft flux $d\in\Z_N$ in the $(1,2)$ plane. Let $A$ be a connection of class $W^{1,2}$ with curvature $F$, taken in $\mathfrak{su}(N)$, and let $p$ be a section of class $W^{1,4}$ of the associated bundle with fibre $\mathbb{CP}^{N-1}$, that is, a field of projections of rank one, with covariant derivative $\nabla p$. Norms are Hilbert--Schmidt norms, $|F|^2=\sum_{\mu<\nu}|F_{\mu\nu}|^2$, and $\|x\|_{\Z}=\operatorname{dist}(x,\Z)$.
+\begin{theorem}[The twist is a fractional charge, and it has a critical cost]\label{ub:cp}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For almost every $(1,2)$ plane $\Sigma$ in $\mathbb T$, with the orientation that fixes the sign of $d$,
+\[
+\frac i{2\pi}\int_\Sigma\Tr\big(p\,F+p\,\nabla p\wedge\nabla p\big)\ \in\ -\frac dN+\Z .
+\]
+\item Hence $\displaystyle\int_\Sigma\Big(|F_{12}|+\tfrac12\big(|\nabla_1p|^2+|\nabla_2p|^2\big)\Big)\ge2\pi\Big\|\frac dN\Big\|_{\Z}$, which is at least $\frac{2\pi}N$ for $d\ne0$.
+\item $\displaystyle\int_{\mathbb T}\Big(|F|+\tfrac12|\nabla p|^2\Big)^2\ge\frac{\ell_3\ell_4}{\ell_1\ell_2}\Big(2\pi\Big\|\frac dN\Big\|_{\Z}\Big)^2 .$
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By Fubini, for almost every $\Sigma$ the restrictions are of class $W^{1,2}$ and $W^{1,4}$, and $p|_\Sigma$ is continuous because $4>2$. Both sides are continuous in these norms and smooth pairs are dense, so let $A,p$ be smooth. Over the surface $\Sigma$ the bundle $P$ lifts to a $U(N)$ bundle $V$ with $c_1(V)=d'\equiv d$ modulo $N$, and $A$ to a connection with curvature $F_V=F+\frac1N\Tr F_V$. The image of $p$ is a line bundle $\ell\subset V$. Its projected connection $p\nabla$ has the curvature $pF_Vp+p\,\nabla p\wedge\nabla p\,p$. So $c_1(\ell)=\frac i{2\pi}\int_\Sigma\Tr(pF+p\nabla p\wedge\nabla p)+\frac{d'}N$, and $c_1(\ell)\in\Z$.
+
+(ii) $|\Tr(pF_{12})|\le|F_{12}|$. Write $p=ee^*$ and $\nabla_ip=u_ie^*+eu_i^*$ with $u_i\perp e$. Then $|\nabla_ip|^2=2|u_i|^2$ and $|\Tr(p[\nabla_1p,\nabla_2p])|=2|\operatorname{Im}\langle u_1,u_2\rangle|\le|u_1|^2+|u_2|^2$. (iii) Integrate (ii) over the $(3,4)$ directions, which gives $\int_{\mathbb T}(\dots)\ge\ell_3\ell_4\,2\pi\|d/N\|_\Z$, and use the Cauchy--Schwarz inequality with the volume $\ell_1\ell_2\ell_3\ell_4$.
+\end{proof}
+\begin{corollary}[Fields in the adjoint representation]\label{ub:adj}
+Let $\Phi$ be a hermitian field in the adjoint bundle, of class $W^{1,4}$, whose largest eigenvalue is simple and at distance at least $\gamma>0$ from the others everywhere. If $d\ne0$, then \textup{(ii)} and \textup{(iii)} hold with $\frac12|\nabla p|^2$ replaced by $\frac1{2\gamma^2}|\nabla\Phi|^2$. So in a twisted bundle a field $\Phi$ with small $\int(|F|+\frac1{2\gamma^2}|\nabla\Phi|^2)^2$ has a point at which its largest eigenvalue is closer than $\gamma$ to the next one.
+\end{corollary}
+\begin{proof}
+With $p$ the projection to the top eigenvector $e$ of $\Phi$, perturbation theory gives $u_i=(\lambda-\Phi)^{-1}(1-p)(\nabla_i\Phi)e$. So $|u_i|\le\gamma^{-1}|(1-p)(\nabla_i\Phi)e|$ and $|\nabla_ip|^2=2|u_i|^2\le\gamma^{-2}|\nabla_i\Phi|^2$.
+\end{proof}
+\noindent\emph{Sharpness} (NUMERICAL, \texttt{projector-test.py}). In the flat bundle, $F=0$, given by the clock and shift matrices, the least value of $\frac12\int_\Sigma|\nabla p|^2$ on a $24\times24$ grid is $3.136$, $2.092$, $1.570$, $3.137$ for $(N,d)=(2,1),(3,1),(4,1),(4,2)$. The bounds are $\pi$, $\frac{2\pi}3$, $\frac\pi2$, $\pi$. The small deficit is the error of the grid.
+
+\paragraph{3. What the two arms say together.} The flat twisted bundle has no action, which is why the twist ratio can stay at least $0.977$ in the box (Theorem~\ref{fst:thm}(i)) and tends to $1$ in larger boxes. Theorem~\ref{ub:cp} shows where the twist is felt instead: no field of directions can be parallel in a twisted bundle, and the cost of its variation is fixed by $N$ and the shape of the torus, and not by the scale. It refines Proposition~\ref{w:prop:cpflux}, which computes the same class for smooth sections by homotopy. It is a statement on every single field, and it is not a bound on a free energy; the area law on the branch comes from Theorem~\ref{fst:thm}(iii).

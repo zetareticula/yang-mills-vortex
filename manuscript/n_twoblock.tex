@@ -8,16 +8,16 @@
 \subsection*{0. Setting and inputs from v35}
 
 \begin{enumerate}[label=(I\arabic*),itemsep=2pt]
-\item \emph{Action} (w\_s2\_setting.tex, l.~7): $\sigma(U)=1-\frac1N\operatorname{Re}\operatorname{Tr}U\in[0,2]$, weight $e^{-\beta\sum_p\sigma(U_p)}$.
-\item \emph{Dobrushin quantities} (w\_s14\_P1.tex, ll.~163--165): links $\mathsf B$ with distance $d$ = $\ell^\infty$ distance of link midpoints; $\delta(\Phi_X)=\sup\Phi_X-\inf\Phi_X$;
+\item \emph{Action} (\S\ref{w:sec:setting}): $\sigma(U)=1-\frac1N\operatorname{Re}\operatorname{Tr}U\in[0,2]$, weight $e^{-\beta\sum_p\sigma(U_p)}$.
+\item \emph{Dobrushin quantities} (\S\ref{w:sec:FS}): links $\mathsf B$ with distance $d$ = $\ell^\infty$ distance of link midpoints; $\delta(\Phi_X)=\sup\Phi_X-\inf\Phi_X$;
 \[\alpha_m(\Phi)=\sup_b\tfrac12\sum_{X\ni b}(|X|-1)\,\delta(\Phi_X)\,e^{m\operatorname{diam}X}.\]
-\item \emph{Covariance lemma} w:lem:dobcov (w\_s14\_P1.tex, l.~177--179): for a Gibbs measure of $\Phi$ on a finite $V$ with arbitrary boundary condition, if $\alpha_m(\Phi)<1$ then $C_{bb'}\le\frac12\sum_{X\ni b,b'}\delta(\Phi_X)$, $\sum_{b'}C_{bb'}e^{md(b,b')}\le\alpha_m$, $\sum_{b'}D_{bb'}e^{md(b,b')}\le(1-\alpha_m)^{-1}$ with $D=\sum_{n\ge0}C^n$, and
+\item \emph{Covariance lemma} Lemma~\ref{w:lem:dobcov} (\S\ref{w:sec:FS}): for a Gibbs measure of $\Phi$ on a finite $V$ with arbitrary boundary condition, if $\alpha_m(\Phi)<1$ then $C_{bb'}\le\frac12\sum_{X\ni b,b'}\delta(\Phi_X)$, $\sum_{b'}C_{bb'}e^{md(b,b')}\le\alpha_m$, $\sum_{b'}D_{bb'}e^{md(b,b')}\le(1-\alpha_m)^{-1}$ with $D=\sum_{n\ge0}C^n$, and
 \[|\Cov_\mu(F,G)|\le\tfrac14\sum_{b,b'}\delta_b(F)D_{bb'}\delta_{b'}(G)\le\|F\|_\infty\|G\|_\infty\frac{|\operatorname{supp}F|\,e^{-m\,d(\operatorname{supp}F,\operatorname{supp}G)}}{1-\alpha_m}.\]
-\item \emph{Comparison theorem}, as used in v35 (w\_s16\_frustum.tex, l.~532; [Geo11, Thm.~8.20]): for two Gibbs measures on $V$ of specifications whose single-site kernels differ at $j$ by at most $b_j$ in total variation, $|\mu(F)-\mu'(F)|\le\sum_i\delta_i(F)\sum_jD_{ij}b_j$, with $D$ built from $C|_V$. \textbf{CITED}: normalization taken from v35's own use; [Geo11] not re-read.
-\item \emph{Strong-coupling count} w:prop:FSstrong (w\_s14\_P1.tex, ll.~266--270): each plaquette term has $\delta\le2\beta$, $4$ links, diameter $1$; each link lies in $6$ plaquettes; hence $\alpha_m\le\frac12\cdot6\cdot3\cdot2\beta e^m=18\beta e^m$.
+\item \emph{Comparison theorem}, as used in v35 (\S\ref{w:sec:frustum}; [Geo11, Thm.~8.20]): for two Gibbs measures on $V$ of specifications whose single-site kernels differ at $j$ by at most $b_j$ in total variation, $|\mu(F)-\mu'(F)|\le\sum_i\delta_i(F)\sum_jD_{ij}b_j$, with $D$ built from $C|_V$. \textbf{CITED}: normalization taken from v35's own use; [Geo11] not re-read.
+\item \emph{Strong-coupling count} Proposition~\ref{w:prop:FSstrong} (\S\ref{w:sec:FS}): each plaquette term has $\delta\le2\beta$, $4$ links, diameter $1$; each link lies in $6$ plaquettes; hence $\alpha_m\le\frac12\cdot6\cdot3\cdot2\beta e^m=18\beta e^m$.
 \end{enumerate}
 
-\noindent\textbf{Geometry.} Lattice units. $v=[0,L)^4$, $w=v+Le_1$, $L\ge2$. A link of direction $\mu$ belongs to the block containing its lower endpoint (w\_s16\_frustum.tex, l.~515). $R(v),R(w)$ are the free links; $D=R(v)\cup R(w)$; all other links are fixed at $\eta$. The value of the torus size plays no role: every quantity below is an integral over $D$ with $\eta$ fixed.
+\noindent\textbf{Geometry.} Lattice units. $v=[0,L)^4$, $w=v+Le_1$, $L\ge2$. A link of direction $\mu$ belongs to the block containing its lower endpoint (\S\ref{w:sec:frustum}). $R(v),R(w)$ are the free links; $D=R(v)\cup R(w)$; all other links are fixed at $\eta$. The value of the torus size plays no role: every quantity below is an integral over $D$ with $\eta$ fixed.
 
 \noindent\textbf{Twist sheets.} For a plane $(\mu,\nu)$ and $c_\mu,c_\nu\in[0,L-2]$, the sheet $P_v$ is the set of $(\mu,\nu)$-plaquettes based at $x$ with $x_\mu=c_\mu$, $x_\nu=c_\nu$, and the two remaining coordinates in $[0,L)$; $|P_v|=L^2$. Its links have lower endpoints $x$, $x+e_\mu$, $x+e_\nu$, all in $v$, so every link of every sheet plaquette lies in $R(v)$. The sheet $P_w$ is defined in the same way inside $w$. For $p$ in a sheet, $Y_p=\beta[\sigma(zU_p)-\sigma(U_p)]$, so $-2\beta\le Y_p\le2\beta$, and $Y_v=\sum_{p\in P_v}Y_p$.
 
@@ -62,10 +62,10 @@ because $\beta\sigma(U_p)+sY_p=\beta[(1-s)\sigma(U_p)+s\sigma(zU_p)]$. Likewise 
 \begin{enumerate}[label=(\alph*),itemsep=1pt]
 \item \emph{Same interaction graph.} Each $\Phi^{s,t}_p$ depends on the four links of $p$ only. \textbf{PROVED.}
 \item \emph{Oscillation.} $\Phi^{s,t}_p$ is a convex combination of two functions with values in $[0,2\beta]$, so its values lie in $[0,2\beta]$ and $\delta(\Phi^{s,t}_p)\le2\beta$; this is exactly the input (I5). Restricting to a boundary condition does not increase $\delta$. \textbf{PROVED.}
-\item \emph{Coefficient.} By (I5), $\alpha_m(\Phi^{s,t})\le18\beta e^m$ for every $(s,t)\in[0,1]^2$. With $m(\beta)=\frac12\log\frac1{18\beta}$ (w\_s16\_frustum.tex, l.~544), $e^{m(\beta)}=(18\beta)^{-1/2}$ and $\alpha:=18\beta e^{m(\beta)}=\sqrt{18\beta}$, which is $<1$ iff $\beta<1/18$. \textbf{PROVED.}
+\item \emph{Coefficient.} By (I5), $\alpha_m(\Phi^{s,t})\le18\beta e^m$ for every $(s,t)\in[0,1]^2$. With $m(\beta)=\frac12\log\frac1{18\beta}$ (\S\ref{w:sec:frustum}), $e^{m(\beta)}=(18\beta)^{-1/2}$ and $\alpha:=18\beta e^{m(\beta)}=\sqrt{18\beta}$, which is $<1$ iff $\beta<1/18$. \textbf{PROVED.}
 \item \emph{Applicability of (I3).} (I3) is stated for any interaction with $\alpha_m<1$, any finite $V$ and any boundary condition, with compact single-site space and Haar a priori measure. All hold for every $(s,t)$, uniformly. \textbf{PROVED.}
 \end{enumerate}
-The interpolated potential is not a centre twist for $0<s<1$; the argument does not need it to be (it is used as an ordinary local Gibbs family; compare n\_edge.tex l.~105, whose objection concerns cancellations in the $s$-integral, which are not used here).
+The interpolated potential is not a centre twist for $0<s<1$; the argument does not need it to be (it is used as an ordinary local Gibbs family; compare \S\ref{sec:edge}, whose objection concerns cancellations in the $s$-integral, which are not used here).
 \end{tbstep}
 
 \subsection*{3. The two estimates}
@@ -79,7 +79,7 @@ By bilinearity, $\Cov_{s,t}(Y_v,Y_w)=\sum_{p\in P_v}\sum_{q\in P_w}\Cov_{s,t}(Y_
 \begin{tbstep}[Boundary term: reproduction of the constant]
 Fix $s,\xi$. The specifications on $R(v)$ with exteriors $(\eta,\xi)$ and $(\eta,\eta)$ differ at a link $j\in R(v)$ only through plaquettes containing $j$ and a link of $R(w)$. Changing the exterior one link $y\in R(w)$ at a time and using the triangle inequality, the single-site kernels at $j$ differ by
 \[b_j\le\sum_{y\in R(w)}C_{jy},\]
-with $C$ the Dobrushin matrix of $\Phi^{s,0}$ on all of $D$ (this is the step of w\_s16\_frustum.tex, l.~532). By (I4), with $D^{R(v)}$ built from $C|_{R(v)}\le C$ entrywise, so $D^{R(v)}\le D$ entrywise,
+with $C$ the Dobrushin matrix of $\Phi^{s,0}$ on all of $D$ (this is the step of \S\ref{w:sec:frustum}). By (I4), with $D^{R(v)}$ built from $C|_{R(v)}\le C$ entrywise, so $D^{R(v)}\le D$ entrywise,
 \[\big|\E^s_{v,\xi}[Y_v]-\E^s_{v,\eta}[Y_v]\big|\le\sum_{i}\delta_i(Y_v)\sum_{j}D_{ij}\sum_{y\in R(w)}C_{jy}.\]
 For $y\in R(w)$, $d(i,y)\ge d(i,R(w))$, and by the triangle inequality $e^{m d(i,R(w))}\le e^{md(i,j)}e^{md(j,y)}$. Hence
 \[\sum_jD_{ij}\sum_{y\in R(w)}C_{jy}\le e^{-m\,d(i,R(w))}\sum_jD_{ij}e^{md(i,j)}\sum_yC_{jy}e^{md(j,y)}\le e^{-m\,d(i,R(w))}\,\frac{\alpha}{1-\alpha},\]
@@ -116,7 +116,7 @@ This is an \emph{upper} bound. It does not show that $\Delta$ grows, and it does
 
 \subsection*{5. Caveats}
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
-\item \emph{Placement.} With fixed exterior, moving a sheet inside a block is not a change of variables on $R(v)$ alone; it alters plaquettes that contain exterior links. So $z_v$ and $\Delta$ depend on the placement. v35 fixes $P_*$ inside $Q$ without specifying it (main.tex, def:block). The Case~A bound is for the stated placement ($c=0$, $c'=L-2$); any placement with both sheets at distance $\gtrsim L$ from the shared face gives the same conclusion.
+\item \emph{Placement.} With fixed exterior, moving a sheet inside a block is not a change of variables on $R(v)$ alone; it alters plaquettes that contain exterior links. So $z_v$ and $\Delta$ depend on the placement. v35 fixes $P_*$ inside $Q$ without specifying it. The Case~A bound is for the stated placement ($c=0$, $c'=L-2$); any placement with both sheets at distance $\gtrsim L$ from the shared face gives the same conclusion.
 \item \emph{Genuine twist.} Steps~1--10 hold for any choice of sheet plaquettes with links in the own block; whether a given sheet is a nontrivial twist for the fixed exterior is not used.
 \item \emph{Regime.} Everything is at fixed $\beta<1/18$, which does not contain the continuum trajectory.
 \item \emph{Tower identity.} By thm:exact(i), $z=\E e^{-Y_k}$ at every depth, so a depth-$k$ diagnostic for blocks of side $b^k$ equals the fine one. Using this to state Claim~A needs the scale identification (REQUIRES FORMALIZATION). It does not give trajectory control.

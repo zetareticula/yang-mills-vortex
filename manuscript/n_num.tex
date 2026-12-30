@@ -79,6 +79,8 @@ For each frame the statistic $\lambda_{\min}=3(s_2+s_3)$ of $\E\Ad_w$ is the sma
 \caption{Directional test, one point per frame and pair. Filled: near pair; open: far pair. The shaded region is $\lambda_{\min}>$ its $95\%$ null. Error bars are jackknife errors on $\lambda_{\min}$.}\label{fig:num:rhc}
 \end{figure}
 
+\noindent Table~\ref{tab:num:rhc} gives the numbers of frames that pass.
+
 \begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Frames passing the directional test ($\lambda_{\min}>$ null$_{95}$). The $\beta=2.4$ rows were run at $L=11$ and are invalid (see text); they are listed only to record the defect.}\label{tab:num:rhc}
 \begin{tabular}{lcccccc}
@@ -126,6 +128,8 @@ The integrand is nearly antisymmetric about $\lambda=\frac12$ (Figure~\ref{fig:n
 \caption{(a) Twist integrand $\langle D\rangle_\lambda$ normalised by its value at the first node. Colour: $\beta$; open/filled markers: smaller/larger box. (b) The symmetric part $D(\lambda)+D(1-\lambda)$ on the five lower nodes, which integrates to $2F$.}\label{fig:num:twist}
 \end{figure}
 
+\noindent Figure~\ref{fig:num:collapse} shows the collapse test.
+
 \begin{figure}[ht]\centering
 \includegraphics[width=\textwidth]{figs/fig_v34_collapse.pdf}
 \caption{Collapse test. (a) Twist free energy and (b) flux probability $p(e{=}1)$ against the box size in physical units. Points at equal $L\sqrt\sigma$ are offset by $\pm0.025$ for legibility. The shaded band $F<0$ is excluded by Theorem~H. Condition~\ref{cond:M} at torus level requires the two couplings to agree at fixed $L\sqrt\sigma$ as $a\to0$.}\label{fig:num:collapse}
@@ -149,6 +153,8 @@ Theorem~\ref{thm:edge} rests on two hypotheses: \textup{(A)} hole filling and \t
 \emph{Geometry.} The block is $Q=[1,n_Q]^4$ in a lattice of side $n_Q+2$. The links not internal to $Q$ are frozen at $\mathbf 1$. The twist sheet is the set of $(0,1)$ plaquettes at $(x_0,x_1)=(n_Q/2,n_Q/2)$, with weight $1-2\lambda$. The pinned free energy is $\Delta H_{\mathrm{fixed}}=\int_0^1\langle D\rangle_\lambda\,d\lambda$, where $D=2\beta\sum\tfrac12\operatorname{tr}U_p$ runs over the sheet plaquettes with a dynamical link. In the holed system, the plaquettes $T$ containing a link of the edge neighbourhood $R$ of the defect cubes are removed and $R$ is frozen. The holed free energy $-\log\hat z_{\mathrm{hole}}$ is the same integral over the sheet minus $T$.
 
 \emph{Protocol.} Each run uses 10 Gauss--Legendre nodes, 500 thermalisation and 2000 measurement sweeps (heat bath plus two over-relaxation steps), and 20 bins. The seed is $3000+\lfloor10^4\lambda\rfloor$ (pinned) or $4000+\lfloor10^4\lambda\rfloor$ (holed). At $n_Q=10$ the pinned runs reached 8 of 10 nodes within the time limit. The last two nodes were rerun separately with the same seed rule, and no partial run enters a fit.
+
+\noindent Table~\ref{tab:num:edge} gives the free energies.
 
 \begin{table}[ht]\centering\footnotesize
 \caption{Pinned and holed twist free energies. The number of defect cubes is $4(n_Q-2)$; ``per cube'' is $\Delta H_{\mathrm{fixed}}/4(n_Q-2)$.}\label{tab:num:edge}

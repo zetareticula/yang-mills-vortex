@@ -516,9 +516,7 @@ H(U)-H(U')&\ge b\Big[\Big(\frac{1-\kappa/\alpha}K-\frac{3K\kappa}\alpha-\frac{12
 Indeed $12KC_1\kappa/\alpha=\frac{3}{16K}$, and the terms $\kappa/(\alpha K)$ and $3K\kappa/\alpha$ are at most $\frac1{16C_1K}$ together.
 
 \emph{Ratio and sum.} The conditional probability of $\mathcal A_j$ is at most $\sup e^{-H(U)}/\int e^{-H}d\lambda_{V,\xi}$, the supremum over the $U$ just considered. The denominator is at least $(\kappa_N\delta_j^{d_G})^{|\mathcal N|}\inf e^{-H(U')}$, and $|\mathcal N|\le648M_j|X|$. So this probability is at most
-\[
-\exp\Big(-\lambda^j\Big[b\Big(\frac h{2K}-2KC_1\mathcal V^{\mathrm w}(X)\Big)-S(\theta)|X|\Big]\Big)\le e^{-\lambda^j(x+y)},\quad x=\frac{bh}{8K},\quad y=b\Big(\frac h{4K}-2KC_1\mathcal V^{\mathrm w}(X)\Big),
-\]
+\fitd{\exp\Big(-\lambda^j\Big[b\Big(\frac h{2K}-2KC_1\mathcal V^{\mathrm w}(X)\Big)-S(\theta)|X|\Big]\Big)\le e^{-\lambda^j(x+y)},\quad x=\frac{bh}{8K},\quad y=b\Big(\frac h{4K}-2KC_1\mathcal V^{\mathrm w}(X)\Big),}
 because $S(\theta)|X|\le\frac{b\theta|X|}{8K}\le x$. (If the bracket is negative, then $y<0$.) If $y\le0$ there is nothing to prove. If $y>0$, then $\sum_je^{-\lambda^j(x+y)}\le e^{-y}e^{-x}(1+\frac1{\kappa x})\le e^{-y}$, since $x\ge S(\theta)\ge\log\frac2\kappa\ge1$.
 
 \emph{Expectation.} With $h_0=\theta|X|+16K^2C_1\mathcal V^{\mathrm w}(X)$, integration of the tail gives $\int e^{bE_X/(8K)}d\nu_V\le2e^{bh_0/(8K)}$, as in Corollary~\ref{lf:cor:energy}. Use Jensen's inequality and $\frac{8K}b\log2\le\theta|X|$.

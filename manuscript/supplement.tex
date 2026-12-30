@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1.1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{mathrsfs,longtable,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,85,210}\definecolor{citegreen}{RGB}{0,140,60}\definecolor{urlpurple}{RGB}{110,0,140}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlpurple,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pagebackref=true,linktoc=all,hypertexnames=false,pdfauthor={Karl Whitford-Pollard},pdftitle={Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Lattice Field Theories in Four Dimensions},pdfkeywords={lattice gauge theory; center symmetry; spectral isolation; area law; continuum limit}]{hyperref}
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{\ifcase#1\or{\small\ [cited p.~#2]}\else{\small\ [cited pp.~#2]}\fi}
+\usepackage{bookmark}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem*{mainA}{Theorem A (Area law, electric-flux tension and spectral isolation)}
+\newtheorem*{mainC}{Theorem C (Obstructions)}
+\newtheorem*{mainD}{Theorem D (Reduction of the center-flux tension to relative holonomies)}
+\newtheorem*{mainG}{Theorem G (Mean root-plane curvature)}
+\newtheorem*{mainH}{Theorem H (Twist ratios in every continuum limit)}
+\newtheorem*{mainE}{Theorem E (Robustness)}
+\newtheorem*{mainF}{Theorem F (The top face of the frustum)}
+\newtheorem*{extinput}{Input}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Haar}{\mathrm{Haar}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\usepackage{xr-hyper}
+\newcommand{\hlink}[2]{\hyperref[#1]{#2}}
+\newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
+\newcommand{\ainote}{{\small\hyperref[ain:note]{[AI-checked only]}} }
+\newcommand{\fitd}[1]{\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle #1$}\]}
+\externaldocument{main}[https://github.com/zetareticula/yang-mills-vortex]
+\title{Working notes to ``Spectral Isolation and Area-Law Decay''}
+\author{Karl Whitford-Pollard}
+\date{Supplement to release r37, December 29, 2026}
+\begin{document}
+\maketitle
+\noindent These notes were Appendix~F of releases up to r36. They record checks, corrections and sources, with the file names of the project. They are kept for the record. No theorem of the paper uses them, and no result is claimed here beyond the paper. References to numbered statements are to the paper.
+\appendix\setcounter{section}{5}
+\input{forkF1_appendix}
+\begin{thebibliography}{99}\small
+
+\bibitem{AGS14} L.~Ambrosio, N.~Gigli, G.~Savar\'e, Metric measure spaces with Riemannian Ricci curvature bounded from below, \emph{Duke Math.\ J.} \textbf{163} (2014) 1405--1490.
+
+\bibitem{Amo74} D.~E.~Amos, Computation of modified Bessel functions and their ratios, \emph{Math.\ Comp.} \textbf{28} (1974) 239--251.
+
+\bibitem{Ati70} M.~F.~Atiyah, Resolution of singularities and division of distributions, \emph{Comm.\ Pure Appl.\ Math.} \textbf{23} (1970) 145--150.
+
+\bibitem{vEFS93} A.~C.~D.~van Enter, R.~Fern\'andez and A.~D.~Sokal, Regularity properties and pathologies of position-space renormalization-group transformations: scope and limitations of Gibbsian theory, \emph{J.\ Stat.\ Phys.} \textbf{72} (1993) 879--1167.
+
+\bibitem{vRS05} M.-K.~von Renesse and K.-T.~Sturm, Transport inequalities, gradient estimates, entropy, and Ricci curvature, \emph{Comm.\ Pure Appl.\ Math.} \textbf{58} (2005) 923--940.
+
+\bibitem{DMS84} S.~Demko, W.~F.~Moss and P.~W.~Smith, Decay rates for inverses of band matrices, \emph{Math.\ Comp.} \textbf{43} (1984) 491--499.
+
+\bibitem{FS82} J.~Fr\"ohlich and T.~Spencer, Massless phases and symmetry restoration in abelian gauge theories and spin systems, \emph{Comm.\ Math.\ Phys.} \textbf{83} (1982) 411--454.
+
+\bibitem{Guth80} A.~H.~Guth, Existence proof of a nonconfining phase in four-dimensional $U(1)$ lattice gauge theory, \emph{Phys.\ Rev.\ D} \textbf{21} (1980) 2291--2307.
+
+\bibitem{Bal84a} T.~Ba{\l}aban, Propagators and renormalization transformations for lattice gauge theories. I, \emph{Comm.\ Math.\ Phys.} \textbf{95} (1984) 17--40.
+
+\bibitem{Bal84b} T.~Ba{\l}aban, Propagators and renormalization transformations for lattice gauge theories. II, \emph{Comm.\ Math.\ Phys.} \textbf{96} (1984) 223--250.
+
+\bibitem{Bal85a} T.~Ba{\l}aban, Averaging operations for lattice gauge theories, \emph{Comm.\ Math.\ Phys.} \textbf{98} (1985) 17--51.
+
+\bibitem{Bal85b} T.~Ba{\l}aban, Spaces of regular gauge field configurations on a lattice and gauge fixing conditions, \emph{Comm.\ Math.\ Phys.} \textbf{99} (1985) 75--102.
+
+\bibitem{Bal87} T.~Ba{\l}aban, Renormalization group approach to lattice gauge field theories. I, \emph{Comm.\ Math.\ Phys.} \textbf{109} (1987) 249--301.
+
+\bibitem{Bal88b} T.~Ba{\l}aban, Renormalization group approach to lattice gauge field theories. II, \emph{Comm.\ Math.\ Phys.} \textbf{116} (1988) 1--22.
+
+\bibitem{Bal88c} T.~Ba{\l}aban, Convergent renormalization expansions for lattice gauge theories, \emph{Comm.\ Math.\ Phys.} \textbf{119} (1988) 243--285.
+
+\bibitem{Bal89a} T.~Ba{\l}aban, Large field renormalization. I. The basic step of the $\mathbb R$ operation, \emph{Comm.\ Math.\ Phys.} \textbf{122} (1989) 175--202.
+
+\bibitem{Bal89b} T.~Ba{\l}aban, Large field renormalization. II. Localization, exponentiation, and bounds for the $\mathbb R$ operation, \emph{Comm.\ Math.\ Phys.} \textbf{122} (1989) 355--392.
+
+\bibitem{BBD24} R.~Bauerschmidt, T.~Bodineau, B.~Dagallier, Stochastic dynamics and the Polchinski equation: an introduction, \emph{Probab.\ Surveys} \textbf{21} (2024); arXiv:2307.07619.
+
+\bibitem{BBI01} D.~Burago, Yu.~Burago, S.~Ivanov, \emph{A Course in Metric Geometry}, Amer.\ Math.\ Soc., 2001.
+
+\bibitem{BCO12} L.~Bertini, E.~N.~M.~Cirillo, E.~Olivieri, A combinatorial proof of tree decay of semi-invariants, \href{https://arxiv.org/abs/1110.6034}{arXiv:1110.6034}.
+
+\bibitem{BCO99} L.~Bertini, E.~N.~M.~Cirillo, E.~Olivieri, Renormalization-group transformations under strong mixing conditions: Gibbsianness and convergence of renormalized interactions, \emph{J.\ Stat.\ Phys.} \textbf{97} (1999) 831--915, \href{https://arxiv.org/abs/cond-mat/9905434}{arXiv:cond-mat/9905434}.
+
+\bibitem{BE85} D.~Bakry, M.~\'Emery, Diffusions hypercontractives, in \emph{S\'eminaire de Probabilit\'es XIX}, Lecture Notes in Math.\ \textbf{1123}, Springer, 1985, 177--206.
+
+\bibitem{BS83} C.~Borgs, E.~Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm.\ Math.\ Phys.} \textbf{91} (1983) 329--380.
+
+\bibitem{ACCFR83} M.~Aizenman, J.~T.~Chayes, L.~Chayes, J.~Fr\"ohlich, L.~Russo, On a sharp transition from area law to perimeter law in a system of random surfaces, \emph{Comm.\ Math.\ Phys.} \textbf{92} (1983) 19--69.
+
+\bibitem{DS25} P.~Duncan, B.~Schweinhart, Topological phases in the plaquette random-cluster model and Potts lattice gauge theory, \emph{Comm.\ Math.\ Phys.} \textbf{406} (2025) 145; arXiv:2207.08339.
+
+\bibitem{Kno05} A.~Knowles, Lattice Yang--Mills theory and the confinement problem, diploma thesis, ETH Z\"urich, 2005.
+
+\bibitem{BFS79} D.~Brydges, J.~Fr\"ohlich, E.~Seiler, On the construction of quantized gauge fields. I. General results, \emph{Ann.\ Physics} \textbf{121} (1979) 227--284.
+
+\bibitem{BGL14} D.~Bakry, I.~Gentil, M.~Ledoux, \emph{Analysis and Geometry of Markov Diffusion Operators}, Grundlehren \textbf{348}, Springer, 2014.
+
+\bibitem{BH93} W.~Bruns, J.~Herzog, \emph{Cohen--Macaulay Rings}, Cambridge University Press, 1993.
+
+\bibitem{Bis09} M.~Biskup, Reflection positivity and phase transitions in lattice spin models, in \emph{Methods of Contemporary Mathematical Statistical Physics}, Lecture Notes in Math.\ 1970, Springer, 2009, 1--86.
+
+\bibitem{BL76} H.~J.~Brascamp, E.~H.~Lieb, On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation, \emph{J.\ Funct.\ Anal.} \textbf{22} (1976) 366--389.
+
+\bibitem{BPST75} A.~A.~Belavin, A.~M.~Polyakov, A.~S.~Schwartz, Yu.~S.~Tyupkin, Pseudoparticle solutions of the Yang--Mills equations, \emph{Phys.\ Lett.\ B} \textbf{59} (1975) 85--87.
+
+\bibitem{BtD85} T.~Br\"ocker, T.~tom~Dieck, \emph{Representations of Compact Lie Groups}, Springer, 1985.
+
+\bibitem{Cha21} S.~Chatterjee, A probabilistic mechanism for quark confinement, \emph{Comm.\ Math.\ Phys.} \textbf{385} (2021) 1007--1039; arXiv:2006.16229.
+
+\bibitem{CNS25} S.~Cao, R.~Nissim, S.~Sheffield, Expanded regimes of area law for lattice Yang--Mills theories, arXiv:2505.16585.
+
+\bibitem{CT73} J.~M.~Combes, L.~Thomas, Asymptotic behaviour of eigenfunctions for multiparticle Schr\"odinger operators, \emph{Comm.\ Math.\ Phys.} \textbf{34} (1973) 251--270.
+
+\bibitem{Dim11} J.~Dimock, The renormalization group according to Ba{\l}aban, I. Small fields, \emph{Rev.\ Math.\ Phys.} \textbf{25} (2013) 1330010; arXiv:1108.1335.
+
+\bibitem{Dim12} J.~Dimock, The renormalization group according to Ba{\l}aban, II. Large fields, \emph{J.\ Math.\ Phys.} \textbf{54} (2013) 092301; arXiv:1212.5562.
+
+\bibitem{Dim13} J.~Dimock, The renormalization group according to Ba{\l}aban, III. Convergence, \emph{Ann.\ Henri Poincar\'e} \textbf{15} (2014) 2133--2175; arXiv:1304.0705.
+
+\bibitem{DF80} B.~Durhuus, J.~Fr\"ohlich, A connection between $\nu$-dimensional Yang--Mills theory and $(\nu-1)$-dimensional, non-linear $\sigma$-models, \emph{Comm.\ Math.\ Phys.} \textbf{75} (1980) 103--151.
+
+\bibitem{DO81} B.~Durhuus, P.~Olesen, The spectral density for two-dimensional continuum QCD, \emph{Nucl.\ Phys.\ B} \textbf{184} (1981) 461--475.
+
+\bibitem{Dob68} R.~L.~Dobrushin, The description of a random field by means of conditional probabilities and conditions of its regularity, \emph{Theory Probab.\ Appl.} \textbf{13} (1968) 197--224.
+
+\bibitem{Dob70} R.~L.~Dobrushin, Prescribing a system of random variables by conditional distributions, \emph{Theory Probab.\ Appl.} \textbf{15} (1970) 458--486.
+
+\bibitem{Dri89} B.~K.~Driver, YM$_2$: continuum expectations, lattice convergence, and lassos, \emph{Comm.\ Math.\ Phys.} \textbf{123} (1989) 575--616.
+
+\bibitem{DS87} R.~L.~Dobrushin, S.~B.~Shlosman, Completely analytical interactions: constructive description, \emph{J.\ Stat.\ Phys.} \textbf{46} (1987) 983--1014.
+
+\bibitem{Duf77} M.~Duflo, Op\'erateurs diff\'erentiels bi-invariants sur un groupe de Lie, \emph{Ann.\ Sci.\ \'Ecole Norm.\ Sup.} 10 (1977) 265--288.
+
+\bibitem{Dur80} B.~Durhuus, On the structure of gauge invariant classical observables in lattice gauge theories, \emph{Lett.\ Math.\ Phys.} \textbf{4} (1980) 515--522.
+
+\bibitem{DV80} V.~S.~Dotsenko, S.~N.~Vergeles, Renormalizability of phase factors in non-abelian gauge theory, \emph{Nucl.\ Phys.\ B} \textbf{169} (1980) 527--546.
+
+\bibitem{DV83} M.~D.~Donsker, S.~R.~S.~Varadhan, Asymptotic evaluation of certain Markov process expectations for large time. IV, \emph{Comm.\ Pure Appl.\ Math.} \textbf{36} (1983) 183--212.
+
+\bibitem{Eis95} D.~Eisenbud, \emph{Commutative Algebra with a View Toward Algebraic Geometry}, Springer, 1995.
+
+\bibitem{FILS78} J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb, B.~Simon, Phase transitions and reflection positivity.\ I.\ General theory and long range lattice models, \emph{Commun.\ Math.\ Phys.} \textbf{62} (1978) 1--34.
+
+\bibitem{Geo11} H.-O.~Georgii, \emph{Gibbs Measures and Phase Transitions}, 2nd ed., de Gruyter, 2011.
+
+\bibitem{AB06} C.~D.~Aliprantis and K.~C.~Border, \emph{Infinite Dimensional Analysis: A Hitchhiker's Guide}, 3rd ed., Springer, 2006.
+
+\bibitem{Fel71} W.~Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol.~II, 2nd ed., Wiley, 1971.
+
+\bibitem{GJ87} J.~Glimm, A.~Jaffe, \emph{Quantum Physics: A Functional Integral Point of View}, 2nd ed., Springer, 1987.
+
+\bibitem{GKS89} L.~Gross, C.~King, A.~Sengupta, Two dimensional Yang--Mills theory via stochastic differential equations, \emph{Ann.\ Physics} \textbf{194} (1989) 65--112.
+
+\bibitem{Gro75} L.~Gross, Logarithmic Sobolev inequalities, \emph{Amer.\ J.\ Math.} \textbf{97} (1975) 1061--1083.
+
+\bibitem{BBLR26} D.~Bhattacharjee, U.~Bhattacharya, J.~M.~Lockwood and T.~Romanov, One Cube Estimate Implies the Yang--Mills Mass Gap, hexagon:2610.00341 (first version October 18, 2026).
+
+\bibitem{DDLMZ10} A.~Denbleyker, D.~Du, Y.~Liu, Y.~Meurice and H.~Zou, Fisher's zeros as boundary of renormalization group flows in complex coupling spaces, arXiv:1005.1993.
+
+\bibitem{DBDLMZ11} A.~Denbleyker, A.~Bazavov, D.~Du, Y.~Liu, Y.~Meurice and H.~Zou, Fisher's zeros, complex RG flows and confinement in LGT models, \emph{PoS} LATTICE2011 (2011) 299, arXiv:1112.2734.
+
+\bibitem{LTW03} B.~Lucini, M.~Teper and U.~Wenger, The high temperature phase transition in $SU(N)$ gauge theories, \emph{JHEP} \textbf{01} (2004) 061, arXiv:hep-lat/0307017.
+
+\bibitem{Gut80} A.~H.~Guth, Existence proof of a nonconfining phase in four-dimensional U(1) lattice gauge theory, \emph{Phys.\ Rev.\ D} \textbf{21} (1980) 2291--2307.
+
+\bibitem{Gut83} S.~Gutt, An explicit $*$-product on the cotangent bundle of a Lie group, \emph{Lett.\ Math.\ Phys.} 7 (1983) 249--258.
+
+\bibitem{GW73} D.~J.~Gross, F.~Wilczek, Ultraviolet behavior of non-abelian gauge theories, \emph{Phys.\ Rev.\ Lett.} \textbf{30} (1973) 1343--1346.
+
+\bibitem{GW80} D.~J.~Gross, E.~Witten, Possible third-order phase transition in the large-$N$ lattice gauge theory, \emph{Phys.\ Rev.\ D} \textbf{21} (1980) 446--453.
+
+\bibitem{Kul03} C.~K\"ulske, Concentration inequalities for functions of Gibbs fields with application to diffraction and random Gibbs measures, \emph{Commun.\ Math.\ Phys.} \textbf{239} (2003) 29--51.
+
+\bibitem{KS75} J.~Kogut, L.~Susskind, Hamiltonian formulation of Wilson's lattice gauge theories, \emph{Phys.\ Rev.\ D} \textbf{11} (1975) 395--408.
+
+\bibitem{Cre77} M.~Creutz, Gauge fixing, the transfer matrix, and confinement on a lattice, \emph{Phys.\ Rev.\ D} \textbf{15} (1977) 1128--1136.
+
+\bibitem{Hat02} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\bibitem{Hel78} S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces}, Academic Press, 1978.
+
+\bibitem{Hop63} E.~Hopf, An inequality for positive linear integral operators, \emph{J.\ Math.\ Mech.} \textbf{12} (1963) 683--692.
+
+\bibitem{HS87} R.~Holley, D.~Stroock, Logarithmic Sobolev inequalities and stochastic Ising models, \emph{J.\ Stat.\ Phys.} \textbf{46} (1987) 1159--1194.
+
+\bibitem{Ito85}
+K.~R.~Ito, Permanent quark confinement in four-dimensional hierarchical lattice gauge theories of Migdal--Kadanoff type, \emph{Phys.\ Rev.\ Lett.} \textbf{55} (1985) 558--561.
+
+\bibitem{Kan08} T.~Kanazawa, Generalizing the Tomboulis--Yaffe inequality to SU(N) lattice gauge theories and general classical spin systems, arXiv:0808.3442.
+
+\bibitem{Kat66} T.~Kato, \emph{Perturbation Theory for Linear Operators}, Springer, 1966.
+
+\bibitem{KN69} S.~Kobayashi, K.~Nomizu, \emph{Foundations of Differential Geometry}, Vol.~II, Interscience, 1969.
+
+\bibitem{Kon03} M.~Kontsevich, Deformation quantization of Poisson manifolds, \emph{Lett.\ Math.\ Phys.} 66 (2003) 157--216.
+
+\bibitem{KM98} D.~Y.~Kleinbock, G.~A.~Margulis, Flows on homogeneous spaces and Diophantine approximation on manifolds, \emph{Ann.\ of Math.} \textbf{148} (1998) 339--360.
+
+\bibitem{KP86} R.~Koteck\'y, D.~Preiss, Cluster expansion for abstract polymer models, \emph{Comm.\ Math.\ Phys.} \textbf{103} (1986) 491--498.
+
+\bibitem{Led01} M.~Ledoux, \emph{The Concentration of Measure Phenomenon}, Amer.\ Math.\ Soc., 2001.
+
+\bibitem{Lev03} T.~L\'evy, Yang--Mills measure on compact surfaces, \emph{Mem.\ Amer.\ Math.\ Soc.} \textbf{166} (2003), no.~790.
+
+\bibitem{LSW80} M.~L\"uscher, K.~Symanzik, P.~Weisz, Anomalies of the free loop wave equation in the WKB approximation, \emph{Nucl.\ Phys.\ B} \textbf{173} (1980) 365--396.
+
+\bibitem{Lus10} M.~L\"uscher, Properties and uses of the Wilson flow in lattice QCD, \emph{JHEP} \textbf{08} (2010) 071.
+
+\bibitem{Lus77} M.~L\"uscher, Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories, \emph{Comm.\ Math.\ Phys.} \textbf{54} (1977) 283--292.
+
+\bibitem{LW11} M.~L\"uscher, P.~Weisz, Perturbative analysis of the gradient flow in non-abelian gauge theories, \emph{JHEP} \textbf{02} (2011) 051.
+
+\bibitem{LY86} P.~Li, S.-T.~Yau, On the parabolic kernel of the Schr\"odinger operator, \emph{Acta Math.} \textbf{156} (1986) 153--201.
+
+\bibitem{Mar13} K.~Marton, An inequality for relative entropy and logarithmic Sobolev inequalities in Euclidean spaces, \emph{J.\ Funct.\ Anal.} \textbf{264} (2013) 34--61.
+
+\bibitem{Mig75} A.~A.~Migdal, Recursion equations in gauge field theories, \emph{Sov.\ Phys.\ JETP} \textbf{42} (1975) 413--418.
+
+\bibitem{MMS79} R.~Marra, S.~Miracle-Sol\'e, On the statistical mechanics of the gauge invariant Ising model, \emph{Comm.\ Math.\ Phys.} \textbf{67} (1979) 233--240.
+
+\bibitem{MP79} G.~Mack, V.~B.~Petkova, Comparison of lattice gauge theories with gauge groups $Z_2$ and $SU(2)$, \emph{Ann.\ Phys.} \textbf{123} (1979) 442--467.
+
+\bibitem{MuellerWeissler82} C.~E.~Mueller and F.~B.~Weissler, Hypercontractivity for the heat semigroup for ultraspherical polynomials and on the $n$-sphere, \emph{J.\ Funct.\ Anal.} \textbf{48} (1982) 252--283.
+
+\bibitem{OAI26} OpenAI, Lean sources for a construction of the continuum limit of four-dimensional Wilson lattice gauge theory, submitted October 28, 2026; repository \texttt{yang-mills-group/OpenAI-YM-20261028}.
+
+\bibitem{Oli88} E.~Olivieri, On a cluster expansion for lattice spin systems: a finite size condition for the convergence, \emph{J.\ Stat.\ Phys.} \textbf{50} (1988) 1179--1200, \href{https://doi.org/10.1007/BF01019160}{doi:10.1007/BF01019160}.
+
+\bibitem{OP90} E.~Olivieri, P.~Picco, Cluster expansion for $d$-dimensional lattice systems and finite-volume factorization properties, \emph{J.\ Stat.\ Phys.} \textbf{59} (1990) 221--256, \href{https://doi.org/10.1007/BF01015569}{doi:10.1007/BF01015569}.
+
+\bibitem{OR07} F.~Otto, M.~G.~Reznikoff, A new criterion for the logarithmic Sobolev inequality and two applications, \emph{J.\ Funct.\ Anal.} \textbf{243} (2007) 121--157.
+
+\bibitem{OS73} K.~Osterwalder, R.~Schrader, Axioms for Euclidean Green's functions, \emph{Comm.\ Math.\ Phys.} \textbf{31} (1973) 83--112.
+
+\bibitem{OS75} K.~Osterwalder, R.~Schrader, Axioms for Euclidean Green's functions.\ II, \emph{Comm.\ Math.\ Phys.} \textbf{42} (1975) 281--305.
+
+\bibitem{OS78} K.~Osterwalder, E.~Seiler, Gauge field theories on a lattice, \emph{Ann.\ Phys.} \textbf{110} (1978) 440--471.
+
+\bibitem{Per02} G.~Perelman, The entropy formula for the Ricci flow and its geometric applications, arXiv:math/0211159 (2002).
+
+\bibitem{Ple75} J.~F.~Pleba\'nski, Some solutions of complex Einstein equations, \emph{J.\ Math.\ Phys.} \textbf{16} (1975) 2395--2402.
+
+\bibitem{Pol73} H.~D.~Politzer, Reliable perturbative results for strong interactions?, \emph{Phys.\ Rev.\ Lett.} \textbf{30} (1973) 1346--1349.
+
+\bibitem{Pol80} A.~M.~Polyakov, Gauge fields as rings of glue, \emph{Nucl.\ Phys.\ B} \textbf{164} (1980) 171--188.
+
+\bibitem{Raj12} T.~Rajala, Local Poincar\'e inequalities from stable curvature conditions on metric spaces, \emph{Calc.\ Var.\ Partial Differential Equations} \textbf{44} (2012) 477--494.
+
+\bibitem{Rot64} G.-C.~Rota, On the foundations of combinatorial theory I. Theory of M\"obius functions, \emph{Z.\ Wahrscheinlichkeitstheorie verw.\ Gebiete} \textbf{2} (1964) 340--368.
+
+\bibitem{Rothaus81} O.~S.~Rothaus, Diffusion on compact Riemannian manifolds and logarithmic Sobolev inequalities, \emph{J.\ Funct.\ Anal.} \textbf{42} (1981) 102--109.
+
+\bibitem{RvH14} P.~Rebeschini, R.~van Handel, Comparison theorems for Gibbs measures, \emph{J.\ Stat.\ Phys.} \textbf{157} (2014) 234--281, \href{https://doi.org/10.1007/s10955-014-1087-7}{doi:10.1007/s10955-014-1087-7}; \href{https://arxiv.org/abs/1308.4117}{arXiv:1308.4117}.
+
+\bibitem{Sei82} E.~Seiler, \emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics}, Lecture Notes in Physics \textbf{159}, Springer, 1982.
+
+\bibitem{SZ92} D.~Stroock, B.~Zegarli\'nski, The logarithmic Sobolev inequality for discrete spin systems on a lattice, \emph{Comm.\ Math.\ Phys.} \textbf{149} (1992) 175--193.
+
+\bibitem{Rin23} T.~Rindlisbacher et al., Bulk-preventing actions for $SU(N)$ gauge theories, arXiv:2306.14319 (2023).
+
+\bibitem{Cre04} M.~Creutz, Positivity and topology in lattice gauge theory, \emph{Phys.\ Rev.\ D} \textbf{70} (2004) 091501, arXiv:hep-lat/0409017.
+
+\bibitem{Bal85v} T.~Ba{\l}aban, The variational problem and background fields in renormalization group method for lattice gauge theories, \emph{Comm.\ Math.\ Phys.} \textbf{102} (1985) 277--309.
+
+\bibitem{SZZ23} H.~Shen, R.~Zhu, X.~Zhu, A stochastic analysis approach to lattice Yang--Mills at strong coupling, \emph{Comm.\ Math.\ Phys.} \textbf{400} (2023) 805--851.
+
+\bibitem{Tep98} M.~Teper, Glueball masses and other physical properties of $SU(N)$ gauge theories in $D=3+1$: a review of lattice results for theorists, arXiv:hep-th/9812187.
+
+\bibitem{tH76} G.~'t~Hooft, Computation of the quantum effects due to a four-dimensional pseudoparticle, \emph{Phys.\ Rev.\ D} \textbf{14} (1976) 3432--3450.
+
+\bibitem{tH79} G.~'t~Hooft, A property of electric and magnetic flux in non-abelian gauge theories, \emph{Nucl.\ Phys.\ B} \textbf{153} (1979) 141--160.
+
+\bibitem{Gin70} J.~Ginibre, General formulation of Griffiths' inequalities, \emph{Comm.\ Math.\ Phys.} \textbf{16} (1970) 310--328.
+
+\bibitem{KT02} T.~G.~Kov\'acs, E.~T.~Tomboulis, Vortex waistlines and long range fluctuations, \emph{Phys.\ Rev.\ D} \textbf{65} (2002) 074501; arXiv:hep-lat/0108017.
+
+\bibitem{GO02} J.~Greensite, \v S.~Olejn\'ik, $k$-string tensions and center vortices at large $N$, arXiv:hep-lat/0209088.
+
+\bibitem{Fro79} J.~Fr\"ohlich, Confinement in $Z_n$ lattice gauge theories implies confinement in $SU(n)$ lattice Higgs theories, \emph{Phys.\ Lett.\ B} \textbf{83} (1979) 195--198.
+
+\bibitem{EFKMW90} J.~Engels, J.~Fingberg, F.~Karsch, D.~Miller and M.~Weber, Non-perturbative thermodynamics of $SU(N)$ gauge theories, \emph{Phys.\ Lett.\ B} \textbf{252} (1990) 625--630.
+
+\bibitem{tH81} G.~'t~Hooft, Some twisted self-dual solutions for the Yang--Mills equations on a hypertorus, \emph{Comm.\ Math.\ Phys.} \textbf{81} (1981) 267--275.
+
+\bibitem{TY85} E.~T.~Tomboulis, L.~G.~Yaffe, Finite temperature SU(2) lattice gauge theory, \emph{Comm.\ Math.\ Phys.} \textbf{100} (1985) 313--341.
+
+\bibitem{FOS83} J.~Fr\"ohlich, K.~Osterwalder, E.~Seiler, On virtual representations of symmetric spaces and their analytic continuation, \emph{Ann.\ of Math.} \textbf{118} (1983) 461--489.
+
+\bibitem{Uhl82} K.~K.~Uhlenbeck, Connections with $L^p$ bounds on curvature, \emph{Comm.\ Math.\ Phys.} \textbf{83} (1982) 31--42.
+
+\bibitem{vdBM94} J.~van den Berg, C.~Maes, Disagreement percolation in the study of Markov fields, \emph{Ann.\ Probab.} \textbf{22} (1994) 749--763.
+
+\bibitem{Wil74} K.~G.~Wilson, Confinement of quarks, \emph{Phys.\ Rev.\ D} \textbf{10} (1974) 2445--2459.
+
+\bibitem{Wit91} E.~Witten, On quantum gauge theories in two dimensions, \emph{Comm.\ Math.\ Phys.} \textbf{141} (1991) 153--209.
+
+\bibitem{YMG26} Yang--Mills group (M.~R.~Douglas, A.~Jaffe, R.~Nissim, F.~Rajasekaran, et al.), Validation of the OpenAI Yang--Mills construction, release of November 10, 2026; repository \texttt{yang-mills-group/YM}, \texttt{docs/assessment-1.pdf}.
+
+\bibitem{Zeg92} B.~Zegarli\'nski, Dobrushin uniqueness theorem and logarithmic Sobolev inequalities, \emph{J.\ Funct.\ Anal.} \textbf{105} (1992) 77--111.
+
+\bibitem{ABF87} M.~Aizenman, D.~J.~Barsky, R.~Fern\'andez, The phase transition in a general class of Ising-type models is sharp, \emph{J.\ Stat.\ Phys.} \textbf{47} (1987) 343--374.
+
+\bibitem{DCT16} H.~Duminil-Copin, V.~Tassion, A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model, \emph{Comm.\ Math.\ Phys.} \textbf{343} (2016) 725--745.
+
+\bibitem{CNS25b} S.~Cao, R.~Nissim, S.~Sheffield, Dynamical approach to area law for lattice Yang--Mills, arXiv:2509.04688.
+
+\bibitem{Rajabu26} H.~T.~Rajabu, Explicit strong-coupling mass gap and a robust landing interface for four-dimensional $SU(2)$ lattice Yang--Mills theory, with working notes Parts I, II, Zenodo, 2026, doi:10.5281/zenodo.23691339. Not read by us; quoted from \cite{Coh26}.
+
+\bibitem{BhaFT26} D.~Bhattacharjee, S.~Singha Roy, U.~Bhattacharya, I.~J.~Sessford, J.~M.~Lockwood, T.~Romanov, Proof of the Yang--Mills Mass Gap from Finite Tori, Preprints.org 202611.1282, version 5, December 2026 (first versions November 2026). Only the abstracts and a summary were read.
+
+\bibitem{Urs26} A.-S.~Ursachi, The two-dimensional $O(3)$ sigma model: a volume-uniform mass-gap certificate and the one inequality that remains, Research Square rs-11440706, October 2026. Only the abstract page was read.
+
+\bibitem{Sim83} B.~Simon, Some quantum operators with discrete spectrum but classically continuous spectrum, \emph{Ann.\ Phys.} \textbf{146} (1983) 209--220.
+
+\bibitem{GJK81} J.~Groeneveld, J.~Jurkiewicz, C.~P.~Korthals Altes, \emph{Phys.\ Scr.} \textbf{23} (1981) 1022.
+
+\bibitem{AN23} Y.~Asano, J.~Nishimura, The dynamics of zero modes in lattice gauge theory --- difference between $SU(2)$ and $SU(3)$ in 4D, \emph{JHEP} \textbf{11} (2023) 204; arXiv:2303.01008.
+
+\bibitem{FHK93} J.~Fingberg, U.~Heller, F.~Karsch, Scaling and asymptotic scaling in the $SU(2)$ gauge theory, \emph{Nucl.\ Phys.\ B} \textbf{392} (1993) 493--517; arXiv:hep-lat/9208012.
+
+\bibitem{CCTV93} Scaling, asymptotic scaling and Symanzik improvement. Deconfinement temperature in $SU(2)$ pure gauge theory, arXiv:hep-lat/9306011.
+
+\bibitem{Coh26} A.~R.~Cohen, The exact threshold of the total-variation Dobrushin criterion for $SU(2)$ lattice Yang--Mills theory in dimensions three and higher, preprint, December 2026. Read in part; it states that no person reviewed its proofs.
+
+\bibitem{AT20} A.~Athenodorou and M.~Teper, The glueball spectrum of $SU(3)$ gauge theory in $3+1$ dimensions, arXiv:2007.06422 [hep-lat] (2020).
+
+\bibitem{BN95} D.~Bar-Natan, On the Vassiliev knot invariants, \emph{Topology} \textbf{34} (1995) 423--472.
+
+\bibitem{Kon93} M.~Kontsevich, Vassiliev's knot invariants, \emph{Adv.\ Soviet Math.} \textbf{16} (1993) 137--150.
+
+\bibitem{PW81} G.~Parisi, Y.-S.~Wu, Perturbation theory without gauge fixing, \emph{Sci.\ Sinica} \textbf{24} (1981) 483--496.
+
+\bibitem{UY08} M.~{\"U}nsal, L.~G.~Yaffe, Center-stabilized Yang--Mills theory: confinement and large $N$ volume independence, \emph{Phys.\ Rev.\ D} \textbf{78} (2008) 065035.
+
+\bibitem{Zwa81} D.~Zwanziger, Covariant quantization of gauge fields without Gribov ambiguity, \emph{Nucl.\ Phys.\ B} \textbf{192} (1981) 259--269.
+\end{thebibliography}
+
+\end{document}

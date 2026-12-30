@@ -2,7 +2,7 @@
 \providecommand{\cS}{\mathcal S}\providecommand{\cT}{\mathcal T}\providecommand{\cG}{\mathcal G}\providecommand{\Fk}{\mathsf F_k}\providecommand{\Fset}{\mathfrak X}
 \providecommand{\spn}{\operatorname{span}}\providecommand{\Avg}{\operatorname{Av}}\providecommand{\suppo}{\operatorname{supp}}\providecommand{\TT}{\mathbb T}
 \subsection{The infrared bound without external input, and averaged slabs}\label{ia:sec}
-Checked only by the AI system that drafted it; no independent expert has verified it. Theorem~\ref{ia:ir} proves the input \eqref{lc:eq:IR}, which \S\ref{lc:sec} cites.
+\ainote Theorem~\ref{ia:ir} proves the input \eqref{lc:eq:IR}, which \S\ref{lc:sec} cites.
 
 \paragraph{1. The bound.}
 Let $\Gamma$ be a finite connected graph (``time''), and consider $SU(N)$ gauge fields on $\TT_L^3\times\Gamma$: links $U_{x,e}$ over the edges $e$ of $\Gamma$ and spatial links at every vertex of $\Gamma$. Plaquettes (spatial bond)$\times e$ have weight $e^{J\Re\Tr U_p}$, $J=\beta/N>0$. Spatial plaquettes have weight $e^{J'\Re\Tr U_p}$, $J'\ge0$. Let $\gamma$ be a closed path in $\Gamma$ that uses $p$ different edges once each, $P_x$ the trace of the holonomy of $U$ along $\gamma$ at $x$, $G(x)=\langle P_x\overline{P_0}\rangle$ and $\widehat G(k)=\sum_xG(x)e^{ik\cdot x}$.
@@ -76,7 +76,7 @@ At fixed $n$ the order persists with the volume once $\beta$ is large. This sugg
 
 
 \subsection{Uniform clustering and a charged area bound}\label{ca:sec}
-Checked only by the AI system that drafted it; no independent expert has verified it.
+\ainote 
 
 \paragraph{1. What \hlink{w:hyp:P1}{(P1$'$)} and \hlink{w:hyp:P2}{(P2)} say together.}
 For homogeneous $F$ with hull $H$ there is a unique $1$-chain $j_F$ on $H$ with $F(z^mU)=z^{\langle m,j_F\rangle}F(U)$. For a set $H$ of links, $N_H$ is the set of blocks meeting it, and $A(F)=\min|Y\setminus N_H|$ over block sets $Y\supseteq N_H$ such that $j_F$ is the boundary of a chain of plaquettes of $R(Y)$; $A(F)=\infty$ if there is none.
@@ -139,7 +139,7 @@ Take time extent $n=3^kr_0$ and let the spatial torus grow. $\Tr P_x$ is a gauge
 
 
 \subsection{Area laws at bounded coupling, with no open hypothesis}\label{ua:sec}
-Checked only by the AI system that drafted it; no independent expert has verified it. These are lattice results for couplings below explicit bounds. None is an area law at weak coupling or a continuum statement.
+\ainote These are lattice results for couplings below explicit bounds. None is an area law at weak coupling or a continuum statement.
 
 \paragraph{1. The Wilson action.}
 $S=\beta\sum_p(1-\frac1N\Re\Tr U_p)$ on a four-dimensional torus with sides $L_\mu$, $G=SU(N)$. $W_F(R,T)$ is the normalized fundamental loop on an $R\times T$ rectangle, and
@@ -269,7 +269,7 @@ For the Wilson action with temporal coupling $\beta_t<\beta_{\rm c}$ ($N=2$), or
 
 
 \subsection{From the centre part of the blocked action to fine Wilson loops}\label{ra:sec}
-Checked only by the AI system that drafted it; no independent expert has verified it. Two statements have to be kept apart. \emph{Transfer:} three hypotheses on the mixed blocked action imply an area law for \emph{fine} loops (Theorem~\ref{ra:transfer}); the implication is proved. \emph{Estimate:} the exact $SU(N)$ blocked action satisfies them at some depth $k(\beta)$ as $\beta\to\infty$; this is OPEN, and nothing here proves it. The transfer uses neither $(\mathrm W)$ nor the Tomboulis--Yaffe inequality, on which Theorem~\ref{ce:thm:twist}(iii) depends. 
+\ainote Two statements have to be kept apart. \emph{Transfer:} three hypotheses on the mixed blocked action imply an area law for \emph{fine} loops (Theorem~\ref{ra:transfer}); the implication is proved. \emph{Estimate:} the exact $SU(N)$ blocked action satisfies them at some depth $k(\beta)$ as $\beta\to\infty$; this is OPEN, and nothing here proves it. The transfer uses neither $(\mathrm W)$ nor the Tomboulis--Yaffe inequality, on which Theorem~\ref{ce:thm:twist}(iii) depends. 
 
 \paragraph{The mixed blocked action.}
 \textbf{Lattice.} Fine lattice $\Z^4$, links $l$, Wilson action $\beta\sum_p\sigma(U_p)$, $\sigma=1-\frac1N\Re\Tr$. Blocks are the centred cubes of side $\ell=3^k$. $\Lambda$ is a finite box of blocks with free boundary conditions. Two blocks are \emph{neighbours} if they have a common face; a \emph{bond} $b$ is a pair of neighbours. $Q^k$ is the $k$-fold $19$-path map.
@@ -310,9 +310,7 @@ The first two claims are M\"obius inversion and the definition. Let $X=X_1\sqcup
 (ii) If $p$ has sites in one or two blocks, it crosses no face, or the same face twice in opposite directions. A plaquette cannot have sites in exactly three blocks. If it has sites in four, they form a coarse plaquette $P$, and its links cross the four faces with the orientation of $\partial P$.
 
 (iii) Let $Y\subseteq X$, $f=\exp\{-\beta\sum_{p\text{ in }Y}\sigma(U_p)\}$. By (ii), $f\circ\Fk(t)=f$: a plaquette $p$ in $Y$ with sites in four blocks belongs to a $P$ in $Y$. By (i), $\Fk(t)$ maps $\cG_Y$ to itself: $h(y)\circ\Fk(t)=h(t\cdot y)$. For bounded $\cG_Y$-measurable $h$, with $g(y)=\E_0[f|\cG_Y]$,
-\[
-\E_0[h(y)g(t\cdot y)]=\E_0[h(t^{-1}\!\cdot y)g(y)]=\E_0[h(t^{-1}\!\cdot y)f]=\E_0[h(y)\,f\circ\Fk(t)]=\E_0[h(y)f]=\E_0[h(y)g(y)].
-\]
+\fitd{\E_0[h(y)g(t\cdot y)]=\E_0[h(t^{-1}\!\cdot y)g(y)]=\E_0[h(t^{-1}\!\cdot y)f]=\E_0[h(y)\,f\circ\Fk(t)]=\E_0[h(y)f]=\E_0[h(y)g(y)].}
 So $g(t\cdot y)=g(y)$ almost everywhere, and the same holds for $\cS_Y$ and $\Phi_X$.
 
 (iv) All links of $C$ have both ends in $\cT$. The phase of the holonomy is the product of the phases of its links, and centre elements are scalars in $R'$. If $t=\delta g$, then $\Fk(t)$ is the gauge transformation that is constant $z^{\pm g}$ on blocks, so $\langle\delta g,\widehat C\rangle=0$ for all $g$, that is $\partial\widehat C=0$.
@@ -488,7 +486,7 @@ Mass gap, continuum limit & not addressed\\\bottomrule
 
 
 \subsection{The centre norm under one blocking step}\label{sb:sec}\label{sa:sec}
-\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' below means that a complete proof is written out here. Whether the criterion $(\mathrm X_{\mathrm c})$ below holds at some depth $k(\beta)\to\infty$ is not decided.
+\noindent\ainote Whether the criterion $(\mathrm X_{\mathrm c})$ below holds at some depth $k(\beta)\to\infty$ is not decided.
 
 \paragraph{1. Definitions.}
 \emph{Lattices.} $\Lambda$ is a four-dimensional torus with sides $3L_\mu$, $\Lambda'$ the coarse torus with sides $L_\mu\ge3$. Links are oriented in the positive directions. Sites of $\Lambda$ are $3x+v$, $x\in\Lambda'$ a block, $v\in\{-1,0,1\}^4$. A fine link is \emph{interior} if both ends are in one block and \emph{crossing} otherwise. $G=SU(N)$, $z=e^{2\pi i/N}$.

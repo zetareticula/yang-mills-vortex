@@ -1,12 +1,10 @@
 % Labels sa2:*. Uses bd:* and mg:cl:*.
 \subsection{Coupling ranges, the vacuum residual, and an analytic route}\label{sa2:sec}
-\noindent Checked only by the AI system that drafted it; no independent expert has verified it. ``PROVED'' means that a complete proof is written out here. $D_3(L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$, written $D_3(\beta;L)$; by Theorem~\ref{bd:thm} $D_3(\beta;L)\le\frac1{200}$ for one $L$ gives a mass gap at $\beta$, and $D_3(\beta;2L)\le155\,D_3(\beta;L)^2$. $\Theta$ is as in \S\ref{mg:cl:sec}; $D_3\le\Theta$. $\mathsf p_L$ is the mean plaquette on the torus $L^4$ (not a pressure).
+\noindent\ainote $D_3(L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$, written $D_3(\beta;L)$; by Theorem~\ref{bd:thm} $D_3(\beta;L)\le\frac1{200}$ for one $L$ gives a mass gap at $\beta$, and $D_3(\beta;2L)\le155\,D_3(\beta;L)^2$. $\Theta$ is as in \S\ref{mg:cl:sec}; $D_3\le\Theta$. $\mathsf p_L$ is the mean plaquette on the torus $L^4$ (not a pressure).
 
 \paragraph{1. The two thresholds.} For $L\in\mathbb N$ put
-\[
-\beta_-(L)=\sup\{b:\ D_3(s;L)\le\tfrac1{200}\ \text{for all }0\le s\le b\},\qquad
-\beta_+(L)=\inf\{b:\ D_3(s;L)>\tfrac1{200}\ \text{for all }s\ge b\}.
-\]
+\fitd{\beta_-(L)=\sup\{b:\ D_3(s;L)\le\tfrac1{200}\ \text{for all }0\le s\le b\},\qquad
+\beta_+(L)=\inf\{b:\ D_3(s;L)>\tfrac1{200}\ \text{for all }s\ge b\}.}
 \begin{proposition}\label{sa2:thr}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $0<\beta_-(L)\le\beta_+(L)$, and $\beta_+(L)<\infty$ if $N$ is prime.
@@ -95,7 +93,7 @@ The right side does not depend on $a$ and tends to infinity with $\mathsf L_0$. 
 The constants do not depend on $\mathsf V$, $s$ or $s'$.
 \end{lemma}
 \begin{proof}
-(i) The kernel of $\mathsf A_F$ is bounded by $\|F\|_\infty$ times the positive kernel of $\mathsf T^s$, so $|(\phi,\mathsf A_F\psi)|\le\|F\|_\infty(|\phi|,\mathsf T^s|\psi|)$. (ii) $\langle F\rangle_n=\Tr(\mathsf T^{n-s}\mathsf A_F)/\Tr\mathsf T^n=(1+x_n)^{-1}\sum_j(\lambda_j/\lambda_0)^{n-s}f_j$ with $f_j=\lambda_0^{-s}(e_j,\mathsf A_Fe_j)$, $|f_j|\le\|F\|_\infty$, $f_0=\langle F\rangle_0$. The difference is at most $\|F\|_\infty(x_n+x_{n-s})\le2\|F\|_\infty x_{n-s}$. (iii) Let $\mathsf P$ be the projection on $e_0^\perp$. The left side is $\lambda_0^{-s-t-s'}(\mathsf A_F^*e_0,\mathsf P\mathsf T^t\mathsf P\,\mathsf A_Ge_0)$, up to the time order. Use (i) and $\|\mathsf P\mathsf T^t\mathsf P\|\le\lambda_0^te^{-mt}$.
+\begin{sloppypar}(i) The kernel of $\mathsf A_F$ is bounded by $\|F\|_\infty$ times the positive kernel of $\mathsf T^s$, so $|(\phi,\mathsf A_F\psi)|\le\|F\|_\infty(|\phi|,\mathsf T^s|\psi|)$. (ii) $\langle F\rangle_n=\Tr(\mathsf T^{n-s}\mathsf A_F)/\Tr\mathsf T^n=(1+x_n)^{-1}\sum_j(\lambda_j/\lambda_0)^{n-s}f_j$ with $f_j=\lambda_0^{-s}(e_j,\mathsf A_Fe_j)$, $|f_j|\le\|F\|_\infty$, $f_0=\langle F\rangle_0$. The difference is at most $\|F\|_\infty(x_n+x_{n-s})\le2\|F\|_\infty x_{n-s}$. (iii) Let $\mathsf P$ be the projection on $e_0^\perp$. The left side is $\lambda_0^{-s-t-s'}(\mathsf A_F^*e_0,\mathsf P\mathsf T^t\mathsf P\,\mathsf A_Ge_0)$, up to the time order. Use (i) and $\|\mathsf P\mathsf T^t\mathsf P\|\le\lambda_0^te^{-mt}$.\end{sloppypar}
 \end{proof}
 \begin{proposition}\label{sa2:lims}
 Let the hypothesis of Theorem~\ref{bd:thm} hold, $L_h=2^hL_0$, and let $\langle\cdot\rangle$ be any limit of the states on the tori $L_h^4$. For bounded $F,G$ with bounded supports let $d(F,G)$ be the largest gap between the projections of the two supports on a coordinate axis, and $0$ if all projections overlap. Then $|\Cov(F,G)|\le\|F\|_\infty\|G\|_\infty e^{-m_0d(F,G)}$, the vacuum is unique, and the transfer matrix has a gap at least $m_0$.
