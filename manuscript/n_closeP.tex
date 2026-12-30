@@ -1,0 +1,69 @@
+\subsection{The area law for loops of every shape, and the closure of \textup{(P1$'$)} and \textup{(P2)}}\label{cp:sec}
+\ainote K.~Whitford-Pollard asked to close (P1$'$), (P2) and (P1). (P1$'$) is proved here in full in units of the box. (P1$'$) and (P2) are proved for one common family for Wilson loops in a common plane. What is missing for all sources is stated at the end. (P1) is false in its uniform bare form for $N\ge3$, and nothing on the branch of \S\ref{ub:sec} uses it. Let $N\ge2$ and $D_3(\beta;L)\le\frac1{45}$ for one $L$; $m_0$, $\ell_0$, $\sigma_L$ are those of Lemma~\ref{oa:const}, $\ell_j=2^j\ell_0$ and $n_j=8\cdot2^j\ell_j$. Along the couplings $\beta_k$ of Theorem~\ref{rt2:thm} the constants are uniform in units of the box.
+
+\paragraph{1. The state.} The means of an observable of fixed support on the tori with all sides in $\{s,2s\}$, $s=2^h\cdot2L$, differ by at most $C\sup x$, because a side can be changed one at a time with that side as time (proof of Theorem~\ref{ow:thm}, \emph{Symmetric tori}). By Lemma~\ref{ow:A} these errors are summable over $h$. So the infinite-volume state $\langle\cdot\rangle$ of the symmetric tori exists without passing to subsequences, and it is hypercubic invariant.
+
+\paragraph{2. Every shape.} Let $C_1,\dots,C_r$ be closed lattice loops in irreducible representations of dimension $D_i$, and let $W_i$ be their normalized traces, $|W_i|\le1$. Project the loops to the $(\mu,\nu)$ plane. A unit square of the plane has a winding number in $\Z_N$, in which each loop counts with its $N$-ality. Let $\mathcal A_{\mu\nu}$ be the number of squares with nonzero winding number, and $p_i\ge1$ the number of maximal arcs of $C_i$ on which $x_\mu$ has a local maximum ($p_i=1$ if $x_\mu$ is constant on $C_i$).
+\begin{theorem}[Projected area law]\label{cp:area}
+For every pair $\mu\ne\nu$
+\[
+|\langle W_1\cdots W_r\rangle|\ \le\ \prod_iD_i^{\,p_i-1}\;e^{-\sigma_L\,\mathcal A_{\mu\nu}} .
+\]
+\end{theorem}
+\begin{proof}
+\emph{(a) Slices.} Take $\mu$ as time on the torus $(n_j)^4$. Between two slices the loops have $m$ time links at sites $a$, a charge configuration $q$. Let $\widetilde{\mathsf T}$ be the transfer matrix before the average over gauge transformations, and $P_q$ the projection of $L^2\otimes\bigotimes_a\C^{D_a}$ on the vectors invariant under $\mathcal U(g)\otimes\bigotimes_aD_a(g_a)$. The integral over the time links, with the matrix elements of the loops, is $\widetilde{\mathsf T}P_q$. It is self-adjoint and $\ge0$, since $\widetilde{\mathsf T}\ge0$ commutes with $P_q$. The links in a slice that move a charge act by unitary matrices pointwise in the slice field. The creation of a pair of charges tensors with a matrix $U$ and has norm $\|U\|_{\mathrm{HS}}=\sqrt{D_i}$, and so has the annihilation. Each loop has $p_i$ creations and $p_i$ annihilations, and the normalization divides by $D_i$. With $\|\widetilde{\mathsf T}P_q\|=\lambda_0e^{-V(q)}$, and Tr taken over the slices outside the loops,
+\[
+|\langle W_1\cdots W_r\rangle|\le(1+o(1))\prod_iD_i^{p_i-1}\,\exp\Big(-\sum_{\text{slices}}V(q)\Big).
+\]
+
+\emph{(b) The energy of a charge configuration.} On the torus with the side $\ell_j$ in direction $\mu$ and the sides $n_j$ otherwise, the trace of a positive operator bounds its largest eigenvalue:
+\[
+\big(\lambda_0e^{-V(q)}\big)^{\ell_j}\le\Tr\big(\widetilde{\mathsf T}^{\ell_j}P_q\big)=Z\,\Big\langle\prod_a\chi_a(\mathsf P_a)\Big\rangle,
+\]
+$\mathsf P_a$ the Polyakov loop in direction $\mu$ at $a$. The spatial torus is the same as in (a), and $Z\le\lambda_0^{\ell_j}(1+x)$ with $x\le1$ for large $j$ by Lemma~\ref{ow:A}, since $\Omega=q_j^3e^{-m_0\ell_j/2}$, $q_j=n_j/\ell_j$. Now take $\nu$ as time, with transfer matrix $\mathsf T'$ on the spatial torus with the sides $\ell_j,n_j,n_j$. $\chi_a(\mathsf P_a)$ is a multiplication operator of norm at most $D_a$ that changes the electric flux along $\mu$ by the $N$-ality of $a$. Let $k(y)$ be the sum of the $N$-alities of the charges with $\nu$-coordinate below $y$, and $s(q)$ the number of unit steps in $\nu$ with $k(y)\ne0$. If the flux outside the charges is $0$, the steps with $k\ne0$ contribute at most $\lambda_0'e^{-\sigma_L\ell_j}$ each, by Proposition~\ref{su:flux}. If it is $e\ne0$, half of the outer steps do so, and there are more than $2s(q)$ of them for large $j$. The remaining outer steps have trace at most $\lambda_0'^{\,t}(1+x)\le2\lambda_0'^{\,t}$. Hence
+\[
+\Big\langle\prod_a\chi_a(\mathsf P_a)\Big\rangle\le2N\prod_aD_a\,e^{-\sigma_L\ell_js(q)},\qquad V(q)\ \ge\ \sigma_L\,s(q)-\frac1{\ell_j}\log\Big(4N\prod_aD_a\Big).
+\]
+
+\emph{(c) End.} The number of slices is fixed, so the last term vanishes for $j\to\infty$. For a slice at $x_\mu$ and a step at $y$, $k(y)$ is up to sign the winding number of the projected loops about the square at $(x_\mu,y)$. So $\sum_{\text{slices}}s(q)=\mathcal A_{\mu\nu}$.
+\end{proof}
+\noindent For a rectangle this is Theorem~\ref{oa:thm}: $p=1$ and no prefactor. It is new for loops with corners, for loops that do not lie in a plane, and for products of loops. The proof gives a little more: in each slice the best direction $\nu$ can be taken. \emph{Exact check} (\texttt{projection-test.py}): in $\Z_2$ gauge theory in three dimensions with cross-section $3\times3$ the slice bound of (a) holds for four shapes at four couplings. It is not a check of (b).
+
+\paragraph{3. (P1$'$) is closed in units of the box.}
+\begin{theorem}\label{cp:P1}
+Let $\ell$ be the block side of Corollary~\ref{vo:G}. On all tori with sides in $\ell\mathbb N$, and in the infinite volume, (P1$'$) holds at the scale $\ell$ for all source data, with constants that do not depend on the torus, the sources or, along $\beta_k$, on the spacing.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{w:thm:P1clus} it is enough to have (UC). Corollary~\ref{vo:G} gives it for observables supported in boxes. For source data with connected hulls let $g$ be the largest distance, over the axes, of the projections of the two hulls. If $g>0$ the hulls lie in boxes at distance $g$, and $|\Cov(F,G)|\le CK^n\|F\|\,\|G\|e^{-m_*g}$, where $n$ may be taken as the number of blocks that meet the hulls, because only the operator norms of $F$, $G$ enter in the direction of $g$. A connected hull that meets $n_i$ blocks has diameter at most $n_i\ell$. So $d(H_F,H_G)\le g+n\ell$, also for $g=0$, and (UC) holds with $K$ replaced by $Ke^{m_*\ell}$.
+\end{proof}
+
+\paragraph{4. (P1$'$) and (P2) for one family.} By Theorem~\ref{ca:eq} the pair is equivalent to (UC) and the charged area bound (AL). Fix $c_0$ and a coordinate plane. Let $\mathcal L$ be the set of normalized Wilson loops $W(C)$ of nonzero $N$-ality, $C$ any lattice loop in a plane parallel to a fixed one, with at most $c_0$ maxima per block that it meets.
+\begin{corollary}\label{cp:joint}
+In the infinite-volume state, for every pair of sources from $\mathcal L$ that lie in one plane, (P1$'$) and (P2) hold for one and the same family of activities, with constants that depend only on $c_0$, the representations and the constants of Corollary~\ref{vo:G} and Theorem~\ref{cp:area}. The rate is $b=\frac12\min(m_*\ell,\sigma_L\ell^2)$.
+\end{corollary}
+\begin{proof}
+The proof of ``if'' in Theorem~\ref{ca:eq} uses (AL) only for the parts of charge $q$ of $e^{J_iF_i}-1$ and of the product of two such factors. For $F_i=W(C_i)$ these are the sums of $J_i^kF_i^k/k!$ over $k\equiv q$. $F_1^{k_1}F_2^{k_2}$ is a product of loops in one plane, and Theorem~\ref{cp:area} bounds it by $\prod_iD_i^{k_i(p_i-1)}e^{-\sigma_L\mathcal A(q)}$, $\mathcal A(q)$ the area where the winding number of $q_1C_1+q_2C_2$ is not $0$. These squares lie in at most $n+\mathcal A(q)/\ell^2$ blocks of the plane, and they fill $q_1j_1+q_2j_2$. So $A(q)\le\mathcal A(q)/\ell^2$. As $p_i\le c_0n$, the factors $D_i^{k_ip_i}$ are absorbed in the budget $|J_i|\le rK^{-n}$ if $K\ge\max D_i^{c_0}$. The rest of the proof is unchanged.
+\end{proof}
+\noindent\emph{What is missing for all sources.} (AL) remains open where every projection has winding number $0$ and the loops still have no small filling. The model case is two parallel loops of opposite orientation at distance $h$: (UC) gives $e^{-m_*h}$, and (AL) asks for decay with the area of the tube between them. The total flux through a plane between the loops is zero, so the center symmetry of the whole slice does not see it. This is one bound, on states with zero total flux and two separated flux lines.
+
+\paragraph{5. (P1).} \hlink{sumrule:P1}{(P1)} asks for a Poincar\'e inequality for the conditional law of one block, uniformly in the boundary condition and the spacing.
+\begin{proposition}\label{cp:onelink}
+Let $N\ge3$ and $d=4$. For one link and the boundary condition with three staples $\mathbf 1$ and three staples $z=e^{2\pi i/N}\mathbf 1$, the Poincar\'e constant of the conditional law is at least $C^{-1}e^{\beta/C}$, $C=C(N)$. So (P1) for single links is false uniformly in the boundary condition as $\beta\to\infty$.
+\end{proposition}
+\begin{proof}
+The density is $\exp(\beta c\,\Re\Tr(Ue^{-i\pi/N}))$ up to a constant, $c=\frac{6\cos(\pi/N)}N>0$. Let $e^{i\phi_i}$ be the eigenvalues of $U$ and $\psi_i=\phi_i-\frac\pi N\in(-\pi,\pi]$. Then $\sum\psi_i$ is an odd multiple of $\pi$, so $\sum|\psi_i|\ge\pi$. If all $|\psi_i|\le\frac\pi2$, concavity gives $\sum\cos\psi_i\le N\cos\frac\pi N$. If one of them is larger, the sum is at most $(N-1)\cos\frac\pi{2(N-1)}<N\cos\frac\pi N$, because $-\cos s+(N-1)\cos\frac s{N-1}$ increases on $[0,\frac\pi2]$. So there are exactly two maxima, $U=\mathbf 1$ and $U=z$. The map $U\mapsto z\overline U$ preserves the law and exchanges them. A smooth function that is $1$ near one and $0$ near the other has variance bounded below and gradient supported where the density is smaller by a factor $e^{-\beta/C'}$; the powers of $\beta$ are absorbed.
+\end{proof}
+\noindent For $SU(2)$ no such pair exists: for every boundary condition the spectral gap of the one-link law on the unit sphere is at least $3$, its value for Haar measure (NUMERICAL, \texttt{one-link-test.py}: $3.03$, $3.52$, $8.61$, $64.5$ at $\beta|A|=\frac12,2,8,64$). (P1) was an input of the curvature route (RHC), Proposition~\ref{prop:URFC}. At a scale where the effective interaction is flat it follows (Corollary~\ref{cor:flatP1FG}). The gap, (P1$'$), the clustering and the area law above do not use it.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\hline
+condition & in units of the box, along $\beta_k$ & where\\
+\hline
+(P1$'$) & proved, all sources & Theorem~\ref{cp:P1}\\
+(P2) & proved for covariant families & Theorem~\ref{mk:thm:closed}\\
+(P1$'$) and (P2), one family & proved for loops in one plane & Corollary~\ref{cp:joint}\\
+ & open for sources with zero flux through every plane & no.~4\\
+(P1) & false for single bare links, $N\ge3$; not needed & Proposition~\ref{cp:onelink}\\
+\hline
+\end{tabular}
+\end{center}
