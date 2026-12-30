@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{sv:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{cr:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26389,6 +26389,123 @@ Let $\beta_{k_0}\ge\beta_w(N)$ for one $k_0$, and $r_k=L_D(\beta_k)/L_w(\beta_k)
 \emph{Limits of the statement.} The state in (i) is a closed string of length $s$ on a torus. Its energy is at least $\sigma_*s$. It is not a particle state on $\R^4$, and $(\mathfrak C4)$, which asks for one that is seen by local averages $F_f$, is not proved from it.
 
 \paragraph{5. Ledger.} \emph{Proved, for $SU(N)$:} Proposition~\ref{sv:scales} and Theorem~\ref{sv:main}, for $\beta\ge\beta_w(N)$ with a good box; Corollary~\ref{sv:cor}. \emph{Open:} that $\beta_{k_0}\ge\beta_w(N)$ for one $k_0$; $\liminf r_k<\infty$; $(\mathfrak C4)$. \emph{Reported only:} the expectation from asymptotic freedom.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{The limiting correlation functions, and the axioms they satisfy}\label{cr:sec}
+\hdl{i, iii, iv}{The correlation functions of the limit are constructed as one probability measure. Five of the seven requirements are proved. The other two are each equivalent to one concrete statement.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for the limiting correlation functions to be constructed and the required axioms to be established. The construction is complete. The axioms are proved except for the rotations outside the hypercubic group, and except for the existence of a state other than the vacuum. For these two the section proves what exactly is missing, and that no averaging can replace it. $N$ is prime, $\beta_k$ are the couplings of Theorem~\ref{rt2:thm}, and lengths are in units of the box.
+
+\paragraph{1. The construction.} Let $G$, $\Gamma_k$ and $\Phi^{(k)}$ be as in \S\ref{xr:sec}, no.~2, for a countable family of loop shapes $\mathcal C_j$ in balls of radius $\rho_j$, closed under reversal of the loop, and write $\Phi^{(k)}_j$. As a function of the links, $\Phi_j^{(k)}$ is a random measurable function $G\to\{|z|\le1\}$. Let $B$ be the unit ball of $L^\infty(G;\C)$ with the weak-$*$ topology of $L^1(G)$. Since $L^1(G)$ is separable, $B$ is compact and metrizable, and so is $X=B^{\mathbb N}$. The group $G$ acts on $X$ by $(h\Phi)(g)=\Phi(h^{-1}g)$. Let $\mu_k$ be the law of $\Phi^{(k)}=(\Phi_j^{(k)})_j$ on $X$ in the infinite-volume state at $\beta_k$. For $f\in C_c(G)$ let $F_{j,f}(\Phi)=\int f\Phi_j\,dg$. These are continuous functions on $X$ that separate points. Let $\mathcal A$ be the algebra they generate, closed under conjugation, and $K_A$ the support of $A\in\mathcal A$, the union of the closed $3\rho_j$-neighbourhoods of $\{g0:g\in\operatorname{supp}f\}$ for the factors $F_{j,f}$ that occur.
+\begin{theorem}[The limit]\label{cr:thm}
+A subsequence of $\mu_k$ converges weakly to a probability measure $\mu$ on $X$. The correlation functions of $\mu$ are functions $S_n\in L^\infty(G^n)$, $|S_n|\le1$, with
+\[
+\int\prod_{i=1}^nF_{j_i,f_i}\,d\mu=\int_{G^n}S_n(g_1,\dots,g_n)\prod_if_i(g_i)\,dg ,
+\]
+and $\int A\,d\mu_k\to\int A\,d\mu$ for each $A\in\mathcal A$ along the subsequence. Every such $\mu$ has the following properties.
+\begin{enumerate}[label=\textup{(A\arabic*)},nosep]
+\item \emph{Regularity.} $|S_n(f_1,\dots,f_n)|\le\prod\|f_i\|_1$, and $h\mapsto S_n(h_1f_1,\dots,h_nf_n)$ is continuous on $G^n$, also where points coincide.
+\item \emph{Symmetry.} $S_n$ does not change if the arguments are permuted together with their shapes, and $\mu$ is invariant under $\Phi\mapsto\overline\Phi$.
+\item \emph{Translations and right angles.} $\mu$ is invariant under all translations of $\R^4$ and under the hypercubic group.
+\item \emph{Reflection positivity.} $\int\overline{\theta A}\,A\,d\mu\ge0$ for the reflection $\theta$ in every hyperplane $x_\nu=c$, $c\in\R$, and $A\in\mathcal A$ with $K_A\subset\{x_\nu>c\}$.
+\item \emph{Clustering, unique vacuum, gap.} If $K_A$ and $K_{A'}$ are separated by a slab of width $t$ orthogonal to a coordinate axis, then, with the uniform gap $m_*>0$ of Theorem~\ref{rt2:thm}(ii),
+\[
+\Big|\int AA'\,d\mu-\int A\,d\mu\int A'\,d\mu\Big|\le\|A\|_\infty\|A'\|_\infty\,e^{-m_*t} ,
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Existence.} Probability measures on a compact metrizable space are weakly sequentially compact. $\mathcal A$ consists of continuous functions. $(f_1,\dots,f_n)\mapsto\int\prod F_{j_i,f_i}d\mu$ is multilinear and bounded by $\prod\|f_i\|_1$. The average over $\mu$ of the kernels $\prod_i\Phi_{j_i}(g_i)$, which lie in the unit ball of $L^\infty(G^n)=L^1(G^n)^*$, is an element $S_n$ of this ball, and it has the stated integrals.
+
+(A1) The bound is the one just used. $\|hf-f\|_1\to0$ for $h\to1$, and telescoping gives the continuity.
+(A2) Products commute. Complex conjugation of all links preserves the Wilson weight and the Haar measure, commutes with the flow, and conjugates each trace.
+(A3) $\mu_k$ is invariant under $\Gamma_k$, which contains $2^{-k}\Z^4$ and the hypercubic group. For $h\in\R^4$ take $h_k\in2^{-k}\Z^4$ with $h_k\to h$. For $A\in\mathcal A$, $\|h_kA-hA\|_\infty\to0$ by (A1), uniformly on $X$. So $\int hA\,d\mu=\lim\int h_kA\,d\mu_k=\int A\,d\mu$.
+(A4) For dyadic $c$ and large $k$ this holds for $\mu_k$, since $K_A$ is compact and has positive distance from the hyperplane. $\overline{\theta A}A$ is in $\mathcal A$, so it passes to the limit. For real $c$ use (A3).
+(A5) At $\beta_k$ the bound with the transfer matrix in the given direction and the gap of Theorem~\ref{rt2:thm}(ii) holds for functions of the links on the two sides of a lattice slab. The largest lattice slab inside the given one has width at least $t-2\cdot2^{-k}$. Pass to the limit.
+\end{proof}
+\noindent\emph{Used:} Banach--Alaoglu, Theorems~\ref{rt2:thm}(ii), \ref{xr:cont}, reflection positivity of the Wilson action. With (A3), (A4) and (A5) the reconstruction of Theorem~\ref{ub:real} applies to $\mu$: a Hilbert space $\mathscr H$, a vacuum $\Omega$, a Hamiltonian $H\ge0$ with $\Spec(H)\subset\{0\}\cup[m_*,\infty)$, momenta, and real time.
+
+\paragraph{2. What rotation invariance is, and why averaging cannot supply it.} Let $R\in SO(4)$ be the rotation of the $(x_0,x_1)$ plane with $\cos\theta=\frac35$. One may try to produce a rotation-invariant theory from $\mu$ by
+\[
+\bar\mu=\int_{SO(4)}r\mu\ dr .
+\]
+\begin{theorem}\label{cr:rot}
+$\bar\mu$ is invariant under all rotations and translations of $\R^4$ and satisfies \textup{(A1)}, \textup{(A2)}. For $A,A'\in\mathcal A$
+\begin{equation}\label{cr:lro}
+\lim_{|x|\to\infty}\Big(\int A\,\tau_xA'\,d\bar\mu-\int A\,d\bar\mu\int A'\,d\bar\mu\Big)=\Cov_r\Big(\int A\,d(r\mu),\int A'\,d(r\mu)\Big),
+\end{equation}
+where $\Cov_r(u,v)=\int uv\,dr-\int u\,dr\int v\,dr$ over $SO(4)$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\mu$ is invariant under the Euclidean group;
+\item $\mu$ is invariant under the single rotation $R$, that is, $(\mathfrak C3)$ holds along the subsequence;
+\item $\bar\mu$ clusters, that is, the limit in \eqref{cr:lro} is $0$ for all $A,A'$;
+\item $\bar\mu=\mu$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first sentence: rotations normalize the translations, the Haar measure of $SO(4)$ is invariant, and (A1), (A2) hold for each $r\mu$ with the same bounds.
+
+\eqref{cr:lro}: for each $r$, $\int A\,\tau_xA'\,d(r\mu)=\int(r^{-1}A)\,\tau_{r^{-1}x}(r^{-1}A')\,d\mu$. The supports of the two factors have diameters independent of $r$. Among the coordinates of $r^{-1}x$ one has modulus at least $|x|/2$, so by (A5) this integral tends to $\int A\,d(r\mu)\int A'\,d(r\mu)$, uniformly in $r$. Integrate over $r$.
+
+(i)$\Rightarrow$(ii), (iv)$\Rightarrow$(i) and (i)$\Rightarrow$(iv) are clear. (ii)$\Rightarrow$(i): $\theta/\pi$ is irrational, so $R$ and the hypercubic group generate a dense subgroup of $SO(4)$ (proof of Theorem~\ref{rf:thm}); use (A1). The second form of (ii): $\int RA\,d\mu_k-\int A\,d\mu_k\to\int RA\,d\mu-\int A\,d\mu$ for $A\in\mathcal A$, and $\mathcal A$ is dense in $C(X)$. (i)$\Rightarrow$(iii): $\bar\mu=\mu$ and (A5). (iii)$\Rightarrow$(i): put $A'=\overline A$ in \eqref{cr:lro}. The variance over $r$ of $\int A\,d(r\mu)$ is $0$, and this function of $r$ is continuous by (A1). So it is constant, for each $A\in\mathcal A$, and $r\mu=\mu$ for all $r$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{cr:thm}, Corollary~\ref{w:cor:onerot}. \emph{Reading.} If $\mu$ is not rotation invariant, averaging does not repair it. It produces a mixture with long-range order, whose vacuum is degenerate, and the right side of \eqref{cr:lro} is exactly the size of the failure. Reflection positivity of $\bar\mu$ is not claimed either: $r\mu$ is positive for the rotated coordinate hyperplanes only. So the rotations of the limit have to come from the lattice theories themselves.
+
+\paragraph{3. What a state besides the vacuum is.}
+\begin{theorem}[Correlated, or independent across every hyperplane]\label{cr:triv}
+The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\mathscr H\ne\C\Omega$;
+\item $\int AA'\,d\mu\ne\int A\,d\mu\int A'\,d\mu$ for \emph{one} pair $A,A'\in\mathcal A$ whose supports lie strictly on different sides of a coordinate hyperplane.
+\end{enumerate}
+It is enough for this that $\limsup_k|\Cov_{\mu_k}(A,A')|>0$, taken along the subsequence, for one such pair. If \textup{(i)} fails, then $\mu$ is a noise: observables on different sides of every coordinate hyperplane are independent, and for $A\in\mathcal A$ with $K_A$ in a cube of side $s$ and every cube $Q$
+\begin{equation}\label{cr:noise}
+\Var_\mu\Big(\frac1{|Q|}\int_Q\tau_xA\,dx\Big)\le\|A\|_\infty^2\,\frac{(2s)^4}{|Q|} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By (A3) let the hyperplane be $x_0=0$, $K_{A'}$ in $\{x_0>0\}$, and $A=\overline{\theta A''}$ with $K_{A''}\subset\{x_0>0\}$. Let $v,v'$ be the vectors of $A''-\int A''d\mu$ and $A'-\int A'd\mu$ in $\mathscr H$. They are orthogonal to $\Omega$, and the difference in (ii) is $\langle v,v'\rangle$. If it is not $0$, $v\ne0$. This is (ii)$\Rightarrow$(i). If $\mathscr H\ne\C\Omega$, some such $v$ is not $0$, because these vectors are dense in $\Omega^\perp$; take $A'=A''$. The covariances converge along the subsequence, which gives the next claim. If (i) fails, all $\langle v,v'\rangle$ vanish. The products of elements of $\mathcal A$ on one side are again in $\mathcal A$, and $\mathcal A$ on one side is dense in the continuous functions of the averages on that side, so this is independence. For \eqref{cr:noise}, $\Cov(\tau_xA,\tau_y\overline A)=0$ if $|x-y|_\infty>s$, since then a coordinate hyperplane separates the supports. The remaining $y$ for given $x$ have volume at most $(2s)^4$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{cr:thm}. \emph{What is new against $(\mathfrak C4)$:} the pair may be any two different observables. A lower bound for one covariance is enough, and no positivity of a single susceptibility has to be shown.
+
+\paragraph{4. A criterion with the smoothed loops.} Let $w=w_{ij}$ be a loop of Theorem~\ref{nx:var} in the $(\mu,\nu)$ plane, for a pair $(i,j)$ that has the variance bound of that theorem for infinitely many $k$ (there are finitely many pairs), and let $\tau_dw$ be its translate by a dyadic $d>2h$ in a third direction $\kappa$. The supports lie strictly on different sides of a hyperplane $x_\kappa=\text{const}$. Adjoin $w$, its reflections and its dyadic translates to $\mathcal A$; all of Theorem~\ref{cr:thm} holds for the larger algebra, with translations by dyadic vectors for the new elements.
+\begin{proposition}[Transport criterion]\label{cr:trans}
+Let $v_N=\frac1{2N^2-1}-e^{-2\sigma_L(\mathsf R-2h)(\mathsf T-2b)}$. If for infinitely many of these $k$ and some $\delta>0$
+\begin{equation}\label{cr:tr}
+\tfrac12\big\langle|w-\tau_dw|^2\big\rangle_k\ \le\ v_N-\delta ,
+\end{equation}
+then along a subsequence the reconstructed space contains a vector $v\perp\Omega$ of finite energy: the spectral projection of $H$ to $[m_*,E]$ does not vanish on it for some $E<\infty$.
+\end{proposition}
+\begin{proof}
+$w$ and $\tau_dw$ have the same law, so $\operatorname{Re}\Cov_k(w,\overline{\tau_dw})=\Var_k(w)-\frac12\langle|w-\tau_dw|^2\rangle_k\ge\delta$ by Theorem~\ref{nx:var}. It passes to the limit. Take $\kappa$ as time. The supports are separated by a slab of width $d-2h>0$. Let $0<t<d-2h$ be dyadic, and place the hyperplane so that the second support stays strictly behind it after a shift back by $t$. As in Theorem~\ref{cr:triv} the covariance is $\langle v,T_tv'\rangle$ with $v,v'\perp\Omega$ and $T_t$ the translation by $t$, so $T_tv'\ne0$. The $T_t$, $t$ dyadic, are commuting positive contractions with $T_sT_t=T_{s+t}$, hence $T_t=e^{-tH}$ on the complement of their common kernel. The norm of $T_tv'$ squared is $\int e^{-2tE}d\|P_Ev'\|^2>0$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{nx:var}, \ref{cr:thm}, \ref{cr:triv}. \emph{Reading.} The loop fluctuates by a fixed amount; this is proved. If it does not lose \emph{all} of this fluctuation when it is moved sideways by a little more than its own thickness, the limit has an excited state. \eqref{cr:tr} is one inequality for two loops at one physical distance. It is not proved here. It cannot follow from the variance alone, because independent smoothed links have $\frac12\langle|w-\tau_dw|^2\rangle=\Var(w)$ exactly.
+
+\paragraph{5. The axioms, one by one.}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.56\textwidth}@{}}
+\toprule
+Requirement & Status for $SU(N)$, $N$ prime, in units of the box\\
+\midrule
+Limiting correlation functions exist & \textbf{proved}, along a subsequence (Theorem~\ref{cr:thm})\\
+Regularity (temperedness) & \textbf{proved} (A1)\\
+Symmetry & \textbf{proved} (A2)\\
+Reflection positivity & \textbf{proved} (A4), in coordinate hyperplanes\\
+Clustering, unique vacuum, gap & \textbf{proved} (A5), with the uniform $m_*>0$ of Theorem~\ref{rt2:thm}(ii)\\
+Euclidean invariance & translations and right angles \textbf{proved} (A3); all rotations \textbf{open}, equivalent to invariance under $R$ (Theorem~\ref{cr:rot})\\
+A state besides the vacuum & \textbf{open}, equivalent to one nonzero covariance across a hyperplane (Theorem~\ref{cr:triv})\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{corollary}[Conditional]\label{cr:cor}
+If $\mu$ is invariant under $R$ and one covariance as in Theorem~\ref{cr:triv}\textup{(ii)} is not $0$, then $\mu$ is invariant under the Euclidean group, reflection positive in every hyperplane, clustering, and $\mathscr H\ne\C\Omega$ with gap at least $m_*$.
+\end{corollary}
+\begin{proof}
+Theorems~\ref{cr:thm}, \ref{cr:rot} and \ref{cr:triv}; (A4) in a general hyperplane follows from (A4) for $x_0=c$ by invariance.
+\end{proof}
+\noindent\emph{Limits of the statement.} (a) The observables are loops smoothed and averaged at fixed physical sizes $\rho_j$. Point fields such as $\Tr F^2(x)$ are not constructed, and the axioms are those for bounded extended observables, not Wightman's axioms for point fields. (b) The limit is along a subsequence; uniqueness is open. (c) Whether $\beta_k\to\infty$ is a separate open question, so the limit is not identified with the asymptotically free theory.
+
+\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime:} Theorems~\ref{cr:thm}, \ref{cr:rot}, \ref{cr:triv}, on the premises of Theorem~\ref{rt2:thm}. \emph{Conditional:} Proposition~\ref{cr:trans} on \eqref{cr:tr}; Corollary~\ref{cr:cor}. \emph{Open:} invariance under $R$; one nonzero covariance, for example through \eqref{cr:tr}; uniqueness; $\beta_k\to\infty$. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
