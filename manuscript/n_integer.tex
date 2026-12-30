@@ -1,0 +1,72 @@
+\subsection{The center integer in a twist surface: where it is exact and where it breaks}\label{ci:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a conditional theorem on the continuum limit of the twist observable on a $2$-surface, with positive susceptibility, and for the error of the integer in the interior, at the boundary, along the surface and across it. The first part is DISPROVED for closed surfaces: the susceptibility of a closed twist is $0$ in infinite volume. The errors are computed below, and the conditional theorem is restated with the right observable.
+
+\paragraph{1. Definitions.} $\omega=e^{2\pi i/N}$, $\sigma(U)=1-\frac1N\Re\Tr U$. A \emph{twist} is a $2$-cochain $z$ on the plaquettes with values in $\Z_N$ and finite support, and $\mathscr W_z=\exp\big(-\beta\sum_p[\sigma(\omega^{z_p}U_p)-\sigma(U_p)]\big)>0$. On the dual lattice $z$ is a surface $\Sigma$ with weights in $\Z_N$. $\delta z$ is a function on the cubes; dually it is the boundary $\partial\Sigma$. $z$ is \emph{closed} if $\delta z=0$ and \emph{contractible} if $z=\delta\lambda$ for a $1$-cochain $\lambda$ of finite support. In infinite volume every closed $z$ of finite support is contractible. $\langle\cdot\rangle$ is a finite torus or a limit of tori.
+
+\paragraph{2. Interior, along the surface, across it, boundary.}
+\begin{theorem}\label{ci:four}
+At every $\beta>0$ and every spacing:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Along the surface: no error.} $\langle\mathscr W_{z+\delta\lambda}\,O\rangle=\langle\mathscr W_z\,O^\lambda\rangle$, $O^\lambda(U)=O(\omega^{-\lambda}U)$. So $\langle\mathscr W_z\rangle$ depends only on $\delta z$ and, on a torus, on the class of $z$. $\Sigma$ can be moved freely with its boundary fixed.
+\item \emph{Interior: no error.} If $z$ is contractible, $\langle\mathscr W_z\rangle=1$.
+\item \emph{Across the surface: an integer.} If $z=\delta\lambda$ and $C_i$ are lattice loops in representations of $N$-ality $q_i$, then $\langle\mathscr W_z\prod_iW_{C_i}\rangle=\omega^{-\sum_iq_i\lambda(C_i)}\langle\prod_iW_{C_i}\rangle$, and $\lambda(C_i)\in\Z_N$ is the linking number of $C_i$ and $\Sigma$. For the smoothed averages $F_f$ of Theorem~\ref{xr:cont} let $\mathcal N_\Sigma$ be the set of $g$ for which the ball of radius $3\rho$ about $g0$ meets a plaquette of $z$. Then
+\[
+\Big|\Big\langle\mathscr W_z\prod_{i=1}^nF_{f_i}\Big\rangle-\Big\langle\prod_{i=1}^nF_{f_i}\Big\rangle\Big|\le2\sum_i\big\|f_i\mathbf1_{\mathcal N_\Sigma}\big\|_1\prod_{j\ne i}\|f_j\|_1 .
+\]
+The left side is $0$ if the $f_i$ vanish on $\mathcal N_\Sigma$.
+\item \emph{Boundary: the integer breaks.} If $(\delta z)_c=m\ne0$, then for every configuration $\sum_{p\subset\partial c}\sigma(\omega^{z_p}U_p)\ge\frac13\sin^2\frac{\pi m}N$. On a fixed finite lattice, if $n$ such cubes have no plaquette in common, $-\log\langle\mathscr W_z\rangle\ge\frac{\beta n}3\sin^2\frac\pi N-C(1+\log\beta)$ for $\beta\ge1$, with $C$ depending on the lattice.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\sigma(\omega^{z_p+(\delta\lambda)_p}U_p)=\sigma(\omega^{z_p}(\omega^\lambda U)_p)$. Substitute $U'=\omega^\lambda U$, which preserves the Haar measure. For limits of tori use that all supports are finite. (ii) is (i) with $z=0$, $O=1$. (iii) $W_C(\omega^{-\lambda}U)=\omega^{-q\lambda(C)}W_C(U)$, and $\lambda(C)$ is the sum of $z$ over a surface spanned by $C$. For $F_f$: if $g\notin\mathcal N_\Sigma$, then $\delta\lambda=0$ in the ball, so there $\omega^\lambda$ is a gauge transformation with values in the center, and $\Phi(g)$, which is gauge invariant and depends on the links in the ball only, does not change. Split $f_i=f_i\mathbf1_{\mathcal N_\Sigma}+f'_i$. For the $f_i'$ the two expectations agree by (i). The rest is at most the sum on the right, once for each expectation, because $|F_f|\le\|f\|_1$, $\mathscr W_z>0$ and $\langle\mathscr W_z\rangle=1$. (iv) Let $g_1,\dots,g_6$ be the $\omega^{z_p}U_p$ of the faces, transported to one corner and oriented. By the lattice Bianchi identity their product, in a suitable order, is $\omega^{\pm m}$. In the Hilbert--Schmidt norm $\|1-g\|^2=2N\sigma(g)$, so
+\[
+2\sqrt N\,\big|\sin\tfrac{\pi m}N\big|=\|1-\omega^{\pm m}\|\le\sum_i\|1-g_i\|\le\Big(6\cdot2N\sum_i\sigma(g_i)\Big)^{1/2}.
+\]
+So $\int e^{-\beta\sum_p\sigma(\omega^{z_p}U_p)}\le e^{-\beta n\sin^2(\pi/N)/3}$, and the untwisted integral is at least $c\,\beta^{-C'}$, from the links at distance at most $\beta^{-1/2}$ from $1$.
+\end{proof}
+\noindent\emph{Used:} invariance of the Haar measure, Theorem~\ref{xr:cont}, the Bianchi identity. \emph{Reading.} The integer does not break in the interior or along the surface, at any spacing. Across the surface it counts linking for thin loops, and for smoothed ones the uncertainty lies in a collar of width $3\rho$; it does not grow when the spacing goes to $0$. At the boundary it breaks at a cost of order $\beta$ per unit of boundary. A twist with boundary is a 't~Hooft loop. It needs a renormalization, which is not done here. A bound as in (iv), uniform in the volume and along $\beta_k$, is OPEN.
+
+\paragraph{3. The certificate fails for a closed twist.} For $F$ at positive time $N(F)=\langle\theta\bar FF\rangle-|\langle F\rangle|^2$.
+\begin{theorem}\label{ci:zero}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $z$ is contractible with support at positive time, $N(\mathscr W_z)=0$ at every coupling. In the reconstructed space $\mathscr W_z\Omega=\Omega$.
+\item On the torus $s^4$, $s=2^h\cdot2L$, $D_3(\beta;L)\le\frac1{45}$, let $\mathscr W_\tau$ be the closed twist at one time that wraps the torus, that is, $\langle\mathscr W_\tau\rangle=Z^\tau/Z$ with $\tau$ an electric twist. Then $0\le N(\mathscr W_\tau)\le0.11\,e^{-m_0s/2}$.
+\end{enumerate}
+So for no closed twist can the condition of Proposition~\ref{co:finite} hold in infinite volume.
+\end{theorem}
+\begin{proof}
+(i) $\mathscr W_z$ is real, and $\theta\mathscr W_z\,\mathscr W_z=\mathscr W_{z'}$ with $z'=\theta z+z$, since the supports are disjoint. $z'$ is contractible. By Theorem~\ref{ci:four}(ii), $N=1-1=0$. $N(\mathscr W_z)$ is the squared norm of the component of $\mathscr W_z\Omega$ orthogonal to $\Omega$, and $\langle\mathscr W_z\rangle=1$. (ii) $\mathscr W_\tau$ inserts the unitary $\Omega_\tau$ in the trace (Lemma~\ref{ow:A}), which commutes with $\mathsf T$, so $\langle\theta\bar{\mathscr W}_\tau\mathscr W_\tau\rangle=\Tr(\Omega_\tau^*\Omega_\tau\mathsf T^s)/\Tr\mathsf T^s=1$. With $R_\tau=Z^\tau/Z\in(0,1]$, $N=1-R_\tau^2\le2(1-R_\tau)\le4x(s)\le0.108\,\Omega$, and $\Omega=e^{-m_0s/2}$ for equal sides.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{ci:four}, Lemma~\ref{ow:A}. This is not a sign of a trivial theory. A closed twist is the operator of a symmetry, and the vacuum is invariant under it. Its content is the linking phase in Theorem~\ref{ci:four}(iii), and the weights of the flux sectors on a finite box, where the area law comes from. The visible state $(\mathfrak C4)$ has to be looked for with the $F_f$.
+
+\paragraph{4. The conditional theorem with the right observables.}
+\begin{theorem}\label{ci:caps}
+Let $N$ be prime and assume \textup{(a)--(c)} of Theorem~\ref{sc2:main}, with $F$ in \textup{(c)} one of the $F_f$. Then the conclusions of that theorem hold. Moreover, let $\Sigma\subset\R^4$ be a compact closed surface, $z_k$ contractible twists on $2^{-k}\Z^4$ with plaquettes within $c2^{-k}$ of $\Sigma$. Then
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\langle\mathscr W_{z_k}\rangle_k=1$ and $N_k(\mathscr W_{z_k})=0$ for all $k$;
+\item if the $f_i$ vanish where the ball of radius $3\rho$ about $g0$ comes within some $\delta>0$ of $\Sigma$, then $\langle\mathscr W_{z_k}\prod F_{f_i}\rangle_k\to S(\prod F_{f_i})$, for every such $\Sigma$, and also for $g\Sigma$, $gf_i$ with any motion $g$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first part is Theorem~\ref{sc2:main}. (i) is Theorem~\ref{ci:zero}(i), after a translation to positive time. (ii) For $c2^{-k}<\delta$ Theorem~\ref{ci:four}(iii) gives equality with $S_k(\prod F_{f_i})$, which converges by (a); the limit is invariant.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{sc2:main}, \ref{ci:four}, \ref{ci:zero}. The second part needs no error bound for the twist: its refinement error is exactly $0$. All premises that are open are those on the $F_f$.
+
+\paragraph{5. Quantifiers and uniformities.}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{Proposition~\ref{sc2:complete}} is existential. The bounds $\epsilon_j$ are made from $N_\infty$, for a subsequence. Convergence does not give summable steps: $N_k=1+\sum_{j\le k}\frac{(-1)^j}j\to1-\log2>0$ has infinite total variation.
+\item \emph{Theorem~\ref{sc2:main}.} $\epsilon_k(F)$ and $\epsilon_k(\theta\bar FF)$ are the bounds of (a) for these two expectations themselves, not for substitutes. $\theta\bar F_f$ is again of the form $F_{f'}$ if the reversed loop belongs to the class, which is assumed.
+\item \emph{Proposition~\ref{sc2:torus}.} Periodic boundary conditions; the extent of a support is the side of the smallest cube that contains it; at $D_3(\beta;L)=\frac1{45}$ one has $m_0L=\log\frac{45}{43}$. In units of the box this does not depend on $k$, the volume or $N$. It is not uniform in $\beta$ at fixed $L$. The constants $222$, $256$ do not depend on $N$; $\mathsf k_N$ in the string tension does. The numbers are large: the condition needs $s\ge488L$, and an error $3\cdot222\,e^{-m_0s/4}\le0.006$ in $N$ needs $s=1024L$.
+\item \emph{Theorem~\ref{uq:equiv}} is stated for all pairs of diverging sequences, as the Cauchy argument needs. In (P2) $L$ is the number of lattice steps in the box, so uniformity in $L$ is uniformity in the spacing; the volume is already infinite. $\beta(L)$ is fixed by $D_3$ alone and is the same for all observables. The turns generate a dense subgroup of $SO(4)$, and the reflections of the cubic group give $O(4)$.
+\item \emph{Clustering does not give refinement.}
+\end{enumerate}
+\begin{proposition}\label{ci:noref}
+Uniform clustering, a uniform gap and reflection positivity, uniform in spacing and volume, do not imply that expectations along two sequences of refinements have the same limit.
+\end{proposition}
+\begin{proof}
+In the example of Theorem~\ref{uq:no} use $c=2$ for even $k$ and $c=3$ for odd $k$. All bounds are uniform. The limit of the variance for even and odd $k$ is the integral of $|\hat h|^2K$ with two functions $K$ that differ, the first being larger wherever some $p_\nu\ne0$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{uq:no}. So control of the geometric sum at large distance cannot replace premise (a). The two are different limits.
+
+\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$ and without an open premise:} Theorems~\ref{ci:four}, \ref{ci:zero}. \emph{Proved from premises:} Theorem~\ref{ci:caps}. \emph{Proved, not on a gauge theory:} Proposition~\ref{ci:noref}. \emph{Disproved:} a positive susceptibility of a closed twist in infinite volume. \emph{Open:} (a)--(c) of Theorem~\ref{sc2:main}; the renormalized 't~Hooft loop.
+\renewcommand{\qedsymbol}{\openbox}

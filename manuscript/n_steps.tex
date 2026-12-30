@@ -5,7 +5,7 @@
 \begin{theorem}\label{sc2:main}
 Let $N$ be prime. Suppose
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
-\item for every finite product $\Pi$ of the $F_f$ there are $\epsilon_k(\Pi)$ with $|S_{k+1}(\Pi)-S_k(\Pi)|\le\epsilon_k(\Pi)$ and $\sum_k\epsilon_k(\Pi)<\infty$;
+\item for every finite product $\Pi$ of the $F_f$ (the class contains with $F$ also $\theta\bar F$, so that $\theta\bar FF$ is such a product) there are $\epsilon_k(\Pi)$ with $|S_{k+1}(\Pi)-S_k(\Pi)|\le\epsilon_k(\Pi)$ and $\sum_k\epsilon_k(\Pi)<\infty$;
 \item for every $\Pi$ the comparison $(\mathfrak U)$ of Hypothesis~\ref{co:U} holds along $\beta_k$;
 \item for one $F$ and one $k_0$: $N_{k_0}>\sum_{k\ge k_0}\big(\epsilon_k(\theta\bar FF)+2\epsilon_k(F)\big)$.
 \end{enumerate}
@@ -18,16 +18,16 @@ By (a) $S_k(\Pi)$ is a Cauchy sequence. By (b) and Theorem~\ref{co:rot}, $(\math
 
 \paragraph{2. The certificate loses nothing.}
 \begin{proposition}\label{sc2:complete}
-Let $N_k\to N_\infty$. Then $N_\infty>0$ if and only if the condition of Proposition~\ref{co:finite} holds along a subsequence, for some $\epsilon$ and some $k_0$.
+Let $N_k\to N_\infty$. Then $N_\infty>0$ if and only if the condition of Proposition~\ref{co:finite} holds along a subsequence, for some $\epsilon$ and some $k_0$. This is a statement of existence: the steps are those of the subsequence, and $\epsilon$ may depend on $N_\infty$.
 \end{proposition}
 \begin{proof}
 ``If'' is Proposition~\ref{co:finite}. Conversely choose a subsequence with $|N_{k_j}-N_\infty|\le4^{-j}N_\infty$ and $\epsilon_j=2\cdot4^{-j}N_\infty$. Then $|N_{k_{j+1}}-N_{k_j}|\le\epsilon_j$, and for $j\ge2$ $\sum_{i\ge j}\epsilon_i=\frac83\,4^{-j}N_\infty<(1-4^{-j})N_\infty\le N_{k_j}$.
 \end{proof}
-\noindent\emph{Used:} Proposition~\ref{co:finite}. So the certificate is a faithful form of non-triviality. The content is the \emph{a priori} bound $\epsilon_k$: numbers $\epsilon_k$ read off from finitely many computed values of $N_k$ say nothing about the tail.
+\noindent\emph{Used:} Proposition~\ref{co:finite}. So the certificate is a faithful form of non-triviality, but the proposition is not a test on finitely many data. Convergence does not make the original steps summable (\S\ref{ci:sec}, no.~5). The content is the \emph{a priori} bound $\epsilon_k$: numbers $\epsilon_k$ read off from finitely many computed values of $N_k$ say nothing about the tail.
 
 \paragraph{3. The error of the finite computation.} $N_{k_0}$ belongs to the infinite volume. It can be replaced by a torus.
 \begin{proposition}\label{sc2:torus}
-Let $D_3(\beta;L)\le\frac1{45}$, $m_0$ as in Theorem~\ref{vo:thm}, and $O$ an observable with $|O|\le1$ and support of extent at most $\frac s2$, $s=2^h\cdot4L$, with $256\,e^{-m_0s/4}\le1$. Then
+Let $D_3(\beta;L)\le\frac1{45}$, $m_0$ as in Theorem~\ref{vo:thm}, and $O$ an observable with $|O|\le1$ and support in a cube of side $\frac s2$, on tori with periodic boundary conditions, $s=2^h\cdot4L$, with $256\,e^{-m_0s/4}\le1$. Then
 \[
 \big|\langle O\rangle_{s^4}-\langle O\rangle\big|\ \le\ 222\,e^{-m_0s/4}.
 \]
