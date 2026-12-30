@@ -1,0 +1,53 @@
+\subsection{Large clusters are settled; why a uniform expansion fails at the distance of the box}\label{lr:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard split the signed rotation defect into three lemmas: (A) $\sup_\Lambda|\E\mathcal D|\to0$, by a uniform perturbative remainder (UPR); (B) an $L^p$ bound for $\mathcal D$; (C) a local bound for the probability of large clusters. This section proves (B) and (C) from one premise, for every observable of polynomial growth, shows that (A) for all $f$ is the rotation invariance $(\mathfrak C3)$ itself, and shows that no expansion in the bare coupling with bounded coefficients is uniform at the distance of the box. Notation of \S\S\ref{vw:sec}, \ref{nx:sec}. Lengths are in units of the box, $a=2^{-k}$, so $\log_2\frac1a=k$ is a pure number.
+
+\paragraph{1. Large clusters: (B) and (C).}
+\begin{theorem}\label{lr:lcr}
+Let $q_{\beta_{k_0}}\le q_*<1$ for one $k_0$. Let $O_k$ be observables with $|O_k|\le C2^{mk}$, $m\ge0$, let $\mathsf B$ be a fixed ball, and let $\mathcal L_n$ be the event that a cluster of at least $n$ plaquettes meets $\mathsf B$. If $n_k\ge\mathsf Ak$ with $\mathsf A>\frac{(4+m)\log2}{\log(1/q_*)}$, then
+\[
+\big\langle|O_k|\,\mathbf 1_{\mathcal L_{n_k}}\big\rangle_k\ \le\ C'\,2^{(4+m)k}q_*^{\mathsf Ak}\ \longrightarrow\ 0,
+\]
+uniformly over all tori with even sides, and in infinite volume.
+\end{theorem}
+\begin{proof}
+At most $C2^{4k}$ plaquettes meet $\mathsf B$. Theorem~\ref{vs2:peierls} bounds the probability that a cluster of at least $n$ plaquettes contains one of them by $C2^{4k}q_{\beta_k}^{\,n}$, with constants that do not depend on the torus, and $q_{\beta_k}\le q_*$ for $k\ge k_0$ (Theorem~\ref{vw:dec}). Multiply by the bound for $|O_k|$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{vs2:peierls}, \ref{vw:dec}. \emph{Remarks.} (i) No collar is needed: a cluster that comes from outside is counted at a plaquette where it meets $\mathsf B$. The volume of the torus does not occur. (ii) No $L^p$ bound is needed. On the lattice every polynomial in plaquette variables with factors $a^{-1}$ and $\beta_k$ grows at most like a power of $2^k$, since $\beta_k\le C_N4^k(k+1)$ (Theorem~\ref{ct2:upper}), and $\mathsf A$ is free. So the theorem covers the $F_f$, with $m=0$, and also smeared densities $\sum_pf(p)\beta_k\sigma(U_p)$ and their products.
+
+\paragraph{2. The volume.} For $|O|\le1$ of fixed support the means on straight and turned tori of side at least $s$ differ from the infinite volume by at most $225\,e^{-m_0\ell/4}$, $\ell\ge\frac s4$, uniformly in $k$ (Proposition~\ref{sc2:torus}, Theorem~\ref{tu:torus}). So the remainder of the volume in (UPR), divided by $a^2$, tends to $0$ on the class of tori with $s_k\ge Ck$, for a large constant $C$. This is a gain from the gap. For the free field it is only $O(s^{-4})$ (no.~4).
+
+\paragraph{3. What (A) is, and what cannot prove it.}
+\begin{proposition}\label{lr:A}
+Under the premise of Theorem~\ref{lr:lcr}, for each $f$, $\Delta_k(f)\to0$ if and only if $E_k[\mathcal D\mathbf 1_{\mathcal L^c_{n_k}}]\to0$. Without a premise, $\Delta_k(f)\to0$ for all $f$ if and only if $(\mathfrak C3)$ holds.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{lr:lcr} with $O=\mathcal D$, and Theorem~\ref{cs:equiv}.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{lr:lcr}, \ref{cs:equiv}. So the corollary ``(A), (B), (C) give the signed limit'' is correct, but (A) is the full statement to be proved. The cluster cutoff neither helps nor hurts.
+\begin{theorem}[No uniform expansion at the distance of the box]\label{lr:noexp}
+Let $V$ be a smoothing map as in \S\ref{nx:sec} with $V=1$ for $U=1$, and $w=w(\mathsf R\times\mathsf T)$. Suppose $\beta_k\to\infty$, $g_k^2=2N/\beta_k$. For $\sigma_*(\mathsf R-2h)(\mathsf T-2b)>0$ there are no $n$ and no numbers $c_1,\dots,c_n$ independent of $k$ with
+\[
+E_kw=1+\sum_{j=1}^nc_jg_k^{2j}+o(1)\qquad(k\to\infty).
+\]
+The same holds if the $c_j$ may depend on $k$ but stay bounded.
+\end{theorem}
+\begin{proof}
+The right side tends to $1$, the value of $w$ on the flat field. By Theorem~\ref{nx:area} $|E_kw|\le e^{-\sigma_*(\mathsf R-2h)(\mathsf T-2b)}<1$ for all $k$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{nx:area}. Confinement is seen at order $g^0$: at a fixed distance in units of the box the expansion fails in its first term. In perturbation theory this appears as coefficients that grow like powers of $\log\frac1a$, so that $g_k^{2}\log\frac1a$ stays of order $1$. The theorem is on $E_kw$ and not on $\Delta_k$. It does not disprove (UPR), which concerns a difference in which the leading terms cancel. But it excludes the proof of (UPR) by a uniform expansion of the two expectations. If an expansion in $a^2$ exists at this distance, the natural coefficient is the mean of a dimension-six term in the interacting continuum theory, and not the free coefficient $c_0(f)$ of Theorem~\ref{nx:free}.
+
+\paragraph{4. (UPR) for the free field, uniformly in the volume.}
+\begin{theorem}\label{lr:free}
+For the free lattice gauge field let $q_a(h)$ be the variance of $\sum_{\mu<\nu}\int h_{\mu\nu}F_{\mu\nu}$, $h$ smooth with compact support, with the sums over $p\ne0$ on the torus of side $s\ge1$ or in infinite volume. Then
+\[
+q_a(h)=q_0^{(s)}(h)+a^2c_0^{(s)}(h)+O(a^4),\qquad q_0^{(s)}(h)=q_0(h)+O(s^{-4}),
+\]
+with constants that do not depend on $s$. So $a^{-2}\big(q_a(h)-q_a(Rh)\big)\to c_0(h)-c_0(Rh)$ uniformly on the tori with $s\ge s_a$, if $s_a^{4}a^2\to\infty$.
+\end{theorem}
+\begin{proof}
+$q_a(h)$ is the mean over the momenta of $\sum_\mu|\sum_\nu\hat k_\nu\hat h_{\nu\mu}|^2/\hat k^2$, up to terms smaller than every power of $a$ from the sums over plaquettes. For $|k_\mu|\le\frac\pi a$ its expansion to order $a^2$ has a remainder of at most $Ca^4|k|^4|\hat h(k)|^2$, and the expansion itself is bounded by $C(1+a^2|k|^2)|\hat h(k)|^2$. $\hat h$ decreases faster than every power, so $s^{-4}\sum_k$ of these bounds is bounded uniformly in $s\ge1$. The integrand of $q_0$ is bounded, smooth outside $0$ and homogeneous of degree $0$ at $0$ to leading order; the difference of $s^{-4}\sum_{k\ne0}$ and the integral is $O(s^{-4})$. The same holds for $c_0^{(s)}$, whose integrand is $O(|k|^2)$ at $0$. $q_0(h)=q_0(Rh)$.
+\end{proof}
+\noindent\emph{Used:} Fourier series.
+
+\paragraph{5. Ledger.} \emph{Proved, no open premise:} Theorem~\ref{lr:free}, for the free field; no.~2, along $\beta_k$; the second statement of Proposition~\ref{lr:A}. \emph{Proved if $q_{\beta_{k_0}}<1$ for one $k_0$:} Theorem~\ref{lr:lcr}, that is (B) and (C), and the first statement of Proposition~\ref{lr:A}. \emph{Proved if $\beta_k\to\infty$:} Theorem~\ref{lr:noexp}. \emph{Disproved:} a uniform expansion of $E_kw$ in the bare coupling with bounded coefficients at the distance of the box. \emph{Open for $SU(N)$:} (A), which is $(\mathfrak C3)$; (UPR); the premises.
+\renewcommand{\qedsymbol}{\openbox}
