@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{sc2:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{ct2:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -25218,6 +25218,80 @@ The inner integral is continuous in $\mathbf p$ and positive at $\mathbf p=0$. S
 \noindent\emph{Used:} Theorem~\ref{uq:free}. The reflection does not change the sign of $F_{12}$.
 
 \paragraph{5. Ledger.} \emph{Proved:} Theorem~\ref{sc2:main} and Propositions~\ref{sc2:complete}--\ref{sc2:free}, each from the premises it states. \emph{Open for $SU(N)$:} (a), (b) and (c) of Theorem~\ref{sc2:main}. No $\epsilon_k$ is known, so (c) cannot be evaluated at present by any computation. \emph{Reported only:} the simulation of \S\ref{co:sec}, no.~5; it has no force here.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{The coupling trajectory, on its own}\label{ct2:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The comparison of lattices (\S\S\ref{co:sec}, \ref{uq:sec}, \ref{sc2:sec}) says nothing about how fast the coupling moves. This section proves that the two questions are separate, proves what is known about the trajectory without any comparison, and derives the two-loop law from three stated premises. For $SU(N)$ asymptotic freedom of the trajectory is OPEN.
+
+\paragraph{1. Definitions.} $N$ is prime. $\beta(L)$ is the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$ (\S\ref{uq:sec}, (D2)), and $\beta_k=\beta(2^k)$. For $\beta>0$ let $\kappa(\beta)\in\mathbb N_0\cup\{\infty\}$ be the least $k$ with $D_3(\beta;2^k)\le\frac1{45}$. Since $D_3(\beta;2L)\le43D_3(\beta;L)^2$ by \eqref{vo:rec}, a box that is good stays good when it is doubled. So
+\begin{equation}\label{ct2:inv}
+\beta_k=\max\{\beta:\ \kappa(\beta)\le k\}.
+\end{equation}
+$b_0=\frac{11N}{48\pi^2}$, $b_1=\frac{34N^2}{3(16\pi^2)^2}$.
+
+\paragraph{2. Separation.}
+\begin{proposition}\label{ct2:sep}
+The hypothesis $(\mathfrak U)$, summable steps, and a non-trivial limit do not imply that the coupling moves. If $(\mathfrak U)$ holds along $\beta_k$, nothing follows about $\lim\beta_k$ from the statements of \S\S\ref{co:sec}--\ref{sc2:sec} alone.
+\end{proposition}
+\begin{proof}
+For the free gauge field all three hold, with $g'=g$ (Theorem~\ref{uq:free}, Proposition~\ref{sc2:free}), and the coupling is constant. Those statements contain $\beta_k$ only as a label of the theories: they are unchanged if $\beta_k$ is replaced by $\varphi(\beta_k)$ for any strictly increasing $\varphi$, for instance a bounded one. The limit $\lim\beta_k=\infty$ is not unchanged.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{uq:free}, Proposition~\ref{sc2:free}.
+
+\paragraph{3. What is proved for $SU(N)$ without a comparison.}
+\begin{theorem}[An upper bound of the trajectory]\label{ct2:upper}
+Let $L\ge1$, $\mathsf k_N$ as in Theorem~\ref{ow:thm} and $C'_N$ as in Lemma~\ref{w:lem:plaqenergy}. If $\beta(L)\ge1$, then
+\[
+\frac{\beta(L)}{1+\log\beta(L)}\ \le\ \frac{2\,C'_N\,\mathsf k_N^2}{0.0013}\;L^2 .
+\]
+So $\beta(L)\le C_NL^2\log(L+1)$, and the box at coupling $\beta$ has side at least $c_N\sqrt{\beta/\log\beta}$ for large $\beta$.
+\end{theorem}
+\begin{proof}
+Write $\beta=\beta(L)$, $s=\langle\sigma(U_p)\rangle$, so $\langle W_{1\times1}\rangle=1-s$ in the fundamental representation. Theorem~\ref{oa:thm} with $R=T=1$ gives $1-s\le e^{-\sigma_L}$, and $D_3(\beta;L)=\frac1{45}$ gives $m_0L=\log\frac{45}{43}$ and $\sigma_L\ge\frac{0.0013}{\mathsf k_N^2L^2}$ (Lemma~\ref{oa:const}). If $s\le\frac12$, then $\sigma_L\le-\log(1-s)\le2s$, and Lemma~\ref{w:lem:plaqenergy}, which is uniform in the torus and passes to the limit state, gives $s\le C'_N\frac{1+\log\beta}\beta$. Combine. If $s>\frac12$, the same lemma gives $\frac\beta{1+\log\beta}<2C'_N$, which is smaller than the right side, since $\mathsf k_N\ge1$ and $L\ge1$. The other two statements follow by solving for $\beta$ and for $L$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{oa:thm}, Lemmas~\ref{oa:const}, \ref{w:lem:plaqenergy}. This is an unconditional bound in one direction: the coupling cannot run faster than a power of the scale. Asymptotic freedom says $\beta(L)\sim4Nb_0\log L$, which is far below it. In the other direction only $\beta_1<\beta_2<\cdots$ is proved (Theorem~\ref{rt2:thm}(i)). It does not exclude $\lim\beta_k<\infty$.
+
+\paragraph{4. The two-loop law from three premises.} Let $\bar g^2(\beta;L)>0$ be a coupling defined on finite boxes, and $y=\bar g^{-2}$. There are $L_0=2^{j_0}$, $Y_0$, $C$ and $n_0$ such that:
+\begin{enumerate}[label=\textup{(R\arabic*)},nosep]
+\item \emph{Start.} $|y(\beta;L_0)-\frac\beta{2N}|\le C$ for all large $\beta$.
+\item \emph{Step, uniformly in $L=2^jL_0$.} If $y(\beta;L)\ge Y_0$, then $\big|y(\beta;2L)-y(\beta;L)+2b_0\log2+\frac{2b_1\log2}{y(\beta;L)}\big|\le\frac C{y(\beta;L)^2}$.
+\item \emph{Exit.} If $j$ is the least number with $y(\beta;2^jL_0)<Y_0$, then $|\kappa(\beta)-j|\le n_0$.
+\end{enumerate}
+\begin{theorem}[Two-loop trajectory]\label{ct2:two}
+Under \textup{(R1)--(R3)}
+\[
+\beta_k=4Nb_0\,k\log2+\frac{2Nb_1}{b_0}\log k+O(1).
+\]
+In particular $\beta_k\to\infty$ and $(\mathfrak C1')$ holds.
+\end{theorem}
+\begin{proof}
+Put $B=2b_0\log2$, $E=2b_1\log2$, so $\frac EB=\frac{b_1}{b_0}$. We may take $Y_0$ large, at the price of a larger $n_0$ and $C$: between two values of $Y_0$ there are boundedly many steps, because by (R2) each step lowers $y$ by an amount between $\frac B2$ and $2B+E$ once $Y_0$ is large.
+
+\emph{(1) Number of steps.} Let $y_j=y(\beta;2^jL_0)$ and let $J$ be the least $j$ with $y_j<Y_0$. $J$ is finite because $y_j$ falls by at least $\frac B2$ per step. For $0\le i\le J$ put $z_i=y_{J-i}$. Then $z_0\in[Y_0-2B-E,Y_0)$, and for $i\ge1$
+\[
+z_i=z_{i-1}+B+\frac E{z_i}+r_i,\qquad|r_i|\le\frac C{z_i^2}.
+\]
+So $z_i\ge Y_0+\frac B2(i-1)$ for $i\ge1$. Hence $\sum_i|r_i|\le C'$, and $\sum_{l\le i}\frac E{z_l}\le C'(1+\log(i+1))$, so $z_i=Bi+O(\log(i+2))$. Insert this: $\frac1{z_l}=\frac1{Bl}+O\big(\frac{\log(l+1)}{l^2}\big)$, and the errors are summable. So
+\[
+z_i=Bi+\frac EB\log(i+1)+O(1),
+\]
+with a bound that depends only on $B,E,C,Y_0$. For $i=J$ and with (R1)
+\[
+\frac\beta{2N}=BJ+\frac{b_1}{b_0}\log(J+1)+O(1).
+\]
+\emph{(2) Inversion.} By (R3), $\kappa(\beta)=J+O(1)$. Let $\Psi(k)=2NBk+\frac{2Nb_1}{b_0}\log(k+1)$, which increases with bounded increments. Then $|\beta-\Psi(\kappa(\beta))|\le C''$ for all large $\beta$. In particular $\kappa(\beta)<\infty$ for large $\beta$. If $\kappa(\beta)\le k$, then $\beta\le\Psi(k)+C''$. Conversely, let $\beta=\Psi(k)-C''-1$, with $k$ large. If $\kappa(\beta)\ge k+1$, then $\beta\ge\Psi(k+1)-C''>\Psi(k)-C''$, a contradiction. So $\kappa(\beta)\le k$. By \eqref{ct2:inv}, $\Psi(k)-C''-1\le\beta_k\le\Psi(k)+C''$. Finally $2NB=4Nb_0\log2$ and $\log(k+1)=\log k+O(1)$.
+\end{proof}
+\noindent\emph{Used:} (R1), (R2), (R3), \eqref{ct2:inv}, and summation. \emph{Status of the premises.} (R1) concerns finitely many integrals at $\beta\to\infty$; it is a matter of Laplace's method once $\bar g$ is chosen, and it is not carried out here. (R2) is OPEN: for each fixed $L$ an expansion exists, and what is missing is a remainder that does not depend on $L$. (R3) is OPEN: it is the passage from weak coupling to the good box in a bounded number of doublings. The numbers $b_0,b_1$ enter only through (R2); nothing in the box theorem produces them.
+
+\paragraph{5. Only one side is needed for bounds in physical units.} \begin{corollary}\label{ct2:one}
+If (R1) holds, (R2) holds with ``$y(\beta;2L)-y(\beta;L)\le-2b_0\log2-\frac{2b_1\log2}{y}+\frac C{y^2}$'' only, and (R3) with ``$\kappa(\beta)\le j+n_0$'' only, then $\beta_k\ge4Nb_0k\log2+\frac{2Nb_1}{b_0}\log k-O(1)$.
+\end{corollary}
+\begin{proof}
+The one-sided step gives $z_i\ge z_{i-1}+B+\frac E{z_i}-\frac C{z_i^2}$ for $i\ge1$, $z_0\le Y_0$ or $J=0$. Let $\zeta_i$ solve the equation with equality from $\zeta_0=Y_0-B$; one has $z_1\ge Y_0$, and $u\mapsto u-\frac Eu+\frac C{u^2}$ is increasing for $u\ge Y_0$ large, so $z_i\ge\zeta_{i-1}$ for $i\ge1$ by induction. By step (1) of the theorem $\zeta_i=Bi+\frac EB\log(i+1)+O(1)$. So $\frac\beta{2N}\ge BJ+\frac{b_1}{b_0}\log(J+1)-O(1)$ and $\kappa(\beta)\le J+n_0$, that is $\beta\ge\Psi(\kappa(\beta))-C''$. The converse part of step (2) uses only this inequality.
+\end{proof}
+\noindent\emph{Used:} the proof of Theorem~\ref{ct2:two}. This is $(\mathfrak C1')$, the condition for a gap and a string tension bounded below in units of $\Lambda$.
+
+\paragraph{6. Ledger.} \emph{Proved:} Proposition~\ref{ct2:sep}; Theorem~\ref{ct2:upper}, for $SU(N)$, from the area law of the box; Theorem~\ref{ct2:two} and Corollary~\ref{ct2:one} from their premises. \emph{Open:} (R2), (R3), hence $\beta_k\to\infty$ and the two-loop law. \emph{Reported only:} the values of $b_0,b_1$, and the measured steps of \S\ref{co:sec}, no.~5.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
