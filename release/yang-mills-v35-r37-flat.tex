@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{jt:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{sv:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26333,6 +26333,62 @@ The first is Theorem~\ref{oa:thm} with $\sigma_L\ge\sigma_*$, and it gives the s
 \noindent\emph{Used:} Theorem~\ref{oa:thm}. So the constant mode is what carries confinement, and its positivity is \emph{proved} in units of the box. An oscillation is neither shown nor excluded. K.~Whitford-Pollard's separation of the two claims is right. That $\beta(t)$ is a ramp $c_Nt+\dots$ is not proved (\S\ref{ct2:sec}).
 
 \paragraph{6. Ledger.} \emph{Proved, no open premise:} Theorem~\ref{jt:inter}, no.~2, Propositions~\ref{jt:avg}, \ref{jt:lang}; Proposition~\ref{jt:mode} along $\beta_k$. \emph{Disproved:} that the averaged curvature is the curvature of the averaged connection. \emph{Open for $SU(N)$:} a correlation of block observables over a physical time, uniformly in $k$; $(\mathfrak C4)$; (W1), (W2); the coupling law. \emph{Reported only:} the state of the theory of the stochastic equation in four dimensions.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{Does anything survive over a physical distance? One loop decides}\label{sv:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote By Theorem~\ref{nx:var} loops of a field that is smoothed at a fixed physical scale fluctuate at one time. This section asks what is left of it at a physical distance. The variance alone decides nothing. But the proof of the area law can be read backwards: if one smoothed loop of physical size keeps a mean that does not go to $0$, then a gauge-invariant correlation survives over a physical distance, and there is an excited state of finite energy on a fixed torus. The question becomes whether two scales, each of which exists, stay comparable. Notation of \S\ref{nx:sec}.
+
+\paragraph{1. Why the variance is not enough.} If the block links $V_e$ are independent and Haar distributed, then $\langle w_{ij}\rangle=0$ and $\langle|w_{ij}|^2\rangle=\frac1{N^2}$ for every rectangle, and functions of links at different places are independent. This law has the variance of Theorem~\ref{nx:var} and no correlation at any distance. It is reflection positive and gauge invariant. So an additional fact on the Wilson theory is needed.
+
+\paragraph{2. Two scales.} For dyadic $L\ge8$, in lattice units, let $w_L$ be the smoothed loop of \S\ref{nx:sec} with $\mathsf R=\mathsf T=L$, $b=h=\frac L8$, and a smoothing map given by the mean over a fixed kind of family of monotone paths. For a coupling with a good box let
+\begin{itemize}[nosep]
+\item $L_D(\beta)$ be the side of the box: $D_3(\beta;L_D)\le\frac1{45}$; on the trajectory $L_D(\beta_k)=2^k$;
+\item $L_w(\beta)$ be the largest dyadic $L\ge8$ with $|\langle w_L\rangle_\beta|\ge\frac12$: the scale up to which the smoothed field is still ordered.
+\end{itemize}
+$L_D$ carries the gap and the area law. $L_w$ marks where loops begin to decay.
+\begin{proposition}\label{sv:scales}
+There is $\beta_w(N)$ such that $L_w(\beta)$ exists for all $\beta\ge\beta_w(N)$ with a good box, and $8\le L_w(\beta)\le C_N\,L_D(\beta)$.
+\end{proposition}
+\begin{proof}
+$w_8$ is made of a fixed finite number of links. By Lemma~\ref{w:lem:plaqenergy} all plaquettes among them have $\sigma\le\delta$ with probability at least $1-\delta$ if $\beta$ is large. Then the products along the paths of a family are close to each other, so $V_e$ is close to each of them, and $w_8$ is close to $1$. So $|\langle w_8\rangle|\ge\frac12$. By Theorem~\ref{nx:area} $|\langle w_L\rangle|\le e^{-\sigma_L\frac9{16}L^2}$ with $\sigma_LL_D^2\ge\frac{0.0013}{\mathsf k_N^2}$, which is less than $\frac12$ for $L>C_NL_D$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{w:lem:plaqenergy}, Theorem~\ref{nx:area}, Lemma~\ref{oa:const}.
+
+\paragraph{3. One loop gives a surviving correlation.} Let $s=2^qL_D$ with $q$ depending on $N$ only, such that $225\,e^{-m_0s/4}\le\frac14$ and $s\ge16\,C_NL_D$. On the torus $s^4$ let $X$ and $X'$ be the smoothed closed lines of length $s$ in the direction $\mu$, built from links of length $b=\frac{L_w}8$, at distance $L_w$ from each other in the direction $\nu$: $X=\Tr\prod V_e$, functions of the links at distance at most $h$ from their lines. They are gauge invariant, and $\langle X\rangle=\langle X'\rangle=0$ by the center symmetry.
+\begin{theorem}[Survival from one loop]\label{sv:main}
+Let $\beta\ge\beta_w(N)$ have a good box, and $r=L_D/L_w$. Then
+\[
+\big|\langle X\,\overline{X'}\rangle_{s^4}\big|\ \ge\ \tfrac12\,8^{-\frac{4s}{3L_w}}=\tfrac12\,8^{-\frac43\,2^q\,r} .
+\]
+With $\nu$ as time, there is a state on the spatial torus $s^3$, with one unit of electric flux, whose energy above the vacuum, in units of the box, is at most $C'_N\,r\,(1+r)$.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} By Theorem~\ref{tu:torus} and Proposition~\ref{sc2:torus} $|\langle w_{L_w}\rangle_{s^4}|\ge\frac14$. Take $\mu$ as time. As in the proof of Theorem~\ref{nx:area}, $\langle w_{L_w}\rangle$ is a normalized trace that contains the operators $\mathsf B$ of the $6$ slabs of thickness $b$ between the horizontal sides. The rest of the trace has at least $\frac s2$ free steps, and $x(\frac s2)\le1$. So $\frac14\le2\,(\lambda_0^{-b}\|\mathsf B\|)^6$, that is $\lambda_0^{-b}\|\mathsf B\|\ge8^{-1/6}$. On the other hand with $2mb=s$
+\[
+\|\mathsf B\|^{2m}\le\Tr(\mathsf B^*\mathsf B)^m=Z\,\langle X\overline{X'}\rangle_{s^4},\qquad Z\le\lambda_0^s(1+x(s))\le2\lambda_0^s .
+\]
+So $\langle X\overline{X'}\rangle\ge\frac12\,8^{-2m/6}$, and $2m=\frac{8s}{L_w}$. Here $X$, $X'$ are built from $V$ in half of the slabs and from its time reflection in the others; this is the version of the smoothing that is meant above.
+
+\emph{Energy.} Take $\nu$ as time. Between the supports of $X$ and $X'$ there are $\frac34L_w$ free steps, and the electric flux along $\mu$ is not $0$ there, if it is $0$ outside. If it is not $0$ outside, it is so on the outer steps, of which there are at least $\frac s2$. Let $E$ be the lowest energy per step of a state with flux different from $0$ on $s^3$. Then $\langle X\overline{X'}\rangle\le4N^2e^{-\frac34EL_w}$. Hence $\frac34EL_w\le\log(8N^2)+\frac{4s}{3L_w}\log8$. Multiply by $L_D$ and use $s=2^qL_D$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{tu:torus}, \ref{nx:area} (proof), Proposition~\ref{sc2:torus}, Lemma~\ref{ow:A}, the center symmetry. The correlation is between gauge-invariant functions of the smoothed field, and it is exactly the kind of correlation that independent noise does not have.
+\begin{corollary}\label{sv:cor}
+Let $\beta_{k_0}\ge\beta_w(N)$ for one $k_0$, and $r_k=L_D(\beta_k)/L_w(\beta_k)$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $\liminf_kr_k<\infty$, then along a subsequence, in units of the box and uniformly in $a$: the gap is at least $0.045$, the string tension at least $\sigma_*$, and on the fixed torus $s^3$ there is an excited state of energy at most $C$, seen by smoothed gauge-invariant observables. In every limit point of the smoothed field on $s^4$ the correlation of $X$ and $X'$ is not $0$. So the limit is not a field of independent links.
+\item If $r_k\to\infty$, then in units of the box $|\langle w\rangle|<\frac12$ for the smoothed loops $w_L$ of every fixed size $L=\epsilon L_D$, $\epsilon>0$, for large $k$: the field is disordered at every physical scale.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Theorems~\ref{sv:main}, \ref{rt2:thm} and compactness: along a further subsequence $L_w/L_D$ is constant, because it is dyadic and lies between two positive bounds, so $X$, $X'$ are fixed functions of finitely many $V_e$. (ii) is the definition of $L_w$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{sv:main}, \ref{rt2:thm}, compactness.
+
+\paragraph{4. What this decides.} The question has the answer \emph{yes} if and to the extent that the two scales stay comparable. One number would do: \emph{one} $\epsilon>0$ with $|\langle w_{\epsilon L_D}\rangle|\ge\frac12$ for infinitely many $k$. The value $\frac12$ can be replaced by any $c>0$, with other constants. An upper bound of the string tension of smoothed loops in units of the box would give it. Asymptotic freedom says that smoothed loops of small physical size are close to $1$, so one expects case (i). It is not proved here. In case (ii) one may use $L_w$ as the unit. Then a correlation as in Theorem~\ref{sv:main} cannot be bounded from below uniformly by this proof, and the bounds for the gap and the tension tend to $0$ like $\frac1{r_k}$ and $\frac1{r_k^2}$. So the open point is that \emph{one} unit of length serves for both.
+
+\emph{Limits of the statement.} The state in (i) is a closed string of length $s$ on a torus. Its energy is at least $\sigma_*s$. It is not a particle state on $\R^4$, and $(\mathfrak C4)$, which asks for one that is seen by local averages $F_f$, is not proved from it.
+
+\paragraph{5. Ledger.} \emph{Proved, for $SU(N)$:} Proposition~\ref{sv:scales} and Theorem~\ref{sv:main}, for $\beta\ge\beta_w(N)$ with a good box; Corollary~\ref{sv:cor}. \emph{Open:} that $\beta_{k_0}\ge\beta_w(N)$ for one $k_0$; $\liminf r_k<\infty$; $(\mathfrak C4)$. \emph{Reported only:} the expectation from asymptotic freedom.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix

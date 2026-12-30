@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Gauge Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r37 (2026-12-29) · 870 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r37 (2026-12-29) · 872 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The four statements
 
@@ -44,7 +44,7 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.83 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.84 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
@@ -74,10 +74,11 @@ We present a self-contained synthesis of a program establishing, for a compact n
 - **Section 20.81. The twisted box in formulas.** All constants of Theorem 20.413, a Laplace estimate that is polynomial in 1/a (Theorem 20.416), and what the decrement along a trajectory needs. The asymptotically free rate is not reached.
 - **Section 20.82. The odd action in large volume.** A bound per link, uniform in volume, boundary condition, coupling and scale (Theorem 20.418). Convergence in the volume follows from a mixing property of the fine field for given block field, which is open and not needed for rotation invariance.
 - **Section 20.83. Transfer operators under blocking.** The coarse transfer operator is exactly a restriction of the fine one (Theorem 20.421): a gap passes from fine to coarse, an excitation from coarse to fine. Remarks on an averaged fifth direction, stochastic time and modes in the scale.
+- **Section 20.84. Does anything survive over a physical distance?** If one smoothed loop of physical size keeps a nonzero mean, a gauge-invariant correlation survives over a physical distance and a state of finite energy exists on a fixed torus (Theorem 20.426). Whether such a loop exists in units of the box is open.
 - **Abstract.** The abstract of the first version is back, with “gauge theory” in place of “lattice field theory”.
 - **Readability.** The working notes that were Appendix F are now a [separate supplement](release/yang-mills-v35-r37-working-notes.pdf). The contents list is shorter. One note replaces 43 repeated ones. Tables and figures are referred to in the text, wide formulas are fitted to the page, and references to source files are replaced by links to sections. No theorem number has changed.
 
-Sections 20.62 to 20.83 were checked only by the AI system that drafted them. No independent expert has verified it.
+Sections 20.62 to 20.84 were checked only by the AI system that drafted them. No independent expert has verified it.
 
 ## New in r36
 
