@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{oh:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, word for word, with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{vw:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -79,10 +79,10 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a self-contained synthesis of a program establishing, for a compact non-abelian lattice field theory with center $\Z_N$ in four dimensions: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+We present a self-contained synthesis of a program establishing, for a compact non-abelian gauge theory with center $\Z_N$ in four dimensions: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
 \end{abstract}
 \begin{center}\fbox{\begin{minipage}{0.94\textwidth}\small
-\phantomsection\label{hd:box}\textbf{Headlines.} The abstract is that of the first version, October 21, 2026. This is what is proved for each item now, in units of a finite box that the theory defines, for $N$ prime, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
+\phantomsection\label{hd:box}\textbf{Headlines.} The abstract follows the first version, October 21, 2026. This is what is proved for each item now, in units of a finite box that the theory defines, for $N$ prime, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
 \smallskip
 
 \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
@@ -25705,10 +25705,10 @@ $\beta_k$ increases (Theorem~\ref{rt2:thm}(i)), so $q_{\beta_k}\le\frac12$ for $
 
 \paragraph{1. The count for a general patch.} Let $P$ be a mixed coordinate plane and $P'=RP$. Cut $P'$ into the squares of side $5a$ along $Re_\mu,Re_\nu$.
 \begin{proposition}\label{js:patch}
-For a finite union $D$ of these squares, with the boundary carried by periodic staircases, the least number of plaquettes is exactly $\frac{49}{25}\,\frac{|D|}{a^2}$. A bounded region of $P'$ with a rectifiable boundary of length $p$ differs from such a union by an area at most $C\,a\,(p+a)$. So with this approximation the count is $\frac{49}{25}\frac{\mathcal A}{a^2}+O\big(\frac{p}{a}+1\big)$.
+For a finite union $D$ of these squares, with the boundary carried by periodic staircases, the least number of plaquettes is exactly $\frac{49}{25}\,\frac{|D|}{a^2}$. Let a bounded region of $P'$ have a boundary that consists of $c$ closed rectifiable curves of total length $p$. It differs from such a union by an area at most $C\,a\,(p+ca)$. So with this approximation the count is $\frac{49}{25}\frac{\mathcal A}{a^2}+O\big(\frac{p}{a}+c\big)$.
 \end{proposition}
 \begin{proof}
-Let $\gamma_1,\gamma_2$ be the staircases of period $(3,4)$. The surface $\{\gamma_1(i)+\gamma_2(j)\}$ over $D$ has $49$ plaquettes per square. In each mixed $(\mu,\nu)$ projection different plaquettes of this orientation go to different unit squares, because $\gamma_1,\gamma_2$ are monotone. So the boundary projects with degree $\pm1$ on these squares, and the lower bound is that of Proposition~\ref{vs2:count}. The squares that meet the boundary cover an area of at most $C\,a(p+a)$.
+Let $\gamma_1,\gamma_2$ be the staircases of period $(3,4)$. The surface $\{\gamma_1(i)+\gamma_2(j)\}$ over $D$ has $49$ plaquettes per square. In each mixed $(\mu,\nu)$ projection different plaquettes of this orientation go to different unit squares, because $\gamma_1,\gamma_2$ are monotone. So the boundary projects with degree $\pm1$ on these squares, and the lower bound is that of Proposition~\ref{vs2:count}. An arc of length at most $5a$ meets at most $9$ squares, so the boundary meets at most $C(\frac pa+c)$ of them.
 \end{proof}
 \noindent\emph{Used:} Proposition~\ref{vs2:count}.
 
@@ -25747,7 +25747,7 @@ Take $\sigma_1,\sigma_3,\dots$ independent and uniform, and $\sigma_{2j}=\sigma_
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{The abstract, item by item, with the results of this release}\label{oh:sec}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The abstract of this paper is the one of its first version, of October 21, 2026, word for word, at the wish of K.~Whitford-Pollard. This section adds to item (i) a value for the density itself, and it states for each item the theorem that supports it now. The notes marked \emph{Headline} throughout the paper lead here and back.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The abstract of this paper is the one of its first version, of October 21, 2026, with ``gauge theory'' in place of ``lattice field theory'', at the wish of K.~Whitford-Pollard. This section adds to item (i) a value for the density itself, and it states for each item the theorem that supports it now. The notes marked \emph{Headline} throughout the paper lead here and back.
 
 \paragraph{1. The vortex density at the box.} Let $B$ be the periodic box with one side $1$ and three sides $2$, in units of the box, at spacing $2^{-k}$ and coupling $\beta_k$. Let $z_w=Z^w/Z^0$ be the ratio for the twist $w\in\Z_N$ in one plane with sides $1$ and $2$. Give the sectors equal weight, as in Definition~\ref{def:rho2}: $\mathbb P(\sigma_B=w)=z_w/\sum_vz_v$. A twist surface has area $4$ in the volume $8$. So the density of its area is $\rho_2^{\mathrm{box}}=\frac12\mathbb P(\sigma_B\ne1)$.
 \begin{proposition}[The density and the ratios]\label{oh:density}
@@ -25797,6 +25797,54 @@ Theorem~\ref{thm:lsi}(a) is a logarithmic Sobolev inequality with constant $N$. 
 \paragraph{3. What identifies the limit with Yang--Mills theory on $\R^4$.} Three problems are left, each with a stated premise: invariance under rotations (Theorem~\ref{ro:cond}), a visible state on $\R^4$ (Theorem~\ref{sc2:main}), and $\beta_k\to\infty$ at the rate of asymptotic freedom (Theorem~\ref{ct2:two}).
 
 \paragraph{4. Ledger.} \emph{Proved here, no open premise:} Propositions~\ref{oh:density}, \ref{oh:cos}, \ref{oh:talagrand}, the last with a cited theorem. \emph{Open:} the three problems of no.~3 and the two-sided relations in (ii), (iii).
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{The rotation defect in the Wilson measure}\label{vw:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard proposed to estimate the rotation defect directly in the Wilson measure, by sorting the marked clusters into small, large thin and thick ones. This section proves the part on large clusters, in a stronger form, and shows that the rest has to keep the sign of the defect. Notation of \S\S\ref{cs:sec}, \ref{vs2:sec}. $R$ does not preserve $\Gamma$, so the turned observable is defined by its test functions: $O=\prod_iF_{f_i}$, $O^R=\prod_iF_{R^{-1}f_i}$, both on $\Gamma$, $|O|,|O^R|\le K$, and $\mathcal D=O-O^R$. Then $E_k\mathcal D=\Delta_k(f)$.
+
+\paragraph{1. A bound on $|\mathcal D|$ is too strong.} The proposal is
+\[
+|E_k\mathcal D|\le\sup_{\mathcal G}|\mathcal D|+2K\big(P_{\rm small}+P_{\rm large}+P_{\rm thick}\big),
+\]
+$\mathcal G$ the configurations without such clusters near the support. The inequality is true. But its right side bounds $E_k|\mathcal D|$ as well.
+\begin{theorem}\label{vw:nogo}
+Let the gap be uniform, as along $\beta_k$. If $E_k|F_f-F_{R^{-1}f}|\to0$ for all $f\in C_c(G)$, then $\operatorname{Var}_k(F_f)\to0$ for all $f$, and $(\mathfrak C4)$ is false. So if the right side above tends to $0$ for all $f$, the limit is trivial.
+\end{theorem}
+\begin{proof}
+Let $\tau$ be the translation by $y\in5\Z^4$ with $Ry\ne y$. $\tau R\tau^{-1}R^{-1}$ is the translation by $v=y-Ry\in\Z^4$, $v\ne0$. By the invariance of $E_k$ under $\tau$, $E_k|F_h-F_{\tau R\tau^{-1}h}|\to0$ for all $h$, and also for $R$ in place of $R^{-1}$, by putting $Rf$ for $f$. With $h=R^{-1}f$: $E_k|F_f-F_{f+v}|\to0$. Continue as in the proof of Theorem~\ref{tu:nogo}.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{vo:thm}, proof of Theorem~\ref{tu:nogo}. The two observables read the field at different places. They can agree in the mean, by cancellation, and not in each configuration. So hypothesis (G), a small $\sup_{\mathcal G}|\mathcal D|$, cannot be a target.
+
+\paragraph{2. The correct form: large clusters drop out, with the sign kept.} A \emph{cluster} is a connected set of marked plaquettes, thin or thick. Let $\mathcal L_n$ be the event that a cluster of at least $n$ plaquettes meets the ball $\mathsf B$ of a fixed radius that contains the supports.
+\begin{theorem}\label{vw:dec}
+Let $q_{\beta_{k_0}}\le q_*<1$ for one $k_0$. Then $q_{\beta_k}\le q_*$ for $k\ge k_0$. Let $n_k=\lceil\mathsf Ak\rceil$ with $\mathsf A>\frac{4\log2}{\log(1/q_*)}$. Then $\mathbb P_k(\mathcal L_{n_k})\to0$, uniformly in the volume, and
+\[
+\big|\Delta_k(f)-E_k[\mathcal D\,\mathbf 1_{\mathcal L_{n_k}^c}]\big|\le2K\,\mathbb P_k(\mathcal L_{n_k})\to0 .
+\]
+So $\Delta_k(f)\to0$ if and only if $E_k[\mathcal D\,\mathbf 1_{\mathcal L^c_{n_k}}]\to0$. With probability tending to $1$ every cluster that meets $\mathsf B$ has a diameter of at most $C\,k\,2^{-k}$.
+\end{theorem}
+\begin{proof}
+$\log\varepsilon_\beta$ is $2(N^2-1)\log\beta-\frac{\beta\eta_N}4$ plus a constant. It increases and then decreases, and $q_\beta>1$ at $\beta=1$; so $q_\beta<1$ occurs only on the decreasing part, and $\beta_k$ increases. The ball meets $M\le C2^{4k}$ plaquettes. Theorem~\ref{vs2:peierls} gives $\mathbb P_k(\mathcal L_{n_k})\le C2^{4k}q_*^{\mathsf Ak}\to0$. The inequality is $|\mathcal D|\le2K$. A connected set of $n$ plaquettes has a diameter of at most $Cn2^{-k}$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{vs2:peierls}, \ref{rt2:thm}. Here is the conversion of sizes: a cluster of physical \emph{diameter} $\ell$ has at least $c\,\ell\,2^k$ plaquettes, and one that spans a physical \emph{area} $\mathcal A$ at least $c\,\mathcal A\,4^k$. Neither is needed: a number of plaquettes that grows like $k=\log_2\frac1a$ is enough. The bound does not ask whether a cluster is thin, so marked clusters that are thick in lattice units are covered too. A \emph{physical} thick vortex, whose flux is spread over a fixed distance, has only a small flux in each plaquette. It need not mark any, so the event $\mathcal L_{n_k}$ does not detect it.
+
+\paragraph{3. Small clusters: their total area does not vanish.} Let $\mathcal Z$ be $4^{-k}$ times the number of marked plaquettes in $\mathsf B$ that lie in clusters of fewer than $n_k$ plaquettes. This is their area in units of the box.
+\begin{theorem}\label{vw:small}
+Parts (i) and (ii) need no premise; (iii) uses that of Theorem~\ref{vw:dec}.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $E_k\mathcal Z\le C\,4^{k}\,\varepsilon_{\beta_k}$.
+\item For every $\delta>0$ there are $c_\delta>0$ and $\beta_\delta$ with $\mathbb P(p\text{ marked})\ge c_\delta\,e^{-6(\eta_N+\delta)\beta}$ for $\beta\ge\beta_\delta$.
+\item If $\beta_k\to\infty$ and $\limsup_k\frac{\beta_k}{k\log2}<\frac1{3\eta_N}$, then $E_k\mathcal Z\to\infty$. With the rate of asymptotic freedom, $\beta_k\sim4Nb_0\,k\log2$, this is the case for $N=2$ and $N=3$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\mathbb P(p\text{ marked})\le\varepsilon_\beta$ and $M\le C2^{4k}$. (ii) Let $l$ be a link of $p$ and $\delta'>0$. By Lemma~\ref{w:lem:plaqenergy} and Markov's inequality all six plaquettes at $l$ have $\sigma\le\delta'$ with probability at least $\frac12$ for large $\beta$. Given the other links, the density of $U_l$ is $e^{-\beta\sum_i\sigma(U_lA_i)}/\mathsf z$ with $\mathsf z\le1$, $A_i$ the staples. On this event all $A_i^{-1}$ are close to one element $V$. For $U_l=gV$ with $g$ in the open set $\frac\delta3<\sigma(g)-\eta_N<\frac{2\delta}3$ all six $\sigma(U_lA_i)$ lie in $(\eta_N,\eta_N+\delta)$, if $\delta'$ is small. So the conditional probability that $p$ is marked is at least the Haar measure of this set times $e^{-6\beta(\eta_N+\delta)}$. (iii) By (ii) the mean number of marked plaquettes in $\mathsf B$ is at least $c\,2^{4k}e^{-6(\eta_N+\delta)\beta_k}$, and those in larger clusters contribute at most $C2^{4k}q_*^{n_k}\to0$. So $E_k\mathcal Z\ge c\,4^ke^{-6(\eta_N+\delta)\beta_k}-o(1)$, and the exponent $2\log2\,k-6(\eta_N+\delta)\beta_k$ tends to $\infty$ for small $\delta$. $4Nb_0\cdot3\eta_N=0.56$ for $N=2$ and $0.94$ for $N=3$.
+\end{proof}
+\noindent\emph{Used:} Proposition~\ref{w:prop:CB}, Lemma~\ref{w:lem:plaqenergy}, Theorem~\ref{vs2:peierls}. So a bound $|\mathcal D|\le\delta+C\mathcal Z$ gives nothing for $SU(2)$ and $SU(3)$ at the expected rate. Small marked clusters are ordinary short-distance fluctuations. Their effect on smooth observables can only disappear by cancellation, that is, by renormalization, and not by rarity.
+
+\paragraph{4. What this settles.} Coherent marked clusters are removed from the rotation problem, by one premise on one coupling. What is left is the signed mean $E_k[\mathcal D\mathbf 1_{\mathcal L^c}]$ over configurations with clusters of at most $\mathsf A\log_2\frac1a$ plaquettes. It contains the ordinary fluctuations of the field and the thick vortices. It is stated in the Wilson measure alone. No estimate for it is known here, and it is the ultraviolet part of the problem. The exact formula of Theorem~\ref{cs:formula} is the one tool in this paper that keeps the sign.
+
+\paragraph{5. Ledger.} \emph{Proved, no open premise:} Theorem~\ref{vw:nogo}, with a uniform gap, which holds along $\beta_k$; Theorem~\ref{vw:small}(i), (ii). \emph{Proved from $q_{\beta_{k_0}}<1$ for one $k_0$:} Theorems~\ref{vw:dec}, \ref{vw:small}(iii); (iii) also needs the stated rate of $\beta_k$. \emph{Disproved as a route:} hypothesis (G) for all $f$, unless the limit is trivial. \emph{Open:} the premise, and $E_k[\mathcal D\mathbf 1_{\mathcal L^c}]\to0$ for $SU(N)$.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix

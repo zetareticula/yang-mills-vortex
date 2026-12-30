@@ -3,10 +3,10 @@
 
 \paragraph{1. The count for a general patch.} Let $P$ be a mixed coordinate plane and $P'=RP$. Cut $P'$ into the squares of side $5a$ along $Re_\mu,Re_\nu$.
 \begin{proposition}\label{js:patch}
-For a finite union $D$ of these squares, with the boundary carried by periodic staircases, the least number of plaquettes is exactly $\frac{49}{25}\,\frac{|D|}{a^2}$. A bounded region of $P'$ with a rectifiable boundary of length $p$ differs from such a union by an area at most $C\,a\,(p+a)$. So with this approximation the count is $\frac{49}{25}\frac{\mathcal A}{a^2}+O\big(\frac{p}{a}+1\big)$.
+For a finite union $D$ of these squares, with the boundary carried by periodic staircases, the least number of plaquettes is exactly $\frac{49}{25}\,\frac{|D|}{a^2}$. Let a bounded region of $P'$ have a boundary that consists of $c$ closed rectifiable curves of total length $p$. It differs from such a union by an area at most $C\,a\,(p+ca)$. So with this approximation the count is $\frac{49}{25}\frac{\mathcal A}{a^2}+O\big(\frac{p}{a}+c\big)$.
 \end{proposition}
 \begin{proof}
-Let $\gamma_1,\gamma_2$ be the staircases of period $(3,4)$. The surface $\{\gamma_1(i)+\gamma_2(j)\}$ over $D$ has $49$ plaquettes per square. In each mixed $(\mu,\nu)$ projection different plaquettes of this orientation go to different unit squares, because $\gamma_1,\gamma_2$ are monotone. So the boundary projects with degree $\pm1$ on these squares, and the lower bound is that of Proposition~\ref{vs2:count}. The squares that meet the boundary cover an area of at most $C\,a(p+a)$.
+Let $\gamma_1,\gamma_2$ be the staircases of period $(3,4)$. The surface $\{\gamma_1(i)+\gamma_2(j)\}$ over $D$ has $49$ plaquettes per square. In each mixed $(\mu,\nu)$ projection different plaquettes of this orientation go to different unit squares, because $\gamma_1,\gamma_2$ are monotone. So the boundary projects with degree $\pm1$ on these squares, and the lower bound is that of Proposition~\ref{vs2:count}. An arc of length at most $5a$ meets at most $9$ squares, so the boundary meets at most $C(\frac pa+c)$ of them.
 \end{proof}
 \noindent\emph{Used:} Proposition~\ref{vs2:count}.
 
