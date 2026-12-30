@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Gauge Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r37 (2026-12-29) · 858 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r37 (2026-12-29) · 861 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The four statements
 
@@ -44,7 +44,7 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.78 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.79 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
@@ -69,10 +69,11 @@ We present a self-contained synthesis of a program establishing, for a compact n
 - **Section 20.76. Smoothed loops are not constant.** Loops of a field smoothed at a fixed physical scale obey an area law and keep a variance of at least about 1/(2N²−1) in every limit (Theorems 20.396, 20.397). A state of finite energy on ℝ⁴ is still open. The free rotation defect is computed exactly (Theorem 20.399).
 - **Section 20.77. Large clusters are settled; no uniform expansion at the distance of the box.** Large marked clusters drop out for every observable of polynomial growth, under one premise. The smoothed area law excludes an expansion in the bare coupling with bounded coefficients at a fixed distance in units of the box.
 - **Section 20.78. What can contract under blocking.** The full effective interaction keeps a floor of 1/1440 per block at the box, so it cannot be contracted away. Only the part that is odd under the common reflection can; for the free field it does, by 1/4 per halving. For SU(N) this is open.
+- **Section 20.79. How the odd insertion moves under blocking.** An exact one-step identity with a cubic remainder (Theorem 20.410). Rotation invariance follows from two statements, one on finitely many block variables on a fixed torus, one on the reading (Theorem 20.411). Both are open for SU(N).
 - **Abstract.** The abstract of the first version is back, with “gauge theory” in place of “lattice field theory”.
 - **Readability.** The working notes that were Appendix F are now a [separate supplement](release/yang-mills-v35-r37-working-notes.pdf). The contents list is shorter. One note replaces 43 repeated ones. Tables and figures are referred to in the text, wide formulas are fitted to the page, and references to source files are replaced by links to sections. No theorem number has changed.
 
-Sections 20.62 to 20.78 were checked only by the AI system that drafted them. No independent expert has verified it.
+Sections 20.62 to 20.79 were checked only by the AI system that drafted them. No independent expert has verified it.
 
 ## New in r36
 

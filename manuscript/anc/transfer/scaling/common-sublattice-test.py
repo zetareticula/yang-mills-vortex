@@ -37,3 +37,11 @@ def B(p,A,Ap):
     f=np.outer(p,A)-np.outer(A,p);g=np.outer(p,Ap)-np.outer(Ap,p);return sum(p[m]**2*f[m,v]*g[m,v] for m in range(4) for v in range(4))
 p=np.array([1,0,1j,0]);e=np.array([0,1,0,0]);q=R@p;h=R@e
 print('on shell p^2, p.A:',p@p,p@e,' O6 =',B(p,e,e),' turned:',np.round(B(q,h,h),6),' 674/625 =',674/625)
+# one-step insertion identity (Section 20.79) on a finite toy: A'_-(V') = (1/2) int E_t[A_- | V'] dt, and its cubic remainder
+m=6;pr=np.arange(m).reshape(-1,2)[:,::-1].ravel();K=rng.random((m,n))+.05;K=(K+K[pr][:,pm])/2;K/=K.sum(0)
+eff=lambda t:-np.log(K@np.exp(-Ap-t*Am));Aprime=eff(1);odd=(Aprime-Aprime[pr])/2
+def cond(t,p): W=K*np.exp(-Ap-t*Am);W/=W.sum(1,keepdims=True);return W@(Am**p)
+rhs=sum(c*cond(t,1) for t,c in zip(x,w))/2
+print('one step: max|difference| =',abs(odd-rhs).max(),' sup norms',abs(odd).max(),'<=',abs(Am).max())
+for eps in(1,.5,.25):
+    B0=Am;Am=eps*B0;o=(eff(1)-eff(1)[pr])/2;print('  scale',eps,' |odd - E_0[A_-|V\']| =',abs(o-cond(0,1)).max());Am=B0

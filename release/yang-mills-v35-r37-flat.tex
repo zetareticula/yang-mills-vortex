@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{ed:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{ip:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26032,6 +26032,81 @@ $A_\pm$ and $q_x$ are bounded on a compact space. $\nu_{\pm1}$ are the block law
 \noindent\emph{Used:} character sums, Proposition~\ref{oh:density}. In the proposed bridge ``$\rho_2>0$, (N1) identification, (N3) joint contraction imply a response of large loops'', (N1) and (N3) already give the conclusion, and by (ii) they imply a positive deficit. So $\rho_2>0$ is necessary and adds nothing to the premises. A response of large loops is proved without the bridge: Theorem~\ref{oa:thm} for thin loops, Theorems~\ref{nx:area} and \ref{nx:var} for smoothed ones. What is missing for $(\mathfrak C4)$ is correlation over a physical time, and no statement on block labels at one time gives it.
 
 \paragraph{6. Ledger.} \emph{Proved, no open premise:} Propositions~\ref{ed:rec}, \ref{ed:end}, \ref{ed:deficit}; Theorem~\ref{ed:floor}, along $\beta_k$; Theorem~\ref{ed:free}, for the free field. \emph{Disproved:} a uniform decrement of the full effective interaction down to the box. \emph{Open for $SU(N)$:} $(\mathfrak V^-)$, (V2$'$), the control of $\nu_t$ for $|t|<1$, $(\mathfrak C4)$.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{How the odd insertion moves under blocking, and rotations from a finite box}\label{ip:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for the exact one-step identity of the insertion $A_-$ of Theorem~\ref{cs:formula}, with covariance, Jacobian and normalization terms, and for its channels that do not contract. The identity is exact and has one term. As a consequence rotation invariance follows from statements on a \emph{finite} number of block variables, and the measures $\nu_t$, $|t|<1$, are not needed. Notation of \S\ref{cs:sec}.
+
+\paragraph{1. The setting of one step.} $C'\subset C$ is a coarser lattice with $sC'=C'$, for example $C'=2C$. The step is given by a positive smooth kernel $\kappa(V'|V)$ with $\int\kappa(V'|V)dV'=1$ and $\kappa(sV'|sV)=\kappa(V'|V)$: random shortest paths and the density $h$ as in \S\ref{cs:sec}, no.~3. The new action is
+\[
+A'(V')=-\log\int\kappa(V'|V)\,e^{-A(V)}\,dV .
+\]
+A blocking map with a delta function, its Jacobian and its coarea factor are limits of such kernels. Gauge averaging, if any, is part of $\kappa$. For $|t|\le1$ let $\E_t[\,\cdot\,|V']$ be the mean in the law of $V$ with density proportional to $\kappa(V'|V)e^{-A_+(V)-tA_-(V)}$.
+\begin{theorem}[One-step insertion identity]\label{ip:one}
+\[
+A'_-(V')=\frac12\int_{-1}^1\E_t\big[A_-\,\big|\,V'\big]\,dt .
+\]
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $A_-=\sum_xq_x$, then $A'_-=\sum_xq'_x$ with $q'_x=\frac12\int_{-1}^1\E_t[q_x|V']dt$, and $\|q'_x\|_\infty\le\|q_x\|_\infty$. In particular $\|A'_-\|_\infty\le\|A_-\|_\infty$, for every $\beta$, volume and kernel.
+\item The linear part is $\mathcal TA_-=\E_0[A_-|V']$, the conditional mean in the even law, and it is odd. The remainder is of third order:
+\[
+A'_--\mathcal TA_-=\frac12\int_{-1}^1\int_0^t(t-u)\,\kappa_{3,u}\big(A_-\big|V'\big)\,du\,dt,
+\]
+$\kappa_{3,u}$ the third cumulant in the law $\E_u[\,\cdot\,|V']$.
+\item After $j$ steps the same formula holds with the composed kernel, in one stroke from the first insertion.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $\Psi_t(V')=-\log\int\kappa(V'|V)e^{-A_+-tA_-}dV$. Then $\Psi_1=A'$. The substitution $V\to sV$ gives $\Psi_t(sV')=\Psi_{-t}(V')$, so $A'\circ s=\Psi_{-1}$ and $A'_-=\frac12(\Psi_1-\Psi_{-1})=\frac12\int_{-1}^1\partial_t\Psi_tdt$. $\partial_t\Psi_t=\E_t[A_-|V']$. (i) is linearity and $|\E_t[q]|\le\|q\|_\infty$. (ii) $\partial_t\E_t[A_-|V']=-\operatorname{Var}_t$ and $\partial_t^2\E_t[A_-|V']=\kappa_{3,t}$. In Taylor's formula at $t=0$ the linear term integrates to $0$. $\E_0[A_-|sV']=\E_0[A_-\circ s|V']=-\E_0[A_-|V']$. (iii) A product of kernels that commute with $s$ is one.
+\end{proof}
+\noindent\emph{Used:} the definitions. The Jacobian and the normalization do not appear, because $\kappa$ does not depend on $t$ and $\partial_t$ acts on the logarithm of one integral. The covariance term of second order is present in $A'_+$ and cancels in $A'_-$. (\texttt{common-sublattice-test.py} checks the identity on a finite model: difference $2\cdot10^{-16}$, remainder divided by $8$ when $A_-$ is halved.)
+
+\paragraph{2. Which channels do not contract.} By (i) the factor per term is at most $1$, with no estimate at all. But a block of $C'=2C$ contains $16$ sites. So for the sum of the terms in one block a gain below $\frac1{16}$ per term is needed. The classification by dimension gives: a local polynomial of dimension $d$ gains $2^{-d}$ per term at the free level, so $2^{4-d}$ per block. $d=4$ is the channel that does not contract, and $d<4$ grows. By Theorem~\ref{cs:dim} no polynomial of dimension at most $5$ is odd. The first odd one has $d=6$ and the factor $\frac14$, as in Theorem~\ref{ed:free}. So \emph{no relevant or marginal polynomial channel exists, by exact symmetry}, and no renormalization condition is needed for $A_-$. Non-polynomial local terms, such as those from small marked clusters (\S\ref{vw:sec}), are not classified. For them only the factor $1$ of (i) is proved.
+
+\paragraph{3. Rotations from finitely many block variables.} Fix a block length $b=2^{-j}$ in units of the box. After $k-j$ steps let $C_b$ be the block lattice, $\nu_{k,b}$ and $\nu^R_{k,b}$ the laws of the block field on the torus $\mathbb T_m=\R^4/mC_1$, a finite number of variables in $SU(N)$ that does not depend on $k$, and $A_-^{(k,b)}$ the odd part of the action. Let $F_f^{b}$ be the observables of \S\ref{ro:sec}, no.~5, built from the block field on $C_b$, continuous in it, and
+\[
+r_{k,b}(f)=\Big|E_k\prod_iF_{f_i}-E_k\prod_iF^{b}_{f_i}\Big| .
+\]
+\begin{theorem}\label{ip:finite}
+Let $K=\prod_i\|f_i\|_1$, which bounds both products. For $\ell=2^h\cdot4$ large enough for Theorem~\ref{tu:torus} and tori $\mathbb T_m$ of side at least $\ell$ that contain the supports as required there,
+\[
+|\Delta_k(f)|\ \le\ K\big(e^{2\|A_-^{(k,b)}\|_{\infty,\mathbb T_m}}-1\big)+450\,K\,e^{-m_0\ell/4}+r_{k,b}(f)+r_{k,b}(sf).
+\]
+So $(\mathfrak C3)$ holds if
+\begin{enumerate}[label=\textup{(W\arabic*)},nosep]
+\item for each $b$ and each torus $\mathbb T_m$ every limit point of the laws $\nu_{k,b}$ for $k\to\infty$ is invariant under $s$; it is enough that $\|A_-^{(k,b)}\|_{\infty,\mathbb T_m}\to0$;
+\item $\lim_{b\to0}\limsup_{k\to\infty}r_{k,b}(f)=0$ for all $f$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\prod F^b_{f_i}=G$ is a function of the block field, the same for $\Gamma$ and $R\Gamma$, $|G|\le K$. $\nu^R_{k,b}$ has the density $e^{2A_-}$ with respect to $\nu_{k,b}$, so $|\nu(G)-\nu^R(G)|\le K(e^{2\|A_-\|_\infty}-1)$ on $\mathbb T_m$. Theorem~\ref{tu:torus} replaces $\mathbb T_m$ by the infinite volume, twice, with the error $225K e^{-m_0\ell/4}$ each. $\nu^R(G)=\nu(G\circ s)$ and $F_f^b\circ s=F^b_{sf}$; the rest is the end of the proof of Theorem~\ref{ro:cond}. For the second part fix $f$ and $\epsilon$. Choose $b$ by (W2), then $\ell$ and $m$, and then $k\to\infty$. If the first term is replaced by $|\nu_{k,b}(G)-\nu_{k,b}(G\circ s)|$, it tends to $0$ by (W1), because $G$ is continuous on a compact space. Then use Theorem~\ref{cs:equiv}.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{tu:torus}, \ref{ro:cond} (proof), \ref{cs:equiv}. \emph{What is gained.} The torus is fixed before $k\to\infty$. So no estimate uniform in the volume is needed for $A_-$, no locality of $A_-$, no clustering of $\nu_t$ and no interpolation: the gap of the Wilson theory, which is proved at $t=\pm1$, does this work. (V1), (V1$'$) and $(\mathfrak V^-)$ are replaced by (W1), a statement on finitely many $SU(N)$ variables. Total variation can be used here, because the number of variables is fixed; it was useless for the $a^{-4}$ variables of Theorem~\ref{ro:tv}.
+
+\emph{Is it circular?} (W1) is necessary for full rotation invariance of the limits of the block fields, if one asks it for them. So it is a part of the claim and not a consequence of something weaker. But it is a smaller part: finitely many variables, one reflection, and no uniformity. By Theorem~\ref{ip:one}(iii) it reads
+\[
+A_-^{(k,b)}(V')=\frac12\int_{-1}^1\E_t\big[A_-^{(k)}\big|V'\big]dt\longrightarrow0,
+\]
+$A_-^{(k)}$ the insertion at the scale $a$, on a fixed physical torus.
+
+\paragraph{4. What each term needs.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.42\textwidth}p{0.5\textwidth}@{}}
+\hline
+term & status\\
+\hline
+insertion $\E_t[A_-|V']$, factor at most $1$ per term & proved, every $t$, volume, $\beta$ (Theorem~\ref{ip:one})\\
+Jacobian, normalization, second-order covariance & absent from $A'_-$, exactly\\
+third cumulants & to be bounded; $O(\|A_-\|^3)$ for finitely many variables\\
+relevant and marginal polynomial channels & absent by symmetry (Theorem~\ref{cs:dim})\\
+gain below $\frac1{16}$ per term and step & OPEN for $SU(N)$; $\frac1{64}$ for the free field\\
+volume & proved (Theorem~\ref{tu:torus})\\
+reading (W2) & OPEN\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{5. Ledger.} \emph{Proved, no open premise:} Theorem~\ref{ip:one}; the inequality of Theorem~\ref{ip:finite}, along $\beta_k$. \emph{Proved from (W1), (W2):} $(\mathfrak C3)$. \emph{Open for $SU(N)$:} (W1), (W2); $(\mathfrak C4)$ and the coupling law, which are not touched. \emph{Strengthened:} Theorems~\ref{cs:cond} and \ref{ro:cond}, since $\nu_t$ for $|t|<1$, locality of $A_-$ and uniformity in the volume are no longer in the premises.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
