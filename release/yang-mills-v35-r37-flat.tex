@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{tu:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{ro:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -25526,6 +25526,92 @@ By Lemma~\ref{tu:shift}(ii) with $t\le\frac\ell2\le\frac m2$, removing the shift
 \paragraph{4. Consequence.} The first sentence of Hypothesis~\ref{cs:V} is a theorem and is no longer assumed there. For rotations (V1) and (V2) are left.
 
 \paragraph{5. Ledger.} \emph{Proved, for $SU(N)$, no open premise:} Theorems~\ref{tu:push}, \ref{tu:nogo}, Proposition~\ref{tu:lim}, Lemma~\ref{tu:shift}; Theorem~\ref{tu:torus} from the box inequality, which holds along $\beta_k$. \emph{Disproved as a route:} an $L^1$-small transport error, unless the limit is trivial. \emph{Open:} (V1), (V2). They are statements on short distances, and positivity of $\mathsf T$ does not reach them: $\nu_t$ is not known to be reflection positive for $|t|<1$.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{The readout bound: what is zero, what diverges, and a form in the Wilson measure alone}\label{ro:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard proposed to bound (V2) of Hypothesis~\ref{cs:V} by the relative entropy of $\nu_t$ and $\nu_{-t}$ near the observable and by a readout defect, and asked for the class of the $\rho_2$ twist. The entropy term is not needed: it integrates to $0$. It could not be used either: at fixed coupling it diverges when the set grows in lattice units, and the same is expected along $\beta_k$. (V2) is then replaced by a statement on the Wilson measure. Notation of \S\ref{cs:sec}.
+
+\paragraph{1. The odd part of the reading integrates to zero.}
+\begin{proposition}\label{ro:zero}
+$s_*\nu_t=\nu_{-t}$, and for every bounded $G$
+\[
+\int_{-1}^1\nu_t(G-G\circ s)\,dt=0,\qquad\text{so}\qquad\frac12\int_{-1}^1\nu_t(G-G^R)\,dt=\frac12\int_{-1}^1\nu_t(G\circ s-G^R)\,dt .
+\]
+\end{proposition}
+\begin{proof}
+$(A_++tA_-)\circ s=A_+-tA_-$ and $dV$ is invariant. So $\nu_t(G\circ s)=\nu_{-t}(G)$, and $\int_{-1}^1\nu_{-t}(G)dt=\int_{-1}^1\nu_t(G)dt$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{cs:formula}. No bound on $A_-$ enters.
+
+\paragraph{2. The proposed inequalities, corrected.} Let $\mu_t$ be the marginal of $\nu_t$ on a set $B$ that carries $G$.
+\begin{proposition}\label{ro:kl}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $|\nu_t(G)-\nu_{-t}(G)|$ is at most $2\|G\|_\infty\sqrt{\tfrac12D_{\mathrm{KL}}(\mu_t\|\mu_{-t})}$ and at most $\operatorname{Lip}(G)\,W_1(\mu_t,\mu_{-t})$. The factor $2$ cannot be dropped for signed $G$.
+\item With the \emph{conditional} laws given the exterior $\eta$ in place of the marginals the bound is false. The correct identity has a second term,
+\[
+\nu_t(G)-\nu_{-t}(G)=\nu_t\big[\nu_t(G|\eta)-\nu_{-t}(G|\eta)\big]+\big(\nu_t-\nu_{-t}\big)\big[\nu_{-t}(G|\eta)\big].
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $|\mu(G)-\mu'(G)|\le2\|G\|_\infty\|\mu-\mu'\|_{TV}$ and Pinsker's inequality; the second bound is the definition of $W_1$. For $G=\pm1$ with probabilities $\frac12\pm\varepsilon$ and $\frac12\mp\varepsilon$ the left side is $4\varepsilon$, and $\sqrt{\frac12D_{\mathrm{KL}}}=2\varepsilon+O(\varepsilon^3)$. (ii) The identity is the law of total expectation. Counterexample to the bound without the second term: two spins $w,\eta=\pm1$, $s$ the change of both signs, $A_+=-Jw\eta$, $A_-=b\eta$, $J,b,t>0$. The conditional law of $w$ is the same for $t$ and $-t$, so the conditional entropy is $0$. But $\nu_t(w)-\nu_{-t}(w)=-2\tanh J\tanh(tb)\ne0$.
+\end{proof}
+\noindent\emph{Used:} Pinsker's inequality. The second term in (ii) carries the influence of the odd action of the exterior on $G$. So conditioning does not remove the exterior; it moves it to this term, which has the size of the covariance in (V1).
+
+\paragraph{3. The entropy of a large set diverges.}
+\begin{theorem}\label{ro:tv}
+Let $\nu,\nu^R$ be the infinite-volume block laws at one coupling, $O$ a local function of $V$ with $|O|\le1$, $d=|\nu(O)-\nu^R(O)|>0$, and $\bar O_n$ the mean of $O$ over $n$ translates in a set $B$. Then
+\[
+\|\nu|_B-\nu^R|_B\|_{TV}\ge1-\frac4{d^2}\big(\operatorname{Var}_\nu\bar O_n+\operatorname{Var}_{\nu^R}\bar O_n\big),\qquad D_{\mathrm{KL}}\ge-\log\big(1-\|\cdot\|_{TV}^2\big).
+\]
+With a gap the variances are $O(\frac1n)$ at fixed coupling. So for $B$ growing in lattice units the distance tends to $1$ and the entropy to $\infty$, unless $\nu=\nu^R$.
+\end{theorem}
+\begin{proof}
+Let $E$ be the event $|\bar O_n-\nu(O)|<\frac d2$. By Chebyshev's inequality $\nu(E)\ge1-\frac4{d^2}\operatorname{Var}_\nu\bar O_n$ and $\nu^R(E)\le\frac4{d^2}\operatorname{Var}_{\nu^R}\bar O_n$. The second bound is the inequality of Bretagnolle and Huber. The mean of a local function of $V$ given $U$ is a local function of $U$, and for distant cells the two are independent given $U$, so covariances decay exponentially and $\operatorname{Var}\bar O_n\le\frac Cn$. If $\nu\ne\nu^R$, some local $O$ has $d>0$.
+\end{proof}
+\noindent\emph{Used:} Chebyshev, Bretagnolle--Huber, Theorem~\ref{vo:thm}. The set $B$ has a fixed size in units of the box, so it has $n\sim a^{-4}$ cells. Along $\beta_k$ the same conclusion holds whenever $d_k^2$ is large against the variances of the means, which is expected, since a local difference $d_k$ should go to $0$ like a power of $\beta_k^{-1}$ and the variances like a power of $a$. Two measures can be almost singular while the smoothed observables have the same means. So total variation and entropy are the wrong distances, as the $L^1$ distance was in Theorem~\ref{tu:nogo}. The bound with $W_1$ is not excluded by this.
+
+\paragraph{4. The defect $G\circ s-G^R$ is not a discretization error.} $G=\E[F_f|V]$ on $\Gamma$ and $G^R=\E[F_f|V]$ on $R\Gamma$ are two readings of the \emph{same} loops. But $G\circ s$ is the reading, on $R\Gamma$, of the loops $sf$. So $G\circ s-G^R$ compares loops at different places, and $\nu_t|G\circ s-G^R|$ is not small.
+\begin{proposition}\label{ro:stencil}
+Let $X_f=\E[F_f|V]$ in the theory on $R\Gamma$ on the trajectory $\beta_k$, and suppose that $\Cov(X_f,X_{f+v})\to0$ for $|v|\to\infty$ uniformly in $k$. If $\nu^R|X_{sf}-X_f|\to0$ for all $f$, then $\operatorname{Var}(X_f)\to0$ for all $f$.
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{tu:nogo} applies to $X_f$: translations by $C$ act on $V$ and preserve $\nu^R$, and the decay of the covariances is assumed. Take $y\in5\Z^4\subset C$; then $y-sy\in C$.
+\end{proof}
+\noindent\emph{Used:} proof of Theorem~\ref{tu:nogo}. The decay is a premise, because $X_f$ depends on $V$ everywhere and Theorem~\ref{vo:thm} covers local observables. In Proposition~\ref{ro:zero} the second form is therefore correct and of no use; the first is the one to keep. It must be estimated without absolute values under the integral over the configurations, or with $|G-G^R|$.
+
+\paragraph{5. A readout condition in the Wilson measure alone.} Let $F_f^C$ be the observable of Theorem~\ref{xr:cont} built on the lattice $C$ from the block links $V$ by the same rule, equivariant under the symmetries of $C$. $h$ in the blocking may depend on $k$. Put
+\[
+r_k(f)=\Big|E_k\prod_iF_{f_i}-E_k\prod_iF^C_{f_i}\Big| .
+\]
+\begin{theorem}\label{ro:cond}
+Suppose that for all $f$: \textup{(V1$'$)} (V1) holds with $G_t$ replaced by $\prod_iF^C_{f_i}$, for all large $m$; \textup{(V2$'$)} $r_k(f)\to0$. Then
+\[
+|\Delta_k(f)|\le2W_f\,\kappa_k(f)+r_k(f)+r_k(sf)\to0,
+\]
+and $(\mathfrak C3)$ holds.
+\end{theorem}
+\begin{proof}
+Let $G=\prod_iF^C_{f_i}$, a function of $V$ alone. It is the same function for $\Gamma$ and $R\Gamma$, so in Theorem~\ref{cs:formula}, applied to $G$ as observable, $G=G^R$ and the first term is $0$: $|\nu(G)-\nu^R(G)|\le2W_f\kappa_k$. By Theorem~\ref{tu:torus} this passes to infinite volume. $\nu^R=s_*\nu$ and $F^C_f\circ s=F^C_{sf}$, so $\nu^R(G)=\nu(\prod F^C_{sf_i})$. Hence
+\[
+E_k(f)\overset{r_k(f)}\approx\nu\Big(\prod F^C_{f_i}\Big)\overset{2W\kappa_k}\approx\nu\Big(\prod F^C_{sf_i}\Big)\overset{r_k(sf)}\approx E_k(sf)=E_k(R^{-1}f).
+\]
+The last step is $s=R\sigma$, $s=s^{-1}=\sigma R^{-1}$, and the invariance of $E_k$ under $\sigma$. Use Theorem~\ref{cs:equiv}.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{cs:equiv}, \ref{cs:formula}, \ref{tu:torus}. (V2$'$) concerns one Wilson theory, one blocking step, and expectations only: a smoothed loop of fixed size, read from the links of $\Gamma$ or from the block links on $C$, has the same mean in the limit. The measures $\nu_t$ with $|t|<1$ no longer occur in it. It cannot be dropped: $\nu(\prod F_f^C)$ is by construction invariant only under $H$ and the translations of $C$, and with $s$ these generate no dense group. (V2$'$) is where the full symmetry of $\Gamma$ enters.
+
+\paragraph{6. The class of the $\rho_2$ twist.} By Definition~\ref{w:def:rho2} $\rho_2$ is not a flux sector but a rate, made from the ratio $Z^k/Z$ for a flux $k$ in one plane.
+\begin{proposition}\label{ro:sector}
+For every $\beta$, $l$ and flux $k$: $Z^k_{\Gamma/l\Gamma}=Z^k_{R\Gamma/lR\Gamma}=Z^{\epsilon k}_{\Gamma/l\Gamma}=Z^{-k}_{\Gamma/l\Gamma}$, $(\epsilon k)_{\mu\nu}=\epsilon_\mu\epsilon_\nu k_{\mu\nu}$, fluxes taken in the axes of each lattice. The turn $[x]\mapsto[Rx]$ carries the measure of the sector $k$ to the measure of the \emph{same} sector $k$.
+\end{proposition}
+\begin{proof}
+$R$ is an isometry of $\Gamma$ onto $R\Gamma$ that takes $e_\mu$ to $Re_\mu$; the proof of Theorem~\ref{tu:push} applies with $\epsilon=1$. $\sigma$ is a symmetry of $\Gamma$ that takes $k$ to $\epsilon k$. $U\mapsto\bar U$ takes $k$ to $-k$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{tu:push}. For $N$ odd and $k$ in one plane with $\epsilon_\mu\epsilon_\nu=-1$, $[s^*k]=-[k]\ne[k]$: the measures of the two sectors differ, but the partition functions, and so $\rho_2$, are equal. No comparison error arises.
+
+\paragraph{7. Dobrushin's coefficients.} For the Wilson action, with or without a twist, and all sides at least $3$, two links share at most one plaquette, and $C_{vw}\le\tanh\beta$, $\sup_v\sum_wC_{vw}\le18\tanh\beta$. So uniqueness holds for $\beta<\operatorname{artanh}\frac1{18}=0.0556\ldots$ This is correct and a strong-coupling statement: it holds for all $N$, it is weaker than the certified box for $SU(2)$, $\beta\le0.387$ (Theorem~\ref{vo:su2}), and it says nothing for $\beta_k\to\infty$.
+
+\paragraph{8. Ledger.} \emph{Proved, no open premise:} Propositions~\ref{ro:zero}, \ref{ro:kl}, \ref{ro:sector}, Theorem~\ref{ro:tv}. \emph{Proved from premises:} Proposition~\ref{ro:stencil}, Theorem~\ref{ro:cond}. \emph{Disproved:} the conditional entropy bound without the exterior term. \emph{Open for $SU(N)$:} (V1$'$), (V2$'$). \emph{Reported only:} the size of $d_k$.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
