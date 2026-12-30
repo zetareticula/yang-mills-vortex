@@ -10,3 +10,4 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - projector-test.py: the fractional charge and the least energy of a rank-one projector in a twisted bundle (Section 20.62).
 - one-link-test.py, projection-test.py: the one-link Poincare condition, and an exact check of the slice bound for loops of several shapes (Section 20.63).
 - dichotomy-test.py: guards the inequalities of Section 20.64.
+- refinement-test.py: guards the formulas of Section 20.65.

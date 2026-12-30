@@ -1,0 +1,54 @@
+\subsection{The refinement hypothesis \texorpdfstring{$(\mathfrak U)$}{(U)}: what it is equivalent to, and where it is proved}\label{uq:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a proof of $(\mathfrak U)$, Hypothesis~\ref{co:U}, for the two refinements by $\sqrt5$, with the same observables and matched couplings. For $SU(N)$ it is OPEN. This section proves what it is equivalent to when the couplings are matched by the box, proves it in full for the free gauge field, and proves that matching and the properties of the box do not imply it.
+
+\paragraph{1. Definitions and premises.} \textbf{(D1)} \emph{Refinements.} $\varrho\in SO(4)$ is the turn by $\phi=\arctan\frac12$ in the planes $(0,1)$ and $(2,3)$. $M=\sqrt5\,\varrho$ and $M^{\mathsf T}=\sqrt5\,\varrho^{-1}$ have integer entries. The two refinements replace a cubic lattice $\Lambda$ by $M^{-1}\Lambda$ or $(M^{\mathsf T})^{-1}\Lambda$. \textbf{(D2)} \emph{Matching.} $N$ is prime. For $L\in\mathbb N$ let $\beta(L)$ be the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$, and measure lengths by the box, so the spacing is $\frac1L$. The coupling on every lattice of spacing $\frac1L$, turned or not, is $\beta(L)$. \textbf{(D3)} \emph{Observables.} $f$ stands for a finite family $f_1,\dots,f_n\in C_c(G)$, and $S_L(f)=\langle\prod_iF_{f_i}\rangle$ at $\beta(L)$ in the infinite-volume state of \S\ref{cp:sec}, no.~1, with the averaged loops of Theorem~\ref{xr:cont}. $gf$ is the family moved by $g$. By construction the theory on the turned lattice $g\Lambda$ has the expectations $f\mapsto S_L(g^{-1}f)$. \textbf{(P1)} $\beta(L)$ exists and $D_3(\beta(L);L)=\frac1{45}$ (Proposition~\ref{pc:loop}, continuity in $\beta$). \textbf{(P2)} $|S_L(f)-S_L(f')|\le C\max_i\|f_i-f_i'\|_1$ with $C$ independent of $L$, when the $\|f_i\|_1,\|f'_i\|_1$ are bounded (proof of Theorem~\ref{xr:cont}).
+
+For $g\in SO(4)$ let $(\mathfrak U_g)$ be: for all sequences $L_j,L_j'\to\infty$ and all $f$, $S_{L_j}(f)-S_{L'_j}(g^{-1}f)\to0$. Hypothesis~\ref{co:U} with the matching (D2) is $(\mathfrak U_{\varrho^{-1}})$ along $L'_j/L_j\to\sqrt5$.
+
+\paragraph{2. What it is equivalent to.}
+\begin{theorem}\label{uq:equiv}
+$(\mathfrak U_\varrho)$, $(\mathfrak U_{\varrho^{-1}})$ and the following statement are equivalent: $S_L(f)$ converges for every $f$ as $L\to\infty$, without passing to a subsequence, and the limit is invariant under all motions of $\R^4$.
+\end{theorem}
+\begin{proof}
+Let $(\mathfrak U_g)$ hold with $g=\varrho^{\pm1}$. For $L_j,L_j''\to\infty$ use the same $L_j'$ for both: $S_{L_j}(f)-S_{L_j''}(f)\to0$. So $S_L(f)$ is a Cauchy family, with a limit $S(f)$, and $S(f)=S(g^{-1}f)$. $S$ is invariant under the hypercubic group, which acts exactly at every $L$, and under translations, since every $h\in\R^4$ is a limit of $h_L\in\frac1L\Z^4$ and by (P2). With $P$ the reflection $x_1\mapsto-x_1$, $\varrho P\varrho^{-1}P$ is the turn by $2\phi$ in the plane $(0,1)$, $\cos2\phi=\frac35$. Its powers are dense in the turns of this plane (Corollary~\ref{w:cor:onerot}), the permutations of the axes give the other coordinate planes, and these turns generate $SO(4)$. By (P2) $S$ is invariant under the closure of the group, which is the whole Euclidean group with reflections. Conversely, if $S_L\to S$ and $S$ is invariant, then $S_{L_j}(f)\to S(f)$ and $S_{L'_j}(g^{-1}f)\to S(g^{-1}f)=S(f)$ for every $g$.
+\end{proof}
+\noindent\emph{Used:} (P1), (P2), Corollary~\ref{w:cor:onerot}. \emph{Correction.} So with matched couplings the refinement statement is not weaker than the invariance under rotations. It is that invariance together with the uniqueness of the limit. The remark after Theorem~\ref{co:rot} is to be read with this: $(\mathfrak U)$ is a convenient form, and not a reduction in strength.
+
+\paragraph{3. It is proved for the free gauge field.} \emph{Definition.} On $a\Z^4$ let $A_\mu\in\R$ be Gaussian with the action $\frac{a^4}{2g^2}\sum_x\sum_{\mu<\nu}F_{\mu\nu}^2$, $F=a^{-1}dA$. For $h_{\mu\nu}=-h_{\nu\mu}\in\mathcal S(\R^4)$ let $X_a(h)=a^4\sum_{\mu<\nu}\sum_xh_{\mu\nu}(x)F_{\mu\nu}(x)$, with $h_{\mu\nu}$ taken at the centre of the plaquette. Observables: finite products of $e^{iX_a(h)}$, which are bounded and closed under products. On a turned lattice $g\,a\Z^4$ the same rule is used in the turned frame, so its expectations are those of $a\Z^4$ at $g^{-1}h$, where $h$ is moved as a tensor field. The matching is $g'=g$: the coupling does not run.
+\begin{theorem}\label{uq:free}
+$\langle e^{iX_a(h)}\rangle=e^{-V_a(h)/2}$, and $|V_a(h)-V_0(h)|\le g^2C_h\,a^2$ for $a\le1$, with
+\[
+V_0(h)=g^2\int\frac{d^4p}{(2\pi)^4}\frac{\sum_\nu\big|\sum_\mu p_\mu\hat h_{\mu\nu}(p)\big|^2}{p^2}.
+\]
+$V_0$ is invariant under all motions. Hence for both refinements
+\[
+\big|\langle e^{iX(h)}\rangle_{a}-\langle e^{iX(h)}\rangle_{M^{-1}a\Z^4}\big|\le g^2C'_h\,a^2,\qquad\text{and the same for }(M^{\mathsf T})^{-1}a\Z^4 .
+\]
+So $(\mathfrak U)$ holds with the rate $a^2$. If $V_0(h)>0$, the limit of $e^{iX(h)}$ is not constant.
+\end{theorem}
+\begin{proof}
+\emph{(1) The variance.} $X_a(h)=\langle J,A\rangle$ with $J$ the lattice divergence of $h$, which is orthogonal to pure gauges. So $X_a(h)$ is Gaussian with mean $0$. In Fourier space on $B_a=[-\frac\pi a,\frac\pi a]^4$ put $\hat p_\mu=\frac2a\sin\frac{ap_\mu}2$ (the phases of the plaquette centres cancel by the choice of the centres), and $\hat h^a(p)=\sum_{n\in\Z^4}(\pm)\hat h(p+\frac{2\pi n}a)$, with signs from the half-integer shifts. On divergence-free sources the covariance of $A$ is $\frac{g^2}{\hat p^2}$. So
+\[
+V_a(h)=g^2\int_{B_a}\frac{d^4p}{(2\pi)^4}\frac{\sum_\nu|\sum_\mu\hat p_\mu\hat h^a_{\mu\nu}|^2}{\hat p^2}.
+\]
+\emph{(2) The error.} The integrand is $Q(n,\hat h^a)=\sum_\nu|\sum_\mu n_\mu\hat h^a_{\mu\nu}|^2$ with the unit vector $n=\hat p/|\hat p|$. On $B_a$, $|\hat p-p|\le\frac{a^2|p|^3}{24}$ and $|\hat p|\ge\frac2\pi|p|$, so $|\frac{\hat p}{|\hat p|}-\frac p{|p|}|\le Ca^2|p|^2$. $\hat h$ is a Schwartz function, so $|\hat h^a-\hat h|\le C_ma^m(1+|p|)^{-m}$ on $B_a$ for every $m$. Hence the integrands differ by at most $C_ha^2(1+|p|)^{-6}$, which is integrable. The integral of $Q(\frac p{|p|},\hat h)$ outside $B_a$ is at most $C_ma^m$.
+
+\emph{(3) Invariance.} $V_0$ is written with scalar products of $p$ and $\hat h$ only, and a translation multiplies $\hat h$ by a phase.
+
+\emph{(4) Refinements.} The expectation on $M^{-1}a\Z^4$, of spacing $\frac a{\sqrt5}$, is $e^{-V_{a/\sqrt5}(\varrho h)/2}$. By (2) for $\varrho h$ and (3), $|V_{a/\sqrt5}(\varrho h)-V_0(h)|\le g^2C_{\varrho h}\frac{a^2}5$. Compare with $V_a(h)$, and use $|e^{-u/2}-e^{-v/2}|\le\frac12|u-v|$ for $u,v\ge0$. For $M^{\mathsf T}$ replace $\varrho$ by $\varrho^{-1}$. Products are of the same form with $\sum h_i$. If $V_0(h)>0$, then $\langle e^{iX}\rangle\to e^{-V_0/2}<1$ while $|e^{iX}|=1$, so the variance is $1-e^{-V_0}>0$.
+\end{proof}
+\noindent\emph{Used:} Fourier transform, Taylor's formula. The free field has no gap and no area law. It shows that $(\mathfrak U)$ and a gap are independent questions, and that at leading order in the coupling the two refinements agree. (\texttt{refinement-test.py} guards the formulas against slips; it proves nothing.)
+
+\paragraph{4. Matching and the box do not imply it.}
+\begin{theorem}\label{uq:no}
+There are translation invariant, hypercubic invariant, reflection positive theories on $a\Z^4$, $a\to0$, with a uniform gap, uniform clustering, a unique non-trivial limit and a coupling that is matched exactly on all refinements, for which $(\mathfrak U_\varrho)$ is false.
+\end{theorem}
+\begin{proof}
+Take the four free fields $\phi_\nu$ of \S\ref{co:sec}, no.~3(b), with $c_{\nu\nu}=c>1$, all other $c_{\mu\nu}=1$, mass $m>0$, and the observables $e^{i\sum_\nu\phi_\nu(h)}$, $h\in\mathcal S(\R^4)$. Each $\phi_\nu$ has a nearest-neighbour action, so the product is reflection positive; permutations of the axes permute the fields. The gap is that of free fields of mass $m$. The parameters $c,m$ do not run. As in Theorem~\ref{uq:free} the variance has the limit $\int\frac{d^4p}{(2\pi)^4}|\hat h(p)|^2K(p)$, $K(p)=\sum_\nu(p^2+(c-1)p_\nu^2+m^2)^{-1}$. $(\mathfrak U_\varrho)$ would give $K(\varrho p)=K(p)$ for all $p$. But for $p=te_1$, $t\to\infty$, $t^2K\to3+\frac1c$, and for $\varrho p$, whose direction is $(\pm\frac1{\sqrt5},\frac2{\sqrt5},0,0)$, $t^2K\to2+\frac1{1+\frac{c-1}5}+\frac1{1+\frac{4(c-1)}5}$. The function $u\mapsto\frac1{1+(c-1)u}$ is strictly convex and $(\frac15,\frac45)$ lies strictly between $(0,1)$ and $(1,0)$, so the second value is strictly smaller.
+\end{proof}
+\noindent\emph{Used:} the example of \S\ref{co:sec}, strict convexity. This is not a gauge theory. It shows that a proof of $(\mathfrak U)$ for $SU(N)$ cannot rest on the gap, clustering, reflection positivity, cubic symmetry and matched couplings alone. It must use the short-distance structure of the Wilson action: that operators which see the axes are suppressed. For $SU(N)$ this is the ultraviolet problem.
+
+\paragraph{5. The matching for $SU(N)$.} The turned theory has the same action, so there is no scheme constant. The perturbative matching from $L$ to $\sqrt5L$ is $\beta'-\beta=2Nb_0\log5+O(\beta^{-1})$, that is $0.299$ for $SU(2)$ and $0.673$ for $SU(3)$. That $\beta(\cdot)$ of (D2) has these increments is $(\mathfrak C1')$, which is OPEN.
+
+\paragraph{6. Ledger.} \emph{Proved:} Theorem~\ref{uq:equiv} from (P1), (P2); Theorems~\ref{uq:free}, \ref{uq:no} with no premise on $SU(N)$. \emph{Open:} $(\mathfrak U)$ for $SU(N)$; it is implied by, and with (D2) equivalent to, uniqueness and Euclidean invariance of the limit. \emph{Reported only:} the increments in no.~5.
+\renewcommand{\qedsymbol}{\openbox}
