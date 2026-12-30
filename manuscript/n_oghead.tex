@@ -1,0 +1,52 @@
+\subsection{The abstract, item by item, with the results of this release}\label{oh:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The abstract of this paper is the one of its first version, of October 21, 2026, word for word, at the wish of K.~Whitford-Pollard. This section adds to item (i) a value for the density itself, and it states for each item the theorem that supports it now. The notes marked \emph{Headline} throughout the paper lead here and back.
+
+\paragraph{1. The vortex density at the box.} Let $B$ be the periodic box with one side $1$ and three sides $2$, in units of the box, at spacing $2^{-k}$ and coupling $\beta_k$. Let $z_w=Z^w/Z^0$ be the ratio for the twist $w\in\Z_N$ in one plane with sides $1$ and $2$. Give the sectors equal weight, as in Definition~\ref{def:rho2}: $\mathbb P(\sigma_B=w)=z_w/\sum_vz_v$. A twist surface has area $4$ in the volume $8$. So the density of its area is $\rho_2^{\mathrm{box}}=\frac12\mathbb P(\sigma_B\ne1)$.
+\begin{proposition}[The density and the ratios]\label{oh:density}
+For $N$ prime and all $k\ge1$
+\[
+0.977\,\frac{N-1}N\ \le\ \mathbb P(\sigma_B\ne1)\ \le\ \frac{N-1}N .
+\]
+So $\rho_2^{\mathrm{box}}\ge0.488\,\frac{N-1}N>0$, uniformly in the cutoff and in every limit $k\to\infty$. For any family of ratios $z_w\in[0,1]$, $z_1=1$, a lower bound $z_w\ge c$ for all $w$ gives $\mathbb P(\sigma\ne1)\ge c\frac{N-1}N$, and $\mathbb P(\sigma\ne1)\ge p$ gives $\sum_{w\ne1}z_w\ge p$.
+\end{proposition}
+\begin{proof}
+Let $s=\sum_{w\ne1}z_w$. Then $\mathbb P(\sigma\ne1)=\frac s{1+s}$ increases with $s$. If $c\le z_w\le1$, then $c(N-1)\le s\le N-1$, and $\frac{c(N-1)}{1+c(N-1)}\ge\frac{c(N-1)}N$. Theorem~\ref{fst:thm}(i) gives $c=0.977$. The last claim is $s\ge\frac s{1+s}$. The bounds are closed, so they hold for limits of the ratios.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{fst:thm}(i). This is the sense in which the density and the ratio are \emph{equivalent} in item (i). The box has periodic boundary conditions, and not the frozen boundary $\eta$ of Definition~\ref{def:rho2}. The density is close to its maximum: near confinement a twist costs almost nothing.
+\begin{proposition}[The factor $1-\cos\frac{2\pi}N$]\label{oh:cos}
+Let $\nu$ be the law of the flux $e\in\Z_N^3$ (Theorem~\ref{thm:fluxmeasure}). For the twist $k$ equal to $1$ in one direction $i$,
+\[
+1-\frac{Z(k)}{Z(0)}=\sum_e\nu(e)\Big(1-\cos\frac{2\pi e_i}N\Big)\ \ge\ \Big(1-\cos\frac{2\pi}N\Big)\,\nu(e_i\ne0).
+\]
+\end{proposition}
+\begin{proof}
+$Z(k)/Z(0)=\sum_e\nu(e)\,\omega^{e_i}$ is real, because $U\mapsto\bar U$ gives $\nu(e)=\nu(-e)$. For $e_i\ne0$, $1-\cos\frac{2\pi e_i}N\ge1-\cos\frac{2\pi}N$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{thm:fluxmeasure}. So the factor in the string tension of item (iii) is exact as the weight of one unit of flux.
+\begin{proposition}[Transport inequality on the fibre]\label{oh:talagrand}
+On $\mathbb{CP}^{N-1}$ with the metric of Theorem~\ref{thm:lsi}, $W_2(\nu,\pi)^2\le\frac2N\Ent(\nu|\pi)$ for every probability measure $\nu$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:lsi}(a) is a logarithmic Sobolev inequality with constant $N$. By the theorem of Otto and Villani (J.\ Funct.\ Anal.\ \textbf{173} (2000) 361--400) it implies the transport inequality with the same constant.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{thm:lsi}(a) and the cited theorem.
+
+\paragraph{2. The nine items.} Lengths are in units of the box, $N$ is prime, and the constants do not depend on the cutoff.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item[] \emph{The four statements.}
+\item \emph{Density and twist ratios.} $0.977\le Z^\tau/Z^0\le1$ (Theorem~\ref{fst:thm}(i)); $\rho_2^{\mathrm{box}}\ge0.488\frac{N-1}N$ (Proposition~\ref{oh:density}). New: the center integer has no error in the interior of a twist surface or along it (Theorem~\ref{ci:four}); thin sheets are rare at large $\beta$, with their number counted (Theorem~\ref{vs2:peierls}).
+\item \emph{Isolation of the vacuum.} The gap is at least $0.045$ on every spatial torus with sides $2\cdot2^{k_i}$, and every theory reconstructed on $\R^4$ has $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ (Theorems~\ref{vo:thm}, \ref{rt2:thm}, \ref{ub:real}). In units, $m_A$, and not $m_A^2$, is an energy. That $m_A^2$ is of the order of $\rho_2$ holds as lower bounds in one unit; a two-sided relation is not proved.
+\item \emph{Area law.} $0\le\langle W_{R\times T}\rangle\le e^{-\sigma_*RT}$ (Theorem~\ref{oa:thm}); loops of every shape (Theorem~\ref{cp:area}); the factor $1-\cos\frac{2\pi}N$ (Proposition~\ref{oh:cos}). The relations $\sigma\sim\rho_2(1-\cos\frac{2\pi}N)$ and $m_A\sim\sqrt\sigma$ hold in the same sense as in (ii).
+\item \emph{Existence.} Limits exist along subsequences, by compactness, with reflection positivity and all translations (Theorems~\ref{fst:thm}(iv), \ref{ub:real}). New: turned and straight tori give the same infinite-volume state (Theorem~\ref{tu:torus}). The functional inequalities are theorems of their own and are not what gives existence.
+\item[] \emph{The five parts of the argument.}
+\item \emph{Renormalization-group control.} Exact blocking preserves every twist ratio (Theorem~\ref{thm:exact}), and the couplings $\beta_k$ form an increasing sequence (Theorem~\ref{rt2:thm}). New: $\beta(L)\le C_NL^2\log(L+1)$ (Theorem~\ref{ct2:upper}).
+\item \emph{The crossover, by compactness.} The twist free energy is carried by exact invariance and by the compactness of the flux laws (Theorem~\ref{thm:fluxmeasure}(iii)); the crossover itself is one inequality in one finite box (Theorem~\ref{vo:thm}).
+\item \emph{Logarithmic Sobolev and transport inequalities on $\mathbb{CP}^{N-1}$.} The constant is $\frac2N$ (Theorem~\ref{thm:lsi}, Proposition~\ref{oh:talagrand}).
+\item \emph{The second-derivative route.} The response of the spectrum to the coupling is an exact difference of two plaquettes (Theorem~\ref{rs:thm}). New: the susceptibility certificate is equivalent to non-triviality (Proposition~\ref{sc2:complete}).
+\item \emph{Cancellation of the volume terms.} It is exact at every depth of the blocking (Proposition~\ref{prop:heighttower}); the exponent $2$ is the codimension of the twist surface, that is, the height of its ideal.
+\end{enumerate}
+
+\paragraph{3. What identifies the limit with Yang--Mills theory on $\R^4$.} Three problems are left, each with a stated premise: invariance under rotations (Theorem~\ref{ro:cond}), a visible state on $\R^4$ (Theorem~\ref{sc2:main}), and $\beta_k\to\infty$ at the rate of asymptotic freedom (Theorem~\ref{ct2:two}).
+
+\paragraph{4. Ledger.} \emph{Proved here, no open premise:} Propositions~\ref{oh:density}, \ref{oh:cos}, \ref{oh:talagrand}, the last with a cited theorem. \emph{Open:} the three problems of no.~3 and the two-sided relations in (ii), (iii).
+\renewcommand{\qedsymbol}{\openbox}

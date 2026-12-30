@@ -3,7 +3,7 @@
 **Spectral Isolation and Area-Law Decay for a Class of Compact Non-Abelian Gauge Theories in Four Dimensions**
 Karl Whitford-Pollard · Independent Researcher, San Francisco, CA
 
-Working version v35 · release r37 (2026-12-29) · 848 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
+Working version v35 · release r37 (2026-12-29) · 850 pages · [PDF](release/yang-mills-v35-r37.pdf) · [single-file LaTeX](release/yang-mills-v35-r37-flat.tex) · [notebook](notebooks/explore_v35.ipynb)
 
 ## The four statements
 
@@ -44,11 +44,11 @@ Z is the partition function of the four-dimensional SU(N) Wilson lattice theory 
 
 The continuum limit is β → ∞. If a box of bounded physical size satisfies the inequality there, the gap and the string tension are bounded below uniformly in the lattice spacing (Theorems 20.297, 20.302 and 20.308). Theorem 20.315 turns this into one number per scale: how much the coupling grows when the box doubles. Whether SU(N) satisfies it is the central open problem. Section 20.55 reduces the fourteen named conditions of the paper to five problems. The full list is in Appendix A.1.
 
-**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.73 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
+**Readers are invited to check and to continue**, above all with Theorems 20.230, 20.274 and 20.287. Sections 19.12 and 20.6 to 20.74 were checked only by the AI system that drafted them. A reduction of the gap to one cube was stated earlier, with a different condition, by Bhattacharjee, Bhattacharya, Lockwood and Romanov ([hexagon:2610.00341](https://hexagonmath.org/2610.00341v3)).
 
 ## Abstract
 
-We present a self-contained synthesis of a program establishing, for compact non-abelian gauge theory with center $\mathbb{Z}_N$, $N$ prime, in four dimensions, with a gauge-invariant short-distance cutoff $a$ that tends to zero in units of a finite box which the theory itself defines: (i) the mass gap, that is, spectral isolation of the vacuum, at least $0.045$ in these units and uniform in the cutoff and the volume, with isolation parameter $m_A\ge m_*>0$ in every theory reconstructed on $\mathbb{R}^4$ in the limit; (ii) confinement, that is, the area-law regime for closed-product observables of every shape, with string tension $\sigma\ge\sigma_*>0$ in the projected area; (iii) existence of the limits by compactness, with reflection positivity and invariance under all translations, and with block holonomies and a partition function on the box that are not those of the vacuum; and (iv) positivity of the center-flux tension $\rho_2^T$, and a uniform lower bound, $0.977$, on twisted-to-untwisted partition-function ratios at the physical scale. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is complemented by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+We present a self-contained synthesis of a program establishing, for a compact non-abelian lattice field theory with center $\mathbb{Z}_N$ in four dimensions: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\mathbb{R}^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. *(This is the abstract of the first version, October 21, 2026, word for word. The box below it in the paper states what is proved for each item, in units of a finite box, and which steps are open.)*
 
 ## New in r37
 
@@ -64,10 +64,11 @@ We present a self-contained synthesis of a program establishing, for compact non
 - **Section 20.71. The readout bound.** The odd part of the reading integrates to zero, entropy bounds diverge, and (V2) is replaced by a condition on the Wilson measure alone. It is open.
 - **Section 20.72. Thin vortex sheets and rotations.** A thin sheet sees the direction of the lattice (ratio 49/25, exact). The probability of coherent thin sheets is bounded with their entropy; they disappear in the limit if one good box exists at one large coupling, which is open.
 - **Section 20.73. The cost of a turned sheet, its probability, and phase contraction.** The mean action of coherent thin sheets tends to zero under one premise on the coupling. Phase contraction is needed only in the mean, and a density of twisted blocks does not imply it.
-- **Abstract.** The first abstract is back. It now leads with the mass gap and confinement, and its four statements say what is proved.
+- **Section 20.74 and headlines.** Each of the nine items of the abstract has a headline, linked to its theorem, at the front and in its section. New: the vortex density on the periodic box is at least 0.488(N−1)/N (Proposition 20.390).
+- **Abstract.** The abstract of the first version is back, word for word.
 - **Readability.** The working notes that were Appendix F are now a [separate supplement](release/yang-mills-v35-r37-working-notes.pdf). The contents list is shorter. One note replaces 43 repeated ones. Tables and figures are referred to in the text, wide formulas are fitted to the page, and references to source files are replaced by links to sections. No theorem number has changed.
 
-Sections 20.62 to 20.73 were checked only by the AI system that drafted them. No independent expert has verified it.
+Sections 20.62 to 20.74 were checked only by the AI system that drafted them. No independent expert has verified it.
 
 ## New in r36
 

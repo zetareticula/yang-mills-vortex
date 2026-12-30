@@ -60,13 +60,14 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 29, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{js:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the first abstract with its four statements reworded, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{oh:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, word for word, with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
 \fancypagestyle{nav}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}\fancyfoot[R]{\footnotesize\hyperref[nav:toc]{Contents}\,$\cdot$\,\hyperref[core:sec]{Axioms}\,$\cdot$\,\hyperref[sec:roadmap]{Roadmap}\,$\cdot$\,\hyperref[w:sec:index]{Index}}}
 \pagestyle{nav}
 \newcommand{\ainote}{{\small\hyperref[ain:note]{[AI-checked only]}} }
+\newcommand{\hdl}[2]{\par\smallskip\noindent\fbox{\begin{minipage}{0.96\linewidth}\small\textbf{\hyperref[hd:box]{Headline (#1)}.} #2\end{minipage}}\par\smallskip\noindent\ignorespaces}
 \newcommand{\fitd}[1]{\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle #1$}\]}
 \makeatletter
 \renewcommand*\@pnumwidth{2.1em}\renewcommand*\@tocrmarg{3.4em}
@@ -74,11 +75,31 @@
 \renewcommand*\l@subsubsection{\@dottedtocline{3}{4.5em}{3.8em}}
 \makeatother
 \setcounter{tocdepth}{2}
+\usepackage{array}
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a self-contained synthesis of a program establishing, for compact non-abelian gauge theory with center $\Z_N$, $N$ prime, in four dimensions, with a gauge-invariant short-distance cutoff $a$ that tends to zero in units of a finite box which the theory itself defines: (i) the mass gap, that is, spectral isolation of the vacuum, at least $0.045$ in these units and uniform in the cutoff and the volume, with isolation parameter $m_A\ge m_*>0$ in every theory reconstructed on $\R^4$ in the limit; (ii) confinement, that is, the area-law regime for closed-product observables of every shape, with string tension $\sigma\ge\sigma_*>0$ in the projected area; (iii) existence of the limits by compactness, with reflection positivity and invariance under all translations, and with block holonomies and a partition function on the box that are not those of the vacuum; and (iv) positivity of the center-flux tension $\rho_2^T$, and a uniform lower bound, $0.977$, on twisted-to-untwisted partition-function ratios at the physical scale. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is complemented by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+We present a self-contained synthesis of a program establishing, for a compact non-abelian lattice field theory with center $\Z_N$ in four dimensions: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
 \end{abstract}
+\begin{center}\fbox{\begin{minipage}{0.94\textwidth}\small
+\phantomsection\label{hd:box}\textbf{Headlines.} The abstract is that of the first version, October 21, 2026. This is what is proved for each item now, in units of a finite box that the theory defines, for $N$ prime, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
+\smallskip
+
+\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+(i) Vortex density, twist ratios & $0.977\le Z^\tau/Z^0\le1$ (Theorem~\ref{fst:thm}); density at least $0.488\,\frac{N-1}N$ on the periodic box (Proposition~\ref{oh:density})\\
+(ii) Isolation of the vacuum & mass gap at least $0.045$, uniformly in the volume; $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ in every limit on $\R^4$ (Theorems~\ref{vo:thm}, \ref{rt2:thm}, \ref{ub:real})\\
+(iii) Area law, string tension & $\langle W_{R\times T}\rangle\le e^{-\sigma_*RT}$, $\sigma_*>0$; loops of every shape (Theorems~\ref{oa:thm}, \ref{cp:area}); the factor $1-\cos\frac{2\pi}N$ (Proposition~\ref{oh:cos})\\
+(iv) Existence of the limit & along subsequences, reflection positive, all translations; the same on turned and straight tori (Theorems~\ref{ub:real}, \ref{tu:torus})\\
+(v) Renormalization group & twist ratios exactly preserved by blocking (Theorem~\ref{thm:exact}); trajectory $\beta_k$ (Theorem~\ref{rt2:thm})\\
+(vi) Crossover by compactness & one inequality in one finite box (Theorem~\ref{vo:thm}); flux laws (Theorem~\ref{thm:fluxmeasure})\\
+(vii) Fibre $\mathbb{CP}^{N-1}$ & log-Sobolev and transport constant $\frac2N$ (Theorem~\ref{thm:lsi}, Proposition~\ref{oh:talagrand})\\
+(viii) Susceptibility & response identity (Theorem~\ref{rs:thm}); certificate (Proposition~\ref{sc2:complete})\\
+(ix) Volume cancellation & exact at every depth (Proposition~\ref{prop:heighttower})\\
+\end{tabular}
+
+\smallskip
+The relations written with $\sim$ are proved as lower bounds in one unit. Rotations, a visible state on $\R^4$ and the link to asymptotic freedom are the open steps: \S\ref{oh:sec}, no.~3.
+\end{minipage}}\end{center}
 \phantomsection\label{nav:toc}\tableofcontents
 \begin{center}\fbox{\begin{minipage}{0.92\textwidth}\small
 \textbf{Navigation.} Every page footer links to the contents, the axioms, the roadmap and the index. Blue text is a link; citations link to the bibliography and back.
@@ -203,6 +224,7 @@ where $k_c$ is defined by $b^{k_c}a=\ell$, $b>1$. The number of coarse link vari
 \end{definition}
 
 \subsection{Renormalization flow and the crossover scale}
+\hdl{v, vi}{Exact blocking preserves every twist ratio (Theorem~\ref{thm:exact}), and the crossover is one inequality in one finite box (Theorem~\ref{vo:thm}).}
 The exact renormalization group acts by block averaging with scale factor $b>1$, in the sense of \cite{Bal87,Bal88b}. At step $k$:
 \[
 \ell_k=b^ka,\qquad g_k=\text{running coupling at }\ell_k,
@@ -254,6 +276,7 @@ For the twist ratio itself the relative contraction holds with $\varepsilon_k=0$
 \input{w_s2_setting}
 \input{n_ledger}
 \section{Center-twist observables and the density \texorpdfstring{$\rho_2$}{rho2}}
+\hdl{i}{At the box $0.977\le Z^\tau/Z^0\le1$, and the density of twist surfaces is at least $0.488\frac{N-1}N$ (Theorem~\ref{fst:thm}, Proposition~\ref{oh:density}).}
 \subsection{Twisted partition functions}
 Center twists were introduced by 't~Hooft \cite{tH79} as the order parameters dual to closed-product observables; their block versions go back to \cite{MP79}. For an exterior configuration $\eta$ on $Q^c$ and a central element $z\in\Z_N$, $z\ne1$, let $Z_Q^{(z)}(\eta)$ denote the partition function with a center flux $z$ inserted through $P_*$, and $Z^{(1)}_Q(\eta)$ the untwisted one. Define
 \[
@@ -886,6 +909,7 @@ The $10^{-34}$ number belongs to the self-dual sector, not to vortices: the vort
 For $U(1)$ the fiber is $S^1$ with $\Ric=0$, so $\kappa_{\mathrm{geom}}=0$ and no positive isolation constant is available: the Bakry--\'Emery step requires a non-abelian structure group with nontrivial center.
 
 \subsection{The exact blocking tower}\label{sec:exact}
+\hdl{v}{The twist ratio is unchanged by every step of the renormalization group.}
 The relative contraction required in Remark~\ref{rem:mult} and Lemma~\ref{lem:crossstab} holds exactly for the twist ratio, for every blocking, and the passage from the divergent bare twist action to its coarse version is an exact entropy balance. Let $\mu=\mu_{Q,\eta}$, $Y=Y_Q$, $z=\E e^{-Y}$, $F=-\log z$, $d\mu^{(z)}=z^{-1}e^{-Y}d\mu$, and let $\G_0\supset\G_1\supset\dots\supset\G_{k_c}$ be the $\sigma$-fields generated by the block fields $q_k$ at depths $0,1,\dots,k_c$. Put
 \[
 r_k=\E\big[e^{-Y}\mid\G_k\big],\qquad Y_k=-\log r_k .
@@ -956,6 +980,7 @@ The exact object is the ratio $z^n$, together with the reverse martingale $r_k$ 
 \input{n_marked}
 \input{n_routes}
 \section{The second-derivative route on the Hilbertian link space}
+\hdl{viii}{The response to the coupling is an exact identity (Theorem~\ref{rs:thm}). The susceptibility certificate is equivalent to non-triviality (Proposition~\ref{sc2:complete}). The estimates of this section itself use hypotheses, which are named.}
 \subsection{Geometry of configuration space}
 The manuscript background is not $SU(N)^{\mathrm{links}}$ with the flat metric. Configuration space is the Hilbertian link space
 \[
@@ -1003,6 +1028,7 @@ is positive extensive, and the variance is of the same order. For the magnetic t
 Under \textup{(H$_q$)}, which gives $\rho_2\ge\rho_{\min}$, the bound $\hat\chi_{\mathrm{ren}}\ge\rho_{\min}$ holds, and with the $-\log$ framing $f''\ge0$ gives a route to bounded $F_T$ --- not a restatement. A one-sided variance bound supports only the magnetic (bounded-free-energy) direction; the extensive lower bound belongs to the electric sector, so the variance bound alone cannot establish the area-law direction.
 
 \section{Exact volume cancellation and the height of the twist ideal}\label{sec:heightsec}
+\hdl{ix}{The volume terms cancel exactly at every depth (Proposition~\ref{prop:heighttower}). The exponent $2$ is the height of the twist ideal.}
 \subsection{Twisting as quotient by a prime ideal}
 Twisting is quotienting by a prime ideal in the gauge-invariant algebra $\mathcal O=R^{SU(N)}$: impose holonomy $e^{i\theta}$ on $P_T^*$ via
 \[
@@ -1067,6 +1093,7 @@ supported on the $L^2/a^2$ plaquettes of the twist plane, each link entering at 
 \end{remark}
 
 \section{Functional inequalities I: single-block LSI}
+\hdl{vii}{Logarithmic Sobolev and transport inequalities on $\mathbb{CP}^{N-1}$ with the constant $\frac2N$ (Theorem~\ref{thm:lsi}, Proposition~\ref{oh:talagrand}).}
 \subsection{The fiber measure}
 The single-block measure lives on the orbit of the central defect, a compact Einstein manifold, and its logarithmic Sobolev inequality \cite{Gro75} is obtained from the curvature criterion of Bakry and \'Emery \cite{BE85,BGL14}.
 \[
@@ -1188,6 +1215,7 @@ P_{\mu_L}\big(\Phi-\E\Phi>r\big)\le\exp\Big(-\frac{\bar\alpha r^2}{2\Lip(\Phi)^2
 \]
 
 \subsection{Isolation of the vacuum}
+\hdl{ii}{The mass gap is proved in units of the box, at least $0.045$, and in every limit on $\R^4$ (Theorems~\ref{vo:thm}, \ref{rt2:thm}, \ref{ub:real}).}
 The Langevin generator $\mathcal L=-\Delta+\nabla S\cdot\nabla$ on configuration space, which is not the Hamiltonian, has
 \[
 \Spec(\mathcal L)\subset\{0\}\cup[\bar\alpha,\infty).
@@ -1202,6 +1230,7 @@ For the spectral measure $\mu_\psi$ and $\epsilon>0$, $(e^{-\mu}+\epsilon)^n\mu_
 \end{proof}
 
 \subsection{Area law}
+\hdl{iii}{The area law is proved in units of the box, with $\sigma_*>0$ and for loops of every shape (Theorems~\ref{oa:thm}, \ref{cp:area}).}
 The area-law regime for closed-product observables at strong coupling is classical \cite{OS78,Sei82}; at strong coupling it is proved here in Theorem~\ref{w:thm:area}. Along the continuum trajectory it is conditional (Theorem~\ref{core:thmII}(iii), Proposition~\ref{prop:conditional-o7}). The following heuristic, in the spirit of \cite{tH79,TY85}, explains the expected scaling relations; it is not a proof and is not used in one. $\Lip(W(C))\sim|\partial D|$, but the expectation would be governed by the activity $\bar z^{\mathrm{Area}}$; concentration then suggests
 \[
 \langle W(C)\rangle\sim\exp(-\sigma\,\mathrm{Area}),\qquad\sigma\sim\rho_2(1-\cos2\pi/N),\qquad m_A\sim\sqrt\sigma .
@@ -1254,6 +1283,7 @@ Using $\|\partial u\|^2=\langle u,L_0u\rangle$ and Young's inequality, for any $
 so the first-order term satisfies $a(B)=C_B\sqrt{\delta/2}$, and choosing $\delta$ small gives $a(B)=C_B\varepsilon<1$. By Kato--Rellich \cite{Kat66}, $V_B$ is $L_0$-bounded with relative bound $a<1$, and $L_B=L_0+V_B$ is self-adjoint.
 
 \subsection{Tightness and reconstruction}
+\hdl{iv}{Limits exist along subsequences, reflection positive and invariant under all translations (Theorem~\ref{ub:real}).}
 At fixed $a$, infinite-volume limit points of $\mu_{a,L}$ exist by compactness of $SU(N)$ and Tychonoff's theorem, without any functional inequality; they are invariant under lattice translations and reflection positive, and under the hypotheses of Proposition~\ref{prop:uniqueA} the limit is unique. Euclidean invariance is a property of the continuum limit only and is supplied by \textup{\hlink{cont:C4}{(C4)}}. Reconstruction \cite{OS73,OS75,GJ87} applied to the continuum Schwinger functions produces the physical Hilbert space $\mathcal H$, the vacuum $\Omega$ ($H\Omega=0$), and $T_\ell=e^{-\ell H}$. Under Proposition~\ref{prop:contgap}, which uses \textup{\hlink{def:OL}{(OL)}}: For any $w\perp\ker D_H^*$,
 \[
 \langle w,T_\ell^*HT_\ell w\rangle\ge m_A\,e^{-2m_A\ell}\|w\|^2,
@@ -1426,6 +1456,7 @@ The mean effective twist action contracts at every step: by the area factor $\fr
 \input{n_readout}
 \input{n_sheets}
 \input{n_joined}
+\input{n_oghead}
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
