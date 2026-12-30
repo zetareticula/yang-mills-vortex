@@ -1,0 +1,60 @@
+\subsection{Transfer operators under blocking; scale, fifth direction and stochastic time}\label{jt:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard proposed an approximate intertwining $\mathsf T_{\rm fine}J=J\,\mathsf T_{\rm coarse}+\mathcal R$ between transfer operators at two scales, an averaged fifth direction, stochastic quantization, and a transform in the scale $t=k\log2$, with the warning that scale and stochastic time must not be confused. This section proves what can be stated exactly. The intertwining holds with $\mathcal R=0$; it carries a gap from the fine to the coarse lattice, and an excitation from the coarse to the fine.
+
+\paragraph{1. The intertwining is exact.} Take the infinite-volume Wilson theory on $\Z^4$ and the blocking to $2\Z^4$ in which $V_e$ has, given $U$, the density $h(V_eW_e^{-1})$, $W_e$ the product of the two fine links of $e$, all $V_e$ independent given $U$. For a bounded function $F$ of the block links at times $\ge0$ that do not lie in the plane $t=0$ let $(KF)(U)=\E[F|U]$. $\mathcal H_{\rm c}$, $\mathcal H_{\rm f}$ are the reconstructed spaces, $\Omega$ the vacua, $\mathsf T_{\rm c}$ the translation by one block and $\mathsf T_{\rm f}$ by one fine step.
+\begin{theorem}\label{jt:inter}
+The block theory is reflection positive on these $F$, and $J[F]=[KF]$ defines an isometry $J:\mathcal H_{\rm c}\to\mathcal H_{\rm f}$ with $J\Omega=\Omega$ and
+\[
+\mathsf T_{\rm f}^{\,2}J=J\,\mathsf T_{\rm c}\qquad\text{exactly}.
+\]
+Per unit of physical time, $\operatorname{spec}(H_{\rm c})\subset\operatorname{spec}(H_{\rm f})$ with $H=-\log$ of the translation. In particular:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item a gap $m$ of the fine theory is a gap of the block theory;
+\item if $\langle\theta\bar F\tau_nF\rangle-|\langle F\rangle|^2\ge ce^{-En}$ for block observables, the fine theory has a state of energy at most $E$ above the vacuum;
+\item a gap of the block theory gives no gap of the fine theory: it says nothing about vectors orthogonal to $J\mathcal H_{\rm c}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The sets of links used by $F$ and by its reflection $\theta F$ are disjoint, so $\E[\overline{\theta F}\,F'|U]=\overline{\theta(KF)}\,KF'$, because the kernel is a product and commutes with the reflection. $KF$ depends on fine links at times $\ge0$. Hence $\langle\overline{\theta F}F'\rangle_\nu=\langle\overline{\theta(KF)}KF'\rangle_\mu$. This is reflection positivity and the isometry. $K$ commutes with the translation by one block, which is two fine steps. Both operators are self-adjoint, and $J$ intertwines them; so $J\mathcal H_{\rm c}$ is invariant and $\mathsf T_{\rm c}$ is unitarily equivalent to the restriction of $\mathsf T_{\rm f}^2$. (i) and (ii) follow. (iii): the restriction of an operator to an invariant subspace does not determine it on the complement.
+\end{proof}
+\noindent\emph{Used:} reflection positivity of the Wilson measure in site planes, the product form of the kernel. This is the precise form of ``reversible dynamics on a selected subspace''. \emph{For the gap} the direction is the wrong one: one would like to go from the scale of the box to $a\to0$. The bound that is uniform in $a$, $\sup_a r(\mathsf T_a|_{\Omega^\perp})\le e^{-0.045}$ per unit of the box, is known, but from Theorem~\ref{vo:thm}, and not from an intertwining. \emph{For a visible state} the direction is the right one: by (ii) it is enough to find a correlation over a physical time for block observables, at one fixed block scale, uniformly in $k$. $(\mathfrak C4)$ is this statement for the observables $F_f$.
+
+\paragraph{2. The square of the energy.} $\operatorname{spec}(H)\setminus\{0\}\subset[m_A,\infty)$ if and only if $\operatorname{spec}(H^2)\setminus\{0\}\subset[m_A^2,\infty)$, since $H\ge0$. So in item (ii) of the abstract $m_A^2$ can be read as the lower edge of the spectrum of $H^2$, in the unit of an energy squared, and this reading is proved in units of the box (Theorem~\ref{ub:real}).
+
+\paragraph{3. An averaged fifth direction does not give a curvature.}
+\begin{proposition}\label{jt:avg}
+Let $A(x,x_5)$, $x_5\in\R/\ell\Z$, be a smooth family of connections on $T^4$ with Fourier coefficients $\hat A_n(x)$, $F=dA+A\wedge A$ in the four directions, and $\bar A=\hat A_0$ the average. Then
+\[
+\frac1\ell\int_0^\ell F\,dx_5=F[\bar A]+\sum_{n\ne0}\hat A_n\wedge\hat A_{-n},
+\]
+and the last sum is not $0$ in general.
+\end{proposition}
+\begin{proof}
+$d$ commutes with the average, and the average of $A\wedge A$ is $\sum_n\hat A_n\wedge\hat A_{-n}$. Example: $A=\cos(2\pi x_5/\ell)\,(X\,dx_1+Y\,dx_2)$ with constant $X,Y$, $[X,Y]\ne0$. The average of $A$ is $0$ and that of $F_{12}$ is $\frac12[X,Y]$.
+\end{proof}
+\noindent\emph{Used:} Parseval's identity. So ``$P_\ell F=dA^{(4)}+A^{(4)}\wedge A^{(4)}$'' is DISPROVED for the averaged connection. The average is also not covariant under gauge transformations that depend on $x_5$. For abelian fields the statement is true.
+
+\paragraph{4. Stochastic time on the lattice.}
+\begin{proposition}\label{jt:lang}
+On a finite lattice let $U(s)$ be the diffusion on $SU(N)^{\rm links}$ with generator $\mathcal L=\Delta-\nabla S_\beta\cdot\nabla$. For smooth $O$
+\[
+\E\,O(U(s))=\langle O\rangle_\beta+\sum_{i\ge1}c_i\,e^{-\lambda_is},\qquad0<\lambda_1\le\lambda_2\le\dots\to\infty .
+\]
+No gauge-fixing drift is needed. The $\lambda_i$ are rates in the stochastic time $s$ and not energies.
+\end{proposition}
+\begin{proof}
+$-\mathcal L$ is self-adjoint and elliptic in $L^2(\mu)$ on a compact connected manifold, so it has a discrete spectrum with a simple eigenvalue $0$, and the gauge directions are compact. For $\beta=0$ and one plaquette as spatial lattice $-\mathcal L$ is the Laplacian, while the transfer matrix is a projection and has no excited state of finite energy; so the two spectra are different objects.
+\end{proof}
+\noindent\emph{Used:} elliptic theory. The limits $s\to\infty$, volume, and $a\to0$ cannot be exchanged without a bound for $\lambda_1$ from below. A bound uniform in the volume implies exponential clustering, so it must go to $0$ in lattice units when the correlation length grows. In the continuum the equation in four dimensions is critical, and it has no known solution theory. This is the same ultraviolet problem in another form.
+
+\paragraph{5. Modes in the scale.} Let $X_k=4^k\sigma_{\rm lat}(\beta_k)$ be the string tension in units of the box, $\sigma_{\rm lat}$ the lower limit of $-\log\langle W_{R\times T}\rangle/(RT)$ for $R,T\to\infty$, assumed finite.
+\begin{proposition}\label{jt:mode}
+$X_k\ge\sigma_*>0$ for all $k$. For real $z$ for which $M(z)=\sum_kX_ke^{-zk\log2}$ converges, $M(z)\ge\sigma_*/(1-2^{-z})$. If $X_k=S_0+S_1\cos(\omega k\log2+\phi)+o(1)$ with $\cos$ not constant on the integers, then $S_0\ge\sigma_*+c|S_1|$ with a number $c>0$ that depends on $\omega$ and $\phi$. The frequencies $\omega$ and $\omega+\frac{2\pi}{\log2}$ cannot be distinguished along $\beta_k$.
+\end{proposition}
+\begin{proof}
+The first is Theorem~\ref{oa:thm} with $\sigma_L\ge\sigma_*$, and it gives the second. The sequence $\omega k\log2+\phi$ modulo $2\pi$ is dense or periodic, so $\cos$ comes back infinitely often to within any error of its lowest value $-c$ on the closure of the sequence, and there $S_0-c|S_1|\ge\sigma_*$, after a change of $\phi$ if $S_1<0$. A nonconstant real sequence of the form $\cos(\omega k\log2+\phi)$ has a negative lowest value, because its mean over $k$ is $0$. The last statement is $k\in\Z$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{oa:thm}. So the constant mode is what carries confinement, and its positivity is \emph{proved} in units of the box. An oscillation is neither shown nor excluded. K.~Whitford-Pollard's separation of the two claims is right. That $\beta(t)$ is a ramp $c_Nt+\dots$ is not proved (\S\ref{ct2:sec}).
+
+\paragraph{6. Ledger.} \emph{Proved, no open premise:} Theorem~\ref{jt:inter}, no.~2, Propositions~\ref{jt:avg}, \ref{jt:lang}; Proposition~\ref{jt:mode} along $\beta_k$. \emph{Disproved:} that the averaged curvature is the curvature of the averaged connection. \emph{Open for $SU(N)$:} a correlation of block observables over a physical time, uniformly in $k$; $(\mathfrak C4)$; (W1), (W2); the coupling law. \emph{Reported only:} the state of the theory of the stochastic equation in four dimensions.
+\renewcommand{\qedsymbol}{\openbox}
