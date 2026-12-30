@@ -1,0 +1,51 @@
+\subsection{The odd action in large volume: bound, limit, boundary condition}\label{ov:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard separates three statements on the odd block action $A_-$ at fixed $k$: a bound uniform in the volume and the boundary condition, convergence in the volume, and independence of the boundary condition. This section proves the first, in the form of a bound per link and uniformly in $k$; it shows that the other two follow from a mixing property of the fine field for given block field, and that they imply a part of this property; and it shows that rotation invariance does not need them. Notation of \S\S\ref{cs:sec}, \ref{ip:sec}.
+
+\paragraph{1. The bound per link.} Let $\Lambda$ be a finite region or a torus with any boundary condition $\tau$ on the fine links, $\mu$ the Wilson measure, $W_e=W_e(U,\mathrm{paths})$ the transports, and
+\[
+e^{-A(V)}=\E\Big[\prod_eh(V_eW_e^{-1})\Big],\qquad\kappa=\log\frac{\max h}{\min h},\quad\lambda=\|\nabla\log h\|_\infty .
+\]
+Several blocking steps are allowed; $h$ is the kernel of the last one, and $U$ stands for all earlier variables. $\E_V$ is the mean with the density proportional to $\prod_eh(V_eW_e^{-1})$ with respect to $\mu$: the law of the fine field for given block field $V$. $D_{e,g}A(V)=A(V^{e\to g})-A(V)$ is the change of $A$ when $V_e$ is replaced by $g$.
+\begin{theorem}\label{ov:bound}
+For all $\Lambda,\tau,\beta$ and any number of blocking steps:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $|D_{e,g}A|\le\kappa$ and $|\nabla_eA|\le\lambda$, and the same for $A_+$ and $A_-$ if $s$ maps $\Lambda$ and $\tau$ to themselves. On a torus with $n$ block links $\|A_-\|_\infty\le\frac12n\kappa$.
+\item $D_{e,g}A(V)=-\log\E_V\big[h(gW_e^{-1})/h(V_eW_e^{-1})\big]$. With $\xi_e=\nabla_e\log h(V_eW_e^{-1})$ one has $\nabla_e\nabla_{e'}A(V)=-\Cov_V(\xi_e,\xi_{e'})$ for $e\ne e'$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(ii) is differentiation of the logarithm, and for the first formula the quotient of two integrals. The quotient in the first formula lies in $[e^{-\kappa},e^\kappa]$, and $\nabla_eA=-\E_V[\nabla_e\log h]$. This gives (i) for $A$. $A\circ s$ satisfies the same bounds, so $A_\pm$ do. $A_-$ is odd, so $2|A_-(V)|=|A(V)-A(sV)|$, and one goes from $V$ to $sV$ by $n$ changes of one link.
+\end{proof}
+\noindent\emph{Used:} the definitions. So the uniform bound holds, for the seminorm $\sup_e\sup|D_{e,g}A_-|$, uniformly in $L$, $\tau$, $\beta$ and $k$. It is a bound on influence and not on polymers: it does not say how $D_{e,g}A$ depends on distant links. By itself it gives no smallness.
+
+\paragraph{2. On a fixed torus.}
+\begin{proposition}\label{ov:compact}
+Let the block length $b$ and the torus $\mathbb T_m$ of Theorem~\ref{ip:finite} be fixed. The functions $A_-^{(k,b)}$, $k\ge k_b$, are bounded and Lipschitz uniformly in $k$, so every subsequence has a uniformly convergent one. The laws $\nu_{k,b}$ have densities between $e^{-n\kappa}$ and $e^{n\kappa}$. Hence condition \textup{(W1)} for this torus is \emph{equivalent} to $\|A_-^{(k,b)}\|_\infty\to0$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{ov:bound}(i) and the theorem of Arzel\`a and Ascoli. The density is an average of $\prod h(V_eW_e^{-1})$ and has integral $1$, so $\min h\le1\le\max h$ and it lies in $[(\min h)^n,(\max h)^n]$. If the $A_-$ converge uniformly along a subsequence to $A_-^*$, take a further one along which $A$ converges to $A^*$, which is possible by the same bounds. The limit law has the density $e^{-A^*}$, and it is invariant under $s$ if and only if $A^*_-=0$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{ov:bound}. So in (W1) weak convergence and convergence in the strongest sense are the same, and the volume plays no part.
+
+\paragraph{3. Convergence in the volume is mixing for given $V$.} \emph{Property} (M): there are $C,\mu_0>0$ such that for all block fields $V,V'$, volumes and boundary conditions, and each function $f$ of the links near $e$, $|f|\le1$,
+\[
+\big|\E^{\Lambda,\tau}_V[f]-\E^{\Lambda',\tau'}_{V'}[f]\big|\le C\,e^{-\mu_0\operatorname{dist}(e,\,\partial\Lambda\cup\partial\Lambda'\cup\{V\ne V'\})} .
+\]
+\begin{theorem}\label{ov:mix}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If (M) holds, $D_{e,g}A$ for $(\Lambda,\tau,V)$ and $(\Lambda',\tau',V')$ differ by at most $C'e^{-\mu_0\operatorname{dist}}$, with the same distance. So for $\Lambda\uparrow\R^4$ the $D_{e,g}A$ and $D_{e,g}A_-$ converge uniformly in $V$, the limit does not depend on $\tau$, and it depends on a distant link only up to $C'e^{-\mu_0\operatorname{dist}}$.
+\item Conversely, if $|\nabla_e\nabla_{e'}A|\le Ce^{-\mu_0\operatorname{dist}(e,e')}$, then the covariances of $\xi_e$ and $\xi_{e'}$ have this decay under every $\E_V$. So quasi-locality of the block action needs this much of (M).
+\item For fixed $h$ with $\kappa$ small and $\beta$ small, (M) holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) In Theorem~\ref{ov:bound}(ii) $D_{e,g}A=-\log\E_V[f]$ with $f$ a function of the links near $e$ with values in $[e^{-\kappa},e^\kappa]$. The logarithm is Lipschitz there. For $A_-$ use $D_{e,g}(A\circ s)(V)=D_{se,sg}A(sV)$. (ii) is Theorem~\ref{ov:bound}(ii). (iii) Under $\E_V$ the fine links and the choices of paths have an interaction of finite range, of size at most a constant times $\beta+\kappa$, for every $V$. For small $\beta+\kappa$ Dobrushin's condition holds uniformly in $V$, and it gives (M).
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{ov:bound}, Dobrushin's theorem. (M) is asked for \emph{all} $V$, also for very improbable ones, at $\beta_k$. It is OPEN there, and it may fail: block laws of simple spin systems are known in which some block configuration forces a phase transition of the fine field, and then no quasi-local block action exists (van Enter, Fern\'andez and Sokal, J.\ Stat.\ Phys.\ \textbf{72} (1993) 879--1167; cited, not used). An estimate for typical $V$ would be the realistic aim.
+
+\paragraph{4. What rotation invariance needs of this.} Nothing of no.~3. In Theorem~\ref{ip:finite} the torus is fixed first, and the passage to infinite volume is made for \emph{expectations of the Wilson theory}, by Theorem~\ref{tu:torus}, not for $A_-$. Independence of the shape of the torus is proved there. Independence of an arbitrary boundary condition $\tau$ on the fine links is not proved in this paper and is not used.
+
+\emph{The reading inequality.} The proposed bound $|\mathcal E_k|\le C\,4^{-k}\|A^-_{k,\infty}\|_{\mathcal X_k}$ together with $\sup_k(1+k)^{-m}\|A^-_{k,\infty}\|_{\mathcal X_k}<\infty$ would give $\mathcal E_k\to0$. At the block scale the second holds, in the seminorm of no.~1 and with $m=0$. So there the first would contain the whole problem. What is true at the block scale has the factor $1$: $|\nu(G)-\nu^R(G)|\le\|G\|_\infty(e^{2\|A_-\|_\infty}-1)$. The factor $4^{-k}$ has to come from the transport of the insertion, that is, from Hypothesis~\ref{ed:odd}, and not from the reading.
+
+\paragraph{5. Ledger.} \emph{Proved, no open premise:} Theorem~\ref{ov:bound}, Proposition~\ref{ov:compact}, Theorem~\ref{ov:mix}. \emph{Open for $SU(N)$ at $\beta_k$:} (M); a bound of polymers in a norm with weights; independence of an arbitrary boundary condition; and (W1), (W2), which are what $(\mathfrak C3)$ needs. \emph{Strengthened:} Theorem~\ref{ip:finite}, since (W1) is equivalent to the uniform convergence of $A_-$ to $0$.
+\renewcommand{\qedsymbol}{\openbox}
