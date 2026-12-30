@@ -1,0 +1,55 @@
+\subsection{Rotation and non-triviality put together: the certificate, its error, and what it needs}\label{sc2:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote Theorem~\ref{co:rot} and Proposition~\ref{co:finite} are applied here one after the other. The implications are proved. Their premises for $SU(N)$ are OPEN. Notation of \S\S\ref{xr:sec}, \ref{uq:sec}: $S_k$ is $S_L$ with $L=2^k$, $F=F_f$ is supported at positive time, $\|F\|_\infty\le1$, and $N_k=S_k(\theta\bar FF)-|S_k(F)|^2\ge0$.
+
+\paragraph{1. The assembled statement.}
+\begin{theorem}\label{sc2:main}
+Let $N$ be prime. Suppose
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item for every finite product $\Pi$ of the $F_f$ there are $\epsilon_k(\Pi)$ with $|S_{k+1}(\Pi)-S_k(\Pi)|\le\epsilon_k(\Pi)$ and $\sum_k\epsilon_k(\Pi)<\infty$;
+\item for every $\Pi$ the comparison $(\mathfrak U)$ of Hypothesis~\ref{co:U} holds along $\beta_k$;
+\item for one $F$ and one $k_0$: $N_{k_0}>\sum_{k\ge k_0}\big(\epsilon_k(\theta\bar FF)+2\epsilon_k(F)\big)$.
+\end{enumerate}
+Then $S_k$ converges without subsequences to a theory on $\R^4$ that is reflection positive, invariant under all motions, has $\Spec(H)\subset\{0\}\cup[m_*,\infty)$, $m_*>0$, a unique vacuum, and a Hilbert space larger than $\C\Omega$, with states of finite energy.
+\end{theorem}
+\begin{proof}
+By (a) $S_k(\Pi)$ is a Cauchy sequence. By (b) and Theorem~\ref{co:rot}, $(\mathfrak C3)$ holds. Since $|\,|u|^2-|v|^2|\le2|u-v|$ for $|u|,|v|\le1$, $|N_{k+1}-N_k|\le\epsilon_k(\theta\bar FF)+2\epsilon_k(F)$. By (c) and Proposition~\ref{co:finite}, $\inf_{k\ge k_0}N_k>0$, which is $(\mathfrak C4)$. $(\mathfrak C2)$ holds by Theorem~\ref{xr:cont}. Theorem~\ref{rf:thm} gives the conclusion.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{co:rot}, \ref{xr:cont}, \ref{rf:thm}, Proposition~\ref{co:finite}. \emph{Remark.} (b) alone does not give (a) or (c): it states convergence to $0$ without a rate, and it holds in theories with a trivial limit (\S\ref{co:sec}, no.~3(a)).
+
+\paragraph{2. The certificate loses nothing.}
+\begin{proposition}\label{sc2:complete}
+Let $N_k\to N_\infty$. Then $N_\infty>0$ if and only if the condition of Proposition~\ref{co:finite} holds along a subsequence, for some $\epsilon$ and some $k_0$.
+\end{proposition}
+\begin{proof}
+``If'' is Proposition~\ref{co:finite}. Conversely choose a subsequence with $|N_{k_j}-N_\infty|\le4^{-j}N_\infty$ and $\epsilon_j=2\cdot4^{-j}N_\infty$. Then $|N_{k_{j+1}}-N_{k_j}|\le\epsilon_j$, and for $j\ge2$ $\sum_{i\ge j}\epsilon_i=\frac83\,4^{-j}N_\infty<(1-4^{-j})N_\infty\le N_{k_j}$.
+\end{proof}
+\noindent\emph{Used:} Proposition~\ref{co:finite}. So the certificate is a faithful form of non-triviality. The content is the \emph{a priori} bound $\epsilon_k$: numbers $\epsilon_k$ read off from finitely many computed values of $N_k$ say nothing about the tail.
+
+\paragraph{3. The error of the finite computation.} $N_{k_0}$ belongs to the infinite volume. It can be replaced by a torus.
+\begin{proposition}\label{sc2:torus}
+Let $D_3(\beta;L)\le\frac1{45}$, $m_0$ as in Theorem~\ref{vo:thm}, and $O$ an observable with $|O|\le1$ and support of extent at most $\frac s2$, $s=2^h\cdot4L$, with $256\,e^{-m_0s/4}\le1$. Then
+\[
+\big|\langle O\rangle_{s^4}-\langle O\rangle\big|\ \le\ 222\,e^{-m_0s/4}.
+\]
+So $N$ on the torus $s^4$ differs from its value in infinite volume by at most $3\cdot222\,e^{-m_0s/4}$.
+\end{proposition}
+\begin{proof}
+On a torus with sides in $\{s,2s\}$ take one side $s_i$ as time. The mean of $O$ differs from that in the ground state of the cross-section by at most $2x(s_i-\frac s2)$ (proof of Theorem~\ref{ow:thm}). Lemma~\ref{ow:A} with $\ell=\frac s2$ gives $x\le0.027\,\Omega$, $\Omega\le\frac{(2s)^4}{(s/2)^4}e^{-m_0s/4}=256\,e^{-m_0s/4}$. So changing this side from $s$ to $2s$ changes the mean by at most $4\cdot0.027\cdot256\,e^{-m_0s/4}\le27.7\,e^{-m_0s/4}$, and changing the four sides by at most $111\,e^{-m_0s/4}$. Sum over $s,2s,4s,\dots$: as $e^{-m_0s/4}\le\frac1{256}$, the sum is at most $\frac{111}{1-1/256}e^{-m_0s/4}<222\,e^{-m_0s/4}$. $N$ is the mean of $\theta\bar FF$ minus $|\langle F\rangle|^2$, which gives the factor $1+2$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{ow:A}, Theorems~\ref{vo:thm}, \ref{ow:thm}. So ``one finite computation'' is meant exactly: a finite-dimensional integral with an explicit error.
+
+\paragraph{4. The certificate carried out for the free gauge field.}
+\begin{proposition}\label{sc2:free}
+In the setting of Theorem~\ref{uq:free} let $a_k=2^{-k}$, $h_{12}=-h_{21}=\chi\ge0$ smooth, not $0$, with compact support in $x_0>0$, and $h_{\mu\nu}=0$ otherwise. For $F=e^{iX(h)}$ there are $C,k_0$ with $|N_{k+1}-N_k|\le C\,4^{-k}$ and $N_{k_0}>\sum_{k\ge k_0}C\,4^{-k}$. So $\inf_{k\ge k_0}N_k>0$.
+\end{proposition}
+\begin{proof}
+Let $R_a=\langle X_a(\theta h)X_a(h)\rangle$. $X_a(h)$ and $X_a(\theta h)$ are jointly Gaussian with the same variance $V_a$, so $\langle\theta\bar FF\rangle=e^{-V_a+R_a}$ and $N=e^{-V_a}(e^{R_a}-1)$. By polarization of Theorem~\ref{uq:free}, $|V_a-V_0|,|R_a-R_0|\le C_1a^2$. All these numbers are bounded, so $|N_k-N_\infty|\le C_24^{-k}$ with $N_\infty=e^{-V_0}(e^{R_0}-1)$, and $|N_{k+1}-N_k|\le\frac54C_24^{-k}$. The tail from $k_0$ is at most $\frac53C_24^{-k_0}$, which tends to $0$. It remains to show $R_0>0$. The components $h_{12}$ see $F_{12}$, whose two-point function in momentum space is $g^2\frac{p_1^2+p_2^2}{p^2}$. The integral over $p_0$ gives, for supports on opposite sides of $x_0=0$,
+\[
+R_0=g^2\int\frac{d^3\mathbf p}{(2\pi)^3}\,\frac{p_1^2+p_2^2}{2|\mathbf p|}\,\Big|\int_0^\infty dt\,e^{-|\mathbf p|t}\int d^3\mathbf x\,e^{-i\mathbf p\cdot\mathbf x}\chi(t,\mathbf x)\Big|^2 .
+\]
+The inner integral is continuous in $\mathbf p$ and positive at $\mathbf p=0$. So the integrand is positive near $\mathbf p=0$ off the line $p_1=p_2=0$, and $R_0>0$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{uq:free}. The reflection does not change the sign of $F_{12}$.
+
+\paragraph{5. Ledger.} \emph{Proved:} Theorem~\ref{sc2:main} and Propositions~\ref{sc2:complete}--\ref{sc2:free}, each from the premises it states. \emph{Open for $SU(N)$:} (a), (b) and (c) of Theorem~\ref{sc2:main}. No $\epsilon_k$ is known, so (c) cannot be evaluated at present by any computation. \emph{Reported only:} the simulation of \S\ref{co:sec}, no.~5; it has no force here.
+\renewcommand{\qedsymbol}{\openbox}
