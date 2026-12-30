@@ -1,0 +1,67 @@
+\subsection{Turned tori: the pushforward, what it cannot give, and a proof by positivity}\label{tu:sec}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked to establish or disprove the pushforward of the Wilson measure under $[x]\mapsto[sx]$, with periods and twists, and to use semidefiniteness. The pushforward is an exact identity. It compares $\Gamma$ with $R\Gamma$, and so it is a form of the rotation question and not of the turned torus. The turned torus is treated by positivity of the transfer matrix, and that part of Hypothesis~\ref{cs:V} is now PROVED. Notation of \S\ref{cs:sec}.
+
+\paragraph{1. The pushforward is exact.} For $l\in\mathbb N$, $l\ge2$, let $\Phi:\Gamma/l\Gamma\to R\Gamma/lR\Gamma$, $\Phi([x])=[sx]$. For a $2$-cochain $z$ with values in $\Z_N$ let $\mu^z$ be the Wilson measure with the twist $z$ (\S\ref{ci:sec}), and $Z^z$ its partition function.
+\begin{theorem}\label{tu:push}
+$\Phi$ is a well-defined bijection that takes plaquettes to plaquettes. For every $\beta$, $l$ and $z$, $\Phi_*\mu^z_{\Gamma/l\Gamma}=\mu^{\Phi_*z}_{R\Gamma/lR\Gamma}$, and the partition functions agree. If $z$ is closed and has the fluxes $k_{\mu\nu}\in\Z_N$ through the coordinate $2$-tori of $\Gamma$, then $\Phi_*z$ has the fluxes $\epsilon_\mu\epsilon_\nu k_{\mu\nu}$ through the $2$-tori spanned by $Re_\mu,Re_\nu$, with $\epsilon=(1,-1,1,-1)$.
+\end{theorem}
+\begin{proof}
+$s$ is linear and $s\Gamma=R\Gamma$, so $s(l\Gamma)=lR\Gamma$, and $s^{-1}=s$ gives the inverse. $s$ is an isometry, so nearest neighbours and plaquettes go to such. The action $\sum_p\sigma(\omega^{z_p}U_p)$ does not depend on the orientation chosen for $p$, because $z$ changes sign with it and $\sigma(U^{-1})=\sigma(U)$. The Haar measure is preserved. The flux of $\Phi_*z$ through the torus spanned by $se_\mu,se_\nu$ is $k_{\mu\nu}$, and $se_\mu=R\sigma e_\mu=\epsilon_\mu Re_\mu$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{cs:geo}, invariance of the Haar measure. The boundary conditions are periodic, and nothing about them is lost.
+
+\paragraph{2. What it says about the limits.} Let $a_l=\E_{\Gamma/l\Gamma}[F_f]$, $b_l=\E_{R\Gamma/lR\Gamma}[F_f]$ with the same $f$ on both lattices, and $\delta_l=a_l-b_l$.
+\begin{proposition}[K.~Whitford-Pollard]\label{tu:lim}
+If $a_l\to L_0$ and $b_l\to L_1$, then $L_0=L_1$ if and only if $\delta_l\to0$. If $\Phi_*\mu=\mu'$, then $|\E_\mu[F]-\E_{\mu'}[F']|\le\|F'-F\circ\Phi^{-1}\|_{L^1(\mu')}$.
+\end{proposition}
+\begin{proof}
+$\delta_l\to L_0-L_1$. For the second, $\E_\mu[F]=\E_{\mu'}[F\circ\Phi^{-1}]$.
+\end{proof}
+\noindent Here $F_f\circ\Phi^{-1}=F_{sf}$ on $R\Gamma$. By Theorem~\ref{tu:push} $b_l=\E_{\Gamma/l\Gamma}[F_{sf}]$. So at fixed spacing $\delta_l\to E_k(f)-E_k(sf)=\Delta_k(f)$: the statement $L_0=L_1$ at fixed $k$ is $\Delta_k(f)=0$, invariance under rotations at a fixed spacing. Nothing forces it. It is needed only for $k\to\infty$. The next theorem shows that the $L^1$ criterion cannot be used for this.
+\begin{theorem}[The $L^1$ criterion holds only in a trivial limit]\label{tu:nogo}
+Let the gap be uniform, as on the trajectory $\beta_k$. If $E_k|F_f-F_{sf}|\to0$ for all $f\in C_c(G)$, then $\operatorname{Var}_k(F_f)\to0$ for all $f$, and $(\mathfrak C4)$ is false.
+\end{theorem}
+\begin{proof}
+Let $y\in5\Z^4$ with $sy\ne y$, $\tau$ the translation by $y$, and $v=y-sy$. The matrix of $s$ has entries in $\frac15\Z$, so $v\in\Z^4$, $v\ne0$. $E_k$ is invariant under $\tau$, so also $E_k|F_h-F_{\tau s\tau^{-1}h}|=E_k|F_{\tau^{-1}h}-F_{s\tau^{-1}h}|\to0$ for all $h$. $\tau s\tau^{-1}s$ is the translation by $v$. With $h=sf$ and the hypothesis for $f$, $E_k|F_f-F_{f+v}|\to0$, where $f+v$ is $f$ translated. For fixed $n$, adding $n$ such steps, $E_k|F_f-F_{f+nv}|\to0$. The means are equal, so $\operatorname{Var}_k(F_f)=\frac12E_k|F_f-F_{f+nv}|^2+\Re\Cov_k(F_f,F_{f+nv})\le\|f\|_1E_k|F_f-F_{f+nv}|+Ce^{-m_*n|v|_\infty}$, $C$ independent of $k$ and $n$. Let $k\to\infty$, then $n\to\infty$. The number in $(\mathfrak C4)$ is at most the variance.
+\end{proof}
+\noindent\emph{Used:} translation invariance, clustering (Theorem~\ref{vo:thm}). So turned observables must agree in \emph{expectation} and cannot agree configuration by configuration. The transport error $r_j$ of the criterion is not a target.
+
+\paragraph{3. The turned torus is a trace with a shift.} The lattice is $\Gamma$, in units $a=1$, and the periods are $mC$. In each plane they are spanned by $m(2,1)$ and $m(-1,2)$, or, equivalently, by $(5m,0)$ and $(2m,m)$. So with $y$ as time the plane is a circle of length $5m$ in $x$ and a time $m$, closed up with the translation $U$ by $2m$ in $x$. Let $\mathsf T\ge0$ be the transfer matrix on a cross-section, $\lambda_0$ its largest eigenvalue, $x(n)=\sum_{j\ge1}(\lambda_j/\lambda_0)^n$.
+\begin{lemma}[Positivity and shifts]\label{tu:shift}
+Let $U$ be a translation of the cross-section, $Z(n)=\Tr\mathsf T^n$, $Z_U(n)=\Tr\mathsf T^nU$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $|Z_U(n)|\le Z(n)$, and $Z_U(n)\ge\lambda_0^n(1-x(n))\ge\frac{1-x(n)}{1+x(n)}Z(n)$.
+\item If $|O|\le1$ is supported in a time interval of length $t<n$ and $x(n)<1$, the means of $O$ with and without the shift differ by at most $\frac{2(x(n-t)+x(n))}{1-x(n)}$.
+\item $1+x(n)\le\frac{Z(n)^2}{Z(2n)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$U$ is unitary and commutes with $\mathsf T$, and it fixes the ground state, which is simple and positive. In a common eigenbasis $Z_U(n)=\sum_j\lambda_j^nu_j$, $|u_j|=1$, $u_0=1$, $\lambda_j\ge0$. This gives (i); $Z_U(n)>0$ as the integral of a positive density. (ii) $O$ gives an operator $B$ whose kernel is bounded by the positive kernel of $\mathsf T^t$, so $\|B\|\le\lambda_0^t$. $\Tr\mathsf T^{n-t}BU=\lambda_0^{n-t}\langle\Omega,B\Omega\rangle+r$, $|r|\le\lambda_0^nx(n-t)$. Divide by $Z_U(n)=\lambda_0^n(1+x_U)$, $|x_U|\le x(n)$: the distance to $\lambda_0^{-t}\langle\Omega,B\Omega\rangle$ is at most $\frac{x(n-t)+x(n)}{1-x(n)}$, for $U$ and for $1$. (iii) The right side is $\frac{(1+x(n))^2}{1+x(2n)}$ and $x(2n)\le x(n)$.
+\end{proof}
+\begin{theorem}[Turned tori have the same limit]\label{tu:torus}
+Let $D_3(\beta;L)\le\frac1{45}$, $m_0$ as in Theorem~\ref{vo:thm}, $\ell=2^h\cdot4L$ with $256\,e^{-m_0\ell/4}\le1$, and $\ell\le m<2\ell$. For every observable $O$ with $|O|\le1$ and support in a cube of side $\frac\ell2$
+\[
+\big|\langle O\rangle_{\R^4/mC}-\langle O\rangle\big|\le225\,e^{-m_0\ell/4},
+\]
+and the same holds on $R\Gamma$. Along $\beta_k$ the bound is uniform in $k$ in units of the box.
+\end{theorem}
+\begin{proof}
+Put $\varepsilon=e^{-m_0\ell/2}\le2^{-16}$. For straight tori with transverse sides at least $\ell$ and time $n\ge\frac\ell2$ the density estimate (proof of Lemma~\ref{ow:A}) gives $\log(1+x(n))\le0.026\,\frac V{\ell^4}\varepsilon$, and $x(n)\le0.027\,\frac V{\ell^4}\varepsilon$. Call the coordinates $x_1,y_1,x_2,y_2$.
+
+\emph{Step 1: the shift in the first plane.} Time $y_1$, length $m$. The cross-section $S$ is a circle of length $5m$ times the turned $2$-torus of the second plane. To bound $x_S(n)$ for $\frac m2\le n\le m$, use Lemma~\ref{tu:shift}(iii). Now take $y_2$ as time. $Z_S(n)$ is a trace with a shift on the straight cross-section with sides $5m,n,5m$, so by (i) it is at most the partition function $Z^{\mathrm{st}}(n)$ of the straight torus with sides $5m,n,5m,m$. In the same way $Z_S(2n)\ge\frac{1-x'}{1+x'}Z^{\mathrm{st}}(2n)$, with $x'$ for the straight cross-section with sides $5m,2n,5m$ and time $m$. Here $V\le50m^4\le800\ell^4$, so $x'\le21.6\,\varepsilon$. On the straight torus with time $n$ in direction $y_1$, $V\le25m^4\le400\ell^4$ and $\log(1+x^{\mathrm{st}}(n))\le10.4\,\varepsilon$. So
+\[
+1+x_S(n)\le\frac{Z^{\mathrm{st}}(n)^2}{Z^{\mathrm{st}}(2n)}\cdot\frac{1+x'}{1-x'}\le\big(1+x^{\mathrm{st}}(n)\big)^2\,\frac{1+x'}{1-x'},
+\qquad x_S(n)\le67\,\varepsilon .
+\]
+By Lemma~\ref{tu:shift}(ii) with $t\le\frac\ell2\le\frac m2$, removing the shift changes the mean of $O$ by at most $270\,\varepsilon$.
+
+\emph{Step 2: the shift in the second plane.} Time $y_2$, length $m$, on the straight cross-section with sides $5m,m,5m$: $x\le0.027\cdot400\,\varepsilon=10.8\,\varepsilon$, and the mean changes by at most $44\,\varepsilon$.
+
+\emph{Step 3: the sides.} The torus is now straight with sides $5m,m,5m,m$. Change the sides to $\ell$ one at a time, with that side as time. All volumes are at most $400\ell^4$, so each change costs at most $44\,\varepsilon$. On $\ell^4$ use Proposition~\ref{sc2:torus}. The sum is at most $(270+44+176)\,\varepsilon+222\,e^{-m_0\ell/4}$, and $\varepsilon\le\frac1{256}e^{-m_0\ell/4}$. For $R\Gamma$ apply $s$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{tu:shift}, the density estimate of Theorem~\ref{vo:thm} as in Lemma~\ref{ow:A}, Proposition~\ref{sc2:torus}. The only property of the Wilson action beyond the box is $\mathsf T\ge0$. (\texttt{turned-torus-test.py} checks Lemma~\ref{tu:shift} in the two-dimensional Ising model.)
+
+\paragraph{4. Consequence.} The first sentence of Hypothesis~\ref{cs:V} is a theorem and is no longer assumed there. For rotations (V1) and (V2) are left.
+
+\paragraph{5. Ledger.} \emph{Proved, for $SU(N)$, no open premise:} Theorems~\ref{tu:push}, \ref{tu:nogo}, Proposition~\ref{tu:lim}, Lemma~\ref{tu:shift}; Theorem~\ref{tu:torus} from the box inequality, which holds along $\beta_k$. \emph{Disproved as a route:} an $L^1$-small transport error, unless the limit is trivial. \emph{Open:} (V1), (V2). They are statements on short distances, and positivity of $\mathsf T$ does not reach them: $\nu_t$ is not known to be reflection positive for $|t|<1$.
+\renewcommand{\qedsymbol}{\openbox}
