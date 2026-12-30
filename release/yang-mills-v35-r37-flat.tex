@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{cr:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{mt:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26506,6 +26506,90 @@ Theorems~\ref{cr:thm}, \ref{cr:rot} and \ref{cr:triv}; (A4) in a general hyperpl
 \noindent\emph{Limits of the statement.} (a) The observables are loops smoothed and averaged at fixed physical sizes $\rho_j$. Point fields such as $\Tr F^2(x)$ are not constructed, and the axioms are those for bounded extended observables, not Wightman's axioms for point fields. (b) The limit is along a subsequence; uniqueness is open. (c) Whether $\beta_k\to\infty$ is a separate open question, so the limit is not identified with the asymptotically free theory.
 
 \paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime:} Theorems~\ref{cr:thm}, \ref{cr:rot}, \ref{cr:triv}, on the premises of Theorem~\ref{rt2:thm}. \emph{Conditional:} Proposition~\ref{cr:trans} on \eqref{cr:tr}; Corollary~\ref{cr:cor}. \emph{Open:} invariance under $R$; one nonzero covariance, for example through \eqref{cr:tr}; uniqueness; $\beta_k\to\infty$. \emph{Reported only:} nothing.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{Transport of the spectral threshold and of the total mass}\label{mt:sec}
+\hdl{iii}{The threshold holds in physical units through the limit, and no spectral mass is lost at infinite energy.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a theorem that carries a positive spectral threshold in physical time through the continuum limit and preserves the total mass of the spectral measure, with an exclusion that is uniform in physical units and not only a gap in lattice units. This section proves it for the observables of \S\ref{cr:sec}. Notation of that section. $N$ is prime, and the limit is along the subsequence of Theorem~\ref{cr:thm}.
+
+\paragraph{1. Physical energy.} At $\beta_k$ the lattice spacing is $a_k=2^{-k}$ in units of the box. The box is fixed by the condition $D_3(\beta_k;2^k)=\frac1{45}$ on a ratio of partition functions, which contains no lattice length. Let $\mathsf T_k$ be the normalized transfer matrix of one lattice step on the Hilbert space $\mathscr H_k$ of the infinite-volume state, and
+\[
+H_k=-2^k\log\mathsf T_k,\qquad\text{with values in }[0,\infty].
+\]
+$e^{-tH_k}$ is the translation by the \emph{physical} time $t\in2^{-k}\mathbb N$. The gap per lattice step is only known to be at least $m_*2^{-k}$, which tends to $0$. The gap of $H_k$ is at least $m_*$, for every $k$ (Theorem~\ref{rt2:thm}(ii)). For $A\in\mathcal A$ with $K_A\subset\{x_0>0\}$ let $v_k$ be the vector of $A$ minus its vacuum part, and
+\[
+\nu_k(J)=\langle v_k,\mathbf 1_J(H_k)v_k\rangle,\qquad \nu_k([0,\infty])=N_k(A)=\int\overline{\theta A}\,A\,d\mu_k-\Big|\int A\,d\mu_k\Big|^2 .
+\]
+Let $\nu$, $N(A)$ be the same objects for $\mu$ and $H$.
+
+\paragraph{2. Where mass can go.}
+\begin{lemma}[Mass at infinite energy]\label{mt:lem}
+Let $\nu_k$ be measures on $[m,\infty]$, $m>0$, of mass at most $M$, such that $c(t)=\lim_k\int e^{-tE}d\nu_k(E)$ exists for each dyadic $t\ge0$, where $e^{-t\infty}=0$ for $t>0$ and $1$ for $t=0$. Then $\nu_k$ converges weakly on the compact space $[m,\infty]$ to a measure $\nu$, and
+\[
+\nu(\{\infty\})=c(0)-\lim_{t\downarrow0}c(t)=\lim_{t\downarrow0}\lim_{k\to\infty}\int(1-e^{-tE})\,d\nu_k .
+\]
+\end{lemma}
+\begin{proof}
+With $x=e^{-E}\in[0,e^{-m}]$ the functions $x^t$, $t\ge0$ dyadic, are continuous, contain $1$, separate points, and their span is an algebra. By Stone--Weierstrass the span is dense in the continuous functions, so $\nu_k$ converges weakly, and $\int e^{-tE}d\nu=c(t)$. For $t\downarrow0$, $e^{-tE}\uparrow1$ for $E<\infty$, so $c(t)\to\nu([m,\infty))$ by monotone convergence.
+\end{proof}
+\noindent So the threshold always passes to the limit, because $[m,\infty]$ is closed. The mass need not: $\nu_k=\delta_{2^k}$ has mass $1$ and its part at finite energy vanishes in the limit. This is what happens for a field that is independent from one lattice step to the next. The total mass is preserved if and only if the double limit is $0$, and this needs an estimate uniform in $k$.
+
+\paragraph{3. The theorem.} For $A=\prod_iF_{j_i,f_i}$ with $f_i\in C_c^1(G)$, or a finite linear combination of such products, let $D_A$ be a constant with $\|\tau_tA-A\|_\infty\le D_A|t|$ for all time shifts $t$. For the product one may take
+\[
+D_A=\sum_i\|\partial_0f_i\|_1\prod_{l\ne i}\|f_l\|_1 ,
+\]
+$\partial_0$ the derivative along the time translations of $G$. $D_A$ does not depend on $k$, on $\beta_k$ or on the volume.
+\begin{theorem}[Transport of threshold and mass]\label{mt:thm}
+Let $A$ be as above with $K_A\subset\{x_0>0\}$. Along the subsequence:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Uniform tail.} For $1\le\Lambda\le2^k$, $\ \nu_k\big([\Lambda,\infty]\big)\le\dfrac{10.1\,D_A^2}{\Lambda^2}$.
+\item \emph{Mass.} $\nu_k\to\nu$ weakly, $\nu(\{\infty\})=0$, and
+\[
+\nu\big([m_*,\infty)\big)=N(A)=\lim_kN_k(A).
+\]
+Moreover $\int E^2\,d\nu\le D_A^2$.
+\item \emph{Physical exclusion.} $\nu_k((0,m_*))=0$ for every $k$ and $\nu((0,m_*))=0$. On the whole space, $\Spec(H)\subset\{0\}\cup[m_*,\infty)$, and $0$ is a simple eigenvalue.
+\item \emph{No level is invented and none disappears.} For an open interval $I$ and a compact interval $J$ in $(0,\infty)$, $\nu(I)\le\liminf_k\nu_k(I)$ and $\nu(J)\ge\limsup_k\nu_k(J)$. If $E\in\Spec(H)$, then for each $\epsilon>0$ the spectrum of $H_k$ meets $(E-\epsilon,E+\epsilon)$ for all large $k$ of the subsequence.
+\item \emph{Two-sided bound.} If $N(A)>0$, then $H$ has spectrum in
+\[
+\Big[\,m_*,\ \frac{D_A}{\sqrt{N(A)}}\,\Big].
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) For $t\in2^{-k}\mathbb N$ the vector $v_k-e^{-tH_k}v_k$ is the class of $A-\tau_tA$, whose vacuum part vanishes. By reflection positivity the norm of a class is at most the sup norm. So
+\begin{equation}\label{mt:key}
+\int(1-e^{-tE})^2\,d\nu_k=\|v_k-e^{-tH_k}v_k\|^2\le D_A^2t^2 .
+\end{equation}
+Take the power of two $t\in[\frac1\Lambda,\frac2\Lambda)$; it is a multiple of $2^{-k}$ since $\Lambda\le2^k$. For $E\ge\Lambda$, $1-e^{-tE}\ge1-e^{-1}$, so $\nu_k([\Lambda,\infty])\le(1-e^{-1})^{-2}\frac{4D_A^2}{\Lambda^2}$, and $4(1-e^{-1})^{-2}<10.1$.
+
+(ii) For dyadic $t\ge0$ and large $k$, $\int e^{-tE}d\nu_k=\int\overline{\theta A}\,\tau_tA\,d\mu_k-|\int A\,d\mu_k|^2$. The integrands are in $\mathcal A$, so this converges to the same expression for $\mu$, which is $\int e^{-tE}d\nu$. By Lemma~\ref{mt:lem} $\nu_k$ converges weakly on $[m_*,\infty]$, and the limit agrees with $\nu$ on $[m_*,\infty)$. For fixed $\Lambda$, (i) holds for all large $k$, so $\nu(\{\infty\})\le\liminf_k\nu_k((\Lambda,\infty])\le10.1D_A^2/\Lambda^2$ for every $\Lambda$, and it is $0$. The function $1$ is continuous on $[m_*,\infty]$, hence the statement on the mass. Let $k\to\infty$ in \eqref{mt:key}, divide by $t^2$ and let $t\downarrow0$; Fatou's lemma gives the second moment.
+
+(iii) The first statement is Theorem~\ref{rt2:thm}(ii) in the form of no.~1. $(0,m_*)$ is open in $[0,\infty]$, so its mass is $0$ in the limit. The vectors of the $A$ with $f_i\in C^1_c$ are dense in $\Omega^\perp$, because $C_c^1(G)$ is dense in $C_c(G)$ for $\|\cdot\|_1$, uniformly on supports in a fixed compact set. So $\mathbf 1_{[0,m_*)}(H)$ vanishes on $\Omega^\perp$.
+
+(iv) The two inequalities are the portmanteau theorem. If $E\in\Spec(H)$, $E>0$, and $I=(E-\epsilon,E+\epsilon)\cap(0,\infty)$, then $\mathbf 1_I(H)\ne0$, so $\nu(I)>0$ for some $A$ of the dense family, and $\nu_k(I)>0$ for large $k$. For $E=0$ the vacuum serves.
+
+(v) If $\nu$ vanished on $[m_*,D_A/\sqrt{N(A)}]$, then $\int E^2d\nu>\frac{D_A^2}{N(A)}\,N(A)=D_A^2$, against (ii).
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{rt2:thm}(ii), \ref{cr:thm}, Lemma~\ref{mt:lem}, reflection positivity and positivity of the transfer matrix. \emph{Reading.} The estimate \eqref{mt:key} is the content. An average over a time interval of fixed physical length cannot excite energies far above the inverse of that length, whatever the spacing is. The bound is in terms of the function $f$ alone.
+
+\paragraph{4. The same with momentum.} Let $\mathbf P_k$ be the momenta at spacing $2^{-k}$, with values in $(-2^k\pi,2^k\pi]^3$, and $\widehat\nu_k(J)=\langle v_k,\mathbf 1_J(H_k,\mathbf P_k)v_k\rangle$, and $\widehat\nu$ for $\mu$.
+\begin{corollary}\label{mt:mom}
+$\widehat\nu_k\to\widehat\nu$ weakly on $[m_*,\infty)\times\R^3$, without loss of mass.
+\end{corollary}
+\begin{proof}
+For a shift $y=se_j$, $s\in2^{-k}\Z$, $\int|1-e^{isp_j}|^2d\widehat\nu_k\le\|\tau_yA-A\|_\infty^2\le D_{A,j}^2s^2$, with $D_{A,j}$ defined like $D_A$. Average over the multiples $s$ of $2^{-k}$ in $(0,\frac4\Lambda]$. For $\Lambda\le|p_j|\le2^k\pi$ and $\Lambda\le2^{k-2}$ the average of $|1-e^{isp_j}|^2=2-2\cos sp_j$ is at least a positive absolute constant. So $\widehat\nu_k(|p_j|\ge\Lambda)\le C\,D_{A,j}^2/\Lambda^2$. With Theorem~\ref{mt:thm}(i) the family is tight on $[m_*,\infty)\times\R^3$. The integrals of $e^{-tE+iy\cdot p}$ converge for dyadic $t\ge0$ and $y$ to those of $\widehat\nu$, as in (ii). Each weak limit point has therefore the same integrals as $\widehat\nu$, first for dyadic and then by continuity for all $t\ge0$ and $y$, and these determine a finite measure.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{mt:thm}. The average over $s$: with $n$ multiples and $\phi=2^{-k}p_j$, $|\phi|\le\pi$, $n|\phi|\ge4-|\phi|$, the mean of $\cos l\phi$, $1\le l\le n$, is $\frac{\sin((n+\frac12)\phi)-\sin\frac\phi2}{2n\sin\frac\phi2}$ and stays below a constant smaller than $1$.
+
+\paragraph{5. What ``physical'' means here, and what is preserved.}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{Another unit.} If $\ell_k$ is another length, measured in units of the box, the gap in units of $1/\ell_k$ is at least $m_*\ell_k$. So the exclusion is uniform in every unit with $\inf_k\ell_k>0$. For the length made from the string tension this needs an \emph{upper} bound of the tension in units of the box. Such a bound is open; $\liminf_kr_k<\infty$ of \S\ref{sv:sec} is of this kind.
+\item \emph{Preserved, not created.} The theorem says $N(A)=\lim N_k(A)$. It does not say that this limit is positive. If $N_k(A)\to0$ for all $A$, then $\mathscr H=\C\Omega$ and (iii) is true and empty. By (v), $\limsup_kN_k(A)>0$ along the subsequence, for one $A$, gives a spectrum that is bounded away from $0$ \emph{and} from $\infty$. This is $(\mathfrak C4)$ in the form of Theorem~\ref{cr:triv}, and it is open.
+\item \emph{Sharp observables.} For an observable that is not averaged in time the constant $D_A$ is of order $2^k$, \eqref{mt:key} is empty, and mass can be lost. The one-time loops of Theorem~\ref{nx:var} are of this type. Lemma~\ref{mt:lem} gives the exact amount that is lost.
+\end{enumerate}
+
+\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime, in units of the box:} Lemma~\ref{mt:lem}, Theorem~\ref{mt:thm}, Corollary~\ref{mt:mom}, on the premises of Theorem~\ref{rt2:thm}; (v) if $N(A)>0$. \emph{Open:} $N(A)>0$ for one $A$; an upper bound of the string tension in units of the box; $\beta_k\to\infty$. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
