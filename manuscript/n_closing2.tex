@@ -1,0 +1,143 @@
+\subsection{Closing the list: statements made unconditional, corrected, or left open}\label{cl2:sec}
+\hdl{ii, iii, vi}{The conditional mass-gap theorem of \S\ref{rc:sec} now has no hypothesis on the trajectory, in units of the box. The window of blocking steps shrinks to none. Several proposed closures are corrected, and what stays open is named.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard supplied a list of statements to close, to turn into theorems, or to remove. This section contains the proofs. $N$ is prime where $\beta_k$ occurs, and lengths are in units of the box.
+
+\paragraph{1. The window has length zero.}
+\begin{corollary}[$K=0$]\label{cl2:K}
+The conclusion of the finite-window reduction, Corollary~\ref{cor:finitewindow}, spectral isolation at every spacing with a constant independent of the spacing, holds along $\beta_k$ in units of the box with no blocking step: neither \textup{(P$_0$)}, nor \textup{(WS$_k$)}, nor \textup{(F)}, nor \textup{(Entry)} is used. The only input is $D_3(\beta_k;2^k)=\frac1{45}$, one number of one finite box.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{rc:thm}(i).
+\end{proof}
+\noindent The hypotheses (P$_0$), (WS$_k$) and (Entry) themselves are not proved by this. They would say more, namely that the blocked interaction is small in a norm.
+
+\paragraph{2. The inequality for the response, moved.} By Theorem~\ref{rs:thm}, $48L^4(P_L-P_\infty)=\partial_\beta\log(1+x_L)$ exactly.
+\begin{proposition}\label{cl2:kappa}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For fixed $L$ and $\beta\ge1$
+\[
+\log(1+x_L)\le 8L^4\big(2(N^2-1)\log\beta+4(N^2-1)\log(2\pi\sqrt N)+\tfrac{48}N\big),
+\]
+and for $N$ prime $\liminf_{\beta\to\infty}(1+x_L)\ge N^{3/2}$. So there is no $\kappa>0$ with $48L^4(P_L-P_\infty)\ge\kappa\frac{x_L}{1+x_L}$ for all large $\beta$ at fixed $L$.
+\item Let $L=2^k$ and let $P_L,P_{2L}$ be the mean plaquettes on $(2L)^3$ with the time extents $L$, $2L$. For every $k\ge2$
+\[
+\frac1{\beta_k-\beta_{k-1}}\int_{\beta_{k-1}}^{\beta_k}96L^4(P_L-P_{2L})\,d\beta\ \ge\ \frac{2}{2025\,(\beta_k-\beta_{k-1})}\ >\ 0 .
+\]
+So in the mean over the $k$th window the inequality holds with one $\kappa>0$ for all $k$ if the steps $\beta_k-\beta_{k-1}$ are bounded.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\log Z_L\le0$, since $S\ge0$. The lower bound of $\log Z$ in the proof of Lemma~\ref{w:lem:plaqenergy}, with four links and six plaquettes for each site, gives for every time extent $n$ at least $-8L^3n\big(4(N^2-1)(\frac12\log\beta+\log(2\pi\sqrt N))+\frac{48}N\big)$, hence the same for $n\log\lambda_0$ as $n\to\infty$. Subtract $L\log\lambda_0$ from $\log Z_L$. The second bound: $2\log(1+x_L)\ge D_3(\beta;L)$, and $\liminf D_3\ge3\log N$ (Proposition~\ref{pc:loop}). If the inequality held for $\beta\ge\beta_0$, its right side would be at least a constant $c>0$ for large $\beta$, and $\log(1+x_L)\ge c\beta-C$, against the logarithmic bound.
+(ii) $\partial_\beta D_3(\beta;L)=96L^4(P_L-P_{2L})$, since both tori are counted with $96L^4$ plaquettes. $D_3(\beta_k;2^k)=\frac1{45}$, and $D_3(\beta_{k-1};2^k)\le43\cdot45^{-2}$ by \eqref{vo:rec}. The difference is at least $\frac2{2025}$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{rs:thm}, \ref{rt2:thm}, Proposition~\ref{pc:loop}. So the way to move the inequality is to let $L$ follow the box and to take the mean over one doubling. Then positivity is proved, and what is left is \emph{one} statement: bounded steps, $\beta_k-\beta_{k-1}\le s$. Asymptotic freedom predicts $s\to4Nb_0\log2$ (reported). It is open.
+
+\paragraph{3. Clustering from a heat-bath gap.} The proposed proof bounds $\mu(f(g-P_tg))$ by the oscillations of $P_sg$ on the support of $f$. This is not correct, since $g-P_tg$ is of order $t$ near the support of $g$. The conclusion holds, with this proof and with fewer hypotheses.
+\begin{theorem}[Gap and finite speed give clustering]\label{cl2:hb}
+Let $\mu$ be a Gibbs measure on finitely many bonds with single-bond kernels $\pi_b$, $L=\sum_b(\pi_b-1)$ with spectral gap at least $\lambda>0$ on $L^2(\mu)$, and $C_{ab}$ the largest total variation change of $\pi_b$ under a change of the bond $a$. Let $\alpha>0$ and $M\ge2$ be such that all row and column sums of $C_{ab}e^{\alpha d(a,b)}$ are at most $M$, and $\kappa=2(M-1)$. Then for bounded $f,g$ with supports at distance $d$
+\[
+|\Cov_\mu(f,g)|\le e^{-\lambda\alpha d/\kappa}\|f\|_2\|g\|_2+\tfrac1\kappa e^{-\alpha d/2}\,\|\delta f\|_1\|\delta g\|_\infty ,
+\]
+$\delta_bf$ the oscillation in the bond $b$. It is not required that $M<1$.
+\end{theorem}
+\begin{proof}
+$P_t=e^{tL}$ is reversible for $\mu$. Split
+\[
+\Cov(f,g)=\mu\big(P_t(fg)-P_tf\,P_tg\big)+\Cov(P_tf,P_tg).
+\]
+The last term is at most $e^{-2\lambda t}\|f\|_2\|g\|_2$. With $2\Gamma(u,v)=L(uv)-uLv-vLu$ the first is $\int_0^t\mu(2\Gamma(P_sf,P_sg))ds$, and $|2\Gamma(u,v)|\le\sum_b\delta_bu\,\delta_bv$, since it is a sum over $b$ of means of products of two differences. For $a\ne b$, $\delta_a(\pi_bu)\le\delta_au+C_{ab}\delta_bu$, and $\delta_b(\pi_bu)=0$; so $\delta(P_su)\le e^{s(C-1)}\delta u$. With the weights $e^{\alpha d(\cdot,\operatorname{supp}f)}$, $e^{\alpha d(\cdot,\operatorname{supp}g)}$ and the triangle inequality,
+\[
+\sum_b\delta_b(P_sf)\,\delta_b(P_sg)\le e^{-\alpha d}e^{2s(M-1)}\|\delta f\|_1\|\delta g\|_\infty .
+\]
+Integrate, and take $t=\frac{\alpha d}{2\kappa}$.
+\end{proof}
+\noindent\emph{Used:} the spectral theorem. If $\lambda$, $\alpha$, $M$ are uniform in the spacing for the blocked measures at a fixed physical scale, so is the clustering. That is hypothesis (PI$_*$) with (U$_*$), and it is open. In units of the box the conclusion is Theorem~\ref{rc:thm} without it.
+
+\paragraph{4. Gap and tension from one number.}
+\begin{theorem}[Unconditional coupling of gap and tension, in units of the box]\label{cl2:couple}
+Let $N$ be prime. For every $k$, on the spatial tori of Proposition~\ref{su:flux} with the side $\ell_j$ along the flux:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $H_k$ is the direct sum of its parts of fixed electric flux. In the part of flux $0$ the spectrum is in $\{0\}\cup[0.045,\infty)$. With nonzero flux along $\ell_j$ the energies are at least $\max(0.045,\sigma_*\ell_j)$. So the gap is the smaller of the lowest neutral energy and the lowest flux energy, and is at least $0.045$.
+\item In infinite volume the string tension is at least $\sigma_*$.
+\item Both bounds follow from $D_3(\beta_k;2^k)=\frac1{45}$, and neither uses a bound on the vortex density of a block. Such a bound alone does not give the tension (Theorem~\ref{thm:nogo}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The flux operators commute with the transfer matrix. The rest is Theorem~\ref{rt2:thm}(ii), Proposition~\ref{su:flux} and Theorem~\ref{fst:thm}.
+\end{proof}
+\noindent In the proposed version the inputs $(\mathrm D_\diamond)$, (G), (OL), (N) and a bound on ${\rhoT}$ are hypotheses, so ``unconditional'' did not apply to it, and its conclusion on the tension repeated a hypothesis. Its remark on units is right: a rate that is bounded below per plaquette would be infinite in physical units.
+
+\paragraph{5. Mean values of the twist action.}
+\begin{theorem}[Direction, size, uniformity]\label{cl2:mean}
+Let $z=\E_0[e^{-Y}]\in(0,\infty)$, $F=-\log z$, $d\mu_\lambda\propto e^{-\lambda Y}d\mu_0$, and let $Y$ be bounded.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\E_1Y\le F\le\E_0Y$, $F=\int_0^1\E_\lambda Y\,d\lambda$, and $\frac d{d\lambda}\E_\lambda Y=-\operatorname{Var}_\lambda Y\le0$.
+\item Along any sequence of spacings, $\inf z>0$ if and only if $\sup F<\infty$. A bound on $\E_0Y$ is sufficient and not necessary.
+\item If $Y=Y^{\rm ren}_a+c_a$, then $z=e^{-c_a}\E_0[e^{-Y_a^{\rm ren}}]$. So convergence of the subtracted quantity to a positive number says nothing about $z$ if $c_a\to\infty$.
+\item Let $N$ be prime. For the twists of Theorem~\ref{fst:thm}\textup{(i)} on the torus $1\times2\times2\times2$ along $\beta_k$, $\ 0\le F\le0.0233$, uniformly in $k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Jensen's inequality for $z=\E_0[e^{-Y}]$ and for $\frac1z=\E_1[e^Y]$; differentiate $\log\E_0[e^{-\lambda Y}]$. (ii), (iii) are clear. (iv) $0.977\le z\le1$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{fst:thm}. The proposed promotion to the continuum asks for a subtracted $Y$; by (iii) no subtraction is allowed, because $z$ is a ratio of partition functions and has none. By (iv) the uniformity that it asks for is proved on the box.
+
+\paragraph{6. The basin of the quadratic recursion.}
+\begin{theorem}\label{cl2:basin}
+Let $0<q<1$, $C>0$, $r_*=\frac{1-q}C$, $0\le\delta_{k+1}\le q\delta_k+C\delta_k^2$ and $\delta_0<r_*$. With $\bar q=q+C\delta_0<1$
+\[
+\delta_k\le\bar q^{\,k}\delta_0\qquad\text{and}\qquad\delta_k\le q^k\,\delta_0\exp\Big(\frac{C\delta_0}{q(1-\bar q)}\Big).
+\]
+$r_*$ is optimal: for equality and $\delta_0>r_*$ the sequence tends to $\infty$. For \eqref{sb:eq:quad}, under $(\mathrm{SC}_\Theta)$ at every step with one $\Theta$, $q=19e^{-4\kappa-2\lambda}<1$, $C=\frac{64}9\Theta q$, and $\delta_0<\min\big\{\frac1{4\sqrt2\,\Theta},\frac{9(1-q)}{64\,\Theta q}\big\}$ is sufficient.
+\end{theorem}
+\begin{proof}
+By induction $\delta_k\le\delta_0$, so $\delta_{k+1}\le(q+C\delta_0)\delta_k$. Then $\delta_{k+1}\le q\delta_k(1+\frac Cq\delta_k)$, and $\prod(1+\frac Cq\delta_j)\le\exp(\frac Cq\sum_j\bar q^{\,j}\delta_0)$. For $f(\delta)=q\delta+C\delta^2$, $f(\delta)-\delta=C\delta(\delta-r_*)$, and an increasing bounded orbit above $r_*$ would converge to a fixed point, of which there is none. The condition $\sqrt2\,\Theta\delta_k\le\frac14$ is preserved because $\delta_k$ does not increase.
+\end{proof}
+\noindent The second bound is new against the proposal: the true rate is $q$. The theorem is unconditional about the recursion. That the blocked action satisfies the recursion, and that $\delta_0$ is in the basin when $\beta\to\infty$, are open.
+
+\paragraph{7. Is there a nearest-neighbour action?}
+\begin{proposition}\label{cl2:nn}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item A function of the links of a forest, a graph without closed paths, that is invariant under $U_{xy}\mapsto g_xU_{xy}g_y^{-1}$ is constant. In particular every invariant action $\sum_{\langle xy\rangle}s(U_{xy})$ is constant.
+\item On a connected finite graph with a spanning tree $T$ the links of $T$ can be set to $1$: means of gauge-invariant functions do not change, the other links have independent Haar measure as reference measure, and the only invariance left is conjugation by one group element.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Start at a root and choose $g$ along the forest so that all links become $1$. (ii) The same transformation, invariance of the Haar measure, and Fubini.
+\end{proof}
+\noindent So the values of a pure bond action are not only gauge invariant, they are trivial. The smallest nontrivial term needs a closed path, the plaquette. A gauge-free form exists by (ii), exactly and without a determinant or copies. It gives up translation invariance and locality: the plaquettes become words in the remaining links.
+
+\paragraph{8. Three proposals that needed changes.}
+\begin{proposition}\label{cl2:three}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Two sectors.} If the small-field and the large-field sums are at most $\delta_{\rm sf}a(\gamma)$ and $\varepsilon\delta_{\rm lf}a(\gamma)$, the cluster expansion converges if $\delta_{\rm sf}+\varepsilon\delta_{\rm lf}\le1$. For the plaquettes of the Wilson action the large-field bound holds with no hypothesis, uniformly in the volume: $\mu(\sigma(U_q)>\eta\ \forall q\in S)\le\varepsilon_\beta^{|S|}$ with $\varepsilon_\beta\to0$ (Proposition~\ref{w:prop:CB}).
+\item \emph{Two steps of a martingale.} Let $X$ be real, $|X|\le r$, $M_j=\E[e^X|\mathcal F_j]$, $\mathcal F_1\subset\mathcal F_2$. Then $\|M_2-M_1\|_2^2=\|M_2\|_2^2-\|M_1\|_2^2$ and $\|\log M_2-\log M_1\|_2\le e^r\|M_2-M_1\|_2$.
+\item \emph{The $19$ paths.} If a shift multiplies $9$ of them by $z=e^{2\pi i/N}$ and leaves $10$, the mean phase $\zeta$ has $1-|\zeta|^2=\frac{180}{361}(1-\cos\frac{2\pi}N)>0$, so the average is not equivariant by a center phase.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The sum of the two is the criterion of Koteck\'y and Preiss. (ii) Orthogonality of increments; $M_j\ge e^{-r}$ and the logarithm has the Lipschitz constant $e^r$ there. (iii) $|9z+10|^2=181+180\cos\frac{2\pi}N$, and $19^2=361$. A mean of phases has modulus $1$ only if all are equal.
+\end{proof}
+\noindent\emph{What was not right.} In (i), the two consequences drawn from convergence, on influences next to a large field and on the coercivity of the background, do not follow from it. In (ii), $\log Z(J)=\log\E[e^{J\cdot F}]$ is a number and not a process, and has no increments; the process is $\log M_j$. The ``confinement closure'' built on it is not a theorem: its assumptions are identities that also hold for the free Maxwell field, where loops have no area law. The quantity $c_2R$ is not defined in it. In (iii), it is not the odd number $19$ that matters, but that the phases differ.
+
+\paragraph{9. Coexistence.}
+\begin{corollary}\label{cl2:coex}
+If, at some $\beta$, a limit of the states on symmetric tori with dyadic sides does not cluster, then $D_3(\beta;L)>\frac1{45}$ for every dyadic $L$.
+\end{corollary}
+\begin{proof}
+If $D_3(\beta;L)\le\frac1{45}$ for one dyadic $L$, clustering holds at a uniform rate on these tori (Theorem~\ref{vo:thm}) and passes to every limit.
+\end{proof}
+
+\paragraph{10. What stays open.} None of the following is closed here, and for none of them is a proof known to this paper.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $(\mathrm X_{\rm c})$ for $\beta\to\infty$, and the suprema over all coarse fields. Not needed for the gap in units of the box.
+\item (PI$_*$), (Entry), Hypothesis (RC) in its old form with $\beta\to\infty$, and the entry condition in four dimensions as proposed. In the latter the index is used in two senses: larger $k$ means a finer lattice in $a_k=L^{-k}a_0$ and a coarser block in ``for all $k\ge k_{\min}$''.
+\item Lemma~\ref{lem:twoblockmix}, and the seven items (K1)--(K7) for one polymer family.
+\item A state besides the vacuum on $\R^4$; all rotations; bounded steps $\beta_k-\beta_{k-1}$, and with it $\beta_k\to\infty$ at the rate of asymptotic freedom.
+\end{enumerate}
+\noindent\emph{The volume log-Sobolev inequality} of Theorem~\ref{thm:vol} is not the foundation of the gap here. Its hypothesis, Dobrushin coefficients with sum below $1$, fails for the bare action at weak coupling (Proposition~\ref{prop:dobweak}). The foundation is Theorem~\ref{vo:thm}: one inequality for one finite box.
+
+\noindent\emph{The heuristic remarks.} Two are replaced by proofs (Proposition~\ref{cl2:kappa} and Corollary~\ref{cl2:coex}). The others are kept with their label, because no proof is known and a statement without one cannot be called a proposition.
+
+\paragraph{11. Ledger.} \emph{Proved, no premise:} Theorems~\ref{cl2:hb}, \ref{cl2:basin}, Propositions~\ref{cl2:nn}, \ref{cl2:three}, Corollary~\ref{cl2:coex}, Theorem~\ref{cl2:mean}(i)--(iii). \emph{Proved, for $N$ prime, along $\beta_k$ in units of the box:} Theorems~\ref{rc:thm}, \ref{cl2:couple}, \ref{cl2:mean}(iv), Corollary~\ref{cl2:K}, Proposition~\ref{cl2:kappa}. \emph{Disproved:} the response inequality with one $\kappa$ at fixed $L$. \emph{Open:} no.~10. \emph{Reported only:} the limit $4Nb_0\log2$ of the steps.
+\renewcommand{\qedsymbol}{\openbox}

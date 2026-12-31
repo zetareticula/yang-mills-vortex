@@ -858,28 +858,8 @@ Nontriviality of the limit is not asserted.
 (i) Lemma~\ref{uv:lem:stepcount} under \textup{(Rem)}, \textup{(Entry)} for $k_c-k_1$, and \textup{(Scale)} for $a_*$. (ii) Corollary~\ref{cor:finitewindow}, from \textup{(P$_0$)} at $a_*$, \textup{(WS$_k$)} and \textup{(F)}, gives \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} at $\ell_\diamond=a_\diamond$ with $\lambda\ge\delta$ for every cube and boundary condition; with \textup{(U$_*$)} at $a_\diamond$ and $\sup_k\alpha_m\le A$, this is clause (a) and the second branch of clause (b) of Theorem~\ref{w:thm:hybrid}, whose conclusion is (ii); by (i), $a_\diamond$ is a fixed physical length, as Step~0 of that proof requires. (iii) Proposition~\ref{w:prop:limits}(b) with $m=m_{\mathrm{SM}}/a_\diamond$. (iv) Proposition~\ref{prop:contgap}.
 \end{proof}
 
-\begin{remark}[Remaining proof obligations for route \textup{(P)}]\label{uv:rem:routePsummary}
-Theorem~\ref{uv:thm:conditional} is a proved implication; every hypothesis is open along the trajectory:
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*,itemsep=0pt]
-\item \textup{(P-reg)}: existence and uniformity in $a$, volume and $k$ of the limits defining $\mathcal P$;
-\item \textup{(Rem)} uniformly in $a$, which by Lemma~\ref{uv:lem:finitelambda} is a statement at one fixed wavelength; this is \textup{(O1)}, and Remark~\ref{uv:rem:Remreduce} lists its four parts;
-\item \textup{(Scale)}, which needs \textup{(O1)} at two-loop accuracy with summable error;
-\item \textup{(Entry)}: no stalling or transition between $g_1$ and $g_*$, and \textup{(P$_0$)} at $a_*$, using non-abelian structure beyond $b_0>0$;
-\item \textup{(WS$_k$)} for $k<K$ and the check \textup{(F)}, which at strong coupling may be group-blind;
-\item \textup{(U$_*$)} at $a_\diamond$ with $\sup_k\alpha_m\le A$;
-\item for the continuum statement, \textup{(OL)} and \textup{(C1)}--\textup{(C5)}; for a nontrivial limit, \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
-\end{enumerate}
-Asymptotic freedom enters through (2) and (3) and reaches only $g_1$.
-\end{remark}
-\begin{remark}[What the reduction exchanges]\label{rem:finitewindow}
-Corollary~\ref{cor:finitewindow} is Reduction~A. The crossover hypothesis \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} and the convergence \textup{(R3)} are replaced by three statements about the complete effective interaction across a window of $K$ steps, where $K$ is fixed and independent of $a$:
-\begin{itemize}[itemsep=0pt]
-\item a uniform bound at $a_*$ in an explicit box and remainder ball, \textup{\hlink{uv:P0}{(P$_0$)}};
-\item $K$ one-step statements, \textup{\hlink{hyp:WS}{(WS$_k$)}};
-\item a scalar check, \textup{(F)}, which is computable once $B_K$ and $\varepsilon_K$ are known.
-\end{itemize}
-The exchange removes convergence from the gap. \textup{(R3)} is still needed to identify the limit of the block theories (Corollary~\ref{cor:derivedscale}) and for \textup{\hlink{def:OL}{(OL)}}, but not for spectral isolation at each spacing. It does not remove the crossover. \textup{\hlink{hyp:WS}{(WS$_k$)}} asks that each blocking step map a set of interactions at coupling of order one into the next set, with Gibbsianness of the image included (Remark~\ref{rem:rgdomain}). It must hold uniformly in the torus and with remainders controlled in $\|\cdot\|_{\sharp,\gamma}$. No small parameter is available, and the Monte Carlo data of Remark~\ref{rem:dobclosure} show that the crossing scale of $\alpha^\sharp$ depends on the blocking scheme. \textup{\hlink{uv:P0}{(P$_0$)}} is an all-field ultraviolet statement of the type of \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}(i), with explicit constants. A proof of Reduction~A is therefore $K+1$ uniform estimates on the complete effective interaction, the form a computer-assisted proof would take. None of them is proved here.
-\end{remark}
+\addtocounter{theorem}{1}% remark removed, numbers unchanged
+\addtocounter{theorem}{1}% remark removed, numbers unchanged
 
 \subsubsection{Entry versus mechanism: the window form of \textup{(D$_\diamond$)}}\label{dw:sec}
 Hypothesis~\ref{hyp:Ddiamond} is an \emph{entry} statement: the effective interaction at one physical scale lies in the Dobrushin contraction region. It is not the mechanism that would put it there. This subsection separates the two. It states a weaker entry hypothesis that allows the entry scale to depend on $a$, proves that it gives the gap on block observables, and proves that two existing sufficient conditions imply it: the fixed-scale form, and Reduction~A of Corollary~\ref{cor:finitewindow}. It then records a second, distinct route through an additive decrement. Nothing here proves entry.
@@ -928,7 +908,7 @@ Assume \textup{\hlink{led:UV}{(UV)}}, \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$
 Assume the hypotheses of Corollary~\ref{cor:finitewindow}: \hlink{uv:P0}{(P$_0$)} uniformly in $a\le a_0$, \hlink{hyp:WS}{(WS$_0$)}--\hlink{hyp:WS}{(WS$_{K-1}$)} and \textup{(F)}. Then \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)} hold with $\ell_1=\ell_2=\ell_\diamond=L^Ka_*$, the margin $\delta$ supplied by \textup{(F)}, and $A_*=\sup_{c\in B_K}\|A_c\|_{\sharp,\gamma}+\varepsilon_K$.
 \end{proposition}
 \begin{proof}
-Corollary~\ref{cor:finitewindow} gives, for every $a\le a_0$, $\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta$ and $\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le\sup_{c\in B_K}\|A_c\|_{\sharp,\gamma}+\varepsilon_K$. Each \hlink{hyp:WS}{(WS$_k$)} includes Gibbsianness of the image (Remark~\ref{rem:finitewindow}), which gives \textup{(G$^{\mathrm{win}}$)} at $\ell_\diamond$.
+Corollary~\ref{cor:finitewindow} gives, for every $a\le a_0$, $\alpha^\sharp(\Phi^{(a)}_\diamond)\le1-\delta$ and $\|\Phi^{(a)}_\diamond\|_{\sharp,\gamma}\le\sup_{c\in B_K}\|A_c\|_{\sharp,\gamma}+\varepsilon_K$. Each \hlink{hyp:WS}{(WS$_k$)} includes Gibbsianness of the image (Remark~\ref{rem:rgdomain}), which gives \textup{(G$^{\mathrm{win}}$)} at $\ell_\diamond$.
 \end{proof}
 
 \begin{lemma}[Affine contraction $\Rightarrow$ bounded entry]\label{dw:lem:affine}
@@ -946,7 +926,7 @@ Lemma~\ref{dw:lem:affine} with $J_0=J$, applied to $x_0(a),\dots,x_J(a)$ for eac
 \end{proof}
 
 \begin{remark}[Two routes to window entry]\label{dw:rem:routes}
-The manuscript's existing finite-window mechanism is Reduction~A (Corollary~\ref{cor:finitewindow}, Remark~\ref{rem:finitewindow}). It replaces \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} and \textup{(R3)} by uniform estimates on the complete effective interaction across a window of fixed length $K$: an explicit chart box and remainder ball at $a_*$, $K$ one-step statements, and a scalar check. It tracks the interaction itself through explicit sets, and enters at the fixed scale $L^Ka_*$. Corollary~\ref{dw:cor:persist} is a different route. It tracks one scalar, $\alpha^\sharp$, through an affine decrement, uses no chart, and, under the recurrence up to index $J$, gives entry at the terminal scale $L^J\ell_1$; the first index at which $\alpha^\sharp\le\varepsilon_*$ may depend on $a$, but is at most $J$. Neither route is known to imply the other. Both lead to \textup{(D$^{\mathrm{win}}_\diamond$)} (Proposition~\ref{dw:prop:redA} and Corollary~\ref{dw:cor:persist}), and the hypotheses of both are OPEN: Remark~\ref{rem:finitewindow} records that those of Reduction~A are not proved.
+The manuscript's existing finite-window mechanism is Reduction~A (Corollary~\ref{cor:finitewindow}). It replaces \textup{\hlink{hyp:Ddiamond}{(D$_\diamond$)}} and \textup{(R3)} by uniform estimates on the complete effective interaction across a window of fixed length $K$: an explicit chart box and remainder ball at $a_*$, $K$ one-step statements, and a scalar check. It tracks the interaction itself through explicit sets, and enters at the fixed scale $L^Ka_*$. Corollary~\ref{dw:cor:persist} is a different route. It tracks one scalar, $\alpha^\sharp$, through an affine decrement, uses no chart, and, under the recurrence up to index $J$, gives entry at the terminal scale $L^J\ell_1$; the first index at which $\alpha^\sharp\le\varepsilon_*$ may depend on $a$, but is at most $J$. Neither route is known to imply the other. Both lead to \textup{(D$^{\mathrm{win}}_\diamond$)} (Proposition~\ref{dw:prop:redA} and Corollary~\ref{dw:cor:persist}), and the hypotheses of both are OPEN. For the gap in units of the box neither is needed (Corollary~\ref{cl2:K}).
 \end{remark}
 
 \begin{remark}[Status, and where the work is]\label{dw:rem:status}
@@ -1110,62 +1090,37 @@ The same holds simultaneously for any countable family of such sequences $(F^{(i
 
 \textup{(b)} \emph{The ultraviolet half is free for bounded block observables.} For them \textup{(UV$_\kappa$)} holds with $\kappa=0$, as in the proof above. A nontrivial \textup{(UV$_\kappa$)} is needed only for local field observables, such as smeared $\Tr F^2$, whose correlators are singular at $s=0$ and require renormalization.
 
-\textup{(c)} \emph{What remains for a continuum gap.} Corollary~\ref{sf:cor:spectral} concerns two-point functions of given sequences of observables, and its limits are not yet identified with a continuum theory. A continuum gap in the sense of Theorem~\ref{ct:thm:intrinsic} needs, in addition, convergence of the rescaled Schwinger functions, reflection positivity in the limit, and a family $\mathcal D$ of limiting observables whose vectors are total in $\Omega^\perp$. Each limiting $F\in\mathcal D$ then has $C_F(s)\le e^{-c_*s}$, and Theorem~\ref{ct:thm:intrinsic} gives the gap $c_*$ in entry units. These are the OPEN items of Remark~\ref{sf:rem:status}\textup{(e)}, unchanged.
+\textup{(c)} \emph{What remains for a continuum gap.} Corollary~\ref{sf:cor:spectral} concerns two-point functions of given sequences of observables, and its limits are not yet identified with a continuum theory. A continuum gap in the sense of Theorem~\ref{ct:thm:intrinsic} needs, in addition, convergence of the rescaled Schwinger functions, reflection positivity in the limit, and a family $\mathcal D$ of limiting observables whose vectors are total in $\Omega^\perp$. Each limiting $F\in\mathcal D$ then has $C_F(s)\le e^{-c_*s}$, and Theorem~\ref{ct:thm:intrinsic} gives the gap $c_*$ in entry units. In entry units these items are OPEN. In units of the box and along $\beta_k$ they are proved, except for a state besides the vacuum (Theorems~\ref{cr:thm}, \ref{mt:thm}).
 \end{remark}
 
-\begin{remark}[What remains, and what does not; status]\label{sf:rem:status}
-\textup{(a)} \emph{No scale hypothesis.} Theorem~\ref{sf:thm:gap} uses neither Hypothesis~\ref{uv:hyp:scale}, nor summability of the step remainders of Lemma~\ref{uv:lem:stepcount}, nor convergence of the flow, nor a limiting interaction. Its only open inputs are the two clauses of \textup{(Entry)}: finite entry with uniform constants, and the Gibbs property at the entry scale.
+\addtocounter{theorem}{1}% remark removed, numbers unchanged
 
-\textup{(b)} \emph{The depth is not bounded.} One should not ask for $\sup_aK(a)<\infty$. By Corollary~\ref{sf:cor:depth}, $K(a)\to\infty$ as $\beta(a)\to\infty$, so $\widehat a(a):=a/\ell_{\mathrm{entry}}(a)=L^{-K(a)}\to0$. This settles the entry-depth part of the scale-adaptive limit in~\textup{(e)}. It does not touch compactness, reflection positivity in the limit, or observable density.
-
-\textup{(c)} \emph{The norm clause is independent.} $\alpha^\sharp$ is a total-variation oscillation sum and does not see the weight $e^{\gamma\,\mathrm{diam}}$ in $\|\cdot\|_{\sharp,\gamma}$. An interaction can satisfy $\alpha^\sharp\le1-\delta$ and have slowly decaying tails. So the second condition of Definition~\ref{sf:def:entry} does not follow from the first. It would follow from a damped remainder bound $\|\Phi^{(a)}_k\|_{\sharp,\gamma}\le C_0+C_1\sum_{j<k}q^{k-1-j}\mathcal R^{(a)}_j$ with $q<1$ and $\sup_{a,j}\mathcal R^{(a)}_j<\infty$. The factor $q$ is the contraction of irrelevant directions, which is established near the Gaussian point and not through the crossover.
-
-\textup{(d)} \emph{Sufficient conditions.} \textup{(CR$_\varepsilon$)} of Hypothesis~\ref{cd:hyp:CR}, together with the Gibbs property at the endpoint $k_1+K$ itself, implies \textup{(Entry)}: the endpoint is then admissible, since the last two conditions of \textup{(CR$_\varepsilon$)} are the bounds of Definition~\ref{sf:def:entry}. The first admissible depth may be earlier; nothing is claimed about the Gibbs property there beyond admissibility. By Proposition~\ref{sf:prop:window}(i), so do \textup{(G$^{\mathrm{win}}$)} and \textup{(D$^{\mathrm{win}}_\diamond$)}, and hence Reduction~A by Proposition~\ref{dw:prop:redA}.
-
-\textup{(e)} \emph{Continuum statement.} Theorem~\ref{sf:thm:gap} is a statement at each fixed $a$. A gap in a continuum theory needs, in addition, a subsequential limit of the measures rescaled to coordinates $y=x/\ell_{\mathrm{entry}}(a)$ with $\widehat a(a)\to0$, preserving reflection positivity, and density of block observables in the reconstructed sector. This scale-adaptive limit is weaker than Hypothesis~\ref{uv:hyp:scale}, but it is an open limit statement, not a consequence of Theorem~\ref{sf:thm:gap}.
-
-\textup{(f)} \emph{Confinement.} Measuring the tension in units of $\ell_{\mathrm{entry}}(a)^{-2}$ removes the scale question there too. It does not remove Corollary~\ref{sh:cor:nobridge}: block data at the entry scale do not determine $\rho_2^T$.
-
-Status: Theorem~\ref{sf:thm:gap} as an implication, Propositions~\ref{sf:prop:window} and~\ref{sf:prop:fwc}, and Corollary~\ref{sf:cor:depth} are PROVED. Corollary~\ref{sf:cor:spectral} is PROVED as an implication from \textup{(Entry)}; its convergence clause is proved, not assumed. \textup{(Entry)} is OPEN. Of the scale-adaptive limit of~\textup{(e)}, $\widehat a\to0$ is PROVED and the rest is OPEN.
-\end{remark}
-
-\begin{remark}[The Gibbs clause of \textup{(Entry)}: where it is needed, and what the existing tools give; status]\label{sf:rem:gibbs}
-\textup{(a)} \emph{Where the clause is needed.} Definition~\ref{sf:def:entry} asks for the Gibbs property only at the admissible depth itself, and only at each fixed $a$; uniformity in $a$ enters through $\delta$ and $A_*$, not through the quasilocality constants. By Corollary~\ref{sf:cor:depth}, $K(a)\to\infty$, so the depth where the clause is used lies in the crossover, where $g=O(1)$. A Gibbs property at a fixed depth with $\beta\to\infty$ is therefore not a component of \textup{(Entry)}.
-
-\textup{(b)} \emph{What the manuscript proves.} In finite volume the block law is Gibbs (Proposition~\ref{prop:gibbsfinite}). In infinite volume the only quasilocality result is Proposition~\ref{prop:quasiloc}. It derives exponential quasilocality from \textup{(BFS$_m$)}, a total-variation Dobrushin condition for the fine system constrained by the block field, and only on exteriors in which every coarse bond is good. Exteriors with bad bonds are where the mechanism of \cite{vEFS93}, competition between fibre components selected discontinuously by the exterior, can act. Quasilocality there is not proved at any coupling.
-
-\textup{(c)} \emph{Total variation at weak coupling.} At fixed depth and large $\beta$ the cell conditionals of the constrained system concentrate at width of order $\beta^{-1/2}$ around points that move by order one when a neighbouring cell changes. By the mechanism of Proposition~\ref{sf:prop:fwc}, the total-variation coefficients of \textup{(BFS$_m$)} are then expected to tend to $1$. This is not proved here. Curvature does not repair this. If a conditional potential satisfies $\Ric+\Hess_xU(\cdot,\eta)\ge\kappa$ and $\sup|\nabla_xU(\cdot,\eta)-\nabla_xU(\cdot,\eta')|\le\theta_{xy}\,d(\eta_y,\eta'_y)$ for $\eta,\eta'$ differing at $y$, then the logarithmic Sobolev inequality of Bakry--\'Emery and Pinsker's inequality give
-\[
-\big\|\gamma_x(\cdot\mid\eta)-\gamma_x(\cdot\mid\eta')\big\|_{\mathrm{TV}}\le\frac{\theta_{xy}\,d(\eta_y,\eta'_y)}{2\sqrt\kappa},
-\]
-since the relative entropy is at most $(\theta_{xy}d)^2/(2\kappa)$. With $\kappa$ and $\theta_{xy}$ both of order $\beta$, this bound grows like $\sqrt\beta$. A bound $C_{xy}\le c\,\theta_{xy}/\kappa$ for the total-variation coefficients of Lemma~\ref{lem:sharpcoef} does not follow from curvature and mixed-derivative bounds; it would contradict Proposition~\ref{prop:dobweak} at large $\beta$, where $\theta_{xy}/\kappa$ stays bounded while $C_{xy}\to1$.
-
-\textup{(d)} \emph{The Wasserstein form.} The ratio $\theta_{xy}/\kappa$ does control the Kantorovich distance: under the same two bounds, $W_1(\gamma_x(\cdot\mid\eta),\gamma_x(\cdot\mid\eta'))\le(\theta_{xy}/\kappa)\,d(\eta_y,\eta'_y)$, by the contraction of $W_1$ along the Langevin dynamics under a lower Ricci bound \cite{vRS05}. Its row sums define a metric Dobrushin constant, uniform in $\beta$ in the small-field region where $\theta_{xy}/\kappa$ is. Dobrushin's theorem holds in this metric form \cite{Dob70}, and gives decay of correlations for Lipschitz observables. This is not $\alpha^\sharp$, and Theorems~\ref{dw:thm:gap} and~\ref{sf:thm:gap} are stated for $\alpha^\sharp$. Using it would require a metric version of those theorems, a lower bound $\Ric+\Hess_xU\ge\kappa>0$ on the conditional laws, which at large $\beta$ fails near the maxima of the conditional potential, where the Hessian is of order $-\beta$ while $\Ric$ is fixed (compare Lemma~\ref{w:lem:hessneg}), and a separate treatment of large fields and bad exteriors. None of this is carried out here.
-
-Status: (a) is a consequence of Definition~\ref{sf:def:entry} and Corollary~\ref{sf:cor:depth}. The displayed bound in (c) and the Wasserstein bound in (d) are standard. The expected failure in (c), quasilocality on exteriors with bad bonds, and the Gibbs clause at the crossover are OPEN.
-\end{remark}
+\addtocounter{theorem}{1}% remark removed, numbers unchanged
 
 \subsubsection{One leaf: the renormalization-condition trajectory}\label{rc:sec}
-This subsection follows a single route and states its inputs as one axiom. Everything else in the manuscript is compatible with that axiom; nothing here proves it.
+In an earlier version this subsection assumed a renormalization condition as an axiom. The box now supplies one, and the theorem has no hypothesis on the trajectory.
 
-\begin{hypothesis}[\textup{(RC)}, renormalization condition]\label{rc:ax}
-Fix $G=SU(N)$ and $d=4$. Let $\xi(\beta)\in(0,\infty]$ be the infinite-volume correlation length of the Wilson lattice theory at coupling $\beta$, in lattice units, defined as the inverse of the largest exponential decay rate common to all bounded local observables. Then:
-\begin{enumerate}[label=\textup{(RC\arabic*)},itemsep=1pt]
-\item $\xi(\beta)<\infty$ for every $\beta>0$;
-\item $\xi(\beta)\to\infty$ as $\beta\to\infty$;
-\item for a fixed length $\ell_0>0$ and $a(\beta):=\ell_0/\xi(\beta)$, the lattice measures rescaled to spacing $a(\beta)$ have, along a sequence $\beta_n\to\infty$, a nontrivial limit satisfying the Osterwalder--Schrader axioms, whose block observables are total in the reconstructed vacuum-orthogonal sector.
+\begin{definition}[Renormalization condition of the box]\label{rc:ax}
+Let $N$ be prime. For $k\ge1$ let $\beta_k$ be the largest coupling with $D_3(\beta_k;2^k)\le\frac1{45}$ (Theorem~\ref{rt2:thm}). The unit of length is the box, $\ell_0=1$, and the spacing is $a_k=2^{-k}$.
+\end{definition}
+
+\begin{theorem}[Mass gap on the trajectory of the box]\label{rc:thm}
+Let $N$ be prime.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\beta_k$ exists and is finite, and $a_k\to0$. For every $k$ the connected correlations of bounded gauge-invariant local observables decay at a rate of at least $m_*>0$ per unit of the box, with $m_*$ independent of $k$ and of the size of the tori of Theorem~\ref{rt2:thm}.
+\item The averaged loops have limits along subsequences. Every limit is reflection positive, invariant under all translations of $\R^4$ and the hypercubic group, and has a unique vacuum, and
+\[
+\Spec(H)\subset\{0\}\cup[m_*,\infty).
+\]
+\item If the reconstructed space is not $\C\Omega$, then $\inf\Spec(H|_{\Omega^\perp})$ is finite and at least $m_*$.
 \end{enumerate}
-\end{hypothesis}
-
-\begin{theorem}[Mass gap on the renormalization-condition trajectory, under \textup{(RC)}]\label{rc:thm}
-Assume \textup{(RC)}. Then the limiting theory of \textup{(RC3)} has a unique vacuum and a mass gap at least $1/\ell_0$.
 \end{theorem}
 \begin{proof}
-By \textup{(RC1)} and the definition of $\xi$, every bounded local observable has connected correlations decaying at least like $e^{-|x|/\xi(\beta)}$ in lattice units, hence like $e^{-|x|/\ell_0}$ in units of $a(\beta)$, uniformly in $\beta$. By reflection positivity the same bound holds for the time correlators $C_F(t)\le K_Fe^{-t/\ell_0}$. It passes to the limit of \textup{(RC3)} pointwise in $t$. Theorem~\ref{ct:thm:intrinsic}, applied to the total set of \textup{(RC3)}, gives $\operatorname{spec}(H|_{\Omega^\perp})\subset[1/\ell_0,\infty)$. \textup{(RC2)} ensures $a(\beta_n)\to0$.
+(i) Theorem~\ref{rt2:thm}(i), (ii). (ii) Theorems~\ref{cr:thm} and \ref{mt:thm}(iii). (iii) On $\Omega^\perp\ne0$ the spectrum of the self-adjoint operator $H$ is not empty; use (ii) and Lemma~\ref{w:lem:gapped}.
 \end{proof}
 
-\begin{remark}[Status]\label{rc:rem}
-Theorem~\ref{rc:thm} is PROVED as an implication. Axiom~\textup{(RC)} is ASSUMED, not proved. \textup{(RC1)} at $\beta<N^2/48$ is Theorem~\ref{sh:thm:PW}; for larger $\beta$ it is the lattice mass gap at every coupling, the content of \textup{(Entry)} (Hypothesis~\ref{sf:hyp:entry}). \textup{(RC2)} and \textup{(RC3)} are OPEN.
+\begin{remark}[What is not contained in the theorem]\label{rc:rem}
+That the space is larger than $\C\Omega$, invariance under all rotations, and $\beta_k\to\infty$ are not proved. For each of them an equivalent or sufficient condition is given in \S\S\ref{cr:sec}, \ref{fq:sec} and \ref{ct2:sec}.
 \end{remark}
 
 \subsubsection{One leaf: confinement through the first moment}\label{cf:sec}

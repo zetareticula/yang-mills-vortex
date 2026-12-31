@@ -75,7 +75,7 @@ Suppose $\Delta(\beta,L_k)\to0$ along $L_k\to\infty$. Expected mechanisms are: \
 \end{remark}
 
 \begin{remark}[All couplings; heuristic]\label{ps:rem:bulk}
-Simulations with the Wilson action find a rapid crossover for $N\le4$ and a first-order bulk transition for larger $N$, stronger as $N$ grows \cite{Rin23}. If two phases coexist in infinite volume at some $\beta_c$, one expects $\Delta(\beta_c,L)\to0$, and (N1) fails there. This is HEURISTIC. It would become a proof if coexistence at $\beta_c$ and the closing of the transfer-matrix spectrum were both proved. Neither is. Hypothesis~\ref{ps:hyp:V} is not affected, because it concerns a sequence $\beta_n\to\infty$.
+Simulations with the Wilson action find a rapid crossover for $N\le4$ and a first-order bulk transition for larger $N$, stronger as $N$ grows \cite{Rin23}. If two phases coexist at some $\beta_c$, in the sense that a limit of the states on the symmetric tori does not cluster, then $D_3(\beta_c;L)>\frac1{45}$ for every dyadic $L$ (Corollary~\ref{cl2:coex}). That phases coexist is not proved. Hypothesis~\ref{ps:hyp:V} is not affected, because it concerns a sequence $\beta_n\to\infty$.
 \end{remark}
 
 \begin{proposition}[No common constant in lattice units]\label{ps:prop:common}
@@ -103,7 +103,7 @@ A \emph{trajectory} is a sequence $(\beta_n,a_n)$ with $\beta_n\to\infty$, $a_n\
 \begin{enumerate}[label=\textup{(T\arabic*)},itemsep=0pt]
 \item It is \emph{leading-order} if $\log(1/a_n)/\beta_n\to\kappa$. This is all that \textup{\hlink{cont:C1}{(C1)}} fixes.
 \item It is \emph{two-loop normalized} if $a_n\Lambda=e^{-\kappa\beta_n}\big(\frac{\beta_n}{2Nb_0}\big)^{b_1/(2b_0^2)}(1+o(1))$ with $\Lambda>0$ fixed (\S\ref{w:sec:setting}).
-\item It is \emph{intrinsic} if $a_n$ is defined by a length measured in the theory at $\beta_n$, as in \textup{(RC)} (Hypothesis~\ref{rc:ax}) or in entry units (Theorem~\ref{sf:thm:gap}).
+\item It is \emph{intrinsic} if $a_n$ is defined by a length measured in the theory at $\beta_n$, as in \textup{(RC)} (Definition~\ref{rc:ax}) or in entry units (Theorem~\ref{sf:thm:gap}).
 \end{enumerate}
 \end{definition}
 \noindent \textup{(T2)} implies \textup{(T1)}. The converse fails: under \textup{(T1)} the ratio $a_n\Lambda\,e^{\kappa\beta_n}$ may be any $e^{o(\beta_n)}$, so \textup{(T1)} does not fix a physical length. No relation between \textup{(T2)} and \textup{(T3)} is proved.
@@ -1186,7 +1186,7 @@ The values of $\mathsf D_k$ are $2\operatorname{artanh}$ of the measured mean, w
 \item $(\mathrm X_{\mathrm c})$ for $\beta\to\infty$. OPEN. No method known.
 \item The supremum over all coarse fields in \eqref{ce:eq:norm}. An averaged condition that tolerates rough fields of small probability is enough (Theorems~\ref{ca:ann}, \ref{ra:transfer}). Whether the blocked action satisfies it is OPEN.
 \item $(\mathrm W)$, or a bound on the neutral terms of wrapping sets. OPEN, but not needed for fine loops in boxes with free boundary conditions (Theorem~\ref{ra:transfer}).
-\item A gap: clustering of the neutral sector, which the centre criterion does not give. OPEN.
+\item A gap: clustering of the neutral sector, which the centre criterion does not give. CLOSED in units of the box: Theorems~\ref{vo:thm}, \ref{rt2:thm}.
 \item Agreement of $\ell_{k_i}$ with the asymptotically free scale, \textup{(O1)}, and \textup{(O5)}--\textup{(O7)}. OPEN.
 \item For $N\ge3$, a check of \cite{Kan08}.
 \end{enumerate}

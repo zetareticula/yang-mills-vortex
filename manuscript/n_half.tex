@@ -38,7 +38,7 @@ $x$ does not depend on $\ell$. The photons alone give $x=1.68$. With the flux se
 
 \paragraph{5. Three points that are easy to get wrong.}
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
-\item \emph{Fixed $L$, $\beta\to\infty$.} $48L^4(P_L-P_\infty)=O(1/\beta)$, but $x_L$ does not tend to $0$. It \emph{grows}: $\log(1+x_L)\sim\frac{N^2-1}2\log\beta$ (HEURISTIC; in the simulation $x\approx6\cdot10^3$ at $L=2$, $\beta=2.6$). So $\frac{x_L}{1+x_L}\to1$, the inequality $48L^4(P_L-P_\infty)\ge\kappa\frac{x_L}{1+x_L}$ fails at fixed $L$ for every $\kappa>0$ and large $\beta$, and $(\mathrm{HT})$ fails there as well. Neither is claimed at fixed $L$.
+\item \emph{Fixed $L$, $\beta\to\infty$.} $x_L$ does not tend to $0$. It stays above $N^{3/2}-1$ in the lower limit and grows at most like a power of $\beta$ (Proposition~\ref{cl2:kappa}; in the simulation $x\approx6\cdot10^3$ at $L=2$, $\beta=2.6$). So the inequality $48L^4(P_L-P_\infty)\ge\kappa\frac{x_L}{1+x_L}$ fails at fixed $L$ for every $\kappa>0$ and large $\beta$, and $(\mathrm{HT})$ fails there as well. Neither is claimed at fixed $L$.
 \item \emph{No remainder in the bridge.} $P_\infty$ is the plaquette at infinite \emph{time} on the \emph{same} spatial torus. So there is no drift of the ground state, and $\partial_\beta\log x_L=\frac{1+x_L}{x_L}48L^4(P_L-P_\infty)$ holds exactly, with $6(2L)^3L=48L^4$ plaquettes (Theorem \ref{rs:thm}). No remainder term is needed.
 \item \emph{The matching direction.} The step from the inequality to a gap is Theorem \ref{fl:thm}: integration of $\partial_\beta\log x_L\ge\kappa$ brings $x_L$ from $C_0$ below $\frac1{90}$, which is $(\mathrm{HT}_{1/90})$. The bound $x_L\le C_0$ in a small box is still a separate hypothesis.
 \end{enumerate}
