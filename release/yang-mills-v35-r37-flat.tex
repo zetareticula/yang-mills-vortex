@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026}
+\date{Version 5 --- December 14, 2026; release r37, December 31, 2026}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -27465,7 +27465,7 @@ $\beta_1\approx1.27$ to the first value above & & $0.86$ & \S\ref{rg:sec}\\
  & statement & needed for\\
 \hline
 T1 & $\sup_k(\beta_k-\beta_{k-1})<\infty$ & one $\kappa$ in Proposition~\ref{cl2:kappa}(ii)\\
-T2 & $\beta_k\to\infty$ & the trajectory reaches weak coupling\\
+T2 & $\beta_k\to\infty$ & the trajectory reaches weak coupling; with the rate of Theorem~\ref{af:law}(i) it gives the gap and confinement in units of $\Lambda$\\
 T3 & one ratio (Fo), \S\ref{fq:sec} & physical units instead of units of the box\\
 S1 & $\sup_kK_k(1-\varepsilon)<\infty$, Corollary~\ref{hl:limit} & a level survives in the box\\
 S2 & $\mathfrak M(A)>0$, Theorem~\ref{mt:thm} & a state besides the vacuum on $\R^4$\\
@@ -27845,6 +27845,88 @@ Use direction $1$ as time. The transfer matrix $\mathsf T_1$ then acts on the to
 \noindent\emph{Scope.} The unit is the box. That its size stays bounded in units of the asymptotically free length is a separate statement (\S\ref{hl:sec}, no.~8).
 
 \noindent\emph{Ledger.} \emph{Proved, every $N\ge2$, in units of the box:} Theorem~\ref{cn:thm}. \emph{Proved for every $\beta\in\mathcal R_N$:} Corollary~\ref{cn:temp}. \emph{Open:} the size of the box in units of the asymptotically free length.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{From the box to the asymptotically free unit: (AF) and (LF)}\label{af:sec}
+\hdl{ii, iii, v}{Confinement and the gap pass from units of the box to units of $\Lambda^{-1}$ if and only if one sequence of numbers is bounded. The lattice tension tends to $0$, and the levels rise in the mean over every doubling.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard proposed a transfer lemma between the two units, a scaling statement for the string tension, and a matching hypothesis, and asked to close (AF) and (LF). They are stated here in the form that is proved. $N\ge2$, $\beta_k$ is the trajectory of Theorem~\ref{rt2:thm}, $b=4Nb_0$, and
+\[
+\lambda(\beta)=\beta^{\,b_1/(2b_0^2)}\,e^{-\beta/b}
+\]
+is the two-loop spacing in units of $\Lambda^{-1}$, so $\lambda(\beta)\to0$. The box at $\beta_k$ has $2^k$ sites on a side, and its size in units of $\Lambda^{-1}$ is $\ell_k=2^k\lambda(\beta_k)$.
+
+\paragraph{1. The tension in units of the spacing.}
+\begin{theorem}[Scaling of the tension]\label{af:tension}
+Let $\sigma_{\rm lat}(\beta)$ be the string tension in units of the spacing, in limit states of the symmetric tori.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\sigma_{\rm lat}(\beta)\le C_N\frac{\log\beta}\beta$ for large $\beta$. So $\sigma_{\rm lat}(\beta)\to0$, and along no sequence $\beta_j\to\infty$ does it stay away from $0$.
+\item For any spacings $a_j\to0$ the tension $a_j^{-2}\sigma_{\rm lat}(\beta_j)$ stays between two positive constants if and only if $c\,a_j^2\le\sigma_{\rm lat}(\beta_j)\le C\,a_j^2$ with fixed $c,C>0$.
+\item If $D_3(\beta_j;L_j)\le\frac1{45}$, then $\sigma_{\rm lat}(\beta_j)\ge\frac{\sigma_*}{L_j^2}$. So the lower half of \textup{(ii)} holds if $L_ja_j$ is bounded.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By reflection positivity $\log\langle W_{R\times T}\rangle$ is convex in $R$ and in $T$ and is $0$ for $R=0$ or $T=0$. So $\langle W_{R\times T}\rangle\ge\langle W_{1\times1}\rangle^{RT}$, and $\sigma_{\rm lat}\le-\log\langle W_{1\times1}\rangle=-\log(1-\langle\sigma(U_p)\rangle)$. Use Lemma~\ref{w:lem:plaqenergy}. (ii) is the definition. (iii) Lemma~\ref{oa:const}.
+\end{proof}
+\noindent\emph{Used:} Lemmas~\ref{w:lem:plaqenergy}, \ref{oa:const}. The conditions (X1) and (X2) are one way to reach (ii). They are not necessary for it.
+
+\paragraph{2. The transfer.}
+\begin{lemma}[Change of the unit]\label{af:transfer}
+Let $\sigma_k$ be a tension and $m_k$ a gap at $\beta_k$ in units of the box. In units of $\Lambda$ they are $\sigma_k\,\ell_k^{-2}$ and $m_k\,\ell_k^{-1}$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $\sup_k\ell_k<\infty$, the gap on the spatial tori with sides $2\cdot2^{k_i}$ boxes and the tension are bounded below in units of $\Lambda$, by $0.045\,(\sup\ell_k)^{-1}$ and $\sigma_*(\sup\ell_k)^{-2}$, and Theorem~\ref{cn:thm} holds in units of $\Lambda$ with these constants.
+\item If $c_-\le\sigma_k\le c_+$ for all $k$, then $\sigma_k\ell_k^{-2}$ stays between two positive constants if and only if $\ell_k$ does.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first statement is a change of units. (i) Theorems~\ref{rt2:thm}, \ref{cn:thm}. (ii) $\ell_k^2=\sigma_k/(\sigma_k\ell_k^{-2})$.
+\end{proof}
+\noindent In (ii) the lower bound $c_-=\sigma_*$ is proved. For the tension $\sigma_k^\square$ in the box the upper bound is the statement $\sup_k\mathsf E_k<\infty$ of Theorem~\ref{cz:one}. The quantity to be bounded is $2^k\lambda(\beta_k)$, the box in units of $\Lambda^{-1}$. The box in units of the spacing has size $2^k$, which is not bounded.
+\begin{hypothesis}[Matching]\label{af:match}
+\textup{(AF$_-$)} $\sup_k\ell_k<\infty$. \quad \textup{(AF$_+$)} $\inf_k\ell_k>0$.
+\end{hypothesis}
+\begin{theorem}[(AF) along the trajectory is a linear law]\label{af:law}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textup{(AF$_-$)} holds if and only if $\ \beta_k\ge b\,k\log2+\frac{2Nb_1}{b_0}\log k-C$ for all $k\ge2$. It implies $\beta_k\to\infty$.
+\item \textup{(AF$_+$)} holds if and only if $\ \beta_k\le b\,k\log2+\frac{2Nb_1}{b_0}\log k+C$ for all $k\ge2$.
+\item If the steps satisfy $\beta_{j}-\beta_{j-1}\ge b\log2+\frac{2Nb_1}{b_0j}-e_j$ with $\sum_je_j^+<\infty$, then \textup{(AF$_-$)} holds.
+\item \textup{(AF)} for all large $\beta$ implies \textup{(AF$_-$)} with the one-loop spacing in $\ell_k$, if $a(\beta)$ is that spacing.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $p=\frac{b_1}{2b_0^2}$, so $b\,p=\frac{2Nb_1}{b_0}$, and $\log\ell_k=k\log2+p\log\beta_k-\beta_k/b$. (i) The function $g(\beta)=\beta/b-p\log\beta$ increases for $\beta\ge bp$ and tends to $\infty$. $\sup\ell_k<\infty$ means $g(\beta_k)\ge k\log2-C$, that is $\beta_k\ge g^{-1}(k\log2-C)=bk\log2+bp\log k+O(1)$ for large $k$; in particular the numbers $\beta_k$ are then larger than $bp$ for large $k$. (ii) In the same way, $g(\beta_k)\le k\log2+C$. (iii) Sum the inequality. (iv) $\beta_k\in\mathcal R_N$, but $L_*(\beta_k)=2^{k}$ may fail for non-dyadic $L$; by Theorem~\ref{hl:step} no $2^j$ with $j<k$ is good at $\beta_k$, and by Corollary~\ref{rd:lb} every $L\ge2^7L_*(\beta_k)$ is good. So $2^{k-1}<2^7L_*(\beta_k)$, and $2^ka(\beta_k)\le2^8a(\beta_k)L_*(\beta_k)$, which is bounded under (AF).
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{hl:step}, Corollary~\ref{rd:lb}.
+
+\paragraph{3. (LF) in the mean.} (LF) asks that $\partial_\beta\log x_L\ge\kappa$ in one box for all couplings of a window. For the mean over a window this is proved.
+\begin{theorem}[The levels rise in the mean]\label{af:lf}
+Let $x_L(\beta)$ be the excited weight on the spatial torus $(2L)^3$ at time $L$. For $k>j\ge1$ and $L=2^k$
+\[
+\int_{\beta_{k-j}}^{\beta_k}\partial_\beta\log x_L\,d\beta\ \ge\ 0.045\,(2^j-1)-0.007\ >\ 0 .
+\]
+So on this window the mean of the rate in \textup{(LF)} is at least $\kappa$ whenever $\beta_k-\beta_{k-j}\le\frac{0.045(2^j-1)-0.007}\kappa$.
+\end{theorem}
+\begin{proof}
+At $\beta_{k-j}$ the box $2^{k-j}$ is good with $D_3=\frac1{45}$, so $D:=D_3(\beta_{k-j};2^k)\le\frac1{43}(\frac{43}{45})^{2^j}$ by \eqref{vo:rec}, and Lemma~\ref{vo:X} gives $x_L(\beta_{k-j})\le X(D)\le0.506\,D$, because $D\le0.0213$. At $\beta_k$, $x_L\ge e^{1/90}-1\ge\frac{0.5026}{45}$. The quotient is at least $\frac{0.5026}{0.506}\big(\frac{45}{43}\big)^{2^j-1}$, and $\log\frac{45}{43}>0.045$.
+\end{proof}
+\noindent\emph{Used:} \eqref{vo:rec}, Lemma~\ref{vo:X}, Theorem~\ref{rt2:thm}(i). The rise over $j$ doublings grows like $2^j$. So for (LF) in the mean the only thing left is the length of the window in $\beta$, that is, an \emph{upper} bound of the steps. (AF$_-$) needs a \emph{lower} bound of the steps, by $b\log2$ in the mean.
+\begin{corollary}\label{af:both}
+If the steps satisfy $\beta_j-\beta_{j-1}=b\log2+\frac{2Nb_1}{b_0j}+e_j$ with $\sum|e_j|<\infty$, then \textup{(AF$_-$)}, \textup{(AF$_+$)} hold, \textup{(LF)} holds in the mean with one $\kappa>0$ on all windows of $j\ge1$ doublings, and Theorem~\ref{cn:thm} and the gap hold in units of $\Lambda$ along $\beta_k\to\infty$.
+\end{corollary}
+\begin{proof}
+Sum the steps and use Theorem~\ref{af:law}(i), (ii). The steps are bounded, so Theorem~\ref{af:lf} gives the mean rate. The last part is Lemma~\ref{af:transfer}(i).
+\end{proof}
+\noindent\emph{Status.} So (AF) and (LF) are statements on one sequence of numbers, the steps $\beta_j-\beta_{j-1}$. The behaviour assumed in Corollary~\ref{af:both} is OPEN. The box inequality, reflection positivity and the recursion do not give it: Propositions~\ref{fl:cex} and \ref{gx:af} have families with all these properties in which (AF) fails. What has to enter is the running of the coupling through the crossover.
+
+\paragraph{4. The twist route in any unit.}
+\begin{proposition}\label{af:twist}
+Let $\beta_j$ and spacings $a_j\to0$ be given, and suppose $\rho_2^T(a_j;L)\ge\rho_*>0$ on all spatial tori, in the unit in which $a_j$ is measured. Then the string tension is at least $\rho_*$ in that unit, and electric flux along a side $L_3$ costs at least $\rho_*L_3$. If also the energies in the sector of zero flux are at least $m_0>0$, the gap on the full Hilbert space is at least $\min(m_0,\rho_*L_3)$, $L_3$ the shortest side.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:torusroute}(ii), (iii), applied with the direction of the flux along each side, and the decomposition of the Hilbert space by the flux (Theorem~\ref{gx:glue}).
+\end{proof}
+\noindent No condition on the center part of a blocked action is needed for this. In units of the box the conclusion holds without the assumption (Theorem~\ref{cn:thm}).
+
+\paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{af:tension}, Lemma~\ref{af:transfer}, Theorems~\ref{af:law}, \ref{af:lf}. \emph{Conditional on the premise in its text:} Corollary~\ref{af:both}, Proposition~\ref{af:twist}. \emph{Open:} (AF$_-$), (AF$_+$), (AF), and (LF) at every coupling of a window.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix

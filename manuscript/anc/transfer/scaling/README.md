@@ -28,3 +28,4 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - steps-test.py: numerical test of the bounded steps from published SU(2) couplings, and of the root function and the dyadic sum on random spectra, Section 20.97.
 - expansion-test.py: numerical test of the anchored bound for local free-energy terms with complex interactions, Section 20.98.
 - flat-volume-test.c: SU(2) test of the weak-coupling exponents of Section 20.101.
+- af-lf-constants.py: constants of Section 20.103, (LF) in the mean and the linear law for (AF).
