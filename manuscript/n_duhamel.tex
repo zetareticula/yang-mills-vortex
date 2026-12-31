@@ -59,7 +59,7 @@ Let $F(x)=\frac x{1-bx}$, $b>0$, the step of one loop, so that $\frac1{g_j^2}=\f
 \begin{proof}
 The $n$-fold iterate is $F^n(x)=\frac x{1-nbx}$, with derivative $\big(\frac{F^n(x)}x\big)^2$. In $y$ the step is $y\mapsto y-b$. (ii) $g_j^2\sim\frac1{bj}$, so the sum is of the order $\sum j^2j^{-p}$. (iii) $\delta y=-\delta(g^2)/g^4$.
 \end{proof}
-\noindent\emph{Used:} the chain rule. Numerically, for $b=\frac12$, $g_0=1$ and $k=10,10^2,10^3,10^4$, the sum in (ii) is $3.2,7.4,12.0,16.6$ for $p=3$ and $1.26,1.54,1.58,1.58$ for $p=4$ (\texttt{duhamel-marginal.py}).
+\noindent\emph{Used:} the chain rule. Numerically, for $b=\frac12$, $g_0=1$ and $k=10,10^2,10^3,10^4$, the sum in (ii) is $3.2,7.4,12.0,16.6$ for $p=3$ and $1.26,1.54,1.58,1.58$ for $p=4$.
 
 \emph{Correction.} \S\ref{gz:sec} said that at each scale one order has to be exact and that remainders of order $g_j^4$ are harmless. This is right for a quantity that is a plain sum over scales. It is wrong for the marginal coupling, whose errors grow. There \emph{two} orders have to be exact. This agrees with Theorem~\ref{ct2:two}, whose premise (R2) contains two loops and whose result contains the term $\frac{2Nb_1}{b_0}\log k$.
 

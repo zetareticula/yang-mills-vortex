@@ -18,7 +18,7 @@ E_k(P'Pf)\approx E'_k(P'Pf)=E'_k(Pf)\approx E_k(Pf)=E_k(f),
 \]
 with total error at most $\delta_k(P'Pf)+\delta_k(Pf)\to0$.
 \end{proof}
-\noindent So rotation invariance can be put in as a comparison of two lattices, without operators and their insertions. This is a change of form and not of strength: with couplings matched by the box, the comparison for all sequences is equivalent to uniqueness and Euclidean invariance of the limit (Theorem~\ref{uq:equiv}). The ratio $\sqrt5$ matters: for the ratios $\sqrt2$ (with $1+i$ in both planes) and $2$ (with the quaternion $1+i+j+k$) the two symmetry groups generate only the finite group of the $24$-cell, of order $1152$ (\texttt{group-test.py}).
+\noindent So rotation invariance can be put in as a comparison of two lattices, without operators and their insertions. This is a change of form and not of strength: with couplings matched by the box, the comparison for all sequences is equivalent to uniqueness and Euclidean invariance of the limit (Theorem~\ref{uq:equiv}). The ratio $\sqrt5$ matters: for the ratios $\sqrt2$ (with $1+i$ in both planes) and $2$ (with the quaternion $1+i+j+k$) the two symmetry groups generate only the finite group of the $24$-cell, of order $1152$.
 
 \paragraph{2. The susceptibility from one lattice.} Let $N_k=\big\langle\theta\bar F_fF_f\big\rangle_k-|\langle F_f\rangle_k|^2\ge0$ be the number in $(\mathfrak C4)$.
 \begin{proposition}\label{co:finite}
@@ -52,7 +52,7 @@ $2.58$ & $24^4$ & $243$ & $6$ & $1.41(16)$ & $0.039(12)$ & $0.039(12)$, $(4,4,2,
 \end{center}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item \emph{Susceptibility.} $\chi$ and $c(r)$ show no decrease while the spacing is halved. This is what $\inf_k\chi_k>0$ predicts. The flow has Gaussian tails, so the supports at distance $r$ are separated only approximately.
-\item \emph{Rotation: not resolved.} The anisotropy is a few percent and a decrease is \emph{not} seen. A correction of order $a^2$ would bring $0.044$ at $r/a=3$ to about $0.011$ at $r/a=6$; the value found is $2.3$ standard deviations higher. The torus is not the explanation: at $\beta=2.36$, $A=0.033(6),0.041(3),0.044(4)$ on $12^4$, $16^4$, $20^4$. The program agrees with free gluons at $\beta=60$ on $12^4$, $A=-0.035(3)$ against $-0.035$, when the constant holonomies are averaged. More statistics at $r/a\ge6$ are needed. This test neither supports nor excludes $(\mathfrak C3)$.
+\item \emph{Rotation: not resolved.} The anisotropy is a few percent and a decrease is \emph{not} seen. A correction of order $a^2$ would bring $0.044$ at $r/a=3$ to about $0.011$ at $r/a=6$; the value found is $2.3$ standard deviations higher. The torus is not the explanation: at $\beta=2.36$, $A=0.033(6),0.041(3),0.044(4)$ on $12^4$, $16^4$, $20^4$. The method agrees with free gluons at $\beta=60$ on $12^4$, $A=-0.035(3)$ against $-0.035$, when the constant holonomies are averaged. More statistics at $r/a\ge6$ are needed. This test neither supports nor excludes $(\mathfrak C3)$.
 \item \emph{Coupling rate.} From $t_0/a^2=0.571$, $0.974$, $1.82$, $3.57$ at $\beta=2.3$, $2.4$, $2.5$, $2.6$ the step of $\beta$ per halving of the spacing is $0.26$, $0.22$, $0.21$, against $0.275$ from two loops. The order of magnitude is right, and the asymptotic rate is not reached at these couplings.
 \end{enumerate}
-The programs and the results are in \texttt{anc/transfer/scaling/}.
+

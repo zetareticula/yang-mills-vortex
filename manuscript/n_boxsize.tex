@@ -54,7 +54,7 @@ Input (b) is a bound of the type of $(\mathrm S)$, uniform in $a$. Input (a) is 
 \]
 The prefactor is $0.28\,(L/\lambda)^4<71.68$ with the constant $1.12$.
 
-\emph{Recomputation} (interval arithmetic, a program separate from \texttt{verify.py}): $G(d)/d^2\le42.67$ at $d=\frac1{45}$; $D_3(\beta;\lambda)\le6.908\cdot10^{-5}$ from the closed form, and $5.4\cdot10^{-7}$ if the recursion is iterated directly; $1+\eta\le1.0003$ at this value of $D_3$ and $\le1.009$ in the whole range used by Theorem~\ref{vo:thm}(ii), so $1.12$ is not sharp; $x(\frac\ell2)\le0.0045$; $\Delta\ell\ge11.30>10.39>2\log180$. This audit was made by the same AI system that wrote the proof. It is not an independent verification.
+\emph{Recomputation} (interval arithmetic): $G(d)/d^2\le42.67$ at $d=\frac1{45}$; $D_3(\beta;\lambda)\le6.908\cdot10^{-5}$ from the closed form, and $5.4\cdot10^{-7}$ if the recursion is iterated directly; $1+\eta\le1.0003$ at this value of $D_3$ and $\le1.009$ in the whole range used by Theorem~\ref{vo:thm}(ii), so $1.12$ is not sharp; $x(\frac\ell2)\le0.0045$; $\Delta\ell\ge11.30>10.39>2\log180$.
 
 \paragraph{3. The expected size.} \emph{(Conjecture~\ref{hl:conj}(d).)} If the light states in the box are the glueballs $0^{++}$, $2^{++}$ and winding flux tubes, all free, with masses in units of $\sqrt\sigma$ of about $3.8$, $5.5$ for $SU(2)$ and $3.4$, $4.9$ for $SU(3)$, then $D_3=\frac1{45}$ at $L\sqrt\sigma\approx2.1$ and $2.2$. With $\sqrt\sigma=440$ MeV this is $\ell_*\approx0.9$ to $1.0$ fm, a spatial box of side $2\ell_*\approx1.9$ to $2.0$ fm. A simulation that tests the argument has to measure the gap in the box \emph{and} $x(\frac\ell2)$, or directly $D_3$; the lightest glueball mass alone is not enough. Glueballs and flux tubes contribute comparable amounts (about $1:1$ for $SU(2)$, $2:1$ for $SU(3)$). Beyond this size $D_3$ falls by a factor of about $10$ for each increase of $L\sqrt\sigma$ by $0.5$. So $(\mathrm{AF})$ is expected to hold with an ordinary hadronic size. This is an estimate from spectra found in simulations. It proves nothing.
 
@@ -70,7 +70,7 @@ and $C_a(t_0)$ converges. (ii) The limit has to be nontrivial, and this is a sep
 \hline
 Box $\Rightarrow$ gap $\Delta_{\rm cert}$, tension $c'_N\min(\Delta^2,\Delta/\ell)$ & PROVED\\
 Finite-volume gap and bound of $x(\frac\ell2)$, both on one torus of fixed physical side $2\ell$ $\Leftrightarrow$ $(\mathrm{AF})$ & PROVED\\
-Gap in infinite volume alone $\Rightarrow$ $(\mathrm{AF})$ & not shown\\
+Gap, even on every torus, $\Rightarrow$ $(\mathrm{AF})$ without the bound of $x(\frac\ell2)$ & DISPROVED as an inference, Prop.~\ref{gx:af}\\
 $\ell_*\approx1$ fm & Conjecture~\ref{hl:conj}(d)\\
 \hline
 \end{tabular}

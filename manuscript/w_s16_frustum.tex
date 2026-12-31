@@ -206,7 +206,7 @@ Q_\delta(t)=t^{-1}\Big[2ND(4-3\delta t)+tN^2(4-3\delta t)-2\cdot10^{-6}tD^2(4-3\
 \]
 where $N$ and $D$ are replaced by the rational lower and upper bounds obtained from $\pi\in[3.14159265,3.14159266]$ and $e\ge2.718281828$. The bracket vanishes at $t=0$, so $Q_\delta$ is a polynomial with rational coefficients, and $Q_\delta(0)=\frac34-\frac{9\delta}8$, which is positive exactly when $\delta<\frac23$, the asymptotic decrement.
 
-\emph{Step 5 (certification).} On each subinterval $[u,v]$, $Q_\delta\ge Q_\delta(u)-(v-u)\sum_kk|q_k|v^{k-1}$. Bisecting $(0,t_1]$ in exact rational arithmetic gives $\min Q_{1/2}>0.037$ on $(0,\frac1{10}]$ and $\min Q_{3/5}>0.003$ on $(0,\frac1{20}]$. This is the script \texttt{certify\_hk.py}, which uses only Python's \texttt{fractions} module.
+\emph{Step 5 (certification).} On each subinterval $[u,v]$, $Q_\delta\ge Q_\delta(u)-(v-u)\sum_kk|q_k|v^{k-1}$. Bisecting $(0,t_1]$ in exact rational arithmetic gives $\min Q_{1/2}>0.037$ on $(0,\frac1{10}]$ and $\min Q_{3/5}>0.003$ on $(0,\frac1{20}]$.
 \end{proof}
 
 \begin{remark}[Certification programme for \hlink{w:hyp:AC}{(AC)} of the Migdal--Kadanoff map]\label{w:rem:MKcert}

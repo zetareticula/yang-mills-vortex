@@ -50,7 +50,7 @@ The kernel of the transfer matrix on $4^3$ is $e^{-V(a)/2}\mathsf K(a,b)e^{-V(b)
 \[
 1-e^{-D_3}=\tfrac12\E\big[(1-e^{-\mathsf D^{(1)}})(1-e^{-\mathsf D^{(2)}})\big],\qquad |\mathsf D^{(i)}|\le s:=2\,(\sup\log\mathsf K-\inf\log\mathsf K).
 \]
-So $1-e^{-D_3}\le\frac12(e^s-1)^2$. The eigenvalues of $\mathsf A_2$ are $\lambda^2-6$, $\lambda=\sum_{i=1}^32\cos k_i$, $k_i\in\frac\pi2\mathbb Z_4$, each counted with half its multiplicity on $\Lambda$. The bounds of Lemma~\ref{cb:lem} give at $\beta=0.27$ $\ s\le0.0949$ and $D_3\le0.00496$, by interval arithmetic with $40$ digits (\texttt{anc/transfer/certified-box.py}). The difference of the two bounds is increasing in $\beta$ on $[0,0.27]$ (Lemma~\ref{cb:mono}). Now apply Theorem~\ref{bd:thm} with $L_0=2$.
+So $1-e^{-D_3}\le\frac12(e^s-1)^2$. The eigenvalues of $\mathsf A_2$ are $\lambda^2-6$, $\lambda=\sum_{i=1}^32\cos k_i$, $k_i\in\frac\pi2\mathbb Z_4$, each counted with half its multiplicity on $\Lambda$. The bounds of Lemma~\ref{cb:lem} give at $\beta=0.27$ $\ s\le0.0949$ and $D_3\le0.00496$, by interval arithmetic with $40$ digits. The difference of the two bounds is increasing in $\beta$ on $[0,0.27]$ (Lemma~\ref{cb:mono}). Now apply Theorem~\ref{bd:thm} with $L_0=2$.
 \end{proof}
 \begin{lemma}\label{cb:mono}
 $\beta\mapsto32\varphi(6\beta^2)-2\log\det(1-\frac\gamma4\mathsf A_2)-24\beta^2+\frac{17}4\beta^4$ is increasing on $[0,0.27]$.

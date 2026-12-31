@@ -1,5 +1,5 @@
 \subsection{A strategy for the bound at one physical size, uniformly in $a$}\label{fl:sec}
-\noindent\ainote This section proves a reduction and proposes a program. It does \emph{not} prove the uniform bound.
+\noindent\ainote This section proves a reduction and proposes a route. It does \emph{not} prove the uniform bound.
 
 \paragraph{1. The idea.} Do not estimate $D_3$ at large $\beta$ in a large box. Start in a \emph{small} physical box, where asymptotic freedom gives control, keep the number of sites fixed, and lower $\beta$. The box then grows in physical units. The question is how fast the excitations die out. Let $x_L(\beta)=\sum_{j\ge1}e^{-L\varepsilon_j}$ on the spatial torus $(2L)^3$, $\varepsilon_j=\log\frac{\lambda_0}{\lambda_j}$, all for the same transfer matrix. Differentiation gives the exact identity
 \begin{equation}\label{fl:id}
@@ -90,10 +90,7 @@ The rate of (LF) is positive, increases with the box, and converges as $a\to0$ a
 \begin{enumerate}[label=\textup{Step \arabic*.},leftmargin=*,nosep]
 \item \emph{Measure.} Simulate $x_L$, or $D_3$ by the plaquette integral, at three spacings for boxes $\ell\sqrt\sigma$ from $0.7$ to $2.5$. If the rate in (LF) is not positive and stable in $a$, the strategy is wrong.
 \item \emph{Model.} Prove (BD) and (LF) with complete proofs for the $N\to\infty$ model of 4, then for large finite $N$.
-\item \emph{(BD) for $SU(N)$.} This involves partition functions only, no observables. The tori $L\times(2L)^3$ (twice) and $(2L)^4$ have the same total volume, so the vacuum energy per site cancels in $D_3$, and block averaging leaves $D_3$ unchanged. What is needed is the effective density at a fixed physical scale, small and large fields, with errors that are bounded for a bounded number of blocks. Ba{\l}aban's papers \cite{Bal87,Bal88b,Bal89a,Bal89b} are of this type. Whether they give (BD) as stated, with the constant fields of the torus, has not been checked here: OPEN.
-\item \emph{(LF) at the small end.} Derive the effective Hamiltonian of the constant fields from the density of Step 3 and prove (b) with error bounds. This is a weak-coupling problem at fixed $\ell_1$.
-\item \emph{(LF) in the middle.} A bounded range of physical sizes, with coupling of order one. If Step 3 gives convergence of the effective density as $a\to0$, both sides of (LF) converge, and (LF) becomes a strict inequality for one limit object on a compact range of $\ell$. It can then in principle be checked by a computer-assisted proof at finitely many $\ell$, with a modulus of continuity. This is the hard step, and no method that does it with rigorous errors is known here.
-\item \emph{Finish.} Theorem~\ref{fl:thm}, then Theorems~\ref{vo:thm} and~\ref{ow:thm}, give a uniform gap and area law on the lattice. The continuum theory needs convergence and nontriviality as separate statements.
+\item \emph{$SU(N)$.} In units of the box the remaining steps collapse into Theorem~\ref{gx:collapse}. In units of the asymptotically free length they are the two hypotheses (BD) and (LF) of Theorem~\ref{fl:thm}.
 \end{enumerate}
 \emph{Routes not recommended.} Perturbation theory alone (it does not reach $x\le\frac1{90}$); compactness in $a$ alone (it gives a limit, not a value below the threshold); a bound at each fixed $\beta$ (no uniformity).
 

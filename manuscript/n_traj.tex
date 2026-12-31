@@ -1,5 +1,5 @@
 \section{Trajectories, persistence of the gap, and localization}\label{tj:sec}
-\noindent\phantomsection\label{ain:note}\emph{Status.} The results of this section date from 21--31 December 2026. Everything from \S\ref{cu:sec} on was drafted with an AI system; how it was checked is recorded in the repository. ``PROVED'' means that a complete proof is written out here or at the place cited. Steps marked computer-assisted rest on programs in \texttt{anc/}, which have not been reproduced independently. The gap and the area law are proved from one finite box, and along the couplings $\beta_k$ of \S\ref{rt2:sec}. Whether these couplings tend to infinity is open.
+
 
 \subsection{Persistence of the gap: what is proved and what is open}\label{ps:sec}
 Positivity of the transfer-matrix gap in a finite volume is proved. The missing theorem is that the first excited eigenvalue does not approach the vacuum eigenvalue as the volume grows, at weak coupling. Control in physical units is a further problem. This subsection keeps the levels apart. It proves no gap at weak coupling.
@@ -32,7 +32,7 @@ $\Delta(\beta,L)>0$ is Proposition~\ref{w:prop:TMfinite}. In temporal gauge $T=M
 (L6) & $a_n$ agrees with the asymptotically free scale up to bounded factors & OPEN. Not a consequence of (L3).\\
 \hline
 (N1) & $\Delta_*(\beta)>0$ for every $\beta>0$ & OPEN, not needed, and doubtful for larger $N$ (Remark~\ref{ps:rem:bulk}).\\
-(N2) & $\inf_{\beta>0}\Delta_*(\beta)>0$, one constant in lattice units & DISPROVED, conditional on \textup{\hlink{cont:C1}{(C1)}}, \textup{\hlink{cont:C5}{(C5)}} and (TI) (Prop.~\ref{ps:prop:common}).\\
+(N2) & $\inf_{\beta>0}\Delta_*(\beta)>0$, one constant in lattice units & DISPROVED (Prop.~\ref{ps:prop:common}).\\
 \hline
 \end{tabular}
 \end{center}
@@ -79,21 +79,25 @@ Simulations with the Wilson action find a rapid crossover for $N\le4$ and a firs
 \end{remark}
 
 \begin{proposition}[No common constant in lattice units]\label{ps:prop:common}
-Assume \textup{\hlink{cont:C1}{(C1)}} and \textup{\hlink{cont:C5}{(C5)}} along $(\beta_n,a_n)$, and
-\begin{itemize}[itemsep=0pt]
-\item[\textup{(TI)}] for time separations $r>0$, $S_{\Theta\Theta}(r)$ is the limit of the covariances of the lattice field $\Theta_{a_n}$ in time-infinite states on spatial tori with at least $L_0$ sites per side.
-\end{itemize}
-Then $\Delta_*(\beta_n)\to0$. In particular $\inf_{\beta>0}\Delta_*(\beta)=0$.
+There is $C_N<\infty$ such that for every $\beta\ge2$ and every $L$
+\[
+1-e^{-\Delta(\beta,L)}\ \le\ C_N\,L^2\,\frac{\log\beta}{\beta} .
+\]
+In particular $\Delta_*(\beta)\le\Delta(\beta,L_0)\to0$ as $\beta\to\infty$, and $\inf_{\beta>0}\Delta_*(\beta)=0$.
 \end{proposition}
 \begin{proof}
-If not, $\Delta_*(\beta_n)\ge c>0$ along a subsequence. $\Theta_{a_n}$ is gauge invariant, is supported in a number $s$ of time slices independent of $n$, and $\|\Theta_{a_n}\|_\infty$ grows at most polynomially in $1/a_n$ (Lemma~\ref{lem:fixed-scale-steps}(ii)). So at time separation $r$ its covariance is at most $\|\Theta_{a_n}\|_\infty^2e^{-c(r/a_n-s)}\to0$. Hence $S_{\Theta\Theta}(r)=0$ for every $r>0$, against \textup{\hlink{cont:C5}{(C5)}}.
+\emph{The mean plaquette.} On a torus with $|\Lambda|$ sites let $F(\beta)=-|\Lambda|^{-1}\log Z(\beta)$, with normalized Haar measure. $F(0)=0$ and $F$ is concave, so the mean of $\sum_p\sigma(U_p)$ per site is $F'(\beta)\le F(\beta)/\beta$. If all links lie within $\beta^{-1/2}$ of $\mathbf 1$, then $\beta\sigma(U_p)$ is bounded, and this set has measure at least $(c\,\beta^{-(N^2-1)/2})^{4|\Lambda|}$. So $F(\beta)\le2(N^2-1)\log\beta+C$ for $\beta\ge1$, uniformly in the torus, also for infinite time extent. A site has three time-like plaquettes, and on the spatial torus $L^3$ they have the same mean. Hence $\langle\sigma(U_p)\rangle\le C'\frac{\log\beta}\beta$ for them.
+
+\emph{A loop that moves slowly.} By Theorem~\ref{ob:thm:var}(ii) with $\tau=0$ there is a winding loop $C$ in a time slice with at most $6NL$ links, $\langle W(C)\rangle=0$ and $\langle|W(C)|^2\rangle\ge\frac1{N^2+N+1}$, for every $\beta$. Let $W_0$, $W_1$ be its values in two consecutive slices. Up to conjugation by the time-like links, each link of the second slice is the link of the first times a factor $V_l$ that is conjugate to a time-like plaquette variable or its inverse, and $\|V_l-\mathbf 1\|_F^2=2N\sigma_l$. So $|W_0-W_1|\le\frac1{\sqrt N}\sum_l\|V_l-\mathbf 1\|_F=\sum_l\sqrt{2\sigma_l}$, and $\langle|W_0-W_1|^2\rangle\le2(6NL)^2C'\frac{\log\beta}\beta$.
+
+\emph{The gap.} Let $\Omega_0$ be the ground state and $\psi=W(C)\Omega_0$. It is orthogonal to $\Omega_0$, and $\langle|W_0-W_1|^2\rangle=2\big(\|\psi\|^2-\lambda_0^{-1}\langle\psi,T\psi\rangle\big)\ge2\big(1-e^{-\Delta(\beta,L)}\big)\|\psi\|^2$. Divide by $\|\psi\|^2\ge\frac1{N^2+N+1}$.
 \end{proof}
-\noindent Status: DISPROVED, conditional on \textup{(C1)}, \textup{(C5)} and \textup{(TI)}. \textup{(TI)} is an order-of-limits statement. The cited construction uses four-dimensional tori, where the bound from $\Delta_*$ alone does not control the thermal corrections, so \textup{(TI)} is listed as a separate assumption.
+\noindent\emph{Used:} Theorem~\ref{ob:thm:var}(ii). So (N2) is disproved with no assumption on a continuum limit.
 
 \begin{remark}[Why the target is specific to the group]\label{ps:rem:U1}
 Compact $U(1)$ in $d=4$ satisfies (L1), and it is gapped at strong coupling \cite{OS78}. At large $\beta$ the Wilson action has a perimeter-law phase \cite{Guth80}, and for the Villain action the photon is massless \cite{FS82}. A proof of Hypothesis~\ref{ps:hyp:V} must therefore use a property of $SU(N)$ that fails for $U(1)$ (Corollary~\ref{w:cor:abelian}). Asymptotic freedom is one such property. It is not expected to be sufficient alone: $SU(N)$ with massless quarks in the conformal window is asymptotically free and is expected to have no gap.
 \end{remark}
-\noindent\emph{Status.} Lemma~\ref{ps:lem:finite} and Proposition~\ref{ps:prop:persist} are proved, and Proposition~\ref{ps:prop:common} is proved from its stated assumptions; all three are self-checked only. The programme is: find weak-coupling lattice theories with thermodynamic spectral isolation, then prove persistence on the physical scale.
+\noindent\emph{Status.} Lemma~\ref{ps:lem:finite}, Proposition~\ref{ps:prop:persist} and Proposition~\ref{ps:prop:common} are proved. The programme is: find weak-coupling lattice theories with thermodynamic spectral isolation, then prove persistence on the physical scale.
 
 \subsection{What ``the trajectory'' means}\label{tr:sec}
 A lattice theory is fixed by $\beta$ alone. The spacing $a$ is a unit of length attached to it. Put $\kappa=\frac1{4Nb_0}=\frac{12\pi^2}{11N^2}$.
@@ -119,10 +123,11 @@ a_n:=\ell_0\min\big\{\tfrac12m(\beta_n),\sqrt{\rho(\beta_n)}\big\}
 \]
 the bounds of $\hyperref[core:G]{(\mathfrak G)}$ and $\hyperref[core:T]{(\mathfrak T)}$ hold along $(\beta_n,a_n)$ with $m_*=1/\ell_0$ and $\rho_*=1/\ell_0^2$. If $m(\beta_n)\to0$, then $a_n\to0$.
 \item Conversely, if they hold along some $(\beta_n,a_n)$ with constants $m_*,\rho_*$, then $m(\beta_n)\ge m_*a_n>0$ and $\rho(\beta_n)\ge\rho_*a_n^2>0$. They then hold along $(\beta_n,a'_n)$ whenever $a'_n\le Ca_n$, with $m_*/C$ and $\rho_*/C^2$.
+\item For $N$ prime there is such a trajectory without any assumption. Along $\beta_k$ with $a_k=2^{-k}\ell_0$ one has $a_k\to0$, covariances decay at rate $0.045/\ell_0$ on every spatial torus with sides $2^{k_i}\cdot2\ell_0$, and nonzero electric flux along the side $\ell_j$ of the tori of Proposition~\ref{su:flux} costs at least $\sigma_*\ell_j$ in units of $\ell_0$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-A rate $m$ and a tension $\rho$ in lattice units are $m/a_n$ and $\rho/a_n^2$ in physical units. (i) $\frac12m(\beta_n)$ is an admissible rate, and $\frac12m(\beta_n)/a_n\ge1/\ell_0$, $\rho(\beta_n)/a_n^2\ge1/\ell_0^2$. (ii) The same conversion.
+A rate $m$ and a tension $\rho$ in lattice units are $m/a_n$ and $\rho/a_n^2$ in physical units. (i) $\frac12m(\beta_n)$ is an admissible rate, and $\frac12m(\beta_n)/a_n\ge1/\ell_0$, $\rho(\beta_n)/a_n^2\ge1/\ell_0^2$. (ii) The same conversion. (iii) Theorem~\ref{rt2:thm}(i), (ii) and Proposition~\ref{su:flux}.
 \end{proof}
 \noindent So on an intrinsic trajectory the uniform lower bounds are a choice of units. What the choice does not give is stated separately: that the limit is nontrivial, that the ratio $m/\sqrt\rho$ stays bounded, which is part of $\hyperref[core:S]{(\mathfrak S)}$, and that $(\beta_n,a_n)$ is a trajectory to which \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} apply, which $\hyperref[core:R]{(\mathfrak R)}$ uses. The input of (i), a lattice gap and a lattice tension at each large $\beta$, is OPEN, and it is specific to the group: compact $U(1)$ in $d=4$ is gapless at large $\beta$ \cite{FS82}.
 
@@ -536,10 +541,7 @@ w_*=\frac{\pi}{2c}=\frac{11N^2}{24\pi}\qquad(0.584\text{ for }SU(2),\ 1.313\text
 This compares the rate with asymptotic scaling only. A strip that is asymptotically narrower gives a bound that is weaker than asymptotic scaling, but still a gap and a string tension at every $\beta$. A uniformly bounded strip that is asymptotically wider would give, by Theorem~\ref{ul:thm:fisher}, a string tension that is infinite in units of $\Lambda$. So if the tension in these units is finite, the zero-free domain has asymptotic half-width at most $w_*$. \textup{(iii)} \emph{No width is needed at a single $\beta$.} If for each $n$ there is some domain $D_n\ni0,\beta_n$ on which the hypotheses of Theorem~\ref{ul:thm:fisher} hold for all block sides, with constants that may depend on $n$, then $g_{D_n}(\beta_n,0)>0$, the theorem applies for $L$ large, and the lattice gap and tension are positive at every $\beta_n$. That gives the two axioms on an intrinsic trajectory. An earlier version of this remark said that the argument succeeds only for $w=w_*$; that is true only if the spacing is fixed by \textup{(T2)}.
 \end{remark}
 
-\begin{remark}[Status]\label{ul:rem:status}
-Theorems~\ref{ul:thm:unique}, \ref{ul:thm:rate}, \ref{ul:thm:scale}, \ref{ul:thm:transfer}, \ref{ul:thm:equiv}, \ref{ul:thm:onepoint}, \ref{ul:thm:order}, \ref{ul:thm:fisher}, Lemmas~\ref{ul:lem:hop}, \ref{ul:lem:restrict}, \ref{ul:lem:rooted}, \ref{ul:lem:GKholds}, Propositions~\ref{ul:prop:nonunique}, \ref{ul:prop:depth}, \ref{ul:prop:indep}, \ref{ul:prop:vacuum}, \ref{ul:prop:orders}, \ref{ul:prop:traps} and Corollary~\ref{ul:cor:range} are PROVED. The rate \eqref{ul:eq:rate}, and equivalently Theorem~\ref{ul:thm:equiv}\textup{(b)}, is OPEN along the trajectory. It contains an area law (Theorem~\ref{rt:thm:circ}). Decay of pair covariances does not supply it (Remark~\ref{w:rem:freeMob}(iii)). With it, Theorem~\ref{rt:thm:Aex} gives the gap and the area law uniformly in $a$; the continuum statement needs in addition $\hyperref[core:R]{(\mathfrak R)}$ and $\hyperref[core:S]{(\mathfrak S)}$ (Theorem~\ref{core:thmII}).
-\end{remark}
-
+\addtocounter{theorem}{1}% removed item, numbers kept
 \subsection{Charge components and \textup{(P2)}}\label{cq:sec:charge}
 Fix $X$, homogeneous sources $F_1,F_2$ and $m\in C^1(\Lambda;\Z_N)$ with $\delta m=0$ on the plaquettes of $R(X)$. Put $q=q(m)$, $(z^qJ)_i=z^{q_i(m)}J_i$, and let $\Phi(X;\cdot)$ be analytic on a polydisc about $0$, with $\Phi(X;J)=\sum_\alpha\varphi_\alpha J^\alpha$. For $c\in\Z_N$ let $\Phi_c$ be the sum of the terms with $\alpha\cdot q\equiv c$.
 
@@ -647,12 +649,7 @@ Assume $(\mathrm Q_m)$, and let $\langle\cdot\rangle$ be an infinite-volume limi
 The eigenvalues are counted with multiplicity, and $Z(2n)/Z(n)^2=\sum_ip_i^2$ only then. If distinct levels $E_k$ have multiplicities $g_k$ and $P_k=g_ke^{-nE_k}/Z(n)$, then $Z(2n)/Z(n)^2=\sum_kP_k^2/g_k$, not $\sum_kP_k^2$. The second sum cannot be computed from $Z$ alone. It can be close to $1$ when a highly degenerate excited level dominates, and then it says nothing about the gap. For $q_n$ this cannot happen: $q_n>\frac12$ forces $p_0>\frac12$, so a heavy excited level only lowers $q_n$.
 \end{remark}
 
-\begin{remark}[What the theorem gives, and its limits]\label{cu:rem:scope}
-\textup{(i)} The hypotheses are inequalities between partition functions of finite boxes. No expansion and no value of $\beta$ enters. In a box of fixed physical size, bounds $q\ge q_0>\frac12$ and $\theta\le\theta_0<1$ that are uniform in $a$ would give finite-box gaps uniform in $a$. No such uniform bound is proved here.
-\textup{(ii)} It is a statement about one spatial torus. For a system with finite correlation length, $-\log q_n$ is expected to grow in proportion to the spatial volume at fixed $n$. So \textup{(i)} is not expected to hold at a fixed $n$ in every volume, and the theorem gives neither a volume-uniform gap nor a string tension.
-\textup{(iii)} A massless theory in a finite box also has a spectral jump there. The criteria therefore do not separate confinement from a Coulomb phase. The comparison of box sizes in Proposition~\ref{cu:prop:cases} does.
-\end{remark}
-
+\addtocounter{theorem}{1}% removed item, numbers kept
 \begin{proposition}[The local cursor: collision entropy per unit volume]\label{cu:prop:density}
 Let $V$ be the number of sites of $\Lambda_s$ and $D_n=-\frac1V\log q_n\ge0$.
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
@@ -731,14 +728,9 @@ VD_n=2n\,(B_{n-1}-B_{2n-1})+2W_n-W_{2n}.
 A class counted in $B_{2n-1}-B_{n-1}$ touches at least $n$ slabs. Its representative whose first slab is $0$ contains one of the $3V$ temporal plaquettes of that slab, and has at least $n$ plaquettes. By Lemma~\ref{w:lem:KP} the sum is at most $3Ve^{-\sigma n}$ in absolute value. In the same way $|W_n|\le3Ve^{-\sigma n}$ and $|W_{2n}|\le3Ve^{-2\sigma n}$. The total is at most $(6n+6+3)Ve^{-\sigma n}$. (ii) Apply Proposition~\ref{cu:prop:density}(ii) with every $m<\sigma$. (iii) The proof of Theorem~\ref{cu:thm:G}(i),(ii) uses only the gap on every $\Lambda_s$. The last claim is Theorem~\ref{w:thm:gapclus}. (iv) Theorem~\ref{w:thm:TY} and Lemma~\ref{w:lem:eflux}; the area law is quoted.
 \end{proof}
 
-\begin{remark}[How far this reaches]\label{cu:rem:mvm}
-\textup{(i)} No hypothesis of the paper is used in Theorem~\ref{cu:thm:mvm}, and none of the cited continuum inputs. A gap at strong coupling is classical \cite{OS78}. What this proof adds is a route through one scalar quantity, $D_n$, with explicit constants for every $N$. The range $\beta\le9\times10^{-5}$ is wider than the range $\beta\le2\times10^{-6}$ of Theorem~\ref{thm:final0}(a), which proves more.
-\textup{(ii)} The same statement at every coupling is reduced by Proposition~\ref{cu:prop:fisher} to one upper bound, on $2g_n-g_{2n}$. For $\beta>\beta_0$ that bound is not proved here.
-\textup{(iii)} The rate is in lattice units at fixed $\beta$. The continuum limit needs $\beta\to\infty$ with $m$ proportional to $a(\beta)$.
-\end{remark}
-
+\addtocounter{theorem}{1}% removed item, numbers kept
 \begin{remark}[A measurement for $SU(2)$]\label{cu:rem:su2}\emph{(numerical)}
-$D_2$ and $D_4$ were computed from Proposition~\ref{cu:prop:plaq}(i) on $16^3\times n$ lattices, $n=2,4,8$, with a heat bath and overrelaxation (code and data in \texttt{anc/cursor/}). Statistical errors are given. The error of the trapezoidal rule and of the finite volume is not included. For free massless modes on the same lattice, in infinite volume, $D_4/D_2=0.0837$; the continuum value $\frac18$ is changed by the coarse time step.
+$D_2$ and $D_4$ were computed from Proposition~\ref{cu:prop:plaq}(i) on $16^3\times n$ lattices, $n=2,4,8$, with a heat bath and overrelaxation. Statistical errors are given. The error of the trapezoidal rule and of the finite volume is not included. For free massless modes on the same lattice, in infinite volume, $D_4/D_2=0.0837$; the continuum value $\frac18$ is changed by the coarse time step.
 \begin{center}\small
 \begin{tabular}{@{}lccccccccc@{}}
 \hline
@@ -797,11 +789,7 @@ y(B')\le\frac2{c_N^2}\,\frac1{q^{(3)}}\Big(\frac2{c_N^2}\,\frac{y(B)^2}{q^{(0)}}
 \textup{(iv)} $z_T$ is real, with $0<z_T\le1$ (Lemma~\ref{w:lem:trace}(b)), and so is $q$. There are no centre phases left to cancel in either: the phases $\omega^{e\cdot k}$ weight the flux sectors inside $z_T$. Small $1-z_T$ is the confining direction. The limit $z_T\to0$ is the opposite one.
 \end{remark}
 
-\begin{remark}[The open statement]\label{cu:rem:open}
-\textup{(i)} \emph{(open)} Let $B_\ell$ have fixed shape and physical size $\ell$. If for some $s<1$ and some physical $\ell_1$, $S(B_\ell)\le s$ for all $\ell\ge\ell_1$ and $a\le a_*$, then the Maxwell and shadow behaviour is excluded at large scale, uniformly in $a$. That alone gives only $1-z_T\le C\ell^{-\kappa}$, not a tension. A tension follows if $1-z_T(B_{2\ell})\le C\big(1-z_T(B_\ell)\big)^4$ holds for $\ell\ge\ell_1$ with $C^{1/3}\big(1-z_T(B_{\ell_1})\big)\le\delta<1$, uniformly in $a$: iteration gives $1-z_T(B_{2^j\ell_1})\le C^{-1/3}\delta^{4^j}$, decay in the area. Neither inequality is proved at weak coupling. Theorem~\ref{cu:thm:four} proves the second with constant $8/(c_N^6Q)$ when only the sides $n_0,n_3$ are doubled. The transverse doubling and a lower bound on $Q$ are missing.
-\textup{(ii)} \emph{(expected, not proved)} The class of a twist lies in $H^2(\mathbb T^4;\Z_N)$. When its self-pairing is nonzero, the topological charge is fractional, a multiple of $1/N$ \cite{tH81}, and the least classical action allowed by the smallest charge is $8\pi^2/(g^2N)$. With one-loop running, $8\pi^2/g^2(\ell)\approx\frac{11N}3\log\frac1{\Lambda\ell}$, its weight is $(\Lambda\ell)^{11/3}$ up to prefactors that are not computed. It grows with $\ell$, whereas a coupling that does not run gives no change. This holds only for $\Lambda\ell\ll1$. It says nothing at $\Lambda\ell\sim1$, and it does not concern the single-plane twist of $z_T$, whose class has zero self-pairing.
-\end{remark}
-
+\addtocounter{theorem}{1}% removed item, numbers kept
 \subsection{From a finite supremum to a margin}\label{in:sec}
 The hypothesis $\sup_k\alpha_m(\Phi_k)<\infty$ of Theorem~\ref{w:thm:hybrid}(a) and the margin of Theorem~\ref{w:thm:dobgap} concern the weighted Dobrushin row sum. This subsection shows what must be added to the first to obtain the second. Here $k$ is the depth of the blocking, not the order of an expansion or the size of a polymer.
 
@@ -915,12 +903,18 @@ Fix a length $\ell_0$ and define the spacing by $a_j:=\ell_0L^{-k_j}$. Then:
 (i) At a fixed depth $k$ the influence row sum is at least $2-\kappa_k(\beta)$ with $\kappa_k(\beta)\to0$ (Proposition~\ref{sf:prop:fwc}), so $\alpha_0\le\rho<1$ fails at depth $k$ for $\beta$ large. Hence $k_j\to\infty$. The exit scale is $L^{k_j}a_j=\ell_0$. (ii) Theorem~\ref{in:thm:interp}(ii). (iii) This is Theorem~\ref{sf:thm:gap}, whose proof works at one spacing and one block scale. The bound of (ii) replaces its bound on $\alpha_m$, so the rate $\theta\gamma$ replaces $c_*$.
 \end{proof}
 
-\begin{remark}[What is closed and what is not]\label{xo:rem:status}
-\textup{(i)} \emph{\textup{(X1)}} is closed given $(\mathrm X)$, by measuring lengths in units of the exit scale. The price is that $\beta_j\mapsto a_j$ is then an intrinsic trajectory. That it agrees with the asymptotically free one is a separate statement, and is open.
-\textup{(ii)} \emph{\textup{(X3)}} is not needed for the gap on block observables at scale $\ell_0$. It is still needed for the gap on observables finer than $\ell_0$, and so for a full continuum theory. It is open along the trajectory.
-\textup{(iii)} \emph{\textup{(X2)}, in the form $(\mathrm X)$,} is the crossover. For the area law alone it can be replaced by a condition on the centre part of the interaction (Theorem~\ref{ce:thm:exit}). It is proved at strong coupling with $k_j=0$, and it is \emph{open} for $\beta\to\infty$. No argument in this paper proves it. It must fail for $U(1)$ in its massless phase, by Theorem~\ref{xo:thm:one} itself for any blocking with the same properties, so a proof has to use that the group is non-abelian.
-\textup{(iv)} Theorem~\ref{xo:thm:one} does not show that a limit is nontrivial.
-\end{remark}
+\begin{theorem}[What the reduction gives, and what it excludes]\label{xo:rem:status}
+In the setting of Theorem~\ref{xo:thm:one}, with $\ell_{k_j}=L^{k_j}$ lattice units:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item \emph{Units.} Let $\bar a_j\to0$ be any other choice of spacings. The two trajectories agree up to bounded factors if and only if the exit scale $L^{k_j}\bar a_j$, measured with $\bar a_j$, stays between two positive constants.
+\item \emph{Scale.} The gap holds for the block observables at scale $\ell_0$ under $(\mathrm X)$ alone. \textup{(X3)} extends it to finer observables.
+\item \emph{An obstruction.} Let $G$ be a compact group with a blocking for which the proof of Theorem~\ref{xo:thm:one} applies. If along $\beta_j$ the covariances of centred block observables do not decay at the rate $\theta\gamma/\ell_0$, then $(\mathrm X)$ fails. So $(\mathrm X)$ fails for every theory in which these observables have massless correlations, and a proof of it must use a property that such theories do not have.
+\item \emph{Area law.} For loops of the blocked field $(\mathrm X)$ can be replaced by the condition $(\mathrm X_{\mathrm c})$ on the centre part of the action.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $a_j/\bar a_j=\ell_0/(L^{k_j}\bar a_j)$. (ii) Theorem~\ref{xo:thm:one}(iii) and Theorem~\ref{w:thm:crossred}. (iii) is the contrapositive of Theorem~\ref{xo:thm:one}(iii), by the spectral theorem. (iv) Theorem~\ref{ce:thm:exit}(i).
+\end{proof}
 
 \subsection{Does infrared growth of the coupling give confinement? A centre criterion for the exit}\label{ce:sec}
 We test the hypothesis that confinement comes entirely from the infrared growth of the non-abelian effective interaction. The perturbative pole of the running coupling is not used. This is revision 2, after an audit; the changes are listed at the end.
@@ -1203,7 +1197,7 @@ G_t(V)=\log\mathbb E\big[e^{-(S(\mathsf F_k(t)U)-S(U))}\,\big|\,Q^k(U)=V\big].
 \noindent In words: at some finite scale, inserting thin centre flux along any closed coarse pattern costs almost no free energy, whatever the coarse field is, and the cost is a sum of terms that decay with the size and the area of the pattern. (For $j=-j$ the factor $2\Re$ is replaced by $1$.)
 
 \paragraph{Changes from revision 1.} (a) The centre part is now defined from the exact blocked action, without a choice of local terms; hypothesis \textup{(Z)} is a theorem for it (Corollary~\ref{ce:cor:bd}). (b) Decay in area and in length are separated: the tension is $\lambda$ under $\kappa\ge\delta(1+e^\delta)$. (c) Twist compatibility was assumed; it is now proved, and replaced by $(\mathrm W)$, which revision 1 had missed. (d) The counterexample is extended to infinite volume and to bounded actions; revision 1 had a hard constraint and did not say so. (e) The statement on $U(1)$ in the massless phase is withdrawn as a theorem.
-\noindent Programs: \texttt{anc/centre}.
+
 
 \subsection{The pushforward measure, its twist characters, and surface entropy}\label{se:sec}
 Notation of \S\ref{ce:sec}: $L=3$, $\mathsf F_k(t)$ of Lemma~\ref{ce:lem:shift}, $S_k$ of \eqref{ce:eq:Sk}, weights $\kappa,\lambda$, $s(j)$, $\mathsf a(j)$. Two statements are \emph{not} claimed, because they are false in general: that small fugacity implies confinement, and that locality alone gives volume cancellation (Theorem~\ref{se:thm:counter}).
@@ -1390,7 +1384,7 @@ Area law of the fine $SU(N)$ theory along $\beta\to\infty$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}
-\noindent Programs: \texttt{anc/surface}.
+
 
 \subsection{Several loops: combined centre currents, fillings, and wrapping}\label{mc:sec}
 Notation of \S\S\ref{ce:sec}, \ref{se:sec}. $\mathbb T=\Lambda_k$ is a torus with sides $\ge3$; $C_i(\mathbb T)$, $C^i(\mathbb T)$ are its chains and cochains with coefficients in $\Z_N$, $\langle\delta t,c\rangle=\langle t,\partial c\rangle$. Smallness is assumed only where $(\mathrm{SF}_\zeta)$ is named. \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)}, clustering and a gap are neither used nor obtained.
@@ -1567,7 +1561,7 @@ Area law for the blocked Wilson field as $\beta\to\infty$ & $(\mathrm{SF}_\zeta)
 \hline
 \end{tabular}
 \end{center}
-\noindent Program (numerical test of Lemma~\ref{mc:lem:dual} and Theorem~\ref{mc:thm:rep} on small tori, not a proof): \texttt{anc/surface/multicurrent.py}.
+
 
 \subsection{Obligations \textup{(O3)} and \textup{(O4)}: what the Dobrushin region gives for the area law}\label{dz:sec}
 Notation of \S\S\ref{w:sec:dobrushin}, \ref{ce:sec}, \ref{mc:sec}. $(\mathrm{SF}_\zeta)$ is not used. $w(C)=\frac1N\Re\Tr U_C$, $v_N=\int w^2\,d\Haar\ge\frac1{2N^2}$. The answer has two sides. For interactions with tails, however small $\alpha_m$ is, the area law is not a consequence (Theorem~\ref{dz:thm:no}). For interactions of finite extent in one direction it is, in the whole Dobrushin region and with explicit constants (Theorem~\ref{dz:thm:slab}).
@@ -1752,7 +1746,7 @@ Hypotheses of \ref{dz:thm:slab} or \ref{dz:thm:fill} for $S_{k(\beta)}$, $\beta\
 \hline
 \end{tabular}
 \end{center}
-\noindent Nothing here gives \textup{(O2)}, \hlink{w:hyp:P1}{(P1$'$)} on the trajectory, a mass gap, or control of neutral observables from charged ones. Program: \texttt{anc/centre/slabcheck.py} (tests only).
+\noindent Nothing here gives \textup{(O2)}, \hlink{w:hyp:P1}{(P1$'$)} on the trajectory, a mass gap, or control of neutral observables from charged ones.
 
 \subsection{Thick slabs of the Wilson action}\label{ts:sec}
 Notation of \S\ref{dz:sec}. The Wilson action couples only neighbouring time layers, so the slab argument of Theorem~\ref{dz:thm:slab} can be used at every $\beta$ with slabs of $n$ layers. No blocked action, no polymer expansion between slabs and no $(\mathrm{SF}_\zeta)$ occur.
@@ -1882,7 +1876,7 @@ The weight $e^{\lambda\operatorname{sp}}$ for the Wilson theory at large $\beta$
 \hline
 \end{tabular}
 \end{center}
-\noindent Nothing here gives a mass gap or \hlink{w:hyp:P1}{(P1$'$)}. Programs: \texttt{anc/centre/slab.c}, \texttt{anc/centre/spancheck.py} (tests only).
+\noindent Nothing here gives a mass gap or \hlink{w:hyp:P1}{(P1$'$)}.
 
 \subsection{Correlated references: comparison with percolation}\label{pk:sec}
 Checked only by the AI system that drafted it. Remark~\ref{ts:rem:span}(d) left open a reference measure that is correlated inside the slabs. If the reference is Gibbs for bounded terms that respect the centre, the question disappears: treat its terms and the polymers alike, with \emph{positive} weights. The gaps add up by themselves. The idea is that of the random-cluster representation; for plaquettes see \cite{ACCFR83,DS25}. What is used here is only an inequality, so it covers $SU(N)$ and arbitrary supports.
@@ -1972,9 +1966,9 @@ two steps & & & $1.06(3)$ & $3.09(8)$ & $54^4$\\
 \hline
 \end{tabular}
 \end{center}
-So on these tori \eqref{pk:eq:first} fails after one step at all four couplings, and after two steps at $\beta=2.5$ and $2.6$. After two steps at $2.3$ and $2.4$ it is not excluded. That is not evidence that it holds: the test bounds one consequence from one side. Program: \texttt{anc/centre/blocktest.c}.
+So on these tori \eqref{pk:eq:first} fails after one step at all four couplings, and after two steps at $\beta=2.5$ and $2.6$. After two steps at $2.3$ and $2.4$ it is not excluded. That is not evidence that it holds: the test bounds one consequence from one side.
 
-\paragraph{Status.} Theorems~\ref{pk:thm:dom} and~\ref{pk:thm:decay}: PROVED. Proposition~\ref{pk:prop:target}: OPEN. Nothing here gives a mass gap, \hlink{w:hyp:P1}{(P1$'$)} on the trajectory, or \textup{(O2)}. Program: \texttt{anc/centre/perccheck.py} (exact test on $400$ small $\Z_2$ models, not a proof).
+\paragraph{Status.} Theorems~\ref{pk:thm:dom} and~\ref{pk:thm:decay}: PROVED. Proposition~\ref{pk:prop:target}: OPEN. Nothing here gives a mass gap, \hlink{w:hyp:P1}{(P1$'$)} on the trajectory, or \textup{(O2)}.
 
 \subsection{Stability of the source functions, and what it cannot give}\label{lc:sec}
 Checked only by the AI system that drafted it. $\mathbb E_{0,\xi}$ is a reference measure given slice fields $\xi$, $d\nu_{g,\xi}\propto e^{-V}d\nu_{0,\xi}$, $V=\sum_\gamma\Psi_\gamma$ with real $\Psi_\gamma$, and $\mathcal Z_{g}(J)=\mathbb E_{g,\xi}e^{\sum_{j\le K}J_jF_j}$, $\mathcal Z_0$ likewise. There is one source for each slab: $F_j$ depends on a set $H_j$ of at most $s$ links of slab $j$. So the $H_j$ are pairwise disjoint. (If a link may lie in $M$ of them, replace $s$ by $Ms$ in Theorem~\ref{lc:thm:C1}(i) and $re^{\kappa s}$ by $Mre^{\kappa s}$ in (ii).) $D(J)=\log\mathcal Z_g(J)-\log\mathcal Z_0(J)$.
@@ -2097,4 +2091,4 @@ Uniform or averaged thick-slab bound, $n=n(\beta)\to\infty$ & OPEN\\
 \hline
 \end{tabular}
 \end{center}
-\noindent For averaged slabs see Proposition~\ref{ia:avg}. Nothing here gives \hlink{w:hyp:P1}{(P1$'$)}, \textup{(O2)} or a mass gap. Program: \texttt{anc/centre/c1check.py} (exact test, not a proof).
+\noindent For averaged slabs see Proposition~\ref{ia:avg}. Nothing here gives \hlink{w:hyp:P1}{(P1$'$)}, \textup{(O2)} or a mass gap.

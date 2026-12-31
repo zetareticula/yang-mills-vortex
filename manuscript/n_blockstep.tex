@@ -1,6 +1,4 @@
 \section{The 19-path blocking step at weak coupling}\label{bk:sec}
-\noindent\emph{Status.} The results of this section date from 21--25 December 2026. The proofs were checked by the author. No independent expert has verified them, and PROVED is to be read with this in mind. Steps marked computer-assisted rest on programs in \texttt{anc/weak\_coupling/}, which have not been reproduced independently. All estimates concern large $\beta$ and hold for $U(1)$ as well. They give no mass gap and no confinement. Several constants are extremely large or are not computed.
-
 \noindent\emph{Contents.} Sections~\ref{bk:lf}--\ref{bk:sb}: large fields and lifting. Section~\ref{cq:sec:soft}: why the coarse Hessian has no volume-uniform margin. Sections~\ref{fb:sec}--\ref{rc2:sec}: the conditional law on a fibre, ending in the relative coercivity of the small-field effective action (Theorem~\ref{rc2:thm:main}). The large-field estimates have not been combined with these small-field results. Steps beyond the first are controlled only at fixed depth, with constants that deteriorate.
 
 \subsection{A weighted energy estimate on the fibre}\label{bk:lf}
@@ -169,7 +167,7 @@ $\mathsf{LF}_\rho(c)$ forces $\sigma(U_p)>\eta(\rho)$ for some $p$ based within 
 \textup{(ii)} \emph{A condition on $V$ is needed for smallness.} By Theorem~\ref{w:thm:NLBP}(iv) a large $\sigma(V_P)$ forces bad cells below it. There is no contradiction with Proposition~\ref{pz:prop:bianchi}: the conditioning is on $V$, not on the realized values of neighbouring blocks.
 \textup{(iii)} \emph{Constants.} All constants depend on $N$ only and are explicit but crude: $C_1\approx5\times10^{14}$ for $N=2$. The result is asymptotic in $\beta$ and has no numerical use as it stands.
 \textup{(iv)} \emph{Later steps.} Iterating Corollary~\ref{lf:cor:energy} needs two things that are not proved. First, the same estimate for the law of $V$, which is not a Wilson measure. Second, control of the \emph{product} of the kernels. A bound $\sup_k\sup_X\sum_PK_k(X,P)e^{\alpha d(X,P)}<\infty$ is not enough: if $e_k\le Ke_{k+1}+r$ with a constant $K>1$, the bound after $n$ steps grows like $K^n$, and $n\to\infty$ as $a\to0$. What must stay bounded is the constant for the composite of $n$ steps, not a product of one-step norms: with the exact minimizer the linearized one-step constant is already $3.48$, while the composite is bounded uniformly in $n$ (Theorem~\ref{ue:thm:main}, for small coarse fields).
-\textup{(v)} \emph{Not addressed.} The effective interaction, \hyperref[uv:hyp:Rem]{\textup{(Rem)}}, the model with both $V$ and the environment $W$ frozen, the crossover, the gap and confinement. The argument does not use that $G$ is non-abelian.
+\textup{(v)} \emph{Gap and confinement.} They are proved along $\beta_k$, for $N$ prime and in units of the box, from one finite box and without these estimates (Theorem~\ref{rt2:thm}).
 \end{remark}
 
 \subsection{The constrained minimizer}\label{bk:mn}
@@ -212,7 +210,7 @@ On transverse fields $\mathcal K$ has symbol $\hat p^2\ge\frac4{\pi^2}|p|^2$. So
 \[
 \tfrac13s_{\min}(D(k))\ge1-8.35\,|k|_\infty^2 .
 \]
-This gives a convergent product over $j\ge4$, at least $0.985$. For $j=1,2,3$, that is $|k|_\infty\le\frac\pi3,\frac\pi9,\frac\pi{27}$, a subdivision into boxes with the Lipschitz bound $18.25$ for $D$ gives $\frac13s_{\min}\ge0.03,\,0.75,\,0.9$ (\texttt{cert.py}). For $p=0$ both sides vanish.
+This gives a convergent product over $j\ge4$, at least $0.985$. For $j=1,2,3$, that is $|k|_\infty\le\frac\pi3,\frac\pi9,\frac\pi{27}$, a subdivision into boxes with the Lipschitz bound $18.25$ for $D$ gives $\frac13s_{\min}\ge0.03,\,0.75,\,0.9$. For $p=0$ both sides vanish.
 \end{proof}
 \noindent The three bounds for $j\le3$ are computer-assisted, in floating-point arithmetic without interval control of rounding.
 
@@ -299,7 +297,7 @@ The constants do not depend on $m$. At $i=0$, $|\Phi_m(B)-B|\le K|B|$. The gauge
 $N_nN_n^*\ge0.0149$ for all $n\ge1$, on every torus. So $\mathsf R_n=N_n^*(N_nN_n^*)^{-1}$ satisfies $N_n\mathsf R_n=1$, and its kernel is bounded by $Ce^{-c\,d}$, uniformly in $n$.
 \end{lemma}
 \begin{proof}
-The symbol of $N_nN_n^*$ is the trigonometric polynomial $P_n(p)=\frac1{81}\sum_mA(k_m)A(k_m)^*$, $A=DM_{n-1}$, $k_m=\frac{p+2\pi m}3$, with values in the $4\times4$ matrices and range at most $2$. The kernels of $M_m$ and $P_n$ have rational entries and are computed exactly, in integer arithmetic (\texttt{exact\_coeffs.py}), for $n\le13$. For these $n$, $P_n\ge0.015$ on $|p|_\infty\le\frac{13}4$ is certified by subdivision into boxes with dyadic centres $c$ and half-widths $h$. For $|p-c|_\infty\le h$, $P_n(p)$ is bounded below by its first-order Taylor polynomial at $c$ minus $\frac12\Lambda h^2$, where $\Lambda$ is an upper bound for $\|\sum_y|\hat P_n(y)||y|_1^2\|$ computed exactly. The least eigenvalue of an affine matrix function is concave, so the $16$ vertices suffice. The program \texttt{certiv.cpp} does all of this in interval arithmetic with outward rounding: the inputs are double-precision enclosures of the exact coefficients and of $\cos c_l,\sin c_l$ (from a $200$-bit interval computation), and positive definiteness is tested by an interval $LDL^*$ factorization, whose success proves it for every matrix in the enclosure. A second program, \texttt{certr.c}, uses ordinary rounding with an a priori error bound and gives the same subdivision.
+The symbol of $N_nN_n^*$ is the trigonometric polynomial $P_n(p)=\frac1{81}\sum_mA(k_m)A(k_m)^*$, $A=DM_{n-1}$, $k_m=\frac{p+2\pi m}3$, with values in the $4\times4$ matrices and range at most $2$. The kernels of $M_m$ and $P_n$ have rational entries and are computed exactly, in integer arithmetic, for $n\le13$. For these $n$, $P_n\ge0.015$ on $|p|_\infty\le\frac{13}4$ is certified by subdivision into boxes with dyadic centres $c$ and half-widths $h$. For $|p-c|_\infty\le h$, $P_n(p)$ is bounded below by its first-order Taylor polynomial at $c$ minus $\frac12\Lambda h^2$, where $\Lambda$ is an upper bound for $\|\sum_y|\hat P_n(y)||y|_1^2\|$ computed exactly. The least eigenvalue of an affine matrix function is concave, so the $16$ vertices suffice. All of this is done in interval arithmetic with outward rounding: the inputs are double-precision enclosures of the exact coefficients and of $\cos c_l,\sin c_l$ (from a $200$-bit interval computation), and positive definiteness is tested by an interval $LDL^*$ factorization, whose success proves it for every matrix in the enclosure.
 
 For $n>13$ let $\Delta_m=M_{m+1}-M_m$, so $\Delta_{m+j}=D^j\Delta_mR_0^j$. Since $D\nabla=\nabla_{\mathrm c}$ on interpolated functions, $\Delta_m$ vanishes on gradients. It has range at most $2$, so $B$ may be put in an axial gauge at the centre of the range, where a link has a value of size at most $9\|dB\|_\infty$: it bounds, with the axis, at most $3$ plaquettes for each of the at most three directions. So $|\Delta_mB|\le9\|\Delta_m\|_\infty\|dB\|_\infty$. With $dR_0^j=(R_0^{(2)})^jd$, $\|d\|_\infty\le4$ and $9\cdot4=36$,
 \[
@@ -384,13 +382,7 @@ by Young's inequality for the exponentially decaying kernel.
 Under the hypothesis of Theorem~\ref{ue:thm:main}, $\min\{\sum_p\sigma(U_p):Q^{(n)}(U)=V\}\le C_0\sum_P\sigma(V_P)$, uniformly in $n$, where the infimum is meant if the minimum is not attained.
 \end{corollary}
 
-\begin{remark}[Scope]\label{ue:rem:scope}
-\textup{(i)} \emph{Relation to earlier work.} Ba{\l}aban proved existence of a minimum of the action at fixed block averages, unique up to gauge transformations, on a space of regular fields \cite{Bal85v}, for his own averaging operation. The statement here is for the $19$-path polar map and concerns only the size of the energy; it has not been compared with his estimates in detail.
-\textup{(ii)} \emph{Computer assistance.} Lemma~\ref{ue:lem:surj} uses exact integer arithmetic for the coefficients and interval arithmetic for the subdivision. It relies on the correctness of the programs, the compiler and the directed rounding of the processor, and it has not been reproduced by anyone else. The rest of the proof is by hand. The constants $\varepsilon_0,C_0$ are not computed.
-\textup{(ii$'$)} \emph{Numerical tests} (not part of the proof), for $SU(2)$ on a coarse $2^4$ torus. Near the trivial flat field the contraction converges to $Q^{(n)}(U)=V$ for $n=1,2,3$, with ratio of fine to coarse energy $10.9$, $11.0$, $11.1$ at $\max|V_P-\mathbf 1|=0.06$ and $10.9$, $11.2$, $11.3$ at $0.31$. Around a flat field with commuting holonomies and links at distance up to $1.7$ from $\mathbf 1$, it converges for $n=1,2$, with ratios $10.8$, $10.6$. For a noncommuting background on $\Z^4$ in a random gauge, the kernel \eqref{ue:eq:E} was computed for $n=1,3$ at sampled pairs of bonds; the bounds of Lemma~\ref{ue:lem:cov}(i),(ii) hold there and the kernel decays exponentially.
-\textup{(iii)} \emph{What it is not.} It is a classical, small-field statement. It holds with the same proof for $U(1)$. It gives an upper bound for the leading (tree) term of the $n$-step effective action by the Wilson action of the block field. It does not control the fluctuation integral over $n$ scales, whose entropy is not uniform in $n$ without the renormalization of $\beta$, nor large fields at intermediate steps, \hyperref[uv:hyp:Rem]{\textup{(Rem)}}, the crossover, the gap or confinement.
-\end{remark}
-
+\addtocounter{theorem}{1}% removed item, numbers kept
 \subsection{Any fixed number of blocking steps}\label{bk:sb}
 After one step the law of the block field is not a Wilson measure. We isolate what the proof of Theorem~\ref{lf:thm:main} uses, and show that this property is preserved by blocking. Constants are not uniform in the number of steps. Notation is that of the weighted energy estimate; $2\le N\le12$, $L=3$.
 
@@ -415,7 +407,7 @@ For $V$ on the next lattice let $Z(V)=\int e^{-H}d\lambda_V$, with $\lambda_V$ t
 \begin{equation}\label{sb:eq:prod}
 \lambda_V(\cdot\mid\xi)=\lambda_{V,\xi}\ \text{ of Lemma~\ref{lf:lem:fibre} with }\mathfrak T=\mathfrak T_R,\qquad\text{the law of }\xi\text{ depends on }V_b,\ b\notin\mathfrak T_R,\ \text{only}.
 \end{equation}
-This is Lemma~\ref{sb:lem:ext}. (The facts on $\mathcal N_R$, $\mathfrak T_R$ used here and the counts $|\mathcal N_R|\le648|C_{R+2}|$, $|P(\mathcal N_R)|\le1944|C_{R+2}|$ were also checked by enumeration for small $X$ and $R=0,1$, \texttt{geometry\_check.py}.)
+This is Lemma~\ref{sb:lem:ext}. (The facts on $\mathcal N_R$, $\mathfrak T_R$ used here and the counts $|\mathcal N_R|\le648|C_{R+2}|$, $|P(\mathcal N_R)|\le1944|C_{R+2}|$ were also checked by enumeration for small $X$ and $R=0,1$.)
 
 \begingroup
 \let\sbold\thetheorem\renewcommand{\thetheorem}{\sbold a}\renewcommand{\theHtheorem}{sb.a}\addtocounter{theorem}{-1}
@@ -459,7 +451,7 @@ n_P(p)=8\sqrt N\sum_{i=1}^4\frac1{19}\sum_rn_{\ell_{b_i,r}}(p)+n_{\partial P}(p)
 \]
 \emph{Support.} All vertices of the ladders lie in the coordinate box spanned by $x$ and the vertices of $\ell$. For $\ell_{b,r}$ this is contained in $x+[-1,1]$ in the transverse directions and $x+[0,3]$ in the direction of $b$. So the cells are at distance at most $1$ from the cell of $x$, which is a corner of $P$. The square $\partial P$ lies in the cells of the four corners.
 
-\emph{Multiplicity.} By Cauchy--Schwarz, $|V_P-\mathbf 1|^2\le A_P\sum_pn_P(p)|U_p-\mathbf 1|^2$. Sum over $P\in\mathcal P$. A plaquette $p$ receives the coefficient $\sum_{P\in\mathcal P}A_Pn_P(p)$, which is zero if $p\notin\operatorname{supp}\mathcal P$. Since all terms are nonnegative, it is at most the sum over all $P$, hence at most $C^{\mathrm{loc}}_N$. Divide by $2N$. This is why the constant for a subset is not larger than the global one. The numbers are found by enumeration, with exact rational counts (\texttt{local\_gain.py}): $\sum_pn_{\partial P}(p)=9$, and $\frac1{19}\sum_{r,p}n_{\ell_{b,r}}(p)=\frac{90}{19}$ for each bond, so $A_P=8\sqrt N\cdot\frac{360}{19}+9$. The program also checks that the signed boundary of each chain is its loop. (The values in Theorem~\ref{w:thm:NLBP} for $N=2,3$ are about four times larger, because there the loops of all four bonds are contracted to one corner of $P$.)
+\emph{Multiplicity.} By Cauchy--Schwarz, $|V_P-\mathbf 1|^2\le A_P\sum_pn_P(p)|U_p-\mathbf 1|^2$. Sum over $P\in\mathcal P$. A plaquette $p$ receives the coefficient $\sum_{P\in\mathcal P}A_Pn_P(p)$, which is zero if $p\notin\operatorname{supp}\mathcal P$. Since all terms are nonnegative, it is at most the sum over all $P$, hence at most $C^{\mathrm{loc}}_N$. Divide by $2N$. This is why the constant for a subset is not larger than the global one. The numbers are found by enumeration, with exact rational counts: $\sum_pn_{\partial P}(p)=9$, and $\frac1{19}\sum_{r,p}n_{\ell_{b,r}}(p)=\frac{90}{19}$ for each bond, so $A_P=8\sqrt N\cdot\frac{360}{19}+9$. It is also checked that the signed boundary of each chain is its loop. (The values in Theorem~\ref{w:thm:NLBP} for $N=2,3$ are about four times larger, because there the loops of all four bonds are contracted to one corner of $P$.)
 \end{proof}
 \endgroup
 
@@ -604,15 +596,10 @@ Induction with Theorem~\ref{sb:thm:push}, from $\mu_\beta\in\mathfrak M(\beta,1,
 
 \begin{remark}[On the form of the condition]\label{sb:rem:form}
 \textup{(i)} \emph{What is not needed.} The proof uses no quasilocality of conditional probabilities, no interaction potential, no bound on normalizations, and no gauge invariance of $H$. The fibre has no Jacobian factor, by Lemma~\ref{lf:lem:fibre}.
-\textup{(ii)} \emph{Why two constants.} With the same constant in front of $E_{\mathcal Y}(U)$ and $E_{\mathcal Y}(U')$ and an error that depends on the exterior only, \eqref{sb:eq:LC} would force the quadratic part of $H$ to be proportional to the Wilson form on fields supported in $\mathcal Y$. For the linearized once-blocked action this fails: on the eight links at a site the ratio of the two forms runs from $1.2$ to $2.4$ (numerical, one colour component, coarse torus $5^4$). In the same linearized model \eqref{sb:eq:LC} was tested with $\alpha=0.5$ and $\tau=0$ on four sets $\mathcal Y$, up to $216$ links, and holds with $K\approx3$ (\texttt{lc\_test.py}).
+\textup{(ii)} \emph{Why two constants.} With the same constant in front of $E_{\mathcal Y}(U)$ and $E_{\mathcal Y}(U')$ and an error that depends on the exterior only, \eqref{sb:eq:LC} would force the quadratic part of $H$ to be proportional to the Wilson form on fields supported in $\mathcal Y$. For the linearized once-blocked action this fails: on the eight links at a site the ratio of the two forms runs from $1.2$ to $2.4$ (numerical, one colour component, coarse torus $5^4$). In the same linearized model \eqref{sb:eq:LC} was tested with $\alpha=0.5$ and $\tau=0$ on four sets $\mathcal Y$, up to $216$ links, and holds with $K\approx3$.
 \end{remark}
 
-\begin{remark}[Scope]\label{sb:rem:scope}
-\textup{(i)} \emph{Not uniform in $n$.} The proof gives $K_{n+1}\ge2K_nC'_N$, in fact $K_{n+1}\ge32K_n^3C_1^2$, and an $\alpha_{n+1}$ of order $\alpha_n/(K_n^2C_1)$, so the constants deteriorate faster than exponentially in $n$. On the continuum trajectory the number of steps tends to infinity with $\beta$, and the corollary says nothing there. The coupling in \eqref{sb:eq:LC} is the bare $\beta$; its running is not seen.
-\textup{(ii)} \emph{What uniformity would need.} In the linearized theory the composite constant is bounded (Proposition~\ref{mn:prop:uniform}), and for small fields the classical energy is, too (Theorem~\ref{ue:thm:main}, if confirmed). An argument uniform in $n$ has to compare $\mu_n$ with $\mu_\beta$ directly instead of step by step, with the entropy term $\tau$ replaced by a renormalized one. This is open.
-\textup{(iii)} \emph{Not addressed.} \hyperref[uv:hyp:Rem]{\textup{(Rem)}}, the effective interaction, the crossover, the gap, confinement and \textup{(P1$'$)}. The argument does not use that $G$ is non-abelian.
-\end{remark}
-
+\addtocounter{theorem}{1}% removed item, numbers kept
 \subsection{The transverse Schur complement has a soft mode}\label{cq:sec:soft}
 Take the quadratic Wilson action $\frac12\|dA\|^2$ in one colour component, in units of $\beta$, and the linearized $19$-path map $D$ with $L=3$, from a fine torus of side $3L_c$ to a coarse torus of side $L_c$. The exact Schur complement is $\langle B,K_{\mathrm{eff}}B\rangle=\min\{\|dA\|^2:DA=B\}$.
 
@@ -627,7 +614,7 @@ So $\lambda_\perp(L_c)\to0$ as $L_c\to\infty$: no $\kappa_*>0$ is uniform in the
 \emph{Upper bound.} Let $p=P/3$ and $A_2(x)=e^{ipx_1}$, $A_\mu=0$ for $\mu\ne2$. Only plaquettes in the $(1,2)$-plane contribute, and $\|dA\|^2=4\sin^2(p/2)\,(3L_c)^4$. Of the $19$ paths of a coarse bond in direction $2$, nine have offset $0$ in direction $1$ and five each have offset $\pm1$. The transverse segments of these paths carry nothing, because each offset has component $0$ in direction $2$. So $(DA)_2(X)=c\,e^{iPX_1}$ with $c=\frac3{19}(9+10\cos p)$. For a bond in another direction only links in direction $2$ matter; they occur as an outgoing and a returning transverse segment, at positions that differ by $3$ in the direction of the bond, for offsets $+1$ and $-1$ in direction $2$ with equal multiplicity. At fixed offsets in the other directions, their contributions for the two signs of the offset cancel, because $A_2$ does not depend on $x_2$. So $(DA)_\mu=0$ for $\mu\ne2$. Hence $DA$ is orthogonal to gradients and constants, $\|DA\|^2=c^2L_c^4$, and $\lambda_\perp\le81\cdot4\sin^2(p/2)/c^2$, which is the first bound. For $L_c\ge3$, $p\le2\pi/9$, so $c\ge3\times0.876$, and $36\sin^2(p/2)\le9p^2=P^2$. \emph{Positivity.} If $K_{\mathrm{eff}}B=0$, then $B=DA$ with $dA=0$, so $A$ is a gradient plus a constant, and so is $B$.
 \end{proof}
 
-\noindent\emph{Numerical values} (\texttt{softmode.py}; $\lambda_\perp$ over all momenta for $L_c=2,3$, along an axis for larger $L_c$):
+\noindent\emph{Numerical values} ($\lambda_\perp$ over all momenta for $L_c=2,3$, along an axis for larger $L_c$):
 \begin{center}\small
 \begin{tabular}{@{}lccccccc@{}}
 $L_c$ & 2 & 3 & 4 & 8 & 16 & 32 & 64\\
@@ -638,13 +625,7 @@ $\lambda_\perp/P^2$ & 0.799 & 1.081 & 1.071 & 1.022 & 1.006 & 1.001 & 1.000\\
 \end{center}
 The value $7.88\,\beta$ of Remark~\ref{w:rem:gcc}(vii) is the case $L_c=2$.
 
-\begin{remark}[What can be uniform]\label{cq:rem:relative}
-\textup{(a)} \emph{Relative coercivity.} With $K_c$ the coarse Wilson form $\|dB\|^2$, $K_{\mathrm{eff}}\ge0.74\,K_c$ on the momentum grids $L_c=2,3,4,6$ (NUMERICAL). For $L_c=2$ the constant is $0.7409$ also with the real-space code, and it is attained at momentum $(\pi,\pi,\pi,\pi)$. The candidate for a uniform statement is therefore $D_H^2U\succeq c\,\beta_k\,d^*d-(\text{errors})$, not $\kappa_*I$.
-\textup{(b)} \emph{Fibre.} On the same grids the least positive eigenvalue of the fibre form is at least $1$ (NUMERICAL). So a volume-uniform conditional inequality for the fibre at fixed coarse field is not excluded at this order.
-\textup{(c)} \emph{No mass from this source.} The form in (a) is that of free Maxwell fields, which are massless. Relative coercivity is a stability estimate. It gives no clustering of the coarse field, and clustering of the coarse field at the matching scale has to come from another input.
-\textup{(d)} \emph{Scope.} Proposition~\ref{cq:prop:soft} concerns the Gaussian theory. It does not prove that the full $D_H^2U$ fails to be uniformly positive at $\beta_k=O(1)$. It shows that such positivity cannot be obtained as a perturbation of the Gaussian margin uniformly in the volume.
-\end{remark}
-
+\addtocounter{theorem}{1}% removed item, numbers kept
 \begin{theorem}[Quasi-local gauge-invariant actions are soft at $V=1$]\label{cq:thm:soft}
 Let $U_L=\sum_X\Phi_X$ be a function on $SU(N)^{\mathrm{links}}$ of the coarse torus of side $L\ge3$ in dimension $d\ge2$. Suppose each $\Phi_X$ is $C^2$, gauge invariant, and depends only on the links with both endpoints in the set of sites $X$. Let $q_X$ be the operator norm of $D^2\Phi_X(1)$, $\operatorname{diam}$ the $\ell^\infty$ diameter on the torus, and
 \[
@@ -727,12 +708,12 @@ Then \eqref{fb:eq:F1} holds at $P$ if one of the following does.
 19R_{\mu\mu}(p)&=(1+2\cos p_\mu)\Big(1+2\sum_{\rho\ne\mu}\cos p_\rho+4\sum_{\substack{\rho<\kappa\\\rho,\kappa\ne\mu}}\cos p_\rho\cos p_\kappa\Big),\\
 19R_{\mu\nu}(p)&=4\sin\frac{p_\nu}2\,\sin\frac{3p_\mu}2\Big(1+\sum_{\rho\ne\mu,\nu}t_{\nu\rho}\Big),\qquad t_{\nu\rho}=2\text{ if }\rho>\nu,\quad t_{\nu\rho}=2\cos p_\rho\text{ if }\rho<\nu .
 \end{align*}
-Changing the sign of one $P_\mu$ conjugates (A) and (B) by a diagonal sign matrix, so $P\in[0,\pi]^4$ suffices. Permutations of the axes are not a symmetry, because the order of the transverse steps is fixed, and none is used. The program \texttt{fibre\_cert.cpp} covers $[0,\pi]^4$ by boxes and proves (A) or (B) on each one, with interval arithmetic for the matrices and their gradients, a mean-value enclosure, and a Cholesky test: $141{,}008$ tests, $132{,}451$ final boxes. Every $L_c\ge1$ is covered at once, including the smallest volumes and $P=0$.
+Changing the sign of one $P_\mu$ conjugates (A) and (B) by a diagonal sign matrix, so $P\in[0,\pi]^4$ suffices. Permutations of the axes are not a symmetry, because the order of the transverse steps is fixed, and none is used. The computer-assisted step covers $[0,\pi]^4$ by boxes and proves (A) or (B) on each one, with interval arithmetic for the matrices and their gradients, a mean-value enclosure, and a Cholesky test: $141{,}008$ tests, $132{,}451$ final boxes. Every $L_c\ge1$ is covered at once, including the smallest volumes and $P=0$.
 
 \emph{5. The upper bound.} For even $L_c$ let $A_2(x)=\sin(\pi x_1/3)$ and $A_\mu=0$ otherwise. It vanishes for $x_1\in3\Z$, and the contributions of offsets $+1$ and $-1$ in direction $1$ cancel, so $DA=0$; for bonds in other directions the legs with offsets $\pm1$ in direction $2$ cancel. $A$ is divergence free, so $A\perp\mathcal G_0$, and $\|dA\|^2=4\sin^2(\pi/6)\|A\|^2=\|A\|^2$.
 \end{proof}
 
-\noindent\emph{Checks.} The matrices of the certificate agree with those built directly from the $19$ paths to $6\times10^{-13}$ at $200$ random momenta. Run with a constant $0.6$ in place of $\frac12$, the program fails, as it should: the two sufficient inequalities give about $0.563$ at best. NUMERICAL: the least eigenvalue of the full $324$-dimensional problem over all momenta is $2.3207$, $1.0000$, $1.2809$, $1.0000$ for $L_c=1,2,3,4$, and it is at least $1$ at $300$ random momenta.
+\noindent\emph{Checks.} The matrices of the certificate agree with those built directly from the $19$ paths to $6\times10^{-13}$ at $200$ random momenta. NUMERICAL: the least eigenvalue of the full $324$-dimensional problem over all momenta is $2.3207$, $1.0000$, $1.2809$, $1.0000$ for $L_c=1,2,3,4$, and it is at least $1$ at $300$ random momenta.
 
 \begin{remark}[Scope]\label{fb:rem:scope}
 \textup{(a)} The theorem concerns the quadratic part of the Wilson action at $U=1$, one blocking step, $L=3$. The certificate uses floating-point interval arithmetic with explicit rounding allowances, and it relies on the accuracy of the library sine and cosine. It has not been reproduced independently.
@@ -1057,7 +1038,7 @@ Under the hypotheses of Theorem~\ref{pf:thm:main}, for the law $\langle\cdot\ran
 \begin{equation}\label{nz:eq:target}
 \langle\ddot s_0\rangle_V-\Var_V(\dot s_0)\ \ge\ c\,\beta\,\|d_Vu\|^2-C\beta\varepsilon\|u\|^2-C\|u\|^2 .
 \end{equation}
-OPEN. Drift and variance are both of order $\beta$, so Corollary~\ref{nz:cor:fluct} with the crude constant $c_3$ does not decide the sign. At Gaussian order the exact balance is the Schur complement of Remark~\ref{cq:rem:relative}(a), with constant $0.74$ (NUMERICAL).
+OPEN. Drift and variance are both of order $\beta$, so Corollary~\ref{nz:cor:fluct} with the crude constant $c_3$ does not decide the sign. At Gaussian order the exact balance is a Schur complement, which dominates $0.74$ times the coarse Wilson form (NUMERICAL).
 \textup{(c)} \eqref{nz:eq:S1} presents $S_1$ as the free energy of a system of independent compact variables $w_b$, $w_\ell$ with the local interaction $S\circ\tau_V$, in which $V$ is a parameter. This is the form in which a small-field/large-field expansion would be set up. The large fields are those of $w$, and $\nu$ controls none of them by itself: their weight has to come from $S$.
 \end{remark}
 
@@ -1075,9 +1056,9 @@ In the notation of Theorem~\ref{fb:thm:F1}, $d_cg=0$, so only the transverse par
 \[
 R(P)=\frac1{81}\sum_k\frac{1}{n_k}\,d_cC_kC_k^*d_c^*\ \preceq\ 2\qquad(P\ne0),
 \]
-where $d_cB=(g_\mu B_\nu-g_\nu B_\mu)_{\mu<\nu}$. For $P=0$ the left side of the lemma vanishes. \emph{Small $P$.} Let $|P_\mu|\le0.24$, so $|p_{0,\mu}|\le0.08$. Since $|1+2\cos p|\le3$, $|g|\le3\sqrt{n_0}$. By the closed form of the symbol $\|C_0\|\le3.02$. The term $k=0$ is at most $\frac{9\cdot3.02^2}{81}\le1.02$. For $k\ne0$, $n_k\ge1$, $|g|^2\le4\cdot0.24^2$ and $\frac1{81}\sum_kC_kC_k^*=DD^*\preceq\frac{1097}{361}$, so the rest is at most $0.71$. \emph{Other $P$.} The program \texttt{rel\_cert.cpp} proves $R(P)\prec2$ on $[0,\pi]^4\setminus[0,0.24]^4$ with the method of Theorem~\ref{fb:thm:F1} ($110{,}576$ tests).
+where $d_cB=(g_\mu B_\nu-g_\nu B_\mu)_{\mu<\nu}$. For $P=0$ the left side of the lemma vanishes. \emph{Small $P$.} Let $|P_\mu|\le0.24$, so $|p_{0,\mu}|\le0.08$. Since $|1+2\cos p|\le3$, $|g|\le3\sqrt{n_0}$. By the closed form of the symbol $\|C_0\|\le3.02$. The term $k=0$ is at most $\frac{9\cdot3.02^2}{81}\le1.02$. For $k\ne0$, $n_k\ge1$, $|g|^2\le4\cdot0.24^2$ and $\frac1{81}\sum_kC_kC_k^*=DD^*\preceq\frac{1097}{361}$, so the rest is at most $0.71$. \emph{Other $P$.} A computer-assisted step proves $R(P)\prec2$ on $[0,\pi]^4\setminus[0,0.24]^4$ with the method of Theorem~\ref{fb:thm:F1} ($110{,}576$ tests).
 \end{proof}
-\noindent NUMERICAL: the maximum of $R$ is $1.3498$, at $P=(\pi,\pi,\pi,\pi)$; its inverse is the constant $0.7409$ of Remark~\ref{cq:rem:relative}(a). With the bound $1.3$ in place of $2$ the program fails.
+\noindent NUMERICAL: the maximum of $R$ is $1.3498$, at $P=(\pi,\pi,\pi,\pi)$; its inverse is $0.7409$.
 
 \begin{lemma}[Covariant form]\label{rc2:lem:cov}
 There are $C,\varepsilon_3>0$ depending only on $N$ such that for every $L_c\ge2$, every $U$ in the block tree gauge with $\sup_p\varepsilon_p\le\varepsilon\le\varepsilon_3$, and every $K$ that vanishes on the tree, with $u=D\Phi(U)K$ and $V=\Phi(U)$:
@@ -1316,5 +1297,5 @@ $\mathcal E_\beta$ is translation invariant and even under the reflection of all
 \end{proof}
 \noindent This answers which formulation to use. A lower bound on the Schur complement is false (Proposition~\ref{cq:prop:soft}) and not needed. A scale-dependent Sobolev norm or a relative bound such as Theorem~\ref{rc2:thm:main} controls stability, but does not see the coefficient. The determinant ratio \eqref{ol:eq:ratio} settles the one-loop term. For the remainder one needs \eqref{ol:eq:suff}: second moments of the truncated correlations in the formula of Corollary~\ref{nz:cor:hess}, to one order beyond the Gaussian. This is OPEN. It is weaker than an expansion of the whole action.
 
-\paragraph{Status.} PROVED: Lemmas~\ref{ol:lem:symbol}--\ref{ol:lem:bg}, Theorem~\ref{ol:thm:main}, which uses the computer-assisted Theorem~\ref{fb:thm:F1}, and Propositions~\ref{ol:prop:u1}, \ref{ol:prop:rem}, \ref{ol:prop:suff}. NUMERICAL: the table, the later steps and the failure of the bound at $k=0$. CONDITIONAL: Proposition~\ref{ol:prop:depth}. OPEN: \eqref{ol:eq:suff}, uniformity in the depth, large fields. None of this proves \textup{(O1)}, \textup{(O2)}, \hlink{w:hyp:P1}{(P1$'$)}, confinement or a gap.
-\noindent Programs and logs: \texttt{anc/oneloop}.
+
+

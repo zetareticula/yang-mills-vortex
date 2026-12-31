@@ -18,7 +18,7 @@
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) $\Tr X_C^2=\frac12\sum_aX_a^2$ with $X_a=\oint_CA^a$. For jointly Gaussian variables $\Cov(X_a^2,Y_a^2)=2\langle X_aY_a\rangle^2=2\mathsf G^2$. So the covariance is $\frac{g^4}{4N^2}\cdot\frac14\cdot2(N^2-1)\mathsf G^2$: the factor $\frac14$ is $(\Tr T_aT_a)^2$, the factor $2$ is that of Wick, and $N^2-1$ counts the generators. (Checked with explicit generators for $N=2,3,4$, \texttt{colour-and-flux-constants.py}.) For small loops in the $(x_1,x_2)$ plane $\mathsf G=S^2\langle F_{12}F_{12}\rangle(1+\dots)$ and $\langle F_{12}(0)F_{12}(te_0)\rangle=-(\partial_1^2+\partial_2^2)\frac1{4\pi^2|x|^2}=\frac4{4\pi^2t^4}$.
+(i) $\Tr X_C^2=\frac12\sum_aX_a^2$ with $X_a=\oint_CA^a$. For jointly Gaussian variables $\Cov(X_a^2,Y_a^2)=2\langle X_aY_a\rangle^2=2\mathsf G^2$. So the covariance is $\frac{g^4}{4N^2}\cdot\frac14\cdot2(N^2-1)\mathsf G^2$: the factor $\frac14$ is $(\Tr T_aT_a)^2$, the factor $2$ is that of Wick, and $N^2-1$ counts the generators. (Checked with explicit generators for $N=2,3,4$.) For small loops in the $(x_1,x_2)$ plane $\mathsf G=S^2\langle F_{12}F_{12}\rangle(1+\dots)$ and $\langle F_{12}(0)F_{12}(te_0)\rangle=-(\partial_1^2+\partial_2^2)\frac1{4\pi^2|x|^2}=\frac4{4\pi^2t^4}$.
 
 (ii) For $g$ with $gC\subset\{x_0>0\}$ let $a_g(p)\in\C^2$, $p\in\R^3$, be the part orthogonal to $p$ of $\int_{gC}e^{-|p|x_0-ip\cdot\mathbf x}d\mathbf x$. Since the current is closed,
 \[
@@ -31,7 +31,7 @@ With $\psi(p,q)=\int f(g)\,a_g(p)\otimes a_g(q)\,dg$ the double integral of $\ma
 \end{proof}
 \noindent\emph{Used:} Gaussian integration, the Fourier representation of the propagator.
 
-\paragraph{2. Numbers.} Two parallel unit squares at distance $t$. $\mathsf G$ was computed from the double line integral and, independently, from the integral over $p$. The two agree to all digits shown (\texttt{continuum-loop-covariance.py}). Here $c_2=\frac3{32}$ and $c_3=\frac19$.
+\paragraph{2. Numbers.} Two parallel unit squares at distance $t$. $\mathsf G$ was computed from the double line integral and, independently, from the integral over $p$. The two agree to all digits shown. Here $c_2=\frac3{32}$ and $c_3=\frac19$.
 \begin{center}
 \small
 \begin{tabular}{@{}lllll@{}}

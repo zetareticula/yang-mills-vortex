@@ -1,0 +1,83 @@
+\subsection{The limit on $\R^4$, the states, and the steps in units of the box}\label{gx:sec}
+\hdl{ii, iv}{On $\R^4$ the limit is a translation invariant, reflection positive theory with a gap, whose smoothed loops fluctuate and are not Gaussian. One number decides whether it has a state besides the vacuum.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote $N$ is prime, $\beta=\beta_k$, lengths are in units of the box.
+
+\paragraph{1. The limit on $\R^4$.} $\mu_k$, $\mu$, $\mathcal A$ and $K_A$ are as in Theorem~\ref{cr:thm}, $\mathfrak M(A)$ and $D_A$ as in Theorem~\ref{mt:thm}, and $V_e$ are the smoothed links of Theorem~\ref{nx:area}.
+\begin{lemma}[One witness]\label{gx:wit}
+Let $\mathscr H$, $H$, $\Omega$ be reconstructed from $\mu$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $\mathscr H\ne\C\Omega$;
+\item $\mathfrak M(A)>0$ for one $A\in\mathcal A$ with $K_A\subset\{x_0>0\}$.
+\end{enumerate}
+If (b) holds for a product $A$ of averaged loops with weights in $C_c^1$, or a finite linear combination of such products, then $H$ has spectrum in $\big[m_*,\,D_A\,\mathfrak M(A)^{-1/2}\big]$.
+\end{lemma}
+\begin{proof}
+$\mathfrak M(A)=\|A\Omega-\langle\Omega,A\Omega\rangle\Omega\|^2$, and the classes of such $A$ are dense in $\mathscr H$. So (a) fails if and only if all these numbers are $0$. The last claim is Theorem~\ref{mt:thm}(v).
+\end{proof}
+\begin{theorem}[A nontrivial limit measure on $\R^4$]\label{gx:R4}
+Along a subsequence $k\to\infty$, with spacing $2^{-k}\to0$, the laws of the averaged loops and of every finite set of smoothed links converge, and in the limit:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the averaged loops have a law $\mu$ that is invariant under all translations of $\R^4$ and the hypercubic group, reflection positive, clustering at rate $m_*>0$, and $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ with a unique vacuum;
+\item smoothed rectangles obey the area law, $|\langle w(\mathsf R\times\mathsf T)\rangle|\le e^{-\sigma_*(\mathsf R-2h)(\mathsf T-2b)}$;
+\item the smoothed field is not constant: for some smoothed rectangle $w$ with sides as large as desired $\Var(w)\ge\frac1{2N^2-1}-\epsilon$, with $\epsilon\to0$ as the sides grow;
+\item the smoothed loops are not a Gaussian family;
+\item $\mathscr H\ne\C\Omega$ if and only if one number $\mathfrak M(A)$ is positive.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Theorem~\ref{cr:thm}. (ii) and (iii) are Theorems~\ref{nx:area} and \ref{nx:var}, uniform along $\beta_k$; for finitely many $V_e$ the laws live on a compact space, and $w$ is continuous. A diagonal subsequence serves (i) and all of these. (iv) $|w|\le1$, and a bounded random variable is Gaussian only if it is constant, against (iii). (v) Lemma~\ref{gx:wit}.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{cr:thm}, \ref{mt:thm}, \ref{nx:area}, \ref{nx:var}. The smoothed loops extend over a slab in time, so (iii) concerns the measure and (v) the states. In the box the same question is the dichotomy of Theorem~\ref{ak:dich}.
+
+\paragraph{2. The states: glueballs and flux strings.}
+\begin{theorem}[Classification of the states]\label{gx:glue}
+On every spatial torus, for every $N\ge2$ and every $\beta$, the Hilbert space is the orthogonal sum $\bigoplus_{e\in\Z_N^3}\mathscr H_e$, and $T$ preserves each part.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\mathscr H$ is spanned by spin networks: representations $R_l$ on the links and invariant tensors at the sites. The $N$-alities of the $R_l$ form a closed $\Z_N$ cycle, and $e$ is its homology class. In $\mathscr H_0$ the cycle bounds (\emph{glueballs}); for $e\ne0$ it winds around the torus (\emph{closed flux strings}).
+\item No vector of $\mathscr H$ carries a charge at a site. In particular mesons, baryons and pentaquarks, which need sources in the fundamental representation, do not occur.
+\item For $N$ prime along $\beta_k$, every state orthogonal to the vacuum has energy at least $0.045$, on the tori with sides $2\cdot2^{k_i}$, and a flux string along the side $\ell_j$ of the tori of Proposition~\ref{su:flux} has energy at least $\sigma_*\ell_j$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By the Peter--Weyl theorem the functions of the links are spanned by matrix elements of $\bigotimes_lR_l$. Invariance under $SU(N)$ at a site leaves invariant tensors. The centre acts on such a tensor by $z^s$, $s$ the sum of the $N$-alities of the outgoing links minus that of the incoming ones, so $s\equiv0$, and the cycle is closed. Multiplying all links of direction $i$ that cross one plane by $z$ multiplies the network by $z^{e_i}$, $e_i$ the intersection number of the cycle with the plane. These numbers determine the class in $H_1(\mathbb T^3;\Z_N)=\Z_N^3$. The operation commutes with $T$. (ii) A charge at a site is a nontrivial representation of the gauge group there, and the vectors of $\mathscr H$ are invariant. (iii) Theorem~\ref{rt2:thm}(ii) and Proposition~\ref{su:flux}.
+\end{proof}
+\noindent\emph{Used:} the Peter--Weyl theorem, Theorem~\ref{rt2:thm}, Proposition~\ref{su:flux}.
+
+\paragraph{3. The steps toward a uniform gap.}
+\begin{theorem}[The steps collapse in units of the box]\label{gx:collapse}
+Along $\beta_k$, with $L=2^k$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Size.} $x_L(\beta_k)\le0.01124$ for every $k$: the bound (BD) of Theorem~\ref{fl:thm} holds in the unit box, with a constant that does not depend on $k$.
+\item \emph{Response.} On $[\beta_{k-1},\beta_k]$ the mean of $\partial_\beta D_3(\beta;L)$ is at least $\frac2{2025(\beta_k-\beta_{k-1})}>0$.
+\item \emph{All larger boxes.} The gap is at least $0.045$ on every spatial torus with sides $2\cdot2^{k_i}$, and the tension in infinite volume is at least $\sigma_*$, uniformly in $k$.
+\item \emph{Limit.} The correlation functions converge along subsequences to the theory of Theorem~\ref{gx:R4}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Theorem~\ref{hl:levels}(i). (ii) Proposition~\ref{cl2:kappa}(ii), with $\partial_\beta D_3=96L^4(P_L-P_{2L})$. (iii) Theorems~\ref{rt2:thm}(ii), \ref{oa:thm}. (iv) Theorem~\ref{gx:R4}.
+\end{proof}
+\noindent\emph{Used:} the results named. So (LF) at couplings of order one is not needed in these units.
+\begin{proposition}[A gap on every torus does not bound the box]\label{gx:af}
+There are positive transfer matrices with one finite multiplicity $M(\beta)$ of excited states, all of energy $1/\xi(\beta)$, on every torus, such that $D(\beta;2L)\le43D(\beta;L)^2$ whenever $D(\beta;L)\le\frac1{45}$, the physical gap $1/(a\xi)$ is constant along $\beta(a)\to\infty$, and $aL_*(\beta(a))\to\infty$.
+\end{proposition}
+\begin{proof}
+Let $a\,\xi(\beta(a))=1$ and $M(\beta(a))\to\infty$. Then $x_L=Me^{-L/\xi}$, $x_{2L}=x_L^2/M$ and $D=2\log(1+x_L)-\log(1+x_{2L})$. As $x_L\le M$, $x_{2L}\le x_L$, so $D\ge\log(1+x_L)$. If $D\le\frac1{45}$, then $x_L\le0.0225$, $D\ge0.98x_L$, and $D(2L)\le2x_{2L}\le2x_L^2\le2.1D(L)^2$. Moreover $L_*\ge\xi\log\frac M{0.0225}$, so $aL_*\ge\log(44M)\to\infty$.
+\end{proof}
+\noindent\emph{Used:} nothing. So ``a uniform gap, in infinite volume or on every torus, implies $(\mathrm{AF})$'' is \textbf{disproved} as an inference from positivity, the recursion and the gap. The missing ingredient is exactly the bound of the number of states, $x(\frac\ell2)\le C$, with which the implication holds (Corollary~\ref{sz:iff}).
+
+\paragraph{4. The conditions (B1)--(B3).}
+\begin{proposition}\label{gx:B}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textup{(B1)} holds if and only if good boxes exist at arbitrarily large couplings, that is, $\mathcal R_N$ is unbounded.
+\item \textup{(B2)} implies case \textup{(I)} of Theorem~\ref{ak:dich}: a state of finite energy in the box, in every limit.
+\item \textup{(B3)} implies \textup{(B1)}, and $\beta_k\ge4Nb_0(\log2)\,k-C$.
+\item If \textup{(B1)} fails, then $\beta_k\uparrow\beta_\infty<\infty$, the steps tend to $0$, and $D_3(\beta;L)>\frac1{45}$ for all $\beta>\beta_\infty$ and all $L$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i), (iv) Theorem~\ref{rt2:thm}(iv), (i). (ii) By Theorem~\ref{rt2:mvm}(ii) the first level on the torus of side $2$ stays below $2(64\sup_k\Sigma_k+4.5)$, which excludes case (II). (iii) Sum the terms.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{rt2:thm}, \ref{rt2:mvm}, \ref{ak:dich}.
+
+\paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{gx:glue}(i), (ii), Proposition~\ref{gx:af}, and Proposition~\ref{ps:prop:common}. \emph{Proved, $N$ prime, in units of the box:} Lemma~\ref{gx:wit}, Theorems~\ref{gx:R4}, \ref{gx:glue}(iii), \ref{gx:collapse}, Proposition~\ref{gx:B}. \emph{Disproved:} the inference from a gap to $(\mathrm{AF})$; one constant for the gap in units of the spacing. \emph{Open:} the table of \S\ref{hl:sec}, no.~8.
+\renewcommand{\qedsymbol}{\openbox}

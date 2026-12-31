@@ -28,7 +28,7 @@ $\mathsf P_a$ the Polyakov loop in direction $\mu$ at $a$. The spatial torus is 
 
 \emph{(c) End.} The number of slices is fixed, so the last term vanishes for $j\to\infty$. For a slice at $x_\mu$ and a step at $y$, $k(y)$ is up to sign the winding number of the projected loops about the square at $(x_\mu,y)$. So $\sum_{\text{slices}}s(q)=\mathcal A_{\mu\nu}$.
 \end{proof}
-\noindent For a rectangle this is Theorem~\ref{oa:thm}: $p=1$ and no prefactor. It is new for loops with corners, for loops that do not lie in a plane, and for products of loops. The proof gives a little more: in each slice the best direction $\nu$ can be taken. \emph{Exact check} (\texttt{projection-test.py}): in $\Z_2$ gauge theory in three dimensions with cross-section $3\times3$ the slice bound of (a) holds for four shapes at four couplings. It is not a check of (b).
+\noindent For a rectangle this is Theorem~\ref{oa:thm}: $p=1$ and no prefactor. It is new for loops with corners, for loops that do not lie in a plane, and for products of loops. The proof gives a little more: in each slice the best direction $\nu$ can be taken. \emph{Exact check}: in $\Z_2$ gauge theory in three dimensions with cross-section $3\times3$ the slice bound of (a) holds for four shapes at four couplings. It is not a check of (b).
 
 \paragraph{3. (P1$'$) is closed in units of the box.}
 \begin{theorem}\label{cp:P1}
@@ -54,7 +54,7 @@ Let $N\ge3$ and $d=4$. For one link and the boundary condition with three staple
 \begin{proof}
 The density is $\exp(\beta c\,\Re\Tr(Ue^{-i\pi/N}))$ up to a constant, $c=\frac{6\cos(\pi/N)}N>0$. Let $e^{i\phi_i}$ be the eigenvalues of $U$ and $\psi_i=\phi_i-\frac\pi N\in(-\pi,\pi]$. Then $\sum\psi_i$ is an odd multiple of $\pi$, so $\sum|\psi_i|\ge\pi$. If all $|\psi_i|\le\frac\pi2$, concavity gives $\sum\cos\psi_i\le N\cos\frac\pi N$. If one of them is larger, the sum is at most $(N-1)\cos\frac\pi{2(N-1)}<N\cos\frac\pi N$, because $-\cos s+(N-1)\cos\frac s{N-1}$ increases on $[0,\frac\pi2]$. So there are exactly two maxima, $U=\mathbf 1$ and $U=z$. The map $U\mapsto z\overline U$ preserves the law and exchanges them. A smooth function that is $1$ near one and $0$ near the other has variance bounded below and gradient supported where the density is smaller by a factor $e^{-\beta/C'}$; the powers of $\beta$ are absorbed.
 \end{proof}
-\noindent For $SU(2)$ no such pair exists: for every boundary condition the spectral gap of the one-link law on the unit sphere is at least $3$, its value for Haar measure (NUMERICAL, \texttt{one-link-test.py}: $3.03$, $3.52$, $8.61$, $64.5$ at $\beta|A|=\frac12,2,8,64$). (P1) was an input of the curvature route (RHC), Proposition~\ref{prop:URFC}. At a scale where the effective interaction is flat it follows (Corollary~\ref{cor:flatP1FG}). The gap, (P1$'$), the clustering and the area law above do not use it.
+\noindent For $SU(2)$ no such pair exists: for every boundary condition the spectral gap of the one-link law on the unit sphere is at least $3$, its value for Haar measure (NUMERICAL: $3.03$, $3.52$, $8.61$, $64.5$ at $\beta|A|=\frac12,2,8,64$). (P1) was an input of the curvature route (RHC), Proposition~\ref{prop:URFC}. At a scale where the effective interaction is flat it follows (Corollary~\ref{cor:flatP1FG}). The gap, (P1$'$), the clustering and the area law above do not use it.
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
 \hline

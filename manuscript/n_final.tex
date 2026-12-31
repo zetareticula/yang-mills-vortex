@@ -130,7 +130,7 @@ required uniformly over background configurations. (DIA) is not used as establis
 
 \subsection{One-loop determinant expansion and non-Abelian separation ($b_0>0$)}
 
-Expanding the blocked action around a background configuration $U^*$ to one loop gives the background-dependent structure of Proposition~\textup{\texttt{w:prop:oneloop}}:
+Expanding the blocked action around a background configuration $U^*$ to one loop gives the background-dependent structure of Proposition~\ref{w:prop:oneloop}:
 \begin{equation}
 \label{eq:oneloop-expansion}
   S_{k+1}(V)
@@ -143,7 +143,7 @@ Expanding the blocked action around a background configuration $U^*$ to one loop
 \end{equation}
 where $\mathcal{H}_\perp(U^*)$ and $\Delta^{\mathrm{D}}_{U^*}$ are the transverse Hessian and the Dirichlet/gauge-fixed fluctuation operator in background $U^*$.
 \begin{itemize}
-  \item \textbf{Abelian $\mathrm{U}(1)$ regime.} Parallel-transport commutators vanish, so $\mathcal{H}_\perp$ and $\Delta^{\mathrm{D}}$ are background-independent up to $O(\beta_k^{-1})$. No $\log(\ell/a)$-driven decrement along $S_W$ is generated at leading order. This is consistent with Corollary~\textup{\texttt{w:cor:abelian}}.
+  \item \textbf{Abelian $\mathrm{U}(1)$ regime.} Parallel-transport commutators vanish, so $\mathcal{H}_\perp$ and $\Delta^{\mathrm{D}}$ are background-independent up to $O(\beta_k^{-1})$. No $\log(\ell/a)$-driven decrement along $S_W$ is generated at leading order. This is consistent with Corollary~\ref{w:cor:abelian}.
   \item \textbf{Non-Abelian $\mathrm{SU}(N)$ regime.} Commutators in $\mathcal{H}_\perp(U^*)$ and $\Delta^{\mathrm{D}}_{U^*}$ produce a background-proportional term
   \begin{equation}
   \label{eq:b0-decrement}
@@ -152,7 +152,7 @@ where $\mathcal{H}_\perp(U^*)$ and $\Delta^{\mathrm{D}}_{U^*}$ are the transvers
     -4N b_0 (\log 3)\, S_W(U^*) + \cdots,
     \qquad b_0 > 0,
   \end{equation}
-  which is the asymptotic-freedom step decrement. The one-loop step is perturbative. At crossover or strong coupling ($\beta_k=O(1)$) the perturbative control is lost, and the interaction class is not closed beyond a single strong-coupling step. The disordered fibre lower bound \textup{(FED)} is group-blind at one step, by the conditional-averaging identity $e^{-S_{k+1}(W)}=\mathbb{E}_{\mathrm{Haar}}[e^{-S_k}\mid Q=W]$. Its control at the exit is to be supplied by \textup{(J1)} and Proposition~\textup{\texttt{w:prop:HTnorm}\textup{(a)}}; this is not yet shown.
+  which is the asymptotic-freedom step decrement. The one-loop step is perturbative. At crossover or strong coupling ($\beta_k=O(1)$) the perturbative control is lost, and the interaction class is not closed beyond a single strong-coupling step. The disordered fibre lower bound \textup{(FED)} is group-blind at one step, by the conditional-averaging identity $e^{-S_{k+1}(W)}=\mathbb{E}_{\mathrm{Haar}}[e^{-S_k}\mid Q=W]$. Its control at the exit is to be supplied by \textup{(J1)} and Proposition~\ref{w:prop:HTnorm}(a); this is not yet shown.
 \end{itemize}
 
 \subsection{Finite-window error propagation and \textup{(D$_\diamond$)} $\Rightarrow$ \textup{(X2)}}
@@ -164,11 +164,11 @@ Along a window of $K$ steps independent of $a$, suppose remainders $\varepsilon_
   \;\le\;
   \bar\lambda^K\varepsilon_0 + \bar r\sum_{j=0}^{K-1}\bar\lambda^j.
 \end{equation}
-This is bounded independently of $a$ whenever $\varepsilon_0$, $\bar r$ and $K$ are, and $\bar\lambda\ge0$ is fixed (Lemma~0.8(iv)). It does not supply the contraction ruled out by Theorem~\textup{\texttt{w:thm:nocontract}}; it uses only the fixed length of the window.
+This is bounded independently of $a$ whenever $\varepsilon_0$, $\bar r$ and $K$ are, and $\bar\lambda\ge0$ is fixed (Lemma~0.8(iv)). It does not supply the contraction ruled out by Theorem~\ref{w:thm:nocontract}; it uses only the fixed length of the window.
 
 \subsubsection{Dobrushin influence at the exit}
 
-Using $\|\Phi\|_{\sharp,\gamma}=\sup_x\sum_{X\ni x}|X|\,\|\Phi_X\|_\infty\,e^{\gamma\operatorname{diam}X}$ and $\alpha_m=\sup_x\sum_{y\ne x}C_{xy}e^{m\,d(x,y)}$ with $\alpha^\sharp=\alpha_0$, Lemma~\textup{\texttt{lem:dobstabm}} gives
+Using $\|\Phi\|_{\sharp,\gamma}=\sup_x\sum_{X\ni x}|X|\,\|\Phi_X\|_\infty\,e^{\gamma\operatorname{diam}X}$ and $\alpha_m=\sup_x\sum_{y\ne x}C_{xy}e^{m\,d(x,y)}$ with $\alpha^\sharp=\alpha_0$, Lemma~\ref{lem:dobstabm} gives
 \begin{equation}
 \label{eq:dobstabm}
   \alpha_m(A_c+R)
@@ -186,7 +186,7 @@ with shape range $r_{\mathcal S}$. The right-hand side is at most $1-\delta/2$ u
 \end{equation}
 together with $\bar\alpha(c)\le 1-\delta$ from (F). (SM) is a hypothesis. The estimates in this section do not derive it from (F), because the remainder term is not bounded in terms of $\varepsilon$ alone.
 
-Under (R3) ($\Phi^{(a)}_\diamond\to\Phi^\infty_\diamond$ in $\|\cdot\|_{\sharp,\gamma}$) and (G) (Gibbsianness of the block law at $\ell_\diamond$), Corollary~\textup{\texttt{cor:marginGap}(i)} gives the weighted exit bound from the unweighted one:
+Under (R3) ($\Phi^{(a)}_\diamond\to\Phi^\infty_\diamond$ in $\|\cdot\|_{\sharp,\gamma}$) and (G) (Gibbsianness of the block law at $\ell_\diamond$), Corollary~\ref{cor:marginGap}(i) gives the weighted exit bound from the unweighted one:
 \begin{equation}
 \label{eq:ddiamond-to-x2}
   \textup{(D$_\diamond$)} + \textup{(R3)} + \textup{(G)}
@@ -205,7 +205,7 @@ For the free-boundary M\"obius activities
   \qquad
   \Delta\Phi_{\mathrm{fr}}(X;J)=\Phi_{\mathrm{fr}}(X;J)-\Phi_{\mathrm{fr}}(X;0),
 \end{equation}
-Theorem~\textup{\texttt{w:thm:freeMob}\textup{(iv)}} establishes central covariance (P2) for $\Phi_{\mathrm{fr}}$. The remaining free-boundary input has two parts:
+Theorem~\ref{w:thm:freeMob}(iv) establishes central covariance (P2) for $\Phi_{\mathrm{fr}}$. The remaining free-boundary input has two parts:
 \begin{itemize}
   \item \textbf{(NV)} non-vanishing of $Z_Y(J)$ for $|J|\le r$, so that $\log Z_Y(J)$ is analytic on the source domain. This is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i);
   \item \textbf{(DD)} the source-exempt bound \eqref{eq:TDSD} for $\Delta\Phi_{\mathrm{fr}}(X;J)$, with at most two sources of connected support at scale $\ell$. This is a spanning-disc decay statement for $\Phi_{\mathrm{fr}}$, and it contains an area law (Theorem~\ref{rt:thm:circ}).
@@ -216,7 +216,7 @@ Theorem~\textup{\texttt{w:thm:freeMob}\textup{(iv)}} establishes central covaria
 \label{thm:conditional-p1prime-enriched}
 Let $\beta(a)\to\infty$ as $a\to0^+$ in four-dimensional $\mathrm{SU}(N)$ lattice gauge theory.
 \begin{enumerate}
-  \item \textbf{Crossover route.} Assume \textup{(O2)} (via \textup{(P$_0$)}, \textup{(WS$_0$)}--\textup{(WS$_{K-1}$)} on a fixed-$K$ window, and (F)), together with \textup{(R3)}, \textup{(G)}, \textup{(X1)}, \textup{(X3)} and \textup{(O3)}. Then \textup{(P1$'$)} and \textup{(P2)} hold at scale $\ell_+$, and Theorem~\textup{\texttt{thm:final}} gives the gap in every nontrivial limit. Excluding the trivial limit needs \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
+  \item \textbf{Crossover route.} Assume \textup{(O2)} (via \textup{(P$_0$)}, \textup{(WS$_0$)}--\textup{(WS$_{K-1}$)} on a fixed-$K$ window, and (F)), together with \textup{(R3)}, \textup{(G)}, \textup{(X1)}, \textup{(X3)} and \textup{(O3)}. Then \textup{(P1$'$)} and \textup{(P2)} hold at scale $\ell_+$, and Theorem~\ref{thm:final} gives the gap in every nontrivial limit. Excluding the trivial limit needs \textup{\hlink{hyp:NT}{(NT$_\ell$)}}.
   \item \textbf{Free-boundary route.} Assume (DD); (NV) holds by Theorem~\ref{w:thm:wJ}(i). Then (P1$'$) and (P2) hold at scale $\ell$ for source data with $H_i=\operatorname{supp}F_i$ connected (Theorem~\ref{thm:td-free-conditional-closure}); under the declared-hull version \textup{(TD-SD$_{\mathrm c}$)} they hold for all source data (Corollary~\ref{w:cor:P1c}), and Theorem~A follows. Since (DD) is the bound of (P1$'$) for this family, this is a reduction, not an independent proof.
 \end{enumerate}
 Closure remains open. It requires nonperturbative verification of \textup{(P$_0$)} and of the order-one crossover window \textup{(O2)}/\textup{(J1)}, or else (DD) in its declared-hull version.
@@ -235,7 +235,7 @@ Closure remains open. It requires nonperturbative verification of \textup{(P$_0$
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-This is the definition of \textup{(TD$^{\mathrm{free}}_\ell$)} in Remark~\textup{\texttt{w:rem:freeMob}(i)}, split into its two clauses. Non-vanishing makes each $\log Z_Y(J)$ well defined on the source domain, and the subtraction at $J=0$ isolates $\Delta\Phi_{\mathrm{fr}}(X;J)$.
+This is the definition of \textup{(TD$^{\mathrm{free}}_\ell$)} in Remark~\ref{w:rem:freeMob}(i), split into its two clauses. Non-vanishing makes each $\log Z_Y(J)$ well defined on the source domain, and the subtraction at $J=0$ isolates $\Delta\Phi_{\mathrm{fr}}(X;J)$.
 \end{proof}
 
 \noindent For the reason behind the weight $e^{b|X\setminus N_S|}$ and the constant $a_0K^{|N_S|}$, see Remark~\ref{rem:TDSDform}.
@@ -244,12 +244,12 @@ This is the definition of \textup{(TD$^{\mathrm{free}}_\ell$)} in Remark~\textup
 \label{thm:td-free-conditional-closure}
 Assume \textup{(TD-ZF)} and \textup{(TD-SD)}. Then:
 \begin{enumerate}
-  \item \textup{(P2)} holds for $\Phi_{\mathrm{fr}}$, by Theorem~\textup{\texttt{w:thm:freeMob}(iv)}; and
+  \item \textup{(P2)} holds for $\Phi_{\mathrm{fr}}$, by Theorem~\ref{w:thm:freeMob}(iv); and
   \item $\Phi:=\Delta\Phi_{\mathrm{fr}}$ satisfies \textup{(P1$'$)}, with the same constants, for source data with connected supports and $H_i=\operatorname{supp}F_i$. No separate proof of \textup{(P2)} for non-covariant exit expansions is needed.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Item 1 is Theorem~\textup{\texttt{w:thm:freeMob}(iv)}. Item 2: exactness, connectedness and locality are Theorem~\textup{\texttt{w:thm:freeMob}(i)--(iii)}, analyticity is \textup{(TD-ZF)}, and the bound is \textup{(TD-SD)}, which is well posed by \textup{(TD-ZF)}.
+Item 1 is Theorem~\ref{w:thm:freeMob}(iv). Item 2: exactness, connectedness and locality are Theorem~\ref{w:thm:freeMob}(i)--(iii), analyticity is \textup{(TD-ZF)}, and the bound is \textup{(TD-SD)}, which is well posed by \textup{(TD-ZF)}.
 \end{proof}
 \noindent\emph{Status.} \textup{(TD-ZF)} is proved for $r<\tfrac12\log2$ by Theorem~\ref{w:thm:wJ}(i). \textup{(TD-SD)} is open along $\beta(a)\to\infty$. The theorem is a reduction: \textup{(TD-SD)} is the bound of \textup{(P1$'$)} for this family. Sources of disconnected support are excluded, since they violate the connectedness clause (Proposition~\ref{gr:prop:disconnected}); declared hulls treat them (Corollary~\ref{w:cor:P1c}). The crossover route of Theorem~\ref{thm:conditional-p1prime-enriched} is an alternative sufficient condition; the two routes are not shown to be equivalent.
 
