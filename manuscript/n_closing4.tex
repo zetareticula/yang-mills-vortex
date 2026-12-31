@@ -1,0 +1,102 @@
+\subsection{Small interactions, one number for (O6) and (O7), and the state of (O1)--(O7) and (J1)--(J3)}\label{cz:sec}
+\hdl{ii, iii, iv}{(P-OP) is proved for Haar spins, for all volumes, boundary conditions and complex sources, when the interaction is small. The open halves of (O6) and (O7) in the box are one number.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked to close (P-OP) with its companions, (J1)--(J3), (O1)--(O4), (O6) and (O7). This section gives the proofs that were found and says of each item whether it is proved as stated, replaced, or open.
+
+\paragraph{1. (P-OP) for small interactions.} \emph{In words.} The free energy of a region is a sum of local terms that decay with the size of their support. This was an assumption taken from the literature on finite spins. For small interactions it is a theorem, for every compact group and with complex sources.
+
+\emph{Setting.} At each site there is a compact space with a probability measure. $\Phi=(\Phi_X)$ is a family of bounded, possibly complex, functions, $X$ finite sets of sites, $\Phi_X$ a function of the spins in $X$. $\mathbb T(X)$ is the tree length of \cite[\S2.1]{BCO12}. $Z(\Lambda|\tau)=\int\prod_{X\cap\Lambda\ne\varnothing}e^{-\Phi_X}$ with the spins outside $\Lambda$ fixed at $\tau$. For $\kappa,b'\ge0$ let
+\[
+\eta(\Phi)=\sup_x\sum_{X\ni x}\big(e^{\|\Phi_X\|_\infty}-1\big)\,e^{2|X|+\kappa\mathbb T(X)+b'\operatorname{diam}X}.
+\]
+\begin{theorem}[(P-OP) for small interactions]\label{cz:pop}
+Let $\eta=\eta(\Phi)\le1$. For every finite $\Lambda$ and every $\tau$, $Z(\Lambda|\tau)\ne0$, and $\log Z(\Lambda|\tau)=\sum_{X\cap\Lambda\ne\varnothing}\psi_{X,\Lambda}(\tau)$ with
+\[
+X\cap\Lambda=X\cap\Lambda'\ \Rightarrow\ \psi_{X,\Lambda}=\psi_{X,\Lambda'},\qquad \sup_x\sum_{X\ni x}e^{\kappa\mathbb T(X)+b'\operatorname{diam}X}\|\psi_{X,\Lambda}\|_\infty\le\eta .
+\]
+This is \textup{(P-OP)} with $C_*=\eta$, on every volume and for every cube side $K\ge1$. If $\Phi$ depends analytically on parameters and $\eta\le1$ throughout, the $\psi_{X,\Lambda}$ are analytic in them.
+\end{theorem}
+\begin{proof}
+\emph{Polymers.} Put $f_X=e^{-\Phi_X}-1$, so $|f_X|\le g_X:=e^{\|\Phi_X\|}-1$. Expand $\prod(1+f_X)$. A collection of sets $X$ splits into classes connected through common sites in $\Lambda$. A polymer $\gamma$ is a finite connected collection of distinct sets, $s(\gamma)$ is their union, and $z(\gamma)=\int\prod_{X\in\gamma}f_X$. By Fubini's theorem $Z(\Lambda|\tau)=\sum\prod z(\gamma)$ over families of polymers with supports pairwise disjoint in $\Lambda$.
+
+\emph{Sum over polymers.} Let $G_X=g_Xe^{|X|+\kappa\mathbb T(X)+b'\operatorname{diam}X}$ and let $S_n$ be the supremum over $x$ of $\sum\prod_{X\in\gamma}G_X$ over polymers with $x\in s(\gamma)$ and at most $n$ sets. Take a set $X\ni x$ of $\gamma$ as root. The rest splits into connected parts, each of which meets $X$ in a site; assign it to one. The parts assigned to a site are distinct and unordered, so they contribute at most $e^{S_{n-1}}$, and $S_n\le\sup_x\sum_{X\ni x}G_Xe^{S_{n-1}|X|}$. With $S_0=0$ and $\sup_x\sum_{X\ni x}G_Xe^{|X|}=\eta\le1$, induction gives $S_n\le\eta$.
+
+\emph{Convergence.} Let $w(\gamma)=\kappa\mathbb T(s(\gamma))+b'\operatorname{diam}s(\gamma)$. $\mathbb T$ and $\operatorname{diam}$ are subadditive for sets with a common site, and $|s(\gamma)|\le\sum|X|$. So
+\[
+\sum_{\gamma:\,s(\gamma)\cap s(\gamma_0)\ne\varnothing}|z(\gamma)|e^{|s(\gamma)|+w(\gamma)}\le\eta\,|s(\gamma_0)|\le|s(\gamma_0)| .
+\]
+This is the criterion of Koteck\'y and Preiss \cite{KP86} with $a(\gamma)=|s(\gamma)|$. Hence $Z\ne0$, $\log Z=\sum_C\phi^{\rm T}(C)$ over clusters, absolutely and, with parameters, uniformly convergent, and $\sum_{C\ni\gamma}|\phi^{\rm T}(C)|e^{w(C)}\le|z(\gamma)|e^{|s(\gamma)|+w(\gamma)}$, $w(C)$ the same function of the union $s(C)$. Let $\psi_{X,\Lambda}$ be the sum over the clusters with $s(C)=X$. It depends on $\Lambda$ only through $X\cap\Lambda$. A cluster with $x\in s(C)$ contains a polymer with $x\in s(\gamma)$, so the anchored sum is at most $S_\infty\le\eta$.
+\end{proof}
+\noindent\emph{Used:} the theorem of \cite{KP86}. The cited expansion for finite spins, its form for Haar spins, and (F1) are not used.
+\begin{corollary}[The companions of (P-OP)]\label{cz:pop2}
+For interactions with $\eta(\Phi)\le1$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Complex sources, $N\ge3$.} If $\eta(\Phi-\sum_iJ_iF_i)\le1$ for all complex $|J_i|\le r$, \textup{(P-OP)} holds on the polydisc, and Lemmas~\ref{w:lem:OPsource}, \ref{w:lem:OPneutral}\textup{(i)} hold for every $N\ge2$.
+\item \emph{The rate.} $\kappa$ is free. If $\kappa>b+\log3+\log(2eD)$ is used in $\eta$, the rate condition of Corollary~\ref{w:cor:POPstar} holds, with $K=1$ and no factor $K^d$.
+\item \emph{Wilson action.} In the site encoding each plaquette is a set of $3$ sites with $\mathbb T=2$, $\operatorname{diam}=1$, and $18$ of them contain a given site. So $\eta\le1$ if $\beta\le\frac1{40}e^{-6-2\kappa-b'}$.
+\item \emph{Free boundary, and \textup{(B-neu)} in the form in which it is used.} Let $\eta(\Phi)\le1$ including the source terms, and let blocks be closed cubes with sides a multiple of the spacing, $d=4$. For every block set $X$ and with $\varepsilon=2e^{-\kappa/16}$
+\[
+|\Delta\Phi_{\rm fr}(X;J)|\ \le\ 2\eta e^\kappa\,\varepsilon^{|X|},\qquad |(1-P_{\rm ch})\Delta\Phi_{\rm fr}(X;J)|\ \le\ 2\eta e^\kappa\,\varepsilon^{|X|} .
+\]
+If $\varepsilon<1$ and $e\Delta e^b\varepsilon<1$, Theorem~\ref{w:thm:wJsum} applies, with $C_0=2\eta e^\kappa$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Theorem~\ref{cz:pop} for the interaction with sources; $z^sJ$ stays in the polydisc. \textup{(P-OP$^\ast$)} follows from Lemma~\ref{w:lem:POPstar}. (ii) is a choice of $\kappa$. (iii) The links of a plaquette have the lower endpoints $x$, $x+\hat\mu$, $x+\hat\nu$. There are $6$ plaquettes for each site and $3$ sites in each. As $0\le\beta\sigma\le2\beta$, $\eta\le18(e^{2\beta}-1)e^{6+2\kappa+b'}\le40\beta e^{6+2\kappa+b'}$ for $\beta\le0.05$. (iv) With free boundary only the terms inside $Y$ are present, and $\log Z_Y$ is the sum over the clusters all of whose terms lie in $Y$; their weights do not depend on $Y$. The transform $\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}$ gives each cluster a coefficient of modulus at most $2^{|X|}$, and $0$ if some block of $X$ contains no term of it. A site lies in at most $16$ closed blocks, and a set with $n$ sites has $\mathbb T\ge n-1$. So $|X|\le16(\mathbb T+1)$ for a contributing cluster. Only clusters with a source term contribute to the difference between $J$ and $0$. For each of the at most two sources these are clusters through a fixed site, and their sum with weight $e^{\kappa\mathbb T}$ is at most $\eta$. So the activity is at most $2\eta\,2^{|X|}e^{-\kappa(|X|/16-1)}$. The neutral projection is a mean over $z^sJ$. For $\varepsilon<1$, $\varepsilon^{|X|}\le\varepsilon^{|X\setminus N_S|}$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{cz:pop}, Lemmas~\ref{w:lem:POPstar}, \ref{w:lem:OPsource}, \ref{w:lem:OPneutral}. \emph{Scope.} The spacing is fixed and the interaction small. In (iv) the number $\varepsilon$ is made small by the interaction and not, as (B-neu) asks, by a large block. For the Wilson action as $\beta\to\infty$ the hypothesis $\eta\le1$ fails, and there (P-OP) and (B-neu) stay OPEN. \emph{Test} (\texttt{expansion-test.py}): complex pair interactions on $2\times3$ sites, $200$ cases, no violation of the anchored bound.
+
+\paragraph{2. (O6) and (O7) in the box are one number.} \emph{In words.} The size of the gap, the string tension and the vortex density are bounded below. Whether they are also bounded above is one question: does one unit of electric flux have a bounded energy? $N$ is prime, $\beta=\beta_k$, lengths in units of the box. $\mathsf E_k=\mathsf E(2)$ is the flux energy of \S\ref{fq:sec}, $\sigma_k^\square$ the tension there, $m_k^\square$ the gap on the spatial torus with sides $2,2,2$, and $\rho_k=\rho_2^{\rm box}$ the density of Proposition~\ref{oh:density}.
+\begin{theorem}\label{cz:one}
+For every $k$
+\[
+4.48\le m_k^\square\le\mathsf E_k,\qquad \tfrac12\mathsf E_k-0.023\le\sigma_k^\square\le\mathsf E_k+0.023,\qquad 0.488\,\tfrac{N-1}N\le\rho_k\le\tfrac{N-1}{2N}.
+\]
+So $(m_k^\square)^2\ge40\,\rho_k$ and $\sigma_k^\square\ge2.2\,\rho_k(1-\cos\frac{2\pi}N)$. Along any sequence of $k$ the following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $\sup_k\mathsf E_k<\infty$;
+\item $\sigma_k^\square\le C\rho_k(1-\cos\frac{2\pi}N)$ with one $C$.
+\end{enumerate}
+They imply $(m_k^\square)^2\le C'\rho_k$, $C''^{-1}\sqrt{\sigma_k^\square}\le m_k^\square\le C''\sqrt{\sigma_k^\square}$, and that every limit of Corollary~\ref{hl:limit} contains a level of finite energy. They follow from the ratio \eqref{fq:Q} for one pair of distances.
+\end{theorem}
+\begin{proof}
+The lower bound of $m_k^\square$ is Theorem~\ref{hl:levels}(ii). By Theorem~\ref{fq:main}(ii) there is a flux state, orthogonal to the vacuum, of energy at most $\mathsf E_k$. The second chain is Theorem~\ref{fq:main}(i), the third Proposition~\ref{oh:density} with $\rho_k=\frac12\mathbb P(\sigma_B\ne1)$. As $\rho_k<\frac12$, $4.48^2>40\rho_k$; and $\sigma_k^\square\ge2.24-0.023>2.2>2.2\rho_k(1-\cos\frac{2\pi}N)$, because $\rho_k(1-\cos\frac{2\pi}N)<1$. $\rho_k$ lies between two positive constants, and $1-\cos\frac{2\pi}N>0$ is fixed. So (b) says that $\sigma_k^\square$ is bounded, which is (a) by the second chain. Under (a), $m_k^\square$ and $\sigma_k^\square$ also lie between positive constants, and $K_k(t)\ge e^{-t\sup\mathsf E_k}$ for all $t\ge1$, which passes to the limit. The last claim is Theorem~\ref{fq:ratio}.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{hl:levels}, \ref{fq:main}, \ref{fq:ratio}, Proposition~\ref{oh:density}. That $\sup_k\mathsf E_k<\infty$ is OPEN. It does not concern $\R^4$, where a state besides the vacuum needs $\mathfrak M(A)>0$ (Theorem~\ref{mt:thm}).
+
+\paragraph{3. (O3) as stated.}
+\begin{corollary}\label{cz:o3}
+Let $S=\sum_X\Phi_X$ be an effective action whose terms are gauge invariant functions of boxes, with
+\[
+\sup_l\sum_{X\ni l}\big(1-e^{-2\delta(\Phi_X)}\big)e^{\kappa_0|X|+\lambda_0\mathsf b(X)}\le\min(\kappa_0,\tfrac12),\qquad\kappa_0,\lambda_0>0.
+\]
+Then \textup{(P1$'$)} and \textup{(P2)} hold for one family at the scale of $S$, with the gap and the area law.
+\end{corollary}
+\begin{proof}
+On a box every closed center field is a coboundary, so its action on the links of the box is a gauge transformation, and $\Phi_X$ has (Z). As $|X|-1<\kappa_0^{-1}e^{\kappa_0|X|}$, the first sum in \eqref{ca:fm} is below $1$. Apply Theorem~\ref{ca:exit}.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{ca:exit}. This is (O3): a small effective action gives both properties at its scale. That the blocked action becomes small is (O2).
+
+\paragraph{4. Where each item stands.} ``In the box'' means along $\beta_k$, $N$ prime, in units of the box.
+\begin{center}\small
+\begin{tabular}{@{}lp{0.27\textwidth}p{0.12\textwidth}p{0.45\textwidth}@{}}
+\hline
+item & what it asks & as stated & what is proved\\
+\hline
+(O1) & expansion at weak coupling & open & not needed in the box: Theorem~\ref{rt2:thm} replaces it\\
+(O2) & bridge through the crossover & open & not needed in the box: Theorem~\ref{vo:thm} replaces it\\
+(O3) & small action gives gap and area law & \textbf{proved} & Corollary~\ref{cz:o3}\\
+(O4) & center covariance (P2) & \textbf{proved} & for covariant families, Theorem~\ref{mk:thm:closed}; with (P1$'$) for all sources it needs (AL), Theorem~\ref{hl:K}\\
+(O5) & Euclidean axioms & partly & translations, Theorem~\ref{ub:real}; rotations open\\
+(O6) & the limit is not only the vacuum & partly & not constant, in finite volume, Theorem~\ref{ob:thm:var}(ii); finite energy: Theorem~\ref{cz:one}(a), open\\
+(O7) & two-sided relations & half & lower halves, Theorem~\ref{cz:one}; upper halves: the same (a), open\\
+(J1) & one-step bound for the action & open & not needed in the box\\
+(J2) & conditional mixing, (X3) & open & not needed in the box, Proposition~\ref{at:X}\\
+(J3) & physical exit scale, (X1) & in the box & \textbf{proved} there, Proposition~\ref{at:X}\\
+(P-OP) & local free energies & open & \textbf{proved} for small interactions, Theorem~\ref{cz:pop}\\
+\hline
+\end{tabular}
+\end{center}
+\noindent ``Not needed'' does not mean ``proved''. (O1), (O2), (J1) and (J2) are statements about the blocked action at weak coupling, and no proof of them is known here. What they were meant to give, the gap, clustering and the area law with constants uniform in the spacing, is proved in the box without them. In units of the asymptotically free length they, or another control of $\beta_k$, are still needed.
+
+\paragraph{5. Ledger.} \emph{Proved, no premise beyond the ranges stated:} Theorem~\ref{cz:pop}, Corollaries~\ref{cz:pop2}, \ref{cz:o3}. \emph{Proved, $N$ prime, in the box:} Theorem~\ref{cz:one}. \emph{Open:} $\sup_k\mathsf E_k<\infty$; (O1), (O2), (J1), (J2) as stated; (P-OP) and (B-neu) for $\beta\to\infty$; rotations. \emph{Reported only:} nothing.
+\renewcommand{\qedsymbol}{\openbox}

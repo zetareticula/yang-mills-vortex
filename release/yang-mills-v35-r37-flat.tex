@@ -79,10 +79,10 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a self-contained synthesis of a program establishing, for a compact non-abelian theory with center $\Z_N$ in four dimensions, in gauge-free form: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. Let a four-dimensional Yang--Mills theory satisfy the Osterwalder--Schrader axioms, by whatever construction. It has a mass gap at least $m_*$ as soon as its connected time correlators decay at rate $m_*$ on a set of observables whose vectors are total in $\Omega^\perp$.
+We present a self-contained synthesis of a program establishing, for a compact non-abelian theory with center $\Z_N$, $N$ prime, in four dimensions, in gauge-free form, along a sequence of cutoffs that tends to zero in units of a finite box defined by the theory itself: (i) positivity of the center-vortex density $\rho_2$ of the periodic box, equivalently a uniform lower bound, $0.977$, on twisted-to-untwisted partition-function ratios at the scale of that box; (ii) isolation of the vacuum, uniformly in the volume and in every reconstructed limit on $\R^4$, with isolation parameter $m_A^2\ge c\,\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\ge c\,\rho_2(1-\cos2\pi/N)$; and (iv) existence of these limits along subsequences, by compactness and reflection positivity. The argument passes from renormalization-group control, the exact invariance of the twist ratio under blocking, through a finite nonperturbative crossover, which is replaced by one inequality between the partition functions of two finite boxes. Logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$, a second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included; the existence in (iv) does not rest on them. In the box, the upper halves of $m_A^2\sim\rho_2$, $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$ follow from a bound on the energy of one unit of flux, which is open. Also open are invariance under all rotations, a state besides the vacuum in the limit on $\R^4$, and the relation of the box to the asymptotically free length, so a mass gap of the continuum Yang--Mills theory is not claimed. Let a four-dimensional Yang--Mills theory satisfy the Osterwalder--Schrader axioms, by whatever construction. It has a mass gap at least $m_*$ as soon as its connected time correlators decay at rate $m_*$ on a set of observables whose vectors are total in $\Omega^\perp$.
 \end{abstract}
 \begin{center}\fbox{\begin{minipage}{0.94\textwidth}\small
-\phantomsection\label{hd:box}\textbf{Headlines.} The abstract follows the first version, October 21, 2026, with one sentence added at the end. \emph{Gauge-free} means that all statements are about gauge-invariant quantities, so that no choice of a gauge enters them. This is what is proved for each item now, in units of a finite box that the theory defines, for $N$ prime, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
+\phantomsection\label{hd:box}\textbf{Headlines.} The abstract keeps the order and the words of the first version, October 21, 2026. Where that version claimed more than the text proves, the claim now has its proved form, and what is open is named. \emph{Gauge-free} means that all statements are about gauge-invariant quantities, so that no choice of a gauge enters them. This is what is proved for each item now, in units of a finite box that the theory defines, for $N$ prime, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
 \smallskip
 
 \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
@@ -99,7 +99,7 @@ We present a self-contained synthesis of a program establishing, for a compact n
 \end{tabular}
 
 \smallskip
-The relations written with $\sim$ are proved as lower bounds in one unit. Rotations, a visible state on $\R^4$ and the link to asymptotic freedom are the open steps: \S\ref{oh:sec}, no.~3.
+The relations written with $\sim$ are proved as lower bounds in one unit; their upper halves in the box are one number (Theorem~\ref{cz:one}). Rotations, a visible state on $\R^4$ and the link to asymptotic freedom are the open steps: \S\ref{oh:sec}, no.~3.
 \end{minipage}}\end{center}
 \phantomsection\label{nav:toc}\tableofcontents
 \begin{center}\fbox{\begin{minipage}{0.92\textwidth}\small
@@ -229,21 +229,25 @@ and $0<c_N\le2$.
 (iv) Theorem~\ref{thm:main}(iii) and Theorem~\ref{thm:fluxmeasure}.
 \end{proof}
 
+\noindent\emph{In words.} The two axioms ask for two things. $\hyperref[core:G]{(\mathfrak G)}$ is a gap: distant observables decorrelate exponentially in time, at rate $m_*$. $\hyperref[core:T]{(\mathfrak T)}$ is a tension: electric flux costs energy in proportion to its length, at least $\rho_*$ per unit. The proposition lists the ways in which the paper reaches them. An arrow means ``implies''. Each route says what it assumes; only (f) has no open hypothesis.
 \begin{proposition}[Routes to the axioms]\label{core:prop:routes}
-\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
-\item \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$ $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=b/\ell$. By Theorem~\ref{w:thm:P1clus} the hypothesis is uniform clustering, so this is the step from clustering to the gap.
-\item \textup{\hlink{w:hyp:P1}{(P1$'$)}} $+$ \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$ $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ with $\rho_*=b/\ell^2$.
-\item \textup{(P1$'_{\mathrm{cov}}$)} $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$.
-\item Route \textup{(P)}: \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}, \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} and $\sup_k\alpha_m(\Phi_k)<\infty$ $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=m_{\mathrm{SM}}/a_*$.
-\item Route \textup{(V)}: \textup{(Mg)}, \textup{(Off)}, \textup{(U)} of Definition~\ref{def:standing} and \textup{(CM)} (Hypothesis~\ref{hyp:CM}) $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=c_{\mathrm V}/\ell$.
-\item For $\beta\le2\times10^{-6}$: \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} hold with $\ell=a$, hence $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ in lattice units.
-\item Condition~\ref{cond:M}, Condition~\ref{cond:TC} and the averaged event of Theorem~\ref{thm:avgdilute} concern the block density $\rho_2^{\mathrm{dens}}$ of Definition~\ref{def:rho2}, not ${\rhoT}$; they concern a separate statement, a lower bound on the block density. They are not required for $\hyperref[core:T]{(\mathfrak T)}$, and they do not imply it. In the fixed-exterior form the twisted sheet ends on $\partial Q$, and under the hole-filling and holed-twist estimates of Theorem~\ref{thm:edge} its pinned edge drives $z_Q(\eta)\to0$, so that form of Condition~\ref{cond:M} would fail (Remark~\ref{rem:edge}(iv)). The usable versions are closed twists on periodic blocks or tori, or a twist ratio renormalized by the edge tension of Definition~\ref{def:edgetension}.
-\item \emph{The one-estimate route.} \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} at scale $\ell$ $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ with $\rho_*=b/\ell^2$ and $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=b/\ell$, with no other hypothesis.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=4pt]
+\item \emph{From decay of correlations to the gap.} \textup{\hlink{w:hyp:P1}{(P1$'$)}} at scale $\ell$ $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=b/\ell$. By Theorem~\ref{w:thm:P1clus} the hypothesis says that observables in distant blocks are almost independent, uniformly.
+\item \emph{Add center symmetry, get the tension.} \textup{\hlink{w:hyp:P1}{(P1$'$)}} $+$ \textup{\hlink{w:hyp:P2}{(P2)}} at scale $\ell$ $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ with $\rho_*=b/\ell^2$. (P2) says that a local term of the free energy that cannot fill in a loop does not see its center charge.
+\item \emph{Both from one symmetric expansion.} \textup{(P1$'_{\mathrm{cov}}$)}, which is (P1$'$) for an expansion that respects the center symmetry, $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$.
+\item \emph{Route \textup{(P)}, through a spectral bound at the block scale.} \textup{\hlink{w:hyp:Ustar}{(U$_*$)}}, \textup{\hlink{w:hyp:PIstar}{(PI$_*$)}} and $\sup_k\alpha_m(\Phi_k)<\infty$ $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=m_{\mathrm{SM}}/a_*$. The blocked interactions must stay bounded, and each block must return to equilibrium at a uniform rate.
+\item \emph{Route \textup{(V)}, through convexity and mixing.} \textup{(Mg)}, \textup{(Off)}, \textup{(U)} of Definition~\ref{def:standing} and \textup{(CM)} (Hypothesis~\ref{hyp:CM}) $\Rightarrow$ $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=c_{\mathrm V}/\ell$. Each block is well behaved by itself, the coupling between blocks is weaker than that, and the fine field mixes when the coarse field is fixed.
+\item \emph{Strong coupling, with no hypothesis.} For $\beta\le2\times10^{-6}$, \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}} hold with $\ell=a$, hence $\hyperref[core:T]{(\mathfrak T)}$ and $\hyperref[core:G]{(\mathfrak G)}$ in units of the spacing.
+\item \emph{What does not lead to the axioms.} Condition~\ref{cond:M}, Condition~\ref{cond:TC} and the averaged event of Theorem~\ref{thm:avgdilute} concern the block density $\rho_2^{\mathrm{dens}}$ of Definition~\ref{def:rho2}, that is, how often a block contains a vortex. They do not concern the tension ${\rhoT}$. They are not required for $\hyperref[core:T]{(\mathfrak T)}$, and they do not imply it.
+
+With a fixed exterior the twisted sheet ends on the boundary $\partial Q$. Under the hole-filling and holed-twist estimates of Theorem~\ref{thm:edge} its pinned edge drives $z_Q(\eta)\to0$, so that form of Condition~\ref{cond:M} would fail (Remark~\ref{rem:edge}(iv)). The usable versions have no edge, namely closed twists on periodic blocks or tori, or they divide the cost of the edge out (Definition~\ref{def:edgetension}).
+\item \emph{One estimate for both.} \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} at scale $\ell$ $\Rightarrow$ $\hyperref[core:T]{(\mathfrak T)}$ with $\rho_*=b/\ell^2$ and $\hyperref[core:G]{(\mathfrak G)}$ with $m_*=b/\ell$, with no other hypothesis. It says that the terms of the free energy that involve a source decay with the number of blocks they reach beyond it.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 (a) Theorem~\ref{thm:final}(i)(a). (b) Theorem~\ref{thm:final}(i)(d). (c) Theorem~\ref{mk:thm:closed}(ii), then (a) and (b). (d) Theorem~\ref{w:thm:PIgap} gives the transfer-matrix bound uniformly in $a$, and Theorem~\ref{w:thm:gapclus}, (i)$\Rightarrow$(ii), gives clustering with $C_{F,G}=\|F\|_\infty\|G\|_\infty$. (e) Lemma~\ref{lem:margin} and Theorem~\ref{thm:main}(i), then Theorem~\ref{w:thm:gapclus}. (f) Theorem~\ref{thm:final0}(a), then (a), (b). (g) Theorems~\ref{thm:dilute} and~\ref{thm:avgdilute}. (h) Theorem~\ref{rt:thm:Aex}.
 \end{proof}
+\noindent For $N$ prime and in units of the box none of these routes is needed: the gap and the area law are proved there directly (Theorems~\ref{vo:thm}, \ref{rt2:thm}, \ref{oa:thm}).
 
 \paragraph{The headline open estimate.}\label{core:headline}
 Among the open inputs of the paper, one estimate carries both axioms: \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, that is, for families $S$ of at most two sources with connected hulls,
@@ -303,7 +307,7 @@ The open dependencies of the Roadmap organize around five inputs: \textup{(J1)} 
 \item \emph{\textup{(J4)}, \textup{(O6)} and \textup{(O7)}.} Nontriviality \textup{(O6)} rests on \hlink{hyp:NT}{(NT$_\ell$)}. The two-sided relations of Proposition~\ref{prop:conditional-o7} assume \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}}, \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)}. The lower bounds $b/2\ell\le m_A$ and $b/\ell^2\le{\rhoT}$ come from \textup{\hlink{w:hyp:P1}{(P1$'$)}} and \textup{\hlink{w:hyp:P2}{(P2)}}, not from \textup{(J4)}.
 \item \emph{\textup{(J5)} and \textup{(O5)}.} \textup{(J5)} supplies the Euclidean-invariance and clustering estimates of \textup{(O5)}. \textup{(O5)} also needs regularity and a measure on distributional fields.
 \end{itemize}
-\emph{Status.} \textup{(J1)}--\textup{(J5)} are all open along the trajectory, except that the part \hlink{hyp:WL}{(WL$_\ell$)} of \textup{(J4)} is false (Theorem~\ref{rd:wl}). Which of them are needed is discussed in \S\ref{lc2:sec}. \textup{(J2)} is proved only for $\beta\le3\times10^{-6}$. The strong-coupling exit statement behind \textup{(O3)} is proved only for the Wilson action (Theorem~\ref{thm:final0}(a)).
+\emph{Status.} In units of the box \textup{(J3)} is proved (Proposition~\ref{at:X}), and \textup{(J1)} and \textup{(J2)} are not needed for the gap or the area law (\S\ref{cz:sec}, no.~4). In units of the asymptotically free length \textup{(J1)}--\textup{(J5)} are all open, except that the part \hlink{hyp:WL}{(WL$_\ell$)} of \textup{(J4)} is false (Theorem~\ref{rd:wl}). Which of them are needed is discussed in \S\ref{lc2:sec}. \textup{(J2)} is proved only for $\beta\le3\times10^{-6}$. The strong-coupling exit statement behind \textup{(O3)} is proved only for the Wilson action (Theorem~\ref{thm:final0}(a)).
 \end{remark}
 
 \begin{corollary}[\textup{(P1$'$)} at strong coupling]\label{cor:P1strong}
@@ -771,7 +775,18 @@ The identity is the definition. (i) An average of $N$ quantities, each bounded b
 
 \noindent\emph{On the form of Postulate~\ref{w:ext:OP}, item (1).} The lemmas above use \textup{(P-OP)}, the form of \cite[(2.10)--(2.11)]{BCO12}: consistency in the volume and an anchored bound in tree length and diameter, uniform in $\Lambda$ and $\tau$. The bound $|\varphi(\mathcal C)|\le Ce^{-m\operatorname{diam}\mathcal C}$ stated in item (1) does not by itself make anchored sums over connected collections converge, since their number at fixed diameter grows faster than any exponential of the diameter. Where item (1) is used for such sums, it should be read in the form \textup{(P-OP)}, with $(\kappa,b',C_*)$ in place of $(C,m)$ in item (3).
 
-\noindent\emph{Status.} Lemma~\ref{w:lem:OPmobius}(i)--(ii) and Lemma~\ref{w:lem:POPstar} are proved, conditional on \textup{(P-OP)}; Lemma~\ref{w:lem:OPmobius}(iii) and Lemmas~\ref{w:lem:OPsource}--\ref{w:lem:OPneutral} are proved, conditional on \textup{(P-OP)} and \textup{(P-OP$^\ast$)}, and by Corollary~\ref{w:cor:POPstar} the latter follows from \textup{(P-OP)} when $\kappa>b+\log3+\log(2eD)$, or from a cube-metric bound \textup{(P-OP$_c$)} with $\kappa_c>b+\log3+\log(2eD)$. The anchored bound of Lemma~\ref{w:lem:OPmobius}(iii) itself also follows directly from \textup{(P-OP$_c$)}, without \textup{(P-OP$^\ast$)}, when $\kappa_c>\log(1+e^b)+\log(2eD)$ (Lemma~\ref{w:lem:OPdirect}, proved). Lemma~\ref{w:lem:Tc} is proved. The site encoding removes the need to compare the bond graph with the graph of \cite{BCO12}; it does not make \textup{(P-OP)} a consequence of the bound published there, which is an assumption of that paper; for $N\ge3$, Lemma~\ref{w:lem:OPneutral}(i) is further conditional on complex-source control. Within the cited framework, multi-region decay is the stated consequence of conditional cross-ratios on all subvolumes and boundary conditions, so no tree-decay hypothesis is added beyond \textup{(P-OP)} itself; but \textup{(P-OP)} is an assumption of \cite{BCO12}, with its derivation from \cite{Oli88,OP90} asserted there, not proved. Marginal pairwise factorization would not suffice: for $\mu_\lambda(s)=2^{-n}(1+\lambda\prod_is_i)$ every pair is independent, but conditioning on $s_3,\dots,s_n$ gives the cross-ratio $((1+\lambda)/(1-\lambda))^2$ at any separation, so \textup{(C1$_G$)} fails. Open: \textup{(P-OP)} for the Haar spins $G^d$, on arbitrary volumes and boundary conditions, including \textup{(F1)}; its complex-source version for $N\ge3$; the transfer from the frozen-boundary blocked activities $\varphi_\tau$ to the fine-lattice free-boundary activities $\Delta\Phi_{\mathrm{fr}}$ of \textup{(B-neu)}; the rate condition of Corollary~\ref{w:cor:POPstar}, $\kappa_c>b+\log3+\log(2eD)$, about $6.08+b+\log3$ in $d=4$, which nothing shows \textup{(P-OP)} delivers; in the lattice metric, where $\kappa_c=\kappa$, it is expected to be out of reach, and a direct cube-unit rate is the open quantitative estimate noted after Corollary~\ref{w:cor:POPstar}; the dependence on $K$, since the anchored bound carries $K^d$ and the constants $\kappa$, $C_*$ depend on $K$ in a way neither \cite{BCO99} nor \cite{BCO12} makes explicit, so enlarging $K$ does not by itself make it small; and, for Theorem~\ref{w:thm:wJsum}, the per-cube smallness of the activities, which the anchored bound of Lemma~\ref{w:lem:OPmobius}(iii) does not by itself provide.
+\noindent\emph{Status.} Lemma~\ref{w:lem:OPmobius}(i)--(ii) and Lemma~\ref{w:lem:POPstar} are proved, conditional on \textup{(P-OP)}; Lemma~\ref{w:lem:OPmobius}(iii) and Lemmas~\ref{w:lem:OPsource}--\ref{w:lem:OPneutral} are proved, conditional on \textup{(P-OP)} and \textup{(P-OP$^\ast$)}, and by Corollary~\ref{w:cor:POPstar} the latter follows from \textup{(P-OP)} when $\kappa>b+\log3+\log(2eD)$, or from a cube-metric bound \textup{(P-OP$_c$)} with $\kappa_c>b+\log3+\log(2eD)$. The anchored bound of Lemma~\ref{w:lem:OPmobius}(iii) itself also follows directly from \textup{(P-OP$_c$)}, without \textup{(P-OP$^\ast$)}, when $\kappa_c>\log(1+e^b)+\log(2eD)$ (Lemma~\ref{w:lem:OPdirect}, proved). Lemma~\ref{w:lem:Tc} is proved. The site encoding removes the need to compare the bond graph with the graph of \cite{BCO12}; it does not make \textup{(P-OP)} a consequence of the bound published there, which is an assumption of that paper; for $N\ge3$, Lemma~\ref{w:lem:OPneutral}(i) is further conditional on complex-source control. Within the cited framework, multi-region decay is the stated consequence of conditional cross-ratios on all subvolumes and boundary conditions, so no tree-decay hypothesis is added beyond \textup{(P-OP)} itself; but \textup{(P-OP)} is an assumption of \cite{BCO12}, with its derivation from \cite{Oli88,OP90} asserted there, not proved. Marginal pairwise factorization would not suffice: for $\mu_\lambda(s)=2^{-n}(1+\lambda\prod_is_i)$ every pair is independent, but conditioning on $s_3,\dots,s_n$ gives the cross-ratio $((1+\lambda)/(1-\lambda))^2$ at any separation, so \textup{(C1$_G$)} fails. 
+
+\noindent\emph{Closed for small interactions} (Theorem~\ref{cz:pop}, Corollary~\ref{cz:pop2}). When the weighted norm $\eta(\Phi)$ is at most $1$, every item that was listed here as open is proved:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \textup{(P-OP)} for the Haar spins $G^d$, on all volumes and boundary conditions, without \textup{(F1)};
+\item its version with complex sources, for every $N$;
+\item the bound for the free-boundary activities $\Delta\Phi_{\mathrm{fr}}$, directly and not by a transfer from $\varphi_\tau$;
+\item the rate condition of Corollary~\ref{w:cor:POPstar}, because the rate $\kappa$ can be chosen;
+\item the dependence on $K$, because $K=1$ is allowed;
+\item the smallness for each cube that Theorem~\ref{w:thm:wJsum} needs.
+\end{itemize}
+For the Wilson action this is the range $\beta\le\frac1{40}e^{-6-2\kappa-b'}$. For $\beta\to\infty$ the norm is not small and the same items stay open; there the gap in units of the box is proved without them (Theorem~\ref{rt2:thm}).
 
 \begin{theorem}[Summation of the source-subtracted activities, given \textup{(B-neu)}]\label{w:thm:wJsum}
 Let $\Delta=3^4-1=80$, the number of blocks whose closed cube meets a given one in $d=4$. Assume \textup{(B-neu)} and
@@ -808,11 +823,11 @@ By Theorem~\ref{w:thm:wJ}(iii) only connected $X$ contribute. Write $X_S=X\cap N
 
 
 \begin{remark}[Three-group organization of \textup{(O1)}--\textup{(O7)}]\label{rem:three-group-obligations}
-The obligations \textup{(O1)}--\textup{(O7)} group into three thematic blocks. They are not standing axioms like \textup{(MVM)} and \textup{(MVM-G)}, and no group is proved as a whole.
-\begin{description}[leftmargin=1.5em,itemsep=1pt]
-\item[Group I (Flow): \textup{(O1)}--\textup{(O3)}.] Ultraviolet recursion \textup{(O1)}, the crossover bridge \textup{(O2)}, for which no method is known, and the strong-coupling exit criterion \textup{(O3)}, extended from the Wilson action to $\mathscr A$. All three are open along the trajectory, with \textup{(J1)} at their core. By Theorem~\ref{thm:I-chain}, \textup{(J1)} at the exit, \textup{(X1)}, \textup{(X3)} and \textup{(O3)} give \textup{\hlink{w:hyp:P1}{(P1$'$)}}.
-\item[Group II (Symmetry and the continuum): \textup{(O4)}--\textup{(O5)}.] Central covariance \textup{\hlink{w:hyp:P2}{(P2)}} \textup{(O4)}, proved for $\Phi_{\mathrm{fr}}$ and open otherwise, and the continuum axioms \textup{(O5)}: $O(4)$ invariance, regularity, a measure on distributional fields, and clustering. Both are open.
-\item[Group III (Observables): \textup{(O6)}--\textup{(O7)}.] Nontriviality \textup{(O6)}, through \hlink{hyp:NT}{(NT$_\ell$)}, and the two-sided scaling relations \textup{(O7)}, conditional on \textup{\hlink{w:hyp:P1}{(P1$'$)}}, \textup{\hlink{w:hyp:P2}{(P2)}}, \hlink{hyp:NT}{(NT$_\ell$)} and \hlink{hyp:WL}{(WL$_\ell$)}. Both are open.
+The obligations \textup{(O1)}--\textup{(O7)} group into three blocks. The status of each is in the table of \S\ref{cz:sec}. ``In the box'' means for $N$ prime, along $\beta_k$, in units of the box.
+\begin{description}[leftmargin=1.5em,itemsep=2pt]
+\item[Group I (Flow): \textup{(O1)}--\textup{(O3)}.] How the action changes with the scale. \textup{(O3)}, that a small effective action has a gap and an area law, is proved (Corollary~\ref{cz:o3}). \textup{(O1)}, the expansion at weak coupling, and \textup{(O2)}, the bridge through the crossover, are open as statements, with \textup{(J1)} at their core. Their purpose, a gap and an area law uniform in the spacing, is reached in the box without them (Theorems~\ref{vo:thm}, \ref{rt2:thm}).
+\item[Group II (Symmetry and the continuum): \textup{(O4)}--\textup{(O5)}.] Center covariance \textup{(O4)} is proved for every covariant family (Theorem~\ref{mk:thm:closed}). Of the continuum axioms \textup{(O5)}, reflection positivity, clustering and all translations are proved in the box (Theorem~\ref{ub:real}); rotations and local fields are open.
+\item[Group III (Observables): \textup{(O6)}--\textup{(O7)}.] The limit in finite volume is not constant, and the lower halves of the scaling relations hold. What is left of both in the box is one number, the energy of one unit of flux (Theorem~\ref{cz:one}). That it stays bounded is open, and so is a state besides the vacuum on $\R^4$.
 \end{description}
 \end{remark}
 
@@ -954,7 +969,7 @@ Conclusion & Theorem & Hypotheses & Routes\\
 
 \paragraph{A$'$. Two programmes.} The rows A2 and A3 can be pursued separately. The gap (A2) has conditional routes through block-level mixing or mixed-source activities that avoid \hlink{w:hyp:P1}{(P1$'$)} and the area law (\S\ref{rt:sec}). The headline estimate \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} closes both rows at once and contains the area law, so the gap obtained from it passes through confinement (Corollary~\ref{rt:cor:import}); nothing here shows that the gap requires it. A proof of the gap alone would leave A3 untouched. Both programmes remain open along the trajectory.
 
-\paragraph{B. The final obligations.} \emph{(r29.)} \S\ref{rd:sec} reduces this list. For the gap and the area law of the lattice theory, uniformly in units of an intrinsic length, one statement suffices: for every $\beta$ some finite box satisfies $D_3\le\frac1{45}$ (Theorem~\ref{rd:int}, Corollary~\ref{ow:Q}; $N$ prime). It is OPEN. \emph{(r32.)} For a box that follows the asymptotically free length one needs in addition a bounded total deficit of the coupling steps (Theorem~\ref{cl:marg}), or the budget $(\mathrm{R2}'')$ of \S\ref{cl:sec}. Both are OPEN. \emph{(r33.)} In the units of the box no hypothesis is needed for a uniform gap and a uniform area law (Theorem~\ref{su:thm}). \S\ref{lc2:sec} gives the present state of every item: five problems are left. The obligations are kept below as they were stated.
+\paragraph{B. The final obligations.} \emph{(r29.)} \S\ref{rd:sec} reduces this list. For the gap and the area law of the lattice theory, uniformly in units of an intrinsic length, one statement suffices: for every $\beta$ some finite box satisfies $D_3\le\frac1{45}$ (Theorem~\ref{rd:int}, Corollary~\ref{ow:Q}; $N$ prime). It is OPEN. \emph{(r32.)} For a box that follows the asymptotically free length one needs in addition a bounded total deficit of the coupling steps (Theorem~\ref{cl:marg}), or the budget $(\mathrm{R2}'')$ of \S\ref{cl:sec}. Both are OPEN. \emph{(r33.)} In the units of the box no hypothesis is needed for a uniform gap and a uniform area law (Theorem~\ref{su:thm}). \S\ref{lc2:sec} gives the present state of every item: five problems are left. The obligations are kept below as they were stated. \emph{Present state} (\S\ref{cz:sec}, no.~4): \textup{(O3)} and \textup{(O4)} are proved; \textup{(O1)} and \textup{(O2)} are open as statements and not needed in units of the box; what is left of \textup{(O6)} and \textup{(O7)} in the box is one number.
 \begin{enumerate}[label=\textup{(O\arabic*)},leftmargin=2.6em,itemsep=3pt]
 \item \emph{Ultraviolet recursion.} A convergent small-field multiscale expansion for $k<k_*$, along the trajectory, with running effective coupling $\beta_k$. Its proved components are:
 \begin{itemize}[leftmargin=*,itemsep=0pt]
@@ -25697,7 +25712,7 @@ Take $\sigma_1,\sigma_3,\dots$ independent and uniform, and $\sigma_{2j}=\sigma_
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{The abstract, item by item, with the results of this release}\label{oh:sec}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The abstract of this paper is the one of its first version, of October 21, 2026, with ``theory in gauge-free form'' in place of ``lattice field theory'' and one sentence added at the end (Corollary~\ref{ct:cor:bridge}), at the wish of K.~Whitford-Pollard. This section adds to item (i) a value for the density itself, and it states for each item the theorem that supports it now. The notes marked \emph{Headline} throughout the paper lead here and back.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The abstract of this paper keeps the order and the words of its first version, of October 21, 2026, at the wish of K.~Whitford-Pollard. Four claims of that version went beyond the text, and a moderator asked about them; each now has its proved form, and the open parts are named. One sentence was added at the end (Corollary~\ref{ct:cor:bridge}). This section adds to item (i) a value for the density itself, and it states for each item the theorem that supports it now. The notes marked \emph{Headline} throughout the paper lead here and back.
 
 \paragraph{1. The vortex density at the box.} Let $B$ be the periodic box with one side $1$ and three sides $2$, in units of the box, at spacing $2^{-k}$ and coupling $\beta_k$. Let $z_w=Z^w/Z^0$ be the ratio for the twist $w\in\Z_N$ in one plane with sides $1$ and $2$. Give the sectors equal weight, as in Definition~\ref{def:rho2}: $\mathbb P(\sigma_B=w)=z_w/\sum_vz_v$. A twist surface has area $4$ in the volume $8$. So the density of its area is $\rho_2^{\mathrm{box}}=\frac12\mathbb P(\sigma_B\ne1)$.
 \begin{proposition}[The density and the ratios]\label{oh:density}
@@ -27527,6 +27542,109 @@ W4 & (X2), (X3), (B-neu) & the route by conditional mixing\\
 \noindent\emph{Can the paper's own results close W1--W4?} No. Each is a bound for the blocked or conditional law that is uniform in the coarse field or the boundary condition. What is proved along $\beta_k$, clustering, area law and Theorem~\ref{hl:levels}, are bounds in the mean, and Proposition~\ref{at:X} and its discussion explain that the first kind does not follow from the second. In units of the box their purpose is reached without them (Corollary~\ref{cl2:K}, Proposition~\ref{at:X}). T1 to T3 need control of $\beta_k$ from below, and only an upper bound is known (Theorem~\ref{ct2:upper}).
 
 \paragraph{9. Ledger.} \emph{Proved, no premise:} Theorem~\ref{hl:step}(i), Proposition~\ref{hl:root} (first two statements), Lemma~\ref{lem:twoblockmix}. \emph{Proved, $N$ prime, in units of the box:} Theorems~\ref{hl:step}(ii), \ref{hl:levels}, \ref{hl:K}, Propositions~\ref{hl:uhl}, \ref{hl:steps}, Corollary~\ref{hl:limit} except its last sentence, which is \emph{conditional}. \emph{Open:} the table of no.~8 and Conjecture~\ref{hl:conj}. \emph{Reported only:} the published couplings in no.~6.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{Small interactions, one number for (O6) and (O7), and the state of (O1)--(O7) and (J1)--(J3)}\label{cz:sec}
+\hdl{ii, iii, iv}{(P-OP) is proved for Haar spins, for all volumes, boundary conditions and complex sources, when the interaction is small. The open halves of (O6) and (O7) in the box are one number.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked to close (P-OP) with its companions, (J1)--(J3), (O1)--(O4), (O6) and (O7). This section gives the proofs that were found and says of each item whether it is proved as stated, replaced, or open.
+
+\paragraph{1. (P-OP) for small interactions.} \emph{In words.} The free energy of a region is a sum of local terms that decay with the size of their support. This was an assumption taken from the literature on finite spins. For small interactions it is a theorem, for every compact group and with complex sources.
+
+\emph{Setting.} At each site there is a compact space with a probability measure. $\Phi=(\Phi_X)$ is a family of bounded, possibly complex, functions, $X$ finite sets of sites, $\Phi_X$ a function of the spins in $X$. $\mathbb T(X)$ is the tree length of \cite[\S2.1]{BCO12}. $Z(\Lambda|\tau)=\int\prod_{X\cap\Lambda\ne\varnothing}e^{-\Phi_X}$ with the spins outside $\Lambda$ fixed at $\tau$. For $\kappa,b'\ge0$ let
+\[
+\eta(\Phi)=\sup_x\sum_{X\ni x}\big(e^{\|\Phi_X\|_\infty}-1\big)\,e^{2|X|+\kappa\mathbb T(X)+b'\operatorname{diam}X}.
+\]
+\begin{theorem}[(P-OP) for small interactions]\label{cz:pop}
+Let $\eta=\eta(\Phi)\le1$. For every finite $\Lambda$ and every $\tau$, $Z(\Lambda|\tau)\ne0$, and $\log Z(\Lambda|\tau)=\sum_{X\cap\Lambda\ne\varnothing}\psi_{X,\Lambda}(\tau)$ with
+\[
+X\cap\Lambda=X\cap\Lambda'\ \Rightarrow\ \psi_{X,\Lambda}=\psi_{X,\Lambda'},\qquad \sup_x\sum_{X\ni x}e^{\kappa\mathbb T(X)+b'\operatorname{diam}X}\|\psi_{X,\Lambda}\|_\infty\le\eta .
+\]
+This is \textup{(P-OP)} with $C_*=\eta$, on every volume and for every cube side $K\ge1$. If $\Phi$ depends analytically on parameters and $\eta\le1$ throughout, the $\psi_{X,\Lambda}$ are analytic in them.
+\end{theorem}
+\begin{proof}
+\emph{Polymers.} Put $f_X=e^{-\Phi_X}-1$, so $|f_X|\le g_X:=e^{\|\Phi_X\|}-1$. Expand $\prod(1+f_X)$. A collection of sets $X$ splits into classes connected through common sites in $\Lambda$. A polymer $\gamma$ is a finite connected collection of distinct sets, $s(\gamma)$ is their union, and $z(\gamma)=\int\prod_{X\in\gamma}f_X$. By Fubini's theorem $Z(\Lambda|\tau)=\sum\prod z(\gamma)$ over families of polymers with supports pairwise disjoint in $\Lambda$.
+
+\emph{Sum over polymers.} Let $G_X=g_Xe^{|X|+\kappa\mathbb T(X)+b'\operatorname{diam}X}$ and let $S_n$ be the supremum over $x$ of $\sum\prod_{X\in\gamma}G_X$ over polymers with $x\in s(\gamma)$ and at most $n$ sets. Take a set $X\ni x$ of $\gamma$ as root. The rest splits into connected parts, each of which meets $X$ in a site; assign it to one. The parts assigned to a site are distinct and unordered, so they contribute at most $e^{S_{n-1}}$, and $S_n\le\sup_x\sum_{X\ni x}G_Xe^{S_{n-1}|X|}$. With $S_0=0$ and $\sup_x\sum_{X\ni x}G_Xe^{|X|}=\eta\le1$, induction gives $S_n\le\eta$.
+
+\emph{Convergence.} Let $w(\gamma)=\kappa\mathbb T(s(\gamma))+b'\operatorname{diam}s(\gamma)$. $\mathbb T$ and $\operatorname{diam}$ are subadditive for sets with a common site, and $|s(\gamma)|\le\sum|X|$. So
+\[
+\sum_{\gamma:\,s(\gamma)\cap s(\gamma_0)\ne\varnothing}|z(\gamma)|e^{|s(\gamma)|+w(\gamma)}\le\eta\,|s(\gamma_0)|\le|s(\gamma_0)| .
+\]
+This is the criterion of Koteck\'y and Preiss \cite{KP86} with $a(\gamma)=|s(\gamma)|$. Hence $Z\ne0$, $\log Z=\sum_C\phi^{\rm T}(C)$ over clusters, absolutely and, with parameters, uniformly convergent, and $\sum_{C\ni\gamma}|\phi^{\rm T}(C)|e^{w(C)}\le|z(\gamma)|e^{|s(\gamma)|+w(\gamma)}$, $w(C)$ the same function of the union $s(C)$. Let $\psi_{X,\Lambda}$ be the sum over the clusters with $s(C)=X$. It depends on $\Lambda$ only through $X\cap\Lambda$. A cluster with $x\in s(C)$ contains a polymer with $x\in s(\gamma)$, so the anchored sum is at most $S_\infty\le\eta$.
+\end{proof}
+\noindent\emph{Used:} the theorem of \cite{KP86}. The cited expansion for finite spins, its form for Haar spins, and (F1) are not used.
+\begin{corollary}[The companions of (P-OP)]\label{cz:pop2}
+For interactions with $\eta(\Phi)\le1$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Complex sources, $N\ge3$.} If $\eta(\Phi-\sum_iJ_iF_i)\le1$ for all complex $|J_i|\le r$, \textup{(P-OP)} holds on the polydisc, and Lemmas~\ref{w:lem:OPsource}, \ref{w:lem:OPneutral}\textup{(i)} hold for every $N\ge2$.
+\item \emph{The rate.} $\kappa$ is free. If $\kappa>b+\log3+\log(2eD)$ is used in $\eta$, the rate condition of Corollary~\ref{w:cor:POPstar} holds, with $K=1$ and no factor $K^d$.
+\item \emph{Wilson action.} In the site encoding each plaquette is a set of $3$ sites with $\mathbb T=2$, $\operatorname{diam}=1$, and $18$ of them contain a given site. So $\eta\le1$ if $\beta\le\frac1{40}e^{-6-2\kappa-b'}$.
+\item \emph{Free boundary, and \textup{(B-neu)} in the form in which it is used.} Let $\eta(\Phi)\le1$ including the source terms, and let blocks be closed cubes with sides a multiple of the spacing, $d=4$. For every block set $X$ and with $\varepsilon=2e^{-\kappa/16}$
+\[
+|\Delta\Phi_{\rm fr}(X;J)|\ \le\ 2\eta e^\kappa\,\varepsilon^{|X|},\qquad |(1-P_{\rm ch})\Delta\Phi_{\rm fr}(X;J)|\ \le\ 2\eta e^\kappa\,\varepsilon^{|X|} .
+\]
+If $\varepsilon<1$ and $e\Delta e^b\varepsilon<1$, Theorem~\ref{w:thm:wJsum} applies, with $C_0=2\eta e^\kappa$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Theorem~\ref{cz:pop} for the interaction with sources; $z^sJ$ stays in the polydisc. \textup{(P-OP$^\ast$)} follows from Lemma~\ref{w:lem:POPstar}. (ii) is a choice of $\kappa$. (iii) The links of a plaquette have the lower endpoints $x$, $x+\hat\mu$, $x+\hat\nu$. There are $6$ plaquettes for each site and $3$ sites in each. As $0\le\beta\sigma\le2\beta$, $\eta\le18(e^{2\beta}-1)e^{6+2\kappa+b'}\le40\beta e^{6+2\kappa+b'}$ for $\beta\le0.05$. (iv) With free boundary only the terms inside $Y$ are present, and $\log Z_Y$ is the sum over the clusters all of whose terms lie in $Y$; their weights do not depend on $Y$. The transform $\sum_{Y\subseteq X}(-1)^{|X\setminus Y|}$ gives each cluster a coefficient of modulus at most $2^{|X|}$, and $0$ if some block of $X$ contains no term of it. A site lies in at most $16$ closed blocks, and a set with $n$ sites has $\mathbb T\ge n-1$. So $|X|\le16(\mathbb T+1)$ for a contributing cluster. Only clusters with a source term contribute to the difference between $J$ and $0$. For each of the at most two sources these are clusters through a fixed site, and their sum with weight $e^{\kappa\mathbb T}$ is at most $\eta$. So the activity is at most $2\eta\,2^{|X|}e^{-\kappa(|X|/16-1)}$. The neutral projection is a mean over $z^sJ$. For $\varepsilon<1$, $\varepsilon^{|X|}\le\varepsilon^{|X\setminus N_S|}$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{cz:pop}, Lemmas~\ref{w:lem:POPstar}, \ref{w:lem:OPsource}, \ref{w:lem:OPneutral}. \emph{Scope.} The spacing is fixed and the interaction small. In (iv) the number $\varepsilon$ is made small by the interaction and not, as (B-neu) asks, by a large block. For the Wilson action as $\beta\to\infty$ the hypothesis $\eta\le1$ fails, and there (P-OP) and (B-neu) stay OPEN. \emph{Test} (\texttt{expansion-test.py}): complex pair interactions on $2\times3$ sites, $200$ cases, no violation of the anchored bound.
+
+\paragraph{2. (O6) and (O7) in the box are one number.} \emph{In words.} The size of the gap, the string tension and the vortex density are bounded below. Whether they are also bounded above is one question: does one unit of electric flux have a bounded energy? $N$ is prime, $\beta=\beta_k$, lengths in units of the box. $\mathsf E_k=\mathsf E(2)$ is the flux energy of \S\ref{fq:sec}, $\sigma_k^\square$ the tension there, $m_k^\square$ the gap on the spatial torus with sides $2,2,2$, and $\rho_k=\rho_2^{\rm box}$ the density of Proposition~\ref{oh:density}.
+\begin{theorem}\label{cz:one}
+For every $k$
+\[
+4.48\le m_k^\square\le\mathsf E_k,\qquad \tfrac12\mathsf E_k-0.023\le\sigma_k^\square\le\mathsf E_k+0.023,\qquad 0.488\,\tfrac{N-1}N\le\rho_k\le\tfrac{N-1}{2N}.
+\]
+So $(m_k^\square)^2\ge40\,\rho_k$ and $\sigma_k^\square\ge2.2\,\rho_k(1-\cos\frac{2\pi}N)$. Along any sequence of $k$ the following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $\sup_k\mathsf E_k<\infty$;
+\item $\sigma_k^\square\le C\rho_k(1-\cos\frac{2\pi}N)$ with one $C$.
+\end{enumerate}
+They imply $(m_k^\square)^2\le C'\rho_k$, $C''^{-1}\sqrt{\sigma_k^\square}\le m_k^\square\le C''\sqrt{\sigma_k^\square}$, and that every limit of Corollary~\ref{hl:limit} contains a level of finite energy. They follow from the ratio \eqref{fq:Q} for one pair of distances.
+\end{theorem}
+\begin{proof}
+The lower bound of $m_k^\square$ is Theorem~\ref{hl:levels}(ii). By Theorem~\ref{fq:main}(ii) there is a flux state, orthogonal to the vacuum, of energy at most $\mathsf E_k$. The second chain is Theorem~\ref{fq:main}(i), the third Proposition~\ref{oh:density} with $\rho_k=\frac12\mathbb P(\sigma_B\ne1)$. As $\rho_k<\frac12$, $4.48^2>40\rho_k$; and $\sigma_k^\square\ge2.24-0.023>2.2>2.2\rho_k(1-\cos\frac{2\pi}N)$, because $\rho_k(1-\cos\frac{2\pi}N)<1$. $\rho_k$ lies between two positive constants, and $1-\cos\frac{2\pi}N>0$ is fixed. So (b) says that $\sigma_k^\square$ is bounded, which is (a) by the second chain. Under (a), $m_k^\square$ and $\sigma_k^\square$ also lie between positive constants, and $K_k(t)\ge e^{-t\sup\mathsf E_k}$ for all $t\ge1$, which passes to the limit. The last claim is Theorem~\ref{fq:ratio}.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{hl:levels}, \ref{fq:main}, \ref{fq:ratio}, Proposition~\ref{oh:density}. That $\sup_k\mathsf E_k<\infty$ is OPEN. It does not concern $\R^4$, where a state besides the vacuum needs $\mathfrak M(A)>0$ (Theorem~\ref{mt:thm}).
+
+\paragraph{3. (O3) as stated.}
+\begin{corollary}\label{cz:o3}
+Let $S=\sum_X\Phi_X$ be an effective action whose terms are gauge invariant functions of boxes, with
+\[
+\sup_l\sum_{X\ni l}\big(1-e^{-2\delta(\Phi_X)}\big)e^{\kappa_0|X|+\lambda_0\mathsf b(X)}\le\min(\kappa_0,\tfrac12),\qquad\kappa_0,\lambda_0>0.
+\]
+Then \textup{(P1$'$)} and \textup{(P2)} hold for one family at the scale of $S$, with the gap and the area law.
+\end{corollary}
+\begin{proof}
+On a box every closed center field is a coboundary, so its action on the links of the box is a gauge transformation, and $\Phi_X$ has (Z). As $|X|-1<\kappa_0^{-1}e^{\kappa_0|X|}$, the first sum in \eqref{ca:fm} is below $1$. Apply Theorem~\ref{ca:exit}.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{ca:exit}. This is (O3): a small effective action gives both properties at its scale. That the blocked action becomes small is (O2).
+
+\paragraph{4. Where each item stands.} ``In the box'' means along $\beta_k$, $N$ prime, in units of the box.
+\begin{center}\small
+\begin{tabular}{@{}lp{0.27\textwidth}p{0.12\textwidth}p{0.45\textwidth}@{}}
+\hline
+item & what it asks & as stated & what is proved\\
+\hline
+(O1) & expansion at weak coupling & open & not needed in the box: Theorem~\ref{rt2:thm} replaces it\\
+(O2) & bridge through the crossover & open & not needed in the box: Theorem~\ref{vo:thm} replaces it\\
+(O3) & small action gives gap and area law & \textbf{proved} & Corollary~\ref{cz:o3}\\
+(O4) & center covariance (P2) & \textbf{proved} & for covariant families, Theorem~\ref{mk:thm:closed}; with (P1$'$) for all sources it needs (AL), Theorem~\ref{hl:K}\\
+(O5) & Euclidean axioms & partly & translations, Theorem~\ref{ub:real}; rotations open\\
+(O6) & the limit is not only the vacuum & partly & not constant, in finite volume, Theorem~\ref{ob:thm:var}(ii); finite energy: Theorem~\ref{cz:one}(a), open\\
+(O7) & two-sided relations & half & lower halves, Theorem~\ref{cz:one}; upper halves: the same (a), open\\
+(J1) & one-step bound for the action & open & not needed in the box\\
+(J2) & conditional mixing, (X3) & open & not needed in the box, Proposition~\ref{at:X}\\
+(J3) & physical exit scale, (X1) & in the box & \textbf{proved} there, Proposition~\ref{at:X}\\
+(P-OP) & local free energies & open & \textbf{proved} for small interactions, Theorem~\ref{cz:pop}\\
+\hline
+\end{tabular}
+\end{center}
+\noindent ``Not needed'' does not mean ``proved''. (O1), (O2), (J1) and (J2) are statements about the blocked action at weak coupling, and no proof of them is known here. What they were meant to give, the gap, clustering and the area law with constants uniform in the spacing, is proved in the box without them. In units of the asymptotically free length they, or another control of $\beta_k$, are still needed.
+
+\paragraph{5. Ledger.} \emph{Proved, no premise beyond the ranges stated:} Theorem~\ref{cz:pop}, Corollaries~\ref{cz:pop2}, \ref{cz:o3}. \emph{Proved, $N$ prime, in the box:} Theorem~\ref{cz:one}. \emph{Open:} $\sup_k\mathsf E_k<\infty$; (O1), (O2), (J1), (J2) as stated; (P-OP) and (B-neu) for $\beta\to\infty$; rotations. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
