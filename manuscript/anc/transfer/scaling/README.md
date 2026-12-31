@@ -29,3 +29,5 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - expansion-test.py: numerical test of the anchored bound for local free-energy terms with complex interactions, Section 20.98.
 - flat-volume-test.c: SU(2) test of the weak-coupling exponents of Section 20.101.
 - af-lf-constants.py: constants of Section 20.103, (LF) in the mean and the linear law for (AF).
+- witness-shadow-count.py: Section 20.104, exact number of flat Z_p fields on tori, the shift 3 log N of D_3, and the bounds on the witness.
+- u1-box-quantity.c: Section 20.104, simulation of D_3 for compact U(1) on boxes L = 1, 2. A test, not a proof.

@@ -108,7 +108,7 @@ The relations written with $\sim$ are proved as lower bounds in one unit; their 
 
 \begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
 The four statements & Theorem~\ref{fst:thm}: twist ratios, isolation of the vacuum, area law, limits\\
-Start here & \hyperref[lead:sec]{The unconditional theorems}, U1 to U28; \hyperref[ub:sec]{the unconditional branch}, from $\R^4$ to $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$\\
+Start here & \hyperref[lead:sec]{The unconditional theorems}, U1 to U30; \hyperref[ub:sec]{the unconditional branch}, from $\R^4$ to $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$\\
 Axioms & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$} is (MVM), \hyperref[core:G]{$(\mathfrak G)$} is (MVM-G), \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
 Headline estimate & \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}: one bound that gives both the gap and the area law; \hyperref[core:headline]{statement and status}\\
 The statement in brief & \hyperref[st:sec]{The statement}: the restricted regime, Definition~\ref{st:R}; mass gap there, Theorem~\ref{st:gap}; confinement there, Theorem~\ref{st:conf}; toward the continuum, Theorem~\ref{st:B}\\
@@ -127,7 +127,7 @@ Problems for the reader & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref
 \end{tabular}
 \end{minipage}}\end{center}
 \section*{The unconditional theorems}\addcontentsline{toc}{section}{The unconditional theorems}\label{lead:sec}
-The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U28, Theorem~\ref{fst:thm} and the first statement of U13 are in Sections~\ref{bk:sec} and \ref{tj:sec}. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
+The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U30, Theorem~\ref{fst:thm} and the first statement of U13 are in Sections~\ref{bk:sec} and \ref{tj:sec}. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
 
 \paragraph{Confinement.} For every $N\ge2$, along the couplings $\beta_k$, with spacing tending to $0$ and in units of the box, static charges are confined, uniformly in the spacing (Theorem~\ref{cn:thm}): Wilson loops obey $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ with one $\sigma_*>0$; the potential of two charges grows at least like $\sigma_*r$; a closed flux tube of length $\ell$ costs at least $\sigma_*\ell$; and at the temperatures $T=2^{-j}$, $j\ge1$, Polyakov loops have mean zero and correlations that decay exponentially. The way from the twist to confinement is Theorem~\ref{tc2:thm}.
 
@@ -184,6 +184,8 @@ The four statements of the first abstract, as they are proved now, are together 
 \item \emph{How large a good box must be.} If $\beta\ge1$ is the largest coupling at which $L$ is good, then $L\ge c_N\sqrt{\beta/\log\beta}$ (Theorem~\ref{ct2:upper}). For $\beta\ge\beta_N$ the exact blocked action violates the centre criterion at every depth $k\le c_N\log\beta$ (Theorem~\ref{sa:obst}(i)).
 \item \emph{The gap on a fixed torus closes.} On the torus $L^3$, $1-e^{-\Delta(\beta,L)}\le C_NL^2\frac{\log\beta}\beta$ for $\beta\ge2$ (Proposition~\ref{ps:prop:common}).
 \item \emph{An alternative.} Either there are good boxes at arbitrarily large couplings, and U10 holds along some $\beta_j\to\infty$, or no box is good for any $\beta\ge\beta_0$ (Theorem~\ref{su:seq}).
+\item \emph{A quantity that separates $SU(N)$ from $U(1)$.} $\mathcal W=(1-45D_3)_+$ is $0$ for $U(1)$ at every $\beta\ge\beta_{\rm C}$ and every size (with the known perimeter law of $U(1)$ as input) and on every shadow theory. For $SU(N)$ along $\beta_k$ it is at least $0.75$ at five doublings of the box, uniformly in the spacing (Theorem~\ref{xw:thm}).
+\item \emph{The free energy of electric flux.} Along $\beta_k$, in units of the box, it is at least $\sigma_*\ell(t-\ell)+4.3$ for a tube of length $\ell$ and time $t\ge\ell$ on a family of growing tori, uniformly in the spacing (Theorem~\ref{xw:flux}). At a fixed number of sites it tends to $0$ as $\beta\to\infty$, for prime $N$ (Theorem~\ref{xw:dead}).
 \end{enumerate}
 
 \section*{The standing axioms and the two theorems}\addcontentsline{toc}{section}{The standing axioms and the two theorems}\label{core:sec}
@@ -27867,7 +27869,7 @@ Let $\sigma_{\rm lat}(\beta)$ be the string tension in units of the spacing, in 
 \begin{proof}
 (i) By reflection positivity $\log\langle W_{R\times T}\rangle$ is convex in $R$ and in $T$ and is $0$ for $R=0$ or $T=0$. So $\langle W_{R\times T}\rangle\ge\langle W_{1\times1}\rangle^{RT}$, and $\sigma_{\rm lat}\le-\log\langle W_{1\times1}\rangle=-\log(1-\langle\sigma(U_p)\rangle)$. Use Lemma~\ref{w:lem:plaqenergy}. (ii) is the definition. (iii) Lemma~\ref{oa:const}.
 \end{proof}
-\noindent\emph{Used:} Lemmas~\ref{w:lem:plaqenergy}, \ref{oa:const}. The conditions (X1) and (X2) are one way to reach (ii). They are not necessary for it.
+\noindent\emph{Used:} Lemmas~\ref{w:lem:plaqenergy}, \ref{oa:const}. The conditions (X1) and (X2) of Theorem~\ref{w:thm:crossred} are not used, and they are not necessary for (ii).
 
 \paragraph{2. The transfer.}
 \begin{lemma}[Change of the unit]\label{af:transfer}
@@ -27927,6 +27929,156 @@ Proposition~\ref{prop:torusroute}(ii), (iii), applied with the direction of the 
 \noindent No condition on the center part of a blocked action is needed for this. In units of the box the conclusion holds without the assumption (Theorem~\ref{cn:thm}).
 
 \paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{af:tension}, Lemma~\ref{af:transfer}, Theorems~\ref{af:law}, \ref{af:lf}. \emph{Conditional on the premise in its text:} Corollary~\ref{af:both}, Proposition~\ref{af:twist}. \emph{Open:} (AF$_-$), (AF$_+$), (AF), and (LF) at every coupling of a window.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{A crossover witness, the flux free energy, and one frontier}\label{xw:sec}
+\hdl{i, ii, iii}{There is a quantity that is $0$ on the whole Coulomb phase of $U(1)$ and on every shadow theory, and that is close to $1$ for $SU(N)$ along $\beta_k$. The electric flux free energy has a lower bound that is uniform in the spacing. What is left in units of $\Lambda$ is one inequality.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a crossover mechanism that sees the center disorder of $SU(N)$, is switched off in the Coulomb phase of $U(1)$ and is not excluded by Theorem~\ref{prop:nofpbridge}; for a bound that a twist forces ${\rhoT}\ge\rho_*$, or a reflection-positive bound on the flux free energy that survives $\beta\to\infty$; and for one sharply stated frontier. $N\ge2$, $b=4Nb_0$, $p=\frac{b_1}{2b_0^2}$, and $\beta_k$, $\lambda$, $\ell_k$ are as in \S\ref{af:sec}. (X2$^*$) denotes the filter asked for. It is not the Dobrushin condition (X2) of Theorem~\ref{w:thm:crossred}.
+
+\paragraph{1. The witness.} For $SU(N)$, for $U(1)$ with the weight $e^{-\beta\sum(1-\cos)}$, and for the shadow theories $T'$ of Theorem~\ref{thm:nogo}, put
+\[
+\mathcal W(\beta;L)=\big(1-45\,D_3(\beta;L)\big)_+\ \in[0,1],\qquad D_3=2\log Z(L\times(2L)^3)-\log Z((2L)^4)\ge0 .
+\]
+It is made of partition functions with the plaquette weight. No hidden field and no flatness condition enters.
+\begin{lemma}[Shadows are detected exactly]\label{xw:shadow}
+Let $T$ be a theory with $D_3^T\ge0$ and $T'$ its shadow. Then $D_3^{T'}(L)=D_3^T(L)+3\log N$ for every $L$. So $\mathcal W^{T'}\equiv0$, and $\mathcal W$ is not $U$-determined.
+\end{lemma}
+\begin{proof}
+$Z^{T'}=Z^T\cdot q(\Lambda)$, $q$ the normalized number of flat $\Z_N$ fields on the periodic torus with $|\Lambda|$ sites. There are $N^{|\Lambda|-1}$ gauge images for each of the $N^4$ holonomies, among $N^{4|\Lambda|}$ fields, so $\log q=(3-3|\Lambda|)\log N$. In $D_3$ the volume terms cancel, because $2\cdot8L^4=16L^4$, and $2\cdot3-3=3$ is left. $3\log N>\frac1{45}$. $T$ and $T'$ have the same periodic $U$-law (Lemma~\ref{lem:sameUlaw}), and for $T=SU(N)$ at $\beta=0$ the two values of $\mathcal W$ are $1$ and $0$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{thm:nogo}, Lemma~\ref{lem:sameUlaw}. So Theorem~\ref{prop:nofpbridge} does not exclude $\mathcal W$: a shadow has $N^3$ vacua on the torus, and $D_3$ counts them.
+\begin{lemma}[The Coulomb phase]\label{xw:u1}
+Let $\beta$ be a coupling of $U(1)$ at which the loops of unit charge do not obey an area law in the limit states of the symmetric tori. Then $D_3(\beta;L)\ge\frac1{45}$, that is $\mathcal W^{U(1)}(\beta;L)=0$, for every $L$.
+\end{lemma}
+\begin{proof}
+Suppose $D_3(\beta;L)<\frac1{45}$ for one $L$. The proofs of Theorems~\ref{vo:thm} and \ref{ow:thm} use the two-geometry identity, reflection positivity, and twists by a central subgroup that acts on the loop by a nontrivial character. For $U(1)$ take the twists by $\{1,-1\}$, that is $N=2$ in the count of the twists; the loop of unit charge has dimension $1$ and the character $-1$. So the area law holds in every limit state of the tori $(2^h\cdot2L)^4$, a contradiction.
+\end{proof}
+\noindent\emph{The input for large $\beta$.} The $U(1)$ theory has a perimeter law for all $\beta\ge\beta_{\rm C}$ \cite{Gut80,FS82}. The tori inherit it from the state with free boundary: by Ginibre's inequalities \cite{Gin70} the mean of a loop increases when the couplings of the plaquettes that close the torus are switched on. So the hypothesis of the lemma holds for all $\beta\ge\beta_{\rm C}$.
+\begin{theorem}[A witness for (X2$^*$) exists]\label{xw:thm}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item \emph{Off for $U(1)$.} $\mathcal W^{U(1)}(\beta;L)=0$ for every $L\ge1$ and every $\beta\ge\beta_{\rm C}$.
+\item \emph{Off on shadows.} $\mathcal W^{T'}=0$ for the shadow $T'$ of the $SU(N)$ theory, at every coupling and every $L$.
+\item \emph{On for $SU(N)$.} For all $k\ge1$ and $j\ge0$
+\[
+\mathcal W^{SU(N)}(\beta_k;2^{k+j})\ \ge\ 1-\big(\tfrac{43}{45}\big)^{2^j-1}.
+\]
+At $j=5$ this is at least $0.75$, and it tends to $1$ as $j\to\infty$, uniformly in $k$, that is, uniformly in the spacing $2^{-k}$.
+\item \emph{What it sees.} If $\mathcal W(\beta;L)>0$, every twist that contains the side $L$ of the box has a ratio at least $0.977$, electric flux has a positive tension on the tori of Proposition~\textup{\ref{su:flux}}, and all loops with a center charge obey an area law.
+\item \emph{Blocking.} $\mathcal W$ has the same value for the exact blocked action after every number of steps that the box admits.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Lemma~\ref{xw:u1} and the input above. (ii) Lemma~\ref{xw:shadow}. (iii) $D_3(\beta_k;2^k)=\frac1{45}$ and \eqref{vo:rec} give $43D_3(\beta_k;2^{k+j})\le(\frac{43}{45})^{2^j}$, so $45D_3\le(\frac{43}{45})^{2^j-1}$. (iv) $D_3<\frac1{45}$; the bound $\frac{1-x}{1+x}$ of the proof of Theorem~\ref{fst:thm}(i), Proposition~\ref{su:flux}, Theorem~\ref{ow:thm}. (v) Exact blocking keeps partition functions.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{vo:thm}, \ref{ow:thm}, \ref{rt2:thm}; for (i) the cited perimeter law. The value of $\mathcal W$ on $U(1)$ is exactly $0$, not only small, so the separation has a margin of $0.75$ at five doublings.
+
+A second quantity separates the groups at a fixed number of sites and all large $\beta$. It sees that holonomies of $SU(N)$ can commute up to a center element.
+\begin{proposition}[An ultraviolet witness]\label{xw:uv}
+Let $L\ge2$, $\theta=\frac{2\pi}N$, $F$ the cost $-\log(Z^\tau/Z)$ of one twist by $e^{i\theta}$ on $L^4$, and $\mathcal V(\beta;L)=\big(1-\frac{\pi^2F}{\theta^2\beta}\big)_+$. As $\beta\to\infty$ at fixed $L$, $\mathcal V\to1$ for $SU(N)$, with $1-\mathcal V=O(\frac{\log\beta}\beta)$, and $\mathcal V=0$ for $U(1)$ and all $\beta\ge\beta(L)$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{tq:cost}: $F\ge\frac{2\theta^2}{\pi^2}\beta-C_L\log(\beta+2)$ for $U(1)$, and $0\le F\le C_L\log(\beta+2)$ for $SU(N)$.
+\end{proof}
+\noindent So a detector of center twists is \emph{not} blind to the Coulomb phase of $U(1)$: the group $U(1)$ contains $\Z_N$, and the twist costs more there than in $SU(N)$. What the two witnesses register is that the twist is cheap.
+
+\begin{proposition}[How far the witness reaches]\label{xw:reach}
+\textup{(i)} $\mathcal W^{SU(N)}(\beta;L)>0$ for some $L$ at arbitrarily large $\beta$ if and only if $\beta_k\to\infty$. \textup{(ii)} For $U(1)$ the numbers $\beta_k$ are defined in the same way and are finite, and $\sup_k\beta_k\le\beta_{\rm C}$.
+\end{proposition}
+\begin{proof}
+(i) If $\beta_k\to\infty$, use Theorem~\ref{xw:thm}(iii) with $j=1$. If $\mathcal W>0$ at couplings that tend to $\infty$, $\mathcal R_N$ is unbounded; Theorem~\ref{rt2:thm}(iv). (ii) At fixed $L$ and large $\beta$ no box is good by (i) of the theorem, and $D_3(0;L)=0$. If $D_3(\beta;L)=\frac1{45}$ at some $\beta>\beta_{\rm C}$, then $D_3(\beta;2L)\le\frac{43}{45^2}<\frac1{45}$ and $\mathcal W(\beta;2L)>0$, against (i) of the theorem.
+\end{proof}
+\noindent This shows what a proof of $\beta_k\to\infty$ must contain. Reflection positivity, exact blocking and the recursion \eqref{vo:rec} hold for $U(1)$ word for word, and there $\sup\beta_k<\infty$.
+
+\paragraph{2. The flux free energy.} Let $\mathsf T$ be the transfer matrix of a spatial torus, $e\ne0$ an electric flux, $P_e$ its projection, $E_e$ the lowest energy, $Z_e(n)=\Tr(P_e\mathsf T^n)$, $\mathsf F_e(n)=-\log\frac{Z_e(n)}{Z_{0}(n)}$ with $Z_0$ the sector $e=0$, and $x(t)$ the excited weight at time $t$.
+\begin{lemma}[Reflection-positive bound]\label{xw:rp}
+$Z_e(n)=\|P_e\mathsf T^{n/2}\|_{\rm HS}^2$, and for $n\ge t\ge1$
+\[
+\mathsf F_e(n)\ \ge\ (n-t)\,(E_e-E_0)+\log\frac1{x(t)} .
+\]
+\end{lemma}
+\begin{proof}
+$P_e$ commutes with $\mathsf T\ge0$, which gives the identity. The eigenvalues in the sector are at most $\lambda_0e^{-(E_e-E_0)}$, so $Z_e(n)\le(\lambda_0e^{-(E_e-E_0)})^{n-t}\,\Tr(P_e\mathsf T^t)$. The ground state has $e=0$, so $\Tr(P_e\mathsf T^t)\le\lambda_0^tx(t)$ and $Z_0(n)\ge\lambda_0^n$.
+\end{proof}
+\begin{theorem}[Flux free energy, uniformly in the spacing]\label{xw:flux}
+Let $k\ge1$, in units of the box at $\beta_k$. On the spatial tori with the sides $\ell_j$, $8\cdot2^j\ell_j$, $8\cdot2^j\ell_j$ of Proposition~\textup{\ref{su:flux}}, for flux $e\neq0$ along the side $\ell_j$ and all times $t\ge\ell_j$,
+\[
+\mathsf F_e(t)\ \ge\ \sigma_*\,\ell_j\,(t-\ell_j)+4.3 .
+\]
+On the spatial torus of side $2$ every flux $e\ne0$ has $\mathsf F_e(t)\ge4.48+0.045\,(t-1)$ for $t\ge1$. The constants do not depend on $k$. If $\beta_k\to\infty$, these are bounds at couplings that tend to $\infty$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{xw:rp}. First tori: $E_e-E_0\ge\sigma_*\ell_j$ by Proposition~\ref{su:flux}, and at time $\ell_j$ one has $1+x\le e^{0.013}$, so $\log\frac1x\ge4.3$. Second torus: $x(1)\le0.01124$ (proof of Theorem~\ref{fst:thm}(i)), and the gap is at least $0.045$.
+\end{proof}
+\noindent\emph{Used:} Proposition~\ref{su:flux}, Theorems~\ref{rt2:thm}, \ref{fst:thm}. No cluster expansion is needed. This is the bound ${\rhoT}\ge\sigma_*$ on these tori, for every spacing $2^{-k}$.
+\begin{theorem}[At a fixed number of sites no bound survives]\label{xw:dead}
+Let $N$ be prime and let the torus $\Lambda$ be fixed. The free energy of electric flux $e\ne0$ along one side, $\mathsf F_e=-\log(Z_e/Z_{e=0})$, satisfies $0\le\mathsf F_e\le C_\Lambda\,\beta^{-\frac{N^2-1}2}$ for large $\beta$.
+\end{theorem}
+\begin{proof}
+$\frac{Z_e}{Z_0}=\frac{1+\sum_{m\ne0}\omega^{-em}z(m)}{1+\sum_{m\ne0}z(m)}$, $z(m)\ge0$ the ratio for the twist $m$ in the plane of time and that side (Theorem~\ref{thm:fluxmeasure}). For prime $N$ every $m\ne0$ is a generator, and Theorem~\ref{wk:Z} gives $z(m)\le C\beta^{-\frac{N^2-1}2}$.
+\end{proof}
+\noindent So a bound that survives $\beta\to\infty$ needs boxes that grow with $\beta$. By Theorem~\ref{ct2:upper} a good box has at least $c_N\sqrt{\beta/\log\beta}$ sites on a side.
+
+\paragraph{3. When a twist forces ${\rhoT}\ge\rho_*$.}
+\begin{proposition}[The direction of the inequality]\label{xw:sign}
+Let $F(A)=-\log z$ be the cost of a twist whose plane has area $A=L_0L_3$, $L_0\to\infty$, on a fixed spatial torus or along growing ones, and let $\rho=\liminf\frac{-\log(1-z)}A$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $F(A)\le Ce^{-\rho_*A}$, then $\rho\ge\rho_*$.
+\item If $F(A)\ge\rho_*A-C_0$ with $\rho_*>0$, then $z\to0$ and $\rho=0$. By Corollary~\textup{\ref{an:sign}} such a bound on large tori excludes a good box.
+\item $z=\langle e^{-\Delta S}\rangle_0$ exactly, and $F(A)\le\langle\Delta S\rangle_0$. This upper bound grows with the transverse area $L_1L_2$ and gives neither \textup{(i)} nor \textup{(ii)}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $1-z\le F$. (ii) $1-z\to1$. (iii) The twist changes the plaquette weights by $e^{-\Delta S}$; Jensen.
+\end{proof}
+\noindent So the coercivity that gives confinement is an \emph{upper} bound on the cost of the twist: the twist is forgotten. A cost that grows with $A$ is the opposite of this. In the form (i) the statement holds along $\beta_k$: by Theorem~\ref{fst:thm}(i), $1-z\le2(N-1)(120N^2)^{-1/3}e^{-\sigma_*\ell_j^2}$ on the tori $B_j$.
+
+\paragraph{4. (X1): the drift of the box.}
+\begin{proposition}[Drift]\label{xw:drift}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $\beta_k/k\to s\in(0,\infty)$, then $\ell_k=\exp\{(\frac{\log2}s-\frac1b)\beta_k+o(\beta_k)\}$: an exponential drift, unless $s=b\log2$.
+\item If $\beta_k=b\,k\log2+q\log k+O(1)$, then $\ell_k\asymp\beta_k^{\,p-q/b}$: a power drift, unless $q=\frac{2Nb_1}{b_0}$.
+\item $\beta_k=b\,k\log2+\frac{2Nb_1}{b_0}\log k+O(1)$ if and only if $\ell_k$ stays between two positive constants.
+\item Proved: $\beta_k\le C_N\,4^k\,(k+1)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$\log\ell_k=k\log2+p\log\beta_k-\frac{\beta_k}b$. (i), (ii) Insert. (iii) Theorem~\ref{af:law}(i), (ii). (iv) Theorem~\ref{ct2:upper}.
+\end{proof}
+\noindent So (X1) fixes two numbers, the slope and the coefficient of the logarithm. Neither drift is excluded by what is proved.
+
+\paragraph{5. The frontier.}
+\begin{theorem}[The bundle is one inequality]\label{xw:bundle}
+Assume only $\ell:=\sup_k\ell_k<\infty$, that is \textup{(AF$_-$)}, or equivalently $\beta_k\ge b\,k\log2+\frac{2Nb_1}{b_0}\log k-C$. Then, for every $N\ge2$, $\beta_k\to\infty$ and, in units of $\Lambda$, uniformly in $k$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item a box of size at most $\ell$ is good;
+\item $\mathcal W\ge0.75$ on a box of size at most $32\,\ell$, while $\mathcal W=0$ for $U(1)$ at every coupling $\ge\beta_{\rm C}$ and every size;
+\item electric flux has tension at least $\sigma_*\ell^{-2}$ on the tori of Theorem~\textup{\ref{xw:flux}}, all rectangles obey the area law with $\sigma_*\ell^{-2}$, and the gap is at least $0.045\,\ell^{-1}$ on the tori of Theorem~\textup{\ref{rt2:thm}(ii)}.
+\end{enumerate}
+If also $\inf_k\ell_k>0$, then along a subsequence the limits on $\R^4$ of Theorem~\textup{\ref{gx:R4}} are limits in units of $\Lambda$, with the bound on the spectrum of Theorem~\textup{\ref{fst:thm}(ii)} and the area law, and their smoothed loops are not constant.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{af:law}(i), Lemma~\ref{af:transfer}(i), Theorems~\ref{xw:thm} and \ref{xw:flux}. For the last part take a subsequence with $\ell_k\to\ell_\infty\in(0,\infty)$ and change the unit by $\ell_\infty$.
+\end{proof}
+\noindent So of the three conditions matching of the exit scale, persistence of ${\rhoT}\ge\rho_*$, and coercivity from the ultraviolet to the scale of the box, the second and the third need not be assumed. They follow from the first.
+\begin{conjecture}[Frontier]\label{xw:front}
+For every $N\ge2$, $\ \beta_k=4Nb_0\,k\log2+\frac{2Nb_1}{b_0}\log k+O(1)$.
+\end{conjecture}
+\noindent The conjecture contains (X1), and by Theorem~\ref{xw:bundle} it gives (X2$^*$) and $(\mathfrak T)$ in units of $\Lambda$. It is OPEN. Its lower half is enough for the lower bounds. The routes that cannot prove it, with the reason:
+\begin{center}\small
+\begin{tabular}{@{}p{0.40\textwidth}p{0.54\textwidth}@{}}
+\hline
+route & why it cannot reach the conjecture\\
+\hline
+a gap in units of the spacing at each fixed $\beta$ & the tension tends to $0$ in these units (Theorem~\ref{af:tension}); a gap does not bound the box (Proposition~\ref{gx:af})\\
+tools that hold for $U(1)$ too & there $\sup\beta_k<\infty$ (Proposition~\ref{xw:reach})\\
+bounds from the $U$-field alone & shadows (Theorem~\ref{prop:nofpbridge}, Lemma~\ref{xw:shadow})\\
+a fixed number of sites & the flux free energy tends to $0$ (Theorem~\ref{xw:dead})\\
+the mean of $\Delta S$ & Jensen's inequality has the wrong direction (Proposition~\ref{xw:sign}(iii))\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{6. Ledger.} \emph{Proved, no premise:} Lemmas~\ref{xw:shadow}, \ref{xw:u1}, \ref{xw:rp}, Theorem~\ref{xw:thm}(ii)--(v), Propositions~\ref{xw:uv}, \ref{xw:reach}(i), \ref{xw:sign}, \ref{xw:drift}, Theorems~\ref{xw:flux}, \ref{xw:dead}. \emph{With the perimeter law of $U(1)$, cited:} Theorem~\ref{xw:thm}(i), Proposition~\ref{xw:reach}(ii). \emph{Conditional on its premise:} Theorem~\ref{xw:bundle}. \emph{Open:} Conjecture~\ref{xw:front}, and with it whether $\beta_k\to\infty$.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
