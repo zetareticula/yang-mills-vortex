@@ -1,0 +1,37 @@
+\subsection{Confinement}\label{cn:sec}
+\hdl{iii}{For every $SU(N)$ static charges are confined, uniformly in the spacing, in units of the box: area law, linear potential, flux tubes, and no deconfinement at low temperature.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote Lengths, energies and temperatures are in units of the box, along $\beta_k$, with spacing $2^{-k}\to0$. $m=\log\frac{45}{43}>0.045$, and $\sigma_*>0$ depends on $N$ only (Theorem~\ref{su:thm}). A \emph{charge} is a representation of nonzero $N$-ality.
+\begin{theorem}[Confinement]\label{cn:thm}
+Let $N\ge2$. With constants that do not depend on $k$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item \emph{Area law.} $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ for all rectangles and all charges. Loops of every shape obey the area law for their projections.
+\item \emph{Linear potential.} The potential $V_k(r)$ of two static charges at distance $r$ along an axis is concave, and
+\[
+\sigma_*\,r\ \le\ V_k(r)\ \le\ C_k\,r\qquad\text{with }C_k=2^kV_k(2^{-k})<\infty .
+\]
+The force between them is at least $\sigma_*$ at every distance. In particular $V_k(r)\to\infty$, and a single charge has infinite energy.
+\item \emph{Flux tubes.} On the tori of Proposition~\ref{su:flux} a closed tube of electric flux of length $\ell$ has energy at least $\sigma_*\ell$.
+\item \emph{Positive temperature.} Let the temperature be $T=2^{-j}$, $j\ge1$. Let $P(x)$ be the normalized Polyakov loop at $x$ in a representation with a charge. In the infinite-volume states of Corollary~\ref{cn:temp}, $\langle P(x)\rangle=0$, and for $r$ along the axis that is sent to infinity first
+\[
+|\langle P(0)\overline{P(r)}\rangle|\ \le\ e^{-m\,r}.
+\]
+So the free energy of two static charges is at least $T\,m\,r$. For every $T\le\frac1{128}$ of the form $2^k/n$, $n$ an integer number of spacings, the same holds with $0.011$ in place of $m$.
+\item \emph{In the limit on $\R^4$.} The smoothed loops of Theorem~\ref{gx:R4} obey $|\langle w(\mathsf R\times\mathsf T)\rangle|\le e^{-\sigma_*(\mathsf R-2h)(\mathsf T-2b)}$, and they are not constant.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Theorems~\ref{oa:thm}, \ref{cp:area} at each $\beta_k$, with Lemma~\ref{oa:const}. (ii) Theorem~\ref{oa:thm} gives concavity and the increments, with $V_k(0)=0$. A concave function with $V_k(0)=0$ satisfies $V_k(r)\le\frac r{r_0}V_k(r_0)$ for $r\ge r_0$; take $r_0=2^{-k}$. $V_k(2^{-k})<\infty$ because the loops are strictly positive in the fundamental representation, and in general where they do not vanish. (iii) Proposition~\ref{su:flux}. (iv) is Corollary~\ref{cn:temp}. (v) Theorem~\ref{gx:R4}(ii), (iii).
+\end{proof}
+\noindent In (ii) a representation whose loops vanish identically has $V_k=\infty$, and only the lower bound applies.
+\begin{corollary}[No deconfinement at low temperature]\label{cn:temp}
+Let $D_3(\beta;L)\le\frac1{45}$. Take the torus with time extent $n=2^j\cdot2L$, $j\ge0$, length $M$ in direction $1$ and $s_2,s_3\in2^{\mathbb N}\cdot2L$ in directions $2,3$. In the limits $M\to\infty$, then $s_2,s_3\to\infty$ along any subsequence, $\langle P(x)\rangle=0$, the centre symmetry is unbroken, and $|\langle P(0)\overline{P(x)}\rangle|\le e^{-m_0|x_1|}$ with $m_0=\frac1L\log\frac1{43D_3(\beta;L)}$. For all integers $n,s_2,s_3\ge2\ell$, $\ell=2^hL$ with $m_0\ell\ge2.3$, this holds with $m_0-\frac{2.2}\ell$ in place of $m_0$.
+\end{corollary}
+\begin{proof}
+Use direction $1$ as time. The transfer matrix $\mathsf T_1$ then acts on the torus with the sides $n,s_2,s_3$, which has the form $2^{k_i}\cdot2L$. By Theorem~\ref{vo:thm}(i) its gap is at least $m_0$ on the full Hilbert space, for all $s_2,s_3$. $P(x)$ is a function of one slice of this torus, a loop that winds once in the direction of length $n$. Multiplying by $z$ all links in this direction that cross one plane commutes with $\mathsf T_1$ and multiplies $P$ by a nontrivial root of unity. The ground state $\Omega_1$ is simple and positive, hence invariant. So $\langle P\rangle=\langle\Omega_1,P\,\Omega_1\rangle=0$, and $P\,\Omega_1\perp\Omega_1$. For $M=\infty$, $|\langle P(0)\overline{P(x)}\rangle|\le e^{-m_0|x_1|}\|P\,\Omega_1\|^2\le e^{-m_0|x_1|}$. Both statements are uniform in $s_2,s_3$ and pass to the limits. The last sentence is Theorem~\ref{vo:thm}(ii). Along $\beta_k$, $L=2^k$ and $D_3=\frac1{45}$, so $m_0L=m$, and the temperature is $L/n=2^{-j-1}$. With $\ell=64L$, $m\cdot64\ge2.3$ and $m-\frac{2.2}{64}>0.011$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{vo:thm}, \ref{oa:thm}, \ref{cp:area}, \ref{gx:R4}, Proposition~\ref{su:flux}, Corollary~\ref{wk:allN} for $N$ not prime. In a deconfined phase $\langle P(0)\overline{P(r)}\rangle$ stays away from $0$ at large $r$. So none of the temperatures $T=2^{-j}$, $j\ge1$, and none of those with $T\le\frac1{128}$ is deconfined, at any spacing.
+
+\noindent\emph{Scope.} The unit is the box. That its size stays bounded in units of the asymptotically free length is a separate statement (\S\ref{hl:sec}, no.~8).
+
+\noindent\emph{Ledger.} \emph{Proved, every $N\ge2$, in units of the box:} Theorem~\ref{cn:thm}. \emph{Proved for every $\beta\in\mathcal R_N$:} Corollary~\ref{cn:temp}. \emph{Open:} the size of the box in units of the asymptotically free length.
+\renewcommand{\qedsymbol}{\openbox}

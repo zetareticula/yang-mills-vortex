@@ -79,16 +79,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a self-contained synthesis of a program establishing, for a compact non-abelian theory with center $\Z_N$ in four dimensions, in gauge-free form: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. Let a four-dimensional Yang--Mills theory satisfy the Osterwalder--Schrader axioms, by whatever construction. It has a mass gap at least $m_*$ as soon as its connected time correlators decay at rate $m_*$ on a set of observables whose vectors are total in $\Omega^\perp$.
+We present a self-contained synthesis of a program establishing, for a compact non-abelian theory with center $\Z_N$ in four dimensions, in gauge-free form: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) confinement, that is, the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. Confinement is proved for every $N\ge2$ along a sequence of couplings whose spacing tends to zero in units of a finite box defined by the theory, with a string tension bounded below uniformly in these units. Let a four-dimensional Yang--Mills theory satisfy the Osterwalder--Schrader axioms, by whatever construction. It has a mass gap at least $m_*$ as soon as its connected time correlators decay at rate $m_*$ on a set of observables whose vectors are total in $\Omega^\perp$.
 \end{abstract}
 \begin{center}\fbox{\begin{minipage}{0.94\textwidth}\small
-\phantomsection\label{hd:box}\textbf{Headlines.} The abstract follows the first version, October 21, 2026, with one sentence added at the end. \emph{Gauge-free} means that all statements are about gauge-invariant quantities, so that no choice of a gauge enters them. This is what is proved for each item now, in units of a finite box that the theory defines, for every $N\ge2$, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
+\phantomsection\label{hd:box}\textbf{Headlines.} The abstract follows the first version, October 21, 2026. The word ``confinement'' and the last three sentences are added. \emph{Gauge-free} means that all statements are about gauge-invariant quantities, so that no choice of a gauge enters them. This is what is proved for each item now, in units of a finite box that the theory defines, for every $N\ge2$, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
 \smallskip
 
 \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
 (i) Vortex density, twist ratios & $0.977\le Z^\tau/Z^0\le1$ (Theorem~\ref{fst:thm}); density at least $0.488\,\frac{N-1}N$ on the periodic box (Proposition~\ref{oh:density})\\
 (ii) Isolation of the vacuum & mass gap at least $0.045$, uniformly in the volume; $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ in every limit on $\R^4$ (Theorems~\ref{vo:thm}, \ref{rt2:thm}, \ref{ub:real})\\
-(iii) Area law, string tension & $\langle W_{R\times T}\rangle\le e^{-\sigma_*RT}$, $\sigma_*>0$; loops of every shape (Theorems~\ref{oa:thm}, \ref{cp:area}); the factor $1-\cos\frac{2\pi}N$ (Proposition~\ref{oh:cos})\\
+(iii) Confinement: area law, string tension & Theorem~\ref{cn:thm}: $\langle W_{R\times T}\rangle\le e^{-\sigma_*RT}$, $\sigma_*>0$; loops of every shape (Theorems~\ref{oa:thm}, \ref{cp:area}); linear potential; no deconfinement at low temperature; the factor $1-\cos\frac{2\pi}N$ (Proposition~\ref{oh:cos})\\
 (iv) Existence of the limit & along subsequences, reflection positive, all translations; the same on turned and straight tori (Theorems~\ref{ub:real}, \ref{tu:torus})\\
 (v) Renormalization group & twist ratios exactly preserved by blocking (Theorem~\ref{thm:exact}); trajectory $\beta_k$ (Theorem~\ref{rt2:thm})\\
 (vi) Crossover by compactness & one inequality in one finite box (Theorem~\ref{vo:thm}); flux laws (Theorem~\ref{thm:fluxmeasure})\\
@@ -108,12 +108,12 @@ The relations written with $\sim$ are proved as lower bounds in one unit; their 
 
 \begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
 The four statements & Theorem~\ref{fst:thm}: twist ratios, isolation of the vacuum, area law, limits\\
-Start here & \hyperref[lead:sec]{The unconditional theorems}, U1 to U18; \hyperref[ub:sec]{the unconditional branch}, from $\R^4$ to $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$\\
+Start here & \hyperref[lead:sec]{The unconditional theorems}, U1 to U28; \hyperref[ub:sec]{the unconditional branch}, from $\R^4$ to $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$\\
 Axioms & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$} is (MVM), \hyperref[core:G]{$(\mathfrak G)$} is (MVM-G), \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
 Headline estimate & \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}: one bound that gives both the gap and the area law; \hyperref[core:headline]{statement and status}\\
 The statement in brief & \hyperref[st:sec]{The statement}: the restricted regime, Definition~\ref{st:R}; mass gap there, Theorem~\ref{st:gap}; confinement there, Theorem~\ref{st:conf}; toward the continuum, Theorem~\ref{st:B}\\
 Core theorem & Theorem~\ref{thm:final0}; strong coupling, Theorem~\ref{w:thm:TY}\\
-Confinement & \hyperref[vx:sec:mvm]{Thin vortices and twist memory}, Theorem~\ref{vx:thm:mvm}; \hyperref[sec:torusroute]{the torus route}\\
+Confinement & Theorem~\ref{cn:thm}; from the twist, Theorem~\ref{tc2:thm}; \hyperref[vx:sec:mvm]{Thin vortices and twist memory}, Theorem~\ref{vx:thm:mvm}; \hyperref[sec:torusroute]{the torus route}\\
 Mass gap & \hyperref[mg:sec]{The mass gap in the minimum viable frame}, Theorem~\ref{mg:thm:mvmg}; \hyperref[mg:sec:obstacle]{the obstacle on the polymer route}\\
 Key symbols & $\rhoT$ (Definition~\ref{w:def:rho2}); $\rho_2^{\mathrm{dens}}$ (Definition~\ref{def:rho2}); \hlink{w:hyp:P1}{(P1$'$)}; \hlink{w:hyp:P2}{(P2)}; all hypotheses: \hyperref[w:sec:index]{index}\\
 Numbers & \hyperref[nu:sec]{Numbers: proved, projected, measured}; window, Proposition~\ref{nu:prop:window}\\
@@ -128,6 +128,8 @@ Problems for the reader & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref
 \end{minipage}}\end{center}
 \section*{The unconditional theorems}\addcontentsline{toc}{section}{The unconditional theorems}\label{lead:sec}
 The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U28, Theorem~\ref{fst:thm} and the first statement of U13 are in Sections~\ref{bk:sec} and \ref{tj:sec}. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
+
+\paragraph{Confinement.} For every $N\ge2$, along the couplings $\beta_k$, with spacing tending to $0$ and in units of the box, static charges are confined, uniformly in the spacing (Theorem~\ref{cn:thm}): Wilson loops obey $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ with one $\sigma_*>0$; the potential of two charges grows at least like $\sigma_*r$; a closed flux tube of length $\ell$ costs at least $\sigma_*\ell$; and at the temperatures $T=2^{-j}$, $j\ge1$, Polyakov loops have mean zero and correlations that decay exponentially. The way from the twist to confinement is Theorem~\ref{tc2:thm}.
 
 \paragraph{At every coupling and every spacing.}
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt]
@@ -25665,7 +25667,7 @@ Take $\sigma_1,\sigma_3,\dots$ independent and uniform, and $\sigma_{2j}=\sigma_
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{The abstract, item by item, with the results of this release}\label{oh:sec}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The abstract of this paper is the one of its first version, of October 21, 2026, with ``theory in gauge-free form'' in place of ``lattice field theory'' and one sentence added at the end (Corollary~\ref{ct:cor:bridge}), at the wish of K.~Whitford-Pollard. This section adds to item (i) a value for the density itself, and it states for each item the theorem that supports it now. The notes marked \emph{Headline} throughout the paper lead here and back.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote The abstract of this paper is the one of its first version, of October 21, 2026, with ``theory in gauge-free form'' in place of ``lattice field theory'' with the word ``confinement'' in item (iii), and with a sentence on confinement (Theorem~\ref{cn:thm}) and the gap criterion (Corollary~\ref{ct:cor:bridge}) added at the end, at the wish of K.~Whitford-Pollard. This section adds to item (i) a value for the density itself, and it states for each item the theorem that supports it now. The notes marked \emph{Headline} throughout the paper lead here and back.
 
 \paragraph{1. The vortex density at the box.} Let $B$ be the periodic box with one side $1$ and three sides $2$, in units of the box, at spacing $2^{-k}$ and coupling $\beta_k$. Let $z_w=Z^w/Z^0$ be the ratio for the twist $w\in\Z_N$ in one plane with sides $1$ and $2$. Give the sectors equal weight, as in Definition~\ref{def:rho2}: $\mathbb P(\sigma_B=w)=z_w/\sum_vz_v$. A twist surface has area $4$ in the volume $8$. So the density of its area is $\rho_2^{\mathrm{box}}=\frac12\mathbb P(\sigma_B\ne1)$.
 \begin{proposition}[The density and the ratios]\label{oh:density}
@@ -27805,6 +27807,44 @@ $-\beta\,\partial_\beta\log Z^\tau$ on $2^4$ & $74.0$ & $73.0$ & $72.5$ & $72.2$
 \end{center}
 
 \paragraph{5. Ledger.} \emph{Proved, no premise, every $N\ge2$:} Lemma~\ref{wk:quad}, Theorems~\ref{wk:Z}, \ref{wk:asym}, Corollaries~\ref{wk:allN}, \ref{wk:u1}. \emph{Open:} how large $L$ has to be for $D_3(\beta;L)\le\frac1{45}$ when $\beta$ is large. Theorem~\ref{wk:asym} is about a fixed number of sites, where the box is small. \emph{Changed:} ``$N$ prime'' is replaced by $N\ge2$ in the statements along $\beta_k$.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{Confinement}\label{cn:sec}
+\hdl{iii}{For every $SU(N)$ static charges are confined, uniformly in the spacing, in units of the box: area law, linear potential, flux tubes, and no deconfinement at low temperature.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote Lengths, energies and temperatures are in units of the box, along $\beta_k$, with spacing $2^{-k}\to0$. $m=\log\frac{45}{43}>0.045$, and $\sigma_*>0$ depends on $N$ only (Theorem~\ref{su:thm}). A \emph{charge} is a representation of nonzero $N$-ality.
+\begin{theorem}[Confinement]\label{cn:thm}
+Let $N\ge2$. With constants that do not depend on $k$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item \emph{Area law.} $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ for all rectangles and all charges. Loops of every shape obey the area law for their projections.
+\item \emph{Linear potential.} The potential $V_k(r)$ of two static charges at distance $r$ along an axis is concave, and
+\[
+\sigma_*\,r\ \le\ V_k(r)\ \le\ C_k\,r\qquad\text{with }C_k=2^kV_k(2^{-k})<\infty .
+\]
+The force between them is at least $\sigma_*$ at every distance. In particular $V_k(r)\to\infty$, and a single charge has infinite energy.
+\item \emph{Flux tubes.} On the tori of Proposition~\ref{su:flux} a closed tube of electric flux of length $\ell$ has energy at least $\sigma_*\ell$.
+\item \emph{Positive temperature.} Let the temperature be $T=2^{-j}$, $j\ge1$. Let $P(x)$ be the normalized Polyakov loop at $x$ in a representation with a charge. In the infinite-volume states of Corollary~\ref{cn:temp}, $\langle P(x)\rangle=0$, and for $r$ along the axis that is sent to infinity first
+\[
+|\langle P(0)\overline{P(r)}\rangle|\ \le\ e^{-m\,r}.
+\]
+So the free energy of two static charges is at least $T\,m\,r$. For every $T\le\frac1{128}$ of the form $2^k/n$, $n$ an integer number of spacings, the same holds with $0.011$ in place of $m$.
+\item \emph{In the limit on $\R^4$.} The smoothed loops of Theorem~\ref{gx:R4} obey $|\langle w(\mathsf R\times\mathsf T)\rangle|\le e^{-\sigma_*(\mathsf R-2h)(\mathsf T-2b)}$, and they are not constant.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Theorems~\ref{oa:thm}, \ref{cp:area} at each $\beta_k$, with Lemma~\ref{oa:const}. (ii) Theorem~\ref{oa:thm} gives concavity and the increments, with $V_k(0)=0$. A concave function with $V_k(0)=0$ satisfies $V_k(r)\le\frac r{r_0}V_k(r_0)$ for $r\ge r_0$; take $r_0=2^{-k}$. $V_k(2^{-k})<\infty$ because the loops are strictly positive in the fundamental representation, and in general where they do not vanish. (iii) Proposition~\ref{su:flux}. (iv) is Corollary~\ref{cn:temp}. (v) Theorem~\ref{gx:R4}(ii), (iii).
+\end{proof}
+\noindent In (ii) a representation whose loops vanish identically has $V_k=\infty$, and only the lower bound applies.
+\begin{corollary}[No deconfinement at low temperature]\label{cn:temp}
+Let $D_3(\beta;L)\le\frac1{45}$. Take the torus with time extent $n=2^j\cdot2L$, $j\ge0$, length $M$ in direction $1$ and $s_2,s_3\in2^{\mathbb N}\cdot2L$ in directions $2,3$. In the limits $M\to\infty$, then $s_2,s_3\to\infty$ along any subsequence, $\langle P(x)\rangle=0$, the centre symmetry is unbroken, and $|\langle P(0)\overline{P(x)}\rangle|\le e^{-m_0|x_1|}$ with $m_0=\frac1L\log\frac1{43D_3(\beta;L)}$. For all integers $n,s_2,s_3\ge2\ell$, $\ell=2^hL$ with $m_0\ell\ge2.3$, this holds with $m_0-\frac{2.2}\ell$ in place of $m_0$.
+\end{corollary}
+\begin{proof}
+Use direction $1$ as time. The transfer matrix $\mathsf T_1$ then acts on the torus with the sides $n,s_2,s_3$, which has the form $2^{k_i}\cdot2L$. By Theorem~\ref{vo:thm}(i) its gap is at least $m_0$ on the full Hilbert space, for all $s_2,s_3$. $P(x)$ is a function of one slice of this torus, a loop that winds once in the direction of length $n$. Multiplying by $z$ all links in this direction that cross one plane commutes with $\mathsf T_1$ and multiplies $P$ by a nontrivial root of unity. The ground state $\Omega_1$ is simple and positive, hence invariant. So $\langle P\rangle=\langle\Omega_1,P\,\Omega_1\rangle=0$, and $P\,\Omega_1\perp\Omega_1$. For $M=\infty$, $|\langle P(0)\overline{P(x)}\rangle|\le e^{-m_0|x_1|}\|P\,\Omega_1\|^2\le e^{-m_0|x_1|}$. Both statements are uniform in $s_2,s_3$ and pass to the limits. The last sentence is Theorem~\ref{vo:thm}(ii). Along $\beta_k$, $L=2^k$ and $D_3=\frac1{45}$, so $m_0L=m$, and the temperature is $L/n=2^{-j-1}$. With $\ell=64L$, $m\cdot64\ge2.3$ and $m-\frac{2.2}{64}>0.011$.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{vo:thm}, \ref{oa:thm}, \ref{cp:area}, \ref{gx:R4}, Proposition~\ref{su:flux}, Corollary~\ref{wk:allN} for $N$ not prime. In a deconfined phase $\langle P(0)\overline{P(r)}\rangle$ stays away from $0$ at large $r$. So none of the temperatures $T=2^{-j}$, $j\ge1$, and none of those with $T\le\frac1{128}$ is deconfined, at any spacing.
+
+\noindent\emph{Scope.} The unit is the box. That its size stays bounded in units of the asymptotically free length is a separate statement (\S\ref{hl:sec}, no.~8).
+
+\noindent\emph{Ledger.} \emph{Proved, every $N\ge2$, in units of the box:} Theorem~\ref{cn:thm}. \emph{Proved for every $\beta\in\mathcal R_N$:} Corollary~\ref{cn:temp}. \emph{Open:} the size of the box in units of the asymptotically free length.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
