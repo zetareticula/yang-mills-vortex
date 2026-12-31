@@ -1,0 +1,136 @@
+\subsection{The trajectory as a step function, and the open items in one table}\label{hl:sec}
+\hdl{ii, iii, vi}{Along the trajectory the sum over the excited levels of the unit box lies between $0.01117$ and $0.01124$ at every spacing. The good scales form a step function. The items (K1)--(K7) are settled in units of the box except for one bound.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for step functions with continuity between them, for a partition of a time series attached to the spectrum, for the use of removable singularities, for (K1)--(K7), and for a test of the bounded steps. $N$ is prime where $\beta_k$ occurs. All lengths and energies are in one unit, the side $2^k$ of the box, so ultraviolet and infrared quantities have the same denominator.
+
+\paragraph{1. The good scales are a step function.} \emph{Definition.} $2^j$ is \emph{good} at $\beta$ if $D_3(\beta;2^j)\le\frac1{45}$. $\kappa(\beta)\in\{1,2,\dots\}\cup\{\infty\}$ is the least $j\ge1$ with $2^j$ good. $H(u)=1$ for $u\ge0$ and $0$ otherwise.
+\begin{theorem}\label{hl:step}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For every $\beta\ge0$ and $j\ge1$ the indicator of ``$2^j$ is good at $\beta$'' is $H(j-\kappa(\beta))$. If $\kappa=\kappa(\beta)<\infty$, then $43\,D_3(\beta;2^{\kappa+i})\le\big(\frac{43}{45}\big)^{2^i}$ for $i\ge0$.
+\item $\beta\mapsto D_3(\beta;2^j)$ is continuous for each $j$. For $\beta_{k-1}<\beta\le\beta_k$, $k\ge2$, one has $\kappa(\beta)\ge k$, and $\kappa(\beta_k)=k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) If $d=D_3(\beta;2^j)\le\frac1{45}$, then $43\,D_3(\beta;2^{j+1})\le(43d)^2$ by \eqref{vo:rec}, and $43d\le\frac{43}{45}<1$. So $2^{j+1}$ is good, and the bound follows by induction. (ii) $Z$ is a positive continuous function of $\beta$ on a finite box. If $\beta>\beta_{k-1}$, then $\beta>\beta_j$ for all $j\le k-1$ by Theorem~\ref{rt2:thm}(i). As $\beta_j$ is the largest coupling at which $2^j$ is good, no $2^j$ with $j\le k-1$ is good. At $\beta_k$ the scale $2^k$ is good.
+\end{proof}
+\noindent\emph{Used:} \eqref{vo:rec}, Theorem~\ref{rt2:thm}(i). Between $\beta_{k-1}$ and $\beta_k$ the theorem gives only $\kappa\ge k$; that $\kappa=k$ there is not proved.
+
+\paragraph{2. The levels of the unit box.} Let $0<E_1\le E_2\le\cdots$ be the excitation energies of the transfer matrix at $\beta_k$ on the spatial torus of side $2$, $K_k(t)=\sum_{j\ge1}e^{-tE_j}$ for $t\ge1$, and $N_k(\Lambda)$ the number of $j$ with $E_j\le\Lambda$. $K_k$ is the time series, and $N_k$ is the step function behind it: $K_k(t)=t\int_0^\infty N_k(\Lambda)e^{-t\Lambda}\,d\Lambda$.
+\begin{theorem}\label{hl:levels}
+For every $k\ge1$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $0.01117<K_k(1)<0.01124$.
+\item $N_k(\Lambda)\le0.01124\,e^\Lambda$. In particular $E_1\ge4.48$.
+\item $K_k(t)\le0.01124\,e^{-4.48(t-1)}$ for $t\ge1$, and $\log(1+K_k(1))=\sum_{i\ge0}2^{-i-1}\,\mathsf D_k(2^i)$ with $\mathsf D_k(t)=2\log(1+K_k(t))-\log(1+K_k(2t))$.
+\item $\zeta_k(s)=\int_1^\infty t^{s-1}K_k(t)\,dt=\sum_jE_j^{-s}\,\Gamma(s,E_j)$ is an entire function of $s$, bounded on every half plane $\Re s\le c$ uniformly in $k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$D_3(\beta_k;2^k)=\frac1{45}$ is $\mathsf D_k(1)=\frac1{45}$. (i) Since $K_k(2)\ge0$, $K_k(1)\ge e^{1/90}-1>0.01117$. Lemma~\ref{vo:X} gives $K_k(1)\le X(\frac1{45})<0.01124$. (ii) $N_k(\Lambda)e^{-\Lambda}\le K_k(1)$. For $\Lambda=E_1$ the left side is at least $e^{-E_1}$, and $\log\frac1{0.01124}>4.48$. (iii) $e^{-tE_j}\le e^{-(t-1)E_1}e^{-E_j}$. The partial sums of the series are $\log(1+K_k(1))-2^{-n}\log(1+K_k(2^n))$, and the last term tends to $0$. (iv) By (iii) the integral converges for all $s$, locally uniformly, and is at most $0.01124\int_1^\infty t^{c-1}e^{-4.48(t-1)}dt$ in modulus. Integrate term by term.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{rt2:thm}(i), Lemma~\ref{vo:X}. $\zeta_k$ is a zeta function of this spectrum. No relation with the zeros of the Riemann zeta function is claimed or used.
+\begin{corollary}[Partial limit]\label{hl:limit}
+Every sequence $k\to\infty$ has a subsequence along which $K_k(t)\to K(t)$, uniformly for $t\ge1+\varepsilon$ for every $\varepsilon>0$, and $\zeta_k\to\zeta$ locally uniformly for $s\in\C$. There is a measure $\nu$ on $[4.48,\infty)$ of mass at most $0.01124$ with $K(t)=\int e^{-(t-1)E}\,d\nu(E)$ for $t>1$. If $\sup_kK_k(1-\varepsilon)<\infty$ for one $\varepsilon\in(0,1)$, then $\nu$ has mass at least $0.01117$, and $K\ne0$.
+\end{corollary}
+\begin{proof}
+Let $\nu_k=\sum_je^{-E_j}\delta_{E_j}$, a measure on the compact space $[4.48,\infty]$ with mass in $[0.01117,0.01124]$. Take a weak limit $\bar\nu$, and let $\nu$ be its restriction to finite $E$. For $t>1$ the function $e^{-(t-1)E}$ is continuous on $[4.48,\infty]$ with value $0$ at $\infty$, so $K_k(t)\to\int e^{-(t-1)E}d\nu$. The functions $K_k$ have uniformly bounded derivatives on $t\ge1+\varepsilon$ and a common decaying bound, so convergence is uniform. $\zeta_k\to\int_1^\infty t^{s-1}K(t)dt$ by dominated convergence, and locally uniformly by Montel's theorem. Under the last hypothesis $\nu_k([R,\infty])\le e^{-\varepsilon R}K_k(1-\varepsilon)$, so $\bar\nu(\{\infty\})=0$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{hl:levels}. This is a continuum statement for one box. The gap survives without a hypothesis. That a level survives needs the bound at a time below $1$, which is OPEN: without it all levels could move to infinite energy.
+
+\paragraph{3. The root between ultraviolet and infrared.} For $\mu>0$ let $G_\mu(t)=\sum_{E_j\ge\mu}e^{-t(E_j-\mu)}-\sum_{E_j<\mu}e^{t(\mu-E_j)}$, the part above $\mu$ minus the part below.
+\begin{proposition}\label{hl:root}
+On any finite spatial torus let $t$ range over $t\ge t_0$, where the sums converge. $G_\mu$ does not increase. It takes negative values if and only if there is a level below $\mu$, and then it has at most one zero. So at $\beta_k$ there is no root for $\mu\le4.48$ on the torus of side $2$, and none for $\mu\le0.045$ on the tori with sides $2\cdot2^{k_i}$, for every $k$.
+\end{proposition}
+\begin{proof}
+Every term of the first sum does not increase, and every $-e^{t(\mu-E_j)}$ with $E_j<\mu$ strictly decreases to $-\infty$, while the first sum stays bounded. If there is no level below $\mu$, $G_\mu\ge0$, and it vanishes nowhere because there is a level above $\mu$ with a positive term. The rest is Theorem~\ref{hl:levels}(ii) and Theorem~\ref{rt2:thm}(ii).
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{rt2:thm}(ii), \ref{hl:levels}. The absence of a root is the gap in other words, not a new proof of it.
+
+\paragraph{4. Removable singularities.} Uhlenbeck's theorem removes a point singularity of a field of \emph{finite} energy. Let $\sigma(U)=1-\frac1N\Re\Tr U$, and let $\mathcal E_k=\sum_p\sigma(U_p)$ over the $6\cdot16^k$ plaquettes of the unit box, which is the Yang--Mills energy up to a constant factor.
+\begin{proposition}\label{hl:uhl}
+$\langle\mathcal E_k\rangle\ge\dfrac{6\cdot16^k\,N}{8\beta_k+N}$, and $\langle\mathcal E_k\rangle\to\infty$ as $k\to\infty$.
+\end{proposition}
+\begin{proof}
+In the proof of Lemma~\ref{rd:bare} it is shown that the mean of one link, given all others, has norm at most $1-\frac N{8\beta+N}$. So $\langle\sigma(U_p)\rangle\ge\frac N{8\beta+N}$. By Theorem~\ref{ct2:upper}, $\beta_k\le C_N4^k(k+1)$.
+\end{proof}
+\noindent\emph{Used:} Lemma~\ref{rd:bare}, Theorem~\ref{ct2:upper}. So the hypothesis of the theorem fails, in the mean, for the fields with small spacing, and it cannot be used to join them to a blocked action. It does apply to smooth backgrounds of finite energy. For the block field on a fixed number of links no singularity has to be removed: it takes values in the compact space $SU(N)^m$, and weak limits exist (Theorem~\ref{ak:hol}).
+
+\paragraph{5. The items (K1)--(K7), beginning with (K7), (K3), (K4).}
+\begin{theorem}\label{hl:K}
+Let $\ell$ be the block side of Corollary~\ref{vo:G}. Along $\beta_k$, in units of the box, with constants that do not depend on $k$ or the torus:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{(K7).} If any representation of $\log Z(J)$ satisfies (P1$'$) for all source data, so does the canonical one, in which $G_i=\log\E u_i$ is placed on the blocks of $H_i$ and $G_{12}$ on a chain that joins them. No norm of regrouping weights is needed. If (AL) holds too, there is a representation with (P1$'$) and (P2).
+\item \emph{(K3).} The placement of $G_{12}$ exists: a connected $X\supseteq N_S$ with $|X\setminus N_S|\le d(H_1,H_2)/\ell+1$, and $|G_{12}|\,e^{b|X\setminus N_S|}\le CK^nr^2$ for $b\le m\ell$, $m$ the rate of (UC).
+\item \emph{(K4).} In the canonical family every source is placed on its own blocks, whatever its size. There is no covering defect, and the cost is the factor $K^{n}$ already present in the budget.
+\item \emph{(K1).} The canonical family satisfies the bound of (P1$'$) for all source data.
+\item \emph{(K2).} The charged bound holds for Wilson loops and products of two in one plane, together with (P1$'$), under the conditions of Corollary~\ref{cp:joint}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(iv) is Theorem~\ref{cp:P1}. (i) By Theorem~\ref{w:thm:P1clus}, (P1$'$) for one representation implies (UC). (UC) mentions only the measure, and implies (P1$'$) for the canonical family by the proof of the same theorem. The last claim is Theorem~\ref{ca:eq}. (ii) $N_{H_1}$ and $N_{H_2}$ are connected, and at most $d/\ell+1$ further blocks join them. For real and complex $J$ in the budget, $|\E u_i-1|\le2r$ and $|\Cov(u_1,u_2)|\le C'K^nr^2e^{-m\,d}$ by (UC), applied to the terms of the expansions of $u_i$ with $K$ in the budget at least the $K$ of (UC). So $G_{12}=\log\big(1+\frac{\Cov(u_1,u_2)}{\E u_1\E u_2}\big)$ is bounded by $CK^nr^2e^{-md}$ for small $r$, and $e^{b(d/\ell+1)}\le e^be^{md}$. (iii) $\log\E u_i$ depends on $H_i$ only through $n$ in these bounds. (v) is Corollary~\ref{cp:joint}.
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{w:thm:P1clus}, \ref{ca:eq}, \ref{cp:P1}, Corollaries~\ref{vo:G}, \ref{cp:joint}. (K5) and (K6) are not needed: (K5) says that $\Phi^0_\natural$ has no small factors, and (K6) concerns polymers of bad bonds; the canonical family uses neither. \emph{Not proved:} the bound for $\Phi^0_\natural$ itself, and (AL) for sources with zero flux through every plane, such as two parallel loops of opposite orientation.
+
+\paragraph{6. The bounded steps, tested.} Let $s_k=\beta_k-\beta_{k-1}$.
+\begin{proposition}\label{hl:steps}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $\lim\beta_k<\infty$, then $\sup_ks_k<\infty$. So unbounded steps are possible only if $\beta_k\to\infty$.
+\item If $\sup_ks_k\le s$, the inequality in Proposition~\ref{cl2:kappa}(ii) holds with the single constant $\kappa=\frac2{2025\,s}$ for all $k\ge2$.
+\item $\liminf_k\beta_k/\beta_{k-1}\le4$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\sum_{k\ge2}s_k=\lim\beta_k-\beta_1$ with $s_k>0$. (ii) Insert $s_k\le s$. (iii) Otherwise $\beta_k\ge c\,q^k$ with $q>4$, against $\beta_k\le C_N4^k(k+1)$ (Theorem~\ref{ct2:upper}).
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{rt2:thm}(i), \ref{ct2:upper}, Proposition~\ref{cl2:kappa}. The proposition does not show that the steps are bounded. That is OPEN.
+
+\noindent\emph{Test for $SU(2)$} (NUMERICAL, a proxy: couplings at a fixed physical length and not the $\beta_k$ themselves; \texttt{steps-test.py}). Asymptotic freedom predicts $s_k\to4Nb_0\log2=0.2575$.
+\begin{center}\small
+\begin{tabular}{@{}p{0.46\textwidth}lll@{}}
+\hline
+fixed length & couplings & steps & source\\
+\hline
+$1/T_c$, at $2,4,8$ spacings & $1.8735$, $2.2991$, $2.5104$ & $0.426$, $0.211$ & arXiv:0711.0748\\
+$2^ka\sqrt\sigma=2.1$, $k=2,3,4$, interpolated & $2.13$, $2.40$, $2.61$ & $0.28$, $0.20$ & published $a\sqrt\sigma$\\
+$\beta_1\approx1.27$ to the first value above & & $0.86$ & \S\ref{rg:sec}\\
+\hline
+\end{tabular}
+\end{center}
+\noindent The published values are in arXiv:hep-lat/9704006, hep-lat/0205027, hep-lat/0307017 and hep-th/9812187. The steps are large at strong coupling and come down to about $0.2$, near the prediction and not yet equal to it. This agrees with bounded steps and proves nothing about $k\to\infty$.
+
+\paragraph{7. Expectations that are not proved.} Expectations from earlier remarks are stated here in one place. They have no proof, and no proof uses them.
+\begin{conjecture}\label{hl:conj}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item The constant $\mathsf K_0$ in $(\mathrm V_3)$ can be taken near $2$ for large boxes.
+\item In the deconfined phase $p/T^4$ is bounded below, so a good box is longer than a fixed multiple of $1/T_c$.
+\item One coupling describes the blocked action up to small errors, and it follows the two-loop law.
+\item For $D_3$ near $\frac1{45}$ the light states of the box are free glueballs and winding flux tubes, and $D_3=\frac1{45}$ at $L\sqrt\sigma\approx2.1$ for $SU(2)$ and $2.2$ for $SU(3)$.
+\item For $SU(N)$ the local comparison at the running scale fails.
+\item For $U(1)$ in the Coulomb phase the condition $(\mathrm M)$ fails.
+\item In a small box the lowest levels are those of the constant fields, with $\ell E_j\approx c_jg(\ell)^{2/3}$ and rate about $\frac{N^2-1}{2\beta}$ at fixed $L$. In a large box $\ell E_j\approx\ell m$.
+\end{enumerate}
+\end{conjecture}
+
+\paragraph{8. What is open, one line each.} The gap in units of the box, Theorem~\ref{vo:thm} with Theorem~\ref{rt2:thm}, uses none of these.
+\begin{center}\small
+\begin{tabular}{@{}lp{0.43\textwidth}p{0.36\textwidth}@{}}
+\hline
+ & statement & needed for\\
+\hline
+T1 & $\sup_k(\beta_k-\beta_{k-1})<\infty$ & one $\kappa$ in Proposition~\ref{cl2:kappa}(ii)\\
+T2 & $\beta_k\to\infty$ & the trajectory reaches weak coupling\\
+T3 & one ratio (Fo), \S\ref{fq:sec} & physical units instead of units of the box\\
+S1 & $\sup_kK_k(1-\varepsilon)<\infty$, Corollary~\ref{hl:limit} & a level survives in the box\\
+S2 & $\mathfrak M(A)>0$, Theorem~\ref{mt:thm} & a state besides the vacuum on $\R^4$\\
+S3 & all rotations & the Euclidean axioms\\
+A1 & (AL) with zero flux through every plane & (P2) for all sources, (K2)\\
+W1 & (X$_{\rm c}$) as $\beta\to\infty$ & the route by blocked actions\\
+W2 & (PI$_*$) as $\beta\to\infty$ & the spectral route (P)\\
+W3 & (Entry), and entry in four dimensions & the finite window of blocking steps\\
+W4 & (X2), (X3), (B-neu) & the route by conditional mixing\\
+\hline
+\end{tabular}
+\end{center}
+\noindent\emph{Can the paper's own results close W1--W4?} No. Each is a bound for the blocked or conditional law that is uniform in the coarse field or the boundary condition. What is proved along $\beta_k$, clustering, area law and Theorem~\ref{hl:levels}, are bounds in the mean, and Proposition~\ref{at:X} and its discussion explain that the first kind does not follow from the second. In units of the box their purpose is reached without them (Corollary~\ref{cl2:K}, Proposition~\ref{at:X}). T1 to T3 need control of $\beta_k$ from below, and only an upper bound is known (Theorem~\ref{ct2:upper}).
+
+\paragraph{9. Ledger.} \emph{Proved, no premise:} Theorem~\ref{hl:step}(i), Proposition~\ref{hl:root} (first two statements), Lemma~\ref{lem:twoblockmix}. \emph{Proved, $N$ prime, in units of the box:} Theorems~\ref{hl:step}(ii), \ref{hl:levels}, \ref{hl:K}, Propositions~\ref{hl:uhl}, \ref{hl:steps}, Corollary~\ref{hl:limit} except its last sentence, which is \emph{conditional}. \emph{Open:} the table of no.~8 and Conjecture~\ref{hl:conj}. \emph{Reported only:} the published couplings in no.~6.
+\renewcommand{\qedsymbol}{\openbox}

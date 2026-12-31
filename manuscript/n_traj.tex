@@ -74,7 +74,7 @@ so \eqref{ps:eq:phys} holds and \textup{(i)} applies with $\mu=1/\ell_0$.
 Suppose $\Delta(\beta,L_k)\to0$ along $L_k\to\infty$. Expected mechanisms are: \textup{(1)} gapless excitations, as for the photon of $U(1)$; \textup{(2)} coexisting phases, whose splitting closes with the volume; \textup{(3)} an electric-flux sector whose energy $E_e-E_0$ does not stay away from zero. Clustering of contractible loops at a uniform rate addresses (1) and (2) but not (3), because contractible loops do not leave the zero-flux sector. Since $\Delta$ includes all sectors, Hypothesis~\ref{ps:hyp:V} contains a statement about flux energies. The zero-flux version is weaker, and it suffices for contractible observables. For the infinite-volume dichotomy see Lemma~\ref{w:lem:gapped}.
 \end{remark}
 
-\begin{remark}[All couplings; heuristic]\label{ps:rem:bulk}
+\begin{remark}[All couplings; expectations]\label{ps:rem:bulk}
 Simulations with the Wilson action find a rapid crossover for $N\le4$ and a first-order bulk transition for larger $N$, stronger as $N$ grows \cite{Rin23}. If two phases coexist at some $\beta_c$, in the sense that a limit of the states on the symmetric tori does not cluster, then $D_3(\beta_c;L)>\frac1{45}$ for every dyadic $L$ (Corollary~\ref{cl2:coex}). That phases coexist is not proved. Hypothesis~\ref{ps:hyp:V} is not affected, because it concerns a sequence $\beta_n\to\infty$.
 \end{remark}
 
@@ -144,7 +144,7 @@ Otherwise there are $\beta_n\ge n^2$, $\beta_n\to\infty$, with $m(\beta_n)<e^{-(
 
 \textup{(e)} \emph{Two different letters.} The growth $\beta_n\sim\kappa^{-1}\log(1/a_n)$ in \textup{\hlink{cont:C1}{(C1)}} has slope $\kappa^{-1}=4Nb_0$, with $b_0$ the one-loop coefficient. It does not involve the decay rate $b$ of \hlink{w:hyp:P1}{(P1$'$)}, and $b$ does not involve it: if the rate comes from a gap $m$ at a fixed length $\ell$, then $b=m\ell$ is the same for every $n$. Along a trajectory $\sup_n\beta_n=\infty$; the supremum of $\beta$ is finite only on a range $a\ge a_{\min}>0$.
 
-\textup{(f)} \emph{Where the two meet (heuristic, leading order, for $\ell\Lambda\ll1$).} The quantity that stays bounded as $a\to0$ is the effective coupling at the fixed length, $\beta_{\mathrm{eff}}(\ell)\approx\kappa^{-1}\log\frac1{\ell\Lambda}$. With $\ell=b/m$ it reads $\beta_{\mathrm{eff}}\approx\kappa^{-1}\big(\log\frac m\Lambda-\log b\big)$. So it depends on $b$ logarithmically and decreases in $b$; it is not proportional to $b$. Nothing in the paper uses this.
+\textup{(f)} \emph{Where the two meet (expected, leading order, for $\ell\Lambda\ll1$).} The quantity that stays bounded as $a\to0$ is the effective coupling at the fixed length, $\beta_{\mathrm{eff}}(\ell)\approx\kappa^{-1}\log\frac1{\ell\Lambda}$. With $\ell=b/m$ it reads $\beta_{\mathrm{eff}}\approx\kappa^{-1}\big(\log\frac m\Lambda-\log b\big)$. So it depends on $b$ logarithmically and decreases in $b$; it is not proportional to $b$. Nothing in the paper uses this.
 \end{remark}
 
 \subsection{Lattice defects: smoothing the observable, or changing the measure}\label{sm:sec}
@@ -208,7 +208,7 @@ and $Z^{-1/V}\le A_N\beta^{2(N^2-1)}$ by the bound on $Z$ in its proof. Sum over
 \end{proof}
 
 \begin{remark}[Small $N$, and changed actions]\label{sm:rem:smallN}
-\textup{(i)} \emph{$N=2$, numerical.} Minimizing the Wilson action of $SU(2)$ on $4^4$ and $5^4$ tori with one plaquette held at $\sigma_p\approx2$ gives configurations with $\sum_q\sigma(U_q)\approx6.6<4\kappa=10.77$. Weighing cost against position, such a defect has density of order $a^{-4}e^{-6.6\beta}$ up to powers of $\beta$, which diverges. So for $SU(2)$ the rule is expected to remove configurations that are present in every physical volume, and whether the limit is changed is then a question of universality, which is not proved here. This is a heuristic count. The same comparison is the known threshold for topological dislocations, action below $\frac{12}{11N}\cdot\frac{8\pi^2}{g_0^2}$.
+\textup{(i)} \emph{$N=2$, numerical.} Minimizing the Wilson action of $SU(2)$ on $4^4$ and $5^4$ tori with one plaquette held at $\sigma_p\approx2$ gives configurations with $\sum_q\sigma(U_q)\approx6.6<4\kappa=10.77$. Weighing cost against position, such a defect has density of order $a^{-4}e^{-6.6\beta}$ up to powers of $\beta$, which diverges. So for $SU(2)$ the rule is expected to remove configurations that are present in every physical volume, and whether the limit is changed is then a question of universality, which is not proved here. This is a count and not a proof. The same comparison is the known threshold for topological dislocations, action below $\frac{12}{11N}\cdot\frac{8\pi^2}{g_0^2}$.
 \textup{(ii)} \emph{Consequence for the paper.} The cited input \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} is for the Wilson action. With an admissibility rule, or an improved or over-improved action, it would have to be proved again, together with reflection positivity. For $N\ge5$ and $\varepsilon>4\kappa$ the rule can be added in fixed physical volume at no cost, by Proposition~\ref{sm:prop:adm}(iii); it then also gives nothing new in the limit.
 \textup{(iii)} \emph{What neither option does.} Neither gives a lower bound on the gap or on ${\rhoT}$. By Theorem~\ref{sm:thm:flow} the flow leaves $\hyperref[core:G]{(\mathfrak G)}$ and $\hyperref[core:T]{(\mathfrak T)}$ exactly as hard as they were.
 \end{remark}
@@ -529,7 +529,7 @@ Sets of blocks of side $M\ell_0$ are sets of blocks of side $\ell_0$, so \eqref{
 
 \begin{remark}[How wide the domain must be]\label{ul:rem:strip}
 \textup{(i)} The hypotheses of Corollary~\ref{ul:cor:fishertraj} are OPEN. They say that no zero in $\beta$ of the free-boundary partition functions, with or without sources, comes too close to the real axis between $0$ and $\beta(a)$.
-\textup{(ii)} \emph{Heuristic.} For the strip $|\operatorname{Im}\beta|<w$, $g_D(\beta,0)=\log\coth\frac{\pi\beta}{4w}\approx2e^{-\pi\beta/(2w)}$. At leading order $a\Lambda\approx e^{-c\beta}$ with $c=\frac{12\pi^2}{11N^2}$. The two rates agree at
+\textup{(ii)} \emph{Expected, not proved.} For the strip $|\operatorname{Im}\beta|<w$, $g_D(\beta,0)=\log\coth\frac{\pi\beta}{4w}\approx2e^{-\pi\beta/(2w)}$. At leading order $a\Lambda\approx e^{-c\beta}$ with $c=\frac{12\pi^2}{11N^2}$. The two rates agree at
 \[
 w_*=\frac{\pi}{2c}=\frac{11N^2}{24\pi}\qquad(0.584\text{ for }SU(2),\ 1.313\text{ for }SU(3)).
 \]
@@ -694,7 +694,7 @@ At $\beta=0$ all $Z=1$. The sign of $D_n$ is $q_n\le1$. (ii) The action is a sum
 
 \begin{remark}[What the plaquette difference measures]\label{cu:rem:plaq}
 \textup{(i)} Only the integral in (i) has a sign that is proved here. The integrand may change sign.
-\textup{(ii)} \emph{(heuristic)} Suppose that at small $a$, $D_n^\infty=a^3\,d(na)$ with $d$ a function of the physical time. Differentiating at fixed $n$ gives
+\textup{(ii)} \emph{(expected, not proved)} Suppose that at small $a$, $D_n^\infty=a^3\,d(na)$ with $d$ a function of the physical time. Differentiating at fixed $n$ gives
 \[
 P_n-P_{2n}\approx\frac{a^4}{12\,t}\,\frac{d\log a}{d\beta}\,\big(3\,d(t)+t\,d'(t)\big),\qquad t=na .
 \]
@@ -799,7 +799,7 @@ y(B')\le\frac2{c_N^2}\,\frac1{q^{(3)}}\Big(\frac2{c_N^2}\,\frac{y(B)^2}{q^{(0)}}
 
 \begin{remark}[The open statement]\label{cu:rem:open}
 \textup{(i)} \emph{(open)} Let $B_\ell$ have fixed shape and physical size $\ell$. If for some $s<1$ and some physical $\ell_1$, $S(B_\ell)\le s$ for all $\ell\ge\ell_1$ and $a\le a_*$, then the Maxwell and shadow behaviour is excluded at large scale, uniformly in $a$. That alone gives only $1-z_T\le C\ell^{-\kappa}$, not a tension. A tension follows if $1-z_T(B_{2\ell})\le C\big(1-z_T(B_\ell)\big)^4$ holds for $\ell\ge\ell_1$ with $C^{1/3}\big(1-z_T(B_{\ell_1})\big)\le\delta<1$, uniformly in $a$: iteration gives $1-z_T(B_{2^j\ell_1})\le C^{-1/3}\delta^{4^j}$, decay in the area. Neither inequality is proved at weak coupling. Theorem~\ref{cu:thm:four} proves the second with constant $8/(c_N^6Q)$ when only the sides $n_0,n_3$ are doubled. The transverse doubling and a lower bound on $Q$ are missing.
-\textup{(ii)} \emph{(heuristic)} The class of a twist lies in $H^2(\mathbb T^4;\Z_N)$. When its self-pairing is nonzero, the topological charge is fractional, a multiple of $1/N$ \cite{tH81}, and the least classical action allowed by the smallest charge is $8\pi^2/(g^2N)$. With one-loop running, $8\pi^2/g^2(\ell)\approx\frac{11N}3\log\frac1{\Lambda\ell}$, its weight is $(\Lambda\ell)^{11/3}$ up to prefactors that are not computed. It grows with $\ell$, whereas a coupling that does not run gives no change. This holds only for $\Lambda\ell\ll1$. It says nothing at $\Lambda\ell\sim1$, and it does not concern the single-plane twist of $z_T$, whose class has zero self-pairing.
+\textup{(ii)} \emph{(expected, not proved)} The class of a twist lies in $H^2(\mathbb T^4;\Z_N)$. When its self-pairing is nonzero, the topological charge is fractional, a multiple of $1/N$ \cite{tH81}, and the least classical action allowed by the smallest charge is $8\pi^2/(g^2N)$. With one-loop running, $8\pi^2/g^2(\ell)\approx\frac{11N}3\log\frac1{\Lambda\ell}$, its weight is $(\Lambda\ell)^{11/3}$ up to prefactors that are not computed. It grows with $\ell$, whereas a coupling that does not run gives no change. This holds only for $\Lambda\ell\ll1$. It says nothing at $\Lambda\ell\sim1$, and it does not concern the single-plane twist of $z_T$, whose class has zero self-pairing.
 \end{remark}
 
 \subsection{From a finite supremum to a margin}\label{in:sec}

@@ -25,3 +25,4 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - linear-irrelevant.py: exact check of the contraction of the irrelevant sector in the Gaussian reference, Section 20.94.
 - hessian-fibre.py: numerical check of the negative curvature along gauge curves in a block fibre, Section 20.95.
 - closing-checks.py: tests of the heat-bath covariance bound, the quadratic recursion, the mean-action inequalities and the martingale bound, Section 20.96.
+- steps-test.py: numerical test of the bounded steps from published SU(2) couplings, and of the root function and the dyadic sum on random spectra, Section 20.97.
