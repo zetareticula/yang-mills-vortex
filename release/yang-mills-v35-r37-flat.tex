@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{gz:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{qi:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26892,6 +26892,110 @@ Let $\mathcal Z$ continue meromorphically to $\Re s>-r-2\delta$, $\delta>0$, wit
 \paragraph{5. Ledger.} \emph{Proved, no premise:} Proposition~\ref{gz:vev}, Theorems~\ref{gz:pass}, \ref{gz:mellin}. \emph{Disproved:} (SC1) with (SC2) as a criterion for the limit; the ranges and signs in (a) to (c). \emph{Reported only:} asymptotic freedom, $g_j^2\sim\frac cj$. \emph{Open, unchanged:} (Fo) of \S\ref{ff:sec}; $\mathfrak M(A)>0$ on $\R^4$. No result of this section bears on them directly. It says which form of remainder bound would be enough. The examples are in \texttt{mellin-and-truncation.py}.
 \renewcommand{\qedsymbol}{\openbox}
 
+\subsection{Continuum shell reconstruction: what is proved, what fails, and the replacement}\label{qi:sec}
+\hdl{iii}{The maps that carry the spectral edge to the limit exist along the trajectory. This part of the proposed reconstruction theorem needs no assumption.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard proposed a reconstruction theorem with four assumptions: a Hadamard representation of the shell recursion in relevant, irrelevant and boundary sectors; a uniform spectral gap of auxiliary propagation graphs; a uniformly integrable decomposition of the singularities of a phase projection by dessins d'enfants; and embeddings $J_m$ that intertwine the transfer operators, with the uniform exclusion of the spectrum. He also gave two resolvent bounds. This section proves the bounds, removes the fourth assumption, shows which of the others cannot hold as stated, and gives a replacement for the graph estimate. Norms are operator norms.
+
+\paragraph{1. The resolvent bounds.} Let $S=S_m$, $T=T_{\rm cont}$ be self-adjoint contractions $\ge0$, $J:\mathcal H_m\to\mathcal H$, $I:\mathcal H\to\mathcal H_m$ bounded, and $\Delta=JS-TJ$.
+\begin{proposition}\label{qi:res}
+For $z$ in both resolvent sets
+\[
+J(z-S)^{-1}-(z-T)^{-1}J=(z-T)^{-1}\,\Delta\,(z-S)^{-1},
+\]
+\[
+\|(z-S)^{-1}-I(z-T)^{-1}J\|\le\|(z-S)^{-1}\|\Big(\|IJ-1\|+\|I\|\,\|(z-T)^{-1}\|\,\|\Delta\|\Big).
+\]
+\end{proposition}
+\begin{proof}
+$(z-T)J-J(z-S)=\Delta$; multiply by the resolvents. For the second, $(z-S)^{-1}-I(z-T)^{-1}J=(1-IJ)(z-S)^{-1}+I\big(J(z-S)^{-1}-(z-T)^{-1}J\big)$.
+\end{proof}
+\noindent So both proposed bounds are correct, and the first is exact without any embedding defect. In the proof that came with them the identity has $TJ-JS$ in the middle; the sign has to be reversed. \emph{A circularity.} For real $z\notin[0,e^{-m_*}]$ the factor $\|(z-T)^{-1}\|$ is finite only if $z\notin\Spec(T)$. This is what is to be proved. The bounds may be used for nonreal $z$, or one argues with vectors:
+\begin{theorem}[The edge, without resolvents]\label{qi:edge}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{With a rate.} If $\|JI-1\|\le\epsilon'<1$, then every $\mu\in\Spec(T)$ satisfies
+\[
+\operatorname{dist}(\mu,\Spec S)\le\frac{\|J\|}{1-\epsilon'}\Big(\|1-IJ\|\,\|I\|+\|I\|^2\|\Delta\|+\|I\|\,\epsilon'\Big).
+\]
+\item \emph{Strong form.} Let $I_m:\mathcal H\to\mathcal H_m$ be uniformly bounded with $\|I_m\psi\|\to\|\psi\|$ and $\|(S_mI_m-I_mT)\psi\|\to0$ for all $\psi$ in a dense set. If $\Spec(S_m)\subset K$ for a closed $K\subset[0,1]$ and all large $m$, then $\Spec(T)\subset K$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $SI-IT=(1-IJ)SI+I\Delta I+IT(JI-1)$, so its norm is at most the bracket. For unit vectors $\psi$ with $\|(T-\mu)\psi\|\to0$ the vector $\phi=I\psi$ has $\|\phi\|\ge\|J\|^{-1}\|JI\psi\|\ge\|J\|^{-1}(1-\epsilon')$, and $\|(S-\mu)\phi\|$ is at most the bracket plus $\|I\|\,\|(T-\mu)\psi\|$. Use $\operatorname{dist}(\mu,\Spec S)\|\phi\|\le\|(S-\mu)\phi\|$.
+(ii) By uniform boundedness both limits hold for all $\psi\in\mathcal H$. Hence $\|p(S_m)I_m\psi-I_mp(T)\psi\|\to0$ for polynomials $p$, by induction, and for continuous $p$ on $[0,1]$ by uniform approximation. Let $p$ vanish on $K$. Then $\|p(T)\psi\|=\lim\|I_mp(T)\psi\|=\lim\|p(S_m)I_m\psi\|=0$, so $p(T)=0$.
+\end{proof}
+\noindent\emph{Used:} the functional calculus. For the exclusion below $m_*$ the strong form is enough. Norm convergence is needed only to exclude that levels of $S_m$ disappear.
+
+\paragraph{2. The fourth assumption is a theorem.} Let $\mu_k\to\mu$ be as in Theorem~\ref{cr:thm}, $\mathscr H_k$, $\mathscr H$ the reconstructed spaces, $S_k=e^{-H_k}$ and $T=e^{-H}$ the translations by one unit of the box. At $a_k=2^{-k}$, $S_k$ is the power $2^k=\frac1{a_k}$ of the transfer matrix of one step.
+\begin{theorem}[The intertwining maps exist]\label{qi:exist}
+There are linear maps $I_k:\mathscr H\to\mathscr H_k$ with $\|I_k\|\le2$, $I_k\Omega=\Omega_k$, $I_k^*I_k\to1$ strongly and
+\[
+\|(S_kI_k-I_kT)\psi\|\to0\qquad\text{for all }\psi\in\mathscr H .
+\]
+With the uniform gap, $\Spec(T|_{\Omega^\perp})\subset[0,e^{-m_*}]$.
+\end{theorem}
+\begin{proof}
+The classes of $\mathcal A_+$, the elements of $\mathcal A$ with support in $\{x_0>0\}$, are dense in $\mathscr H$. Take from a countable dense subset, by Gram--Schmidt, $E_0=1,E_1,E_2,\dots$, finite linear combinations with $e_i=[E_i]$ an orthonormal basis of $\mathscr H$. For fixed $i,j$ the Gram matrix $G^{(k)}_{ij}=\langle[E_i]_k,[E_j]_k\rangle$ tends to $\delta_{ij}$, since $\overline{\theta E_i}E_j\in\mathcal A$. Choose $n(k)\to\infty$ so slowly that the matrix of size $n(k)$ differs from $1$ by at most $\frac1{n(k)}$ in norm, and put $I_ke_i=[E_i]_k$ for $i\le n(k)$, $I_ke_i=0$ for $i>n(k)$. Then $\|I_k\|\le2$ for large $k$ (put $I_k\psi=\langle\Omega,\psi\rangle\Omega_k$ for the others), and $I_k^*I_k\to1$ strongly.
+
+Let $Te_i=\sum_jt_{ji}e_j$. $S_k[E_i]_k=[\tau_1E_i]_k$. For fixed $n$, $\|[\tau_1E_i]_k-\sum_{j\le n}t_{ji}[E_j]_k\|^2$ is a finite sum of expectations of elements of $\mathcal A$, and tends to $\|Te_i-\sum_{j\le n}t_{ji}e_j\|^2=\sum_{j>n}|t_{ji}|^2$. And $\|I_k\sum_{j>n}t_{ji}e_j\|\le2(\sum_{j>n}|t_{ji}|^2)^{1/2}$. Let $k\to\infty$, then $n\to\infty$. This is the claim for $\psi=e_i$, and boundedness extends it. The last statement is Theorem~\ref{qi:edge}(ii) with $K=[0,e^{-m_*}]\cup\{1\}$; $1$ is a simple eigenvalue by Theorem~\ref{mt:thm}(iii).
+\end{proof}
+\noindent\emph{Used:} Theorems~\ref{cr:thm}, \ref{rt2:thm}(ii), \ref{mt:thm}, \ref{qi:edge}. So $T_{\rm cont}$ exists and its edge is preserved, along the trajectory in units of the box, with no assumption on shells, graphs or dessins. In the proposal the existence of $T_{\rm cont}$ is a conclusion, but the fourth assumption already contains it. As before the statement is empty if $\mathscr H=\C\Omega$.
+
+\paragraph{3. The coefficient estimates.}
+\begin{proposition}\label{qi:sect}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Conditional closure.} The recursions $B_m\le qB_{m-1}+S$ and $D_m\le qD_{m-1}+\varepsilon_m$ with $q<1$ give the bounds of the proposal. For \textup{(SC3)} the initial tail must satisfy $\lim_RD_{0,R}=0$ (not $\sup_R$).
+\item \emph{A conserved mode excludes contraction.} If there are functionals $w_m$ with $\|w_m\|\le C$ and $w_mK_m=w_{m-1}$, $w_0\ne0$, then $\|K_m\cdots K_1\|\ge\|w_0\|/C$ for all $m$. So no bound $C\vartheta^m$, $\vartheta<1$, holds on the whole space.
+\item \emph{Bounded is not convergent.} The three sector inequalities, with $\epsilon_m=s_m=0$ and only the relevant sector, hold for $\widehat c_m=e^{im}\widehat c_0$, which does not converge. Bounds give compactness, not a Cauchy sequence. A sufficient condition in the relevant sector is $\sum_m\|\widehat c^{\,\rm rel}_{m+1}-\widehat c_m^{\,\rm rel}\|<\infty$.
+\item \emph{The marginal rate.} $\prod_{m<M}(1+\epsilon_m)$ is bounded if and only if $\sum\epsilon_m<\infty$. For $\epsilon_m=\frac cm$ it grows like $M^c$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Iterate. (ii) $|w_0v|=|w_mK_m\cdots K_1v|\le C\|K_m\cdots K_1v\|$. (iii), (iv) are clear.
+\end{proof}
+\noindent In four dimensions the coefficient of the action itself is marginal, and at the free fixed point its eigenvalue is $1$. By (ii) the boxed estimate with $\vartheta<1$ cannot hold on a space that contains it. The later form of the proposal, with a relevant sector that is not contracted, is the right one. With $g_m^2\sim\frac cm$ (reported), (iv) says that a relative error of order $g_m^2$ in the marginal sector is too large; that order has to be computed and not estimated, in agreement with Theorem~\ref{gz:pass}(iii). A Hadamard transform keeps the $\ell^2$ norm and can change the $\ell^1$ norm by $\sqrt n$, as the proposal says. It proves none of the estimates. Real Hadamard matrices exist only for $n=1,2$ and multiples of $4$; the discrete Fourier transform does the same for every $n$.
+
+\paragraph{4. Expanders.}
+\begin{theorem}\label{qi:graph}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\Spec(1-P|_{\mathbf1^\perp})\subset[\delta,2]$ does not imply $\|P^n-\Pi\|\le(1-\delta)^n$. It is false for the graph with two vertices and one edge. $\Spec(1-P|_{\mathbf1^\perp})\subset[\delta,2-\delta]$ implies it.
+\item \emph{Local graphs are not expanders.} Let the vertices of a graph have positions in a four-dimensional periodic box of side $L$, let $P$ be a reversible Markov operator that moves a position by at most $\rho$, and let the stationary measure have uniform positions. Then its spectral gap is at most $\frac{2\pi^2\rho^2}{L^2}$.
+\item \emph{Replacement.} Let $K_m\ge0$ be kernels on a space with a distance $d$, and
+\begin{equation}\label{qi:row}
+\sup_m\sup_y\sum_xK_m(x,y)\,e^{\mu d(x,y)}\le q<1 .
+\end{equation}
+Then for sets $A,B$ and $v\ge0$ supported in $B$, $\ \|\mathbf1_AK_m\cdots K_1v\|_1\le q^me^{-\mu d(A,B)}\|v\|_1$, and sources of norm at most $s$ supported in $B$ contribute at most $\frac{s}{1-q}e^{-\mu d(A,B)}$ in $A$, uniformly in $m$ and in the volume.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $P=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ has the eigenvalue $-1$ on $\mathbf1^\perp$, so $\|P^n-\Pi\|=1$ for all $n$, while $1-P$ has the eigenvalue $2$. The second claim is the spectral theorem.
+(ii) Take $f=e^{2\pi ix_1/L}$. Its mean is $0$, its variance is $1$, and $\frac12\mathbb E|f(x)-f(y)|^2\le\frac12\big(\frac{2\pi\rho}L\big)^2$.
+(iii) Conjugate with $e^{\mu d(\cdot,B)}$: by the triangle inequality the conjugated kernels have column sums at most $q$. The weight is $1$ on $B$ and at least $e^{\mu d(A,B)}$ on $A$. Sum the geometric series for the sources.
+\end{proof}
+\noindent\emph{Used:} the spectral theorem, the variational principle. So the second assumption, a uniform gap, and a decay in the \emph{physical} distance to the boundary exclude each other: by (ii) a graph that respects the four-dimensional distance has no uniform gap, and an expander has diameter of order $\log|V|$, so its decay is not one in the physical distance. What gives a boundary estimate is loss and not mixing: \eqref{qi:row} says that every step loses a fixed fraction of the irrelevant part. That is natural for the irrelevant sector and false for the marginal one. For the Wilson recursion \eqref{qi:row} is open.
+
+\paragraph{5. Dessins.}
+\begin{proposition}\label{qi:dessin}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For $w=z^r$ the pulled-back area is $r^2|z|^{2r-2}|dz|^2$, which is bounded near $0$. The density of the pushed-forward area is a constant times $|w|^{\frac2r-2}$. It is integrable for every $r$, and in $L^p$ near $0$ if and only if $p<\frac r{r-1}$. So no $p>1$ serves for all $r$.
+\item A locally Lipschitz map $\pi:\R^2\to\R^4$ has an image of measure $0$, so the image of any measure under $\pi$ is singular with respect to the volume of $\R^4$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $|z|=|w|^{1/r}$, and $\int_0^1t^{p(\frac2r-2)+1}dt<\infty$ if and only if $p(1-\frac1r)<1$. (ii) A square of side $\epsilon$ goes into a ball of radius $C\epsilon$ of volume $O(\epsilon^4)$, and there are $O(\epsilon^{-2})$ of them.
+\end{proof}
+\noindent So uniform integrability needs a uniform bound on the ramification. By Belyi's theorem \cite{Bel79} a curve has a Belyi map if and only if it is defined over $\overline{\mathbb Q}$. A continuous family of curves is in general not of this kind, so dessins do not describe its degenerations. And by (ii) a phase projection from $\R^2$ cannot by itself carry fields on $\R^4$. In this paper nothing connects the phase projection with the Wilson measure. The third assumption is structural and unproved.
+
+\paragraph{6. The theorem that remains.}
+\begin{corollary}[Reconstruction, corrected]\label{qi:cor}
+Along the subsequence of Theorem~\ref{cr:thm}, without further assumptions, the averaged gauge-invariant observables converge, $T_{\rm cont}=e^{-H}$ exists, and $\Spec(T_{\rm cont}|_{\Omega^\perp})\subset[0,e^{-m_*}]$. A convergent \emph{shell expansion} of these limits follows from \eqref{gz:tail} and convergence of each order; for this \eqref{qi:row} is sufficient in the irrelevant and boundary sectors, and a summable sequence of differences in the marginal sector.
+\end{corollary}
+\begin{proof}
+Theorems~\ref{cr:thm}, \ref{qi:exist}, \ref{gz:pass}(ii), \ref{qi:graph}(iii) and Proposition~\ref{qi:sect}(iii).
+\end{proof}
+
+\paragraph{7. Ledger.} \emph{Proved, no premise:} Propositions~\ref{qi:res}, \ref{qi:sect}, \ref{qi:dessin}, Theorems~\ref{qi:edge}, \ref{qi:graph}. \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Theorem~\ref{qi:exist}, and the first sentence of Corollary~\ref{qi:cor}. \emph{Disproved:} the bound $(1-\delta)^n$ from $[\delta,2]$; a uniform gap for graphs that respect the physical distance; contraction on a space with a conserved mode. \emph{Open:} \eqref{qi:row} and the marginal sector for the Wilson recursion; (Fo) of \S\ref{ff:sec}; $\mathfrak M(A)>0$ on $\R^4$. \emph{Reported only:} asymptotic freedom; Belyi's theorem. Numerical tests of no.~1 and no.~4 are in \texttt{intertwining-and-graphs.py}.
+\renewcommand{\qedsymbol}{\openbox}
+
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
@@ -27499,6 +27603,8 @@ Trajectory-level extension & OPEN\\
 \bibitem{Bal89a} T.~Ba{\l}aban, Large field renormalization. I. The basic step of the $\mathbb R$ operation, \emph{Comm.\ Math.\ Phys.} \textbf{122} (1989) 175--202.
 
 \bibitem{Bal89b} T.~Ba{\l}aban, Large field renormalization. II. Localization, exponentiation, and bounds for the $\mathbb R$ operation, \emph{Comm.\ Math.\ Phys.} \textbf{122} (1989) 355--392.
+
+\bibitem{Bel79} G.~V.~Belyi, On Galois extensions of a maximal cyclotomic field, \emph{Math.\ USSR Izv.} \textbf{14} (1980) 247--256; Russian original 1979.
 
 \bibitem{BBD24} R.~Bauerschmidt, T.~Bodineau, B.~Dagallier, Stochastic dynamics and the Polchinski equation: an introduction, \emph{Probab.\ Surveys} \textbf{21} (2024); arXiv:2307.07619.
 

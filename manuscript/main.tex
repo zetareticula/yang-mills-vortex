@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{gz:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{qi:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -1473,6 +1473,7 @@ The mean effective twist action contracts at every step: by the area factor $\fr
 \input{n_simple}
 \input{n_forcecoupling}
 \input{n_calculus}
+\input{n_intertwine}
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
@@ -1543,6 +1544,8 @@ The single-block LSI does not use $\rho_2$; the $c$-dual switch is used in \S3.2
 \bibitem{Bal89a} T.~Ba{\l}aban, Large field renormalization. I. The basic step of the $\mathbb R$ operation, \emph{Comm.\ Math.\ Phys.} \textbf{122} (1989) 175--202.
 
 \bibitem{Bal89b} T.~Ba{\l}aban, Large field renormalization. II. Localization, exponentiation, and bounds for the $\mathbb R$ operation, \emph{Comm.\ Math.\ Phys.} \textbf{122} (1989) 355--392.
+
+\bibitem{Bel79} G.~V.~Belyi, On Galois extensions of a maximal cyclotomic field, \emph{Math.\ USSR Izv.} \textbf{14} (1980) 247--256; Russian original 1979.
 
 \bibitem{BBD24} R.~Bauerschmidt, T.~Bodineau, B.~Dagallier, Stochastic dynamics and the Polchinski equation: an introduction, \emph{Probab.\ Surveys} \textbf{21} (2024); arXiv:2307.07619.
 
