@@ -1,0 +1,65 @@
+\subsection{Six open items revisited: what closes, what is false, and what the symmetries do not give}\label{at:sec}
+\hdl{ii, iv, vii}{The curvature hypothesis on block fibres is false as stated. The crossover conditions are not needed in units of the box. Translations and right angles do not imply rotations.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked to close the conditions (X1)--(X3) and (O3), the hypothesis (UV/IR$_\kappa$) and the summation theorem for the source-subtracted activities, to explain why dyadic translations and cubic symmetry of the limits are not enough, and to examine the action of $O(4)$ on almost complex structures.
+
+\paragraph{1. (X1)--(X3), (O3) and (P1$'$).}
+\begin{proposition}\label{at:X}
+Let $N$ be prime. Along $\beta_k$, in units of the box, conclusions \textup{(i)} and \textup{(ii)} of Theorem~\ref{w:thm:crossred} hold, with constants uniform in $k$ and in the tori of Theorem~\ref{rt2:thm}: clustering at a fixed rate and $\Spec(H)\subset\{0\}\cup[0.045,\infty)$. None of \textup{(X1)}--\textup{(X3)} is used. \textup{(X1)} itself holds with $\ell_-=\ell_+=1$ if the exit scale is taken to be the box, $k_c=k$ factors of two.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{rt2:thm}(ii). For (X1), $2^k$ spacings are one unit by definition.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{rt2:thm}. (P1$'$) and (P2) are closed in units of the box by the results listed in \S\ref{lc2:sec}, no.~4, and so is the purpose of (O3). \emph{Not proved:} (X2) and (X3) themselves. (X2) is a Dobrushin condition for \emph{every} exterior configuration, and (X3) is mixing for almost every coarse field. Both are stronger than clustering in the mean, and clustering does not imply them. They were a route to a statement that is now reached without them.
+
+\paragraph{2. The curvature hypothesis on block fibres.}
+\begin{theorem}[(UV/IR$_\kappa$) is false]\label{at:uvir}
+Let $k=0$, let $R$ be one block of $3^4$ sites, and let $V$ and the exterior be such that the interior of $F_V$, relative to $\mathcal G(Q)$, contains a configuration $u$ whose gradient of $S_{\mathrm W}$ does not vanish at the link $e$ below. Then there is $c>0$, independent of $\beta$, with
+\[
+\inf_{|v|=1}\big(\operatorname{Ric}_{F_V}+\operatorname{Hess}W_V\big)_u(v,v)\le C-c\,\beta .
+\]
+So on every trajectory with $\beta(a)\to\infty$ there is no $\kappa>0$ as in \textup{(UV/IR$_\kappa$)}.
+\end{theorem}
+\begin{proof}
+\emph{A free link.} The $19$ paths of a coarse link of direction $\nu$ run along $\nu$ at transverse offsets $r$ with $\|r\|_1\le2$ and reach these offsets by transverse steps in the plane of a coarse site. Let $e=(z,z+e_\mu)$ inside the block, with $z_\nu\not\equiv0\pmod3$ for the three $\nu\ne\mu$. As a longitudinal link $e$ would have an offset with $\|r\|_1=3$, and as a transverse step of a path of direction $\nu$ it would need $z_\nu\equiv0$. So $e$ is on no path. $z$ and $z+e_\mu$ are not coarse sites. Hence $V$ does not depend on $u_e$, and $V$ and $S_{\mathrm W}$ are invariant under gauge transformations at $z$ and $z+e_\mu$.
+
+\emph{A curve on which nothing changes.} Apply $e^{tX}$ at $z$ and $e^{tY}$ at $z+e_\mu$. The curve stays in $F_V$ and $S_{\mathrm W}$ is constant on it. Links with one end at these sites are multiplied on one side by a one-parameter group, so they move on geodesics. On $e$, $u_e(t)=e^{tX}u_ee^{-tY}$. Its velocity is $\xi(t)u_e(t)$ with $\xi(t)=X-e^{tX}u_eYu_e^{-1}e^{-tX}$, and its covariant acceleration at $t=0$ is $\xi'(0)u_e=-[X,u_eYu_e^{-1}]u_e$. It is tangent to $F_V$, because all directions at $e$ are. For the velocity $v$ at $t=0$
+\[
+0=\frac{d^2}{dt^2}S_{\mathrm W}=\operatorname{Hess}_{F_V}S_{\mathrm W}(v,v)-\langle\mathcal D,[X,u_eYu_e^{-1}]\rangle ,
+\]
+with $\mathcal Du_e$ the gradient of $S_{\mathrm W}$ at $e$. $\mathcal D\ne0$ by assumption, and the commutators span $\mathfrak{su}(N)$. So there are $X,Y$ for which the last product is negative, after a change of the sign of $X$. Then $\operatorname{Hess}S_{\mathrm W}(v,v)<0$, and $v\ne0$.
+
+\emph{Conclusion.} $W_V=\beta S_{\mathrm W}+\Psi$ at $k=0$, and $\operatorname{Ric}_{F_V}$ and $\operatorname{Hess}\Psi$ at $u$ do not depend on $\beta$.
+\end{proof}
+\noindent\emph{Used:} gauge invariance, the Levi-Civita connection of a bi-invariant metric. The assumption on $u$ is mild: $S_{\mathrm W}$ depends on $u_e$, which is free, and its gradient vanishes only where the sum of the staples is a critical direction for $u_e$. Lemma~\ref{w:lem:hessneg} is the analogous statement on a compact manifold without boundary. Here the fields may be restricted to small ones, and the obstruction is already there. \emph{Consequences.} Proposition~\ref{uvir:prop:X3} remains a correct implication, with a hypothesis that is not satisfied. A uniform spectral gap $\lambda_1\ge\kappa$ of the fibre laws is \emph{not} disproved. It would have to come from another argument than pointwise curvature, for instance after division by the gauge transformations at the sites that are not coarse. This is open.
+
+\paragraph{3. The summation theorem.} The proof of Theorem~\ref{w:thm:wJsum} is complete as it stands: the number of connected sets $X\ni v$ with $|X|=n$ is at most $(e\Delta)^n$, each contributes at most $C_0\varepsilon^je^{bj}$ with $j=|X\setminus N_S|$, and
+\[
+\sum_{X_S\subseteq N_S}(e\Delta)^{|X_S|}\sum_{j\ge0}\theta^j=(1+e\Delta)^{|N_S|}\frac1{1-\theta},\qquad\theta=e\Delta\,\varepsilon\,e^b<1 .
+\]
+It is an implication. Its hypothesis (B-neu) is open.
+
+\paragraph{4. Limits exist, and why translations and right angles are not enough.} Existence of subsequential, reflection-positive limits is proved, in Proposition~\ref{w:prop:limits}(a) for flowed loops and in Theorem~\ref{cr:thm} for averaged ones, the latter with all translations.
+\begin{proposition}[Everything but rotations]\label{at:box}
+Let $m>0$. The Gaussian field $\phi$ on $\R^4$ with mean $0$ and covariance $e^{-m(|x_0|+|x_1|+|x_2|+|x_3|)}$ is invariant under all translations and under the hypercubic group, is reflection positive in every hyperplane orthogonal to a coordinate axis, clusters exponentially, and has $\mathscr H\ne\C\Omega$ and $\Spec(H)\subset\{0\}\cup[m,\infty)$. It is not invariant under rotations by other angles.
+\end{proposition}
+\begin{proof}
+The covariance is a product of covariances of Ornstein--Uhlenbeck processes, hence positive definite. The invariances are visible, and $e^{-m\|x\|_1}$ is not a function of $|x|$. For $x_0,y_0>0$ the reflected covariance is $e^{-mx_0}e^{-my_0}\kappa(\mathbf x-\mathbf y)$ with $\kappa$ positive definite, hence positive semidefinite; for Gaussian fields this gives reflection positivity. The one-particle space is the space of $\kappa$, and the time translation by $t$ acts on it as $e^{-mt}$. So the energies are $0,m,2m,\dots$. By symmetry the same holds in the other directions.
+\end{proof}
+\noindent\emph{Used:} second quantization. So no argument that uses only the properties (A1)--(A5) of Theorem~\ref{cr:thm} can give rotations, not even with a gap and with states besides the vacuum. The Yang--Mills interaction has to enter, for instance through the comparison of two rotated lattices of \S\ref{cs:sec}. Passing to $\mathbb S^6$ or to other groups does not change this, since the counterexample does not refer to a group.
+
+\paragraph{5. $O(4)$ and almost complex structures.}
+\begin{proposition}\label{at:J}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For an orthogonal complex structure $J$ on $\R^4$, $R\in O(4)$ is $J$-holomorphic if and only if $R\in U(2)_J$, a subgroup of dimension $4$ in one of dimension $6$. No $J$ is preserved by all of $SO(4)$.
+\item Let $\mathcal J\cong\mathbb S^2$ be the set of orthogonal complex structures of one orientation, and $\mathcal Z=\R^4\times\mathcal J$ with the almost complex structure $\widehat J_{(x,J)}=J\oplus j_{\mathbb S^2}$. Then $(x,J)\mapsto(Rx,RJR^{-1})$, $R\in SO(4)$, is pseudoholomorphic for $\widehat J$. Reflections exchange the two orientations and do not act on $\mathcal Z$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $R$ is holomorphic if and only if $RJ=JR$. The real matrices that commute with $SO(4)$ are the multiples of $1$, and no multiple of $1$ has square $-1$. (ii) On $\R^4$: $R(Jv)=(RJR^{-1})(Rv)$. On $\mathcal J$, $R$ acts by a rotation of $\mathbb S^2$, which is holomorphic. An orthogonal map of determinant $-1$ changes the orientation given by $J$.
+\end{proof}
+\noindent\emph{Used:} linear algebra. So the claim that $O(4)$ is pseudoholomorphic for $\widehat J$ is \textbf{false} on $\R^4$ and for reflections, and \textbf{true} for $SO(4)$ on the bundle of all $J$. This is a statement about the action on space. It says nothing about invariance of the limit measure, which is what (A3) lacks: the field of Proposition~\ref{at:box} lives on the same $\R^4$ with the same bundle.
+
+\paragraph{6. Pentaquarks and glueballs.} Pentaquarks contain quarks, and the theory of this paper has none. Its possible states are glueballs and, on a torus, closed flux strings. That a glueball of finite energy exists in the limit on $\R^4$ is the open statement $\mathfrak M(A)>0$.
+
+\paragraph{7. Ledger.} \emph{Proved, no premise:} Theorem~\ref{at:uvir}, Propositions~\ref{at:box}, \ref{at:J}. \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Proposition~\ref{at:X}. \emph{Disproved:} (UV/IR$_\kappa$) as stated; $O(4)$ holomorphic for one $J$. \emph{Open:} (X2), (X3), (B-neu) as statements of their own; rotations; $\mathfrak M(A)>0$; (R2); the ratio \eqref{fq:Q}. \emph{Reported only:} nothing.
+\renewcommand{\qedsymbol}{\openbox}

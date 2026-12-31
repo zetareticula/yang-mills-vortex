@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{rn:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -79,10 +79,10 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a self-contained synthesis of a program establishing, for a compact non-abelian gauge theory with center $\Z_N$ in four dimensions: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included.
+We present a self-contained synthesis of a program establishing, for a compact non-abelian theory with center $\Z_N$ in four dimensions, in gauge-free form: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. Let a four-dimensional Yang--Mills theory satisfy the Osterwalder--Schrader axioms, by whatever construction. It has a mass gap at least $m_*$ as soon as its connected time correlators decay at rate $m_*$ on a set of observables whose vectors are total in $\Omega^\perp$.
 \end{abstract}
 \begin{center}\fbox{\begin{minipage}{0.94\textwidth}\small
-\phantomsection\label{hd:box}\textbf{Headlines.} The abstract follows the first version, October 21, 2026. This is what is proved for each item now, in units of a finite box that the theory defines, for $N$ prime, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
+\phantomsection\label{hd:box}\textbf{Headlines.} The abstract follows the first version, October 21, 2026, with one sentence added at the end. \emph{Gauge-free} means that all statements are about gauge-invariant quantities, so that no choice of a gauge enters them. This is what is proved for each item now, in units of a finite box that the theory defines, for $N$ prime, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
 \smallskip
 
 \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
@@ -95,6 +95,7 @@ We present a self-contained synthesis of a program establishing, for a compact n
 (vii) Fibre $\mathbb{CP}^{N-1}$ & log-Sobolev and transport constant $\frac2N$ (Theorem~\ref{thm:lsi}, Proposition~\ref{oh:talagrand})\\
 (viii) Susceptibility & response identity (Theorem~\ref{rs:thm}); certificate (Proposition~\ref{sc2:complete})\\
 (ix) Volume cancellation & exact at every depth (Proposition~\ref{prop:heighttower})\\
+(x) Gap from decay & for every theory with the axioms (Corollary~\ref{ct:cor:bridge}); the decay is proved along $\beta_k$ (Theorem~\ref{rt2:thm})\\
 \end{tabular}
 
 \smallskip
@@ -108,7 +109,7 @@ The relations written with $\sim$ are proved as lower bounds in one unit. Rotati
 \begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
 The four statements & Theorem~\ref{fst:thm}: twist ratios, isolation of the vacuum, area law, limits\\
 Start here & \hyperref[lead:sec]{The unconditional theorems}, U1 to U18; \hyperref[ub:sec]{the unconditional branch}, from $\R^4$ to $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$\\
-Axioms & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$}, \hyperref[core:G]{$(\mathfrak G)$}, \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
+Axioms & \hyperref[core:sec]{The standing axioms and the two theorems}: \hyperref[core:T]{$(\mathfrak T)$} is (MVM), \hyperref[core:G]{$(\mathfrak G)$} is (MVM-G), \hyperref[core:R]{$(\mathfrak R)$}, \hyperref[core:S]{$(\mathfrak S)$}; Theorems~\ref{core:thmI}, \ref{core:thmII}; routes, Proposition~\ref{core:prop:routes}\\
 Headline estimate & \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}: one bound that gives both the gap and the area law; \hyperref[core:headline]{statement and status}\\
 The statement in brief & \hyperref[st:sec]{The statement}: the restricted regime, Definition~\ref{st:R}; mass gap there, Theorem~\ref{st:gap}; confinement there, Theorem~\ref{st:conf}; toward the continuum, Theorem~\ref{st:B}\\
 Core theorem & Theorem~\ref{thm:final0}; strong coupling, Theorem~\ref{w:thm:TY}\\
@@ -1477,6 +1478,7 @@ The mean effective twist action contracts at every step: by the area factor $\fr
 \input{n_duhamel}
 \input{n_target_fo}
 \input{n_ratio_test}
+\input{n_attached}
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.
