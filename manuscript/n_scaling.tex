@@ -7,7 +7,7 @@
 \]
 Put $m_*=0.036\cdot2^{-12}$, and $\sigma_*=0.0013\,\mathsf k_N^{-2}$ with $\mathsf k_N=11+\frac23\log(120N^2)$.
 \begin{theorem}[Scaling limit with a gap and an area law]\label{su:thm}
-Let $N$ be prime; if $\beta_{\rm c}<\infty$, let $N\ge2$ be arbitrary. Then $a(\beta)\to0$ as $\beta\uparrow\beta_{\rm c}$. In these units, for all $\beta<\beta_{\rm c}$ and with constants that do not depend on $\beta$:
+Let $N\ge2$. Then $a(\beta)\to0$ as $\beta\uparrow\beta_{\rm c}$. In these units, for all $\beta<\beta_{\rm c}$ and with constants that do not depend on $\beta$:
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item \emph{Gap.} The transfer matrix has a gap at least $0.045$ on every spatial torus with sides $4\cdot2^{k_i}$, and at least $m_*$ on every spatial torus with sides in $2^{12}\mathbb N$.
 \item \emph{Clustering.} The bound of Corollary~\ref{vo:G}, which is that of \textup{(P1$'$)} and of $(\mathfrak G)$, holds on the second family of tori.
@@ -17,13 +17,13 @@ Let $N$ be prime; if $\beta_{\rm c}<\infty$, let $N\ge2$ be arbitrary. Then $a(\
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\emph{The unit diverges.} If $\beta_{\rm c}=\infty$, use $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N$ for each $L$ (Proposition~\ref{pc:loop}, $N$ prime). If $\beta_{\rm c}<\infty$, then $\beta_{\rm c}\notin\mathcal R_N$ because $\mathcal R_N$ is open, and $L_*(\beta)\to\infty$ by Theorem~\ref{rd:dich}. $\Lambda\ge L_*$.
+\emph{The unit diverges.} If $\beta_{\rm c}=\infty$, use $D_3(\beta;L)\to\infty$ as $\beta\to\infty$ for each $L$ (Theorem~\ref{wk:asym}). If $\beta_{\rm c}<\infty$, then $\beta_{\rm c}\notin\mathcal R_N$ because $\mathcal R_N$ is open, and $L_*(\beta)\to\infty$ by Theorem~\ref{rd:dich}. $\Lambda\ge L_*$.
 (i) By \eqref{vo:rec} $D_3(\beta;2\Lambda)\le43\cdot45^{-2}$, and Theorem~\ref{vo:thm}(i) with $L=2\Lambda$ gives $\frac1{2\Lambda}\log\frac{45^2}{43^2}\ge0.045/\Lambda$. For the second family and (ii) use Corollary~\ref{vo:G} at each $\beta$, with $\mathsf L_0=2$; its constants are absolute.
 (iii) Theorem~\ref{oa:thm} and Lemma~\ref{oa:const} with $L=\Lambda$; $D_3(\beta;\Lambda)\le\frac1{45}$ is all that the last bound of that lemma uses.
 (iv) Proposition~\ref{w:prop:limits}. Part (a) uses only that the functionals are bounded and that $a_j\to0$ is dyadic. Part (b) uses the uniform gap (i), which holds on every torus of the family, so no order of the limits is prescribed.
 (v) Minimality of $\Lambda$, and $43D_3(2L)\le(43D_3(L))^2$.
 \end{proof}
-\noindent So in the units of the box the finite-box theorem gives, for $SU(2)$ and $SU(3)$, a sequence of lattice theories with spacing tending to zero, a uniform gap and a uniform area law, and no hypothesis is left. \emph{Open problems.} (1) Is $\beta_{\rm c}=\infty$? (2) Does the limit in (iv) contain states of finite energy? The theorem bounds the gap from below only, and $\mathscr H^\tau=\C\Omega$ is not excluded. (3) Does $\Lambda$ follow the asymptotically free length? The theorem holds in the same way for $U(1)$ (without the statement on $N$-ality), where $\beta_{\rm c}$ is finite, as far as the cited results cover periodic tori \cite{Gut80,FS82}. So the non-abelian structure enters through (1) and (3).
+\noindent So in the units of the box the finite-box theorem gives, for every $SU(N)$, a sequence of lattice theories with spacing tending to zero, a uniform gap and a uniform area law, and no hypothesis is left. \emph{Open problems.} (1) Is $\beta_{\rm c}=\infty$? (2) Does the limit in (iv) contain states of finite energy? The theorem bounds the gap from below only, and $\mathscr H^\tau=\C\Omega$ is not excluded. (3) Does $\Lambda$ follow the asymptotically free length? The theorem holds in the same way for $U(1)$ (without the statement on $N$-ality), where $\beta_{\rm c}$ is finite, as far as the cited results cover periodic tori \cite{Gut80,FS82}. So the non-abelian structure enters through (1) and (3).
 
 \paragraph{2. The axiom of the flux, on the tori of the proof.}
 \begin{proposition}[Linear flux energy]\label{su:flux}
@@ -36,7 +36,7 @@ Take direction $1$ of the torus $B_j$ of the proof of Theorem~\ref{ow:thm} as ti
 
 \paragraph{3. A correction: $(\mathrm Q)$ asks for too much.} $(\mathrm Q)$ demands a box at every coupling. For the Wilson action simulations find a first-order bulk transition for larger $N$ \cite{Rin23} (Remark~\ref{ps:rem:bulk}). At a coupling where a limit of the states on the symmetric tori does not cluster, $D_3>\frac1{45}$ for all dyadic $L$ (Corollary~\ref{cl2:coex}). There $L_*=\infty$, $(\mathrm Q)$ is false, and $\beta_{\rm c}$ is at most this coupling. The limit of Theorem~\ref{su:thm} is then expected to be trivial, because the correlation length stays finite. For the continuum only large $\beta$ matters, and less than $(\mathrm Q)$ is enough:
 \begin{theorem}[One coupling in every neighbourhood of infinity]\label{su:seq}
-Let $N$ be prime. Exactly one of the following holds.
+Let $N\ge2$. Exactly one of the following holds.
 \begin{enumerate}[label=\textup{(\Alph*)},nosep]
 \item $\mathcal R_N$ is unbounded. Then there are $\beta_j\to\infty$ with $\Lambda(\beta_j)\to\infty$, and \textup{(i)}--\textup{(v)} of Theorem~\ref{su:thm} hold along $\beta_j$, with the same constants.
 \item There is $\beta_0<\infty$ with $D_3(\beta;L)>\frac1{45}$ for all $\beta\ge\beta_0$ and all $L$.

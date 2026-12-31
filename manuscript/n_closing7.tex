@@ -1,0 +1,87 @@
+\subsection{Weak coupling: the exact size of the box quantity and of the twist}\label{wk:sec}
+\hdl{i, ii, v}{At a fixed number of sites and large $\beta$ the box quantity and the cost of a twist both grow like $\frac{N^2-1}2\log\beta$. So the trajectory $\beta_k$ exists for every $N\ge2$, not only for prime $N$.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote $G=SU(N)$, $N\ge2$, $D=N^2-1$, $\sigma=1-\frac1N\Re\Tr$, $S=\sum_p\sigma(U_p)$, $Z=\int e^{-\beta S}$ with normalized Haar measure. $C,c>0$ depend on $N$ and on the torus, not on $\beta$ or $s$, and change from line to line. $|\cdot|$ is the Frobenius norm. For positive functions $f\asymp g$ means $cg\le f\le Cg$.
+
+\noindent\emph{In words.} When $\beta$ is large, the partition function measures how much room there is near the flat fields. Around a field with no twist the four holonomies nearly commute and have extra room near the centre. Around a twisted field they are rigid. Counting the room gives the powers of $\beta$ exactly.
+
+\paragraph{1. Almost commuting quadruples.} For $n\ge1$ let $v_n(s)$ be the Haar measure of the set of $(H_1,\dots,H_4)\in SU(n)^4$ with $|H_\mu H_\nu-H_\nu H_\mu|\le\sqrt s$ for all $\mu,\nu$.
+\begin{lemma}\label{wk:quad}
+For $0<s\le\frac12$: $v_n(s)\asymp s^{\,n^2-1}$ if $n\ge3$, and $c\,s^3\le v_2(s)\le C\,s^3\log\frac1s$.
+\end{lemma}
+\begin{proof}
+\emph{Lower bound.} If $|H_\mu-1|\le\frac12s^{1/4}$ for all $\mu$, then $|[H_\mu,H_\nu]|=|[H_\mu-1,H_\nu-1]|\le\sqrt s$. This set has measure at least $c\,(s^{1/4})^{4(n^2-1)}$.
+
+\emph{Upper bound.} Let $d(H)$ be the distance of $H$ to the centre, and let $P_n(s,r)$ be the measure of the quadruples in $SU(n)$ that commute up to $C\sqrt s$ and have $d(H_\mu)\le Cr$, for any fixed constants $C$. $P_1=1$. We show for $s^{1/4}\le r\le C$
+\begin{equation}\label{wk:ind}
+P_n(s,r)\le C\,s^{n^2-1}\ (n\ge3),\qquad P_2(s,r)\le C\,s^3\big(1+\log(r\,s^{-1/4})\big),
+\end{equation}
+by induction on $n$. Commutators do not change if the $H_\mu$ are multiplied by central elements. So up to a factor we may assume $|H_\mu-1|\le Cr'$, where $r'=\max_\mu d(H_\mu)$ is attained at $H_1$, and sum over dyadic $r'\le Cr$. The part with $r'\le s^{1/4}$ has measure at most $C(s^{1/4})^{4(n^2-1)}=Cs^{n^2-1}$.
+
+Let $r'>s^{1/4}$; write $r$ for it. The eigenvalues of $H_1$ do not all lie within $cr$ of one number, because $\det H_1=1$ would put $H_1$ within $Ccr$ of the centre. So they split into two groups of $A$ and $B$ elements, $A+B=n$, $A,B\ge1$, at distance at least $c'r$ from each other. Let $K=S(U(A)\times U(B))$ be the subgroup that preserves the two spectral subspaces, and conjugate all $H_\mu$ so that $H_1\in K$ in the standard position. By the integration formula for a subgroup of maximal rank the measure of $H_1$ is at most $C\,\prod|e^{i\theta_a}-e^{i\theta_b}|^2\le C\,r^{2AB}$ times Haar measure of $K$. For $\nu\ge2$ the condition $|[H_1,H_\nu]|\le C\sqrt s$ bounds the off-diagonal blocks of $H_\nu$ by $\delta:=C\sqrt s/r\le Cr$. So $H_\nu=e^{Y_\nu}k_\nu$ with $k_\nu\in K$, $Y_\nu$ in the orthogonal complement of the Lie algebra of $K$, of dimension $2AB$, and $|Y_\nu|\le C\delta$. The three $Y_\nu$ contribute a factor $C\delta^{6AB}$. The diagonal blocks of $[H_\mu,H_\nu]$ are those of $[k_\mu,k_\nu]$ up to $C\delta^2$, and $\delta^2=C s/r^2\le C\sqrt s$ because $r\ge s^{1/4}$. So the $k_\mu$ commute up to $C\sqrt s$, and $|k_\mu-1|\le Cr$. $K$ is finitely covered by $U(1)\times SU(A)\times SU(B)$. The four $U(1)$ variables contribute $Cr^4$, the rest $P_A(s,r)P_B(s,r)$. Altogether the part at scale $r$ is at most
+\begin{equation}\label{wk:part}
+C\,r^{2AB}\Big(\frac{\sqrt s}r\Big)^{6AB}r^4\,P_AP_B=C\,s^{3AB}\,r^{4-4AB}\,P_A(s,r)P_B(s,r).
+\end{equation}
+For $n=2$, $A=B=1$, this is $Cs^3$ for each dyadic $r$, which gives the logarithm in \eqref{wk:ind}. For $n\ge3$ one has $AB\ge2$, the power of $r$ is negative, and by \eqref{wk:ind} for $A,B<n$ the sum over dyadic $r\ge s^{1/4}$ is at most a constant times its value at $r=s^{1/4}$; the logarithms are $O(1)$ there and are absorbed by the power of $r$. With $P_m\le Cs^{m^2-1}$ at $r=s^{1/4}$, also for $m=1$, the exponent of $s$ is
+\[
+3AB+(1-AB)+(A^2-1)+(B^2-1)=(A+B)^2-1=n^2-1 .\qedhere
+\]
+\end{proof}
+
+\paragraph{2. The partition function.} Let $\Lambda$ be a periodic torus with sides $n_0,\dots,n_3\ge1$ and $|\Lambda|$ sites. $Z^\tau$ is the partition function with a twist by a generator $z$ of the centre in one coordinate plane.
+\begin{theorem}[Partition functions at weak coupling]\label{wk:Z}
+For $\beta\ge2$
+\[
+Z^\tau\asymp\beta^{-\frac32D|\Lambda|},\qquad Z\asymp\beta^{-\frac32D|\Lambda|+\frac D2}\ (N\ge3),\qquad c\,\beta^{-\frac92|\Lambda|+\frac32}\le Z\le C\,\beta^{-\frac92|\Lambda|+\frac32}\log\beta\ (N=2).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Reduction to four holonomies.} Let $V(s)$ be the Haar measure of $\{S\le s\}$. Take a maximal tree $T$ of links that contains, on each coordinate axis through $0$, all links but one. By gauge invariance $V(s)$ is the measure of $\{S\le s\}$ with $U=1$ on $T$, in the remaining $4|\Lambda|-(|\Lambda|-1)=3|\Lambda|+1$ links. Four of them close the axes; their variables are the holonomies $H_\mu$. The links and plaquettes form a complex with fundamental group $\Z^4$, generated by the four axes. So the free group on the $3|\Lambda|+1$ links modulo the plaquettes is $\Z^4$: each link variable $U_l$ is a monomial $w_l(H)$ times a product of conjugates of plaquette variables and their inverses, and so is each commutator of two $H_\mu$, with $w=1$. The number of factors depends on $\Lambda$ only, and $|U_p-1|^2=2N\sigma(U_p)$. If $S\le s$, then $|[H_\mu,H_\nu]|\le C\sqrt s$ and $|U_l-w_l(H)|\le C\sqrt s$ for the other $3|\Lambda|-3$ links. By Fubini's theorem $V(s)\le C\,s^{\frac D2(3|\Lambda|-3)}\,v_N(Cs)$. Conversely, if the $H_\mu$ commute up to $\sqrt s$ and $|U_l-w_l(H)|\le\sqrt s$, then every plaquette variable is within $C\sqrt s$ of a word in the $H_\mu$ that is trivial in $\Z^4$, hence within $C\sqrt s$ of $1$. So $V(Cs)\ge c\,s^{\frac D2(3|\Lambda|-3)}\,v_N(s)$. Lemma~\ref{wk:quad} gives $V(s)\asymp s^{\frac32D|\Lambda|-\frac D2}$ for small $s$ and $N\ge3$, and for $N=2$ the same with the logarithm in the upper bound. $Z=\beta\int_0^\infty e^{-\beta s}V(s)\,ds$.
+
+\emph{With the twist} the plaquettes over one position of the plane, say $(0,1)$, are multiplied by $z^{-1}$. The same reduction holds with central factors in the relations, and the condition on $H_0,H_1$ becomes $|H_0H_1-zH_1H_0|\le C\sqrt s$. On the compact set of solutions of $H_0H_1=zH_1H_0$ the pair acts irreducibly, because $z$ has order $N$. So no element of the Lie algebra commutes with both, and the commutator map is a submersion there. Hence the measure of the pairs is $\asymp(\sqrt s)^D$. For such pairs $H_2$ and $H_3$ commute with $H_0$, $H_1$ up to $C\sqrt s$ only if they lie within $C\sqrt s$ of the centre, which gives $(\sqrt s)^{2D}$, and then all conditions hold. So $V^\tau(s)\asymp s^{\frac D2(3|\Lambda|-3)+\frac{3D}2}=s^{\frac32D|\Lambda|}$.
+\end{proof}
+\begin{theorem}[The box quantity and the twist at weak coupling]\label{wk:asym}
+Let $N\ge2$ and let $L\ge1$ and the torus be fixed. As $\beta\to\infty$
+\[
+D_3(\beta;L)=\frac{N^2-1}2\log\beta+O(1),\qquad-\log\frac{Z^\tau}{Z}=\frac{N^2-1}2\log\beta+O(1)\qquad(N\ge3).
+\]
+For $N=2$ both hold with $O(\log\log\beta)$ in place of $O(1)$. In particular $D_3(\beta;L)\to\infty$ for every $N\ge2$ and every $L$, and the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$ is finite.
+\end{theorem}
+\begin{proof}
+$D_3(\beta;L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$, and $2\cdot8L^4=16L^4$. So the volume terms cancel in Theorem~\ref{wk:Z}, and $2\cdot\frac D2-\frac D2=\frac D2$ is left. The second statement is the quotient of the two formulas.
+\end{proof}
+\noindent\emph{Used:} Laplace's method in the elementary form above, the integration formula for subgroups of maximal rank. No earlier result of the paper is used.
+
+\paragraph{3. The restriction to prime $N$ is not needed.}
+\begin{corollary}\label{wk:allN}
+Theorems~\ref{rd:int}, \ref{su:thm}, \ref{su:seq} and \ref{rt2:thm}, and all statements along $\beta_k$ that rest on them, hold for every $N\ge2$.
+\end{corollary}
+\begin{proof}
+In their proofs the assumption that $N$ is prime was used once, for $\liminf_{\beta\to\infty}D_3(\beta;L)>\frac1{45}$ at fixed $L$, through Proposition~\ref{pc:loop}. Theorem~\ref{wk:asym} gives this for every $N\ge2$. The other steps use only the inequality $D_3\le\frac1{45}$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{wk:asym}. So the gap and the area law in units of the box, uniformly in the spacing, hold for $SU(4)$, $SU(6)$ and every other $SU(N)$ as well.
+
+\paragraph{4. Where the non-abelian group enters.}
+\begin{corollary}\label{wk:u1}
+On a fixed periodic box $L^4$, $L\ge2$, as $\beta\to\infty$, a twist in one plane costs $\frac{N^2-1}2\log\beta$ to leading order in $SU(N)$, and at least $\frac{2\theta^2}{\pi^2}\beta-C\log\beta$ in $U(1)$ with twist angle $\theta\in(0,\pi]$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{wk:asym} and Theorem~\ref{tq:cost}(i).
+\end{proof}
+\noindent In $SU(N)$ a twist costs no action, because there are holonomies with $H_0H_1=zH_1H_0$; it costs only room. In $U(1)$ it costs action.
+
+\noindent\emph{Test for $SU(2)$} (NUMERICAL). On the tori $1\times2^3$ and $2^4$, that is $L=1$, the logarithmic derivatives were measured by simulation. The theorem predicts the limit $\frac32$, approached like $\frac32+\frac1{\log\beta}$ if the logarithm of Lemma~\ref{wk:quad} is present, and $72$ for the last line.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\hline
+$\beta$ & $8$ & $16$ & $32$ & $64$ & $128$ & $256$\\
+\hline
+$\beta\,\partial_\beta D_3(\beta;1)$, errors $0.05$ & $2.28$ & $2.05$ & $1.82$ & $1.82$ & $1.73$ & $1.69$\\
+$-\beta\,\partial_\beta\log(Z^\tau/Z)$ on $2^4$, errors $0.05$ & $2.08$ & $1.95$ & $1.90$ & $1.73$ & $1.76$ & $1.64$\\
+$\frac32+\frac1{\log\beta}$ & $1.98$ & $1.86$ & $1.79$ & $1.74$ & $1.71$ & $1.68$\\
+$-\beta\,\partial_\beta\log Z^\tau$ on $2^4$ & $74.0$ & $73.0$ & $72.5$ & $72.2$ & $72.1$ & $72.0$\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{5. Ledger.} \emph{Proved, no premise, every $N\ge2$:} Lemma~\ref{wk:quad}, Theorems~\ref{wk:Z}, \ref{wk:asym}, Corollaries~\ref{wk:allN}, \ref{wk:u1}. \emph{Open:} how large $L$ has to be for $D_3(\beta;L)\le\frac1{45}$ when $\beta$ is large. Theorem~\ref{wk:asym} is about a fixed number of sites, where the box is small. \emph{Changed:} ``$N$ prime'' is replaced by $N\ge2$ in the statements along $\beta_k$.
+\renewcommand{\qedsymbol}{\openbox}

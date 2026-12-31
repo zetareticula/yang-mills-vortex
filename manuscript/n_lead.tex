@@ -1,5 +1,5 @@
 \section*{The unconditional theorems}\addcontentsline{toc}{section}{The unconditional theorems}\label{lead:sec}
-The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U18, Theorem~\ref{fst:thm} and the first statement of U13 are in \S\ref{tj:sec}. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
+The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U28, Theorem~\ref{fst:thm} and the first statement of U13 are in Sections~\ref{bk:sec} and \ref{tj:sec}. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
 
 \paragraph{At every coupling and every spacing.}
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt]
@@ -18,10 +18,10 @@ The four statements of the first abstract, as they are proved now, are together 
 \item \emph{The range.} $\mathcal R_N$ is open in $[0,\infty)$ and contains an interval $[0,\beta_N)$, $\beta_N>0$, for every $N$. For $SU(2)$ it contains $[0,0.428]$ (Proposition~\ref{st:Rprop}, Theorem~\ref{aw:thm}).
 \end{enumerate}
 
-\paragraph{A scaling limit with a gap and confinement.} Let $\beta_{\rm c}\in(0,\infty]$ be the first coupling at which no box is good, and measure lengths by the size $\Lambda(\beta)$ of the good box, so that the lattice spacing is $1/\Lambda(\beta)$. Let $N$ be prime; if $\beta_{\rm c}<\infty$, any $N\ge2$.
+\paragraph{A scaling limit with a gap and confinement.} Let $\beta_{\rm c}\in(0,\infty]$ be the first coupling at which no box is good, and measure lengths by the size $\Lambda(\beta)$ of the good box, so that the lattice spacing is $1/\Lambda(\beta)$. Let $N\ge2$.
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
 \item \emph{Uniform gap and area law at vanishing spacing.} As $\beta\uparrow\beta_{\rm c}$ the spacing tends to $0$, the gap stays at least $0.045$ on every spatial torus with sides $4\cdot2^{k_i}$, and $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ with a fixed $\sigma_*>0$ (Theorem~\ref{su:thm}).
-\item \emph{A renormalized trajectory.} Let $N$ be prime, and let $\beta_k$ be the largest coupling with $D_3(\beta_k;2^k)\le\frac1{45}$. Then $D_3(\beta_k;2^k)=\frac1{45}$ exactly, this number is invariant under exact blocking, $\beta_1<\beta_2<\cdots$, and with spacing $2^{-k}$ in units of the box the gap and the area law of U10 hold along the sequence (Theorem~\ref{rt2:thm}, Proposition~\ref{rt2:inv}). Whether $\beta_k\to\infty$ is open.
+\item \emph{A renormalized trajectory.} Let $N\ge2$, and let $\beta_k$ be the largest coupling with $D_3(\beta_k;2^k)\le\frac1{45}$. Then $D_3(\beta_k;2^k)=\frac1{45}$ exactly, this number is invariant under exact blocking, $\beta_1<\beta_2<\cdots$, and with spacing $2^{-k}$ in units of the box the gap and the area law of U10 hold along the sequence (Theorem~\ref{rt2:thm}, Proposition~\ref{rt2:inv}). Whether $\beta_k\to\infty$ is open.
 \item \emph{The limits are more than the vacuum.} On every such torus each subsequential limit of the flowed loops, winding loops included, has the same gap and a Hilbert space larger than $\C\Omega$ (Theorem~\ref{lc2:var}). A state of finite energy, the value of $\beta_{\rm c}$ and the relation of $\Lambda$ to the asymptotically free length are among the problems of \S\ref{lc2:sec}.
 \end{enumerate}
 
@@ -33,14 +33,25 @@ The four statements of the first abstract, as they are proved now, are together 
 
 \paragraph{The unconditional branch: $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$ (\S\ref{ub:sec}).}
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
-\item \emph{Real time.} For $N$ prime the limits along $\beta_k$ are invariant under all translations of $\R^4$, and they carry a unitary representation of the translations of $\R^{1,3}$ with $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ (Theorem~\ref{ub:real}).
+\item \emph{Real time.} For every $N\ge2$ the limits along $\beta_k$ are invariant under all translations of $\R^4$, and they carry a unitary representation of the translations of $\R^{1,3}$ with $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ (Theorem~\ref{ub:real}).
 \item \emph{The twist as a fractional charge.} For every connection of class $W^{1,2}$ and every field of class $W^{1,4}$ with values in $\mathbb{CP}^{N-1}$, a twist forces a scale-invariant cost of at least $(2\pi/N)^2$ times a ratio of the sides of the torus (Theorem~\ref{ub:cp}).
 \end{enumerate}
 
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
 \item \emph{Loops of every shape.} On $\mathcal R_N$ products of Wilson loops of every shape are bounded by $e^{-\sigma\mathcal A}$, $\mathcal A$ the area with nonzero winding number in the projection to any coordinate plane (Theorem~\ref{cp:area}). With it, (P1$'$) and (P2) hold for one family for loops in one plane (Corollary~\ref{cp:joint}).
-\item \emph{Not the vacuum, on the box.} In every limit $a\to0$ the block holonomies on a fixed torus fluctuate, with $\langle|w|^2\rangle\ge\frac1{N^2+N+1}$ (Theorem~\ref{ak:hol}), and for $N$ prime the partition function on the box, divided by its vacuum part, is at least $e^{1/90}$ (Theorem~\ref{ak:dich}).
+\item \emph{Not the vacuum, on the box.} In every limit $a\to0$ the block holonomies on a fixed torus fluctuate, with $\langle|w|^2\rangle\ge\frac1{N^2+N+1}$ (Theorem~\ref{ak:hol}), and for every $N\ge2$ the partition function on the box, divided by its vacuum part, is at least $e^{1/90}$ (Theorem~\ref{ak:dich}).
 \end{enumerate}
 
-
-
+\paragraph{At weak coupling.} These statements hold for all large $\beta$, or for all $\beta\ge1$. The first two are about a fixed number of sites. The words ``uniformly in the volume'' mean one constant for all tori.
+\begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
+\item \emph{The exact growth of the box quantity.} For every $N\ge3$ and every fixed $L$, $D_3(\beta;L)=\frac{N^2-1}2\log\beta+O(1)$, and for $SU(2)$ the same up to $\log\log\beta$ (Theorem~\ref{wk:asym}). So the trajectory of U11 exists for every $N\ge2$.
+\item \emph{The exact cost of a twist, and the difference to $U(1)$.} On a fixed box a twist costs $\frac{N^2-1}2\log\beta$ to leading order in $SU(N)$, and an amount of order $\beta$ in $U(1)$ (Corollary~\ref{wk:u1}).
+\item \emph{Centre vortex sheets.} At every coupling a closed twist surface can be moved freely, with a phase given by an integer linking number (Theorem~\ref{ci:four}). For $\beta\ge1$ the probability that a thin sheet of at least $n$ plaquettes meets a given set of $M$ plaquettes is at most $M\,q_\beta^{\,n}$, uniformly in the volume, and $q_\beta\to0$ (Theorem~\ref{vs2:peierls}).
+\item \emph{Large fields are rare after every fixed number of blocking steps.} Over a good coarse field the probability that all cells of $X$ are bad at level $\theta$ is at most $e^{-c\beta\theta|X|}$, uniformly in the volume, for $\theta$ of order $\beta^{-1}\log\beta$ (Corollary~\ref{sb:cor:depth}).
+\item \emph{Lifting through any number of steps.} A coarse field with small plaquettes is the block average of a fine field whose energy is at most a constant times the coarse energy, with one constant for all depths (Theorem~\ref{ue:thm:main}; computer-assisted).
+\item \emph{The first blocking step in the small-field region.} The conditional law of the fine field satisfies a Poincar\'e inequality with constant $\frac{CN}\beta$ (Theorem~\ref{pf:thm:main}), and the effective action has a Hessian between two multiples of the coarse Wilson form, up to errors that are explicit (Theorem~\ref{rc2:thm:main}), uniformly in the volume; computer-assisted.
+\item \emph{The one-loop coefficient.} The change of the coupling in one blocking step has a limit in infinite volume that does not depend on $\beta$, reached exponentially fast in the volume (Theorem~\ref{ol:thm:main}; computer-assisted).
+\item \emph{How large a good box must be.} If $\beta\ge1$ is the largest coupling at which $L$ is good, then $L\ge c_N\sqrt{\beta/\log\beta}$ (Theorem~\ref{ct2:upper}). For $\beta\ge\beta_N$ the exact blocked action violates the centre criterion at every depth $k\le c_N\log\beta$ (Theorem~\ref{sa:obst}(i)).
+\item \emph{The gap on a fixed torus closes.} On the torus $L^3$, $1-e^{-\Delta(\beta,L)}\le C_NL^2\frac{\log\beta}\beta$ for $\beta\ge2$ (Proposition~\ref{ps:prop:common}).
+\item \emph{An alternative.} Either there are good boxes at arbitrarily large couplings, and U10 holds along some $\beta_j\to\infty$, or no box is good for any $\beta\ge\beta_0$ (Theorem~\ref{su:seq}).
+\end{enumerate}

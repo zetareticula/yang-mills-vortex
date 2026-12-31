@@ -40,7 +40,7 @@ D_3(\beta_c;L)>\tfrac1{45}\ \text{ for every }L,\qquad L_*(\beta)\to\infty\ \tex
 $D_3(0;L)=0$. If $D_3(\beta;L)\le\frac1{45}$, then $D_3(\beta;2L)\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and $D_3(\cdot;2L)$ is continuous, so a neighbourhood of $\beta$ is in $\mathcal G$. If $\mathcal G\ne[0,\infty)$, let $\beta_c=\min([0,\infty)\setminus\mathcal G)$. If $L_*$ did not tend to infinity, one value $L$ would occur along a sequence $\beta_n\uparrow\beta_c$, and by continuity $D_3(\beta_c;L)\le\frac1{45}$. The case of $SU(2)$ is Theorem~\ref{aw:thm}.
 \end{proof}
 \begin{theorem}[One qualitative hypothesis gives a uniform theory]\label{rd:int}
-Let $N$ be prime and assume
+Let $N\ge2$ and assume
 \[
 (\mathrm Q)\qquad L_*(\beta)<\infty\ \text{ for every }\beta\ge0 .
 \]
@@ -52,7 +52,7 @@ Measure lengths in units of $L_*(\beta)$, that is, put $a(\beta)=1/L_*(\beta)$. 
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-For fixed $L$, $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N>\frac1{45}$ (Proposition~\ref{pc:loop}). So for every $K$, $L_*(\beta)>K$ for large $\beta$. (i) is the step from $L_*$ to $2L_*$. (ii), (iii): Corollary~\ref{vo:G} at each $\beta$, with $\mathsf L_0=2$, and \eqref{pc:x}. All constants there are absolute.
+For fixed $L$, $D_3(\beta;L)\to\infty$ as $\beta\to\infty$ (Theorem~\ref{wk:asym}). So for every $K$, $L_*(\beta)>K$ for large $\beta$. (i) is the step from $L_*$ to $2L_*$. (ii), (iii): Corollary~\ref{vo:G} at each $\beta$, with $\mathsf L_0=2$, and \eqref{pc:x}. All constants there are absolute.
 \end{proof}
 \noindent No uniformity in $\beta$ is assumed in $(\mathrm Q)$; the uniformity is produced by the choice of the unit. $(\mathrm Q)$ fails for the $U(1)$ theory at weak coupling, so a proof must use that the group is not abelian.
 \begin{corollary}[What \textup{(LB)} is]\label{rd:lb}
@@ -80,7 +80,7 @@ Let $n'<n$ and let $x_n$ belong to the transfer matrix of a spatial torus $M$, $
 $x_n=\sum r_j^{n-n'}r_j^{n'}\le r_1^{n-n'}x_{n'}$. For the equivalence: ``only if'' is in the proof of Proposition~\ref{prop:conditional-o7}(i). ``If'': let $e_0>0$ be the ground state and $e_1$ an eigenvector of the first excited level. Bounded gauge-invariant $F$ of one slice with $\langle e_1,Fe_0\rangle\ne0$ exist, because the functions $Fe_0$ are dense. Then $\Cov(\theta\bar F,\tau_tF)\ge|\langle e_1,Fe_0\rangle|^2e^{-m_At}\ge e^{-2(C/\ell+1/\ell)t}$ for large $t$, and (NT$_\ell$) only asks for a sequence $t_n\to\infty$ that may depend on $a$.
 \end{proof}
 \begin{theorem}\label{rd:two}
-Assume $(\mathrm Q)$, $N$ prime, and
+Assume $(\mathrm Q)$, $N\ge2$, and
 \[
 (\mathrm S)\qquad\limsup_{\beta\to\infty}\ x_{\lceil n/2\rceil}\big((2n)^3\big)\le C_{\mathrm S}<\infty,\qquad n=L_*(\beta)-1 .
 \]
@@ -131,7 +131,7 @@ Replace \textup{(WL$_\ell$)} by
 
 \paragraph{5. The continuum, as propositions.}
 \begin{proposition}\label{rd:cont}\emph{(Under $(\mathrm Q)$.)}
-Let $N$ be prime and $\beta_j\to\infty$, lengths in units of $L_*(\beta_j)$. In every subsequential limit of Proposition~\ref{w:prop:limits}(a), taken with ground states of symmetric tori with sides in $\ell\mathbb N$ that tend to infinity, $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ on $\mathscr H^\tau$, with $m_*>0$ of Theorem~\ref{rd:int}.
+Let $N\ge2$ and $\beta_j\to\infty$, lengths in units of $L_*(\beta_j)$. In every subsequential limit of Proposition~\ref{w:prop:limits}(a), taken with ground states of symmetric tori with sides in $\ell\mathbb N$ that tend to infinity, $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ on $\mathscr H^\tau$, with $m_*>0$ of Theorem~\ref{rd:int}.
 \end{proposition}
 \begin{proof}
 Theorem~\ref{rd:int}(iii) and Proposition~\ref{w:prop:limits}(b).
@@ -168,7 +168,7 @@ Item & Verdict & Reason\\
 \end{center}
 \noindent\emph{Count.} The thirteen names contain the open statements 1, 3 and 4:
 \begin{enumerate}[label=\textup{\arabic*.},nosep]
-\item $(\mathrm Q)$: no critical coupling $\beta_c$ for $SU(N)$. For $N$ prime this alone gives a uniform gap and (P1$'$).
+\item $(\mathrm Q)$: no critical coupling $\beta_c$ for $SU(N)$. For every $N\ge2$ this alone gives a uniform gap and (P1$'$).
 \item The area law. In the first version of this list it needed $(\mathrm V_3)$. By Corollary~\ref{ow:Q} it follows from $(\mathrm Q)$.
 \item $(\mathrm S)$, $(\mathrm{Fo}_\ell)$ and $(\mathrm{AF})$: three ultraviolet statements at one scale.
 \item \textup{(O5)} with the survival part of \textup{(O6)}: the continuum axioms and a nontrivial limit.

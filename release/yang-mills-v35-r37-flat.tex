@@ -82,7 +82,7 @@
 We present a self-contained synthesis of a program establishing, for a compact non-abelian theory with center $\Z_N$ in four dimensions, in gauge-free form: (i) positivity of the center-vortex density $\rho_2$, equivalently a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale; (ii) isolation of the vacuum in the reconstructed continuum theory on $\R^4$, with isolation parameter $m_A^2\sim\rho_2$; (iii) the area-law regime for closed-product observables, with string tension $\sigma\sim\rho_2(1-\cos2\pi/N)$ and $m_A\sim\sqrt\sigma$; and (iv) existence of the continuum measure via uniform functional inequalities. The argument passes from renormalization-group control through a finite nonperturbative crossover, in which the twist free-energy density is transported by compactness rather than by scalar iteration, and is completed by logarithmic Sobolev and transport inequalities on the single-site fiber $\mathbb{CP}^{N-1}$. A second-derivative (susceptibility) route on the Hilbertian link space and an exact volume-term cancellation via the height of the twist ideal are included. Let a four-dimensional Yang--Mills theory satisfy the Osterwalder--Schrader axioms, by whatever construction. It has a mass gap at least $m_*$ as soon as its connected time correlators decay at rate $m_*$ on a set of observables whose vectors are total in $\Omega^\perp$.
 \end{abstract}
 \begin{center}\fbox{\begin{minipage}{0.94\textwidth}\small
-\phantomsection\label{hd:box}\textbf{Headlines.} The abstract follows the first version, October 21, 2026, with one sentence added at the end. \emph{Gauge-free} means that all statements are about gauge-invariant quantities, so that no choice of a gauge enters them. This is what is proved for each item now, in units of a finite box that the theory defines, for $N$ prime, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
+\phantomsection\label{hd:box}\textbf{Headlines.} The abstract follows the first version, October 21, 2026, with one sentence added at the end. \emph{Gauge-free} means that all statements are about gauge-invariant quantities, so that no choice of a gauge enters them. This is what is proved for each item now, in units of a finite box that the theory defines, for every $N\ge2$, uniformly as the spacing tends to $0$. Details: \S\ref{oh:sec}.
 \smallskip
 
 \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
@@ -127,7 +127,7 @@ Problems for the reader & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref
 \end{tabular}
 \end{minipage}}\end{center}
 \section*{The unconditional theorems}\addcontentsline{toc}{section}{The unconditional theorems}\label{lead:sec}
-The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U18, Theorem~\ref{fst:thm} and the first statement of U13 are in \S\ref{tj:sec}. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
+The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U28, Theorem~\ref{fst:thm} and the first statement of U13 are in Sections~\ref{bk:sec} and \ref{tj:sec}. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
 
 \paragraph{At every coupling and every spacing.}
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt]
@@ -146,10 +146,10 @@ The four statements of the first abstract, as they are proved now, are together 
 \item \emph{The range.} $\mathcal R_N$ is open in $[0,\infty)$ and contains an interval $[0,\beta_N)$, $\beta_N>0$, for every $N$. For $SU(2)$ it contains $[0,0.428]$ (Proposition~\ref{st:Rprop}, Theorem~\ref{aw:thm}).
 \end{enumerate}
 
-\paragraph{A scaling limit with a gap and confinement.} Let $\beta_{\rm c}\in(0,\infty]$ be the first coupling at which no box is good, and measure lengths by the size $\Lambda(\beta)$ of the good box, so that the lattice spacing is $1/\Lambda(\beta)$. Let $N$ be prime; if $\beta_{\rm c}<\infty$, any $N\ge2$.
+\paragraph{A scaling limit with a gap and confinement.} Let $\beta_{\rm c}\in(0,\infty]$ be the first coupling at which no box is good, and measure lengths by the size $\Lambda(\beta)$ of the good box, so that the lattice spacing is $1/\Lambda(\beta)$. Let $N\ge2$.
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
 \item \emph{Uniform gap and area law at vanishing spacing.} As $\beta\uparrow\beta_{\rm c}$ the spacing tends to $0$, the gap stays at least $0.045$ on every spatial torus with sides $4\cdot2^{k_i}$, and $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ with a fixed $\sigma_*>0$ (Theorem~\ref{su:thm}).
-\item \emph{A renormalized trajectory.} Let $N$ be prime, and let $\beta_k$ be the largest coupling with $D_3(\beta_k;2^k)\le\frac1{45}$. Then $D_3(\beta_k;2^k)=\frac1{45}$ exactly, this number is invariant under exact blocking, $\beta_1<\beta_2<\cdots$, and with spacing $2^{-k}$ in units of the box the gap and the area law of U10 hold along the sequence (Theorem~\ref{rt2:thm}, Proposition~\ref{rt2:inv}). Whether $\beta_k\to\infty$ is open.
+\item \emph{A renormalized trajectory.} Let $N\ge2$, and let $\beta_k$ be the largest coupling with $D_3(\beta_k;2^k)\le\frac1{45}$. Then $D_3(\beta_k;2^k)=\frac1{45}$ exactly, this number is invariant under exact blocking, $\beta_1<\beta_2<\cdots$, and with spacing $2^{-k}$ in units of the box the gap and the area law of U10 hold along the sequence (Theorem~\ref{rt2:thm}, Proposition~\ref{rt2:inv}). Whether $\beta_k\to\infty$ is open.
 \item \emph{The limits are more than the vacuum.} On every such torus each subsequential limit of the flowed loops, winding loops included, has the same gap and a Hilbert space larger than $\C\Omega$ (Theorem~\ref{lc2:var}). A state of finite energy, the value of $\beta_{\rm c}$ and the relation of $\Lambda$ to the asymptotically free length are among the problems of \S\ref{lc2:sec}.
 \end{enumerate}
 
@@ -161,17 +161,28 @@ The four statements of the first abstract, as they are proved now, are together 
 
 \paragraph{The unconditional branch: $\R^{1,3}$, $W^{1,4}$ and $\mathbb{CP}^{N-1}$ (\S\ref{ub:sec}).}
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
-\item \emph{Real time.} For $N$ prime the limits along $\beta_k$ are invariant under all translations of $\R^4$, and they carry a unitary representation of the translations of $\R^{1,3}$ with $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ (Theorem~\ref{ub:real}).
+\item \emph{Real time.} For every $N\ge2$ the limits along $\beta_k$ are invariant under all translations of $\R^4$, and they carry a unitary representation of the translations of $\R^{1,3}$ with $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ (Theorem~\ref{ub:real}).
 \item \emph{The twist as a fractional charge.} For every connection of class $W^{1,2}$ and every field of class $W^{1,4}$ with values in $\mathbb{CP}^{N-1}$, a twist forces a scale-invariant cost of at least $(2\pi/N)^2$ times a ratio of the sides of the torus (Theorem~\ref{ub:cp}).
 \end{enumerate}
 
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
 \item \emph{Loops of every shape.} On $\mathcal R_N$ products of Wilson loops of every shape are bounded by $e^{-\sigma\mathcal A}$, $\mathcal A$ the area with nonzero winding number in the projection to any coordinate plane (Theorem~\ref{cp:area}). With it, (P1$'$) and (P2) hold for one family for loops in one plane (Corollary~\ref{cp:joint}).
-\item \emph{Not the vacuum, on the box.} In every limit $a\to0$ the block holonomies on a fixed torus fluctuate, with $\langle|w|^2\rangle\ge\frac1{N^2+N+1}$ (Theorem~\ref{ak:hol}), and for $N$ prime the partition function on the box, divided by its vacuum part, is at least $e^{1/90}$ (Theorem~\ref{ak:dich}).
+\item \emph{Not the vacuum, on the box.} In every limit $a\to0$ the block holonomies on a fixed torus fluctuate, with $\langle|w|^2\rangle\ge\frac1{N^2+N+1}$ (Theorem~\ref{ak:hol}), and for every $N\ge2$ the partition function on the box, divided by its vacuum part, is at least $e^{1/90}$ (Theorem~\ref{ak:dich}).
 \end{enumerate}
 
-
-
+\paragraph{At weak coupling.} These statements hold for all large $\beta$, or for all $\beta\ge1$. The first two are about a fixed number of sites. The words ``uniformly in the volume'' mean one constant for all tori.
+\begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt,resume]
+\item \emph{The exact growth of the box quantity.} For every $N\ge3$ and every fixed $L$, $D_3(\beta;L)=\frac{N^2-1}2\log\beta+O(1)$, and for $SU(2)$ the same up to $\log\log\beta$ (Theorem~\ref{wk:asym}). So the trajectory of U11 exists for every $N\ge2$.
+\item \emph{The exact cost of a twist, and the difference to $U(1)$.} On a fixed box a twist costs $\frac{N^2-1}2\log\beta$ to leading order in $SU(N)$, and an amount of order $\beta$ in $U(1)$ (Corollary~\ref{wk:u1}).
+\item \emph{Centre vortex sheets.} At every coupling a closed twist surface can be moved freely, with a phase given by an integer linking number (Theorem~\ref{ci:four}). For $\beta\ge1$ the probability that a thin sheet of at least $n$ plaquettes meets a given set of $M$ plaquettes is at most $M\,q_\beta^{\,n}$, uniformly in the volume, and $q_\beta\to0$ (Theorem~\ref{vs2:peierls}).
+\item \emph{Large fields are rare after every fixed number of blocking steps.} Over a good coarse field the probability that all cells of $X$ are bad at level $\theta$ is at most $e^{-c\beta\theta|X|}$, uniformly in the volume, for $\theta$ of order $\beta^{-1}\log\beta$ (Corollary~\ref{sb:cor:depth}).
+\item \emph{Lifting through any number of steps.} A coarse field with small plaquettes is the block average of a fine field whose energy is at most a constant times the coarse energy, with one constant for all depths (Theorem~\ref{ue:thm:main}; computer-assisted).
+\item \emph{The first blocking step in the small-field region.} The conditional law of the fine field satisfies a Poincar\'e inequality with constant $\frac{CN}\beta$ (Theorem~\ref{pf:thm:main}), and the effective action has a Hessian between two multiples of the coarse Wilson form, up to errors that are explicit (Theorem~\ref{rc2:thm:main}), uniformly in the volume; computer-assisted.
+\item \emph{The one-loop coefficient.} The change of the coupling in one blocking step has a limit in infinite volume that does not depend on $\beta$, reached exponentially fast in the volume (Theorem~\ref{ol:thm:main}; computer-assisted).
+\item \emph{How large a good box must be.} If $\beta\ge1$ is the largest coupling at which $L$ is good, then $L\ge c_N\sqrt{\beta/\log\beta}$ (Theorem~\ref{ct2:upper}). For $\beta\ge\beta_N$ the exact blocked action violates the centre criterion at every depth $k\le c_N\log\beta$ (Theorem~\ref{sa:obst}(i)).
+\item \emph{The gap on a fixed torus closes.} On the torus $L^3$, $1-e^{-\Delta(\beta,L)}\le C_NL^2\frac{\log\beta}\beta$ for $\beta\ge2$ (Proposition~\ref{ps:prop:common}).
+\item \emph{An alternative.} Either there are good boxes at arbitrarily large couplings, and U10 holds along some $\beta_j\to\infty$, or no box is good for any $\beta\ge\beta_0$ (Theorem~\ref{su:seq}).
+\end{enumerate}
 
 \section*{The standing axioms and the two theorems}\addcontentsline{toc}{section}{The standing axioms and the two theorems}\label{core:sec}
 Throughout, $N\ge2$, distances and masses are in physical units, $\ell>0$ is a fixed physical length, and $a\le a_*$ runs along the trajectory. Here and below a \emph{trajectory} is a sequence $(\beta_n,a_n)$ with $\beta_n\to\infty$ and $a_n\to0$, and $\beta=\beta(a)$ is shorthand for it; \textup{\hlink{cont:C1}{(C1)}} fixes one class of such sequences, and not the only one (Definition~\ref{tr:def}, Remark~\ref{tr:rem}). For a spatial torus $L=(L_1,L_2,L_3)$ and time extent $L_0$, $z_T$ is the twist ratio of a 't~Hooft twist through a $(0,3)$-face, and
@@ -181,7 +192,7 @@ Throughout, $N\ge2$, distances and masses are in physical units, $\ell>0$ is a f
 (Definition~\ref{w:def:rho2}, Theorem~\ref{w:thm:rho2}). Every result of the paper is either proved outright (Theorem~\ref{core:thmI}), or derived from four statements, or is a route to one of them (Proposition~\ref{core:prop:routes}).
 
 \addtocounter{theorem}{2}% two hypotheses moved to vx:hyp:MVM and mg:hyp:MVMG; numbers unchanged
-\noindent Two of the four are stated where they are used: $\hyperref[core:T]{(\mathfrak T)}$ is (MVM), Hypothesis~\ref{vx:hyp:MVM}, and $\hyperref[core:G]{(\mathfrak G)}$ is (MVM-G), Hypothesis~\ref{mg:hyp:MVMG}. In units of the box, for $N$ prime and along $\beta_k$, the clustering of $\hyperref[core:G]{(\mathfrak G)}$ is a theorem (Theorem~\ref{rt2:thm}(ii)), and so is the flux bound of $\hyperref[core:T]{(\mathfrak T)}$ on the tori of Proposition~\ref{su:flux}.
+\noindent Two of the four are stated where they are used: $\hyperref[core:T]{(\mathfrak T)}$ is (MVM), Hypothesis~\ref{vx:hyp:MVM}, and $\hyperref[core:G]{(\mathfrak G)}$ is (MVM-G), Hypothesis~\ref{mg:hyp:MVMG}. In units of the box, for every $N\ge2$ and along $\beta_k$, the clustering of $\hyperref[core:G]{(\mathfrak G)}$ is a theorem (Theorem~\ref{rt2:thm}(ii)), and so is the flux bound of $\hyperref[core:T]{(\mathfrak T)}$ on the tori of Proposition~\ref{su:flux}.
 \begin{hypothesis}[$(\mathfrak R)$ Order of limits]\label{core:R}
 \textup{\hlink{def:OL}{(OL)}} of Definition~\ref{def:OL} holds, with the continuum construction \textup{\hlink{cont:C1}{(C1)}}--\textup{\hlink{cont:C5}{(C5)}} as cited.
 \end{hypothesis}
@@ -247,7 +258,7 @@ With a fixed exterior the twisted sheet ends on the boundary $\partial Q$. Under
 \begin{proof}
 (a) Theorem~\ref{thm:final}(i)(a). (b) Theorem~\ref{thm:final}(i)(d). (c) Theorem~\ref{mk:thm:closed}(ii), then (a) and (b). (d) Theorem~\ref{w:thm:PIgap} gives the transfer-matrix bound uniformly in $a$, and Theorem~\ref{w:thm:gapclus}, (i)$\Rightarrow$(ii), gives clustering with $C_{F,G}=\|F\|_\infty\|G\|_\infty$. (e) Lemma~\ref{lem:margin} and Theorem~\ref{thm:main}(i), then Theorem~\ref{w:thm:gapclus}. (f) Theorem~\ref{thm:final0}(a), then (a), (b). (g) Theorems~\ref{thm:dilute} and~\ref{thm:avgdilute}. (h) Theorem~\ref{rt:thm:Aex}.
 \end{proof}
-\noindent For $N$ prime and in units of the box none of these routes is needed: the gap and the area law are proved there directly (Theorems~\ref{vo:thm}, \ref{rt2:thm}, \ref{oa:thm}).
+\noindent For every $N\ge2$ and in units of the box none of these routes is needed: the gap and the area law are proved there directly (Theorems~\ref{vo:thm}, \ref{rt2:thm}, \ref{oa:thm}).
 
 \paragraph{The headline open estimate.}\label{core:headline}
 Among the open inputs of the paper, one estimate carries both axioms: \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)}, that is, for families $S$ of at most two sources with connected hulls,
@@ -823,7 +834,7 @@ By Theorem~\ref{w:thm:wJ}(iii) only connected $X$ contribute. Write $X_S=X\cap N
 
 
 \begin{remark}[Three-group organization of \textup{(O1)}--\textup{(O7)}]\label{rem:three-group-obligations}
-The obligations \textup{(O1)}--\textup{(O7)} group into three blocks. The status of each is in the table of \S\ref{cz:sec}. ``In the box'' means for $N$ prime, along $\beta_k$, in units of the box.
+The obligations \textup{(O1)}--\textup{(O7)} group into three blocks. The status of each is in the table of \S\ref{cz:sec}. ``In the box'' means for every $N\ge2$, along $\beta_k$, in units of the box.
 \begin{description}[leftmargin=1.5em,itemsep=2pt]
 \item[Group I (Flow): \textup{(O1)}--\textup{(O3)}.] How the action changes with the scale. \textup{(O3)}, that a small effective action has a gap and an area law, is proved (Corollary~\ref{cz:o3}). \textup{(O1)}, the expansion at weak coupling, and \textup{(O2)}, the bridge through the crossover, are open as statements, with \textup{(J1)} at their core. Their purpose, a gap and an area law uniform in the spacing, is reached in the box without them (Theorems~\ref{vo:thm}, \ref{rt2:thm}).
 \item[Group II (Symmetry and the continuum): \textup{(O4)}--\textup{(O5)}.] Center covariance \textup{(O4)} is proved for every covariant family (Theorem~\ref{mk:thm:closed}). Of the continuum axioms \textup{(O5)}, reflection positivity, clustering and all translations are proved in the box (Theorem~\ref{ub:real}); rotations and local fields are open.
@@ -969,7 +980,7 @@ Conclusion & Theorem & Hypotheses & Routes\\
 
 \paragraph{A$'$. Two programmes.} The rows A2 and A3 can be pursued separately. The gap (A2) has conditional routes through block-level mixing or mixed-source activities that avoid \hlink{w:hyp:P1}{(P1$'$)} and the area law (\S\ref{rt:sec}). The headline estimate \hyperref[w:def:TDSDc]{(TD-SD$_{\mathrm c}$)} closes both rows at once and contains the area law, so the gap obtained from it passes through confinement (Corollary~\ref{rt:cor:import}); nothing here shows that the gap requires it. A proof of the gap alone would leave A3 untouched. Both programmes remain open along the trajectory.
 
-\paragraph{B. The final obligations.} \emph{(r29.)} \S\ref{rd:sec} reduces this list. For the gap and the area law of the lattice theory, uniformly in units of an intrinsic length, one statement suffices: for every $\beta$ some finite box satisfies $D_3\le\frac1{45}$ (Theorem~\ref{rd:int}, Corollary~\ref{ow:Q}; $N$ prime). It is OPEN. \emph{(r32.)} For a box that follows the asymptotically free length one needs in addition a bounded total deficit of the coupling steps (Theorem~\ref{cl:marg}), or the budget $(\mathrm{R2}'')$ of \S\ref{cl:sec}. Both are OPEN. \emph{(r33.)} In the units of the box no hypothesis is needed for a uniform gap and a uniform area law (Theorem~\ref{su:thm}). \S\ref{lc2:sec} gives the present state of every item: five problems are left. The obligations are kept below as they were stated. \emph{Present state} (\S\ref{cz:sec}, no.~4): \textup{(O3)} and \textup{(O4)} are proved; \textup{(O1)} and \textup{(O2)} are open as statements and not needed in units of the box; what is left of \textup{(O6)} and \textup{(O7)} in the box is one number.
+\paragraph{B. The final obligations.} \emph{(r29.)} \S\ref{rd:sec} reduces this list. For the gap and the area law of the lattice theory, uniformly in units of an intrinsic length, one statement suffices: for every $\beta$ some finite box satisfies $D_3\le\frac1{45}$ (Theorem~\ref{rd:int}, Corollary~\ref{ow:Q}; $N\ge2$). It is OPEN. \emph{(r32.)} For a box that follows the asymptotically free length one needs in addition a bounded total deficit of the coupling steps (Theorem~\ref{cl:marg}), or the budget $(\mathrm{R2}'')$ of \S\ref{cl:sec}. Both are OPEN. \emph{(r33.)} In the units of the box no hypothesis is needed for a uniform gap and a uniform area law (Theorem~\ref{su:thm}). \S\ref{lc2:sec} gives the present state of every item: five problems are left. The obligations are kept below as they were stated. \emph{Present state} (\S\ref{cz:sec}, no.~4): \textup{(O3)} and \textup{(O4)} are proved; \textup{(O1)} and \textup{(O2)} are open as statements and not needed in units of the box; what is left of \textup{(O6)} and \textup{(O7)} in the box is one number.
 \begin{enumerate}[label=\textup{(O\arabic*)},leftmargin=2.6em,itemsep=3pt]
 \item \emph{Ultraviolet recursion.} A convergent small-field multiscale expansion for $k<k_*$, along the trajectory, with running effective coupling $\beta_k$. Its proved components are:
 \begin{itemize}[leftmargin=*,itemsep=0pt]
@@ -12373,11 +12384,11 @@ The same holds simultaneously for any countable family of such sequences $(F^{(i
 In an earlier version this subsection assumed a renormalization condition as an axiom. The box now supplies one, and the theorem has no hypothesis on the trajectory.
 
 \begin{definition}[Renormalization condition of the box]\label{rc:ax}
-Let $N$ be prime. For $k\ge1$ let $\beta_k$ be the largest coupling with $D_3(\beta_k;2^k)\le\frac1{45}$ (Theorem~\ref{rt2:thm}). The unit of length is the box, $\ell_0=1$, and the spacing is $a_k=2^{-k}$.
+Let $N\ge2$. For $k\ge1$ let $\beta_k$ be the largest coupling with $D_3(\beta_k;2^k)\le\frac1{45}$ (Theorem~\ref{rt2:thm}). The unit of length is the box, $\ell_0=1$, and the spacing is $a_k=2^{-k}$.
 \end{definition}
 
 \begin{theorem}[Mass gap on the trajectory of the box]\label{rc:thm}
-Let $N$ be prime.
+Let $N\ge2$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\beta_k$ exists and is finite, and $a_k\to0$. For every $k$ the connected correlations of bounded gauge-invariant local observables decay at a rate of at least $m_*>0$ per unit of the box, with $m_*$ independent of $k$ and of the size of the tori of Theorem~\ref{rt2:thm}.
 \item The averaged loops have limits along subsequences. Every limit is reflection positive, invariant under all translations of $\R^4$ and the hypercubic group, and has a unique vacuum, and
@@ -17386,7 +17397,7 @@ $\mathsf{LF}_\rho(c)$ forces $\sigma(U_p)>\eta(\rho)$ for some $p$ based within 
 \textup{(ii)} \emph{A condition on $V$ is needed for smallness.} By Theorem~\ref{w:thm:NLBP}(iv) a large $\sigma(V_P)$ forces bad cells below it. There is no contradiction with Proposition~\ref{pz:prop:bianchi}: the conditioning is on $V$, not on the realized values of neighbouring blocks.
 \textup{(iii)} \emph{Constants.} All constants depend on $N$ only and are explicit but crude: $C_1\approx5\times10^{14}$ for $N=2$. The result is asymptotic in $\beta$ and has no numerical use as it stands.
 \textup{(iv)} \emph{Later steps.} Iterating Corollary~\ref{lf:cor:energy} needs two things that are not proved. First, the same estimate for the law of $V$, which is not a Wilson measure. Second, control of the \emph{product} of the kernels. A bound $\sup_k\sup_X\sum_PK_k(X,P)e^{\alpha d(X,P)}<\infty$ is not enough: if $e_k\le Ke_{k+1}+r$ with a constant $K>1$, the bound after $n$ steps grows like $K^n$, and $n\to\infty$ as $a\to0$. What must stay bounded is the constant for the composite of $n$ steps, not a product of one-step norms: with the exact minimizer the linearized one-step constant is already $3.48$, while the composite is bounded uniformly in $n$ (Theorem~\ref{ue:thm:main}, for small coarse fields).
-\textup{(v)} \emph{Gap and confinement.} They are proved along $\beta_k$, for $N$ prime and in units of the box, from one finite box and without these estimates (Theorem~\ref{rt2:thm}).
+\textup{(v)} \emph{Gap and confinement.} They are proved along $\beta_k$, for every $N\ge2$ and in units of the box, from one finite box and without these estimates (Theorem~\ref{rt2:thm}).
 \end{remark}
 
 \subsection{The constrained minimizer}\label{bk:mn}
@@ -18644,7 +18655,7 @@ a_n:=\ell_0\min\big\{\tfrac12m(\beta_n),\sqrt{\rho(\beta_n)}\big\}
 \]
 the bounds of $\hyperref[core:G]{(\mathfrak G)}$ and $\hyperref[core:T]{(\mathfrak T)}$ hold along $(\beta_n,a_n)$ with $m_*=1/\ell_0$ and $\rho_*=1/\ell_0^2$. If $m(\beta_n)\to0$, then $a_n\to0$.
 \item Conversely, if they hold along some $(\beta_n,a_n)$ with constants $m_*,\rho_*$, then $m(\beta_n)\ge m_*a_n>0$ and $\rho(\beta_n)\ge\rho_*a_n^2>0$. They then hold along $(\beta_n,a'_n)$ whenever $a'_n\le Ca_n$, with $m_*/C$ and $\rho_*/C^2$.
-\item For $N$ prime there is such a trajectory without any assumption. Along $\beta_k$ with $a_k=2^{-k}\ell_0$ one has $a_k\to0$, covariances decay at rate $0.045/\ell_0$ on every spatial torus with sides $2^{k_i}\cdot2\ell_0$, and nonzero electric flux along the side $\ell_j$ of the tori of Proposition~\ref{su:flux} costs at least $\sigma_*\ell_j$ in units of $\ell_0$.
+\item For every $N\ge2$ there is such a trajectory without any assumption. Along $\beta_k$ with $a_k=2^{-k}\ell_0$ one has $a_k\to0$, covariances decay at rate $0.045/\ell_0$ on every spatial torus with sides $2^{k_i}\cdot2\ell_0$, and nonzero electric flux along the side $\ell_j$ of the tori of Proposition~\ref{su:flux} costs at least $\sigma_*\ell_j$ in units of $\ell_0$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -22259,7 +22270,7 @@ The last line is the leading term of the character expansion, $u=I_2(\beta)/I_1(
 \beta_+(L)=\inf\{b:\ D_3(s;L)>\tfrac1{200}\ \text{for all }s\ge b\}.}
 \begin{proposition}\label{sa2:thr}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
-\item $0<\beta_-(L)\le\beta_+(L)$, and $\beta_+(L)<\infty$ if $N$ is prime.
+\item $0<\beta_-(L)\le\beta_+(L)$, and $\beta_+(L)<\infty$.
 \item $\beta_-(2L)\ge\beta_-(L)+3.6\cdot10^{-7}L^{-4}$ if $\beta_-(L)<\infty$. There is a gap at every $\beta<\beta_*:=\sup_L\beta_-(L)$, and at $\beta=\beta_-(L)$.
 \item Let $a(\cdot)$ be a continuous, strictly decreasing scale function with $a(\beta)\to0$, and $a\mapsto\beta(a)$ its inverse. If
 \begin{equation}\label{sa2:lim}
@@ -22270,7 +22281,7 @@ then $D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for every $\mathsf L_0>\ell_*$ 
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(i) $D_3(0;L)=0$ and continuity. For $N$ prime the proof of Proposition~\ref{mg:cl:obs}(ii), with spatial torus $(2L)^3$, gives $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N$. (ii) For $s\le\beta_-(L)$, $D_3(s;2L)\le\frac{155}{200^2}=0.003875$. Since $\partial_\beta D_3(\beta;L')=96L'^4\,(\text{difference of two mean plaquettes})$, $|\partial_\beta D_3(\cdot;2L)|\le192\cdot16\,L^4$, and $0.001125/3072>3.6\cdot10^{-7}$. Theorem~\ref{bd:thm} gives the gap. (iii) For $L=\mathsf L_0/a$ large, $L\,a(\beta_-(L))<\mathsf L_0$, so $a(\beta_-(L))<a$, that is $\beta(a)<\beta_-(L)$. For the uniform gap the bound must be smaller than $\frac1{155}$ uniformly, which $\frac1{200}$ is. (iv) Take logarithms.
+(i) $D_3(0;L)=0$ and continuity. $D_3(\beta;L)\to\infty$ as $\beta\to\infty$ (Theorem~\ref{wk:asym}). (ii) For $s\le\beta_-(L)$, $D_3(s;2L)\le\frac{155}{200^2}=0.003875$. Since $\partial_\beta D_3(\beta;L')=96L'^4\,(\text{difference of two mean plaquettes})$, $|\partial_\beta D_3(\cdot;2L)|\le192\cdot16\,L^4$, and $0.001125/3072>3.6\cdot10^{-7}$. Theorem~\ref{bd:thm} gives the gap. (iii) For $L=\mathsf L_0/a$ large, $L\,a(\beta_-(L))<\mathsf L_0$, so $a(\beta_-(L))<a$, that is $\beta(a)<\beta_-(L)$. For the uniform gap the bound must be smaller than $\frac1{155}$ uniformly, which $\frac1{200}$ is. (iv) Take logarithms.
 \end{proof}
 \noindent So the step $\beta_-(2L)-\beta_-(L)$ is what has to be bounded below. A uniform physical gap needs, on average, $\frac{\log2}{\text{rate}}$: with $\frac{d\log(1/a)}{d\beta}=\frac{12\pi^2}{11N^2}-\frac{51}{121\beta}+\dots$ this is about $0.26$ for $SU(2)$ and $0.58$ for $SU(3)$ at large $\beta$. Proved is a step of order $L^{-4}$, and these steps have a finite sum. That is the exact distance between what is proved and the continuum statement.
 
@@ -22970,7 +22981,7 @@ D_3(\beta_c;L)>\tfrac1{45}\ \text{ for every }L,\qquad L_*(\beta)\to\infty\ \tex
 $D_3(0;L)=0$. If $D_3(\beta;L)\le\frac1{45}$, then $D_3(\beta;2L)\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and $D_3(\cdot;2L)$ is continuous, so a neighbourhood of $\beta$ is in $\mathcal G$. If $\mathcal G\ne[0,\infty)$, let $\beta_c=\min([0,\infty)\setminus\mathcal G)$. If $L_*$ did not tend to infinity, one value $L$ would occur along a sequence $\beta_n\uparrow\beta_c$, and by continuity $D_3(\beta_c;L)\le\frac1{45}$. The case of $SU(2)$ is Theorem~\ref{aw:thm}.
 \end{proof}
 \begin{theorem}[One qualitative hypothesis gives a uniform theory]\label{rd:int}
-Let $N$ be prime and assume
+Let $N\ge2$ and assume
 \[
 (\mathrm Q)\qquad L_*(\beta)<\infty\ \text{ for every }\beta\ge0 .
 \]
@@ -22982,7 +22993,7 @@ Measure lengths in units of $L_*(\beta)$, that is, put $a(\beta)=1/L_*(\beta)$. 
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-For fixed $L$, $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N>\frac1{45}$ (Proposition~\ref{pc:loop}). So for every $K$, $L_*(\beta)>K$ for large $\beta$. (i) is the step from $L_*$ to $2L_*$. (ii), (iii): Corollary~\ref{vo:G} at each $\beta$, with $\mathsf L_0=2$, and \eqref{pc:x}. All constants there are absolute.
+For fixed $L$, $D_3(\beta;L)\to\infty$ as $\beta\to\infty$ (Theorem~\ref{wk:asym}). So for every $K$, $L_*(\beta)>K$ for large $\beta$. (i) is the step from $L_*$ to $2L_*$. (ii), (iii): Corollary~\ref{vo:G} at each $\beta$, with $\mathsf L_0=2$, and \eqref{pc:x}. All constants there are absolute.
 \end{proof}
 \noindent No uniformity in $\beta$ is assumed in $(\mathrm Q)$; the uniformity is produced by the choice of the unit. $(\mathrm Q)$ fails for the $U(1)$ theory at weak coupling, so a proof must use that the group is not abelian.
 \begin{corollary}[What \textup{(LB)} is]\label{rd:lb}
@@ -23010,7 +23021,7 @@ Let $n'<n$ and let $x_n$ belong to the transfer matrix of a spatial torus $M$, $
 $x_n=\sum r_j^{n-n'}r_j^{n'}\le r_1^{n-n'}x_{n'}$. For the equivalence: ``only if'' is in the proof of Proposition~\ref{prop:conditional-o7}(i). ``If'': let $e_0>0$ be the ground state and $e_1$ an eigenvector of the first excited level. Bounded gauge-invariant $F$ of one slice with $\langle e_1,Fe_0\rangle\ne0$ exist, because the functions $Fe_0$ are dense. Then $\Cov(\theta\bar F,\tau_tF)\ge|\langle e_1,Fe_0\rangle|^2e^{-m_At}\ge e^{-2(C/\ell+1/\ell)t}$ for large $t$, and (NT$_\ell$) only asks for a sequence $t_n\to\infty$ that may depend on $a$.
 \end{proof}
 \begin{theorem}\label{rd:two}
-Assume $(\mathrm Q)$, $N$ prime, and
+Assume $(\mathrm Q)$, $N\ge2$, and
 \[
 (\mathrm S)\qquad\limsup_{\beta\to\infty}\ x_{\lceil n/2\rceil}\big((2n)^3\big)\le C_{\mathrm S}<\infty,\qquad n=L_*(\beta)-1 .
 \]
@@ -23061,7 +23072,7 @@ Replace \textup{(WL$_\ell$)} by
 
 \paragraph{5. The continuum, as propositions.}
 \begin{proposition}\label{rd:cont}\emph{(Under $(\mathrm Q)$.)}
-Let $N$ be prime and $\beta_j\to\infty$, lengths in units of $L_*(\beta_j)$. In every subsequential limit of Proposition~\ref{w:prop:limits}(a), taken with ground states of symmetric tori with sides in $\ell\mathbb N$ that tend to infinity, $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ on $\mathscr H^\tau$, with $m_*>0$ of Theorem~\ref{rd:int}.
+Let $N\ge2$ and $\beta_j\to\infty$, lengths in units of $L_*(\beta_j)$. In every subsequential limit of Proposition~\ref{w:prop:limits}(a), taken with ground states of symmetric tori with sides in $\ell\mathbb N$ that tend to infinity, $\Spec(H)\subset\{0\}\cup[m_*,\infty)$ on $\mathscr H^\tau$, with $m_*>0$ of Theorem~\ref{rd:int}.
 \end{proposition}
 \begin{proof}
 Theorem~\ref{rd:int}(iii) and Proposition~\ref{w:prop:limits}(b).
@@ -23098,7 +23109,7 @@ Item & Verdict & Reason\\
 \end{center}
 \noindent\emph{Count.} The thirteen names contain the open statements 1, 3 and 4:
 \begin{enumerate}[label=\textup{\arabic*.},nosep]
-\item $(\mathrm Q)$: no critical coupling $\beta_c$ for $SU(N)$. For $N$ prime this alone gives a uniform gap and (P1$'$).
+\item $(\mathrm Q)$: no critical coupling $\beta_c$ for $SU(N)$. For every $N\ge2$ this alone gives a uniform gap and (P1$'$).
 \item The area law. In the first version of this list it needed $(\mathrm V_3)$. By Corollary~\ref{ow:Q} it follows from $(\mathrm Q)$.
 \item $(\mathrm S)$, $(\mathrm{Fo}_\ell)$ and $(\mathrm{AF})$: three ultraviolet statements at one scale.
 \item \textup{(O5)} with the survival part of \textup{(O6)}: the continuum axioms and a nontrivial limit.
@@ -23237,11 +23248,7 @@ The second cohomology of a cube vanishes, so $k=\delta m$, and $U\mapsto z^{-m}U
 \end{proof}
 \noindent So if the box of side $2L$ is divided into $16$ cubes by switching off the plaquettes between them, the cubes are \emph{free}, not periodic, and carry no information on the twist. The decoupled partition function is $Z_{\rm free}^{16}$ and not $Z(L)^{16}$, and a sum over the ways to route the flux through the cubes has equal terms. The whole twist cost is in the boundary term. A decomposition $F(2L)=F(L)-\log4+\Delta F$ is then a definition of $\Delta F$. It cannot hold with a small $\Delta F$ when $F(L)<\log4$, since $F(2L)\ge0$.
 
-\noindent\emph{The size of the twist cost.} For fixed $L$ and $N$ prime, as $\beta\to\infty$,
-\[
-\tfrac32(N-1)\log\beta-C_L\ \le\ F\ \le\ 2(N^2-1)L^4\log(\beta+2)+C_L
-\]
-(Proposition~\ref{pc:loop}, Theorem~\ref{tq:cost}) (PROVED). So $F$ grows like $\log\beta=\log g^{-2}+$ const. It is not $c_1g^2+O(g^4)$; its derivative with respect to $\log g^{-2}$ is what a one-loop calculation gives.
+\noindent\emph{The size of the twist cost.} For fixed $L$ and a twist by a generator of the centre in one plane, as $\beta\to\infty$, $F=\frac{N^2-1}2\log\beta+O(1)$ for $N\ge3$, and with an error $O(\log\log\beta)$ for $N=2$ (Theorem~\ref{wk:asym}) (PROVED). So $F$ grows like $\log\beta=\log g^{-2}+$ const. It is not $c_1g^2+O(g^4)$; its derivative with respect to $\log g^{-2}$ is what a one-loop calculation gives.
 
 \addtocounter{theorem}{1}% removed item, numbers kept
 \paragraph{Status.}
@@ -23401,7 +23408,7 @@ because $\log q_j\le\frac12m_0\ell_j$ and $U_j\le4^jU_0\le\frac124^jm_0\ell_0$. 
 $SU(2)$, $0\le\beta\le0.428$: uniform gap and area law, both from the single inequality $D_3(\beta;2)\le\frac1{45}$. (The area law in this range is known, Theorem~\ref{ua:main}.)
 \end{corollary}
 \begin{corollary}\label{ow:Q}
-Let $N$ be prime and assume $(\mathrm Q)$: $L_*(\beta)<\infty$ for every $\beta$. Then in units of $L_*(\beta)$ the theory has, uniformly in $\beta$, a mass gap \emph{and} a string tension $\sigma\ge\sigma_*>0$, $\sigma_*$ depending on $N$ only.
+Let $N\ge2$ and assume $(\mathrm Q)$: $L_*(\beta)<\infty$ for every $\beta$. Then in units of $L_*(\beta)$ the theory has, uniformly in $\beta$, a mass gap \emph{and} a string tension $\sigma\ge\sigma_*>0$, $\sigma_*$ depending on $N$ only.
 \end{corollary}
 \begin{proof}
 At $2L_*$, $d\le43\cdot45^{-2}$, so $m_0\ge\frac{\log(45^2/43^2)}{2L_*}\ge\frac{0.045}{L_*}$. Use Theorems~\ref{rd:int} and \ref{ow:thm}.
@@ -23849,7 +23856,7 @@ Theorem~\ref{fl:thm} gives $\limsup a L_*<\bar\ell$. The box $L_*$ certifies $\D
 
 \paragraph{The same problem as one number per scale.} If a box of finite size exists at every coupling, then the box follows the asymptotically free length if and only if the coupling grows by $4Nb_0\log2$ at each doubling of the box, with a total deficit that stays bounded (Theorem~\ref{cl:marg}). The bound is an open problem.
 
-\paragraph{In the units of the box.} For $N$ prime the spacing tends to zero as $\beta\uparrow\beta_{\rm c}\in(0,\infty]$, with a uniform gap and a uniform area law and no hypothesis (Theorem~\ref{su:thm}). Whether $\beta_{\rm c}=\infty$, and whether these units follow the asymptotically free length, is open.
+\paragraph{In the units of the box.} For every $N\ge2$ the spacing tends to zero as $\beta\uparrow\beta_{\rm c}\in(0,\infty]$, with a uniform gap and a uniform area law and no hypothesis (Theorem~\ref{su:thm}). Whether $\beta_{\rm c}=\infty$, and whether these units follow the asymptotically free length, is open.
 
 \paragraph{The route in units of the box.} The four steps of this route, the size of a small box, its response, the intermediate boxes and the continuum limit, collapse in units of the box into one theorem (Theorem~\ref{gx:collapse}).
 
@@ -24317,7 +24324,7 @@ Base certificate and summable increments alone $\Rightarrow$ $(\mathrm{AF})$, as
 \]
 Put $m_*=0.036\cdot2^{-12}$, and $\sigma_*=0.0013\,\mathsf k_N^{-2}$ with $\mathsf k_N=11+\frac23\log(120N^2)$.
 \begin{theorem}[Scaling limit with a gap and an area law]\label{su:thm}
-Let $N$ be prime; if $\beta_{\rm c}<\infty$, let $N\ge2$ be arbitrary. Then $a(\beta)\to0$ as $\beta\uparrow\beta_{\rm c}$. In these units, for all $\beta<\beta_{\rm c}$ and with constants that do not depend on $\beta$:
+Let $N\ge2$. Then $a(\beta)\to0$ as $\beta\uparrow\beta_{\rm c}$. In these units, for all $\beta<\beta_{\rm c}$ and with constants that do not depend on $\beta$:
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item \emph{Gap.} The transfer matrix has a gap at least $0.045$ on every spatial torus with sides $4\cdot2^{k_i}$, and at least $m_*$ on every spatial torus with sides in $2^{12}\mathbb N$.
 \item \emph{Clustering.} The bound of Corollary~\ref{vo:G}, which is that of \textup{(P1$'$)} and of $(\mathfrak G)$, holds on the second family of tori.
@@ -24327,13 +24334,13 @@ Let $N$ be prime; if $\beta_{\rm c}<\infty$, let $N\ge2$ be arbitrary. Then $a(\
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\emph{The unit diverges.} If $\beta_{\rm c}=\infty$, use $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N$ for each $L$ (Proposition~\ref{pc:loop}, $N$ prime). If $\beta_{\rm c}<\infty$, then $\beta_{\rm c}\notin\mathcal R_N$ because $\mathcal R_N$ is open, and $L_*(\beta)\to\infty$ by Theorem~\ref{rd:dich}. $\Lambda\ge L_*$.
+\emph{The unit diverges.} If $\beta_{\rm c}=\infty$, use $D_3(\beta;L)\to\infty$ as $\beta\to\infty$ for each $L$ (Theorem~\ref{wk:asym}). If $\beta_{\rm c}<\infty$, then $\beta_{\rm c}\notin\mathcal R_N$ because $\mathcal R_N$ is open, and $L_*(\beta)\to\infty$ by Theorem~\ref{rd:dich}. $\Lambda\ge L_*$.
 (i) By \eqref{vo:rec} $D_3(\beta;2\Lambda)\le43\cdot45^{-2}$, and Theorem~\ref{vo:thm}(i) with $L=2\Lambda$ gives $\frac1{2\Lambda}\log\frac{45^2}{43^2}\ge0.045/\Lambda$. For the second family and (ii) use Corollary~\ref{vo:G} at each $\beta$, with $\mathsf L_0=2$; its constants are absolute.
 (iii) Theorem~\ref{oa:thm} and Lemma~\ref{oa:const} with $L=\Lambda$; $D_3(\beta;\Lambda)\le\frac1{45}$ is all that the last bound of that lemma uses.
 (iv) Proposition~\ref{w:prop:limits}. Part (a) uses only that the functionals are bounded and that $a_j\to0$ is dyadic. Part (b) uses the uniform gap (i), which holds on every torus of the family, so no order of the limits is prescribed.
 (v) Minimality of $\Lambda$, and $43D_3(2L)\le(43D_3(L))^2$.
 \end{proof}
-\noindent So in the units of the box the finite-box theorem gives, for $SU(2)$ and $SU(3)$, a sequence of lattice theories with spacing tending to zero, a uniform gap and a uniform area law, and no hypothesis is left. \emph{Open problems.} (1) Is $\beta_{\rm c}=\infty$? (2) Does the limit in (iv) contain states of finite energy? The theorem bounds the gap from below only, and $\mathscr H^\tau=\C\Omega$ is not excluded. (3) Does $\Lambda$ follow the asymptotically free length? The theorem holds in the same way for $U(1)$ (without the statement on $N$-ality), where $\beta_{\rm c}$ is finite, as far as the cited results cover periodic tori \cite{Gut80,FS82}. So the non-abelian structure enters through (1) and (3).
+\noindent So in the units of the box the finite-box theorem gives, for every $SU(N)$, a sequence of lattice theories with spacing tending to zero, a uniform gap and a uniform area law, and no hypothesis is left. \emph{Open problems.} (1) Is $\beta_{\rm c}=\infty$? (2) Does the limit in (iv) contain states of finite energy? The theorem bounds the gap from below only, and $\mathscr H^\tau=\C\Omega$ is not excluded. (3) Does $\Lambda$ follow the asymptotically free length? The theorem holds in the same way for $U(1)$ (without the statement on $N$-ality), where $\beta_{\rm c}$ is finite, as far as the cited results cover periodic tori \cite{Gut80,FS82}. So the non-abelian structure enters through (1) and (3).
 
 \paragraph{2. The axiom of the flux, on the tori of the proof.}
 \begin{proposition}[Linear flux energy]\label{su:flux}
@@ -24346,7 +24353,7 @@ Take direction $1$ of the torus $B_j$ of the proof of Theorem~\ref{ow:thm} as ti
 
 \paragraph{3. A correction: $(\mathrm Q)$ asks for too much.} $(\mathrm Q)$ demands a box at every coupling. For the Wilson action simulations find a first-order bulk transition for larger $N$ \cite{Rin23} (Remark~\ref{ps:rem:bulk}). At a coupling where a limit of the states on the symmetric tori does not cluster, $D_3>\frac1{45}$ for all dyadic $L$ (Corollary~\ref{cl2:coex}). There $L_*=\infty$, $(\mathrm Q)$ is false, and $\beta_{\rm c}$ is at most this coupling. The limit of Theorem~\ref{su:thm} is then expected to be trivial, because the correlation length stays finite. For the continuum only large $\beta$ matters, and less than $(\mathrm Q)$ is enough:
 \begin{theorem}[One coupling in every neighbourhood of infinity]\label{su:seq}
-Let $N$ be prime. Exactly one of the following holds.
+Let $N\ge2$. Exactly one of the following holds.
 \begin{enumerate}[label=\textup{(\Alph*)},nosep]
 \item $\mathcal R_N$ is unbounded. Then there are $\beta_j\to\infty$ with $\Lambda(\beta_j)\to\infty$, and \textup{(i)}--\textup{(v)} of Theorem~\ref{su:thm} hold along $\beta_j$, with the same constants.
 \item There is $\beta_0<\infty$ with $D_3(\beta;L)>\frac1{45}$ for all $\beta\ge\beta_0$ and all $L$.
@@ -24467,7 +24474,7 @@ Condition & In box units & On the trajectory\\
 \beta_k=\max\{\beta\ge0:\ D_3(\beta;2^k)\le\tfrac1{45}\},\qquad a_k=2^{-k},\qquad \Sigma_k=D_3(\beta_k;2^{k-1}).
 \]
 \begin{theorem}[Renormalized trajectory]\label{rt2:thm}
-Let $N$ be prime.
+Let $N\ge2$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\beta_k$ exists and is finite, $D_3(\beta_k;2^k)=\frac1{45}$ exactly, and $\beta_1<\beta_2<\cdots$.
 \item In units of the box, with spacing $a_k\to0$: the gap is at least $0.045$ on every spatial torus with sides $2\cdot2^{k_i}$; clustering, area law with $\sigma_*$, linear flux energy and the limits of flowed loops are as in Theorems~\ref{su:thm} and~\ref{lc2:var} and Proposition~\ref{su:flux}.
@@ -24476,7 +24483,7 @@ Let $N$ be prime.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) $D_3(0;L)=0$, $D_3(\cdot;L)$ is continuous, and $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N>\frac1{45}$ (Proposition~\ref{pc:loop}). So the set is closed, bounded and not empty, and at its maximum there is equality. $D_3(\beta_k;2^{k+1})\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and by continuity this holds slightly above $\beta_k$; so $\beta_{k+1}>\beta_k$.
+(i) $D_3(0;L)=0$, $D_3(\cdot;L)$ is continuous, and $D_3(\beta;L)\to\infty$ as $\beta\to\infty$ (Theorem~\ref{wk:asym}). So the set is closed, bounded and not empty, and at its maximum there is equality. $D_3(\beta_k;2^{k+1})\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and by continuity this holds slightly above $\beta_k$; so $\beta_{k+1}>\beta_k$.
 (ii) Theorem~\ref{vo:thm}(i) with $L=2^k$ gives $\log\frac{45}{43}>0.045$. The other statements are proved at each coupling separately and use only the box inequality.
 (iii) As in Proposition~\ref{lc2:up}, with $q=2^{k-1}$, spatial torus $(4q)^3$ and times $q$, $2q$: $\log(1+x_q)\le64\,\Sigma_k$, and $D_3(\beta_k;2q)=\frac1{45}$ gives $x_{2q}\ge e^{1/90}-1>e^{-4.5}$.
 (iv) If $\beta\in\mathcal R_N$, some $2^k$ is a good box for $\beta$ (Corollary~\ref{rd:lb}), so $\beta_k\ge\beta$. Conversely $\beta_k\in\mathcal R_N$. The last claim is the contrapositive of the first sentence.
@@ -24490,7 +24497,7 @@ Let $S^{(j)}$ be the action after $j$ exact blocking steps of factor $2$ from th
 Exact blocking preserves each partition function (\S\ref{rg:sec}, no.~2).
 \end{proof}
 
-\paragraph{2. What can be claimed.} \emph{Proved:} for $SU(2)$ and $SU(3)$ there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition $D_3=\frac1{45}$, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. The condition is exactly invariant under blocking. This is a continuum limit \emph{in the units of the box}. \emph{Open:} whether $\beta_k\to\infty$, and whether the \emph{function} $s\mapsto D_3(\beta_k;s2^k)$ converges. Only its value at $s=1$ is fixed by the construction. The construction is also available for $U(1)$ in the form of Theorem~\ref{rt2:thm}(i), (iv) whenever the box quantity exceeds $\frac1{45}$ at large $\beta$; there $\beta_\infty$ is finite, as far as the cited results cover periodic tori.
+\paragraph{2. What can be claimed.} \emph{Proved:} for every $SU(N)$, $N\ge2$, there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition $D_3=\frac1{45}$, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. The condition is exactly invariant under blocking. This is a continuum limit \emph{in the units of the box}. \emph{Open:} whether $\beta_k\to\infty$, and whether the \emph{function} $s\mapsto D_3(\beta_k;s2^k)$ converges. Only its value at $s=1$ is fixed by the construction. The construction is also available for $U(1)$ in the form of Theorem~\ref{rt2:thm}(i), (iv) whenever the box quantity exceeds $\frac1{45}$ at large $\beta$; there $\beta_\infty$ is finite, as far as the cited results cover periodic tori.
 
 \paragraph{3. The minimum viable models, reviewed.}
 \begin{center}\small
@@ -24511,7 +24518,7 @@ Strong coupling, Theorem~\ref{cu:thm:mvm} & none, $\beta\le9\cdot10^{-5}$ & cont
 \textup{(B1)} $\beta_k\to\infty$. \quad \textup{(B2)} $\sup_k\Sigma_k<\infty$. \quad \textup{(B3)} $\displaystyle\sup_k\sum_{j<k}\big(4Nb_0\log2-(\beta_{j+1}-\beta_j)\big)<\infty$.
 \end{hypothesis}
 \begin{theorem}[The gap and confinement in the model]\label{rt2:mvm}
-Let $N$ be prime. Without any axiom, Theorem~\ref{rt2:thm} holds.
+Let $N\ge2$. Without any axiom, Theorem~\ref{rt2:thm} holds.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item Under \textup{(B1)} the sequence of theories has $\beta_k\to\infty$: a uniform gap and a uniform area law, in units of the box, on the way to the continuum.
 \item Under \textup{(B2)} the gap on the spatial torus of side $2$ is bounded above and below, $0.045\le m\le2(64\sup_k\Sigma_k+4.5)$. So there is a state of finite energy at every spacing, and \hlink{hyp:NT}{(NT$_\ell$)} holds in these units.
@@ -24547,7 +24554,7 @@ Renormalized trajectory with a uniform gap and area law in box units; exact inva
 \hdl{i--iv}{The four numbered statements in one theorem.}
 \noindent\ainote The first abstract of this work named four statements: (i) a uniform lower bound on twisted-to-untwisted partition-function ratios at the physical scale, (ii) isolation of the vacuum in the reconstructed theory, (iii) the area law, (iv) existence of the limit. K.~Whitford-Pollard asked how much of them the present text proves. In the units of the box each has a proved form.
 \begin{theorem}[The four statements]\label{fst:thm}
-Let $N$ be prime and let $\beta_k$ be the couplings of Theorem~\ref{rt2:thm}: spacing $a_k=2^{-k}$ in units of the box, $D_3(\beta_k;2^k)=\frac1{45}$. Uniformly in $k\ge1$:
+Let $N\ge2$ and let $\beta_k$ be the couplings of Theorem~\ref{rt2:thm}: spacing $a_k=2^{-k}$ in units of the box, $D_3(\beta_k;2^k)=\frac1{45}$. Uniformly in $k\ge1$:
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item \emph{Twist ratios.} On the torus with one side $1$ and three sides $2$, every twist $\tau$ in planes that contain the side $1$ has
 \[
@@ -24583,7 +24590,7 @@ First abstract & Now\\
 \noindent So the renormalization group enters this argument through what it leaves \emph{exactly invariant}, and not through estimates of what it changes. The relation of the unit to the asymptotically free length is problem 1 of \S\ref{lc2:sec}.
 
 \subsection{One axiom for $\R^4$: the constants partitioned, and a M\"obius inversion over multiples of the box}\label{rf:sec}
-\noindent\ainote K.~Whitford-Pollard proposed to separate all constants that affect the trajectory, to keep what is a martingale or is fixed by the box, to state what is left as one axiom, and to use a M\"obius inversion over the multiples of the box. This section carries that out. Notation of Theorem~\ref{rt2:thm}: $N$ prime, couplings $\beta_k$, spacing $2^{-k}$ in units of the box, $D_3(\beta_k;2^k)=\frac1{45}$.
+\noindent\ainote K.~Whitford-Pollard proposed to separate all constants that affect the trajectory, to keep what is a martingale or is fixed by the box, to state what is left as one axiom, and to use a M\"obius inversion over the multiples of the box. This section carries that out. Notation of Theorem~\ref{rt2:thm}: $N\ge2$, couplings $\beta_k$, spacing $2^{-k}$ in units of the box, $D_3(\beta_k;2^k)=\frac1{45}$.
 
 \paragraph{1. The partition.}
 \begin{center}\small
@@ -24634,7 +24641,7 @@ $x_{2\cdot2^k}\le e^{-E_1}x_{2^k}$, and $\mathsf L_k(2)=2\mathsf L_k(1)-\frac1{4
 \end{enumerate}
 \end{hypothesis}
 \begin{theorem}[From the axiom to $\R^4$]\label{rf:thm}
-Let $N$ be prime. Assume $(\mathfrak C2)$ to $(\mathfrak C4)$. Along a subsequence the expectations of all products of the $F_f$ converge, and the limit $S$ defines, by the Osterwalder--Schrader construction, a Hilbert space $\mathscr H$ with a vacuum $\Omega$ and a Hamiltonian $H\ge0$, such that
+Let $N\ge2$. Assume $(\mathfrak C2)$ to $(\mathfrak C4)$. Along a subsequence the expectations of all products of the $F_f$ converge, and the limit $S$ defines, by the Osterwalder--Schrader construction, a Hilbert space $\mathscr H$ with a vacuum $\Omega$ and a Hamiltonian $H\ge0$, such that
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $S$ is invariant under all rotations and translations of $\R^4$, and reflection positive in every hyperplane;
 \item $\Spec(H)\subset\{0\}\cup[m_*,\infty)$, $m_*>0$, and $\Omega$ is the only invariant vector;
@@ -24735,7 +24742,7 @@ because the bracket is the total weight of the sectors $e\ne0$ (Theorem~\ref{thm
 \end{enumerate}
 
 \subsection{The axiom reduced}\label{xr:sec}
-\noindent\ainote K.~Whitford-Pollard proposed separate statements for the finite energy, the half-scale bound, the continuity and the visible state. This section proves what can be proved of them. Two of the hypotheses can be dropped. Notation of \S\S\ref{rf:sec}, \ref{eg:sec}: units of the box, $N$ prime, couplings $\beta_k$, $x_n$ the excited weight on the spatial torus of side $2$, $r_k=x_1^2/x_2$.
+\noindent\ainote K.~Whitford-Pollard proposed separate statements for the finite energy, the half-scale bound, the continuity and the visible state. This section proves what can be proved of them. Two of the hypotheses can be dropped. Notation of \S\S\ref{rf:sec}, \ref{eg:sec}: units of the box, $N\ge2$, couplings $\beta_k$, $x_n$ the excited weight on the spatial torus of side $2$, $r_k=x_1^2/x_2$.
 
 \paragraph{1. Finite energy.} Let $R_k=\frac{Z_k(2\times2^3)^2}{Z_k(4\times2^3)}=\frac{(1+x_2)^2}{1+x_4}$ and $S_k=\frac{Z_k(\frac12\times2^3)^2}{Z_k(1\times2^3)}$.
 \begin{proposition}\label{xr:energy}
@@ -24861,7 +24868,7 @@ $2.58$ & $24^4$ & $243$ & $6$ & $1.41(16)$ & $0.039(12)$ & $0.039(12)$, $(4,4,2,
 \end{tikzpicture}
 \end{center}
 
-\paragraph{1. From $\R^4$ to $\R^{1,3}$.} Let $N$ be prime and $\beta_k$ the couplings of Theorem~\ref{rt2:thm}, with lengths in units of the box. Let $S$ be a subsequential limit of the expectations of all finite products of the averaged loops $F_f$ of Theorem~\ref{xr:cont}, in the infinite-volume states of Theorem~\ref{rt2:thm}(ii).
+\paragraph{1. From $\R^4$ to $\R^{1,3}$.} Let $N\ge2$ and $\beta_k$ the couplings of Theorem~\ref{rt2:thm}, with lengths in units of the box. Let $S$ be a subsequential limit of the expectations of all finite products of the averaged loops $F_f$ of Theorem~\ref{xr:cont}, in the infinite-volume states of Theorem~\ref{rt2:thm}(ii).
 \begin{theorem}[Real time]\label{ub:real}
 Such limits exist. $S$ is invariant under all translations of $\R^4$ and under the hypercubic group, and it is reflection positive. On the reconstructed Hilbert space $\mathscr H$ there are commuting self-adjoint operators $H$ and $\mathbf P=(P_1,P_2,P_3)$ such that:
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
@@ -24996,7 +25003,7 @@ Thm.~12.1(iii), the limit & Thm.~\ref{ub:real} & subsequences, translations\\
 \end{tabular}
 \end{center}
 
-\paragraph{2. Premises.} \textbf{(A1)} $G=SU(N)$, the Wilson action, coupling $\beta\ge0$, periodic boundary conditions. \textbf{(A2)} The transfer matrix is self-adjoint, $\ge0$, of trace class, with a simple largest eigenvalue (Proposition~\ref{w:prop:TMfinite}). \textbf{(A3)} $N$ is prime and $D_3(\beta_k;2^k)=\frac1{45}$, lengths in units of the box (Theorem~\ref{rt2:thm}(i)). (A1) is a definition, (A2) and (A3) are proved in this paper. (A3) belongs to the part that no independent expert has verified.
+\paragraph{2. Premises.} \textbf{(A1)} $G=SU(N)$, the Wilson action, coupling $\beta\ge0$, periodic boundary conditions. \textbf{(A2)} The transfer matrix is self-adjoint, $\ge0$, of trace class, with a simple largest eigenvalue (Proposition~\ref{w:prop:TMfinite}). \textbf{(A3)} $N\ge2$ and $D_3(\beta_k;2^k)=\frac1{45}$, lengths in units of the box (Theorem~\ref{rt2:thm}(i)). (A1) is a definition, (A2) and (A3) are proved in this paper. (A3) belongs to the part that no independent expert has verified.
 
 \paragraph{3. The block field on the box is never trivial.} \emph{Definition.} $\mathbb T$ is a fixed torus of coarse blocks, $Q$ maps a field $U$ with cutoff $a$ to coarse link variables $V=Q(U)\in SU(N)^m$, $m$ the fixed number of coarse links. $V_b$ is a function of path averages along $b$, $V_b=\Pi\big(\frac1{19}\sum_rP_{b,r}\big)$ for the $19$-path map; the number of blocking steps grows as $a\to0$. For a closed coarse path $C$ let $w(C)=\frac1N\Tr V_C$.
 \begin{theorem}[Non-trivial block holonomies]\label{ak:hol}
@@ -25062,7 +25069,7 @@ Case (II) is excluded on a subsequence where $x_k(s)$ is bounded. $x_k(1)=\sum e
 \subsection{The refinement hypothesis \texorpdfstring{$(\mathfrak U)$}{(U)}: what it is equivalent to, and where it is proved}\label{uq:sec}
 \renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a proof of $(\mathfrak U)$, Hypothesis~\ref{co:U}, for the two refinements by $\sqrt5$, with the same observables and matched couplings. For $SU(N)$ it is OPEN. This section proves what it is equivalent to when the couplings are matched by the box, proves it in full for the free gauge field, and proves that matching and the properties of the box do not imply it.
 
-\paragraph{1. Definitions and premises.} \textbf{(D1)} \emph{Refinements.} $\varrho\in SO(4)$ is the turn by $\phi=\arctan\frac12$ in the planes $(0,1)$ and $(2,3)$. $M=\sqrt5\,\varrho$ and $M^{\mathsf T}=\sqrt5\,\varrho^{-1}$ have integer entries. The two refinements replace a cubic lattice $\Lambda$ by $M^{-1}\Lambda$ or $(M^{\mathsf T})^{-1}\Lambda$. \textbf{(D2)} \emph{Matching.} $N$ is prime. For $L\in\mathbb N$ let $\beta(L)$ be the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$, and measure lengths by the box, so the spacing is $\frac1L$. The coupling on every lattice of spacing $\frac1L$, turned or not, is $\beta(L)$. \textbf{(D3)} \emph{Observables.} $f$ stands for a finite family $f_1,\dots,f_n\in C_c(G)$, and $S_L(f)=\langle\prod_iF_{f_i}\rangle$ at $\beta(L)$ in the infinite-volume state of \S\ref{cp:sec}, no.~1, with the averaged loops of Theorem~\ref{xr:cont}. $gf$ is the family moved by $g$. By construction the theory on the turned lattice $g\Lambda$ has the expectations $f\mapsto S_L(g^{-1}f)$. \textbf{(P1)} $\beta(L)$ exists and $D_3(\beta(L);L)=\frac1{45}$ (Proposition~\ref{pc:loop}, continuity in $\beta$). \textbf{(P2)} $|S_L(f)-S_L(f')|\le C\max_i\|f_i-f_i'\|_1$ with $C$ independent of $L$, when the $\|f_i\|_1,\|f'_i\|_1$ are bounded (proof of Theorem~\ref{xr:cont}).
+\paragraph{1. Definitions and premises.} \textbf{(D1)} \emph{Refinements.} $\varrho\in SO(4)$ is the turn by $\phi=\arctan\frac12$ in the planes $(0,1)$ and $(2,3)$. $M=\sqrt5\,\varrho$ and $M^{\mathsf T}=\sqrt5\,\varrho^{-1}$ have integer entries. The two refinements replace a cubic lattice $\Lambda$ by $M^{-1}\Lambda$ or $(M^{\mathsf T})^{-1}\Lambda$. \textbf{(D2)} \emph{Matching.} $N\ge2$. For $L\in\mathbb N$ let $\beta(L)$ be the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$, and measure lengths by the box, so the spacing is $\frac1L$. The coupling on every lattice of spacing $\frac1L$, turned or not, is $\beta(L)$. \textbf{(D3)} \emph{Observables.} $f$ stands for a finite family $f_1,\dots,f_n\in C_c(G)$, and $S_L(f)=\langle\prod_iF_{f_i}\rangle$ at $\beta(L)$ in the infinite-volume state of \S\ref{cp:sec}, no.~1, with the averaged loops of Theorem~\ref{xr:cont}. $gf$ is the family moved by $g$. By construction the theory on the turned lattice $g\Lambda$ has the expectations $f\mapsto S_L(g^{-1}f)$. \textbf{(P1)} $\beta(L)$ exists and $D_3(\beta(L);L)=\frac1{45}$ (Theorem~\ref{wk:asym}, continuity in $\beta$). \textbf{(P2)} $|S_L(f)-S_L(f')|\le C\max_i\|f_i-f_i'\|_1$ with $C$ independent of $L$, when the $\|f_i\|_1,\|f'_i\|_1$ are bounded (proof of Theorem~\ref{xr:cont}).
 
 For $g\in SO(4)$ let $(\mathfrak U_g)$ be: for all sequences $L_j,L_j'\to\infty$ and all $f$, $S_{L_j}(f)-S_{L'_j}(g^{-1}f)\to0$. Hypothesis~\ref{co:U} with the matching (D2) is $(\mathfrak U_{\varrho^{-1}})$ along $L'_j/L_j\to\sqrt5$.
 
@@ -25120,7 +25127,7 @@ Take the four free fields $\phi_\nu$ of \S\ref{co:sec}, no.~3(b), with $c_{\nu\n
 
 \paragraph{1. The assembled statement.}
 \begin{theorem}\label{sc2:main}
-Let $N$ be prime. Suppose
+Let $N\ge2$. Suppose
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
 \item for every finite product $\Pi$ of the $F_f$ (the class contains with $F$ also $\theta\bar F$, so that $\theta\bar FF$ is such a product) there are $\epsilon_k(\Pi)$ with $|S_{k+1}(\Pi)-S_k(\Pi)|\le\epsilon_k(\Pi)$ and $\sum_k\epsilon_k(\Pi)<\infty$;
 \item for every $\Pi$ the comparison $(\mathfrak U)$ of Hypothesis~\ref{co:U} holds along $\beta_k$;
@@ -25174,7 +25181,7 @@ The inner integral is continuous in $\mathbf p$ and positive at $\mathbf p=0$. S
 \subsection{The coupling trajectory, on its own}\label{ct2:sec}
 \renewcommand{\qedsymbol}{$\blacksquare$}\ainote The comparison of lattices (\S\S\ref{co:sec}, \ref{uq:sec}, \ref{sc2:sec}) says nothing about how fast the coupling moves. This section proves that the first does not imply the second in general, proves what is known about the trajectory without any comparison, and derives the two-loop law from three stated premises. For $SU(N)$ asymptotic freedom of the trajectory is OPEN.
 
-\paragraph{1. Definitions.} $N$ is prime. $\beta(L)$ is the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$ (\S\ref{uq:sec}, (D2)), and $\beta_k=\beta(2^k)$. For $\beta>0$ let $\kappa(\beta)\in\mathbb N_0\cup\{\infty\}$ be the least $k$ with $D_3(\beta;2^k)\le\frac1{45}$. Since $D_3(\beta;2L)\le43D_3(\beta;L)^2$ by \eqref{vo:rec}, a box that is good stays good when it is doubled. So
+\paragraph{1. Definitions.} $N\ge2$. $\beta(L)$ is the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$ (\S\ref{uq:sec}, (D2)), and $\beta_k=\beta(2^k)$. For $\beta>0$ let $\kappa(\beta)\in\mathbb N_0\cup\{\infty\}$ be the least $k$ with $D_3(\beta;2^k)\le\frac1{45}$. Since $D_3(\beta;2L)\le43D_3(\beta;L)^2$ by \eqref{vo:rec}, a box that is good stays good when it is doubled. So
 \begin{equation}\label{ct2:inv}
 \beta_k=\max\{\beta:\ \kappa(\beta)\le k\}.
 \end{equation}
@@ -25382,7 +25389,7 @@ So for no closed twist can the condition of Proposition~\ref{co:finite} hold in 
 
 \paragraph{4. The conditional theorem with the right observables.}
 \begin{theorem}\label{ci:caps}
-Let $N$ be prime and assume \textup{(a)--(c)} of Theorem~\ref{sc2:main}, with $F$ in \textup{(c)} one of the $F_f$. Then the conclusions of that theorem hold. Moreover, let $\Sigma\subset\R^4$ be a compact closed surface, $z_k$ contractible twists on $2^{-k}\Z^4$ with plaquettes within $c2^{-k}$ of $\Sigma$. Then
+Let $N\ge2$ and assume \textup{(a)--(c)} of Theorem~\ref{sc2:main}, with $F$ in \textup{(c)} one of the $F_f$. Then the conclusions of that theorem hold. Moreover, let $\Sigma\subset\R^4$ be a compact closed surface, $z_k$ contractible twists on $2^{-k}\Z^4$ with plaquettes within $c2^{-k}$ of $\Sigma$. Then
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\langle\mathscr W_{z_k}\rangle_k=1$ and $N_k(\mathscr W_{z_k})=0$ for all $k$;
 \item if the $f_i$ vanish where the ball of radius $3\rho$ about $g0$ comes within some $\delta>0$ of $\Sigma$, then $\langle\mathscr W_{z_k}\prod F_{f_i}\rangle_k\to S(\prod F_{f_i})$, for every such $\Sigma$, and also for $g\Sigma$, $gf_i$ with any motion $g$.
@@ -25662,7 +25669,7 @@ Take $\sigma_1,\sigma_3,\dots$ independent and uniform, and $\sigma_{2j}=\sigma_
 
 \paragraph{1. The vortex density at the box.} Let $B$ be the periodic box with one side $1$ and three sides $2$, in units of the box, at spacing $2^{-k}$ and coupling $\beta_k$. Let $z_w=Z^w/Z^0$ be the ratio for the twist $w\in\Z_N$ in one plane with sides $1$ and $2$. Give the sectors equal weight, as in Definition~\ref{def:rho2}: $\mathbb P(\sigma_B=w)=z_w/\sum_vz_v$. A twist surface has area $4$ in the volume $8$. So the density of its area is $\rho_2^{\mathrm{box}}=\frac12\mathbb P(\sigma_B\ne1)$.
 \begin{proposition}[The density and the ratios]\label{oh:density}
-For $N$ prime and all $k\ge1$
+For every $N\ge2$ and all $k\ge1$
 \[
 0.977\,\frac{N-1}N\ \le\ \mathbb P(\sigma_B\ne1)\ \le\ \frac{N-1}N .
 \]
@@ -25690,7 +25697,7 @@ Theorem~\ref{thm:lsi}(a) is a logarithmic Sobolev inequality with constant $N$. 
 \end{proof}
 \noindent\emph{Used:} Theorem~\ref{thm:lsi}(a) and the cited theorem.
 
-\paragraph{2. The nine items.} Lengths are in units of the box, $N$ is prime, and the constants do not depend on the cutoff.
+\paragraph{2. The nine items.} Lengths are in units of the box, $N\ge2$, and the constants do not depend on the cutoff.
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
 \item[] \emph{The four statements.}
 \item \emph{Density and twist ratios.} $0.977\le Z^\tau/Z^0\le1$ (Theorem~\ref{fst:thm}(i)); $\rho_2^{\mathrm{box}}\ge0.488\frac{N-1}N$ (Proposition~\ref{oh:density}). New: the center integer has no error in the interior of a twist surface or along it (Theorem~\ref{ci:four}); thin sheets are rare at large $\beta$, with their number counted (Theorem~\ref{vs2:peierls}).
@@ -26302,7 +26309,7 @@ Let $\beta_{k_0}\ge\beta_w(N)$ for one $k_0$, and $r_k=L_D(\beta_k)/L_w(\beta_k)
 
 \subsection{The limiting correlation functions, and the axioms they satisfy}\label{cr:sec}
 \hdl{i, iii, iv}{The correlation functions of the limit are constructed as one probability measure. Five of the seven requirements are proved. The other two are each equivalent to one concrete statement.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for the limiting correlation functions to be constructed and the required axioms to be established. The construction is complete. The axioms are proved except for the rotations outside the hypercubic group, and except for the existence of a state other than the vacuum. For these two the section proves what exactly is missing, and that no averaging can replace it. $N$ is prime, $\beta_k$ are the couplings of Theorem~\ref{rt2:thm}, and lengths are in units of the box.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for the limiting correlation functions to be constructed and the required axioms to be established. The construction is complete. The axioms are proved except for the rotations outside the hypercubic group, and except for the existence of a state other than the vacuum. For these two the section proves what exactly is missing, and that no averaging can replace it. $N\ge2$, $\beta_k$ are the couplings of Theorem~\ref{rt2:thm}, and lengths are in units of the box.
 
 \paragraph{1. The construction.} Let $G$, $\Gamma_k$ and $\Phi^{(k)}$ be as in \S\ref{xr:sec}, no.~2, for a countable family of loop shapes $\mathcal C_j$ in balls of radius $\rho_j$, closed under reversal of the loop, and write $\Phi^{(k)}_j$. As a function of the links, $\Phi_j^{(k)}$ is a random measurable function $G\to\{|z|\le1\}$. Let $B$ be the unit ball of $L^\infty(G;\C)$ with the weak-$*$ topology of $L^1(G)$. Since $L^1(G)$ is separable, $B$ is compact and metrizable, and so is $X=B^{\mathbb N}$. The group $G$ acts on $X$ by $(h\Phi)(g)=\Phi(h^{-1}g)$. Let $\mu_k$ be the law of $\Phi^{(k)}=(\Phi_j^{(k)})_j$ on $X$ in the infinite-volume state at $\beta_k$. For $f\in C_c(G)$ let $F_{j,f}(\Phi)=\int f\Phi_j\,dg$. These are continuous functions on $X$ that separate points. Let $\mathcal A$ be the algebra they generate, closed under conjugation, and $K_A$ the support of $A\in\mathcal A$, the union of the closed $3\rho_j$-neighbourhoods of $\{g0:g\in\operatorname{supp}f\}$ for the factors $F_{j,f}$ that occur.
 \begin{theorem}[The limit]\label{cr:thm}
@@ -26394,7 +26401,7 @@ $w$ and $\tau_dw$ have the same law, so $\operatorname{Re}\Cov_k(w,\overline{\ta
 \small
 \begin{tabular}{@{}p{0.36\textwidth}p{0.56\textwidth}@{}}
 \toprule
-Requirement & Status for $SU(N)$, $N$ prime, in units of the box\\
+Requirement & Status for $SU(N)$, $N\ge2$, in units of the box\\
 \midrule
 Limiting correlation functions exist & \textbf{proved}, along a subsequence (Theorem~\ref{cr:thm})\\
 Regularity (temperedness) & \textbf{proved} (A1)\\
@@ -26414,12 +26421,12 @@ Theorems~\ref{cr:thm}, \ref{cr:rot} and \ref{cr:triv}; (A4) in a general hyperpl
 \end{proof}
 \noindent\emph{Limits of the statement.} (a) The observables are loops smoothed and averaged at fixed physical sizes $\rho_j$. Point fields such as $\Tr F^2(x)$ are not constructed, and the axioms are those for bounded extended observables, not Wightman's axioms for point fields. (b) The limit is along a subsequence; uniqueness is open. (c) Whether $\beta_k\to\infty$ is a separate open question, so the limit is not identified with the asymptotically free theory.
 
-\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime:} Theorems~\ref{cr:thm}, \ref{cr:rot}, \ref{cr:triv}, on the premises of Theorem~\ref{rt2:thm}. \emph{Conditional:} Proposition~\ref{cr:trans} on \eqref{cr:tr}; Corollary~\ref{cr:cor}. \emph{Open:} invariance under $R$; one nonzero covariance, for example through \eqref{cr:tr}; uniqueness; $\beta_k\to\infty$. \emph{Reported only:} nothing.
+\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N\ge2$:} Theorems~\ref{cr:thm}, \ref{cr:rot}, \ref{cr:triv}, on the premises of Theorem~\ref{rt2:thm}. \emph{Conditional:} Proposition~\ref{cr:trans} on \eqref{cr:tr}; Corollary~\ref{cr:cor}. \emph{Open:} invariance under $R$; one nonzero covariance, for example through \eqref{cr:tr}; uniqueness; $\beta_k\to\infty$. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{Transport of the spectral threshold and of the total mass}\label{mt:sec}
 \hdl{iii}{The threshold holds in physical units through the limit, and no spectral mass is lost at infinite energy.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a theorem that carries a positive spectral threshold in physical time through the continuum limit and preserves the total mass of the spectral measure, with an exclusion that is uniform in physical units and not only a gap in lattice units. This section proves it for the observables of \S\ref{cr:sec}. Notation of that section. $N$ is prime, and the limit is along the subsequence of Theorem~\ref{cr:thm}.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for a theorem that carries a positive spectral threshold in physical time through the continuum limit and preserves the total mass of the spectral measure, with an exclusion that is uniform in physical units and not only a gap in lattice units. This section proves it for the observables of \S\ref{cr:sec}. Notation of that section. $N\ge2$, and the limit is along the subsequence of Theorem~\ref{cr:thm}.
 
 \paragraph{1. Physical energy.} At $\beta_k$ the lattice spacing is $a_k=2^{-k}$ in units of the box. The box is fixed by the condition $D_3(\beta_k;2^k)=\frac1{45}$ on a ratio of partition functions, which contains no lattice length. Let $\mathsf T_k$ be the normalized transfer matrix of one lattice step on the Hilbert space $\mathscr H_k$ of the infinite-volume state, and
 \[
@@ -26498,7 +26505,7 @@ For a shift $y=se_j$, $s\in2^{-k}\Z$, $\int|1-e^{isp_j}|^2d\widehat\nu_k\le\|\ta
 \item \emph{Sharp observables.} For an observable that is not averaged in time the constant $D_A$ is of order $2^k$, \eqref{mt:key} is empty, and mass can be lost. The one-time loops of Theorem~\ref{nx:var} are of this type. Lemma~\ref{mt:lem} gives the exact amount that is lost.
 \end{enumerate}
 
-\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime, in units of the box:} Lemma~\ref{mt:lem}, Theorem~\ref{mt:thm}, Corollary~\ref{mt:mom}, on the premises of Theorem~\ref{rt2:thm}; (v) if $\mathfrak M(A)>0$. \emph{Open:} $\mathfrak M(A)>0$ for one $A$; an upper bound of the string tension in units of the box; $\beta_k\to\infty$. \emph{Reported only:} nothing.
+\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N\ge2$, in units of the box:} Lemma~\ref{mt:lem}, Theorem~\ref{mt:thm}, Corollary~\ref{mt:mom}, on the premises of Theorem~\ref{rt2:thm}; (v) if $\mathfrak M(A)>0$. \emph{Open:} $\mathfrak M(A)>0$ for one $A$; an upper bound of the string tension in units of the box; $\beta_k\to\infty$. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{The spectral mass computed in the continuum}\label{fc:sec}
@@ -26651,7 +26658,7 @@ $SU(N)$ on $\R^4$ & yes & yes & yes & \textbf{open} & \textbf{proved}, empty if 
 
 \subsection{An independent coupling: it cannot vanish, and what is open is an upper bound}\label{ff:sec}
 \hdl{iii, iv}{The coupling of the static force is bounded below at every physical distance, uniformly in the spacing. If it is also finite at one distance, a flux state of finite energy exists on a fixed torus.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote An audit supplied by K.~Whitford-Pollard observes, correctly, that $\lambda_\ell$ of \S\ref{fc:sec} is only another name for the spectral mass, and asks for a gauge-invariant coupling that is defined without the mass, its convergence, and a positive lower bound uniform in $k$. This section takes the coupling of the static force. The lower bound is proved. It turns out that a lower bound is not the obstacle: a coupling can be bounded below and the spectral mass can still vanish. What is needed is an upper bound, and it is shown to be sufficient for a state of finite energy on a fixed torus. $N$ is prime, $\beta_k$ as in Theorem~\ref{rt2:thm}, lengths in units of the box, $C_F=\frac{N^2-1}{2N}$.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote An audit supplied by K.~Whitford-Pollard observes, correctly, that $\lambda_\ell$ of \S\ref{fc:sec} is only another name for the spectral mass, and asks for a gauge-invariant coupling that is defined without the mass, its convergence, and a positive lower bound uniform in $k$. This section takes the coupling of the static force. The lower bound is proved. It turns out that a lower bound is not the obstacle: a coupling can be bounded below and the spectral mass can still vanish. What is needed is an upper bound, and it is shown to be sufficient for a state of finite energy on a fixed torus. $N\ge2$, $\beta_k$ as in Theorem~\ref{rt2:thm}, lengths in units of the box, $C_F=\frac{N^2-1}{2N}$.
 
 \paragraph{1. The coupling.} Let $w_k(R,T)$ be the mean of the $R\times T$ Wilson loop in the infinite-volume state at $\beta_k$, $V_k$ the static potential of Theorem~\ref{oa:thm} in units of the box, and for dyadic $r$
 \[
@@ -26754,7 +26761,7 @@ The constant field $\Phi\equiv c\ne0$ has the expectation $c$ and mass $0$ (Prop
 \begin{remark}[Scope of Theorem~\ref{np:abel}]\label{gz:su4}
 The bound $\frac12e^4e^{-K}\mathcal N_0(f)$ uses that the phase of the loop is one Gaussian variable. For $SU(4)$ the loop is the trace of a path-ordered product of matrices that do not commute, the measure is not Gaussian, and on the Cartan subalgebra $\mathfrak u(1)^3$ the charged modes stay coupled. So the formula with one hyperbolic cosine is not available. What does transfer is the term of lowest order, with $c_4=\frac{15}{128}$ (Theorem~\ref{fc:free}), without control of the remainder. Positivity of a covariance gives no gap: Theorem~\ref{np:abel} itself has positive mass and no gap.
 \end{remark}
-\noindent One addition: $4$ is not prime. The trajectory of Theorem~\ref{rt2:thm} is constructed here for prime $N$, so for $SU(4)$ even the uniform gap in units of the box is not proved in this paper.
+\noindent The trajectory of Theorem~\ref{rt2:thm} exists for $SU(4)$ too, as for every $N\ge2$ (Corollary~\ref{wk:allN}).
 
 \paragraph{3. When a truncated expansion passes to the limit.} Let $\mathcal S^{(k)}=\sum_{r\le R}M^{(k)}_r+\mathcal R^{(k)}_R$ for every $R$, in a Banach space, $M^{(k)}_r$ the sum of the terms of order $r$. The proposed conditions are: (SC1) absolute summability in each order; (SC2) $\sup_k\|\mathcal R^{(k)}_R\|\le C_R<\infty$; (SC3) $\lim_R\sup_k\|\mathcal R_R^{(k)}\|=0$. The guards of the shells and the rule that removes redundant chain-rule steps are rules of bookkeeping. They contain no estimate, and are not used below.
 \begin{theorem}\label{gz:pass}
@@ -26992,7 +26999,7 @@ For the limit itself none of this is needed. Theorem~\ref{qi:exist} carries the 
 
 \subsection{The condition (Fo) as one number of the box}\label{fq:sec}
 \hdl{iii}{In the box the string tension and the energy of one unit of flux bound each other, uniformly in the spacing. Both are finite if one ratio of Polyakov loops does not vanish.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote This section attacks (Fo) of \S\ref{ff:sec}, the upper bound on the static force at one distance. It is not proved. It is reduced to one ratio of two correlations on the box that defines $\beta_k$, in which the self-energies of the charges are expected to cancel. And Theorem~\ref{ff:up} is improved: for the box itself the constants are explicit, no large torus and no recursion are needed, and the bound goes in both directions. $N$ is prime, $\beta=\beta_k$, lengths in units of the box.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote This section attacks (Fo) of \S\ref{ff:sec}, the upper bound on the static force at one distance. It is not proved. It is reduced to one ratio of two correlations on the box that defines $\beta_k$, in which the self-energies of the charges are expected to cancel. And Theorem~\ref{ff:up} is improved: for the box itself the constants are explicit, no large torus and no recursion are needed, and the bound goes in both directions. $N\ge2$, $\beta=\beta_k$, lengths in units of the box.
 
 \paragraph{1. The geometry.} Direction $1$ has the length $\ell\in\{1,2,4,\dots\}$, direction $2$ the length $M$, dyadic and large, and directions $3$, $4$ the length $2$. Let $P(r)$ be the normalized trace of the Polyakov loop in direction $1$ at distance $r$ in direction $2$, and
 \[
@@ -27144,7 +27151,7 @@ The source of the activity bounds is a manuscript that was not available here. I
 
 \paragraph{1. (X1)--(X3), (O3) and (P1$'$).}
 \begin{proposition}\label{at:X}
-Let $N$ be prime. Along $\beta_k$, in units of the box, conclusions \textup{(i)} and \textup{(ii)} of Theorem~\ref{w:thm:crossred} hold, with constants uniform in $k$ and in the tori of Theorem~\ref{rt2:thm}: clustering at a fixed rate and $\Spec(H)\subset\{0\}\cup[0.045,\infty)$. None of \textup{(X1)}--\textup{(X3)} is used. \textup{(X1)} itself holds with $\ell_-=\ell_+=1$ if the exit scale is taken to be the box, $k_c=k$ factors of two.
+Let $N\ge2$. Along $\beta_k$, in units of the box, conclusions \textup{(i)} and \textup{(ii)} of Theorem~\ref{w:thm:crossred} hold, with constants uniform in $k$ and in the tori of Theorem~\ref{rt2:thm}: clustering at a fixed rate and $\Spec(H)\subset\{0\}\cup[0.045,\infty)$. None of \textup{(X1)}--\textup{(X3)} is used. \textup{(X1)} itself holds with $\ell_-=\ell_+=1$ if the exit scale is taken to be the box, $k_c=k$ factors of two.
 \end{proposition}
 \begin{proof}
 Theorem~\ref{rt2:thm}(ii). For (X1), $2^k$ spacings are one unit by definition.
@@ -27206,7 +27213,7 @@ The covariance is a product of covariances of Ornstein--Uhlenbeck processes, hen
 
 \subsection{Closing the list: statements made unconditional, corrected, or left open}\label{cl2:sec}
 \hdl{ii, iii, vi}{The conditional mass-gap theorem of \S\ref{rc:sec} now has no hypothesis on the trajectory, in units of the box. The window of blocking steps shrinks to none. Several proposed closures are corrected, and what stays open is named.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard supplied a list of statements to close, to turn into theorems, or to remove. This section contains the proofs. $N$ is prime where $\beta_k$ occurs, and lengths are in units of the box.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard supplied a list of statements to close, to turn into theorems, or to remove. This section contains the proofs. $N\ge2$ where $\beta_k$ occurs, and lengths are in units of the box.
 
 \paragraph{1. The window has length zero.}
 \begin{corollary}[$K=0$]\label{cl2:K}
@@ -27261,7 +27268,7 @@ Integrate, and take $t=\frac{\alpha d}{2\kappa}$.
 
 \paragraph{4. Gap and tension from one number.}
 \begin{theorem}[Unconditional coupling of gap and tension, in units of the box]\label{cl2:couple}
-Let $N$ be prime. For every $k$, on the spatial tori of Proposition~\ref{su:flux} with the side $\ell_j$ along the flux:
+Let $N\ge2$. For every $k$, on the spatial tori of Proposition~\ref{su:flux} with the side $\ell_j$ along the flux:
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $H_k$ is the direct sum of its parts of fixed electric flux. In the part of flux $0$ the spectrum is in $\{0\}\cup[0.045,\infty)$. With nonzero flux along $\ell_j$ the energies are at least $\max(0.045,\sigma_*\ell_j)$. So the gap is the smaller of the lowest neutral energy and the lowest flux energy, and is at least $0.045$.
 \item In infinite volume the string tension is at least $\sigma_*$.
@@ -27280,7 +27287,7 @@ Let $z=\E_0[e^{-Y}]\in(0,\infty)$, $F=-\log z$, $d\mu_\lambda\propto e^{-\lambda
 \item $\E_1Y\le F\le\E_0Y$, $F=\int_0^1\E_\lambda Y\,d\lambda$, and $\frac d{d\lambda}\E_\lambda Y=-\operatorname{Var}_\lambda Y\le0$.
 \item Along any sequence of spacings, $\inf z>0$ if and only if $\sup F<\infty$. A bound on $\E_0Y$ is sufficient and not necessary.
 \item If $Y=Y^{\rm ren}_a+c_a$, then $z=e^{-c_a}\E_0[e^{-Y_a^{\rm ren}}]$. So convergence of the subtracted quantity to a positive number says nothing about $z$ if $c_a\to\infty$.
-\item Let $N$ be prime. For the twists of Theorem~\ref{fst:thm}\textup{(i)} on the torus $1\times2\times2\times2$ along $\beta_k$, $\ 0\le F\le0.0233$, uniformly in $k$.
+\item Let $N\ge2$. For the twists of Theorem~\ref{fst:thm}\textup{(i)} on the torus $1\times2\times2\times2$ along $\beta_k$, $\ 0\le F\le0.0233$, uniformly in $k$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -27334,12 +27341,12 @@ If, at some $\beta$, a limit of the states on symmetric tori with dyadic sides d
 If $D_3(\beta;L)\le\frac1{45}$ for one dyadic $L$, clustering holds at a uniform rate on these tori (Theorem~\ref{vo:thm}) and passes to every limit.
 \end{proof}
 
-\paragraph{10. Ledger.} \emph{Proved, no premise:} Theorems~\ref{cl2:hb}, \ref{cl2:basin}, Propositions~\ref{cl2:nn}, \ref{cl2:three}, Corollary~\ref{cl2:coex}, Theorem~\ref{cl2:mean}(i)--(iii). \emph{Proved, for $N$ prime, along $\beta_k$ in units of the box:} Theorems~\ref{rc:thm}, \ref{cl2:couple}, \ref{cl2:mean}(iv), Corollary~\ref{cl2:K}, Proposition~\ref{cl2:kappa}. \emph{Disproved:} the response inequality with one $\kappa$ at fixed $L$. \emph{Reported only:} the limit $4Nb_0\log2$ of the steps.
+\paragraph{10. Ledger.} \emph{Proved, no premise:} Theorems~\ref{cl2:hb}, \ref{cl2:basin}, Propositions~\ref{cl2:nn}, \ref{cl2:three}, Corollary~\ref{cl2:coex}, Theorem~\ref{cl2:mean}(i)--(iii). \emph{Proved, for every $N\ge2$, along $\beta_k$ in units of the box:} Theorems~\ref{rc:thm}, \ref{cl2:couple}, \ref{cl2:mean}(iv), Corollary~\ref{cl2:K}, Proposition~\ref{cl2:kappa}. \emph{Disproved:} the response inequality with one $\kappa$ at fixed $L$. \emph{Reported only:} the limit $4Nb_0\log2$ of the steps.
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{The trajectory as a step function, and the open items in one table}\label{hl:sec}
 \hdl{ii, iii, vi}{Along the trajectory the sum over the excited levels of the unit box lies between $0.01117$ and $0.01124$ at every spacing. The good scales form a step function. The items (K1)--(K7) are settled in units of the box except for one bound.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for step functions with continuity between them, for a partition of a time series attached to the spectrum, for the use of removable singularities, for (K1)--(K7), and for a test of the bounded steps. $N$ is prime where $\beta_k$ occurs. All lengths and energies are in one unit, the side $2^k$ of the box, so ultraviolet and infrared quantities have the same denominator.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for step functions with continuity between them, for a partition of a time series attached to the spectrum, for the use of removable singularities, for (K1)--(K7), and for a test of the bounded steps. $N\ge2$ where $\beta_k$ occurs. All lengths and energies are in one unit, the side $2^k$ of the box, so ultraviolet and infrared quantities have the same denominator.
 
 \paragraph{1. The good scales are a step function.} \emph{Definition.} $2^j$ is \emph{good} at $\beta$ if $D_3(\beta;2^j)\le\frac1{45}$. $\kappa(\beta)\in\{1,2,\dots\}\cup\{\infty\}$ is the least $j\ge1$ with $2^j$ good. $H(u)=1$ for $u\ge0$ and $0$ otherwise.
 \begin{theorem}\label{hl:step}
@@ -27471,7 +27478,7 @@ W4 & (X2), (X3), (B-neu) & the route by conditional mixing\\
 \end{center}
 \noindent\emph{Can the paper's own results close W1--W4?} No. Each is a bound for the blocked or conditional law that is uniform in the coarse field or the boundary condition. What is proved along $\beta_k$, clustering, area law and Theorem~\ref{hl:levels}, are bounds in the mean, and Proposition~\ref{at:X} and its discussion explain that the first kind does not follow from the second. In units of the box their purpose is reached without them (Corollary~\ref{cl2:K}, Proposition~\ref{at:X}). T1 to T3 need control of $\beta_k$ from below, and only an upper bound is known (Theorem~\ref{ct2:upper}).
 
-\paragraph{9. Ledger.} \emph{Proved, no premise:} Theorem~\ref{hl:step}(i), Proposition~\ref{hl:root} (first two statements), Lemma~\ref{lem:twoblockmix}. \emph{Proved, $N$ prime, in units of the box:} Theorems~\ref{hl:step}(ii), \ref{hl:levels}, \ref{hl:K}, Propositions~\ref{hl:uhl}, \ref{hl:steps}, Corollary~\ref{hl:limit} except its last sentence, which is \emph{conditional}. \emph{Open:} the table of no.~8 and Conjecture~\ref{hl:conj}. \emph{Reported only:} the published couplings in no.~6.
+\paragraph{9. Ledger.} \emph{Proved, no premise:} Theorem~\ref{hl:step}(i), Proposition~\ref{hl:root} (first two statements), Lemma~\ref{lem:twoblockmix}. \emph{Proved, $N\ge2$, in units of the box:} Theorems~\ref{hl:step}(ii), \ref{hl:levels}, \ref{hl:K}, Propositions~\ref{hl:uhl}, \ref{hl:steps}, Corollary~\ref{hl:limit} except its last sentence, which is \emph{conditional}. \emph{Open:} the table of no.~8 and Conjecture~\ref{hl:conj}. \emph{Reported only:} the published couplings in no.~6.
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{Small interactions, one number for (O6) and (O7), and the state of (O1)--(O7) and (J1)--(J3)}\label{cz:sec}
@@ -27521,7 +27528,7 @@ If $\varepsilon<1$ and $e\Delta e^b\varepsilon<1$, Theorem~\ref{w:thm:wJsum} app
 \end{proof}
 \noindent\emph{Used:} Theorem~\ref{cz:pop}, Lemmas~\ref{w:lem:POPstar}, \ref{w:lem:OPsource}, \ref{w:lem:OPneutral}. \emph{Scope.} The spacing is fixed and the interaction small. In (iv) the number $\varepsilon$ is made small by the interaction and not, as (B-neu) asks, by a large block. For the Wilson action as $\beta\to\infty$ the hypothesis $\eta\le1$ fails, and there (P-OP) and (B-neu) stay OPEN. \emph{Test}: complex pair interactions on $2\times3$ sites, $200$ cases, no violation of the anchored bound.
 
-\paragraph{2. (O6) and (O7) in the box are one number.} \emph{In words.} The size of the gap, the string tension and the vortex density are bounded below. Whether they are also bounded above is one question: does one unit of electric flux have a bounded energy? $N$ is prime, $\beta=\beta_k$, lengths in units of the box. $\mathsf E_k=\mathsf E(2)$ is the flux energy of \S\ref{fq:sec}, $\sigma_k^\square$ the tension there, $m_k^\square$ the gap on the spatial torus with sides $2,2,2$, and $\rho_k=\rho_2^{\rm box}$ the density of Proposition~\ref{oh:density}.
+\paragraph{2. (O6) and (O7) in the box are one number.} \emph{In words.} The size of the gap, the string tension and the vortex density are bounded below. Whether they are also bounded above is one question: does one unit of electric flux have a bounded energy? $N\ge2$, $\beta=\beta_k$, lengths in units of the box. $\mathsf E_k=\mathsf E(2)$ is the flux energy of \S\ref{fq:sec}, $\sigma_k^\square$ the tension there, $m_k^\square$ the gap on the spatial torus with sides $2,2,2$, and $\rho_k=\rho_2^{\rm box}$ the density of Proposition~\ref{oh:density}.
 \begin{theorem}\label{cz:one}
 For every $k$
 \[
@@ -27552,7 +27559,7 @@ On a box every closed center field is a coboundary, so its action on the links o
 \end{proof}
 \noindent\emph{Used:} Theorem~\ref{ca:exit}. This is (O3): a small effective action gives both properties at its scale. That the blocked action becomes small is (O2).
 
-\paragraph{4. Where each item stands.} ``In the box'' means along $\beta_k$, $N$ prime, in units of the box.
+\paragraph{4. Where each item stands.} ``In the box'' means along $\beta_k$, $N\ge2$, in units of the box.
 \begin{center}\small
 \begin{tabular}{@{}lp{0.27\textwidth}p{0.12\textwidth}p{0.45\textwidth}@{}}
 \hline
@@ -27574,11 +27581,11 @@ item & what it asks & as stated & what is proved\\
 \end{center}
 \noindent ``Not needed'' does not mean ``proved''. (O1), (O2), (J1) and (J2) are statements about the blocked action at weak coupling, and no proof of them is known here. What they were meant to give, the gap, clustering and the area law with constants uniform in the spacing, is proved in the box without them. In units of the asymptotically free length they, or another control of $\beta_k$, are still needed.
 
-\paragraph{5. Ledger.} \emph{Proved, no premise beyond the ranges stated:} Theorem~\ref{cz:pop}, Corollaries~\ref{cz:pop2}, \ref{cz:o3}. \emph{Proved, $N$ prime, in the box:} Theorem~\ref{cz:one}. \emph{Open:} $\sup_k\mathsf E_k<\infty$; (O1), (O2), (J1), (J2) as stated; (P-OP) and (B-neu) for $\beta\to\infty$; rotations. \emph{Reported only:} nothing.
+\paragraph{5. Ledger.} \emph{Proved, no premise beyond the ranges stated:} Theorem~\ref{cz:pop}, Corollaries~\ref{cz:pop2}, \ref{cz:o3}. \emph{Proved, $N\ge2$, in the box:} Theorem~\ref{cz:one}. \emph{Open:} $\sup_k\mathsf E_k<\infty$; (O1), (O2), (J1), (J2) as stated; (P-OP) and (B-neu) for $\beta\to\infty$; rotations. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \subsection{Twist gives confinement: the stages in one place}\label{tc2:sec}
-\hdl{i, iii}{A twist that is cheap at an exponential rate in the area gives the area law. The implication and its input are proved, for $N$ prime, uniformly in the spacing in units of the box.}
+\hdl{i, iii}{A twist that is cheap at an exponential rate in the area gives the area law. The implication and its input are proved, for every $N\ge2$, uniformly in the spacing in units of the box.}
 \renewcommand{\qedsymbol}{$\blacksquare$}\ainote This section collects the avenues from the twist to confinement. The proofs are where the references point. $z=Z^\tau/Z^0$ is a twist ratio and $1-z$ the memory of the twist.
 
 \noindent\emph{In words.} In a confining theory a large torus forgets that its boundary conditions were twisted. The question is how fast. If the memory $1-z$ decays like $e^{-\rho\cdot\text{area}}$, then electric flux has a tension, and Wilson loops obey an area law. A lower bound on $z$ at one size, by itself, is the first sign of this and not yet the rate.
@@ -27591,7 +27598,7 @@ item & what it asks & as stated & what is proved\\
 0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}\qquad\text{for all }R,T\ge1,
 \]
 with linear flux energy, and with an area law for loops of every shape through their projected areas. This holds for $SU(2)$ and all $\beta\le0.428$.
-\item \emph{Uniformly in the spacing. $N$ prime, along $\beta_k$, in units of the box.} With one $\sigma_*>0$ for all $k$: $z\ge0.977$ on the box; $1-z\le2(N-1)(120N^2)^{-1/3}e^{-\sigma_*\ell_j^2}$ and flux energy at least $\sigma_*\ell_j$ on the tori $B_j$; and $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ for all rectangles.
+\item \emph{Uniformly in the spacing. $N\ge2$, along $\beta_k$, in units of the box.} With one $\sigma_*>0$ for all $k$: $z\ge0.977$ on the box; $1-z\le2(N-1)(120N^2)^{-1/3}e^{-\sigma_*\ell_j^2}$ and flux energy at least $\sigma_*\ell_j$ on the tori $B_j$; and $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ for all rectangles.
 \end{enumerate}
 Loops in (C) and (D) are in representations of nonzero $N$-ality.
 \end{theorem}
@@ -27610,9 +27617,9 @@ memory of the twist, flux suppression, tension & Theorem~\ref{vx:thm:memory} & e
 strong coupling, twist and loops & Theorems~\ref{thm:final0}(a), \ref{w:thm:areaU}, \ref{ua:main} & $\beta\le2\cdot10^{-6}$; $3\cdot10^{-5}$; $\beta<1/\sqrt3$ for $SU(2)$\\
 vortex free energy to Wilson loops & Theorem~\ref{vq:thm:main} & every $\beta$, finite tori\\
 one box & Theorems~\ref{ow:thm}, \ref{oa:thm} & $D_3\le\frac1{45}$ at one size\\
-one box for every spacing & Theorems~\ref{rt2:thm}, \ref{fst:thm} & $N$ prime, along $\beta_k$\\
+one box for every spacing & Theorems~\ref{rt2:thm}, \ref{fst:thm} & $N\ge2$, along $\beta_k$\\
 smoothed loops & Theorem~\ref{nx:area} & as for one box\\
-tension and flux energy bound each other & Theorem~\ref{fq:main} & $N$ prime, along $\beta_k$\\
+tension and flux energy bound each other & Theorem~\ref{fq:main} & $N\ge2$, along $\beta_k$\\
 \hline
 percolating vortex sheets & Theorem~\ref{vx:thm:perc} & independent piercing\\
 vortex insertions & Corollary~\ref{w:cor:VT} & typical insertions (VT$_\ell$)\\
@@ -27630,7 +27637,7 @@ center part of the blocked action & Theorems~\ref{ce:thm:area}, \ref{ce:thm:exit
 
 \subsection{The limit on $\R^4$, the states, and the steps in units of the box}\label{gx:sec}
 \hdl{ii, iv}{On $\R^4$ the limit is a translation invariant, reflection positive theory with a gap, whose smoothed loops fluctuate and are not Gaussian. One number decides whether it has a state besides the vacuum.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote $N$ is prime, $\beta=\beta_k$, lengths are in units of the box.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote $N\ge2$, $\beta=\beta_k$, lengths are in units of the box.
 
 \paragraph{1. The limit on $\R^4$.} $\mu_k$, $\mu$, $\mathcal A$ and $K_A$ are as in Theorem~\ref{cr:thm}, $\mathfrak M(A)$ and $D_A$ as in Theorem~\ref{mt:thm}, and $V_e$ are the smoothed links of Theorem~\ref{nx:area}.
 \begin{lemma}[One witness]\label{gx:wit}
@@ -27665,7 +27672,7 @@ On every spatial torus, for every $N\ge2$ and every $\beta$, the Hilbert space i
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\mathscr H$ is spanned by spin networks: representations $R_l$ on the links and invariant tensors at the sites. The $N$-alities of the $R_l$ form a closed $\Z_N$ cycle, and $e$ is its homology class. In $\mathscr H_0$ the cycle bounds (\emph{glueballs}); for $e\ne0$ it winds around the torus (\emph{closed flux strings}).
 \item No vector of $\mathscr H$ carries a charge at a site. In particular mesons, baryons and pentaquarks, which need sources in the fundamental representation, do not occur.
-\item For $N$ prime along $\beta_k$, every state orthogonal to the vacuum has energy at least $0.045$, on the tori with sides $2\cdot2^{k_i}$, and a flux string along the side $\ell_j$ of the tori of Proposition~\ref{su:flux} has energy at least $\sigma_*\ell_j$.
+\item For every $N\ge2$ along $\beta_k$, every state orthogonal to the vacuum has energy at least $0.045$, on the tori with sides $2\cdot2^{k_i}$, and a flux string along the side $\ell_j$ of the tori of Proposition~\ref{su:flux} has energy at least $\sigma_*\ell_j$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -27709,7 +27716,95 @@ Let $a\,\xi(\beta(a))=1$ and $M(\beta(a))\to\infty$. Then $x_L=Me^{-L/\xi}$, $x_
 \end{proof}
 \noindent\emph{Used:} Theorems~\ref{rt2:thm}, \ref{rt2:mvm}, \ref{ak:dich}.
 
-\paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{gx:glue}(i), (ii), Proposition~\ref{gx:af}, and Proposition~\ref{ps:prop:common}. \emph{Proved, $N$ prime, in units of the box:} Lemma~\ref{gx:wit}, Theorems~\ref{gx:R4}, \ref{gx:glue}(iii), \ref{gx:collapse}, Proposition~\ref{gx:B}. \emph{Disproved:} the inference from a gap to $(\mathrm{AF})$; one constant for the gap in units of the spacing. \emph{Open:} the table of \S\ref{hl:sec}, no.~8.
+\paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{gx:glue}(i), (ii), Proposition~\ref{gx:af}, and Proposition~\ref{ps:prop:common}. \emph{Proved, $N\ge2$, in units of the box:} Lemma~\ref{gx:wit}, Theorems~\ref{gx:R4}, \ref{gx:glue}(iii), \ref{gx:collapse}, Proposition~\ref{gx:B}. \emph{Disproved:} the inference from a gap to $(\mathrm{AF})$; one constant for the gap in units of the spacing. \emph{Open:} the table of \S\ref{hl:sec}, no.~8.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{Weak coupling: the exact size of the box quantity and of the twist}\label{wk:sec}
+\hdl{i, ii, v}{At a fixed number of sites and large $\beta$ the box quantity and the cost of a twist both grow like $\frac{N^2-1}2\log\beta$. So the trajectory $\beta_k$ exists for every $N\ge2$, not only for prime $N$.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote $G=SU(N)$, $N\ge2$, $D=N^2-1$, $\sigma=1-\frac1N\Re\Tr$, $S=\sum_p\sigma(U_p)$, $Z=\int e^{-\beta S}$ with normalized Haar measure. $C,c>0$ depend on $N$ and on the torus, not on $\beta$ or $s$, and change from line to line. $|\cdot|$ is the Frobenius norm. For positive functions $f\asymp g$ means $cg\le f\le Cg$.
+
+\noindent\emph{In words.} When $\beta$ is large, the partition function measures how much room there is near the flat fields. Around a field with no twist the four holonomies nearly commute and have extra room near the centre. Around a twisted field they are rigid. Counting the room gives the powers of $\beta$ exactly.
+
+\paragraph{1. Almost commuting quadruples.} For $n\ge1$ let $v_n(s)$ be the Haar measure of the set of $(H_1,\dots,H_4)\in SU(n)^4$ with $|H_\mu H_\nu-H_\nu H_\mu|\le\sqrt s$ for all $\mu,\nu$.
+\begin{lemma}\label{wk:quad}
+For $0<s\le\frac12$: $v_n(s)\asymp s^{\,n^2-1}$ if $n\ge3$, and $c\,s^3\le v_2(s)\le C\,s^3\log\frac1s$.
+\end{lemma}
+\begin{proof}
+\emph{Lower bound.} If $|H_\mu-1|\le\frac12s^{1/4}$ for all $\mu$, then $|[H_\mu,H_\nu]|=|[H_\mu-1,H_\nu-1]|\le\sqrt s$. This set has measure at least $c\,(s^{1/4})^{4(n^2-1)}$.
+
+\emph{Upper bound.} Let $d(H)$ be the distance of $H$ to the centre, and let $P_n(s,r)$ be the measure of the quadruples in $SU(n)$ that commute up to $C\sqrt s$ and have $d(H_\mu)\le Cr$, for any fixed constants $C$. $P_1=1$. We show for $s^{1/4}\le r\le C$
+\begin{equation}\label{wk:ind}
+P_n(s,r)\le C\,s^{n^2-1}\ (n\ge3),\qquad P_2(s,r)\le C\,s^3\big(1+\log(r\,s^{-1/4})\big),
+\end{equation}
+by induction on $n$. Commutators do not change if the $H_\mu$ are multiplied by central elements. So up to a factor we may assume $|H_\mu-1|\le Cr'$, where $r'=\max_\mu d(H_\mu)$ is attained at $H_1$, and sum over dyadic $r'\le Cr$. The part with $r'\le s^{1/4}$ has measure at most $C(s^{1/4})^{4(n^2-1)}=Cs^{n^2-1}$.
+
+Let $r'>s^{1/4}$; write $r$ for it. The eigenvalues of $H_1$ do not all lie within $cr$ of one number, because $\det H_1=1$ would put $H_1$ within $Ccr$ of the centre. So they split into two groups of $A$ and $B$ elements, $A+B=n$, $A,B\ge1$, at distance at least $c'r$ from each other. Let $K=S(U(A)\times U(B))$ be the subgroup that preserves the two spectral subspaces, and conjugate all $H_\mu$ so that $H_1\in K$ in the standard position. By the integration formula for a subgroup of maximal rank the measure of $H_1$ is at most $C\,\prod|e^{i\theta_a}-e^{i\theta_b}|^2\le C\,r^{2AB}$ times Haar measure of $K$. For $\nu\ge2$ the condition $|[H_1,H_\nu]|\le C\sqrt s$ bounds the off-diagonal blocks of $H_\nu$ by $\delta:=C\sqrt s/r\le Cr$. So $H_\nu=e^{Y_\nu}k_\nu$ with $k_\nu\in K$, $Y_\nu$ in the orthogonal complement of the Lie algebra of $K$, of dimension $2AB$, and $|Y_\nu|\le C\delta$. The three $Y_\nu$ contribute a factor $C\delta^{6AB}$. The diagonal blocks of $[H_\mu,H_\nu]$ are those of $[k_\mu,k_\nu]$ up to $C\delta^2$, and $\delta^2=C s/r^2\le C\sqrt s$ because $r\ge s^{1/4}$. So the $k_\mu$ commute up to $C\sqrt s$, and $|k_\mu-1|\le Cr$. $K$ is finitely covered by $U(1)\times SU(A)\times SU(B)$. The four $U(1)$ variables contribute $Cr^4$, the rest $P_A(s,r)P_B(s,r)$. Altogether the part at scale $r$ is at most
+\begin{equation}\label{wk:part}
+C\,r^{2AB}\Big(\frac{\sqrt s}r\Big)^{6AB}r^4\,P_AP_B=C\,s^{3AB}\,r^{4-4AB}\,P_A(s,r)P_B(s,r).
+\end{equation}
+For $n=2$, $A=B=1$, this is $Cs^3$ for each dyadic $r$, which gives the logarithm in \eqref{wk:ind}. For $n\ge3$ one has $AB\ge2$, the power of $r$ is negative, and by \eqref{wk:ind} for $A,B<n$ the sum over dyadic $r\ge s^{1/4}$ is at most a constant times its value at $r=s^{1/4}$; the logarithms are $O(1)$ there and are absorbed by the power of $r$. With $P_m\le Cs^{m^2-1}$ at $r=s^{1/4}$, also for $m=1$, the exponent of $s$ is
+\[
+3AB+(1-AB)+(A^2-1)+(B^2-1)=(A+B)^2-1=n^2-1 .\qedhere
+\]
+\end{proof}
+
+\paragraph{2. The partition function.} Let $\Lambda$ be a periodic torus with sides $n_0,\dots,n_3\ge1$ and $|\Lambda|$ sites. $Z^\tau$ is the partition function with a twist by a generator $z$ of the centre in one coordinate plane.
+\begin{theorem}[Partition functions at weak coupling]\label{wk:Z}
+For $\beta\ge2$
+\[
+Z^\tau\asymp\beta^{-\frac32D|\Lambda|},\qquad Z\asymp\beta^{-\frac32D|\Lambda|+\frac D2}\ (N\ge3),\qquad c\,\beta^{-\frac92|\Lambda|+\frac32}\le Z\le C\,\beta^{-\frac92|\Lambda|+\frac32}\log\beta\ (N=2).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Reduction to four holonomies.} Let $V(s)$ be the Haar measure of $\{S\le s\}$. Take a maximal tree $T$ of links that contains, on each coordinate axis through $0$, all links but one. By gauge invariance $V(s)$ is the measure of $\{S\le s\}$ with $U=1$ on $T$, in the remaining $4|\Lambda|-(|\Lambda|-1)=3|\Lambda|+1$ links. Four of them close the axes; their variables are the holonomies $H_\mu$. The links and plaquettes form a complex with fundamental group $\Z^4$, generated by the four axes. So the free group on the $3|\Lambda|+1$ links modulo the plaquettes is $\Z^4$: each link variable $U_l$ is a monomial $w_l(H)$ times a product of conjugates of plaquette variables and their inverses, and so is each commutator of two $H_\mu$, with $w=1$. The number of factors depends on $\Lambda$ only, and $|U_p-1|^2=2N\sigma(U_p)$. If $S\le s$, then $|[H_\mu,H_\nu]|\le C\sqrt s$ and $|U_l-w_l(H)|\le C\sqrt s$ for the other $3|\Lambda|-3$ links. By Fubini's theorem $V(s)\le C\,s^{\frac D2(3|\Lambda|-3)}\,v_N(Cs)$. Conversely, if the $H_\mu$ commute up to $\sqrt s$ and $|U_l-w_l(H)|\le\sqrt s$, then every plaquette variable is within $C\sqrt s$ of a word in the $H_\mu$ that is trivial in $\Z^4$, hence within $C\sqrt s$ of $1$. So $V(Cs)\ge c\,s^{\frac D2(3|\Lambda|-3)}\,v_N(s)$. Lemma~\ref{wk:quad} gives $V(s)\asymp s^{\frac32D|\Lambda|-\frac D2}$ for small $s$ and $N\ge3$, and for $N=2$ the same with the logarithm in the upper bound. $Z=\beta\int_0^\infty e^{-\beta s}V(s)\,ds$.
+
+\emph{With the twist} the plaquettes over one position of the plane, say $(0,1)$, are multiplied by $z^{-1}$. The same reduction holds with central factors in the relations, and the condition on $H_0,H_1$ becomes $|H_0H_1-zH_1H_0|\le C\sqrt s$. On the compact set of solutions of $H_0H_1=zH_1H_0$ the pair acts irreducibly, because $z$ has order $N$. So no element of the Lie algebra commutes with both, and the commutator map is a submersion there. Hence the measure of the pairs is $\asymp(\sqrt s)^D$. For such pairs $H_2$ and $H_3$ commute with $H_0$, $H_1$ up to $C\sqrt s$ only if they lie within $C\sqrt s$ of the centre, which gives $(\sqrt s)^{2D}$, and then all conditions hold. So $V^\tau(s)\asymp s^{\frac D2(3|\Lambda|-3)+\frac{3D}2}=s^{\frac32D|\Lambda|}$.
+\end{proof}
+\begin{theorem}[The box quantity and the twist at weak coupling]\label{wk:asym}
+Let $N\ge2$ and let $L\ge1$ and the torus be fixed. As $\beta\to\infty$
+\[
+D_3(\beta;L)=\frac{N^2-1}2\log\beta+O(1),\qquad-\log\frac{Z^\tau}{Z}=\frac{N^2-1}2\log\beta+O(1)\qquad(N\ge3).
+\]
+For $N=2$ both hold with $O(\log\log\beta)$ in place of $O(1)$. In particular $D_3(\beta;L)\to\infty$ for every $N\ge2$ and every $L$, and the largest $\beta$ with $D_3(\beta;L)\le\frac1{45}$ is finite.
+\end{theorem}
+\begin{proof}
+$D_3(\beta;L)=2\log Z(L\times(2L)^3)-\log Z((2L)^4)$, and $2\cdot8L^4=16L^4$. So the volume terms cancel in Theorem~\ref{wk:Z}, and $2\cdot\frac D2-\frac D2=\frac D2$ is left. The second statement is the quotient of the two formulas.
+\end{proof}
+\noindent\emph{Used:} Laplace's method in the elementary form above, the integration formula for subgroups of maximal rank. No earlier result of the paper is used.
+
+\paragraph{3. The restriction to prime $N$ is not needed.}
+\begin{corollary}\label{wk:allN}
+Theorems~\ref{rd:int}, \ref{su:thm}, \ref{su:seq} and \ref{rt2:thm}, and all statements along $\beta_k$ that rest on them, hold for every $N\ge2$.
+\end{corollary}
+\begin{proof}
+In their proofs the assumption that $N$ is prime was used once, for $\liminf_{\beta\to\infty}D_3(\beta;L)>\frac1{45}$ at fixed $L$, through Proposition~\ref{pc:loop}. Theorem~\ref{wk:asym} gives this for every $N\ge2$. The other steps use only the inequality $D_3\le\frac1{45}$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{wk:asym}. So the gap and the area law in units of the box, uniformly in the spacing, hold for $SU(4)$, $SU(6)$ and every other $SU(N)$ as well.
+
+\paragraph{4. Where the non-abelian group enters.}
+\begin{corollary}\label{wk:u1}
+On a fixed periodic box $L^4$, $L\ge2$, as $\beta\to\infty$, a twist in one plane costs $\frac{N^2-1}2\log\beta$ to leading order in $SU(N)$, and at least $\frac{2\theta^2}{\pi^2}\beta-C\log\beta$ in $U(1)$ with twist angle $\theta\in(0,\pi]$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{wk:asym} and Theorem~\ref{tq:cost}(i).
+\end{proof}
+\noindent In $SU(N)$ a twist costs no action, because there are holonomies with $H_0H_1=zH_1H_0$; it costs only room. In $U(1)$ it costs action.
+
+\noindent\emph{Test for $SU(2)$} (NUMERICAL). On the tori $1\times2^3$ and $2^4$, that is $L=1$, the logarithmic derivatives were measured by simulation. The theorem predicts the limit $\frac32$, approached like $\frac32+\frac1{\log\beta}$ if the logarithm of Lemma~\ref{wk:quad} is present, and $72$ for the last line.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\hline
+$\beta$ & $8$ & $16$ & $32$ & $64$ & $128$ & $256$\\
+\hline
+$\beta\,\partial_\beta D_3(\beta;1)$, errors $0.05$ & $2.28$ & $2.05$ & $1.82$ & $1.82$ & $1.73$ & $1.69$\\
+$-\beta\,\partial_\beta\log(Z^\tau/Z)$ on $2^4$, errors $0.05$ & $2.08$ & $1.95$ & $1.90$ & $1.73$ & $1.76$ & $1.64$\\
+$\frac32+\frac1{\log\beta}$ & $1.98$ & $1.86$ & $1.79$ & $1.74$ & $1.71$ & $1.68$\\
+$-\beta\,\partial_\beta\log Z^\tau$ on $2^4$ & $74.0$ & $73.0$ & $72.5$ & $72.2$ & $72.1$ & $72.0$\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{5. Ledger.} \emph{Proved, no premise, every $N\ge2$:} Lemma~\ref{wk:quad}, Theorems~\ref{wk:Z}, \ref{wk:asym}, Corollaries~\ref{wk:allN}, \ref{wk:u1}. \emph{Open:} how large $L$ has to be for $D_3(\beta;L)\le\frac1{45}$ when $\beta$ is large. Theorem~\ref{wk:asym} is about a fixed number of sites, where the box is small. \emph{Changed:} ``$N$ prime'' is replaced by $N\ge2$ in the statements along $\beta_k$.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix

@@ -7,7 +7,7 @@
 \beta_+(L)=\inf\{b:\ D_3(s;L)>\tfrac1{200}\ \text{for all }s\ge b\}.}
 \begin{proposition}\label{sa2:thr}
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
-\item $0<\beta_-(L)\le\beta_+(L)$, and $\beta_+(L)<\infty$ if $N$ is prime.
+\item $0<\beta_-(L)\le\beta_+(L)$, and $\beta_+(L)<\infty$.
 \item $\beta_-(2L)\ge\beta_-(L)+3.6\cdot10^{-7}L^{-4}$ if $\beta_-(L)<\infty$. There is a gap at every $\beta<\beta_*:=\sup_L\beta_-(L)$, and at $\beta=\beta_-(L)$.
 \item Let $a(\cdot)$ be a continuous, strictly decreasing scale function with $a(\beta)\to0$, and $a\mapsto\beta(a)$ its inverse. If
 \begin{equation}\label{sa2:lim}
@@ -18,7 +18,7 @@ then $D_3(\beta(a);\mathsf L_0/a)\le\frac1{200}$ for every $\mathsf L_0>\ell_*$ 
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(i) $D_3(0;L)=0$ and continuity. For $N$ prime the proof of Proposition~\ref{mg:cl:obs}(ii), with spatial torus $(2L)^3$, gives $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N$. (ii) For $s\le\beta_-(L)$, $D_3(s;2L)\le\frac{155}{200^2}=0.003875$. Since $\partial_\beta D_3(\beta;L')=96L'^4\,(\text{difference of two mean plaquettes})$, $|\partial_\beta D_3(\cdot;2L)|\le192\cdot16\,L^4$, and $0.001125/3072>3.6\cdot10^{-7}$. Theorem~\ref{bd:thm} gives the gap. (iii) For $L=\mathsf L_0/a$ large, $L\,a(\beta_-(L))<\mathsf L_0$, so $a(\beta_-(L))<a$, that is $\beta(a)<\beta_-(L)$. For the uniform gap the bound must be smaller than $\frac1{155}$ uniformly, which $\frac1{200}$ is. (iv) Take logarithms.
+(i) $D_3(0;L)=0$ and continuity. $D_3(\beta;L)\to\infty$ as $\beta\to\infty$ (Theorem~\ref{wk:asym}). (ii) For $s\le\beta_-(L)$, $D_3(s;2L)\le\frac{155}{200^2}=0.003875$. Since $\partial_\beta D_3(\beta;L')=96L'^4\,(\text{difference of two mean plaquettes})$, $|\partial_\beta D_3(\cdot;2L)|\le192\cdot16\,L^4$, and $0.001125/3072>3.6\cdot10^{-7}$. Theorem~\ref{bd:thm} gives the gap. (iii) For $L=\mathsf L_0/a$ large, $L\,a(\beta_-(L))<\mathsf L_0$, so $a(\beta_-(L))<a$, that is $\beta(a)<\beta_-(L)$. For the uniform gap the bound must be smaller than $\frac1{155}$ uniformly, which $\frac1{200}$ is. (iv) Take logarithms.
 \end{proof}
 \noindent So the step $\beta_-(2L)-\beta_-(L)$ is what has to be bounded below. A uniform physical gap needs, on average, $\frac{\log2}{\text{rate}}$: with $\frac{d\log(1/a)}{d\beta}=\frac{12\pi^2}{11N^2}-\frac{51}{121\beta}+\dots$ this is about $0.26$ for $SU(2)$ and $0.58$ for $SU(3)$ at large $\beta$. Proved is a step of order $L^{-4}$, and these steps have a finite sum. That is the exact distance between what is proved and the continuum statement.
 

@@ -1,6 +1,6 @@
 \subsection{Closing the list: statements made unconditional, corrected, or left open}\label{cl2:sec}
 \hdl{ii, iii, vi}{The conditional mass-gap theorem of \S\ref{rc:sec} now has no hypothesis on the trajectory, in units of the box. The window of blocking steps shrinks to none. Several proposed closures are corrected, and what stays open is named.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard supplied a list of statements to close, to turn into theorems, or to remove. This section contains the proofs. $N$ is prime where $\beta_k$ occurs, and lengths are in units of the box.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard supplied a list of statements to close, to turn into theorems, or to remove. This section contains the proofs. $N\ge2$ where $\beta_k$ occurs, and lengths are in units of the box.
 
 \paragraph{1. The window has length zero.}
 \begin{corollary}[$K=0$]\label{cl2:K}
@@ -55,7 +55,7 @@ Integrate, and take $t=\frac{\alpha d}{2\kappa}$.
 
 \paragraph{4. Gap and tension from one number.}
 \begin{theorem}[Unconditional coupling of gap and tension, in units of the box]\label{cl2:couple}
-Let $N$ be prime. For every $k$, on the spatial tori of Proposition~\ref{su:flux} with the side $\ell_j$ along the flux:
+Let $N\ge2$. For every $k$, on the spatial tori of Proposition~\ref{su:flux} with the side $\ell_j$ along the flux:
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $H_k$ is the direct sum of its parts of fixed electric flux. In the part of flux $0$ the spectrum is in $\{0\}\cup[0.045,\infty)$. With nonzero flux along $\ell_j$ the energies are at least $\max(0.045,\sigma_*\ell_j)$. So the gap is the smaller of the lowest neutral energy and the lowest flux energy, and is at least $0.045$.
 \item In infinite volume the string tension is at least $\sigma_*$.
@@ -74,7 +74,7 @@ Let $z=\E_0[e^{-Y}]\in(0,\infty)$, $F=-\log z$, $d\mu_\lambda\propto e^{-\lambda
 \item $\E_1Y\le F\le\E_0Y$, $F=\int_0^1\E_\lambda Y\,d\lambda$, and $\frac d{d\lambda}\E_\lambda Y=-\operatorname{Var}_\lambda Y\le0$.
 \item Along any sequence of spacings, $\inf z>0$ if and only if $\sup F<\infty$. A bound on $\E_0Y$ is sufficient and not necessary.
 \item If $Y=Y^{\rm ren}_a+c_a$, then $z=e^{-c_a}\E_0[e^{-Y_a^{\rm ren}}]$. So convergence of the subtracted quantity to a positive number says nothing about $z$ if $c_a\to\infty$.
-\item Let $N$ be prime. For the twists of Theorem~\ref{fst:thm}\textup{(i)} on the torus $1\times2\times2\times2$ along $\beta_k$, $\ 0\le F\le0.0233$, uniformly in $k$.
+\item Let $N\ge2$. For the twists of Theorem~\ref{fst:thm}\textup{(i)} on the torus $1\times2\times2\times2$ along $\beta_k$, $\ 0\le F\le0.0233$, uniformly in $k$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -128,5 +128,5 @@ If, at some $\beta$, a limit of the states on symmetric tori with dyadic sides d
 If $D_3(\beta;L)\le\frac1{45}$ for one dyadic $L$, clustering holds at a uniform rate on these tori (Theorem~\ref{vo:thm}) and passes to every limit.
 \end{proof}
 
-\paragraph{10. Ledger.} \emph{Proved, no premise:} Theorems~\ref{cl2:hb}, \ref{cl2:basin}, Propositions~\ref{cl2:nn}, \ref{cl2:three}, Corollary~\ref{cl2:coex}, Theorem~\ref{cl2:mean}(i)--(iii). \emph{Proved, for $N$ prime, along $\beta_k$ in units of the box:} Theorems~\ref{rc:thm}, \ref{cl2:couple}, \ref{cl2:mean}(iv), Corollary~\ref{cl2:K}, Proposition~\ref{cl2:kappa}. \emph{Disproved:} the response inequality with one $\kappa$ at fixed $L$. \emph{Reported only:} the limit $4Nb_0\log2$ of the steps.
+\paragraph{10. Ledger.} \emph{Proved, no premise:} Theorems~\ref{cl2:hb}, \ref{cl2:basin}, Propositions~\ref{cl2:nn}, \ref{cl2:three}, Corollary~\ref{cl2:coex}, Theorem~\ref{cl2:mean}(i)--(iii). \emph{Proved, for every $N\ge2$, along $\beta_k$ in units of the box:} Theorems~\ref{rc:thm}, \ref{cl2:couple}, \ref{cl2:mean}(iv), Corollary~\ref{cl2:K}, Proposition~\ref{cl2:kappa}. \emph{Disproved:} the response inequality with one $\kappa$ at fixed $L$. \emph{Reported only:} the limit $4Nb_0\log2$ of the steps.
 \renewcommand{\qedsymbol}{\openbox}

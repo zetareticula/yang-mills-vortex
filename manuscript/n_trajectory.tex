@@ -7,7 +7,7 @@
 \beta_k=\max\{\beta\ge0:\ D_3(\beta;2^k)\le\tfrac1{45}\},\qquad a_k=2^{-k},\qquad \Sigma_k=D_3(\beta_k;2^{k-1}).
 \]
 \begin{theorem}[Renormalized trajectory]\label{rt2:thm}
-Let $N$ be prime.
+Let $N\ge2$.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item $\beta_k$ exists and is finite, $D_3(\beta_k;2^k)=\frac1{45}$ exactly, and $\beta_1<\beta_2<\cdots$.
 \item In units of the box, with spacing $a_k\to0$: the gap is at least $0.045$ on every spatial torus with sides $2\cdot2^{k_i}$; clustering, area law with $\sigma_*$, linear flux energy and the limits of flowed loops are as in Theorems~\ref{su:thm} and~\ref{lc2:var} and Proposition~\ref{su:flux}.
@@ -16,7 +16,7 @@ Let $N$ be prime.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) $D_3(0;L)=0$, $D_3(\cdot;L)$ is continuous, and $\liminf_{\beta\to\infty}D_3(\beta;L)\ge3\log N>\frac1{45}$ (Proposition~\ref{pc:loop}). So the set is closed, bounded and not empty, and at its maximum there is equality. $D_3(\beta_k;2^{k+1})\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and by continuity this holds slightly above $\beta_k$; so $\beta_{k+1}>\beta_k$.
+(i) $D_3(0;L)=0$, $D_3(\cdot;L)$ is continuous, and $D_3(\beta;L)\to\infty$ as $\beta\to\infty$ (Theorem~\ref{wk:asym}). So the set is closed, bounded and not empty, and at its maximum there is equality. $D_3(\beta_k;2^{k+1})\le43\cdot45^{-2}<\frac1{45}$ by \eqref{vo:rec}, and by continuity this holds slightly above $\beta_k$; so $\beta_{k+1}>\beta_k$.
 (ii) Theorem~\ref{vo:thm}(i) with $L=2^k$ gives $\log\frac{45}{43}>0.045$. The other statements are proved at each coupling separately and use only the box inequality.
 (iii) As in Proposition~\ref{lc2:up}, with $q=2^{k-1}$, spatial torus $(4q)^3$ and times $q$, $2q$: $\log(1+x_q)\le64\,\Sigma_k$, and $D_3(\beta_k;2q)=\frac1{45}$ gives $x_{2q}\ge e^{1/90}-1>e^{-4.5}$.
 (iv) If $\beta\in\mathcal R_N$, some $2^k$ is a good box for $\beta$ (Corollary~\ref{rd:lb}), so $\beta_k\ge\beta$. Conversely $\beta_k\in\mathcal R_N$. The last claim is the contrapositive of the first sentence.
@@ -30,7 +30,7 @@ Let $S^{(j)}$ be the action after $j$ exact blocking steps of factor $2$ from th
 Exact blocking preserves each partition function (\S\ref{rg:sec}, no.~2).
 \end{proof}
 
-\paragraph{2. What can be claimed.} \emph{Proved:} for $SU(2)$ and $SU(3)$ there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition $D_3=\frac1{45}$, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. The condition is exactly invariant under blocking. This is a continuum limit \emph{in the units of the box}. \emph{Open:} whether $\beta_k\to\infty$, and whether the \emph{function} $s\mapsto D_3(\beta_k;s2^k)$ converges. Only its value at $s=1$ is fixed by the construction. The construction is also available for $U(1)$ in the form of Theorem~\ref{rt2:thm}(i), (iv) whenever the box quantity exceeds $\frac1{45}$ at large $\beta$; there $\beta_\infty$ is finite, as far as the cited results cover periodic tori.
+\paragraph{2. What can be claimed.} \emph{Proved:} for every $SU(N)$, $N\ge2$, there is a sequence of Wilson lattice theories whose spacing, in units of a box fixed by the condition $D_3=\frac1{45}$, tends to zero, with a mass gap and a string tension bounded below uniformly in the spacing and the volume. The condition is exactly invariant under blocking. This is a continuum limit \emph{in the units of the box}. \emph{Open:} whether $\beta_k\to\infty$, and whether the \emph{function} $s\mapsto D_3(\beta_k;s2^k)$ converges. Only its value at $s=1$ is fixed by the construction. The construction is also available for $U(1)$ in the form of Theorem~\ref{rt2:thm}(i), (iv) whenever the box quantity exceeds $\frac1{45}$ at large $\beta$; there $\beta_\infty$ is finite, as far as the cited results cover periodic tori.
 
 \paragraph{3. The minimum viable models, reviewed.}
 \begin{center}\small
@@ -51,7 +51,7 @@ Strong coupling, Theorem~\ref{cu:thm:mvm} & none, $\beta\le9\cdot10^{-5}$ & cont
 \textup{(B1)} $\beta_k\to\infty$. \quad \textup{(B2)} $\sup_k\Sigma_k<\infty$. \quad \textup{(B3)} $\displaystyle\sup_k\sum_{j<k}\big(4Nb_0\log2-(\beta_{j+1}-\beta_j)\big)<\infty$.
 \end{hypothesis}
 \begin{theorem}[The gap and confinement in the model]\label{rt2:mvm}
-Let $N$ be prime. Without any axiom, Theorem~\ref{rt2:thm} holds.
+Let $N\ge2$. Without any axiom, Theorem~\ref{rt2:thm} holds.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item Under \textup{(B1)} the sequence of theories has $\beta_k\to\infty$: a uniform gap and a uniform area law, in units of the box, on the way to the continuum.
 \item Under \textup{(B2)} the gap on the spatial torus of side $2$ is bounded above and below, $0.045\le m\le2(64\sup_k\Sigma_k+4.5)$. So there is a state of finite energy at every spacing, and \hlink{hyp:NT}{(NT$_\ell$)} holds in these units.

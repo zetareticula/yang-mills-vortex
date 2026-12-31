@@ -1,6 +1,6 @@
 \subsection{The limiting correlation functions, and the axioms they satisfy}\label{cr:sec}
 \hdl{i, iii, iv}{The correlation functions of the limit are constructed as one probability measure. Five of the seven requirements are proved. The other two are each equivalent to one concrete statement.}
-\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for the limiting correlation functions to be constructed and the required axioms to be established. The construction is complete. The axioms are proved except for the rotations outside the hypercubic group, and except for the existence of a state other than the vacuum. For these two the section proves what exactly is missing, and that no averaging can replace it. $N$ is prime, $\beta_k$ are the couplings of Theorem~\ref{rt2:thm}, and lengths are in units of the box.
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for the limiting correlation functions to be constructed and the required axioms to be established. The construction is complete. The axioms are proved except for the rotations outside the hypercubic group, and except for the existence of a state other than the vacuum. For these two the section proves what exactly is missing, and that no averaging can replace it. $N\ge2$, $\beta_k$ are the couplings of Theorem~\ref{rt2:thm}, and lengths are in units of the box.
 
 \paragraph{1. The construction.} Let $G$, $\Gamma_k$ and $\Phi^{(k)}$ be as in \S\ref{xr:sec}, no.~2, for a countable family of loop shapes $\mathcal C_j$ in balls of radius $\rho_j$, closed under reversal of the loop, and write $\Phi^{(k)}_j$. As a function of the links, $\Phi_j^{(k)}$ is a random measurable function $G\to\{|z|\le1\}$. Let $B$ be the unit ball of $L^\infty(G;\C)$ with the weak-$*$ topology of $L^1(G)$. Since $L^1(G)$ is separable, $B$ is compact and metrizable, and so is $X=B^{\mathbb N}$. The group $G$ acts on $X$ by $(h\Phi)(g)=\Phi(h^{-1}g)$. Let $\mu_k$ be the law of $\Phi^{(k)}=(\Phi_j^{(k)})_j$ on $X$ in the infinite-volume state at $\beta_k$. For $f\in C_c(G)$ let $F_{j,f}(\Phi)=\int f\Phi_j\,dg$. These are continuous functions on $X$ that separate points. Let $\mathcal A$ be the algebra they generate, closed under conjugation, and $K_A$ the support of $A\in\mathcal A$, the union of the closed $3\rho_j$-neighbourhoods of $\{g0:g\in\operatorname{supp}f\}$ for the factors $F_{j,f}$ that occur.
 \begin{theorem}[The limit]\label{cr:thm}
@@ -92,7 +92,7 @@ $w$ and $\tau_dw$ have the same law, so $\operatorname{Re}\Cov_k(w,\overline{\ta
 \small
 \begin{tabular}{@{}p{0.36\textwidth}p{0.56\textwidth}@{}}
 \toprule
-Requirement & Status for $SU(N)$, $N$ prime, in units of the box\\
+Requirement & Status for $SU(N)$, $N\ge2$, in units of the box\\
 \midrule
 Limiting correlation functions exist & \textbf{proved}, along a subsequence (Theorem~\ref{cr:thm})\\
 Regularity (temperedness) & \textbf{proved} (A1)\\
@@ -112,5 +112,5 @@ Theorems~\ref{cr:thm}, \ref{cr:rot} and \ref{cr:triv}; (A4) in a general hyperpl
 \end{proof}
 \noindent\emph{Limits of the statement.} (a) The observables are loops smoothed and averaged at fixed physical sizes $\rho_j$. Point fields such as $\Tr F^2(x)$ are not constructed, and the axioms are those for bounded extended observables, not Wightman's axioms for point fields. (b) The limit is along a subsequence; uniqueness is open. (c) Whether $\beta_k\to\infty$ is a separate open question, so the limit is not identified with the asymptotically free theory.
 
-\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N$ prime:} Theorems~\ref{cr:thm}, \ref{cr:rot}, \ref{cr:triv}, on the premises of Theorem~\ref{rt2:thm}. \emph{Conditional:} Proposition~\ref{cr:trans} on \eqref{cr:tr}; Corollary~\ref{cr:cor}. \emph{Open:} invariance under $R$; one nonzero covariance, for example through \eqref{cr:tr}; uniqueness; $\beta_k\to\infty$. \emph{Reported only:} nothing.
+\paragraph{6. Ledger.} \emph{Proved, for $SU(N)$, $N\ge2$:} Theorems~\ref{cr:thm}, \ref{cr:rot}, \ref{cr:triv}, on the premises of Theorem~\ref{rt2:thm}. \emph{Conditional:} Proposition~\ref{cr:trans} on \eqref{cr:tr}; Corollary~\ref{cr:cor}. \emph{Open:} invariance under $R$; one nonzero covariance, for example through \eqref{cr:tr}; uniqueness; $\beta_k\to\infty$. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
