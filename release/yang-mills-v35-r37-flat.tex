@@ -60,7 +60,7 @@
 \newcommand{\cB}{\mathcal B}
 \title{\textbf{Spectral Isolation and Area-Law Decay\\ for a Class of Compact Non-Abelian\\ Gauge Theories in Four Dimensions}}
 \author{Karl Whitford-Pollard\\[2pt] {\small Independent Researcher, San Francisco, CA}\\[2pt] {\small \href{mailto:whitfordsf@icloud.com}{whitfordsf@icloud.com}}}
-\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{ff:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
+\date{Version 5 --- December 14, 2026; release r37, December 30, 2026\thanks{Release r37 adds \S\S\ref{ub:sec}--\ref{gz:sec}, says ``Gauge Theories'' in the title in place of ``Lattice Field Theories'', returns to the abstract of the first version, with ``gauge theory'' in place of ``lattice field theory'', with headlines for each of its items, moves the working notes that were Appendix~F to a separate supplement, and shortens the contents and repeated notes. No theorem number has changed. The changes of all releases are listed in the \texttt{README} of the public repository. Version 5 supersedes Version 4 (December 3, 2026), Version 3 (November 27, 2026), Version 2 (November 21, 2026) and Zenodo version~1.}}
 \newcommand{\hlink}[2]{\hyperref[#1]{#2}}
 \newcommand{\rhoT}{\hyperref[w:def:rho2]{\rho_2^T}}
 \usepackage{fancyhdr}
@@ -26822,6 +26822,74 @@ This is $(\mathrm{Fo}_\ell)$ of Corollary~\ref{rd:o7}. Asymptotic freedom predic
 The state in \eqref{ff:E} is a closed flux string on a torus. It is not a state on $\R^4$, and it is not created by the averaged contractible loops of \S\ref{cr:sec}. So $\mathfrak M(A)>0$ does not follow from (Fo) by this theorem.
 
 \paragraph{5. Ledger.} \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Theorem~\ref{ff:low}. \emph{Proved:} Theorem~\ref{ff:up}, an implication. \emph{Disproved:} ``a renormalized coupling bounded below implies positive spectral mass'' (Proposition~\ref{ff:no}). \emph{Open:} (Fo); $\mathfrak M(A)>0$ on $\R^4$. \emph{Reported only:} that asymptotic freedom predicts (Fo).
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{What the solvable cases teach, and when an expansion passes to the limit}\label{gz:sec}
+\hdl{iii, iv}{The solvable cases are benchmarks and not proofs in four dimensions. A truncated expansion passes to the limit under one exact condition. With a running coupling, isolated poles do not describe it.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard supplied two remarks on the scope of Theorems~\ref{np:two} and \ref{np:abel}, a calculus of shells with three conditions (SC1) to (SC3), and a proposition on Mellin transforms with a weighted grading. The remarks are adopted, each with one correction. The conditions are sharpened, and the proposition is restated with proof, since two of its signs were reversed.
+
+\paragraph{1. The benchmark in two dimensions.}
+\begin{remark}[Scope of Theorem~\ref{np:two}]\label{gz:bench}
+The theorem gives exact exponential decay with $E_F=\frac{g^2(N^2-1)s}{4N}$ along $\beta_k=\frac{2N}{g^2}4^k$, because the characters diagonalize the transfer matrix. It does not transfer to four dimensions. There the characters do not diagonalize it, and asymptotic freedom predicts that $\beta_k$ grows like $\log(1/a_k)$ and not like $a_k^{-2}$. Any reduction to other variables has to supply remainder bounds uniform in $k$ and a bound that excludes cancellation. It must show that a \emph{connected correlation} at a physical distance survives in the original algebra.
+\end{remark}
+\noindent The last sentence replaces ``a nonvanishing vacuum expectation value'' of the proposal:
+\begin{proposition}\label{gz:vev}
+A nonzero vacuum expectation value is neither necessary nor sufficient for positive spectral mass.
+\end{proposition}
+\begin{proof}
+The constant field $\Phi\equiv c\ne0$ has the expectation $c$ and mass $0$ (Proposition~\ref{fc:const}). The loop $P$ of Theorem~\ref{np:two} has expectation $0$ and mass $\frac1{N^2}$.
+\end{proof}
+\noindent\emph{Counting.} In two dimensions the first order of $-\log u_F$ is $\frac{NC_F}\beta$, and the error is $O(\beta^{-2})=O(16^{-k})$ for each of $4^kst$ plaquettes. The total error is $O(4^{-k})$ and vanishes. In four dimensions a fixed box has of the order of $16^k$ plaquettes, and an error of second order in $\frac1\beta\sim\frac1k$ would give $\frac{16^k}{k^2}$. So a bound plaquette by plaquette cannot work there. The remainders have to be summed scale by scale.
+
+\paragraph{2. The abelian bound and $SU(4)$.}
+\begin{remark}[Scope of Theorem~\ref{np:abel}]\label{gz:su4}
+The bound $\frac12e^4e^{-K}\mathcal N_0(f)$ uses that the phase of the loop is one Gaussian variable. For $SU(4)$ the loop is the trace of a path-ordered product of matrices that do not commute, the measure is not Gaussian, and on the Cartan subalgebra $\mathfrak u(1)^3$ the charged modes stay coupled. So the formula with one hyperbolic cosine is not available. What does transfer is the term of lowest order, with $c_4=\frac{15}{128}$ (Theorem~\ref{fc:free}), without control of the remainder. Positivity of a covariance gives no gap: Theorem~\ref{np:abel} itself has positive mass and no gap.
+\end{remark}
+\noindent One addition: $4$ is not prime. The trajectory of Theorem~\ref{rt2:thm} is constructed here for prime $N$, so for $SU(4)$ even the uniform gap in units of the box is not proved in this paper.
+
+\paragraph{3. When a truncated expansion passes to the limit.} Let $\mathcal S^{(k)}=\sum_{r\le R}M^{(k)}_r+\mathcal R^{(k)}_R$ for every $R$, in a Banach space, $M^{(k)}_r$ the sum of the terms of order $r$. The proposed conditions are: (SC1) absolute summability in each order; (SC2) $\sup_k\|\mathcal R^{(k)}_R\|\le C_R<\infty$; (SC3) $\lim_R\sup_k\|\mathcal R_R^{(k)}\|=0$. The guards of the shells and the rule that removes redundant chain-rule steps are rules of bookkeeping. They contain no estimate, and are not used below.
+\begin{theorem}\label{gz:pass}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textup{(SC1)} and \textup{(SC2)} do not determine the limit: with all coefficients $0$ and $\mathcal R_R^{(k)}=\mathcal S^{(k)}$ they hold for every bounded sequence $\mathcal S^{(k)}$, convergent or not.
+\item If $M_r^{(k)}\to M_r$ for each $r$ and
+\begin{equation}\label{gz:tail}
+\lim_{R\to\infty}\limsup_{k\to\infty}\|\mathcal R_R^{(k)}\|=0,
+\end{equation}
+then $\sum_rM_r$ converges and $\mathcal S^{(k)}\to\sum_rM_r$. \eqref{gz:tail} follows from \textup{(SC3)} and is weaker.
+\item \emph{Fixed order.} Let $R$ be fixed and $\mathcal S^{(k)}=\sum_{j=1}^k(m_j^{(k)}+\rho_j^{(k)})$, a sum over scales, with $\rho_j^{(k)}\to\rho_j$ for each $j$ and $\|\rho_j^{(k)}\|\le b_j$, $\sum_jb_j<\infty$. Then $\sum_{j\le k}\rho^{(k)}_j\to\sum_j\rho_j$. The order $R$ is not removed. If $b_j=Cj^{-q}$, this needs $q>1$.
+\item \textup{(SC3)} fails for a perturbation series of the usual kind: for $\pi^{-1/2}\int e^{-x^2-gx^4}dx$ and every fixed $g>0$ the remainders are unbounded in $R$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) is clear. (ii) For $R<R'$, $\|\sum_{R<r\le R'}M_r\|\le\limsup_k(\|\mathcal R^{(k)}_R\|+\|\mathcal R^{(k)}_{R'}\|)$, so the series is Cauchy. $\limsup_k\|\mathcal S^{(k)}-\sum_{r\le R}M_r\|\le\limsup_k\|\mathcal R_R^{(k)}\|$; let $R\to\infty$. (iii) Dominated convergence for series. (iv) The term of order $r$ is $(-g)^r\frac{\Gamma(2r+\frac12)}{\sqrt\pi\,r!}$, of modulus tending to $\infty$, and it is the difference of two consecutive remainders.
+\end{proof}
+\noindent\emph{Used:} the triangle inequality, dominated convergence. \emph{Reading.} For a gauge theory at weak coupling (iii) is the useful form and (SC3) is not. If the coupling at the $j$th scale from the cutoff is $g_j^2\sim\frac cj$, as asymptotic freedom predicts, then remainders of order $g_j^2$ do not sum and remainders of order $g_j^4$ do. So \emph{one} order has to be exact at each scale, and the next has to be bounded uniformly. The scales near the box, where $g_j$ is not small, are not covered. Uniformity in the shell means one bound for all $m$ and all $k$; finiteness for each $m$ is not enough.
+
+\paragraph{4. Poles and powers.} For a continuous $\mathcal E$ on $(0,\infty)$ let $\mathcal Z(s)=\int_0^\infty\mathcal E(\epsilon)\,\epsilon^{s-1}d\epsilon$, convergent for $\sigma_*<\Re s<\sigma^*$.
+\begin{theorem}[Residues with a grading]\label{gz:mellin}
+Let $\mathcal Z$ continue meromorphically to $\Re s>-r-2\delta$, $\delta>0$, without poles in $-r-\delta\le\Re s<-r$, and let $|\mathcal Z(x+iy)|\le C(1+|y|)^{-2}$ for $x\ge-r-\delta$, $x\le c$ with one $c\in(\sigma_*,\sigma^*)$, and large $|y|$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item As $\epsilon\to0$
+\[
+\mathcal E(\epsilon)=\sum_{-r\le\Re s_j\le\sigma_*}\operatorname{Res}_{s=s_j}\big(\mathcal Z(s)\epsilon^{-s}\big)+O(\epsilon^{r+\delta}) .
+\]
+\item A pole of order $q$ at $s_j$ contributes $\epsilon^{-s_j}\sum_{l<q}c_{-l-1}\frac{(-\log\epsilon)^l}{l!}$, $c_i$ the Laurent coefficients. This is not identically $0$, and contributions of different poles are linearly independent. So the level $\epsilon^{-s_j}$ is present if and only if $\mathcal Z$ has a pole at $s_j$: for a quotient, if and only if $\operatorname{ord}_{s_j}(\text{numerator})<\operatorname{ord}_{s_j}(\text{denominator})$.
+\item If $\mathcal E(a)=\frac{a^2}{\log(1/a)}$ for small $a$, then $\mathcal Z$ has a logarithmic branch point at $s=-2$ and no pole there.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By Mellin inversion $\mathcal E(\epsilon)=\frac1{2\pi i}\int_{\Re s=c}\mathcal Z(s)\epsilon^{-s}ds$. Shift the line to $\Re s=-r-\delta$. The decay in $y$ removes the horizontal parts and leaves finitely many poles, and the last integral is at most $C'\epsilon^{r+\delta}$. (ii) Multiply the Laurent series with $\epsilon^{-s}=\epsilon^{-s_j}\sum_l\frac{(-\log\epsilon)^l}{l!}(s-s_j)^l$. The coefficient of $(\log\epsilon)^{q-1}$ is $c_{-q}\ne0$ up to a factor. The functions $\epsilon^{-s_j}(\log\epsilon)^l$ are linearly independent. (iii) With $a=e^{-u}$ and a cut at $a=\frac12$ the integral is $\int_{\log2}^\infty e^{-(s+2)u}\frac{du}u=-\log(s+2)+{}$an entire function. The part $a>\frac12$ is regular at $s=-2$.
+\end{proof}
+\noindent\emph{Used:} Mellin inversion, Cauchy's theorem. \emph{Corrections to the proposal.}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item The sum runs over $\Re s_j\ge-r$ and not over $\Re s_j\le r$: small $\epsilon$ belongs to poles on the \emph{left}, and the power is $-s_j$. For $\mathcal E=\frac1{1+\epsilon}$, $\mathcal Z=\frac\pi{\sin\pi s}$ with poles at $0,-1,-2,\dots$; the condition $\Re s_j\le r$ selects all of them for every $r\ge0$, so it cuts nothing off.
+\item The multiplicity defect has to be \emph{negative}. If it is $0$ there is no pole and the term is absent.
+\item The residue of $\mathcal Z$ need not be nonzero. For $\mathcal Z=(s+2)^{-2}$ it is $0$, and the term is $\epsilon^2\log\frac1\epsilon$.
+\item Decay of $\mathcal Z$ in the strip has to be assumed. Without it the shift of the line and the remainder are not justified.
+\end{enumerate}
+\emph{The consequence for four dimensions.} The proposal keeps the strata $a^2$, $a^2g^2$ and $a^4$ apart, and this is right. But if $g^2$ is the running coupling at the cutoff, $g^2(a)\sim\frac1{\log(1/a)}$, then by (iii) the stratum $a^2g^2$ is \emph{not} the residue of an isolated pole. The hypothesis of the proposition fails exactly there. One has to keep $g$ as a second variable, take poles in $a$ at fixed $g$, and bound the coefficients uniformly in $g$. As the proposal says, any coincidence of zeros and poles has to be proved from the measure.
+
+\paragraph{5. Ledger.} \emph{Proved, no premise:} Proposition~\ref{gz:vev}, Theorems~\ref{gz:pass}, \ref{gz:mellin}. \emph{Disproved:} (SC1) with (SC2) as a criterion for the limit; the ranges and signs in (a) to (c). \emph{Reported only:} asymptotic freedom, $g_j^2\sim\frac cj$. \emph{Open, unchanged:} (Fo) of \S\ref{ff:sec}; $\mathfrak M(A)>0$ on $\R^4$. No result of this section bears on them directly. It says which form of remainder bound would be enough. The examples are in \texttt{mellin-and-truncation.py}.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix
