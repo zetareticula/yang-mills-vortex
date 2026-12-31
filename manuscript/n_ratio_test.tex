@@ -1,0 +1,70 @@
+\subsection{A numerical test of the ratio, and the irrelevant sector in linear order}\label{rn:sec}
+\hdl{iii}{For $SU(2)$ the ratio that decides (Fo) in the box is measured at three spacings and shows no decrease. The contraction of the irrelevant sector is proved in the Gaussian reference, with the factor $L^{-2}$ per step.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard asked for the test of \eqref{fq:Q} on small lattices, and supplied a simulation script, a conditional theorem on the area law, and a derivation of the shell recursion from the exact Wilson integration, which ends with the request to prove the estimate for the irrelevant sector. No.~1 is \textbf{numerical} and proves nothing. No.~2 is a proof, in linear order and for quadratic perturbations. No.~3 reviews the derivation.
+
+\paragraph{1. The ratio, measured} (NUMERICAL, $SU(2)$, Wilson action). The torus is $2\times4\times2\times2$ in units of the box, the Polyakov loops have length $2$, and the direction of the distance has length $4$. Heat bath with overrelaxation, slab averages in the way of L\"uscher and Weisz, one-link integration for distances of at least two spacings (\texttt{polyakov-ratio.c}).
+
+\emph{Checks of the program.} At $\beta=0.5$ the plaquette is $0.1233(5)$, against $\frac{I_2}{I_1}=0.1237$ in leading order, and $\mathsf G$ at distance one is $5.2(3.0)\cdot10^{-5}$ against $5.9\cdot10^{-5}$. At $\beta=2.2$ on $4\times8\times4\times4$ the slab averages and the direct average agree at three distances.
+
+\emph{The couplings.} The box is defined by $D_3=\frac1{45}$. For the box of $2$ spacings this gives $\beta_1=1.27(2)$ (\S\ref{rg:sec}). For $4$ and $8$ spacings $D_3$ was not computed. The couplings are chosen so that the box has about the same size in units of the string tension, $2^ka\sqrt\sigma\approx2.1$ to $2.2$, with published values of $a\sqrt\sigma$ at $\beta=2.2$ and $2.4$. This is a proxy and not the definition. The dependence on $\beta$ is shown.
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+box in spacings & $\beta$ & $\mathsf G(\frac12)/\mathsf G(\frac14)$ & $\mathsf G(1)/\mathsf G(\frac12)$ & bound on $\mathsf E(2)$ from $(\frac12,1)$\\
+\midrule
+$2$ & $1.27$ & -- & $9.12(5)\cdot10^{-3}$ & $9.40(1)$\\
+$4$ & $2.10$ & $2.42(1)\cdot10^{-2}$ & $1.7(1)\cdot10^{-3}$ & $12.7(1)$\\
+$4$ & $2.15$ & $3.83(2)\cdot10^{-2}$ & $5.6(5)\cdot10^{-3}$ & $10.4(2)$\\
+$8$ & $2.40$ & $3.42(2)\cdot10^{-2}$ & $8.0(1.4)\cdot10^{-3}$ & $9.7(3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Runs with slabs of two and of four spacings at $\beta=2.15$ differ by up to about three of the quoted errors, so the true errors may be two to three times larger; all runs are in \texttt{polyakov-ratio-results.txt}. \emph{Reading.} From a box of $2$ to one of $8$ spacings the ratio $\mathsf G(1)/\mathsf G(\frac12)$ stays between $5\cdot10^{-3}$ and $10^{-2}$ at the matched couplings, while $\mathsf G$ itself is not normalized and changes. There is no sign of a decrease with the spacing. The ratio is sensitive to the size of the box: at $4$ spacings a change of $\beta$ by $0.05$ changes it by a factor $3$. So within the uncertainty of the matching the data agree with \eqref{fq:Q}, with an energy bound $\mathsf E(2)\approx10$ in units of the box.
+
+\emph{Limits.} Three spacings, one group, a proxy for the trajectory, statistical errors only. It cannot replace \eqref{fq:Q}, which concerns $k\to\infty$.
+
+\emph{The supplied script.} It cannot be used for this purpose. (a) It uses the sum of products of the components of link and staple, which is the trace of $US^\dagger$ and not of $US$. (b) Links of different directions at sites of one parity are updated together, although they can share a plaquette, which violates detailed balance. (c) The weight contains $\frac\beta2$ where the Wilson weight for normalized traces has $\beta$. Run with its own update routine, on a $4^4$ lattice and with step sizes $1$ and $0.5$, it returns the plaquette $-0.002(2)$ at $\beta=0.5$ and $-0.005(4)$ at $\beta=2.2$. It also measures Wilson loops at fixed lattice size and not Polyakov loops at fixed $D_3$.
+
+\paragraph{2. The irrelevant sector in the Gaussian reference.} Let $A$ be a real lattice gauge field on a torus with sides divisible by $L$, in four dimensions, $K\ge0$ a symmetric gauge-invariant quadratic form, and $Q$ the linear block average: for a coarse link $c=(y,y+Le_\mu)$
+\[
+(QA)(c)=L^{-4}\sum_{x\in\text{block}(y)}\ \sum_{i=0}^{L-1}A(x+ie_\mu,\mu) .
+\]
+Let $A_V$ be a minimizer of $\frac12\langle A,KA\rangle$ under $QA=V$, and $\frac12\langle V,K'V\rangle$ the minimum. For the Gaussian weight with $K$, integration over the fluctuation at fixed $V$ gives the action $\frac12\langle V,K'V\rangle$.
+\begin{theorem}[Contraction by $L^{-2}$]\label{rn:irr}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $KA_V=Q^TK'V$, and $\|QQ^T\|=L^{-2}$, in every volume.
+\item Let $H(A)=\langle A,RA\rangle$ with $|\langle A,RA\rangle|\le b\,\|KA\|^2$ for all $A$. The linearized step sends $H$ to $H'(V)=\langle A_V,RA_V\rangle+\mathrm{const}$, and
+\[
+|\langle A_V,RA_V\rangle|\ \le\ L^{-2}\,b\,\|K'V\|^2 .
+\]
+\item After $m$ steps, with $K_m$ the reference action after $m$ steps, the perturbation is at most $L^{-2m}\,b\,\|K_mV\|^2$. If $R=KBK$, then $R_m=K_mB_mK_m$ exactly, with $B_{m+1}=QB_mQ^T$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) The minimum condition is $KA_V=Q^T\lambda$, and $\lambda$ is the gradient of the minimum with respect to $V$, which is $K'V$. The constraint can be met, because $Q$ is onto. The entries of $Q$ are $\ge0$. The coefficients of one coarse link sum to $L$. A fine link in direction $\mu$ occurs in at most $L$ of the straight sums, so the coefficients at one fine link sum to $L\cdot L^{-4}=L^{-3}$. By Schur's test $\|Q\|^2\le L\cdot L^{-3}=L^{-2}$. For $V=1$ on the links of one direction equality holds. (ii) By \eqref{rn:lin} below the linearized step is the conditional expectation of $H(A_V+\zeta)$, where $\zeta$ is Gaussian of mean $0$ and independent of $V$; the mixed term vanishes. Now
+\[
+|\langle A_V,RA_V\rangle|\le b\|KA_V\|^2=b\,\langle K'V,QQ^TK'V\rangle\le bL^{-2}\|K'V\|^2 .
+\]
+(iii) Iterate (ii) with $K_m$ in place of $K$; and $\langle A_V,KBKA_V\rangle=\langle K'V,QBQ^TK'V\rangle$.
+\end{proof}
+\noindent\emph{Used:} the Euler--Lagrange equation, Schur's test. \emph{Which $R$ are covered.} In momentum space $K\sim p^2$ on transverse fields. A gauge-invariant $R$, translation invariant and hypercubic, with a short range, is $c\,K$ plus a term that vanishes like $p^4$: in second order in $p$ the only invariant is $\sum F_{\mu\nu}^2$. So after the marginal part $cK$ is taken out, the hypothesis holds. The gain $L^{-2}=L^{4-6}$ is that of operators of dimension six, in agreement with Theorem~\ref{cs:dim}. The constant is $1$, there is no condition on $L$ and none on the volume. The identities of (i) and (iii) were checked on $4^4$ with $L=2$ (\texttt{linear-irrelevant.py}).
+
+\emph{What is not covered.} Perturbations of higher degree in $A$, a background that is not flat, and the nonlinear map. The comparison of $\|K'V\|^2$ with a norm on polymers is not addressed either. So this is the estimate (26) of the proposal at the free point and in linear order, and not for the Wilson block map.
+
+\paragraph{3. The recursion from the exact integration.} With $\mathfrak I[V]=-\log\int e^{-V}d\mu$ the proposal uses
+\begin{equation}\label{rn:lin}
+\mathfrak I[S+H]-\mathfrak I[S]=\mathbb E_SH-\int_0^1(1-t)\operatorname{Var}_t(H)\,dt .
+\end{equation}
+This is exact and correct, and so are the first two derivatives and the Duhamel formula built on it. Four points need a change.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{The cluster norm.} If $\sum_{Y\ni b}|z(Y)|e^{a|Y|}\le\eta$, the criterion of Koteck\'y and Preiss with the weight $e^{a'|Y|}$ kept needs $\eta\le a-a'$. So the bound holds for $a'\le a-\eta$ and not for every $a'<a$.
+\item \emph{A reversed inequality.} $\|W^{(r)}\|\le\sum_{|\alpha|=r}|\kappa_\alpha|\,\|\boldsymbol\eta^\alpha\|$ is the triangle inequality. The proposal uses the other direction, which fails if terms cancel. The conclusion (SC1) can be kept if the Cauchy estimate is applied to the majorant series, with absolute values of all activities.
+\item \emph{(SC3) and the threshold.} The expansion in $g$ converges only at a fixed large-field threshold. There is no conflict with Theorem~\ref{gz:pass}(iv), but the coefficients then depend on the threshold, which moves with $g_m$.
+\item \emph{Two loops.} A remainder of order $g^4$ in the action is of order $g^2$ in $\frac1{g^2}$. Its marginal part sums to $\log k$ by Theorem~\ref{dh:marg}. So (24) of the proposal is enough for the irrelevant sector and not for the coupling. The marginal part of order $g^4$ has to be computed as well, and the remainder must be of order $g^6$.
+\end{enumerate}
+The source of the activity bounds is a manuscript that was not available here. Its hypotheses are used as stated in the proposal, and by the proposal's own list three of them are open.
+
+\paragraph{4. The conditional theorem on the area law.} It is correct, and it is Theorem~\ref{oa:thm} with the hypotheses made explicit. One hypothesis can be dropped: the static potential exists and is concave, because $-\frac1T\log w(R,T)$ does not increase in $T$, and limits of concave functions are concave. Here the hypotheses are proved, and so is the first of its three obligations, a tension bounded below uniformly in units of the box (Theorem~\ref{rt2:thm}).
+
+\paragraph{5. Ledger.} \emph{Proved, no premise:} Theorem~\ref{rn:irr}. \emph{Numerical:} no.~1. \emph{Open:} \eqref{fq:Q} for $k\to\infty$; the irrelevant sector for the nonlinear Wilson map; (R2); $\mathfrak M(A)>0$ on $\R^4$. \emph{Reported only:} the values of $a\sqrt\sigma$; the activity bounds.
+\renewcommand{\qedsymbol}{\openbox}

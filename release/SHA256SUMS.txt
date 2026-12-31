@@ -1,3 +1,3 @@
-9c47f8fea2e9dd89cb566c9f654354c1a2c256c8b4721b2d6062ee6c126c7a24  yang-mills-v35-r37-flat.tex
+c73d6d549a9ea03908c748343a603bb7d484f5800b4ea1096ea503e34d387592  yang-mills-v35-r37-flat.tex
 245284c72b32f4ba53cf640b9e920b697efc0633c6c24240daec62e4fbd235b7  yang-mills-v35-r37-working-notes.pdf
-52921519eb3f209d4f8665d919d25f04ae228f1758d1a1dadacfe6cbeb6ff56e  yang-mills-v35-r37.pdf
+36e8f4dbea6e88ab48f57d609a84f48cf81e75aea76bad6dadb832a2ca3cc07d  yang-mills-v35-r37.pdf

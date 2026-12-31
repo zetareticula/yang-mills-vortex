@@ -21,3 +21,5 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - intertwining-and-graphs.py: random-matrix test of the resolvent and edge bounds, and examples for graphs, Section 20.91.
 - duhamel-marginal.py: growth of source errors in a marginal coupling, and tests of the closure bounds, Section 20.92.
 - flux-tension-check.py: exact test of the bounds between tension and flux energy in three-dimensional Z2 gauge theory, Section 20.93.
+- polyakov-ratio.c, polyakov-ratio-results.txt: SU(2) simulation of two Polyakov loops with slab averages, and its results, Section 20.94. Usage in the first lines of the source.
+- linear-irrelevant.py: exact check of the contraction of the irrelevant sector in the Gaussian reference, Section 20.94.
