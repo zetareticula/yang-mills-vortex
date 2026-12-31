@@ -20,3 +20,4 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - mellin-and-truncation.py: examples for the truncation and pole criteria, Section 20.90.
 - intertwining-and-graphs.py: random-matrix test of the resolvent and edge bounds, and examples for graphs, Section 20.91.
 - duhamel-marginal.py: growth of source errors in a marginal coupling, and tests of the closure bounds, Section 20.92.
+- flux-tension-check.py: exact test of the bounds between tension and flux energy in three-dimensional Z2 gauge theory, Section 20.93.

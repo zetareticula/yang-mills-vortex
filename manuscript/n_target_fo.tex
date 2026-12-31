@@ -1,0 +1,79 @@
+\subsection{The condition (Fo) as one number of the box}\label{fq:sec}
+\hdl{iii}{In the box the string tension and the energy of one unit of flux bound each other, uniformly in the spacing. Both are finite if one ratio of Polyakov loops does not vanish.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote This section attacks (Fo) of \S\ref{ff:sec}, the upper bound on the static force at one distance. It is not proved. It is reduced to one ratio of two correlations on the box that defines $\beta_k$, in which the self-energies of the charges are expected to cancel. And Theorem~\ref{ff:up} is improved: for the box itself the constants are explicit, no large torus and no recursion are needed, and the bound goes in both directions. $N$ is prime, $\beta=\beta_k$, lengths in units of the box.
+
+\paragraph{1. The geometry.} Direction $1$ has the length $\ell\in\{1,2,4,\dots\}$, direction $2$ the length $M$, dyadic and large, and directions $3$, $4$ the length $2$. Let $P(r)$ be the normalized trace of the Polyakov loop in direction $1$ at distance $r$ in direction $2$, and
+\[
+\mathsf G_M(\ell)=\big\langle P(0)\,\overline{P(M/2)}\big\rangle_{\ell\times M\times2\times2},\qquad \mathsf e_M(\ell)=-\frac2M\log\mathsf G_M(\ell)\ \ge0 .
+\]
+Take direction $1$ as time. Let $V_M$ be the lowest energy above the vacuum of the torus $M\times2\times2$ in the presence of two static charges at distance $\frac M2$, and $\sigma_M=\frac{2V_M}M$. Put
+\[
+\sigma^\square=\limsup_{M\to\infty}\sigma_M,\qquad \mathsf E(\ell)=\limsup_{M\to\infty}\mathsf e_M(\ell) .
+\]
+\begin{lemma}[Thermal weight per length]\label{fq:dens}
+Let $x_M(\ell)$ be the thermal weight of the excited states without charges on $M\times2\times2$ at time $\ell\ge1$. Then $\log(1+x_M(\ell))\le0.0113\,\ell M$.
+\end{lemma}
+\begin{proof}
+Let $f(\vec B)=\log Z(\vec B)/|\vec B|$. It does not increase if a side is lengthened (proof of Theorem~\ref{vo:thm}). One doubling of a side $s$ lowers it by $\frac{\mathsf D}{2|\vec B|}$ with $\mathsf D=2\log(1+x(s))-\log(1+x(2s))\le2\log(1+x(s))\le0.0225$, by Lemma~\ref{vo:X} and the induction in the proof of Theorem~\ref{vo:thm}, if $s\ge1$ is dyadic and the transverse sides are dyadic, at least $2$ and at most $2s$. Start with $1\times2^3$, of volume $8$, and always double a shortest side. Then this condition holds at every step, and the total loss down to the limit $\varphi$ is at most $\sum_{i\ge0}\frac{0.0225}{16\cdot2^i}<0.00282$. By monotonicity $f(\ell\times M\times2\times2)\le f(1\times2^3)$, and $f\ge\varphi$ for all tori, also for infinite time. So $\log(1+x_M(\ell))\le\ell\cdot4M\,(f(1\times2^3)-\varphi)\le0.0113\,\ell M$.
+\end{proof}
+\begin{theorem}[Tension and flux energy bound each other]\label{fq:main}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For $1\le\ell_1<\ell_2$ and every $k$
+\[
+\frac{\mathsf E(\ell_2)}{\ell_2}-0.023\ \le\ \sigma^\square\ \le\ \frac{\mathsf E(\ell_2)-\liminf_M\mathsf e_M(\ell_1)}{\ell_2-\ell_1}+\frac{0.023\,\ell_1}{\ell_2-\ell_1} .
+\]
+In particular $\ \tfrac12\mathsf E(2)-0.023\le\sigma^\square\le\mathsf E(2)+0.023$.
+\item On the spatial torus with the sides $2,2,2$ there is a state with nonzero electric flux and energy at most $\mathsf E(2)\le2\sigma^\square+0.046$ above the vacuum.
+\item $\sigma^\square\le F^\square(r)$ for every dyadic $r$, where $F^\square(r)=\limsup_M\frac{V^W_M(2r)-V^W_M(r)}r$ is the force from Wilson loops in the geometry $\infty\times M\times2\times2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $\widetilde{\mathsf T}P_q$ be the transfer operator in direction $1$ with the two charges (proof of Theorem~\ref{cp:area}), $\lambda_0$ the largest eigenvalue without charges, and $g(\ell)=\lambda_0^{-\ell}\Tr(\widetilde{\mathsf T}^\ell P_q)$. Then
+\begin{equation}\label{fq:g}
+g(\ell)=N^2\,\mathsf G_M(\ell)\,\big(1+x_M(\ell)\big),
+\end{equation}
+and $g(\ell)=\sum_je^{-\ell V_j}$ with $V_0=V_M$. So $g(\ell)\ge e^{-\ell V_M}$, and since $V_j\ge V_M$
+\begin{equation}\label{fq:conv}
+g(\ell_2)\le e^{-(\ell_2-\ell_1)V_M}\,g(\ell_1).
+\end{equation}
+The first inequality with \eqref{fq:g} gives $\ell V_M\ge\frac M2\mathsf e_M(\ell)-\log N^2-0.0113\,\ell M$. The second gives $(\ell_2-\ell_1)V_M\le\frac M2(\mathsf e_M(\ell_2)-\mathsf e_M(\ell_1))+0.0113\,\ell_1M$, as $\log(1+x_M(\ell_2))\ge0$ and $N^2$ cancels. Divide by $\frac M2$ and let $M\to\infty$. For the last claim use $\ell_1=1$, $\ell_2=2$ and $\mathsf e_M\ge0$.
+
+(ii) Take direction $2$ as time, with the spatial torus $\ell\times2\times2$, $\ell=2$. $P$ changes the electric flux along direction $1$ by one unit. So in one of the two halves of length $\frac M2$ the flux is not $0$. If $E$ is the lowest energy with nonzero flux, then $\mathsf G_M\le2N^2e^{-EM/2}(1+x(\frac M2))$, since $|\Tr(AX)|\le\|A\|\Tr|X|$ and $|P|\le1$. Hence $E\le\liminf_M\mathsf e_M(2)$.
+
+(iii) $V_M\le V_M^W(\frac M2)$, since a state that is seen by the loop has energy at least $V_M$. $V_M^W$ is concave on $[0,\frac M2]$ by Lemma~\ref{oa:rp} on the torus. So $V_M^W(\frac M2)\le V_M^W(r)+\frac M2\cdot\frac{V_M^W(2r)-V_M^W(r)}r$ for $2r\le\frac M2$. At fixed $k$ the first term is bounded in $M$. Divide by $\frac M2$.
+\end{proof}
+\noindent\emph{Used:} Theorem~\ref{vo:thm}, Lemmas~\ref{vo:X}, \ref{oa:rp}, the proof of Theorem~\ref{cp:area}, the center symmetry. \emph{Exact test.} In three-dimensional $\Z_2$ gauge theory, solved through its dual Ising model on cross-sections up to $7\times2$ and $5\times3$ at three couplings, both inequalities and the concavity behind them hold in all cases (\texttt{flux-tension-check.py}).
+
+\paragraph{2. One ratio.} Let now $M=\infty$, $\ell=2$, and $\mathsf G(r)=\langle P(0)\overline{P(r)}\rangle$ on $2\times\infty\times2\times2$, with direction $2$ as time.
+\begin{theorem}[One ratio decides]\label{fq:ratio}
+$\log\mathsf G$ is convex, and for $0\le r_1<r_2$
+\[
+\mathsf E(2)\ \le\ \frac1{r_2-r_1}\log\frac{\mathsf G(r_1)}{\mathsf G(r_2)} .
+\]
+So if along a subsequence
+\begin{equation}\label{fq:Q}
+\frac{\mathsf G_k(r_2)}{\mathsf G_k(r_1)}\ \ge\ c>0
+\end{equation}
+for one pair $r_1<r_2$ of dyadic distances in units of the box, then, uniformly along it, the tension $\sigma^\square$ is at most $\frac{\log(1/c)}{r_2-r_1}+0.023$, and on the torus $2\times2\times2$ there is a flux state of energy at most $\frac{\log(1/c)}{r_2-r_1}$. In particular case \textup{(I)} of Theorem~\ref{ak:dich} holds.
+\end{theorem}
+\begin{proof}
+$\mathsf G(r)=\langle\overline P\Omega,\mathsf T'^{\,r}\,\overline P\Omega\rangle=\int e^{-rE}d\varrho(E)$, which is log-convex. For $r\ge r_2$, $\mathsf G(r)\ge\mathsf G(r_2)\big(\frac{\mathsf G(r_2)}{\mathsf G(r_1)}\big)^{\frac{r-r_2}{r_2-r_1}}$. On the periodic torus the part with the vacuum in one half gives $\mathsf G_M(2)\ge\mathsf G(\frac M2)/(1+x(M))$. So $\mathsf E(2)$ is at most the stated rate. The rest is Theorem~\ref{fq:main}. A state of energy at most $C$ gives the measure $\rho_k$ of Theorem~\ref{ak:dich} an atom of weight at least $e^{-C}$ at finite energy, and this excludes case (II).
+\end{proof}
+\noindent\emph{Used:} the spectral theorem, Theorems~\ref{fq:main}, \ref{ak:dich}. $\mathsf G_k(r)$ itself tends to $0$ with the spacing, because each loop carries a self-energy. For $r_1>0$ this factor is expected to be the same for $r_1$ and $r_2$ and to cancel in \eqref{fq:Q}. So no renormalization has to be chosen. The implication itself does not use this. The condition is sufficient; that it is necessary is not claimed.
+\begin{corollary}[What a failure would mean]\label{fq:fail}
+If case \textup{(II)} of Theorem~\ref{ak:dich} holds along a subsequence, then along it $\sigma^\square_k\to\infty$, $F_k^\square(r)\to\infty$ for every $r$, and $\mathsf G_k(r_2)/\mathsf G_k(r_1)\to0$ for all $r_1<r_2$. At the same time $D_3(\beta_k;2^{-j}\text{ box})>\frac1{45}$ for every $j\ge1$ and every $k\ge j+1$: no smaller box is good.
+\end{corollary}
+\begin{proof}
+In case (II) all energies on $2\times2\times2$ tend to $\infty$, so $\mathsf E(2)\to\infty$ by Theorem~\ref{fq:main}(ii), and the bounds of Theorems~\ref{fq:main} and \ref{fq:ratio} give the three limits. For the last sentence: $\beta_{k-j}<\beta_k$ is the \emph{largest} coupling with $D_3(\cdot\,;2^{k-j})\le\frac1{45}$ (Theorem~\ref{rt2:thm}).
+\end{proof}
+\noindent So a failure is not a theory that is pure noise at all scales up to the box. If it were, a smaller box would be good. It would be a theory in which flux becomes infinitely heavy in units of the box, while thermal weight at least $e^{1/90}-1$ is present in every smaller box. Asymptotic freedom says that this does not happen. It is not excluded here.
+
+\paragraph{3. How far this is from (Fo).} (Fo) was stated for the infinite-volume force. The present geometry has two short sides of two boxes.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item For the purpose of (Fo), a flux state of finite energy, the version in the box is as good: Theorem~\ref{fq:main}(ii) gives the state on the box itself.
+\item That $\sigma^\square$ and the infinite-volume tension $\sigma_k$ are comparable is not proved.
+\item \eqref{fq:Q} concerns one compact geometry and one distance of order $1$, at a coupling that is not small at this distance. By concavity it may be replaced by the force at a smaller distance $\epsilon$, where the coupling is small, at the price of a larger constant (Theorem~\ref{ff:low}, first inequality for $F$). But at each fixed $\epsilon$ there are still $2^k\epsilon$ lattice steps, and the control of the flow between them is (R2) of \S\ref{ct2:sec}.
+\end{enumerate}
+
+\paragraph{4. Ledger.} \emph{Proved, on the premises of Theorem~\ref{rt2:thm}:} Lemma~\ref{fq:dens}, Theorems~\ref{fq:main}, \ref{fq:ratio} (an implication), Corollary~\ref{fq:fail}. \emph{Open:} \eqref{fq:Q} for one pair; (Fo) in infinite volume; $\mathfrak M(A)>0$ on $\R^4$; (R2). \emph{Reported only:} the expectation from asymptotic freedom.
+\renewcommand{\qedsymbol}{\openbox}
