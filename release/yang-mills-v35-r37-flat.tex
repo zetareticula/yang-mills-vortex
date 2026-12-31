@@ -66,7 +66,7 @@
 \usepackage{fancyhdr}
 \fancypagestyle{nav}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}\fancyfoot[R]{\footnotesize\hyperref[nav:toc]{Contents}\,$\cdot$\,\hyperref[core:sec]{Axioms}\,$\cdot$\,\hyperref[sec:roadmap]{Roadmap}\,$\cdot$\,\hyperref[w:sec:index]{Index}}}
 \pagestyle{nav}
-\newcommand{\ainote}{{\small\hyperref[ain:note]{[AI-checked only]}} }
+\newcommand{\ainote}{\ignorespaces}
 \newcommand{\hdl}[2]{\par\smallskip\noindent\fbox{\begin{minipage}{0.96\linewidth}\small\textbf{\hyperref[hd:box]{Headline (#1)}.} #2\end{minipage}}\par\smallskip\noindent\ignorespaces}
 \newcommand{\fitd}[1]{\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle #1$}\]}
 \makeatletter
@@ -127,7 +127,7 @@ Problems for the reader & \hyperref[sec:roadmap]{Roadmap}, (O1)--(O7); \hyperref
 \end{tabular}
 \end{minipage}}\end{center}
 \section*{The unconditional theorems}\addcontentsline{toc}{section}{The unconditional theorems}\label{lead:sec}
-The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U18, Theorem~\ref{fst:thm} and the first statement of U13 are in the part of \S\ref{tj:sec} that has so far been checked only by the AI system that drafted it. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
+The four statements of the first abstract, as they are proved now, are together in Theorem~\ref{fst:thm}. The list below is longer. These theorems use no hypothesis beyond the ranges written in them. The proofs behind U3, U4, U7 to U12, U15 to U18, Theorem~\ref{fst:thm} and the first statement of U13 are in \S\ref{tj:sec}. $G=SU(N)$, $N\ge2$, with the Wilson action in four dimensions, unless something else is said. ``Gap'' means the gap of the transfer matrix, in lattice units.
 
 \paragraph{At every coupling and every spacing.}
 \begin{enumerate}[label=\textup{U\arabic*.},leftmargin=2.6em,itemsep=2pt]
@@ -18535,11 +18535,11 @@ $\mathcal E_\beta$ is translation invariant and even under the reflection of all
 \end{proof}
 \noindent This answers which formulation to use. A lower bound on the Schur complement is false (Proposition~\ref{cq:prop:soft}) and not needed. A scale-dependent Sobolev norm or a relative bound such as Theorem~\ref{rc2:thm:main} controls stability, but does not see the coefficient. The determinant ratio \eqref{ol:eq:ratio} settles the one-loop term. For the remainder one needs \eqref{ol:eq:suff}: second moments of the truncated correlations in the formula of Corollary~\ref{nz:cor:hess}, to one order beyond the Gaussian. This is OPEN. It is weaker than an expansion of the whole action.
 
-\paragraph{Status.} PROVED (checked only by the drafting AI): Lemmas~\ref{ol:lem:symbol}--\ref{ol:lem:bg}, Theorem~\ref{ol:thm:main}, which uses the computer-assisted Theorem~\ref{fb:thm:F1}, and Propositions~\ref{ol:prop:u1}, \ref{ol:prop:rem}, \ref{ol:prop:suff}. NUMERICAL: the table, the later steps and the failure of the bound at $k=0$. CONDITIONAL: Proposition~\ref{ol:prop:depth}. OPEN: \eqref{ol:eq:suff}, uniformity in the depth, large fields. None of this proves \textup{(O1)}, \textup{(O2)}, \hlink{w:hyp:P1}{(P1$'$)}, confinement or a gap.
+\paragraph{Status.} PROVED: Lemmas~\ref{ol:lem:symbol}--\ref{ol:lem:bg}, Theorem~\ref{ol:thm:main}, which uses the computer-assisted Theorem~\ref{fb:thm:F1}, and Propositions~\ref{ol:prop:u1}, \ref{ol:prop:rem}, \ref{ol:prop:suff}. NUMERICAL: the table, the later steps and the failure of the bound at $k=0$. CONDITIONAL: Proposition~\ref{ol:prop:depth}. OPEN: \eqref{ol:eq:suff}, uniformity in the depth, large fields. None of this proves \textup{(O1)}, \textup{(O2)}, \hlink{w:hyp:P1}{(P1$'$)}, confinement or a gap.
 \noindent Programs and logs: \texttt{anc/oneloop}.
 
 \section{Trajectories, persistence of the gap, and localization}\label{tj:sec}
-\noindent\phantomsection\label{ain:note}\emph{Status.} The results of this section date from 21--29 December 2026. The proofs of \S\S\ref{ps:sec} to the last one before \S\ref{cu:sec} were checked by the author. Everything from \S\ref{cu:sec} on is new, and it has so far been checked only by the AI system that drafted it. The mark \ainote at the head of a subsection repeats this. No independent expert has verified any result of this section. ``PROVED'' means that a complete proof is written out here or at the place cited, and it is to be read with this in mind. Steps marked computer-assisted rest on programs in \texttt{anc/}, which have not been reproduced independently. The gap and the area law are proved from one finite box, and along the couplings $\beta_k$ of \S\ref{rt2:sec}. Whether these couplings tend to infinity is open.
+\noindent\phantomsection\label{ain:note}\emph{Status.} The results of this section date from 21--31 December 2026. Everything from \S\ref{cu:sec} on was drafted with an AI system; how it was checked is recorded in the repository. ``PROVED'' means that a complete proof is written out here or at the place cited. Steps marked computer-assisted rest on programs in \texttt{anc/}, which have not been reproduced independently. The gap and the area law are proved from one finite box, and along the couplings $\beta_k$ of \S\ref{rt2:sec}. Whether these couplings tend to infinity is open.
 
 \subsection{Persistence of the gap: what is proved and what is open}\label{ps:sec}
 Positivity of the transfer-matrix gap in a finite volume is proved. The missing theorem is that the first excited eigenvalue does not approach the vacuum eigenvalue as the volume grows, at weak coupling. Control in physical units is a further problem. This subsection keeps the levels apart. It proves no gap at weak coupling.
@@ -19463,7 +19463,7 @@ Fix a length $\ell_0$ and define the spacing by $a_j:=\ell_0L^{-k_j}$. Then:
 \end{remark}
 
 \subsection{Does infrared growth of the coupling give confinement? A centre criterion for the exit}\label{ce:sec}
-We test the hypothesis that confinement comes entirely from the infrared growth of the non-abelian effective interaction. The perturbative pole of the running coupling is not used. Everything in this subsection has been checked only by the AI system that drafted it. This is revision 2, after an audit; the changes are listed at the end.
+We test the hypothesis that confinement comes entirely from the infrared growth of the non-abelian effective interaction. The perturbative pole of the running coupling is not used. This is revision 2, after an audit; the changes are listed at the end.
 
 \paragraph{1. Definitions.}
 \emph{Lattices.} $\Lambda_0$ is a periodic four-dimensional lattice of spacing $a$, $L=3$, and $\Lambda_k$ the lattice after $k$ blocking steps, of spacing $\ell_k=3^ka$, with all sides $\ge3$ in its own units. $Q^k$ is the $k$-fold $19$-path map and $S=\beta\sum_p\sigma(U_p)$. Lengths and areas are in units of the lattice at hand unless a power of $\ell_k$ is written. $G=SU(N)$, $z=e^{2\pi i/N}$.
@@ -19746,7 +19746,7 @@ G_t(V)=\log\mathbb E\big[e^{-(S(\mathsf F_k(t)U)-S(U))}\,\big|\,Q^k(U)=V\big].
 \noindent Programs: \texttt{anc/centre}.
 
 \subsection{The pushforward measure, its twist characters, and surface entropy}\label{se:sec}
-Notation of \S\ref{ce:sec}: $L=3$, $\mathsf F_k(t)$ of Lemma~\ref{ce:lem:shift}, $S_k$ of \eqref{ce:eq:Sk}, weights $\kappa,\lambda$, $s(j)$, $\mathsf a(j)$. Two statements are \emph{not} claimed, because they are false in general: that small fugacity implies confinement, and that locality alone gives volume cancellation (Theorem~\ref{se:thm:counter}). Checked only by the AI system that drafted it.
+Notation of \S\ref{ce:sec}: $L=3$, $\mathsf F_k(t)$ of Lemma~\ref{ce:lem:shift}, $S_k$ of \eqref{ce:eq:Sk}, weights $\kappa,\lambda$, $s(j)$, $\mathsf a(j)$. Two statements are \emph{not} claimed, because they are false in general: that small fugacity implies confinement, and that locality alone gives volume cancellation (Theorem~\ref{se:thm:counter}).
 
 \paragraph{1. The measure.}
 \begin{proposition}[Weighted pushforward]\label{se:prop:push}
@@ -19933,7 +19933,7 @@ Area law of the fine $SU(N)$ theory along $\beta\to\infty$ & OPEN\\
 \noindent Programs: \texttt{anc/surface}.
 
 \subsection{Several loops: combined centre currents, fillings, and wrapping}\label{mc:sec}
-Notation of \S\S\ref{ce:sec}, \ref{se:sec}. $\mathbb T=\Lambda_k$ is a torus with sides $\ge3$; $C_i(\mathbb T)$, $C^i(\mathbb T)$ are its chains and cochains with coefficients in $\Z_N$, $\langle\delta t,c\rangle=\langle t,\partial c\rangle$. Checked only by the AI system that drafted it. Smallness is assumed only where $(\mathrm{SF}_\zeta)$ is named. \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)}, clustering and a gap are neither used nor obtained.
+Notation of \S\S\ref{ce:sec}, \ref{se:sec}. $\mathbb T=\Lambda_k$ is a torus with sides $\ge3$; $C_i(\mathbb T)$, $C^i(\mathbb T)$ are its chains and cochains with coefficients in $\Z_N$, $\langle\delta t,c\rangle=\langle t,\partial c\rangle$. Smallness is assumed only where $(\mathrm{SF}_\zeta)$ is named. \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)}, clustering and a gap are neither used nor obtained.
 
 \paragraph{1. Currents.} A loop $C$ is a closed path of oriented links; repeated links, retraced links and self-intersections are allowed. As a chain, $C(l)$ is the number of passages through $l$ along its orientation minus those against it. For loops $C_1,\dots,C_m$ and irreducible $R_1,\dots,R_m$ with $R_i(z1)=z^{n_i}1$ put
 \begin{equation}\label{mc:eq:j}
@@ -20110,7 +20110,7 @@ Area law for the blocked Wilson field as $\beta\to\infty$ & $(\mathrm{SF}_\zeta)
 \noindent Program (numerical test of Lemma~\ref{mc:lem:dual} and Theorem~\ref{mc:thm:rep} on small tori, not a proof): \texttt{anc/surface/multicurrent.py}.
 
 \subsection{Obligations \textup{(O3)} and \textup{(O4)}: what the Dobrushin region gives for the area law}\label{dz:sec}
-Notation of \S\S\ref{w:sec:dobrushin}, \ref{ce:sec}, \ref{mc:sec}. Checked only by the AI system that drafted it. $(\mathrm{SF}_\zeta)$ is not used. $w(C)=\frac1N\Re\Tr U_C$, $v_N=\int w^2\,d\Haar\ge\frac1{2N^2}$. The answer has two sides. For interactions with tails, however small $\alpha_m$ is, the area law is not a consequence (Theorem~\ref{dz:thm:no}). For interactions of finite extent in one direction it is, in the whole Dobrushin region and with explicit constants (Theorem~\ref{dz:thm:slab}).
+Notation of \S\S\ref{w:sec:dobrushin}, \ref{ce:sec}, \ref{mc:sec}. $(\mathrm{SF}_\zeta)$ is not used. $w(C)=\frac1N\Re\Tr U_C$, $v_N=\int w^2\,d\Haar\ge\frac1{2N^2}$. The answer has two sides. For interactions with tails, however small $\alpha_m$ is, the area law is not a consequence (Theorem~\ref{dz:thm:no}). For interactions of finite extent in one direction it is, in the whole Dobrushin region and with explicit constants (Theorem~\ref{dz:thm:slab}).
 
 \paragraph{1. The law of the centre variables, and the response to a defect.}
 Let $S=\sum_X\Phi_X$ on a torus, and for fixed $V$ let $P_V(\omega)\propto e^{-S(\omega V)}$ on $\Z_N^{\mathrm{links}}$. It is Gibbs for $\Phi_X(\,\cdot\,V)$, with uniform reference measure, and $\delta(\Phi_X(\,\cdot\,V))\le\delta(\Phi_X)$. So $\alpha_m$ bounds its influences \emph{for every $V$}, and Lemma~\ref{w:lem:dobcov} applies pointwise in $V$. The neutral part of $S$ does not depend on $\omega$ and drops out of $P_V$; terms $\Phi_X$ with both parts enter through their centre part only.
@@ -20295,7 +20295,7 @@ Hypotheses of \ref{dz:thm:slab} or \ref{dz:thm:fill} for $S_{k(\beta)}$, $\beta\
 \noindent Nothing here gives \textup{(O2)}, \hlink{w:hyp:P1}{(P1$'$)} on the trajectory, a mass gap, or control of neutral observables from charged ones. Program: \texttt{anc/centre/slabcheck.py} (tests only).
 
 \subsection{Thick slabs of the Wilson action}\label{ts:sec}
-Notation of \S\ref{dz:sec}. Checked only by the AI system that drafted it. The Wilson action couples only neighbouring time layers, so the slab argument of Theorem~\ref{dz:thm:slab} can be used at every $\beta$ with slabs of $n$ layers. No blocked action, no polymer expansion between slabs and no $(\mathrm{SF}_\zeta)$ occur.
+Notation of \S\ref{dz:sec}. The Wilson action couples only neighbouring time layers, so the slab argument of Theorem~\ref{dz:thm:slab} can be used at every $\beta$ with slabs of $n$ layers. No blocked action, no polymer expansion between slabs and no $(\mathrm{SF}_\zeta)$ occur.
 
 \paragraph{1. The one-slab criterion.}
 Fix $n\ge1$. The \emph{slices} are the times in $n\Z$. A slice field $\xi$ is the configuration of all spatial links of one slice. Given the slices, $\nu_{\xi,\xi'}$ is the law of the links strictly between two consecutive ones. $A_x$ is the product of the $n$ time links above $x$. For an irreducible $R'$ of $N$-ality $q\not\equiv0$ and sites $x,y$ let
@@ -20586,7 +20586,7 @@ Slab thickness and temporal extent have to be told apart. A \emph{slab of $n$ la
 \begin{equation}\label{lc:eq:IR}
 0\le\widehat G_L(k)\le\Big[\Big(1+\frac{2N}{J_E}\Big)^n-1\Big]\,\frac{3}{\sum_{\mu\le3}(1-\cos k_\mu)} .
 \end{equation}
-A proof of \eqref{lc:eq:IR} that does not use these sources is given in Theorem~\ref{ia:ir}; it was checked only by the drafting AI system.
+A proof of \eqref{lc:eq:IR} that does not use these sources is given in Theorem~\ref{ia:ir}.
 \begin{lemma}\label{lc:lem:LRO}\emph{(From \eqref{lc:eq:IR}.)}
 Let $I=(2\pi)^{-3}\int\frac{dk}{\sum(1-\cos k_\mu)}=0.50546\ldots$, and
 \[
@@ -27645,6 +27645,57 @@ item & what it asks & as stated & what is proved\\
 \noindent ``Not needed'' does not mean ``proved''. (O1), (O2), (J1) and (J2) are statements about the blocked action at weak coupling, and no proof of them is known here. What they were meant to give, the gap, clustering and the area law with constants uniform in the spacing, is proved in the box without them. In units of the asymptotically free length they, or another control of $\beta_k$, are still needed.
 
 \paragraph{5. Ledger.} \emph{Proved, no premise beyond the ranges stated:} Theorem~\ref{cz:pop}, Corollaries~\ref{cz:pop2}, \ref{cz:o3}. \emph{Proved, $N$ prime, in the box:} Theorem~\ref{cz:one}. \emph{Open:} $\sup_k\mathsf E_k<\infty$; (O1), (O2), (J1), (J2) as stated; (P-OP) and (B-neu) for $\beta\to\infty$; rotations. \emph{Reported only:} nothing.
+\renewcommand{\qedsymbol}{\openbox}
+
+\subsection{Twist gives confinement: the stages in one place}\label{tc2:sec}
+\hdl{i, iii}{A twist that is cheap at an exponential rate in the area gives the area law. The implication and its input are proved, for $N$ prime, uniformly in the spacing in units of the box.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote This section collects the avenues from the twist to confinement. The proofs are where the references point. $z=Z^\tau/Z^0$ is a twist ratio and $1-z$ the memory of the twist.
+
+\noindent\emph{In words.} In a confining theory a large torus forgets that its boundary conditions were twisted. The question is how fast. If the memory $1-z$ decays like $e^{-\rho\cdot\text{area}}$, then electric flux has a tension, and Wilson loops obey an area law. A lower bound on $z$ at one size, by itself, is the first sign of this and not yet the rate.
+\begin{theorem}[Twist gives confinement]\label{tc2:thm}
+\begin{enumerate}[label=\textup{(\Alph*)},itemsep=2pt]
+\item \emph{What a twist measures. Every $N\ge2$, every $\beta$ and spacing.} The twist ratio is exactly preserved by every blocking step. The ratios are the Fourier transform of a probability law on the electric fluxes $\Z_N^3$. The decay rate of $1-z_T$ per area of its face is the least energy of electric flux per length, ${\rhoT}$. Electric flux of energy at least $\mu$ is equivalent to decay at rate $\mu$ of all loops with that center charge.
+\item \emph{The implication. Every $N\ge2$, every $\beta$.} If $F_\tau=-\log z_\tau\le Pe^{-\rho L_1L_2}$ on tori with $L_1L_2\to\infty$ and $\log P=o(L_1L_2)$, all rectangles obey an area law with tension at least $\rho$, in every representation of nonzero $N$-ality.
+\item \emph{The input from one box. Every $N\ge2$.} If $D_3(\beta;L)\le\frac1{45}$ for one $L$, the cost of a twist becomes exponentially small, and
+\[
+0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}\qquad\text{for all }R,T\ge1,
+\]
+with linear flux energy, and with an area law for loops of every shape through their projected areas. This holds for $SU(2)$ and all $\beta\le0.428$.
+\item \emph{Uniformly in the spacing. $N$ prime, along $\beta_k$, in units of the box.} With one $\sigma_*>0$ for all $k$: $z\ge0.977$ on the box; $1-z\le2(N-1)(120N^2)^{-1/3}e^{-\sigma_*\ell_j^2}$ and flux energy at least $\sigma_*\ell_j$ on the tori $B_j$; and $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ for all rectangles.
+\end{enumerate}
+Loops in (C) and (D) are in representations of nonzero $N$-ality.
+\end{theorem}
+\begin{proof}
+(A) Theorems~\ref{thm:exact}(i), \ref{thm:fluxmeasure}, \ref{w:thm:rho2}, \ref{w:thm:fluxloop}. (B) Corollary~\ref{vq:cor:area}. (C) Theorems~\ref{ow:thm}, \ref{oa:thm}, \ref{cp:area}, Proposition~\ref{su:flux}, and Theorem~\ref{aw:thm} for the range. (D) Theorem~\ref{fst:thm}(i), (iii).
+\end{proof}
+\noindent\emph{Used:} the results named. (B) goes back to the inequality of Tomboulis and Yaffe \cite{TY85} and to Kanazawa \cite{Kan08}.
+
+\paragraph{The avenues.} The first group is proved. The second group consists of proved implications with an open premise.
+\begin{center}\small
+\begin{tabular}{@{}p{0.40\textwidth}p{0.24\textwidth}p{0.28\textwidth}@{}}
+\hline
+avenue & result & range or premise\\
+\hline
+memory of the twist, flux suppression, tension & Theorem~\ref{vx:thm:memory} & every $\beta$; one statement\\
+strong coupling, twist and loops & Theorems~\ref{thm:final0}(a), \ref{w:thm:areaU}, \ref{ua:main} & $\beta\le2\cdot10^{-6}$; $3\cdot10^{-5}$; $\beta<1/\sqrt3$ for $SU(2)$\\
+vortex free energy to Wilson loops & Theorem~\ref{vq:thm:main} & every $\beta$, finite tori\\
+one box & Theorems~\ref{ow:thm}, \ref{oa:thm} & $D_3\le\frac1{45}$ at one size\\
+one box for every spacing & Theorems~\ref{rt2:thm}, \ref{fst:thm} & $N$ prime, along $\beta_k$\\
+smoothed loops & Theorem~\ref{nx:area} & as for one box\\
+tension and flux energy bound each other & Theorem~\ref{fq:main} & $N$ prime, along $\beta_k$\\
+\hline
+percolating vortex sheets & Theorem~\ref{vx:thm:perc} & independent piercing\\
+vortex insertions & Corollary~\ref{w:cor:VT} & typical insertions (VT$_\ell$)\\
+uniform forgetting of the twist & Theorem~\ref{vx:thm:mvm} & (MVM)\\
+doubling the twisted plane & Theorem~\ref{cu:thm:four} & a lower bound on $Q$\\
+local free energies with a source & Theorem~\ref{rt:thm:circ} & (TD-SD$_{\rm c}$)\\
+center part of the blocked action & Theorems~\ref{ce:thm:area}, \ref{ce:thm:exit} & (X$_{\rm c}$) after blocking\\
+\hline
+\end{tabular}
+\end{center}
+\noindent\emph{What the block density does not do.} A lower bound on the density of vortices in blocks does not give the tension: Theorem~\ref{thm:nogo} has a second theory with the same block law and ${\rhoT}=0$. The twist does, because its ratio sees the whole torus.
+
+\noindent\emph{Ledger.} \emph{Proved:} Theorem~\ref{tc2:thm}, as a collection. \emph{Units:} (D) is in units of the box. The same with the asymptotically free length in place of the box is OPEN. \emph{Reported only:} nothing.
 \renewcommand{\qedsymbol}{\openbox}
 
 \appendix

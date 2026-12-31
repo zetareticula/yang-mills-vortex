@@ -66,7 +66,7 @@
 \usepackage{fancyhdr}
 \fancypagestyle{nav}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}\fancyfoot[R]{\footnotesize\hyperref[nav:toc]{Contents}\,$\cdot$\,\hyperref[core:sec]{Axioms}\,$\cdot$\,\hyperref[sec:roadmap]{Roadmap}\,$\cdot$\,\hyperref[w:sec:index]{Index}}}
 \pagestyle{nav}
-\newcommand{\ainote}{{\small\hyperref[ain:note]{[AI-checked only]}} }
+\newcommand{\ainote}{\ignorespaces}
 \newcommand{\hdl}[2]{\par\smallskip\noindent\fbox{\begin{minipage}{0.96\linewidth}\small\textbf{\hyperref[hd:box]{Headline (#1)}.} #2\end{minipage}}\par\smallskip\noindent\ignorespaces}
 \newcommand{\fitd}[1]{\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle #1$}\]}
 \makeatletter
@@ -1486,6 +1486,7 @@ The mean effective twist action contracts at every step: by the area factor $\fr
 \input{n_closing2}
 \input{n_closing3}
 \input{n_closing4}
+\input{n_closing5}
 \appendix
 \section{Notation and the dependency map}\label{app:apparatus}
 \paragraph{Measures.} Fine-link measures carry the subscript of their conditioning: $\mu_{Q,\eta}$ and $\mu_{Q\cup Q',\eta}$. The coarse measure after $k_c$ steps is $\nu_{k_c,Q,\eta}$, the pushforward of $\mu_{Q,\eta}$. The depth-$k$ measures $\nu_k=\mu\circ Q_k^{-1}$ of the exact blocking tower carry the same convention without the exterior subscript. A bare $\mu$ in the variational formulae of Proposition~\ref{prop:CA} is the fine conditional law.

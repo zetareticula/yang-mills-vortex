@@ -1,0 +1,50 @@
+\subsection{Twist gives confinement: the stages in one place}\label{tc2:sec}
+\hdl{i, iii}{A twist that is cheap at an exponential rate in the area gives the area law. The implication and its input are proved, for $N$ prime, uniformly in the spacing in units of the box.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote This section collects the avenues from the twist to confinement. The proofs are where the references point. $z=Z^\tau/Z^0$ is a twist ratio and $1-z$ the memory of the twist.
+
+\noindent\emph{In words.} In a confining theory a large torus forgets that its boundary conditions were twisted. The question is how fast. If the memory $1-z$ decays like $e^{-\rho\cdot\text{area}}$, then electric flux has a tension, and Wilson loops obey an area law. A lower bound on $z$ at one size, by itself, is the first sign of this and not yet the rate.
+\begin{theorem}[Twist gives confinement]\label{tc2:thm}
+\begin{enumerate}[label=\textup{(\Alph*)},itemsep=2pt]
+\item \emph{What a twist measures. Every $N\ge2$, every $\beta$ and spacing.} The twist ratio is exactly preserved by every blocking step. The ratios are the Fourier transform of a probability law on the electric fluxes $\Z_N^3$. The decay rate of $1-z_T$ per area of its face is the least energy of electric flux per length, ${\rhoT}$. Electric flux of energy at least $\mu$ is equivalent to decay at rate $\mu$ of all loops with that center charge.
+\item \emph{The implication. Every $N\ge2$, every $\beta$.} If $F_\tau=-\log z_\tau\le Pe^{-\rho L_1L_2}$ on tori with $L_1L_2\to\infty$ and $\log P=o(L_1L_2)$, all rectangles obey an area law with tension at least $\rho$, in every representation of nonzero $N$-ality.
+\item \emph{The input from one box. Every $N\ge2$.} If $D_3(\beta;L)\le\frac1{45}$ for one $L$, the cost of a twist becomes exponentially small, and
+\[
+0\le\langle W_{R\times T}\rangle\le e^{-\sigma_LRT}\qquad\text{for all }R,T\ge1,
+\]
+with linear flux energy, and with an area law for loops of every shape through their projected areas. This holds for $SU(2)$ and all $\beta\le0.428$.
+\item \emph{Uniformly in the spacing. $N$ prime, along $\beta_k$, in units of the box.} With one $\sigma_*>0$ for all $k$: $z\ge0.977$ on the box; $1-z\le2(N-1)(120N^2)^{-1/3}e^{-\sigma_*\ell_j^2}$ and flux energy at least $\sigma_*\ell_j$ on the tori $B_j$; and $0\le\langle W_{r\times t}\rangle\le e^{-\sigma_*rt}$ for all rectangles.
+\end{enumerate}
+Loops in (C) and (D) are in representations of nonzero $N$-ality.
+\end{theorem}
+\begin{proof}
+(A) Theorems~\ref{thm:exact}(i), \ref{thm:fluxmeasure}, \ref{w:thm:rho2}, \ref{w:thm:fluxloop}. (B) Corollary~\ref{vq:cor:area}. (C) Theorems~\ref{ow:thm}, \ref{oa:thm}, \ref{cp:area}, Proposition~\ref{su:flux}, and Theorem~\ref{aw:thm} for the range. (D) Theorem~\ref{fst:thm}(i), (iii).
+\end{proof}
+\noindent\emph{Used:} the results named. (B) goes back to the inequality of Tomboulis and Yaffe \cite{TY85} and to Kanazawa \cite{Kan08}.
+
+\paragraph{The avenues.} The first group is proved. The second group consists of proved implications with an open premise.
+\begin{center}\small
+\begin{tabular}{@{}p{0.40\textwidth}p{0.24\textwidth}p{0.28\textwidth}@{}}
+\hline
+avenue & result & range or premise\\
+\hline
+memory of the twist, flux suppression, tension & Theorem~\ref{vx:thm:memory} & every $\beta$; one statement\\
+strong coupling, twist and loops & Theorems~\ref{thm:final0}(a), \ref{w:thm:areaU}, \ref{ua:main} & $\beta\le2\cdot10^{-6}$; $3\cdot10^{-5}$; $\beta<1/\sqrt3$ for $SU(2)$\\
+vortex free energy to Wilson loops & Theorem~\ref{vq:thm:main} & every $\beta$, finite tori\\
+one box & Theorems~\ref{ow:thm}, \ref{oa:thm} & $D_3\le\frac1{45}$ at one size\\
+one box for every spacing & Theorems~\ref{rt2:thm}, \ref{fst:thm} & $N$ prime, along $\beta_k$\\
+smoothed loops & Theorem~\ref{nx:area} & as for one box\\
+tension and flux energy bound each other & Theorem~\ref{fq:main} & $N$ prime, along $\beta_k$\\
+\hline
+percolating vortex sheets & Theorem~\ref{vx:thm:perc} & independent piercing\\
+vortex insertions & Corollary~\ref{w:cor:VT} & typical insertions (VT$_\ell$)\\
+uniform forgetting of the twist & Theorem~\ref{vx:thm:mvm} & (MVM)\\
+doubling the twisted plane & Theorem~\ref{cu:thm:four} & a lower bound on $Q$\\
+local free energies with a source & Theorem~\ref{rt:thm:circ} & (TD-SD$_{\rm c}$)\\
+center part of the blocked action & Theorems~\ref{ce:thm:area}, \ref{ce:thm:exit} & (X$_{\rm c}$) after blocking\\
+\hline
+\end{tabular}
+\end{center}
+\noindent\emph{What the block density does not do.} A lower bound on the density of vortices in blocks does not give the tension: Theorem~\ref{thm:nogo} has a second theory with the same block law and ${\rhoT}=0$. The twist does, because its ratio sees the whole torus.
+
+\noindent\emph{Ledger.} \emph{Proved:} Theorem~\ref{tc2:thm}, as a collection. \emph{Units:} (D) is in units of the box. The same with the asymptotically free length in place of the box is OPEN. \emph{Reported only:} nothing.
+\renewcommand{\qedsymbol}{\openbox}

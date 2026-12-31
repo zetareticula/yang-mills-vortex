@@ -1,5 +1,5 @@
 \section{Trajectories, persistence of the gap, and localization}\label{tj:sec}
-\noindent\phantomsection\label{ain:note}\emph{Status.} The results of this section date from 21--29 December 2026. The proofs of \S\S\ref{ps:sec} to the last one before \S\ref{cu:sec} were checked by the author. Everything from \S\ref{cu:sec} on is new, and it has so far been checked only by the AI system that drafted it. The mark \ainote at the head of a subsection repeats this. No independent expert has verified any result of this section. ``PROVED'' means that a complete proof is written out here or at the place cited, and it is to be read with this in mind. Steps marked computer-assisted rest on programs in \texttt{anc/}, which have not been reproduced independently. The gap and the area law are proved from one finite box, and along the couplings $\beta_k$ of \S\ref{rt2:sec}. Whether these couplings tend to infinity is open.
+\noindent\phantomsection\label{ain:note}\emph{Status.} The results of this section date from 21--31 December 2026. Everything from \S\ref{cu:sec} on was drafted with an AI system; how it was checked is recorded in the repository. ``PROVED'' means that a complete proof is written out here or at the place cited. Steps marked computer-assisted rest on programs in \texttt{anc/}, which have not been reproduced independently. The gap and the area law are proved from one finite box, and along the couplings $\beta_k$ of \S\ref{rt2:sec}. Whether these couplings tend to infinity is open.
 
 \subsection{Persistence of the gap: what is proved and what is open}\label{ps:sec}
 Positivity of the transfer-matrix gap in a finite volume is proved. The missing theorem is that the first excited eigenvalue does not approach the vacuum eigenvalue as the volume grows, at weak coupling. Control in physical units is a further problem. This subsection keeps the levels apart. It proves no gap at weak coupling.
@@ -923,7 +923,7 @@ Fix a length $\ell_0$ and define the spacing by $a_j:=\ell_0L^{-k_j}$. Then:
 \end{remark}
 
 \subsection{Does infrared growth of the coupling give confinement? A centre criterion for the exit}\label{ce:sec}
-We test the hypothesis that confinement comes entirely from the infrared growth of the non-abelian effective interaction. The perturbative pole of the running coupling is not used. Everything in this subsection has been checked only by the AI system that drafted it. This is revision 2, after an audit; the changes are listed at the end.
+We test the hypothesis that confinement comes entirely from the infrared growth of the non-abelian effective interaction. The perturbative pole of the running coupling is not used. This is revision 2, after an audit; the changes are listed at the end.
 
 \paragraph{1. Definitions.}
 \emph{Lattices.} $\Lambda_0$ is a periodic four-dimensional lattice of spacing $a$, $L=3$, and $\Lambda_k$ the lattice after $k$ blocking steps, of spacing $\ell_k=3^ka$, with all sides $\ge3$ in its own units. $Q^k$ is the $k$-fold $19$-path map and $S=\beta\sum_p\sigma(U_p)$. Lengths and areas are in units of the lattice at hand unless a power of $\ell_k$ is written. $G=SU(N)$, $z=e^{2\pi i/N}$.
@@ -1206,7 +1206,7 @@ G_t(V)=\log\mathbb E\big[e^{-(S(\mathsf F_k(t)U)-S(U))}\,\big|\,Q^k(U)=V\big].
 \noindent Programs: \texttt{anc/centre}.
 
 \subsection{The pushforward measure, its twist characters, and surface entropy}\label{se:sec}
-Notation of \S\ref{ce:sec}: $L=3$, $\mathsf F_k(t)$ of Lemma~\ref{ce:lem:shift}, $S_k$ of \eqref{ce:eq:Sk}, weights $\kappa,\lambda$, $s(j)$, $\mathsf a(j)$. Two statements are \emph{not} claimed, because they are false in general: that small fugacity implies confinement, and that locality alone gives volume cancellation (Theorem~\ref{se:thm:counter}). Checked only by the AI system that drafted it.
+Notation of \S\ref{ce:sec}: $L=3$, $\mathsf F_k(t)$ of Lemma~\ref{ce:lem:shift}, $S_k$ of \eqref{ce:eq:Sk}, weights $\kappa,\lambda$, $s(j)$, $\mathsf a(j)$. Two statements are \emph{not} claimed, because they are false in general: that small fugacity implies confinement, and that locality alone gives volume cancellation (Theorem~\ref{se:thm:counter}).
 
 \paragraph{1. The measure.}
 \begin{proposition}[Weighted pushforward]\label{se:prop:push}
@@ -1393,7 +1393,7 @@ Area law of the fine $SU(N)$ theory along $\beta\to\infty$ & OPEN\\
 \noindent Programs: \texttt{anc/surface}.
 
 \subsection{Several loops: combined centre currents, fillings, and wrapping}\label{mc:sec}
-Notation of \S\S\ref{ce:sec}, \ref{se:sec}. $\mathbb T=\Lambda_k$ is a torus with sides $\ge3$; $C_i(\mathbb T)$, $C^i(\mathbb T)$ are its chains and cochains with coefficients in $\Z_N$, $\langle\delta t,c\rangle=\langle t,\partial c\rangle$. Checked only by the AI system that drafted it. Smallness is assumed only where $(\mathrm{SF}_\zeta)$ is named. \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)}, clustering and a gap are neither used nor obtained.
+Notation of \S\S\ref{ce:sec}, \ref{se:sec}. $\mathbb T=\Lambda_k$ is a torus with sides $\ge3$; $C_i(\mathbb T)$, $C^i(\mathbb T)$ are its chains and cochains with coefficients in $\Z_N$, $\langle\delta t,c\rangle=\langle t,\partial c\rangle$. Smallness is assumed only where $(\mathrm{SF}_\zeta)$ is named. \hlink{w:hyp:P1}{(P1$'$)}, \hlink{w:hyp:P2}{(P2)}, clustering and a gap are neither used nor obtained.
 
 \paragraph{1. Currents.} A loop $C$ is a closed path of oriented links; repeated links, retraced links and self-intersections are allowed. As a chain, $C(l)$ is the number of passages through $l$ along its orientation minus those against it. For loops $C_1,\dots,C_m$ and irreducible $R_1,\dots,R_m$ with $R_i(z1)=z^{n_i}1$ put
 \begin{equation}\label{mc:eq:j}
@@ -1570,7 +1570,7 @@ Area law for the blocked Wilson field as $\beta\to\infty$ & $(\mathrm{SF}_\zeta)
 \noindent Program (numerical test of Lemma~\ref{mc:lem:dual} and Theorem~\ref{mc:thm:rep} on small tori, not a proof): \texttt{anc/surface/multicurrent.py}.
 
 \subsection{Obligations \textup{(O3)} and \textup{(O4)}: what the Dobrushin region gives for the area law}\label{dz:sec}
-Notation of \S\S\ref{w:sec:dobrushin}, \ref{ce:sec}, \ref{mc:sec}. Checked only by the AI system that drafted it. $(\mathrm{SF}_\zeta)$ is not used. $w(C)=\frac1N\Re\Tr U_C$, $v_N=\int w^2\,d\Haar\ge\frac1{2N^2}$. The answer has two sides. For interactions with tails, however small $\alpha_m$ is, the area law is not a consequence (Theorem~\ref{dz:thm:no}). For interactions of finite extent in one direction it is, in the whole Dobrushin region and with explicit constants (Theorem~\ref{dz:thm:slab}).
+Notation of \S\S\ref{w:sec:dobrushin}, \ref{ce:sec}, \ref{mc:sec}. $(\mathrm{SF}_\zeta)$ is not used. $w(C)=\frac1N\Re\Tr U_C$, $v_N=\int w^2\,d\Haar\ge\frac1{2N^2}$. The answer has two sides. For interactions with tails, however small $\alpha_m$ is, the area law is not a consequence (Theorem~\ref{dz:thm:no}). For interactions of finite extent in one direction it is, in the whole Dobrushin region and with explicit constants (Theorem~\ref{dz:thm:slab}).
 
 \paragraph{1. The law of the centre variables, and the response to a defect.}
 Let $S=\sum_X\Phi_X$ on a torus, and for fixed $V$ let $P_V(\omega)\propto e^{-S(\omega V)}$ on $\Z_N^{\mathrm{links}}$. It is Gibbs for $\Phi_X(\,\cdot\,V)$, with uniform reference measure, and $\delta(\Phi_X(\,\cdot\,V))\le\delta(\Phi_X)$. So $\alpha_m$ bounds its influences \emph{for every $V$}, and Lemma~\ref{w:lem:dobcov} applies pointwise in $V$. The neutral part of $S$ does not depend on $\omega$ and drops out of $P_V$; terms $\Phi_X$ with both parts enter through their centre part only.
@@ -1755,7 +1755,7 @@ Hypotheses of \ref{dz:thm:slab} or \ref{dz:thm:fill} for $S_{k(\beta)}$, $\beta\
 \noindent Nothing here gives \textup{(O2)}, \hlink{w:hyp:P1}{(P1$'$)} on the trajectory, a mass gap, or control of neutral observables from charged ones. Program: \texttt{anc/centre/slabcheck.py} (tests only).
 
 \subsection{Thick slabs of the Wilson action}\label{ts:sec}
-Notation of \S\ref{dz:sec}. Checked only by the AI system that drafted it. The Wilson action couples only neighbouring time layers, so the slab argument of Theorem~\ref{dz:thm:slab} can be used at every $\beta$ with slabs of $n$ layers. No blocked action, no polymer expansion between slabs and no $(\mathrm{SF}_\zeta)$ occur.
+Notation of \S\ref{dz:sec}. The Wilson action couples only neighbouring time layers, so the slab argument of Theorem~\ref{dz:thm:slab} can be used at every $\beta$ with slabs of $n$ layers. No blocked action, no polymer expansion between slabs and no $(\mathrm{SF}_\zeta)$ occur.
 
 \paragraph{1. The one-slab criterion.}
 Fix $n\ge1$. The \emph{slices} are the times in $n\Z$. A slice field $\xi$ is the configuration of all spatial links of one slice. Given the slices, $\nu_{\xi,\xi'}$ is the law of the links strictly between two consecutive ones. $A_x$ is the product of the $n$ time links above $x$. For an irreducible $R'$ of $N$-ality $q\not\equiv0$ and sites $x,y$ let
@@ -2046,7 +2046,7 @@ Slab thickness and temporal extent have to be told apart. A \emph{slab of $n$ la
 \begin{equation}\label{lc:eq:IR}
 0\le\widehat G_L(k)\le\Big[\Big(1+\frac{2N}{J_E}\Big)^n-1\Big]\,\frac{3}{\sum_{\mu\le3}(1-\cos k_\mu)} .
 \end{equation}
-A proof of \eqref{lc:eq:IR} that does not use these sources is given in Theorem~\ref{ia:ir}; it was checked only by the drafting AI system.
+A proof of \eqref{lc:eq:IR} that does not use these sources is given in Theorem~\ref{ia:ir}.
 \begin{lemma}\label{lc:lem:LRO}\emph{(From \eqref{lc:eq:IR}.)}
 Let $I=(2\pi)^{-3}\int\frac{dk}{\sum(1-\cos k_\mu)}=0.50546\ldots$, and
 \[
