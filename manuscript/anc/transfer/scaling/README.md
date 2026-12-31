@@ -19,3 +19,4 @@ Tests for Sections 20.54 to 20.61 (releases r33 to r36). They are tests, not pro
 - colour-and-flux-constants.py: the constant c_N from explicit generators, and the admissible sizes in Theorem 20.444, Sections 20.87 and 20.89.
 - mellin-and-truncation.py: examples for the truncation and pole criteria, Section 20.90.
 - intertwining-and-graphs.py: random-matrix test of the resolvent and edge bounds, and examples for graphs, Section 20.91.
+- duhamel-marginal.py: growth of source errors in a marginal coupling, and tests of the closure bounds, Section 20.92.

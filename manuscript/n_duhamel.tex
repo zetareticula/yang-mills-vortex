@@ -1,0 +1,84 @@
+\subsection{Duhamel closure, and why the marginal coupling needs two exact orders}\label{dh:sec}
+\hdl{iii}{A truncated shell recursion closes without contraction if its sources are summable. The marginal coupling is the exception: errors in it grow, and two orders have to be exact.}
+\renewcommand{\qedsymbol}{$\blacksquare$}\ainote K.~Whitford-Pollard proposed a closure theorem for the shell recursion in Duhamel form, a condition (D-SC3) on projected sources, and a bound for the shift of the spectral radius under truncation. The structure is right, and it asks for less than a contraction. This section states the closure with proof, repairs the condition, which is empty as written, and corrects one exponent. It also corrects a reading in \S\ref{gz:sec} of this paper.
+
+\paragraph{1. The representation.} Let $\Phi_{m+1}=L_m\Phi_m+N_m(\Phi_m)$ in Banach spaces, and $U_{m,n}=L_{m-1}\cdots L_n$, $U_{n,n}=1$. Then
+\begin{equation}\label{dh:duh}
+\Phi_m=U_{m,0}\Phi_0+\sum_{n<m}U_{m,n+1}N_n(\Phi_n) ,
+\end{equation}
+by induction. For given $\Phi_0$ the sequence exists and is unique. No assumption is needed for this. What has to be proved is uniformity in $m$ and control of the truncation.
+
+\paragraph{2. The condition (D-SC3) as written is empty.} Let $P$ be the projection on the orders up to $K$ and $Q=1-P$.
+\begin{proposition}\label{dh:zero}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $PQ=0$. So $PQN_n(\Phi_n)=0$ for every source, and the proposed bounds hold with $\eta_K=0$ for every recursion. They contain no information.
+\item The feedback of the discarded orders into the retained ones is
+\[
+\ell_n^K=P\big[N_n(\Phi_n)-N_n(P\Phi_n)\big].
+\]
+\item If the part of order $r$ of $N_n(\Phi)$ depends only on the parts of $\Phi$ of order at most $r$, as in the recursion of the proposal, then $\ell_n^K=0$. The retained orders are closed by themselves, and the whole difficulty is in the tail $Q\Phi_m$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$P(1-P)=0$. The rest is the definition.
+\end{proof}
+\noindent The first form of the condition in the proposal, with the tail $Q\,N_j(S_j)$ and without the factor $P$, is not empty. By Theorem~\ref{gz:pass}(iv) it cannot be expected for $K\to\infty$ at fixed coupling. One works at fixed $K$.
+
+\paragraph{3. Closure.} Let $L_n$ commute with $P$, and let $\Phi^K$ be the truncated sequence, $\Phi^K_0=P\Phi_0$, $\Phi_{m+1}^K=L_m\Phi^K_m+PN_m(\Phi^K_m)$. Let $\Phi_n$, $P\Phi_n$, $\Phi_n^K$ stay in a set on which $PN_n$ has the Lipschitz constant $\Lambda_n$.
+\begin{theorem}[Duhamel closure]\label{dh:close}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \emph{Without contraction.} If $\|U_{m,n}\|\le U_*$ and $\sum_n\Lambda_n=\Lambda<\infty$, then
+\[
+\sup_m\|P\Phi_m-\Phi_m^K\|\ \le\ U_*\,e^{U_*\Lambda}\sum_n\|\ell_n^K\| .
+\]
+\item \emph{With contraction.} If $\|U_{m,n}\|\le U_*\gamma^{m-n}$, $\Lambda_n\le\Lambda'$, $\|\ell_n^K\|\le\eta_K$ and $\gamma+U_*\Lambda'<1$, then
+\[
+\sup_m\|P\Phi_m-\Phi_m^K\|\ \le\ \frac{U_*\,\eta_K}{1-\gamma-U_*\Lambda'} .
+\]
+\item If in \textup{(i)} moreover $U_{m,n}\to U_{\infty,n}$ strongly for $m\to\infty$ and $\sum_n\sup\|N_n\|<\infty$ on the set, then $\Phi_m$ converges.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $y_m=\|P\Phi_m-\Phi_m^K\|$. Apply $P$ to \eqref{dh:duh} and subtract:
+\[
+y_m\le\sum_{n<m}\|U_{m,n+1}\|\big(\|\ell_n^K\|+\Lambda_ny_n\big).
+\]
+(i) Gronwall's lemma for sums. (ii) Let $Y$ be the supremum up to $m$: $Y\le\frac{U_*}{1-\gamma}(\eta_K+\Lambda'Y)$. (iii) Dominated convergence for \eqref{dh:duh}.
+\end{proof}
+\noindent\emph{Used:} Gronwall's lemma, dominated convergence. The proposal needs two changes here. Bounded propagators and summable sources do not make the Duhamel operator contractive; what is needed in addition is a summable or small \emph{Lipschitz constant}. And convergence in $m$ needs convergence of the propagators. The bounds are upper bounds, so ``if and only if $\eta_K\to0$'' has to read ``if''.
+
+\paragraph{4. The marginal coupling.} Assumption 2 of the proposal, bounded propagators, fails in the variable $g^2$. Count the scales backwards from the box: $g_j^2$ is the coupling $j$ steps before it, so $j=k$ is the cutoff.
+\begin{theorem}[Growth of errors]\label{dh:marg}
+Let $F(x)=\frac x{1-bx}$, $b>0$, the step of one loop, so that $\frac1{g_j^2}=\frac1{g_0^2}+bj$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item An error at step $j$ is multiplied, on its way to the box, by $\big(\frac{g_0^2}{g_j^2}\big)^2=(1+bg_0^2j)^2$. In the variable $y=\frac1{g^2}$ the factor is exactly $1$.
+\item Errors of size $\varepsilon g_j^{2p}$ in $g^2$ at each step change $g_0^2$, in first order, by a sum of the size $\varepsilon\sum_{j\le k}j^{2-p}$. It is bounded uniformly in $k$ if and only if $p\ge4$ (integer $p$).
+\item In the variable $y$ an error of order $g_j^{2p}$ has the size $g_j^{2p-4}$. So the constant term and the term of order $g_j^2$ have to be exact, that is, one and two loops, and the remainder $O(g_j^4)$ is summable.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The $n$-fold iterate is $F^n(x)=\frac x{1-nbx}$, with derivative $\big(\frac{F^n(x)}x\big)^2$. In $y$ the step is $y\mapsto y-b$. (ii) $g_j^2\sim\frac1{bj}$, so the sum is of the order $\sum j^2j^{-p}$. (iii) $\delta y=-\delta(g^2)/g^4$.
+\end{proof}
+\noindent\emph{Used:} the chain rule. Numerically, for $b=\frac12$, $g_0=1$ and $k=10,10^2,10^3,10^4$, the sum in (ii) is $3.2,7.4,12.0,16.6$ for $p=3$ and $1.26,1.54,1.58,1.58$ for $p=4$ (\texttt{duhamel-marginal.py}).
+
+\emph{Correction.} \S\ref{gz:sec} said that at each scale one order has to be exact and that remainders of order $g_j^4$ are harmless. This is right for a quantity that is a plain sum over scales. It is wrong for the marginal coupling, whose errors grow. There \emph{two} orders have to be exact. This agrees with Theorem~\ref{ct2:two}, whose premise (R2) contains two loops and whose result contains the term $\frac{2Nb_1}{b_0}\log k$.
+
+\emph{Consequence for the design.} In the marginal sector take $y=\frac1{g^2}$, that is $\beta$, as the coordinate. There the reference propagator is an isometry, Assumption 2 holds with $U_*=1$, and the source is split in the explicit part $-b-\frac{b'}y$ and a remainder $O(y^{-2})$. That the Wilson recursion has such a step is (R2) of \S\ref{ct2:sec}. It is open.
+
+\paragraph{5. Truncation and the spectral edge.} Let $T=T_m^{n}|_{\Omega^\perp}$ be self-adjoint with $n=\lfloor\frac\ell{2a_m}\rfloor$, and $\widetilde T=T+\delta T$ on the same space, $\|\delta T\|\le\varepsilon$.
+\begin{proposition}\label{dh:edge}
+With $R=(z-T)^{-1}$, $\widetilde R=(z-\widetilde T)^{-1}$: $\widetilde R-R=R\,\delta T\,\widetilde R$, and $\|\widetilde R-R\|\le\frac{\|R\|^2\varepsilon}{1-\|R\|\varepsilon}$ if $\|R\|\varepsilon<1$. If $\Spec(T_m|_{\Omega^\perp})\subset[0,e^{-a_mm_*}]$, then
+\[
+r_{\rm spec}(\widetilde T)\ \le\ e^{-(\frac\ell2-a_m)m_*}+\varepsilon .
+\]
+If $\widetilde T$ is also the $n$th power of a positive operator $\widetilde T_1$, the gap of $\widetilde T_1$ per unit of physical time is at least $\big(1-\frac{2a_m}\ell\big)m_*-\frac2\ell\,e^{\ell m_*/2}\,\varepsilon$.
+\end{proposition}
+\begin{proof}
+$(z-T)-(z-\widetilde T)=\delta T$. For self-adjoint $T$, $\|R\|=\operatorname{dist}(z,\Spec T)^{-1}$, so every $z$ at a distance more than $\varepsilon$ from $\Spec T$ is in the resolvent set of $\widetilde T$. $na_m\ge\frac\ell2-a_m$. For the last claim, $-\log(x+\varepsilon)\ge-\log x-\frac\varepsilon x$ is increasing in $-\log x$, so one may put $x=e^{-(\frac\ell2-a_m)m_*}$; divide by $na_m\le\frac\ell2$.
+\end{proof}
+\noindent So the Dyson bound of the proposal is correct. The exponent is not: a slab of $n_m=\lfloor\frac\ell{2a_m}\rfloor$ steps has the physical thickness $\frac\ell2$, and its factor is $e^{-\ell m_*/2}$ and not $e^{-\ell m_*}$. For the latter one takes $\lfloor\frac\ell{a_m}\rfloor$ steps. The remarks of the proposal on this point are right and are kept: a factor $(1-e^{-a_mm_*})^{-1}$ per step diverges like $\frac1{a_mm_*}$, a blocked slab avoids it, and the argument uses the gap and does not prove it. Two conditions have to be added: the constant between the coefficient norm and the operator norm has to be bounded in $m$, and $\widetilde T$ has to leave $\Omega^\perp$ invariant, or the vacuum of $\widetilde T$ has to be compared with $\Omega$.
+
+For the limit itself none of this is needed. Theorem~\ref{qi:exist} carries the exclusion to the continuum without a truncation. The Duhamel form is for \emph{computing} in the limit, and for the coupling.
+
+\paragraph{6. Ledger.} \emph{Proved, no premise:} Propositions~\ref{dh:zero}, \ref{dh:edge}, Theorems~\ref{dh:close}, \ref{dh:marg}. \emph{Disproved:} that (D-SC3) with the factor $PQ$ is a condition; the exponent $e^{-\ell m_*}$ for $\lfloor\frac\ell{2a}\rfloor$ steps; bounded propagators in the variable $g^2$. \emph{Overstated, corrected:} the reading in \S\ref{gz:sec} on one exact order. \emph{Open:} the step (R2) for the Wilson recursion; (Fo) of \S\ref{ff:sec}; $\mathfrak M(A)>0$ on $\R^4$. \emph{Reported only:} asymptotic freedom.
+\renewcommand{\qedsymbol}{\openbox}
